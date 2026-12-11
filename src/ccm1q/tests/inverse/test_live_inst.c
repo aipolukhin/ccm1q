@@ -87,7 +87,7 @@ extern unsigned int error_count_b216 __asm__("DAT_004b58c4");
 extern unsigned int scope_stack_top_b215 __asm__("DAT_004bcc24");
 extern char identifier_text_b215[256] __asm__("DAT_004be4e0");
 extern unsigned char identifier_text_b208 __asm__("DAT_004be4e0");
-extern unsigned int include_unit_flag_b206 __asm__("DAT_004bdb02");
+extern unsigned int final_output_b205 __asm__("DAT_004a26bc");
 extern unsigned int current_section_b205 __asm__("DAT_004bd604");
 extern int error_count_b206 __asm__("DAT_004b58c4");
 extern unsigned int current_block_b204 __asm__("DAT_004bd66c");
@@ -16018,7 +16018,7 @@ char *__cdecl begin_source_file_live(void *source_stream, char *presumed_source,
     b71_nested = 1;
   value = begin_source_file_live_checked_b205(source_stream, presumed_source, keyword_mode);
   if ( level )
-    b71_nested = 0, b71_log_e(INV_DRIVER_FOLD_STEP, 0x41b290, (unsigned int)source_stream, (unsigned int)presumed_source, (unsigned int)keyword_mode, (unsigned int)(unsigned char)include_unit_flag_b206, (unsigned int)value);
+    b71_nested = 0, b71_log_e(INV_DRIVER_FOLD_STEP, 0x41b290, (unsigned int)source_stream, (unsigned int)presumed_source, (unsigned int)keyword_mode, final_output_b205, (unsigned int)value);
   return value;
 }
 
@@ -21041,6 +21041,7 @@ static void b170_state(InvSrcfileState *state)
 {
   state->include_stack = include_stack_b170, state->unit_symbol = unit_symbol_b170, state->labels_used = labels_used_b170, state->depth = presumed_name_depth_b170;
   state->known = presumed_name_known_b170, state->source_name = source_file_name_b170, state->listing_open = source_listing_open_b170;
+  state->final_output = (int)final_output_b205;
   if ( include_stack_b170 )
     memcpy(state->entry, (const void *)include_stack_b170, sizeof(state->entry));
   else
@@ -27091,7 +27092,6 @@ int __cdecl stream_close_checked_live(void *stream)
 /* compile_unit at level 47 */
 extern void *compile_unit_real(void) __asm__("FUN_0043a046_real");
 void *compile_unit_live(void) __asm__("FUN_0043a046");
-extern unsigned int final_output_b205 __asm__("DAT_004a26bc");
 extern unsigned int asm_output_b205 __asm__("DAT_004a26c0");
 static int b205_calls, b205_found, b205_mutation, b205_tested, b205_refused;
 void *compile_unit_live(void)

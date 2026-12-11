@@ -6,7 +6,7 @@
    compiles it under the abort jump: its output opened (ccm1q_open_output of the name and
    the mode), the pool and symbol tables reset (reset_pool_2b20, reset_symbol_tables), the
    source begun (begin_source_file of the stream, the name and opt_18), a unit begun
-   unless the source is an include unit (begin_unit of the name, 0), the unit compiled
+   unless the scanner already opened the translation unit's output (begin_unit of the name, 0), the unit compiled
    (compile_unit); then the source stacks released, the stream slot closed
    (close_stream_slot), the output finished (finish_output), the errors added to the
    total and cleared; other passes nothing.  So the trace and the states before and after
@@ -67,7 +67,7 @@ static int cp_pass(CpState *s, int pass, unsigned int source, const InvCompilePa
     CP_STEP(c, 0x47b41a);   /* (reset_symbol_tables) */
     CP_STEP(c, 0x41b290);   /* (begin_source_file) */
     CP_NEED(c->b == stream && c->c == source && c->d == (unsigned int)(int)opt_18_cp);
-    if ( !(c->e & 0xff) )   /* (the include unit flag after) */
+    if ( !c->e )   /* (the final assembly stream after the initial token read) */
     {
       CP_TAKE(c, INV_DRIVER_BEGIN_UNIT);
       CP_NEED(c->a == source && !c->b);

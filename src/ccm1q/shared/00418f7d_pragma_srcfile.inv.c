@@ -12,7 +12,8 @@
    then the name copied (copy_string_token 1026); with home_frames_wanted (opt_20 or a name
    not known) its listing opened (bb_aopen) at the name when absolute (is_absolute_path), else
    at join_path's with srcpath (none: no listing), source_listing_open so; entering begins the included unit
-   (begin_unit with the known flag); the end of the line (55) the value; another token an
+   (begin_unit in include mode if the top-level output is already open or the name is known);
+   the end of the line (55) the value; another token an
    invalid pragma (a trap stub, -1).  So the trace and the states before and after give the
    pragma's case (inv_pragma_srcfile_member: 1, 0, or -1). */
 #include "ccm1q_raw.h"
@@ -92,7 +93,8 @@ int inv_pragma_srcfile_member(int value, const InvDriverCall *calls, int count, 
   }
   else if ( after->listing_open != before->listing_open )
     return 0;
-  if ( entering && (!(c = take(calls, count, &k, INV_DRIVER_BEGIN_UNIT)) || c->a != copy->b || (char)c->b != known) )
+  if ( entering && (!(c = take(calls, count, &k, INV_DRIVER_BEGIN_UNIT))
+                    || c->a != copy->b || c->b != (unsigned int)(before->final_output || known)) )
     return 0;
   if ( !(c = take(calls, count, &k, INV_DRIVER_SCAN_TOKEN)) || c->a != token->a || c->b != 2 || (unsigned short)c->value != 55 )
     return -1;

@@ -27,6 +27,7 @@ extern char srcpath_directory __asm__("DAT_004a3640");
 extern int __cdecl is_absolute_path(char *Str) __asm__("FUN_00490b1b");
 extern SdsCompilerActionCandidate *__cdecl bb_aopen(char *Source) __asm__("FUN_004085a6");
 extern int __cdecl begin_unit(char *Source, int) __asm__("FUN_00439beb");
+extern int final_output __asm__("DAT_004a26bc");
 extern int __cdecl ccm_raw_template_message(char *Source) __asm__("FUN_0048e2a0");
 extern char str_invalid_pragma_srcfile[] __asm__("s_invalid_#pragma_srcfile_004a2980");
 __int16 pragma_srcfile() __asm__("FUN_00418f7d");
@@ -105,7 +106,7 @@ __int16 pragma_srcfile()
           }
         }
         if ( entering )
-          begin_unit(file_name, presumed_name_known);
+          begin_unit(file_name, final_output || presumed_name_known);
         LOWORD(token) = ccm_scan_token(token_record, 2);
         if ( (unsigned __int16)token == 55 )
           return token;

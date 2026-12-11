@@ -150,14 +150,27 @@ def driver_regressions(compiler):
         nested = (b'#pragma srcfile 1 1 "' + missing_path + b'"\n'
                   + entered.replace(b'Z:translation_unit.c', missing_path)
                   + b'#pragma srcfile 0 3 "' + parent_path + b'"\n')
-        (work / 'options.bin').write_bytes(options)
-        for case, source in (('readable sources', paired), ('missing outer source', nested)):
-            (work / 'input.i').write_bytes(source)
-            assembly = work / 'compiler.s'
-            assembly.unlink(missing_ok=True)
-            call = subprocess.run([compiler, 'options.bin', 'input.i'], cwd=work, env=env,
+        repeated = paired + paired.replace(b'drive_probe', b'second_probe')
+        cases = (
+            ('readable-sources', paired, b'compiler.s', (b'_drive_probe',)),
+            ('missing-outer-source', nested, b'compiler.s', (b'_drive_probe',)),
+            ('successive-includes', repeated, b'compiler.s', (b'_drive_probe', b'_second_probe')),
+            ('derived-output', paired, b'', (b'_drive_probe',)),
+        )
+        for case, source, output, exports in cases:
+            path = work / case
+            path.mkdir()
+            (path / 'input.i').write_bytes(source)
+            (path / 'options.bin').write_bytes(options_for(0, 4, output=output))
+            assembly = path / (output.decode() or 'input.s')
+            call = subprocess.run([compiler, 'options.bin', 'input.i'], cwd=path, env=env,
                                   capture_output=True, timeout=30)
-            if call.returncode or not assembly.is_file() or b'_drive_probe' not in assembly.read_bytes():
+            lines = assembly.read_bytes().splitlines() if assembly.is_file() else []
+            header = b'\t.OPTION\ttarget=CPU32,'
+            if (call.returncode or not lines or not lines[0].startswith(header)
+                or sum(line.startswith(header) for line in lines) != 1
+                or b'\tSECTION\tcode' not in lines
+                or any(lines.count(b'\tXDEF\t' + name) != 1 or lines.count(name) != 1 for name in exports)):
                 raise SystemExit(f'Paired srcfile directives failed ({case}): {call.returncode} {call.stderr!r}')
 
 
@@ -173,14 +186,23 @@ def corpus_regressions(compiler):
             'line-comment-gap': b'#line/**/12 "source/input.c"',
             'line-quoted-comment': b'#line 12 /* "ignored" */ "source/input.c"',
             'line-commented-directive': b'/*\n#line 500 "ignored.c"\n*/\n#line 12 "source/input.c"',
+            'line-spliced-keyword': b'#li\\\nne 12 "source/input.c"',
+            'line-spliced-filename': b'#line 12 "source/in\\\r\nput.c"',
         }
         source = b'int increment(int value) { return value + 1; }\n'
+        srcfile = (AUDIT / 'probes/srcfile_drive_relative.i').read_bytes()
+        external_source = root / 'external.c'
+        external_source.write_bytes(b'/* external source listing */\n')
+        spliced_srcfile = srcfile.replace(b'#pragma srcfile 1', b'#pragma srcfi\\\nle 1', 1).replace(
+            b'Z:drive_relative.c', win_path(external_source).replace('\\', '\\\\').encode()
+        )
         output_modes = {'stdout': b'-', 'derived': b''}
         sources = {
             'valid': source,
             'syntax': syntax_error,
             'header-only': b'int value;\n',
-            'srcfile': (AUDIT / 'probes/srcfile_drive_relative.i').read_bytes(),
+            'srcfile': srcfile,
+            'srcfile-spliced': spliced_srcfile,
             **dict.fromkeys(output_modes, source),
             **{case: directive + b'\n' + syntax_error for case, directive in directives.items()},
         }
@@ -219,7 +241,9 @@ def corpus_regressions(compiler):
             recorded[case] != recorded['line-windows'] for case in directives
         ):
             raise SystemExit('Equivalent source directives produced different diagnostics after remapping')
+        moved_source = external_source.rename(root / 'moved.c')
         subprocess.run([*command, '--expected', digest_file], check=True)
+        moved_source.rename(external_source)
         if external_listing.read_bytes() != b'preserve this listing\n':
             raise SystemExit('Corpus replay or recording overwrote the external listing')
 

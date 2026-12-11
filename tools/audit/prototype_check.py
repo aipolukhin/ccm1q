@@ -48,14 +48,22 @@ SIGNED8 = {'char', 'signed char', '__int8', 'signed __int8'}
 SIGNED16 = {'__int16', 'short', 'signed __int16', 'short int', 'signed short'}
 UNSIGNED16 = {'unsigned __int16', 'unsigned short', '_WORD', 'WORD', 'wctype_t', 'wchar_t', 'ushort'}
 SIGNED32 = {'int', 'long', 'signed int', '__int32', 'BOOL', 'LONG', 'signed', 'long int'}
-UNSIGNED32 = {'unsigned int', 'unsigned', 'unsigned long', '_DWORD', 'DWORD', 'size_t', 'unsigned __int32', 'ccm1q_u32', 'uint'}
+UNSIGNED32 = {'unsigned int', 'unsigned', 'unsigned long', '_DWORD', 'DWORD', 'size_t', 'unsigned __int32', 'uint'}
 SKIP = {'float', 'double', 'long double', '__int64', 'unsigned __int64', '_QWORD'}
+SCALAR_TYPEDEFS = {
+    name: ' '.join(base.split())
+    for base, name in re.findall(
+        r'^typedef[ \t]+([\w \t]+?)[ \t]+(ccm1q_[iu]\d+)[ \t]*;',
+        (ROOT / 'src/ccm1q/include/ccm1q_types.h').read_text(), re.M
+    )
+}
 
 
 def kind_of(text):
     """(width, signed) of a C type, None for one not in eax or not one slot, 0 for void"""
     t = re.sub(r'\b(const|volatile|struct|union|enum)\b', ' ', text)
     t = ' '.join(x for x in t.split() if x not in CONVENTIONS)
+    t = SCALAR_TYPEDEFS.get(t, t)
     if '*' in t or '[' in t:
         return (32, False)
     if t in ('void', ''):
@@ -133,8 +141,9 @@ def prototypes(named=None, override=None):
         clean = strip_comments(header.read_text(), keep_literals=True)
         shared[header.name] = [m for pattern in PROTOTYPES for m in pattern.finditer(clean)]
     for address, registered_path in registered_sources(named).items():
-        path = (override or {}).get(address) or registered_path
-        text = path.read_text(errors='replace')
+        text = (override or {}).get(address)
+        if text is None:
+            text = registered_path.read_text(errors='replace')
         clean = strip_comments(text, keep_literals=True)
         header_names = re.findall(r'^\s*#\s*include\s+"([^"/]+)"', clean, re.M)
         declarations = [m for pattern in PROTOTYPES for m in pattern.finditer(clean)]
@@ -213,23 +222,7 @@ def extension_ok(kind, detail, text, width, signed, ret_kind, prior=None, defs=N
     return 'full'                        # a 32-bit value (load, copy, address, arithmetic): depends on run-time values
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--facts', default=str(FACTS))
-    ap.add_argument('--strict', action='store_true')
-    ap.add_argument('--named', help='another copy of the named tree (a check of the check)')
-    ap.add_argument('--write', default='prototype_check.json')
-    ap.add_argument('--selftest', action='store_true', help='the check of the check: with the sources before the Phase 4 fix '
-                    '(tools/audit/data/prototype-selftest) global_register_number 00417f3f must be found "proven"')
-    args = ap.parse_args()
-    if args.selftest:
-        test = ROOT / 'tools/audit/data/prototype-selftest'
-        args.write = str(ROOT / '.work/prototype-selftest.json')
-        override = {'00417f3f': test / '00417f3f.c', '0043594d': test / '0043594d.c'}
-    else:
-        override = None
-    facts = json.loads((gzip.open if args.facts.endswith('.gz') else open)(args.facts, 'rt').read())['functions']
-    named = Path(args.named) if args.named else None
+def audit(facts, named, override=None):
     own, decls = prototypes(named, override)
     missing_definitions = sorted(registered_sources(named).keys() - own.keys())
     callers = collections.defaultdict(list)          # callee -> [(caller, call fact)]
@@ -446,17 +439,43 @@ def main():
                    proven=sum(x['verdict'] == 'proven' for x in findings), possible=sum(x['verdict'] == 'possible' for x in findings),
                    open=sum(x['verdict'] in ('proven', 'possible') and not x['accepted'] for x in findings),
                    library_typed_functions=sorted(flirt), library_typed_with_findings=sorted({x['address'] for x in findings if x['type_from_library']}))
-    write(args.write, dict(rule=__doc__.strip(), summary=summary, findings=findings))
+    return dict(rule=__doc__.strip(), summary=summary, findings=findings), own
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--facts', default=str(FACTS))
+    ap.add_argument('--strict', action='store_true')
+    ap.add_argument('--named', help='another copy of the named tree (a check of the check)')
+    ap.add_argument('--write', default='prototype_check.json')
+    ap.add_argument('--selftest', action='store_true',
+                    help='verify the known narrow return defect under both spellings of its type')
+    args = ap.parse_args()
+    facts = json.loads((gzip.open if args.facts.endswith('.gz') else open)(args.facts, 'rt').read())['functions']
+    named = Path(args.named) if args.named else None
     if args.selftest:
-        proof = any(x['address'] == '00417f3f' and x['verdict'] == 'proven' and '00417fac' in x['at'] for x in findings)
-        identities = all(own.get(addr, {}).get('name') == name and len(own[addr]['params']) == count
-                         for addr, name, count in (('00418b60', 'next_option_string', 0), ('004784a2', 'emit_switch', 2),
-                                                   ('0042977c', 'ccm1q_node_allocate', 1), ('0048e360', 'install_poll_hook', 1)))
-        ok = proof and identities and not missing_definitions
-        print('selftest:', 'PASS (bound definitions and 00417f3f proof)' if ok else 'FAIL')
-        return 0 if ok else 1
+        fixture_dir = ROOT / 'tools/audit/data/prototype-selftest'
+        fixtures = {addr: (fixture_dir / f'{addr}.c').read_text() for addr in ('00417f3f', '0043594d')}
+        for spelling in ('wctype_t', 'ccm1q_u16'):
+            sources = {addr: re.sub(r'\bwctype_t\b', spelling, text) for addr, text in fixtures.items()}
+            report, own = audit(facts, named, sources)
+            suffix = '' if spelling == 'wctype_t' else '-typedef'
+            write(str(ROOT / f'.work/prototype-selftest{suffix}.json'), report)
+            proof = any(x['address'] == '00417f3f' and x['verdict'] == 'proven' and '00417fac' in x['at']
+                        for x in report['findings'])
+            identities = all(own.get(addr, {}).get('name') == name and len(own[addr]['params']) == count
+                             for addr, name, count in (('00418b60', 'next_option_string', 0), ('004784a2', 'emit_switch', 2),
+                                                       ('0042977c', 'ccm1q_node_allocate', 1), ('0048e360', 'install_poll_hook', 1)))
+            if not (proof and identities and not report['summary']['missing_definitions']):
+                print(f'selftest: FAIL ({spelling})')
+                return 1
+        print('selftest: PASS (bound definitions and 00417f3f proof with both type spellings)')
+        return 0
+    report, _ = audit(facts, named)
+    write(args.write, report)
+    summary = report['summary']
     print(json.dumps({k: v for k, v in summary.items() if k != 'library_typed_functions'}, indent=1))
-    return 1 if args.strict and (summary['open'] or missing_definitions) else 0
+    return 1 if args.strict and (summary['open'] or summary['missing_definitions']) else 0
 
 
 if __name__ == '__main__':

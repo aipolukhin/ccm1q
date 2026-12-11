@@ -7,7 +7,9 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from bisect import bisect_left, bisect_right
 from contextlib import nullcontext
+from functools import partial
 from tempfile import TemporaryDirectory
 
 from compiler_smoke import compiler_env, normalized, sha, win_path
@@ -42,7 +44,44 @@ SOURCE_PATH = re.compile(
 LEGACY_NORMALIZATION = 'case-directory-v1'
 LISTING_NORMALIZATION = 'case-directory-v2'
 V3_NORMALIZATION = 'case-directory-v3'
-NORMALIZATION = 'case-directory-v4'
+V4_NORMALIZATION = 'case-directory-v4'
+NORMALIZATION = 'case-directory-v5'
+SOURCE_SPLICE = re.compile(rb'\\\r?\n')
+
+
+def remap_physical_paths(pattern, source, quoted):
+    return pattern.sub(lambda match: match[1] + quoted + match[2] if match[1] else match[0], source)
+
+
+def remap_logical_paths(source, quoted):
+    """Scan as source_getc (004197dc) sees the text, retaining physical line counts."""
+    splices = list(SOURCE_SPLICE.finditer(source))
+    if not splices:
+        return remap_physical_paths(SOURCE_PATH, source, quoted)
+    segments, splice_offsets, removed = [], [], [0]
+    cursor = 0
+    for splice in splices:
+        segments.append(source[cursor:splice.start()])
+        splice_offsets.append(splice.start() - removed[-1])
+        removed.append(removed[-1] + splice.end() - splice.start())
+        cursor = splice.end()
+    segments.append(source[cursor:])
+
+    fragments = []
+    cursor = 0
+    for match in SOURCE_PATH.finditer(b''.join(segments)):
+        if not match[1]:
+            continue
+        start, end = match.end(1), match.start(2)
+        first = bisect_left(splice_offsets, start)
+        last = bisect_right(splice_offsets, end)
+        fragments.append(source[cursor:start + removed[first]])
+        fragments.append(quoted)
+        # Splices inside the filename still advance the compiler's physical line.
+        fragments.extend(splice[0] for splice in splices[first:last])
+        cursor = end + removed[last]
+    fragments.append(source[cursor:])
+    return b''.join(fragments)
 
 
 def staged_options(options, work, legacy_listing, preserve_output_mode):
@@ -63,16 +102,16 @@ def staged_options(options, work, legacy_listing, preserve_output_mode):
     return options[:128] + assembly + b'\0' + listing + b'\0' + rest
 
 
-def run_case(compiler, case_directory, work, source_path, normalize_paths=False,
+def run_case(compiler, case_directory, work, remap_source, normalize_paths=False,
              legacy_listing=False, preserve_output_mode=True):
     work.mkdir()
     try:
         input_file = work / 'input.i'
         option_file = work / 'options.bin'
         source = (case_directory / 'input.i').read_bytes()
-        if source_path is not None:
+        if remap_source is not None:
             quoted = win_path(input_file).replace('\\', '\\\\').replace('"', '\\"').encode()
-            source = source_path.sub(lambda match: match[1] + quoted + match[2] if match[1] else match[0], source)
+            source = remap_source(source, quoted)
         input_file.write_bytes(source)
 
         options = (case_directory / 'options.bin').read_bytes()
@@ -121,7 +160,8 @@ def main():
         normalization = manifest.get('normalization')
         if normalization is None and not args.work_root:
             parser.error('raw reference digests require --work-root with the original staging path')
-        if normalization not in (None, LEGACY_NORMALIZATION, LISTING_NORMALIZATION, V3_NORMALIZATION, NORMALIZATION):
+        if normalization not in (None, LEGACY_NORMALIZATION, LISTING_NORMALIZATION,
+                                  V3_NORMALIZATION, V4_NORMALIZATION, NORMALIZATION):
             parser.error(f'unsupported reference normalization: {normalization!r}')
         remap = manifest.get('remap_source_paths', False)
         if args.remap_source_paths and not remap:
@@ -131,11 +171,16 @@ def main():
         if omitted := manifest['runs'].keys() - set(cases):
             parser.error(f'corpus lacks reference cases: {", ".join(sorted(omitted))}')
 
-    source_path = None
-    preserve_output_mode = not manifest or normalization == NORMALIZATION
+    remap_source = None
+    preserve_output_mode = not manifest or normalization in (V4_NORMALIZATION, NORMALIZATION)
     if remap:
-        source_path = (SOURCE_PATH if preserve_output_mode else
-                       V3_SOURCE_PATH if normalization == V3_NORMALIZATION else LEGACY_SOURCE_PATH)
+        if not manifest or normalization == NORMALIZATION:
+            remap_source = remap_logical_paths
+        else:
+            pattern = {V4_NORMALIZATION: SOURCE_PATH, V3_NORMALIZATION: V3_SOURCE_PATH}.get(
+                normalization, LEGACY_SOURCE_PATH
+            )
+            remap_source = partial(remap_physical_paths, pattern)
     legacy_listing = bool(manifest) and normalization in (None, LEGACY_NORMALIZATION)
     results = {}
     if args.work_root:
@@ -148,14 +193,14 @@ def main():
             if work.exists() or work.is_symlink():
                 parser.error(f'case staging directory already exists: {work}')
             try:
-                candidate = run_case(compiler, fixture, work, source_path, normalization is not None,
+                candidate = run_case(compiler, fixture, work, remap_source, normalization is not None,
                                      legacy_listing, preserve_output_mode)
             except ValueError as error:
                 parser.error(f'{case}: {error}')
             if args.record:
                 results[case] = candidate
                 continue
-            baseline = run_case(reference, fixture, work, source_path) if reference else manifest['runs'][case]
+            baseline = run_case(reference, fixture, work, remap_source) if reference else manifest['runs'][case]
             differences = [key for key, value in candidate.items() if value != baseline[key]]
             results[case] = {'differences': differences, 'compiler': candidate}
             if differences:

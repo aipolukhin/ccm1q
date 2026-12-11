@@ -57,6 +57,19 @@ int test_main(int argc, const char **argv, const char **envp)
        || !inv_lines_same_code("\tSUBQ.L\t#--1,D7\n", "\tSUBQ.L\t#1,D7\n")
        || !inv_lines_same_code("\tMOVE.L\t4*-1(A1,D7.L*4),D7\n", "\tMOVE.L\t-4(A1,D7.L*4),D7\n") )
     return 22;
+  static const struct { const char *edited, *original; } displacements[] = {
+    {"0xFFFFFFF4", "0xFFFFFFF0"}, {"0xFFFFFFF4(A5)", "0xFFFFFFF0(A5)"},
+    {"0x7FFFFFF4(A5)", "0x7FFFFFF0(A5)"}, {"4", "0"}, {"_x+4", "_x"}, {"2(A5)", "-2(A5)"},
+    {"4(A5)", "(A5)"}, {"4(A5,D7.L*2)", "0(A5,D7.L*2)"},
+  };
+  for ( unsigned int i = 0; i < sizeof(displacements) / sizeof(displacements[0]); ++i )
+  {
+    char edited[INV_LINE];
+    strcpy(edited, displacements[i].edited);
+    int width = inv_lines_undo_displacement(4, edited, (int)strlen(edited));
+    if ( width != (int)strlen(displacements[i].original) || strcmp(edited, displacements[i].original) )
+      return 23;
+  }
 
   const InvGenLiteral literals[] = {{0x1000, {1, 0}}, {0x2000, {2, 0}}};
   const char repeated_label[] = "\tMOVE.L\t_17,_17\n";

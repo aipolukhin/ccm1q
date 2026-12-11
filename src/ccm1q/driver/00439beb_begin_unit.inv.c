@@ -2,7 +2,8 @@
    included unit (include_mode): include_unit_flag set, the unit symbol (class 110) of the
    source's base name (path_basename, ccm_create_internal_symbol into unit_symbol), the value
    note_source_directory's; else the debug mode (opt_32: 1 with opt_34, else 2; none 0),
-   output_base_name the source, its base name's symbol (class 112) given the mode (+4), its
+   output_base_name the input path (or source when no driver pass is active), the source's
+   base name's symbol (class 112) given the mode (+4), its
    directory noted, the output opened (open_assembly_output), then reset_name_list,
    init_mode_stack, clear_float_constants, init_unit_modes, reset_internal_labels,
    init_frame_register_nodes, set_mode (current_section 8), the section names copied from
@@ -18,6 +19,7 @@ extern char include_unit_flag_unit __asm__("DAT_004bdb02");
 extern char opt_32_unit __asm__("DAT_004be672");
 extern char opt_34_unit __asm__("DAT_004be674");
 extern char output_base_name_unit[] __asm__("DAT_004bd700");
+extern const char *translation_unit_input_name;
 extern char *section_names_unit[] __asm__("DAT_004be5e0");
 extern char *section_name_copies_unit[] __asm__("DAT_004be610");
 extern int current_section_unit __asm__("DAT_004bd604");
@@ -49,7 +51,9 @@ int inv_begin_unit_member(const char *source, int include_mode, int value, const
     ++k;
     return step_is(calls, count, k, 0x47b315, (unsigned int)source) && k + 1 == count && value == (int)calls[k].value;
   }
-  if ( !symbol || *(const int *)(symbol + 4) != debug_mode || strcmp(output_base_name_unit, source) || !step_is(calls, count, ++k, 0x47b315, (unsigned int)source) )
+  const char *output_source = translation_unit_input_name ? translation_unit_input_name : source;
+  if ( !symbol || *(const int *)(symbol + 4) != debug_mode || strcmp(output_base_name_unit, output_source)
+       || !step_is(calls, count, ++k, 0x47b315, (unsigned int)source) )
     return 0;
   if ( ++k >= count || calls[k].kind != INV_DRIVER_OPEN_OUTPUT )
     return 0;

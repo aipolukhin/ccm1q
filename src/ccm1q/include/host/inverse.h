@@ -2660,7 +2660,7 @@ int inv_open_assembly_output_member(const char *text, int value, const InvDriver
 /* batch 169 */
 int inv_begin_unit_member(const char *source, int include_mode, int value, const InvDriverCall *calls, int count);
 /* batch 170 */
-typedef struct { unsigned int include_stack, unit_symbol; char labels_used; int depth; char known, source_name, listing_open; unsigned int entry[3]; } InvSrcfileState;   /* (the include stack, its top entry's words before) */
+typedef struct { unsigned int include_stack, unit_symbol; char labels_used; int depth; char known, source_name, listing_open; unsigned int entry[3]; int final_output; } InvSrcfileState;   /* (the include stack, its top entry's words before) */
 int inv_pragma_srcfile_member(int value, const InvDriverCall *calls, int count, const InvSrcfileState *before, const InvSrcfileState *after);
 /* batch 171 */
 int inv_add_statement_expression_member(const void *tree, unsigned int current_before, unsigned int value, const InvDriverCall *calls, int count);

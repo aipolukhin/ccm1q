@@ -113,20 +113,21 @@ void inv_lines_register_placeholders(char *line)
    (inv_ccm_edit_displacement), else as the assembler evaluated it (the adapter's text, the original compiler trace as68000
    folds a displacement's terms into one number, "_x+8+4" assembled "_x+0xC", "0x10+4(A5)" "0x14(A5)",
    "%-_998-8+4(A7)" "%-_998-4(A7)"): the first token's trailing number less the displacement, spelled as the compiler
-   prints it (format_number 0048f510; none for 0: "_x", "(A5)").  An indexed mode's text "<d>(An,Xn...)" carries its
+   prints it (format_number 0048f510; an absolute 0 stays explicit, a zero suffix or simple register displacement
+   can be omitted: "_x", "(A5)").  An indexed mode's text "<d>(An,Xn...)" carries its
    displacement, 0 too (the operand rules' templates "{0}({$l},)", "{$l:1}(,{$l:2.L*8})"), so the edit's "+4" goes after
    it and is folded: no "(An,Xn...)" preimage, the number less the displacement kept, "0(A5,D7.L*8)" (traced:
    the original compiler trace analysis/phase12/traces/indexed-halves-v1.txt: `MOVE.L 0+4(A5,D7.L*8),-(A7)`).
-   The new length, or -1.  O(text) */
+   Numeric addresses use the target's full 32-bit word. The new length, or -1. O(text) time, O(1) space. */
 extern char *__cdecl format_number_lines(char *out, unsigned int number, int is_signed) __asm__("FUN_0048f510");
 int inv_lines_undo_displacement(int displacement, char *fragment, int length)
 {
   char copy[INV_LINE], number_text[32];
-  const char *paren, *from, *to, *k, *number = 0;
+  const char *paren, *from, *to, *number, *digits;
   char *end;
-  long v = 0, value;
+  unsigned int original, value;
   int prefix, indexed;
-  if ( length >= INV_LINE )
+  if ( length < 0 || length >= INV_LINE )
     return -1;
   memcpy(copy, fragment, (unsigned int)length), copy[length] = 0;
   paren = strchr(copy, '(');
@@ -138,28 +139,35 @@ int inv_lines_undo_displacement(int displacement, char *fragment, int length)
     from = copy + 1, to = from + strcspn(from, ",)");
   else
     to = paren ? paren : copy + strlen(copy);
-  {
-    /* (the token's trailing number: after its last sign (memrchr), else the whole token; strtol up to the token's end) */
-    const char *plus = memrchr(from, '+', (unsigned int)(to - from)), *minus = memrchr(from, '-', (unsigned int)(to - from));
-    const char *sign = !plus ? minus : !minus ? plus : plus > minus ? plus : minus;
-    k = sign ? sign : from;
-    v = strtol(k, &end, 0);
-    if ( end == to && end != k && (sign || (*k >= '0' && *k <= '9')) )
-      number = k;
-  }
-  if ( !number )
-    return -1;   /* (no number there: no folded displacement) */
-  value = v - displacement;
-  if ( !value && !indexed )
-    number_text[0] = 0;
+  /* The first token ends in a signed offset, or consists entirely of an address. */
+  const char *plus = memrchr(from, '+', (unsigned int)(to - from)), *minus = memrchr(from, '-', (unsigned int)(to - from));
+  const char *sign = !plus ? minus : !minus ? plus : plus > minus ? plus : minus;
+  number = sign ? sign : from;
+  digits = sign ? sign + 1 : from;
+  if ( digits == to || *digits < '0' || *digits > '9' )
+    return -1;
+  unsigned long long parsed = strtoull(digits, &end, 0);
+  if ( end != to || parsed > 0xffffffffu )
+    return -1;
+  original = (unsigned int)parsed;
+  if ( sign && *sign == '-' )
+    original = 0u - original;
+  value = original - (unsigned int)displacement;
+
+  int absolute = !paren && number == from;
+  const char *replacement = number_text;
+  if ( !value && !indexed && !absolute )
+    number_text[0] = '\0';
   else
   {
-    format_number_lines(number_text + 1, (unsigned int)(value < 0 ? -value : value), 0);
-    number_text[0] = value < 0 ? '-' : number > from ? '+' : 0;
+    int signed_spelling = sign || (!absolute && original < 0x80000000u);
+    int negative = signed_spelling && (value & 0x80000000u);
+    format_number_lines(number_text + 1, negative ? 0u - value : value, 0);
+    number_text[0] = negative ? '-' : number > from ? '+' : 0;
     if ( !number_text[0] )
-      memmove(number_text, number_text + 1, strlen(number_text + 1) + 1);
+      replacement = number_text + 1;
   }
-  return snprintf(fragment, INV_LINE, "%.*s%s%s", (int)(number - copy), copy, number_text, to);
+  return snprintf(fragment, INV_LINE, "%.*s%s%s", (int)(number - copy), copy, replacement, to);
 }
 
 /* A line emit_branch 0041fdbc printed (its label's spelling aside: the label's number is not in the bytes, so the

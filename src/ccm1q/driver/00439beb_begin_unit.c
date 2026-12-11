@@ -10,6 +10,7 @@ extern char opt_34 __asm__("DAT_004be674");
 extern char opt_32 __asm__("DAT_004be672");
 extern char *__cdecl lib_strcpy(char *Destination, const char *Source) __asm__("FUN_00496ee0");
 extern char output_base_name __asm__("DAT_004bd700");
+extern const char *translation_unit_input_name;
 extern int open_assembly_output() __asm__("FUN_00417bc0");
 extern int reset_name_list(void) __asm__("FUN_004547c1");
 extern int init_mode_stack(void) __asm__("FUN_004548ae");
@@ -58,7 +59,7 @@ int __cdecl begin_unit(char *source, int include_mode)
       else
         debug_mode = 2;
     }
-    lib_strcpy(&output_base_name, source);
+    lib_strcpy(&output_base_name, translation_unit_input_name ? translation_unit_input_name : source);
     base_name = (char *)path_basename(source);
     *(_DWORD *)(*ccm_create_internal_symbol(&source_symbol, base_name, 112, 0) + 4) = debug_mode;
     note_source_directory(source);
