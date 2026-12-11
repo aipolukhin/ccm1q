@@ -213,6 +213,19 @@ int inv_lines_statement_flow(char (*lines)[INV_LINE], const int *first, int stat
   return statements;
 }
 
+/* Return the width of one quoted token, including delimiters. O(token length) time, O(1) space. */
+static size_t quoted_width(const char *text)
+{
+  const char *end = text + 1;
+  while ( *end && *end != *text )
+  {
+    if ( *end == '\\' && end[1] )
+      ++end;
+    ++end;
+  }
+  return (size_t)(end - text) + (*end != 0);
+}
+
 /* a line as the assembler evaluates it, for comparing the compiler's text with the adapter's (the original compiler trace
    SDS debug records's code printed as the stream prints it): as68000 folds a displacement's or an address's numeric terms into
    one number ("_x+8+4" is "_x+0xC", "0x10+4(A5)" "0x14(A5)", "%-_998-8+4(A7)" "%-_998-4(A7)", a zero sum after a symbol
@@ -233,6 +246,18 @@ static int assembled_text(const char *line, char *out, int size)
   while ( line[i] && n < size - 24 )
   {
     char c = line[i];
+    if ( c == '"' || c == '\'' )
+    {
+      /* Quoted operands emitted by toobj (0047bd6f) are literal bytes. */
+      size_t width = quoted_width(line + i);
+      if ( width >= (size_t)(size - n) )
+        return -1;
+      memcpy(out + n, line + i, width);
+      i += (int)width;
+      n += (int)width;
+      immediate = 0;
+      continue;
+    }
     int term_start = (c >= '0' && c <= '9' && (!i || !word_character(line[i - 1])))
                      || ((c == '+' || c == '-') && line[i + 1] >= '0' && line[i + 1] <= '9');
     if ( term_start )
@@ -273,7 +298,7 @@ static int assembled_text(const char *line, char *out, int size)
     out[n++] = line[i++];
   }
   out[n] = 0;
-  return n;
+  return line[i] ? -1 : n;
 }
 /* two lines the same code as the assembler evaluates them (assembled_text); a literal's internal label (`_<digits>`,
    put_internal_label_line of the constant's label: its address the link's) where the other has a number is that
@@ -285,9 +310,21 @@ int inv_lines_same_code(const char *a, const char *b)
   const char *p, *q;
   if ( !strcmp(a, b) )
     return 1;
-  assembled_text(a, x, (int)sizeof(x)), assembled_text(b, y, (int)sizeof(y));
+  if ( assembled_text(a, x, (int)sizeof(x)) < 0 || assembled_text(b, y, (int)sizeof(y)) < 0 )
+    return 0;
   for ( p = x, q = y; *p && *q; )
   {
+    if ( *p == '"' || *p == '\'' || *q == '"' || *q == '\'' )
+    {
+      if ( *p != *q )
+        return 0;
+      size_t width = quoted_width(p);
+      if ( quoted_width(q) != width || memcmp(p, q, width) )
+        return 0;
+      p += width;
+      q += width;
+      continue;
+    }
     const char *label = *p == '_' && p[1] >= '0' && p[1] <= '9' ? p : *q == '_' && q[1] >= '0' && q[1] <= '9' ? q : 0;
     const char *number = label == p ? q : p;
     unsigned int words[2];

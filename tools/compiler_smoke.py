@@ -1,53 +1,134 @@
-"""Exercise C and C++ at the native compiler entry point."""
+"""Check the compiler entry point against the published C and C++ fixtures."""
 
+import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
-import sys
 from tempfile import TemporaryDirectory
 
 
 AUDIT = Path(__file__).resolve().parent / 'audit'
-CASES = (
-    ('c01_prototype_and_old_style', 0, 0, None),
-    ('cxx01_lifetime_and_copy', 1, 0, None),
-    ('cxx02_overload_defaults_and_reference', 1, 0, None),
-    ('cxx09_class_template', 1, 1, b'template declarations not processed yet'),
-    ('cxx20_member_pointer_widths', 1, 0, None),
-)
+GOLDEN = AUDIT / 'data/dialect-results.json'
+OPTIONS = (AUDIT / 'data/options/standard.bin').read_bytes()
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
 
 
 def win_path(path):
     return 'Z:' + str(path.resolve()).replace('/', '\\')
 
 
+def compiler_env():
+    env = {key: value for key, value in os.environ.items() if not key.startswith('CCM1Q_')}
+    return dict(env, LC_ALL='C', TZ='UTC')
+
+
+def normalized(data, work):
+    """Canonicalize only the temporary working-directory prefix in emitted paths."""
+    windows = win_path(work)
+    for path in (windows.replace('\\', '\\\\'), windows, str(work.resolve())):
+        data = data.replace(path.encode(), b'CCM1Q_CASE_DIRECTORY')
+    return data
+
+
+def options_for(dialect, int_size):
+    header = bytearray(OPTIONS[:128])
+    header[0x50] = dialect
+    header[0x44] = int_size
+    _, rest = OPTIONS[128:].split(b'\0', 1)
+    return bytes(header) + b'compiler.s\0' + rest
+
+
+def compile_case(compiler, work, options, source, env):
+    work.mkdir()
+    (work / 'options.bin').write_bytes(options)
+    (work / 'input.i').write_bytes(source)
+    result = subprocess.run(
+        [compiler, 'options.bin', 'input.i'], cwd=work, env=env, capture_output=True, timeout=30
+    )
+    files = {path.name: sha(normalized(path.read_bytes(), work)) for path in work.iterdir()
+             if path.is_file() and path.name not in ('options.bin', 'input.i')}
+    return {'exit': result.returncode, 'stdout': sha(normalized(result.stdout, work)),
+            'stderr': sha(normalized(result.stderr, work)), 'files': files}
+
+
+def dialect_results(compiler, work):
+    env = dict(compiler_env(), CCM1Q_TRACE_PATH=os.devnull)
+    rows = {}
+    for fixture in sorted((AUDIT / 'dialects').glob('*.i')):
+        dialect = int(fixture.name.startswith('cxx'))
+        for int_size in ((4,) if dialect else (2, 4)):
+            case = f'{fixture.stem}-{int_size * 8}'
+            source = fixture.read_bytes()
+            rows[case] = {
+                'input_sha256': sha(source),
+                **compile_case(compiler, work / case, options_for(dialect, int_size), source, env),
+            }
+    return rows
+
+
+def driver_regressions(compiler):
+    source = b'int increment(int value) { return value + 1; }\n'
+    options = options_for(0, 4)
+    env = compiler_env()
+    truncated = (
+        options[:128],
+        options[:128] + b'compiler.s',
+        options[:-1],
+        options[:-2],
+    )
+    with TemporaryDirectory(prefix='ccm1q-driver-') as name:
+        work = Path(name)
+        (work / 'input.i').write_bytes(source)
+        trace = work / 'ccm1q-trace.jsonl'
+        sentinel = b'existing trace file\n'
+        trace.write_bytes(sentinel)
+        for option_data, trace_env in [
+            (options, env),
+            (options, dict(env, CCM1Q_TRACE_PATH='')),
+            (options, dict(env, CCM1Q_TRACE_PATH='requested.jsonl')),
+        ]:
+            (work / 'options.bin').write_bytes(option_data)
+            call = subprocess.run([compiler, 'options.bin', 'input.i'], cwd=work, env=trace_env,
+                                  capture_output=True, timeout=30)
+            if call.returncode or trace.read_bytes() != sentinel:
+                raise SystemExit('Compilation failed or overwrote the default trace file')
+        if not (work / 'requested.jsonl').stat().st_size:
+            raise SystemExit('The explicitly requested trace is empty')
+        for index, option_data in enumerate(truncated):
+            case = work / f'truncated-{index}'
+            case.mkdir()
+            (case / 'input.i').write_bytes(source)
+            (case / 'options.bin').write_bytes(option_data)
+            call = subprocess.run([compiler, 'options.bin', 'input.i'], cwd=case, env=env,
+                                  capture_output=True, timeout=30)
+            if call.returncode != 1 or b'bad options file' not in (call.stdout + call.stderr).lower():
+                raise SystemExit(f'Truncated options case {index}: {call.returncode} {call.stderr!r}')
+            if (case / 'compiler.s').exists():
+                raise SystemExit(f'Truncated options case {index} emitted assembly')
+
+
 def main():
-    compiler = Path(sys.argv[1]).resolve(strict=True)
-    raw = (AUDIT/'data/options/standard.bin').read_bytes()
-    _, suffix = raw[128:].split(b'\0', 1)
-    results = []
-    with TemporaryDirectory(prefix='ccm1q-smoke-') as tmp:
-        work = Path(tmp)
-        for name, dialect, expected, diagnostic in CASES:
-            source = work / (name + '.i')
-            source.write_bytes((AUDIT/'dialects'/source.name).read_bytes())
-            assembly = work / (name + '.s')
-            options = bytearray(raw[:128])
-            options[0x50] = dialect  # Dialect option read by 00418bbb.
-            option_file = work/'options.bin'
-            option_file.write_bytes(options + win_path(assembly).encode() + b'\0' + suffix)
-            env = dict(os.environ, LC_ALL='C', TZ='UTC', CCM1Q_TRACE_PATH=os.devnull)
-            result = subprocess.run([compiler, win_path(option_file), win_path(source)],
-                                    cwd=work, env=env, capture_output=True, timeout=30)
-            size = assembly.stat().st_size if assembly.is_file() else 0
-            output = result.stdout + result.stderr
-            diagnostic_matches = diagnostic is None or diagnostic in output
-            if result.returncode != expected or bool(size) != (expected == 0) or not diagnostic_matches:
-                sys.stderr.buffer.write(output)
-                raise SystemExit(f'{name} exited with {result.returncode} and emitted {size} bytes')
-            results.append({'case':name, 'exit':result.returncode, 'assembly_emitted':bool(size)})
-    print(json.dumps(results, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('compiler', type=Path)
+    parser.add_argument('--record', action='store_true', help='record a trusted reference compiler')
+    args = parser.parse_args()
+    compiler = args.compiler.resolve(strict=True)
+    with TemporaryDirectory(prefix='ccm1q-smoke-') as name:
+        actual = dialect_results(compiler, Path(name))
+    if args.record:
+        GOLDEN.write_text(json.dumps(actual, indent=2, sort_keys=True) + '\n')
+        return
+    expected = json.loads(GOLDEN.read_text())
+    bad = [name for name in sorted(expected.keys() | actual.keys()) if expected.get(name) != actual.get(name)]
+    if bad:
+        raise SystemExit('Dialect result differs: ' + ', '.join(bad))
+    driver_regressions(compiler)
+    print(f'{len(actual)} dialect results reproduced and driver regressions passed')
 
 
 if __name__ == '__main__':

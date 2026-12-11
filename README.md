@@ -42,11 +42,10 @@ make test
 ```
 
 `check` audits source pairs and prototypes against the IDA evidence.
-`smoke` exercises C prototypes and old-style definitions, C++ object
-lifetime and copying, overloads, default arguments, references, and
-pointers to members. The class template example exercises an expected
-failure. `test` links the inverse functions and runs a round trip through
-the compiler. [Smoke inputs](tools/audit/dialects) ·
+`smoke` compares 45 C and C++ runs with published reference digests and
+checks the options reader and trace defaults. `test` builds and runs the
+inverse test suite with fixtures from the repository.
+[Test commands and corpus replay](docs/testing.md) ·
 [Recovery notes](src/ccm1q/recovery/README.md).
 
 ## Source layout

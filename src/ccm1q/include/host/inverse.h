@@ -3265,6 +3265,7 @@ const InvGenString *inv_gen_string_at(unsigned int address);
 /* the image's string area (the core's STRINGAREA row, the image's bytes from base): a literal starting at an address
    there (after a terminating zero, or the linker's 0x4E fill of an odd part at an even address), as an initializer's
    pointer names it; 0 none */
+/* Registers borrowed image bytes and invalidates string views from the previous registration. */
 void inv_gen_strings_image(const unsigned char *bytes, unsigned int base, unsigned int size, unsigned int lo, unsigned int hi);
 const InvGenString *inv_gen_string_in_image(unsigned int address);
 /* parse_postfix_expression 0043e553's string literal for an image's literal: its label symbol and its char array type

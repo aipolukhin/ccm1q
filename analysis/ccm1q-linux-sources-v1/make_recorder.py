@@ -34,7 +34,8 @@ import ccm1q_inventory as sources
 
 INDEX=sources.layout()
 FORWARDS=sources.forward_sources(INDEX)
-MAP=Path(os.environ.get('CCM1Q_LINK_MAP', ROOT/'.work/gate531/build/ccm1q-named.map'))
+BUILD=Path(os.environ.get('CCM1Q_BUILD_DIR', ROOT/'.work/ccm1q-named-build'))
+MAP=Path(os.environ.get('CCM1Q_LINK_MAP', BUILD/'ccm1q-named.map'))
 HEADERS=sources.PROJECT/INDEX['headers']
 # asm_output, final_output, the active stream, the runtime's stdin/stdout/stderr
 EXCLUDED={0x4a26c0,0x4a26bc,0x4a26b8,0x4b6080,0x4b60a0,0x4b60c0}

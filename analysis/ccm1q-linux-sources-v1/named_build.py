@@ -1,8 +1,9 @@
 """Build ccm1q as an i386 ELF executable."""
-import argparse,json,re,shutil,subprocess,sys
+import argparse,hashlib,json,re,shutil,subprocess,sys
 from concurrent.futures import ThreadPoolExecutor
 from functools import cache
 from pathlib import Path
+from tempfile import TemporaryDirectory
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 sys.path[:0]=[str(HERE),str(ROOT/'scripts/ccm1q_ship'),str(ROOT/'tools')]
 import ccm1q_inventory as sources
@@ -330,7 +331,7 @@ def link(out,built,binary,extra=(),traps=None,runtime=None):
     search_path=['-rpath',lib,'-rpath-link',lib] if toolchain.KIT else []
     trace=support_object(out,'trace',TRACE_SOURCE)
     aliases=[arg for arg in link_list('link-symbols.txt') if not arg.startswith(legacy_console_slot)]
-    linked=[toolchain.binary('ld'),'-m','elf_i386','--dynamic-linker',files['ld-linux.so.2'],
+    linked=[toolchain.binary('ld'),'-m','elf_i386','--error-rwx-segments','--dynamic-linker',files['ld-linux.so.2'],
             *search_path,'-o',binary,files['crt1.o'],files['crti.o'],files['crtbegin.o'],
             *(built[a] for a in link_list('link-order.txt')),data_objects['data.o'],data_objects['rdata.o'],
             runtime,trace,traps,jump,*(built[a] for a in restored(built)),*extra,
@@ -421,7 +422,19 @@ def main():
     if args.jobs < 1:
         parser.error('jobs must be positive')
     binary, count = build(args.out.resolve(), args.jobs)
-    report = {'binary': str(binary), 'objects': count}
+    with binary.open('rb') as artifact:
+        digest = hashlib.file_digest(artifact, 'sha256').hexdigest()
+    report = {'binary': str(binary), 'objects': count, 'elf_sha256': digest}
+    if toolchain.KIT is not None:
+        strip = [str(toolchain.binary('objcopy')), '--strip-debug', str(binary), 'ccm1q-stripped']
+        with TemporaryDirectory(prefix='ccm1q-elf-') as name:
+            subprocess.run(strip, cwd=name, check=True, env=toolchain.compile_environment())
+            with (Path(name) / strip[-1]).open('rb') as artifact:
+                report['pinned'] = {
+                    'host_kit': str(toolchain.KIT),
+                    'strip_command': strip,
+                    'stripped_elf_sha256': hashlib.file_digest(artifact, 'sha256').hexdigest(),
+                }
     (args.out / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report, indent=2))
 

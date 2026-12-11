@@ -1,5 +1,5 @@
 /* Inverse of read_options_file (00418554), from its code: the options file is opened
-   (ccm1q_open_output with its mode), its size taken (stream_size: below 0x80 the "bad options
+   (ccm1q_open_output with its mode), its size taken (stream_size: below 0x84 the "bad options
    file" fatal message, a trap stub: -1), the rest allocated (malloc_or_fatal), the 0x80-byte
    options block and the rest read (read_fully twice), the stream closed (close_stream_slot);
    a block without the magic word is the fatal message (-1).  The rest is walked by
@@ -55,7 +55,7 @@ int inv_read_options_file_member(const char *file_name, short value, const InvDr
   if ( count < 6 || calls[0].kind != INV_DRIVER_OPEN_FILE || calls[0].a != (unsigned int)file_name || calls[1].kind != INV_DRIVER_STREAM_SIZE
        || calls[1].a != calls[0].value )
     return 0;
-  if ( calls[1].value == 0xffffffffu || calls[1].value < 0x80 )
+  if ( calls[1].value == 0xffffffffu || calls[1].value < 0x84 )
     return -1;
   rest_size = calls[1].value - 0x80;
   if ( calls[2].kind != INV_DRIVER_ALLOCATE || calls[2].a != rest_size || calls[3].kind != INV_DRIVER_READ_FULLY || calls[3].a != (unsigned int)options_block_read

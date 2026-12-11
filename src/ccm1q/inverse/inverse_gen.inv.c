@@ -697,8 +697,14 @@ const InvGenString *inv_gen_string_at(unsigned int address)
 static const unsigned char *gen_image;
 static unsigned int gen_image_base, gen_image_size, gen_area_lo, gen_area_hi;
 static void *gen_image_strings;
+/* Registration invalidates all borrowed string views. O(cached strings) time, O(tree height) stack. */
 void inv_gen_strings_image(const unsigned char *bytes, unsigned int base, unsigned int size, unsigned int lo, unsigned int hi)
 {
+  if ( gen_image_strings )
+  {
+    tdestroy(gen_image_strings, free);
+    gen_image_strings = 0;
+  }
   gen_image = bytes, gen_image_base = base, gen_image_size = size, gen_area_lo = lo, gen_area_hi = hi;
 }
 /* a literal of the image's string area at an address (inv_gen_strings_image's): made once per address (a tsearch
@@ -721,7 +727,11 @@ const InvGenString *inv_gen_string_in_image(unsigned int address)
   if ( end >= gen_image_size || !(made = calloc(1, sizeof(InvGenString))) )
     return 0;
   made->address = address, made->length = (int)(end - at), made->bytes = gen_image + at;
-  tsearch(made, &gen_image_strings, by_string_address);
+  if ( !tsearch(made, &gen_image_strings, by_string_address) )
+  {
+    free(made);
+    return 0;
+  }
   return made;
 }
 

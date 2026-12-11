@@ -11,3 +11,7 @@ records. The annotated IDA database contains disassembly, annotations,
 and mapped sections from the original PE. The host build uses the recovered
 C and its type compatibility headers from the source tree.
 [IDA database and provenance](src/ccm1q/recovery/README.md).
+
+## Licensing
+
+Project-wide licensing terms are pending.

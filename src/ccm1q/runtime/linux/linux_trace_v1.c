@@ -527,8 +527,7 @@ void ccm_trace_action(const char *event, const char *function, int line,
 static int output_fd(void) {
     if (trace_fd == -2) {
         const char *path = getenv("CCM1Q_TRACE_PATH");
-        if (!path || !*path) path = "ccm1q-trace.jsonl";
-        trace_fd = open(path, O_CREAT | O_TRUNC | O_WRONLY, 0644);
+        trace_fd = path && *path ? open(path, O_CREAT | O_TRUNC | O_WRONLY, 0644) : -1;
     }
     return trace_fd;
 }

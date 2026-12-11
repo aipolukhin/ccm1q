@@ -34,7 +34,7 @@ _, options_after_output = raw[128:].split(b'\0', 1)
 Path('options.bin').write_bytes(header + b'input.s\0' + options_after_output)
 PY
 
-CCM1Q_TRACE_PATH=/dev/null "$compiler" options.bin input.i
+"$compiler" options.bin input.i
 sed -n '1,16p' input.s
 ```
 
@@ -42,6 +42,9 @@ The bundled profile selects CPU32, four-byte `int`, and eight-byte
 `double`. The assembly starts with `.OPTION` records that report the
 selected target and type sizes. The source in the example defines the
 external symbol `_increment` in `SECTION code`.
+
+Set `CCM1Q_TRACE_PATH` to an output path to record JSON Lines tracing.
+An unset or empty value disables the trace.
 
 For a preprocessed C++ input, set `header[0x50] = 1` when generating the
 options file. The option byte selects the dialect regardless of the input

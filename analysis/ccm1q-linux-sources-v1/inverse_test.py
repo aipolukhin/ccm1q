@@ -10,7 +10,8 @@ sets up the Win32 FILE emulation and calls the test with the real compiler linke
 usage: inverse_test.py TEST.c [ARGS...]     (exit status = the test's)
 """
 import concurrent.futures
-import json,os,shutil,subprocess,sys
+import os,subprocess,sys
+from collections import defaultdict
 from pathlib import Path
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
 sys.path[:0]=[str(HERE),str(ROOT/'tools')]
@@ -48,6 +49,17 @@ def compile_unit(source,obj,include,stamp):
         raise SystemExit('%s:\n%s'%(source,result.stderr[-3000:]))
     return obj
 
+def defined_symbols(nm, objects):
+    """Read each object's symbol definitions in a single binutils invocation."""
+    definitions = defaultdict(dict)
+    lines = subprocess.check_output([nm, '-A', '--defined-only', *objects], text=True)
+    for line in lines.splitlines():
+        filename, _, definition = line.rpartition(':')
+        fields = definition.split()
+        if len(fields) == 3:
+            definitions[Path(filename)][fields[2]] = fields[1]
+    return definitions
+
 def main():
     toolchain.verify_host()
     test=Path(sys.argv[1]).resolve();args=sys.argv[2:]
@@ -84,7 +96,12 @@ def main():
         result=subprocess.run(command,capture_output=True,text=True,env=toolchain.compile_environment())
         if result.returncode:raise SystemExit('%s:\n%s'%(address,result.stderr[-3000:]))
         built[address]=obj
-    units=[(test,work/(test.stem+'.o'))]+[(inverse,work/(inverse.name[:-6]+'.inv.o')) for inverse in sources.inverse_sources(INDEX)]
+    # Repository tests share the same headers and compiler flags.
+    inverse_objects = work
+    if test.parent == sources.PROJECT / INDEX['inverse_tests']:
+        inverse_objects = OUT / 'tests' / 'inverse-objects'
+        inverse_objects.mkdir(exist_ok=True)
+    units=[(test,work/(test.stem+'.o'))]+[(inverse,inverse_objects/(inverse.name[:-6]+'.inv.o')) for inverse in sources.inverse_sources(INDEX)]
     with concurrent.futures.ThreadPoolExecutor(6) as pool:
         extra=list(pool.map(lambda unit:compile_unit(unit[0],unit[1],include,stamp),units))
     # A test or an inverse may define a function the Linux link resolves to a trap
@@ -92,13 +109,11 @@ def main():
     # a copy of traps-asm.o, so the definition wins and can still call the trap.
     runtime=named_build.runtime_object(work)
     runtime_labels=[symbol(label) for label,_ in named_build.RUNTIME_BINDINGS]
-    traps=named_build.default_traps(OUT,built,runtime_labels)
+    traps=named_build.default_traps(work,built,runtime_labels)
     trap_symbols=set(l.split()[-1] for l in subprocess.run([nm,'--defined-only',str(traps)],capture_output=True,
                      text=True,check=True).stdout.splitlines() if l.split())
-    defined=set()
-    for obj in extra:
-        defined|=set(l.split()[-1] for l in subprocess.run([nm,'--defined-only',str(obj)],capture_output=True,
-                     text=True,check=True).stdout.splitlines() if l.split())
+    definitions = defined_symbols(nm, [*built.values(), *extra])
+    defined = {name for obj in extra for name in definitions[obj]}
     # A test may also wrap a compiler function (e.g. record codexp's calls): the
     # compiler object's definition is renamed to the symbol of <label>_real.  The label
     # is the function's own, also when it is not FUN_<address> (a FLIRT name such as
@@ -106,8 +121,7 @@ def main():
     def real(sym):
         return symbol(bytes.fromhex(sym[4:]).decode()+'_real') if sym.startswith('ccm_') else sym+'_real'
     def global_text(obj):
-        rows=[l.split() for l in subprocess.run([nm,'--defined-only',str(obj)],capture_output=True,text=True,check=True).stdout.splitlines()]
-        return {r[-1] for r in rows if len(r)>=3 and r[1]=='T'}
+        return {name for name, kind in definitions[obj].items() if kind == 'T'}
     test_text=set().union(*(global_text(obj) for obj in extra)) if extra else set()
     wrapped=[]
     for address,obj in list(built.items()):
@@ -130,12 +144,16 @@ def main():
         runtime=copy
     # Phase 8's traps (functions the restored C paths call only on their C++ branches) are
     # linked as named_build and the gate link them.
-    phase8=[named_build.extra_trap_object(OUT)]
-    binary=named_build.link(OUT,built,work/test.stem,extra+phase8,traps,runtime)
+    phase8=[named_build.extra_trap_object(work)]
+    binary=named_build.link(work,built,work/test.stem,extra+phase8,traps,runtime)
     if os.environ.get('INV_BUILD_ONLY') == '1':
         return
     env={k:v for k,v in os.environ.items() if not k.startswith('CCM1Q_')}
-    result=subprocess.run([str(binary)]+args,cwd=work,env=env)
+    timeout = int(os.environ.get('CCM1Q_INVERSE_TIMEOUT', '0')) or None
+    try:
+        result = subprocess.run([str(binary), *args], cwd=work, env=env, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise SystemExit(f'{test.name} timed out after {timeout} seconds')
     sys.exit(result.returncode)
 
 if __name__=='__main__':main()

@@ -21,7 +21,4 @@ smoke:
 	$(PYTHON) tools/compiler_smoke.py "$(BUILD_DIR)/ccm1q-named"
 
 test:
-	CCM1Q_BUILD_DIR="$(BUILD_DIR)" $(PYTHON) analysis/ccm1q-linux-sources-v1/inverse_test.py \
-		src/ccm1q/tests/inverse/test_subexpression_cost.c \
-		"$(CURDIR)/tools/audit/data/options/standard.bin" \
-		"$(CURDIR)/tools/audit/probes/s28_section_base_registers.i"
+	CCM1Q_BUILD_DIR="$(BUILD_DIR)" $(PYTHON) tools/test_inverse_suite.py

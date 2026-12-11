@@ -4,7 +4,7 @@ extern FILE *options_stream __asm__("DAT_004a26a8");
 extern FILE *__cdecl ccm1q_open_output(char *FileName, char *Mode) __asm__("FUN_00491400");
 extern char str_read_binary_mode[] __asm__("DAT_004b5628");
 extern int __cdecl stream_size(FILE *Stream) __asm__("FUN_00492510");
-extern int __cdecl report_fatal_error(char *Source) __asm__("FUN_004916b0");
+extern char __cdecl report_fatal_error(char *Source) __asm__("FUN_004916b0");
 extern char str_bad_options_file[] __asm__("s_bad_options_file_004a0000");
 extern void *__cdecl malloc_or_fatal(size_t Size) __asm__("FUN_004924d0");
 extern int __cdecl read_fully(char *Buffer, size_t ElementSize, size_t ElementCount, FILE *Stream) __asm__("FUN_00492450");
@@ -12,8 +12,9 @@ extern int options_block __asm__("DAT_004be640");
 extern int __cdecl close_stream_slot(int *) __asm__("FUN_00491390");
 extern int opt_7c_magic __asm__("DAT_004be6bc");
 extern int option_cursor __asm__("DAT_004a27a0");
+extern const char *ccm1q_options_end;
 extern int output_file_name __asm__("DAT_004a26c8");
-extern int next_option_string() __asm__("FUN_00418b60");
+extern int next_option_string(void) __asm__("FUN_00418b60");
 extern char *listing_file_name __asm__("DAT_004a26cc");
 extern char output_file_given __asm__("DAT_004a26b4");
 extern int __cdecl parse_target_spec(int, int) __asm__("FUN_00491c50");
@@ -54,18 +55,27 @@ __int16 __cdecl read_options_file(char *FileName)
 
   options_stream = ccm1q_open_output(FileName, str_read_binary_mode);
   file_size = stream_size(options_stream);
-  if ( file_size == -1 || file_size < 0x80 )
+  /* Three string terminators and the final record marker follow the header. */
+  if ( file_size == -1 || file_size < 0x80 + 4 )
+  {
     report_fatal_error(str_bad_options_file);
+    return 0;
+  }
   strings_size = file_size - 128;
   option_strings = (char *)malloc_or_fatal(strings_size);
   if ( !read_fully((char *)&options_block, 0x80u, 1u, options_stream)
     || !read_fully(option_strings, 1u, strings_size, options_stream) )
   {
     report_fatal_error(str_bad_options_file);
+    return 0;
   }
   close_stream_slot((int *)&options_stream);
   if ( opt_7c_magic != 322376978 )
+  {
     report_fatal_error(str_bad_options_file);
+    return 0;
+  }
+  ccm1q_options_end = option_strings + strings_size;
   option_cursor = (int)option_strings;
   output_file_name = next_option_string();
   listing_file_name = (char *)next_option_string();
@@ -75,7 +85,7 @@ __int16 __cdecl read_options_file(char *FileName)
     parse_target_spec(86, target_spec);
   else
     trgt_init(0, -1);
-  while ( *(_BYTE *)option_cursor )
+  while ( (const char *)option_cursor < ccm1q_options_end && *(_BYTE *)option_cursor )
   {
     letter_cursor = (_BYTE *)option_cursor++;
     switch ( *letter_cursor )
@@ -102,11 +112,14 @@ __int16 __cdecl read_options_file(char *FileName)
         break;
       default:
         report_fatal_error(str_bad_options_file);
-        break;
+        return 0;
     }
   }
-  if ( &option_strings[strings_size - 1] != (char *)option_cursor )
+  if ( ccm1q_options_end - 1 != (const char *)option_cursor )
+  {
     report_fatal_error(str_bad_options_file);
+    return 0;
+  }
   if ( opt_1e )
     set_word_4b59c4();
   keep_output_flag = opt_35;

@@ -78,3 +78,14 @@ Set `CCM1Q_HOST_KIT` to select a kit at another path.
 The build checks the kit against the repository pins. The ELF records the
 absolute kit path in its interpreter and library search path. Use the
 same absolute kit path when comparing complete ELF hashes.
+
+`report.json` in the build directory records the ELF SHA-256. A pinned
+build report also records the resolved kit path, the exact
+`objcopy --strip-debug` command, and the stripped ELF SHA-256. For an
+independent replay, place the verified kit at the recorded absolute path,
+build from the same commit, and compare the two digests.
+
+The `v0.1.0-rc.6` receipt used the v3 kit mounted at
+`/home/vpnops/.local/share/ccm1q/host-v2` and removed debug sections with
+`objcopy --strip-debug ccm1q-named ccm1q-stripped`. The mount path is
+part of that historical ELF digest.
