@@ -1,8 +1,8 @@
 """Phase 7: the C prototypes of the decompiled functions against the binary (measure only).
 
 python3 tools/audit/prototype_check.py [--facts tools/audit/data/prototype-facts.json.gz] [--strict]
-  -> tools/audit/out/prototype_check.json; --strict: exit 1 on a finding "proven" or "possible"
-     that tools/audit/data/prototype-accepted.json does not list (with its reason)
+  -> tools/audit/out/prototype_check.json; --strict: exit 1 for an unresolved source definition
+     or an unaccepted "proven" or "possible" finding
 
 The binary facts (tools/audit/ida_prototype_facts.py on the owned IDB copy, saved once: the
 binary does not change) give per function the definitions of eax reaching each ret by lane
@@ -38,7 +38,7 @@ import json
 import re
 from pathlib import Path
 
-from common import NAMED, ROOT, files, write
+from common import NAMED, ROOT, files, strip_comments, write
 
 FACTS = ROOT / 'tools/audit/data/prototype-facts.json.gz'
 ACCEPTED = ROOT / 'tools/audit/data/prototype-accepted.json'
@@ -92,42 +92,67 @@ def param_type(p):
     return p
 
 
-DEFINITION = re.compile(r'^(?P<ret>[^\n;{}#()]*?)\b(?P<name>(?!(?:if|while|for|switch|return|sizeof)\b)[A-Za-z_]\w*)\s*\((?P<params>[^;{}]*)\)\s*\{', re.M)
-PROTO = re.compile(r'^(?P<extern>extern\s+)?(?P<ret>[^()]*?)\b(?P<name>[A-Za-z_]\w*)\s*\((?P<params>.*)\)\s*__asm__\("(?P<label>FUN_[0-9a-f]{8})"\);\s*$')
+RETURN_TYPE = r'(?P<ret>[A-Za-z_][\w \t*]*?)'
+FUNCTION = r'\b(?P<name>[A-Za-z_]\w*)\s*\((?P<params>[^;{}]*?)\)'
+DECLARATORS = (
+    RETURN_TYPE + FUNCTION,
+    # install_poll_hook (0048e360) returns a function pointer.
+    RETURN_TYPE + r'\s*\((?P<result_pointer>[\w \t]*\*[\w \t]*?)'
+    + FUNCTION + r'\)\s*\((?P<result_params>[^;{}]*?)\)',
+)
+DEFINITIONS = [re.compile(r'^' + form + r'\s*\{', re.M) for form in DECLARATORS]
+PROTOTYPES = [re.compile(r'^[ \t]*(?P<extern>extern[ \t]+)?' + form
+                         + r'\s*__asm__\("(?P<label>[^"\\]+)"\);', re.M) for form in DECLARATORS]
+
+
+def signature(match, line):
+    ret = match['ret'].strip()
+    convention_text = ret
+    pointer = match.groupdict().get('result_pointer')
+    if pointer is not None:
+        result_convention, _, convention_text = pointer.partition('*')
+        ret = f"{ret} ({result_convention}*)({match['result_params']})"
+    conv = next((c for c in CONVENTIONS if re.search(r'\b%s\b' % c, convention_text)), '__cdecl')
+    params = split_params(match['params'])
+    return dict(name=match['name'], ret=ret, kind=kind_of(ret), convention=conv, params=params,
+                param_kinds=[kind_of(param_type(p)) if p != '...' else '...' for p in params], line=line.strip())
+
+
+def registered_sources(named):
+    if named is None:
+        return files()
+    return {row['address']: named / row['file'] for row in json.loads((named / 'files.json').read_text())['rows']}
 
 
 def prototypes(named=None, override=None):
     """own definitions: address -> prototype; declarations: caller address -> {callee: prototype}"""
     own, decls = {}, collections.defaultdict(dict)
-    registered = (files() if named is None else
-                  {row['address']: named / row['file'] for row in json.loads((named / 'files.json').read_text())['rows']})
     headers = NAMED if named is None else named
-    shared = {header.name: header.read_text().splitlines() for header in headers.glob('*.h')}
-    for address, registered_path in registered.items():
+    shared = {}
+    for header in headers.glob('*.h'):
+        clean = strip_comments(header.read_text(), keep_literals=True)
+        shared[header.name] = [m for pattern in PROTOTYPES for m in pattern.finditer(clean)]
+    for address, registered_path in registered_sources(named).items():
         path = (override or {}).get(address) or registered_path
         text = path.read_text(errors='replace')
-        header = DEFINITION.search(text)          # the definition's own header (the line before its body)
-        if header and address not in own:
-            ret = header.group('ret').strip()
-            conv = next((c for c in CONVENTIONS if re.search(r'\b%s\b' % c, ret)), '__cdecl')
-            proto = dict(ret=ret, kind=kind_of(ret), convention=conv, params=split_params(header.group('params')), line=header.group(0).strip())
-            proto['param_kinds'] = [kind_of(param_type(x)) if x != '...' else '...' for x in proto['params']]
-            own[address] = proto
-        header_names = re.findall(r'^\s*#\s*include\s+"([^"/]+)"', text, re.M)
-        declarations = text.splitlines() + [line for name in header_names for line in shared.get(name, [])]
-        for line in declarations:
-            m = PROTO.match(line)
-            if not m:
-                continue
-            addr = m.group('label')[4:]
-            ret = m.group('ret').strip()
-            conv = next((c for c in CONVENTIONS if re.search(r'\b%s\b' % c, ret)), '__cdecl')
-            proto = dict(ret=ret, kind=kind_of(ret), convention=conv, params=split_params(m.group('params')), line=line.strip())
-            proto['param_kinds'] = [kind_of(param_type(p)) if p != '...' else '...' for p in proto['params']]
-            if m.group('extern'):
-                decls[address][addr] = proto
-            elif addr == address and addr not in own:
-                own[addr] = proto
+        clean = strip_comments(text, keep_literals=True)
+        header_names = re.findall(r'^\s*#\s*include\s+"([^"/]+)"', clean, re.M)
+        declarations = [m for pattern in PROTOTYPES for m in pattern.finditer(clean)]
+        declarations.extend(m for name in header_names for m in shared.get(name, []))
+        bound_names = set()
+        for m in declarations:
+            label = m['label']
+            if label == f'FUN_{address}' or label.endswith(f'__at_{address}'):
+                bound_names.add(m['name'])
+            if m['extern'] and re.fullmatch(r'FUN_[0-9a-f]{8}', label):
+                decls[address][label[4:]] = signature(m, m[0])
+        # A registered source without an address-bearing alias still has a registered C name.
+        targets = bound_names or {registered_path.stem.split('_', 1)[-1]}
+        clean = strip_comments(text)
+        definitions = [m for pattern in DEFINITIONS for m in pattern.finditer(clean) if m['name'] in targets]
+        if len(definitions) == 1:
+            definition = definitions[0]
+            own[address] = signature(definition, definition[0])
     return own, decls
 
 
@@ -204,7 +229,9 @@ def main():
     else:
         override = None
     facts = json.loads((gzip.open if args.facts.endswith('.gz') else open)(args.facts, 'rt').read())['functions']
-    own, decls = prototypes(Path(args.named) if args.named else None, override)
+    named = Path(args.named) if args.named else None
+    own, decls = prototypes(named, override)
+    missing_definitions = sorted(registered_sources(named).keys() - own.keys())
     callers = collections.defaultdict(list)          # callee -> [(caller, call fact)]
     for caller, f in facts.items():
         for call in f.get('calls', []):
@@ -414,17 +441,22 @@ def main():
     flirt = {a for a, f in facts.items() if f.get('library') or f.get('til_entry')}
     for x in findings:
         x['type_from_library'] = x['address'] in flirt
-    summary = dict(functions=len(facts), findings=len(findings), by_check=dict(collections.Counter('%s/%s' % (x['check'], x['verdict']) for x in findings)),
+    summary = dict(functions=len(facts), source_definitions=len(own), missing_definitions=missing_definitions,
+                   findings=len(findings), by_check=dict(collections.Counter('%s/%s' % (x['check'], x['verdict']) for x in findings)),
                    proven=sum(x['verdict'] == 'proven' for x in findings), possible=sum(x['verdict'] == 'possible' for x in findings),
                    open=sum(x['verdict'] in ('proven', 'possible') and not x['accepted'] for x in findings),
                    library_typed_functions=sorted(flirt), library_typed_with_findings=sorted({x['address'] for x in findings if x['type_from_library']}))
     write(args.write, dict(rule=__doc__.strip(), summary=summary, findings=findings))
     if args.selftest:
-        ok = any(x['address'] == '00417f3f' and x['verdict'] == 'proven' and '00417fac' in x['at'] for x in findings)
-        print('selftest:', 'PASS (00417f3f proven at 00417fac)' if ok else 'FAIL')
+        proof = any(x['address'] == '00417f3f' and x['verdict'] == 'proven' and '00417fac' in x['at'] for x in findings)
+        identities = all(own.get(addr, {}).get('name') == name and len(own[addr]['params']) == count
+                         for addr, name, count in (('00418b60', 'next_option_string', 0), ('004784a2', 'emit_switch', 2),
+                                                   ('0042977c', 'ccm1q_node_allocate', 1), ('0048e360', 'install_poll_hook', 1)))
+        ok = proof and identities and not missing_definitions
+        print('selftest:', 'PASS (bound definitions and 00417f3f proof)' if ok else 'FAIL')
         return 0 if ok else 1
     print(json.dumps({k: v for k, v in summary.items() if k != 'library_typed_functions'}, indent=1))
-    return 1 if args.strict and summary['open'] else 0
+    return 1 if args.strict and (summary['open'] or missing_definitions) else 0
 
 
 if __name__ == '__main__':

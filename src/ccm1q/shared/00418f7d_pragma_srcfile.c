@@ -1,6 +1,7 @@
 /* 00418f7d pragma_srcfile (READ: #pragma srcfile <enter> <line> "name": entering pushes an include_stack entry (unit_symbol, labels_used) and begins the included unit (begin_unit include mode); leaving closes its unit symbol and restores the entry; the presumed name depth and known flag; else invalid #pragma srcfile) */
 #include "ccm1q_raw.h"
 #include "cxx_parse_state.h"
+#include "source_listing.h"
 extern _DWORD __cdecl ccm_scan_token(_BYTE *, int) __asm__("FUN_0046c252");
 extern _DWORD __cdecl token_decimal_value(_BYTE *, int) __asm__("FUN_00481a0b");
 extern _DWORD __cdecl scan_signed_decimal(_BYTE *) __asm__("FUN_004192ba");
@@ -38,7 +39,7 @@ __int16 pragma_srcfile()
   int token; // [esp+414h] [ebp-48h]
   _BYTE token_record[56]; // [esp+418h] [ebp-44h] BYREF
   _BYTE line_word[4]; // [esp+450h] [ebp-Ch] BYREF
-  void *include_entry; // [esp+454h] [ebp-8h]
+  CcmIncludeEntry *include_entry;
   char *listing_path; // [esp+458h] [ebp-4h]
 
   LOWORD(token) = ccm_scan_token(token_record, 2);
@@ -53,34 +54,35 @@ __int16 pragma_srcfile()
       {
         if ( entering )
         {
-          if ( home_frames_wanted && source_listing_open && (opt_20 || !presumed_name_known) )
+          bool suspend_listing = home_frames_wanted && source_listing_open && (opt_20 || !presumed_name_known);
+          if ( suspend_listing )
           {
             if ( entering == 1 )
               listing_source_line(diagnostic_position);
             add_listing_suspend();
           }
-          include_entry = (void *)malloc_or_fatal(0xCu);
-          *(_DWORD *)include_entry = include_stack;
-          *((_DWORD *)include_entry + 1) = unit_symbol;
-          *((_BYTE *)include_entry + 8) = labels_used;
+          include_entry = (CcmIncludeEntry *)malloc_or_fatal(sizeof(*include_entry));
+          *include_entry = (CcmIncludeEntry){include_stack, unit_symbol, labels_used, suspend_listing, 0};
           include_stack = (int)include_entry;
           depth_edge = presumed_name_depth++ == -1;
           presumed_name_known = !depth_edge && presumed_name_depth != 1;
         }
         else
         {
+          include_entry = (CcmIncludeEntry *)include_stack;
+          if ( !include_entry )
+            goto invalid_srcfile;
           depth_edge = presumed_name_depth-- == 1;
           presumed_name_known = !depth_edge && presumed_name_depth != 1;
           if ( home_frames_wanted && source_listing_open && (opt_20 || !presumed_name_known) )
-          {
             listing_source_line(-1);
+          /* Only the corresponding entry can have queued the listing push. */
+          if ( include_entry->listing_suspended )
             add_listing_resume();
-          }
           close_unit_symbol();
-          include_entry = (void *)include_stack;
-          unit_symbol = *(_DWORD *)(include_stack + 4);
-          labels_used = *(_BYTE *)(include_stack + 8);
-          include_stack = *(_DWORD *)include_stack;
+          unit_symbol = include_entry->unit_symbol;
+          labels_used = include_entry->labels_used;
+          include_stack = include_entry->previous;
           ccm1q_ref_00497a60(include_entry);
           if ( !presumed_name_known )
             source_file_name = 0;
@@ -110,6 +112,7 @@ __int16 pragma_srcfile()
       }
     }
   }
+invalid_srcfile:
   ccm_raw_template_message(str_invalid_pragma_srcfile);
   return token;
 }

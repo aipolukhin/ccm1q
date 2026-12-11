@@ -136,6 +136,30 @@ def driver_regressions(compiler):
             if (case / 'compiler.s').exists():
                 raise SystemExit(f'Invalid options case {name} emitted assembly')
 
+        include = work / 'header.c'
+        parent = work / 'main.c'
+        include.write_bytes(b'int drive_probe(int input) { return input + 7; }\n')
+        parent.write_bytes(b'/* parent source for the listing */\n')
+        probe = (AUDIT / 'probes/srcfile_drive_relative.i').read_bytes()
+        include_path, parent_path, missing_path = (
+            win_path(path).replace('\\', '\\\\').encode()
+            for path in (include, parent, work / 'missing-outer.c')
+        )
+        entered = probe.replace(b'Z:drive_relative.c', include_path)
+        paired = entered.replace(b'Z:translation_unit.c', parent_path)
+        nested = (b'#pragma srcfile 1 1 "' + missing_path + b'"\n'
+                  + entered.replace(b'Z:translation_unit.c', missing_path)
+                  + b'#pragma srcfile 0 3 "' + parent_path + b'"\n')
+        (work / 'options.bin').write_bytes(options)
+        for case, source in (('readable sources', paired), ('missing outer source', nested)):
+            (work / 'input.i').write_bytes(source)
+            assembly = work / 'compiler.s'
+            assembly.unlink(missing_ok=True)
+            call = subprocess.run([compiler, 'options.bin', 'input.i'], cwd=work, env=env,
+                                  capture_output=True, timeout=30)
+            if call.returncode or not assembly.is_file() or b'_drive_probe' not in assembly.read_bytes():
+                raise SystemExit(f'Paired srcfile directives failed ({case}): {call.returncode} {call.stderr!r}')
+
 
 def corpus_regressions(compiler):
     with TemporaryDirectory(prefix='ccm1q-replay-') as name:
@@ -146,11 +170,18 @@ def corpus_regressions(compiler):
             'line-whitespace': rb'  # line 12 "C:\\source\\input.c"',
             'line-posix': b'#line 12 "/source/input.c"',
             'line-relative': b'#line 12 "source/input.c"',
+            'line-comment-gap': b'#line/**/12 "source/input.c"',
+            'line-quoted-comment': b'#line 12 /* "ignored" */ "source/input.c"',
+            'line-commented-directive': b'/*\n#line 500 "ignored.c"\n*/\n#line 12 "source/input.c"',
         }
+        source = b'int increment(int value) { return value + 1; }\n'
+        output_modes = {'stdout': b'-', 'derived': b''}
         sources = {
-            'valid': b'int increment(int value) { return value + 1; }\n',
+            'valid': source,
             'syntax': syntax_error,
             'header-only': b'int value;\n',
+            'srcfile': (AUDIT / 'probes/srcfile_drive_relative.i').read_bytes(),
+            **dict.fromkeys(output_modes, source),
             **{case: directive + b'\n' + syntax_error for case, directive in directives.items()},
         }
         cases = root / 'cases.json'
@@ -163,7 +194,7 @@ def corpus_regressions(compiler):
             fixture.mkdir(parents=True)
             (fixture / 'input.i').write_bytes(source)
             listing = win_path(external_listing).encode() if case == 'valid' else b''
-            options = options_for(0, 4, listing=listing)
+            options = options_for(0, 4, output=output_modes.get(case, b'compiler.s'), listing=listing)
             (fixture / 'options.bin').write_bytes(options[:128] if case == 'header-only' else options)
 
         command = [sys.executable, AUDIT.parent / 'compiler_corpus.py', compiler, root]
@@ -176,6 +207,14 @@ def corpus_regressions(compiler):
             raise SystemExit('The recorded result must include assembly and listing digests')
         if recorded['header-only']['exit'] != 1 or recorded['header-only']['files']:
             raise SystemExit('The header-only options case must record a diagnostic without output files')
+        if recorded['srcfile']['exit'] or recorded['srcfile']['files'].get('compiler.s') in (None, sha(b'')):
+            raise SystemExit('A remapped srcfile include must compile and emit assembly')
+        if recorded['stdout']['exit'] or recorded['stdout']['stdout'] == sha(b'') or recorded['stdout']['files']:
+            raise SystemExit('An assembly output of "-" must be captured on stdout')
+        if recorded['derived']['exit'] or recorded['derived']['stdout'] != sha(b'') or (
+            recorded['derived']['files'].keys() != {'input.s'}
+        ):
+            raise SystemExit('An empty assembly output name must produce input.s')
         if recorded['line-windows']['exit'] != 1 or any(
             recorded[case] != recorded['line-windows'] for case in directives
         ):
@@ -188,7 +227,8 @@ def corpus_regressions(compiler):
         omitted = subprocess.run([*command, '--expected', digest_file], capture_output=True)
         if omitted.returncode != 2 or b'corpus lacks reference cases: syntax' not in omitted.stderr:
             raise SystemExit('Corpus replay accepted an omitted case')
-        cases.write_text(all_cases)
+        # A raw archived manifest predates preservation of the special output modes.
+        cases.write_text(json.dumps({'cases': [{'case': case} for case in sources if case not in output_modes]}))
 
         (root / 'inputs/valid/options.bin').write_bytes(options_for(0, 4, listing=b'compiler.lst'))
         raw_root = root / 'raw-staging'

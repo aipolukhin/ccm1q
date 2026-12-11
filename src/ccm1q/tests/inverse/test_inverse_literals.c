@@ -52,6 +52,11 @@ int test_main(int argc, const char **argv, const char **envp)
     return 17;
   if ( !inv_lines_same_code("\tMOVE.L\t4*1(A5,D7.L*4),_x+8+4\n", "\tMOVE.L\t4(A5,D7.L*4),_x+12\n") )
     return 18;
+  if ( inv_lines_same_code("\tDC.L\t--1+1\n", "\tDC.L\t--2+2\n")
+       || !inv_lines_same_code("\tDC.L\t--1+1\n", "\tDC.L\t2\n")
+       || !inv_lines_same_code("\tSUBQ.L\t#--1,D7\n", "\tSUBQ.L\t#1,D7\n")
+       || !inv_lines_same_code("\tMOVE.L\t4*-1(A1,D7.L*4),D7\n", "\tMOVE.L\t-4(A1,D7.L*4),D7\n") )
+    return 22;
 
   const InvGenLiteral literals[] = {{0x1000, {1, 0}}, {0x2000, {2, 0}}};
   const char repeated_label[] = "\tMOVE.L\t_17,_17\n";

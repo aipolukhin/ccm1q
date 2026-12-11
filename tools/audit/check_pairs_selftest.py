@@ -1,8 +1,10 @@
-"""Verify that a missing registered inverse fails the audit's CLI."""
+"""Verify that the pair audit checks the source inventory and actual trap bindings."""
 
 from pathlib import Path
 import subprocess
 import sys
+
+from common import traps
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,4 +35,6 @@ with patch.object(Path, 'rglob', without_inverse):
 )
 if result.returncode != 1 or f'missing source: {MISSING.relative_to(ROOT)}' not in result.stdout:
     raise SystemExit(f'Missing-inverse self-test failed ({result.returncode})\n{result.stdout}{result.stderr}')
+if any(row['label'] == '__isctype' for row in traps()):
+    raise SystemExit('Pair audit classified the __isctype runtime binding as a trap')
 print('Pair audit self-test passed')

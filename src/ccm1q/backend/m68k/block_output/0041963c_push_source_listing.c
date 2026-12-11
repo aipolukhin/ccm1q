@@ -13,7 +13,8 @@ _DWORD *push_source_listing()
 {
   _DWORD *result; // eax
 
-  ccm1q_ref_004b71b8 = lib_ftell(source_listing_stream);
+  /* The parser can queue a suspension before the parent file has been opened. */
+  ccm1q_ref_004b71b8 = source_listing_stream ? lib_ftell(source_listing_stream) : 0;
   close_stream_slot(&source_listing_stream);
   result = (_DWORD *)malloc_or_fatal(0xCu);
   *result = listing_stack;

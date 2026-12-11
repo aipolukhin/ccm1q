@@ -12,8 +12,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / 'tools'))
+sys.path[:0] = [str(ROOT / 'tools'), str(ROOT / 'analysis/ccm1q-linux-sources-v1')]
 import ccm1q_inventory as sources
+from host_bindings import RUNTIME_BINDINGS
 
 INDEX = sources.layout()
 NAMED = sources.PROJECT / INDEX['headers']
@@ -53,16 +54,17 @@ def traps():
     tree now has a source for (restored in Phase 3) is linked from it, not trapped
     (analysis/ccm1q-linux-sources-v1/named_build.py leaves its trap out)."""
     restored = set(files())
+    runtime = {label for label, _ in RUNTIME_BINDINGS}
     rows = []
     for t in load(DATA / 'link-dependencies-m3-v6.json')['traps']:
-        if t['name'].startswith('FUN_') and t['address'] in restored:
+        if t['name'] in runtime or (t['name'].startswith('FUN_') and t['address'] in restored):
             continue
         rows.append(dict(label=t['name'], address=t['address'], library=t['library'], trap=t['trap']))
     return rows
 
 
-def strip_comments(text):
-    """C text with comments and string/char literals blanked (positions kept)."""
+def strip_comments(text, *, keep_literals=False):
+    """Blank C comments and, unless requested, literals while retaining positions."""
     out, i, n = [], 0, len(text)
     while i < n:
         c = text[i]
@@ -80,7 +82,11 @@ def strip_comments(text):
             j = i + 1
             while j < n and text[j] != c:
                 j += 2 if text[j] == '\\' else 1
-            out.append(c + ' ' * (j - i - 1) + (c if j < n else ''))
+            literal = text[i:j + 1]
+            if keep_literals:
+                out.append(literal)
+            else:
+                out.append(c + re.sub(r'[^\n]', ' ', text[i + 1:j]) + (c if j < n else ''))
             i = j + 1
         else:
             out.append(c)

@@ -1,4 +1,5 @@
-/* Inverse of open_source_listing (00419702), from its code: the source file opened
+/* Inverse of open_source_listing (00419702), from its code: any directly replaced stream
+   closed and its line counter cleared, the source file opened
    (DAT_004a3a4c, mode DAT_004b5628) and set at the saved offset (DAT_004b71b8:
    stream_seek_checked from the start), or the diagnostic "unable to read '%s'"
    (report_format_0x12: its text in DAT_004beaa0) and the listing flag DAT_004a3a50 0; the

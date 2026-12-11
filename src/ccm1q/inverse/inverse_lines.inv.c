@@ -226,6 +226,22 @@ static size_t quoted_width(const char *text)
   return (size_t)(end - text) + (*end != 0);
 }
 
+/* A numeric factor in inst (0044db64) and format_number (0048f510) output, including
+   sign sequences such as the emitted #--1. O(factor length) time, O(1) space. */
+static const char *assembly_factor(const char *text, unsigned int *value)
+{
+  char *end;
+  int negative = 0;
+  while ( *text == '+' || *text == '-' )
+    negative ^= *text++ == '-';
+  if ( *text < '0' || *text > '9' )
+    return 0;
+  *value = (unsigned int)strtoul(text, &end, 0);
+  if ( negative )
+    *value = 0u - *value;
+  return end;
+}
+
 /* a line as the assembler evaluates it, for comparing the compiler's text with the adapter's (the original compiler trace
    SDS debug records's code printed as the stream prints it): as68000 folds a displacement's or an address's numeric terms into
    one number ("_x+8+4" is "_x+0xC", "0x10+4(A5)" "0x14(A5)", "%-_998-8+4(A7)" "%-_998-4(A7)", a zero sum after a symbol
@@ -274,25 +290,33 @@ static int assembled_text(const char *line, char *out, int size)
     }
     if ( strchr("*/<>=^&|~!", c) )
       return -1;
-    int term_start = (c >= '0' && c <= '9' && (!i || !word_character(line[i - 1])))
-                     || ((c == '+' || c == '-') && line[i + 1] >= '0' && line[i + 1] <= '9');
-    if ( term_start )
+    unsigned int term;
+    int sign = c == '+' || c == '-';
+    const char *end = sign || (c >= '0' && c <= '9' && (!i || !word_character(line[i - 1])))
+                      ? assembly_factor(line + i, &term) : 0;
+    if ( end )
     {
-      /* (a run of numeric terms: summed) */
-      unsigned int sum = 0;   /* (32-bit words: a term's sign wraps as the assembler's) */
+      unsigned int sum = 0;
       int symbol_before = i && (word_character(line[i - 1]) || line[i - 1] == '%');
-      char *end;
-      while ( (line[i] == '+' || line[i] == '-' || (line[i] >= '0' && line[i] <= '9'))
-              && (line[i] >= '0' || (line[i + 1] >= '0' && line[i + 1] <= '9')) )
+      for ( ;; )
       {
-        unsigned int term = (unsigned int)strtoul(line + i, &end, 0);
-        if ( end == line + i )
-          break;
-        while ( *end == '*' && end[1] >= '0' && end[1] <= '9' && !scaled_term_off )
-          term *= (unsigned int)strtoul(end + 1, &end, 0);   /* (a product term, `4*1`: lines_scaled_term) */
+        while ( *end == '*' && !scaled_term_off )
+        {
+          unsigned int factor;
+          end = assembly_factor(end + 1, &factor);
+          if ( !end )
+            return -1;
+          term *= factor;
+        }
         sum += term;
-        i = (int)(end - line);
+        if ( *end != '+' && *end != '-' )
+          break;
+        const char *next = assembly_factor(end, &term);
+        if ( !next )
+          return -1;
+        end = next;
       }
+      i = (int)(end - line);
       const char *after = line + i + strspn(line + i, " \t");
       /* An absolute operand can carry a size suffix, separate from its value. */
       if ( after == line + i && after[0] == '.' && after[1] && strchr("WwLl", after[1]) )
@@ -308,6 +332,8 @@ static int assembled_text(const char *line, char *out, int size)
       immediate = 0;
       continue;
     }
+    if ( sign && (line[i + 1] == '+' || line[i + 1] == '-') )
+      return -1;  /* A nonnumeric sign sequence must not be reduced at a later sign. */
     immediate = c == '#';
     if ( word_character(c) || c == '%' )
     {

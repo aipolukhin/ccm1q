@@ -52,9 +52,10 @@ used. Add `--remap-source-paths` when recording if both runs should use
 the staged input for filenames in `#line` and `#pragma srcfile` directives.
 Manifest replay uses the source remapping rules from the recorded version.
 
-The runner stages enabled listings as `compiler.lst` and compares them
-alongside the assembly. Legacy digests keep their original names for
-listings with a case-local filename. To replay a corpus with legacy
+The runner stages enabled listings as `compiler.lst`. It compares assembly
+on standard output when the options select `-` and in `input.s` when they
+select the derived filename. Legacy digests use their recorded output
+conventions and retain case-local listing names. To replay a corpus with legacy
 listing paths outside the case directory, record a new manifest first.
 The case names in a reference manifest must match the corpus exactly.
 
