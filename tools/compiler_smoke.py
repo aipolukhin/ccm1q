@@ -36,12 +36,14 @@ def normalized(data, work):
     return data
 
 
-def options_for(dialect, int_size):
+def options_for(dialect, int_size, *, output=b'compiler.s', listing=None):
     header = bytearray(OPTIONS[:128])
     header[0x50] = dialect
     header[0x44] = int_size
-    _, rest = OPTIONS[128:].split(b'\0', 1)
-    return bytes(header) + b'compiler.s\0' + rest
+    _, default_listing, rest = OPTIONS[128:].split(b'\0', 2)
+    if listing is None:
+        listing = default_listing
+    return bytes(header) + output + b'\0' + listing + b'\0' + rest
 
 
 def compile_case(compiler, work, options, source, env):
@@ -76,48 +78,63 @@ def driver_regressions(compiler):
     source = b'int increment(int value) { return value + 1; }\n'
     options = options_for(0, 4)
     header_line = b'; trace caf\xe9'
-    traced_options = options[:-1] + b'a' + header_line + b'\0\0'
     env = compiler_env()
-    truncated = (
-        options[:128],
-        options[:128] + b'compiler.s',
-        options[:-1],
-        options[:-2],
-        options[:-1] + b'M\0\0',
-    )
+    invalid = {
+        'missing-output': options[:128],
+        'unterminated-output': options[:128] + b'compiler.s',
+        'missing-record-end': options[:-1],
+        'missing-options-end': options[:-2],
+        **{f'empty-{letter}': options[:-1] + letter.encode() + b'\0\0' for letter in 'LMr'},
+        'missing-region': options[:-1] + b'L=example\0\0',
+    }
     with TemporaryDirectory(prefix='ccm1q-driver-') as name:
         work = Path(name)
         (work / 'input.i').write_bytes(source)
         trace = work / 'ccm1q-trace.jsonl'
         sentinel = b'existing trace file\n'
         trace.write_bytes(sentinel)
-        for option_data, trace_env in [
-            (options, env),
-            (options, dict(env, CCM1Q_TRACE_PATH='')),
-            (options[:-1] + b'M1\0\0', env),
-            (traced_options, dict(env, CCM1Q_TRACE_PATH='requested.jsonl')),
-        ]:
+        for option_data, trace_env in (
+            (options, env), (options, dict(env, CCM1Q_TRACE_PATH='')),
+            (options[:-1] + b'M1\0\0', env), (options[:-1] + b'a\0\0', env),
+        ):
             (work / 'options.bin').write_bytes(option_data)
             call = subprocess.run([compiler, 'options.bin', 'input.i'], cwd=work, env=trace_env,
                                   capture_output=True, timeout=30)
             if call.returncode or trace.read_bytes() != sentinel:
                 raise SystemExit('Compilation failed or overwrote the default trace file')
-        with (work / 'requested.jsonl').open(encoding='utf-8') as trace_file:
-            events = [json.loads(line) for line in trace_file]
-        if not any(event['event'] == 'asm_line' and header_line in event['text'].encode('latin-1')
-                   for event in events):
-            raise SystemExit('The trace did not preserve the assembly header bytes')
-        for index, option_data in enumerate(truncated):
-            case = work / f'truncated-{index}'
+        if b'\t' not in (work / 'compiler.s').read_bytes().splitlines():
+            raise SystemExit('The empty header record did not emit a blank assembly line')
+
+        for suffix in ('s', 'S', 'asm'):
+            output = f'output.{suffix}'
+            # A listing named *.s still belongs to the separate listing stream.
+            listing = b'listing.s' if suffix == 'asm' else b''
+            traced_options = options_for(0, 4, output=output.encode(), listing=listing)
+            (work / 'options.bin').write_bytes(traced_options[:-1] + b'a' + header_line + b'\0\0')
+            trace_path = f'trace-{suffix}.jsonl'
+            subprocess.run([compiler, 'options.bin', 'input.i'], cwd=work,
+                           env=dict(env, CCM1Q_TRACE_PATH=trace_path), capture_output=True,
+                           timeout=30, check=True)
+            with (work / trace_path).open(encoding='utf-8') as trace_file:
+                lines = [event['text'].encode('latin-1') for event in map(json.loads, trace_file)
+                         if event['event'] == 'asm_line']
+            if not any(header_line in line for line in lines):
+                raise SystemExit(f'The trace for {output} did not preserve the assembly header bytes')
+        if trace.read_bytes() != sentinel:
+            raise SystemExit('Tracing overwrote the default trace file')
+
+        for name, option_data in invalid.items():
+            case = work / name
             case.mkdir()
             (case / 'input.i').write_bytes(source)
             (case / 'options.bin').write_bytes(option_data)
             call = subprocess.run([compiler, 'options.bin', 'input.i'], cwd=case, env=env,
                                   capture_output=True, timeout=30)
-            if call.returncode != 1 or b'bad options file' not in (call.stdout + call.stderr).lower():
-                raise SystemExit(f'Truncated options case {index}: {call.returncode} {call.stderr!r}')
+            message = b'invalid region' if name == 'missing-region' else b'bad options file'
+            if call.returncode != 1 or message not in (call.stdout + call.stderr).lower():
+                raise SystemExit(f'Invalid options case {name}: {call.returncode} {call.stderr!r}')
             if (case / 'compiler.s').exists():
-                raise SystemExit(f'Truncated options case {index} emitted assembly')
+                raise SystemExit(f'Invalid options case {name} emitted assembly')
 
 
 def corpus_regressions(compiler):
@@ -127,12 +144,17 @@ def corpus_regressions(compiler):
             'valid': b'int increment(int value) { return value + 1; }\n',
             'syntax': (AUDIT / 'errors/x01_syntax_errors.i').read_bytes(),
         }
-        (root / 'cases.json').write_text(json.dumps({'cases': [{'case': case} for case in sources]}))
+        cases = root / 'cases.json'
+        all_cases = json.dumps({'cases': [{'case': case} for case in sources]})
+        cases.write_text(all_cases)
+        external_listing = root / 'external.lst'
+        external_listing.write_bytes(b'preserve this listing\n')
         for case, source in sources.items():
             fixture = root / 'inputs' / case
             fixture.mkdir(parents=True)
             (fixture / 'input.i').write_bytes(source)
-            (fixture / 'options.bin').write_bytes(options_for(0, 4))
+            listing = win_path(external_listing).encode() if case == 'valid' else b''
+            (fixture / 'options.bin').write_bytes(options_for(0, 4, listing=listing))
 
         command = [sys.executable, AUDIT.parent / 'compiler_corpus.py', compiler, root]
         digest_file = root / 'portable.json'
@@ -140,8 +162,19 @@ def corpus_regressions(compiler):
         recorded = json.loads(digest_file.read_text())['runs']
         if recorded['valid']['exit'] or recorded['syntax']['exit'] != 1:
             raise SystemExit('Corpus fixtures did not exercise assembly and diagnostics')
+        if recorded['valid']['files'].keys() != {'compiler.s', 'compiler.lst'}:
+            raise SystemExit('The recorded result must include assembly and listing digests')
         subprocess.run([*command, '--expected', digest_file], check=True)
+        if external_listing.read_bytes() != b'preserve this listing\n':
+            raise SystemExit('Corpus replay or recording overwrote the external listing')
 
+        cases.write_text(json.dumps({'cases': [{'case': 'valid'}]}))
+        omitted = subprocess.run([*command, '--expected', digest_file], capture_output=True)
+        if omitted.returncode != 2 or b'corpus lacks reference cases: syntax' not in omitted.stderr:
+            raise SystemExit('Corpus replay accepted an omitted case')
+        cases.write_text(all_cases)
+
+        (root / 'inputs/valid/options.bin').write_bytes(options_for(0, 4, listing=b'compiler.lst'))
         raw_root = root / 'raw-staging'
         raw_report = root / 'raw.json'
         subprocess.run([*command, '--reference', compiler, '--work-root', raw_root, '--report', raw_report], check=True)

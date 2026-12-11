@@ -15,6 +15,9 @@ extern _DWORD __cdecl report_output_open_failure(char *Source) __asm__("FUN_0041
 extern int __cdecl lib_strcmp(const char *Str1, const char *Str2) __asm__("_strcmp");
 extern char standard_stream_name[] __asm__("DAT_004a27e4");
 extern FILE *asm_output __asm__("DAT_004a26c0");
+#ifdef CCM1Q_TRACE
+extern void ccm_trace_register_assembly(const void *stream);
+#endif
 extern int emit_target_options(void) __asm__("FUN_00439e7a");
 extern int emit_source_records(void) __asm__("FUN_00439e03");
 extern int __cdecl lib_flsbuf(int Ch, FILE *File) __asm__("__flsbuf");
@@ -52,6 +55,9 @@ int open_assembly_output()
       report_output_open_failure(output_name);
   }
   asm_output = (FILE *)final_output;
+#ifdef CCM1Q_TRACE
+  ccm_trace_register_assembly(asm_output);
+#endif
   emit_target_options();
   emit_source_records();
   for ( line_index = 0; line_index < header_line_count; ++line_index )

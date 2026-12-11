@@ -20,7 +20,9 @@ char *__cdecl set_region_name(int unused, char *text)
   equals = lib_strchr(text, 61);
   if ( !equals || !equals[1] )
     return str_l_or_pragma_invalid_region;
-  for ( region_length = equals - text; text[region_length - 1] == 32 || text[region_length - 1] == 9; --region_length )
+  for ( region_length = equals - text;
+        region_length && (text[region_length - 1] == 32 || text[region_length - 1] == 9);
+        --region_length )
     ;
   if ( !region_length )
     return str_l_or_pragma_invalid_region;

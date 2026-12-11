@@ -134,9 +134,22 @@ static int msvc_errno(int host_errno)
 #ifdef CCM1Q_TRACE
 static const WinFile *traced_assembly_stream;
 static size_t traced_assembly_bytes;
+extern int ccm_trace_enabled(void);
 extern void ccm_trace_set_asm_stream(const void *);
 extern void ccm_trace_asm_char(const void *, int);
 extern void ccm_trace_asm_close(const void *);
+
+/* The compiler passes its assembly output after choosing the file or stdout. */
+void ccm_trace_register_assembly(const void *stream)
+{
+    if (stream == traced_assembly_stream || !ccm_trace_enabled())
+        return;
+    if (traced_assembly_stream)
+        ccm_trace_asm_close(traced_assembly_stream);
+    traced_assembly_stream = stream;
+    traced_assembly_bytes = 0;
+    ccm_trace_set_asm_stream(stream);
+}
 #endif
 
 __attribute__((noreturn)) void ccm_trap(const char *name) {
@@ -259,14 +272,6 @@ parsed:;
     stream->ptr = stream->base = stream->tmpfname = NULL;
     stream->file = descriptor;
 
-#ifdef CCM1Q_TRACE
-    size_t length = strlen(name);
-    if (*mode != 'r' && length >= 2 && strcmp(name + length - 2, ".s") == 0) {
-        traced_assembly_stream = stream;
-        traced_assembly_bytes = 0;
-        ccm_trace_set_asm_stream(stream);
-    }
-#endif
     return stream;
 }
 
@@ -372,8 +377,9 @@ static int write_stream_bytes(WinFile *stream, const unsigned char *data, unsign
 {
     int written = rt_write(stream->file, data, size);
 #ifdef CCM1Q_TRACE
-    for (int i = 0; i < written; ++i)
-        ccm_trace_asm_char(stream, data[i]);
+    if (stream == traced_assembly_stream)
+        for (int i = 0; i < written; ++i)
+            ccm_trace_asm_char(stream, data[i]);
 #endif
     return written;
 }
@@ -1036,9 +1042,10 @@ int rt_fclose(WinFile *stream)
     if (!(stream->flag & CRT_STREAM_STRING) && (stream->flag & CRT_STREAM_OPEN)) {
         result = rt_flush(stream);
 #ifdef CCM1Q_TRACE
-        ccm_trace_asm_close(stream);
-        if (stream == traced_assembly_stream)
+        if (stream == traced_assembly_stream) {
+            ccm_trace_asm_close(stream);
             traced_assembly_stream = NULL;
+        }
 #endif
         rt_freebuf(stream);
         if (rt_close(stream->file) < 0) {

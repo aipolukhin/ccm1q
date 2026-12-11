@@ -3260,6 +3260,7 @@ int inv_gen_literal_words(unsigned int address, unsigned int words[2]);
    area, its characters to the terminating zero): a string literal's label (parse_postfix_expression 0043e553's string
    token 58) has no symbol there */
 typedef struct { unsigned int address; int length; const unsigned char *bytes; } InvGenString;
+/* Borrows a sorted table until the next registration and invalidates earlier string-symbol lookups. */
 void inv_gen_strings_set(const InvGenString *sorted, int count);
 const InvGenString *inv_gen_string_at(unsigned int address);
 /* the image's string area (the core's STRINGAREA row, the image's bytes from base): a literal starting at an address

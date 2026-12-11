@@ -14,6 +14,7 @@ build:
 check:
 	mkdir -p .work
 	$(PYTHON) tools/audit/check_pairs.py --strict
+	$(PYTHON) tools/audit/check_pairs_selftest.py
 	$(PYTHON) tools/audit/prototype_check.py --selftest
 	$(PYTHON) tools/audit/prototype_check.py --strict
 

@@ -51,6 +51,12 @@ The manifest records the compiler SHA-256 and the path normalization
 used. Add `--remap-source-paths` when recording if both runs should use
 the staged input for the source directives.
 
+The runner stages enabled listings as `compiler.lst` and compares them
+alongside the assembly. Legacy digests keep their original names for
+listings with a case-local filename. To replay a corpus with legacy
+listing paths outside the case directory, record a new manifest first.
+The case names in a reference manifest must match the corpus exactly.
+
 ```sh
 python3 tools/compiler_corpus.py /path/to/reference/ccm1q-named /path/to/corpus --record portable.json
 python3 tools/compiler_corpus.py .work/ccm1q-named-build/ccm1q-named /path/to/corpus --expected portable.json

@@ -31,11 +31,13 @@ int test_main(int argc, const char **argv, const char **envp)
 {
   static const unsigned char old_image[] = "\0\0old";
   static const unsigned char new_image[] = "\0\0newer";
+  static const unsigned char adjacent[] = "one\0next";
   const unsigned int base = 0x1000;
   const InvGenString *string;
   const InvType *type = 0;
   unsigned int old_symbol, new_symbol;
   char text[32];
+  InvGenString table[] = {{base + 2, 3, old_image + 2}};
   (void)envp;
 
   if ( inv_lines_same_code("\tDC.B\t\"1+1\",0\n", "\tDC.B\t\"2\",0\n") )
@@ -65,5 +67,40 @@ int test_main(int argc, const char **argv, const char **envp)
   inv_gen_strings_image(0, 0, 0, 0, 0);
   if ( inv_gen_string_in_image(base + 2) || inv_parse_postfix_expression_string_address(new_symbol) )
     return 8;
+
+  inv_gen_strings_set(table, 1);
+  string = inv_gen_string_at(base + 2);
+  old_symbol = inv_parse_postfix_expression_string_symbol(string, &type);
+  if ( !literal_matches(old_symbol, type, 4, "\"old\"") )
+    return 9;
+  table[0].length = 5;
+  table[0].bytes = new_image + 2;
+  inv_gen_strings_set(table, 1);
+  if ( inv_parse_postfix_expression_string_address(old_symbol)
+       || inv_parse_postfix_expression_string_text(old_symbol, text, sizeof(text)) )
+    return 10;
+  string = inv_gen_string_at(base + 2);
+  new_symbol = inv_parse_postfix_expression_string_symbol(string, &type);
+  if ( new_symbol == old_symbol || !literal_matches(new_symbol, type, 6, "\"newer\"") )
+    return 11;
+  inv_gen_strings_set(0, 0);
+  if ( inv_gen_string_at(base + 2) || inv_parse_postfix_expression_string_address(new_symbol) )
+    return 12;
+
+  inv_gen_strings_image(adjacent, base, sizeof(adjacent), base, base + 3);
+  if ( inv_gen_string_in_image(base) )
+    return 13;
+  inv_gen_strings_image(adjacent, base, 3, base, base + 4);
+  if ( inv_gen_string_in_image(base) )
+    return 14;
+  inv_gen_strings_image(adjacent, base, sizeof(adjacent), base, base + 4);
+  string = inv_gen_string_in_image(base);
+  if ( !string || string->length != 3 || memcmp(string->bytes, "one", 3) )
+    return 15;
+  inv_gen_strings_image(adjacent, base, sizeof(adjacent), base + 1, base + 4);
+  string = inv_gen_string_in_image(base + 1);
+  if ( !string || string->length != 2 || memcmp(string->bytes, "ne", 2) )
+    return 16;
+  inv_gen_strings_image(0, 0, 0, 0, 0);
   return 0;
 }

@@ -677,9 +677,12 @@ int inv_gen_literal_words(unsigned int address, unsigned int words[2])
 
 static const InvGenString *gen_strings;
 static int gen_string_count;
+/* Registration ends the previous table's symbol lifetime. O(cached symbols) time, O(tree height) stack. */
 void inv_gen_strings_set(const InvGenString *sorted, int count)
 {
-  gen_strings = sorted, gen_string_count = count;
+  inv_parse_postfix_expression_reset_string_symbols();
+  gen_strings = count > 0 ? sorted : 0;
+  gen_string_count = gen_strings ? count : 0;
 }
 static int by_string_address(const void *a, const void *b)
 {
@@ -713,21 +716,25 @@ void inv_gen_strings_image(const unsigned char *bytes, unsigned int base, unsign
 const InvGenString *inv_gen_string_in_image(unsigned int address)
 {
   InvGenString key, *made, **found;
-  unsigned int at, end;
-  if ( !gen_image || inv_rules_off("gen_string_literal") || address < gen_area_lo || address >= gen_area_hi || address < gen_image_base + 2
+  const unsigned char *terminator;
+  unsigned int at, limit;
+  if ( !gen_image || inv_rules_off("gen_string_literal") || address < gen_area_lo || address >= gen_area_hi || address < gen_image_base
        || address - gen_image_base >= gen_image_size )
     return 0;
   at = address - gen_image_base;
-  if ( !(address == gen_area_lo || !gen_image[at - 1] || (!(address & 1) && gen_image[at - 1] == 0x4E && !gen_image[at - 2])) )
+  if ( address != gen_area_lo
+       && (!at || (gen_image[at - 1] && !(at >= 2 && !(address & 1) && gen_image[at - 1] == 0x4E && !gen_image[at - 2]))) )
     return 0;
   key.address = address;
   if ( (found = tfind(&key, &gen_image_strings, by_string_address)) )
     return *found;
-  for ( end = at; end < gen_image_size && gen_image[end]; ++end )
-    ;
-  if ( end >= gen_image_size || !(made = calloc(1, sizeof(InvGenString))) )
+  limit = gen_area_hi - gen_image_base;
+  if ( limit > gen_image_size )
+    limit = gen_image_size;
+  terminator = memchr(gen_image + at, 0, limit - at);
+  if ( !terminator || !(made = calloc(1, sizeof(InvGenString))) )
     return 0;
-  made->address = address, made->length = (int)(end - at), made->bytes = gen_image + at;
+  made->address = address, made->length = (int)(terminator - (gen_image + at)), made->bytes = gen_image + at;
   if ( !tsearch(made, &gen_image_strings, by_string_address) )
   {
     free(made);

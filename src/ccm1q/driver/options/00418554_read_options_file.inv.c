@@ -8,7 +8,8 @@
    to a 0: 'r' a reserved register (reserve_register_option with 'r' and its string), 'l'
    home frames wanted (its string skipped), 'L' a region name (region_name_option with 'L'
    and its string), 'a' a header line (header_line_option), 'M' memory settings
-   (read_memory_option, call at 00418717). Unknown letters give a fatal diagnostic (-1);
+   (read_memory_option, call at 00418717). Empty 'a' records retain their input
+   NUL as text. Unknown letters and empty 'L', 'M' or 'r' give a fatal diagnostic (-1);
    the walk must end at the rest's last byte.  The block's words then set the flags (opt_1e:
    set_word_4b59c4; the keep-output flag, the opt_14 / opt_15 copies, the block's first word
    as the warning mask, the warning classes, and opt_08 as the symbol length limit, at most
@@ -87,10 +88,13 @@ int inv_read_options_file_member(const char *file_name, short value, const InvDr
   while ( cursor < end && *(const unsigned char *)cursor )
   {
     unsigned char letter = *(const unsigned char *)cursor++;
+    unsigned int argument = cursor;
     if ( letter != 'r' && letter != 'l' && letter != 'L' && letter != 'a' && letter != 'M' )
       return -1;
     if ( !string_at(calls, count, &k, &cursor, end, &text) )
       return 0;
+    if ( !text && (letter == 'L' || letter == 'M' || letter == 'r') )
+      return -1;
     if ( letter == 'r' )
     {
       if ( k >= count || calls[k].kind != INV_DRIVER_RESERVE_OPTION || calls[k].a != 'r' || calls[k].b != text )
@@ -99,7 +103,8 @@ int inv_read_options_file_member(const char *file_name, short value, const InvDr
     }
     else if ( letter == 'a' )   /* (a header line: header_line_option with 'a') */
     {
-      if ( k >= count || calls[k].kind != INV_DRIVER_HEADER_OPTION || calls[k].a != 'a' || calls[k].b != text || calls[k].value != text )
+      if ( k >= count || calls[k].kind != INV_DRIVER_HEADER_OPTION || calls[k].a != 'a'
+           || calls[k].b != argument || calls[k].value != argument )
         return 0;
       ++k;
     }
@@ -111,8 +116,6 @@ int inv_read_options_file_member(const char *file_name, short value, const InvDr
     }
     else if ( letter == 'M' )
     {
-      if ( !text )
-        return -1;
       if ( k >= count || calls[k].kind != INV_DRIVER_MEMORY_OPTION || calls[k].a != 'M' || calls[k].b != text )
         return 0;
       ++k;

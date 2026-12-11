@@ -29,6 +29,7 @@ static void source_graph_snapshot(const char *, int, uintptr_t, uintptr_t,
 extern void *ccm_node_pool __asm__("ccm_4441545f3030346132623238");
 
 void ccm_tracef(const char *, const char *, int, const char *, ...);
+static int output_fd(void);
 
 static unsigned node_slot(uintptr_t address) {
     unsigned slot = (unsigned)((address >> 4) * 2654435761u) & 65535u;
@@ -71,7 +72,7 @@ static void hex_bytes(char *out, const void *address, size_t count) {
 }
 
 static int safe_read(const void *address, void *destination, size_t count) {
-    if ((uintptr_t)address < 65536u) return 0;
+    if ((uintptr_t)address < 65536u || output_fd() < 0) return 0;
     struct iovec local = { destination, count };
     struct iovec remote = { (void *)address, count };
     return process_vm_readv(getpid(), &local, 1, &remote, 1, 0) == (ssize_t)count;
@@ -533,18 +534,21 @@ static int output_fd(void) {
     return trace_fd;
 }
 
+int ccm_trace_enabled(void) { return output_fd() >= 0; }
+
 static void emit(const char *event, const char *function, int line,
                  const char *fields) {
     char buffer[12288];
     int n = snprintf(buffer, sizeof(buffer),
         "{\"seq\":%lu,\"event\":\"%s\",\"function\":\"%s\",\"line\":%d%s%s}\n",
         ++trace_sequence, event, function, line, *fields ? "," : "", fields);
-    if (n > 0 && (size_t)n < sizeof(buffer) && output_fd() >= 0)
+    if (n > 0 && (size_t)n < sizeof(buffer))
         (void)write(trace_fd, buffer, (size_t)n);
 }
 
 void ccm_tracef(const char *event, const char *function, int line,
                 const char *format, ...) {
+    if (output_fd() < 0) return;
     char fields[11000];
     va_list ap;
     va_start(ap, format);

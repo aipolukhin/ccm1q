@@ -15,10 +15,23 @@ from compiler_smoke import compiler_env, normalized, sha, win_path
 
 # The preprocessed input can refer to source files used for listing and debug output.
 SOURCE_PATH = re.compile(rb'(?m)^(#(?:line\b|pragma srcfile\b)[^"\n]*")[A-Za-z]:[^"\n]*(")')
-NORMALIZATION = 'case-directory-v1'
+LEGACY_NORMALIZATION = 'case-directory-v1'
+NORMALIZATION = 'case-directory-v2'
 
 
-def run_case(compiler, case_directory, work, remap, normalize_paths=False):
+def staged_options(options, work, legacy_listing):
+    """Keep both compiler outputs in the case directory."""
+    _, listing, rest = options[128:].split(b'\0', 2)
+    if listing:
+        if not legacy_listing:
+            listing = b'compiler.lst'
+        elif (any(delimiter in listing for delimiter in (b'/', b'\\', b':'))
+              or listing.lower() in (b'.', b'..', b'compiler.s', b'input.i', b'options.bin')):
+            raise ValueError('legacy listing path cannot be replayed safely; record a new manifest')
+    return options[:128] + win_path(work / 'compiler.s').encode() + b'\0' + listing + b'\0' + rest
+
+
+def run_case(compiler, case_directory, work, remap, normalize_paths=False, legacy_listing=False):
     work.mkdir()
     try:
         input_file = work / 'input.i'
@@ -30,8 +43,7 @@ def run_case(compiler, case_directory, work, remap, normalize_paths=False):
         input_file.write_bytes(source)
 
         options = (case_directory / 'options.bin').read_bytes()
-        _, rest = options[128:].split(b'\0', 1)
-        option_file.write_bytes(options[:128] + win_path(work / 'compiler.s').encode() + b'\0' + rest)
+        option_file.write_bytes(staged_options(options, work, legacy_listing))
         env = dict(compiler_env(), CCM1Q_TRACE_PATH=os.devnull)
         run = subprocess.run([compiler, win_path(option_file), win_path(input_file)], cwd=work, env=env,
                              capture_output=True, timeout=300)
@@ -76,14 +88,17 @@ def main():
         normalization = manifest.get('normalization')
         if normalization is None and not args.work_root:
             parser.error('raw reference digests require --work-root with the original staging path')
-        if normalization not in (None, NORMALIZATION):
+        if normalization not in (None, LEGACY_NORMALIZATION, NORMALIZATION):
             parser.error(f'unsupported reference normalization: {normalization!r}')
         remap = manifest.get('remap_source_paths', False)
         if args.remap_source_paths and not remap:
             parser.error('source remapping must match the reference manifest')
         if missing := set(cases) - manifest['runs'].keys():
             parser.error(f'reference manifest lacks cases: {", ".join(sorted(missing))}')
+        if omitted := manifest['runs'].keys() - set(cases):
+            parser.error(f'corpus lacks reference cases: {", ".join(sorted(omitted))}')
 
+    legacy_listing = bool(manifest) and normalization != NORMALIZATION
     results = {}
     if args.work_root:
         args.work_root.mkdir(parents=True, exist_ok=True)
@@ -94,7 +109,10 @@ def main():
             work = Path(root) / case
             if work.exists() or work.is_symlink():
                 parser.error(f'case staging directory already exists: {work}')
-            candidate = run_case(compiler, fixture, work, remap, normalization == NORMALIZATION)
+            try:
+                candidate = run_case(compiler, fixture, work, remap, normalization is not None, legacy_listing)
+            except ValueError as error:
+                parser.error(f'{case}: {error}')
             if args.record:
                 results[case] = candidate
                 continue

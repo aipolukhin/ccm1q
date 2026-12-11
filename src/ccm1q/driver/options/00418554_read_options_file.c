@@ -42,12 +42,7 @@ __int16 __cdecl read_options_file(char *FileName) __asm__("FUN_00418554");
 
 __int16 __cdecl read_options_file(char *FileName)
 {
-  int a_option_text; // eax
-  char *r_option_text; // eax
-  char *upper_l_option_text; // eax
-  char *upper_m_option_text; // eax
   __int16 result; // ax
-  _BYTE *letter_cursor; // [esp+10h] [ebp-10h]
   char *option_strings; // [esp+14h] [ebp-Ch]
   size_t file_size; // [esp+18h] [ebp-8h]
   size_t strings_size; // [esp+18h] [ebp-8h]
@@ -87,33 +82,37 @@ __int16 __cdecl read_options_file(char *FileName)
     trgt_init(0, -1);
   while ( (const char *)option_cursor < ccm1q_options_end && *(_BYTE *)option_cursor )
   {
-    letter_cursor = (_BYTE *)option_cursor++;
-    switch ( *letter_cursor )
+    unsigned char letter = *(_BYTE *)option_cursor++;
+    switch ( letter )
     {
       case 'L':
-        upper_l_option_text = (char *)next_option_string();
-        region_name_option(76, upper_l_option_text);
-        break;
       case 'M':
-        upper_m_option_text = (char *)next_option_string();
-        if ( !upper_m_option_text )
+      case 'r':
+      {
+        char *required_text = (char *)next_option_string();
+        if ( !required_text )
         {
           report_fatal_error(str_bad_options_file);
           return 0;
         }
-        read_memory_option(77, upper_m_option_text);
+        if ( letter == 'L' )
+          region_name_option(letter, required_text);
+        else if ( letter == 'M' )
+          read_memory_option(letter, required_text);
+        else
+          reserve_register_option(letter, required_text);
         break;
+      }
       case 'a':
-        a_option_text = next_option_string();
-        header_line_option(97, a_option_text);
+      {
+        int header_text = option_cursor;
+        next_option_string();
+        header_line_option(letter, header_text);
         break;
+      }
       case 'l':
         home_frames_wanted = 1;
         next_option_string();
-        break;
-      case 'r':
-        r_option_text = (char *)next_option_string();
-        reserve_register_option(114, r_option_text);
         break;
       default:
         report_fatal_error(str_bad_options_file);
