@@ -46,6 +46,36 @@ int test_main(int argc, const char **argv, const char **envp)
     return 2;
   if ( inv_lines_same_code("\tDC.B\t\"x\\\"1+1\",0\n", "\tDC.B\t\"x\\\"2\",0\n") )
     return 3;
+  if ( inv_lines_same_code("\tDC.L\t8/2+2\n", "\tDC.L\t8/4\n")
+       || inv_lines_same_code("\tDC.L\t_x/2+2\n", "\tDC.L\t_x/4\n")
+       || inv_lines_same_code("\tDC.L\t_x*2+2\n", "\tDC.L\t_x*4\n") )
+    return 17;
+  if ( !inv_lines_same_code("\tMOVE.L\t4*1(A5,D7.L*4),_x+8+4\n", "\tMOVE.L\t4(A5,D7.L*4),_x+12\n") )
+    return 18;
+
+  const InvGenLiteral literals[] = {{0x1000, {1, 0}}, {0x2000, {2, 0}}};
+  const char repeated_label[] = "\tMOVE.L\t_17,_17\n";
+  const char repeated_address[] = "\tMOVE.L\t0x1000,0x1000\n";
+  inv_gen_literals_set(literals, 2);
+  if ( inv_lines_same_code(repeated_label, "\tMOVE.L\t0x1000,0x2000\n")
+       || inv_lines_same_code("\tMOVE.L\t0x1000,0x2000\n", repeated_label) )
+    return 19;
+  if ( !inv_lines_same_code(repeated_label, repeated_address) || !inv_lines_same_code(repeated_address, repeated_label)
+       || !inv_lines_same_code("\tMOVE.L\t_17,_18\n", "\tMOVE.L\t0x1000,0x2000\n") )
+    return 20;
+  inv_gen_literals_set(0, 0);
+
+  static const struct { const unsigned char byte; const char *text; } spellings[] = {
+    {'a', "\"a\""}, {'"', "\"\\\"\""}, {0xff, "\"\\377\""},
+  };
+  for ( unsigned int i = 0; i < sizeof(spellings) / sizeof(spellings[0]); ++i )
+  {
+    InvGenString single = {0, 1, &spellings[i].byte};
+    int width = (int)strlen(spellings[i].text);
+    if ( inv_parse_postfix_expression_string_literal(&single, text, width + 1) != width
+         || strcmp(text, spellings[i].text) || inv_parse_postfix_expression_string_literal(&single, text, width) )
+      return 21;
+  }
 
   if ( argc < 2 )
     return 4;

@@ -49,7 +49,8 @@ For new reference manifests, record normalized digests from the chosen
 reference compiler and replay them from any temporary directory.
 The manifest records the compiler SHA-256 and the path normalization
 used. Add `--remap-source-paths` when recording if both runs should use
-the staged input for the source directives.
+the staged input for filenames in `#line` and `#pragma srcfile` directives.
+Manifest replay uses the source remapping rules from the recorded version.
 
 The runner stages enabled listings as `compiler.lst` and compares them
 alongside the assembly. Legacy digests keep their original names for

@@ -14,14 +14,24 @@ from compiler_smoke import compiler_env, normalized, sha, win_path
 
 
 # The preprocessed input can refer to source files used for listing and debug output.
-SOURCE_PATH = re.compile(rb'(?m)^(#(?:line\b|pragma srcfile\b)[^"\n]*")[A-Za-z]:[^"\n]*(")')
+LEGACY_SOURCE_PATH = re.compile(rb'(?m)^(#(?:line\b|pragma srcfile\b)[^"\n]*")[A-Za-z]:[^"\n]*(")')
+SOURCE_PATH = re.compile(rb'''
+    ^([ \t\v\f]* \# [ \t\v\f]* (?:line|pragma [ \t\v\f]+ srcfile) [ \t\v\f]+ [^"\r\n]*")
+    (?: [^"\\\r\n] | \\[^\r\n] )+
+    (")
+''', re.MULTILINE | re.VERBOSE)
 LEGACY_NORMALIZATION = 'case-directory-v1'
-NORMALIZATION = 'case-directory-v2'
+LISTING_NORMALIZATION = 'case-directory-v2'
+NORMALIZATION = 'case-directory-v3'
 
 
 def staged_options(options, work, legacy_listing):
     """Keep both compiler outputs in the case directory."""
-    _, listing, rest = options[128:].split(b'\0', 2)
+    fields = options[128:].split(b'\0', 2)
+    # read_options_file rejects these before it can open assembly or listing output.
+    if len(options) < 128 + 4 or len(fields) != 3:
+        return options
+    _, listing, rest = fields
     if listing:
         if not legacy_listing:
             listing = b'compiler.lst'
@@ -31,15 +41,15 @@ def staged_options(options, work, legacy_listing):
     return options[:128] + win_path(work / 'compiler.s').encode() + b'\0' + listing + b'\0' + rest
 
 
-def run_case(compiler, case_directory, work, remap, normalize_paths=False, legacy_listing=False):
+def run_case(compiler, case_directory, work, source_path, normalize_paths=False, legacy_listing=False):
     work.mkdir()
     try:
         input_file = work / 'input.i'
         option_file = work / 'options.bin'
         source = (case_directory / 'input.i').read_bytes()
-        if remap:
-            quoted = win_path(input_file).replace('\\', '\\\\').encode()
-            source = SOURCE_PATH.sub(lambda match: match[1] + quoted + match[2], source)
+        if source_path is not None:
+            quoted = win_path(input_file).replace('\\', '\\\\').replace('"', '\\"').encode()
+            source = source_path.sub(lambda match: match[1] + quoted + match[2], source)
         input_file.write_bytes(source)
 
         options = (case_directory / 'options.bin').read_bytes()
@@ -88,7 +98,7 @@ def main():
         normalization = manifest.get('normalization')
         if normalization is None and not args.work_root:
             parser.error('raw reference digests require --work-root with the original staging path')
-        if normalization not in (None, LEGACY_NORMALIZATION, NORMALIZATION):
+        if normalization not in (None, LEGACY_NORMALIZATION, LISTING_NORMALIZATION, NORMALIZATION):
             parser.error(f'unsupported reference normalization: {normalization!r}')
         remap = manifest.get('remap_source_paths', False)
         if args.remap_source_paths and not remap:
@@ -98,7 +108,10 @@ def main():
         if omitted := manifest['runs'].keys() - set(cases):
             parser.error(f'corpus lacks reference cases: {", ".join(sorted(omitted))}')
 
-    legacy_listing = bool(manifest) and normalization != NORMALIZATION
+    source_path = None
+    if remap:
+        source_path = SOURCE_PATH if not manifest or normalization == NORMALIZATION else LEGACY_SOURCE_PATH
+    legacy_listing = bool(manifest) and normalization in (None, LEGACY_NORMALIZATION)
     results = {}
     if args.work_root:
         args.work_root.mkdir(parents=True, exist_ok=True)
@@ -110,13 +123,13 @@ def main():
             if work.exists() or work.is_symlink():
                 parser.error(f'case staging directory already exists: {work}')
             try:
-                candidate = run_case(compiler, fixture, work, remap, normalization is not None, legacy_listing)
+                candidate = run_case(compiler, fixture, work, source_path, normalization is not None, legacy_listing)
             except ValueError as error:
                 parser.error(f'{case}: {error}')
             if args.record:
                 results[case] = candidate
                 continue
-            baseline = run_case(reference, fixture, work, remap) if reference else manifest['runs'][case]
+            baseline = run_case(reference, fixture, work, source_path) if reference else manifest['runs'][case]
             differences = [key for key, value in candidate.items() if value != baseline[key]]
             results[case] = {'differences': differences, 'compiler': candidate}
             if differences:

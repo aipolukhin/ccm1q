@@ -140,9 +140,18 @@ def driver_regressions(compiler):
 def corpus_regressions(compiler):
     with TemporaryDirectory(prefix='ccm1q-replay-') as name:
         root = Path(name)
+        syntax_error = (AUDIT / 'errors/x01_syntax_errors.i').read_bytes()
+        directives = {
+            'line-windows': rb'#line 12 "C:\\source\\input.c"',
+            'line-whitespace': rb'  # line 12 "C:\\source\\input.c"',
+            'line-posix': b'#line 12 "/source/input.c"',
+            'line-relative': b'#line 12 "source/input.c"',
+        }
         sources = {
             'valid': b'int increment(int value) { return value + 1; }\n',
-            'syntax': (AUDIT / 'errors/x01_syntax_errors.i').read_bytes(),
+            'syntax': syntax_error,
+            'header-only': b'int value;\n',
+            **{case: directive + b'\n' + syntax_error for case, directive in directives.items()},
         }
         cases = root / 'cases.json'
         all_cases = json.dumps({'cases': [{'case': case} for case in sources]})
@@ -154,21 +163,28 @@ def corpus_regressions(compiler):
             fixture.mkdir(parents=True)
             (fixture / 'input.i').write_bytes(source)
             listing = win_path(external_listing).encode() if case == 'valid' else b''
-            (fixture / 'options.bin').write_bytes(options_for(0, 4, listing=listing))
+            options = options_for(0, 4, listing=listing)
+            (fixture / 'options.bin').write_bytes(options[:128] if case == 'header-only' else options)
 
         command = [sys.executable, AUDIT.parent / 'compiler_corpus.py', compiler, root]
         digest_file = root / 'portable.json'
-        subprocess.run([*command, '--record', digest_file], check=True)
+        subprocess.run([*command, '--record', digest_file, '--remap-source-paths'], check=True)
         recorded = json.loads(digest_file.read_text())['runs']
         if recorded['valid']['exit'] or recorded['syntax']['exit'] != 1:
             raise SystemExit('Corpus fixtures did not exercise assembly and diagnostics')
         if recorded['valid']['files'].keys() != {'compiler.s', 'compiler.lst'}:
             raise SystemExit('The recorded result must include assembly and listing digests')
+        if recorded['header-only']['exit'] != 1 or recorded['header-only']['files']:
+            raise SystemExit('The header-only options case must record a diagnostic without output files')
+        if recorded['line-windows']['exit'] != 1 or any(
+            recorded[case] != recorded['line-windows'] for case in directives
+        ):
+            raise SystemExit('Equivalent source directives produced different diagnostics after remapping')
         subprocess.run([*command, '--expected', digest_file], check=True)
         if external_listing.read_bytes() != b'preserve this listing\n':
             raise SystemExit('Corpus replay or recording overwrote the external listing')
 
-        cases.write_text(json.dumps({'cases': [{'case': 'valid'}]}))
+        cases.write_text(json.dumps({'cases': [{'case': case} for case in sources if case != 'syntax']}))
         omitted = subprocess.run([*command, '--expected', digest_file], capture_output=True)
         if omitted.returncode != 2 or b'corpus lacks reference cases: syntax' not in omitted.stderr:
             raise SystemExit('Corpus replay accepted an omitted case')

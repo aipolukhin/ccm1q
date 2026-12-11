@@ -701,7 +701,7 @@ int inv_parse_postfix_expression_string_text(unsigned int symbol, char *out, int
   return inv_parse_postfix_expression_string_literal((*found)->literal, out, size);
 }
 
-/* a literal's C text (see inv_parse_postfix_expression_string_text).  O(the literal) */
+/* A literal's C text (see decode_string_char 00492a00 above). O(length) time, O(1) space. */
 int inv_parse_postfix_expression_string_literal(const InvGenString *s, char *out, int size)
 {
   int k, n = 0;
@@ -709,21 +709,26 @@ int inv_parse_postfix_expression_string_literal(const InvGenString *s, char *out
     return 0;
   out[n++] = '"';
   int letters = !inv_rules_off("print_string_escapes");
-  for ( k = 0; k < s->length && n < size - 6; ++k )
+  for ( k = 0; k < s->length; ++k )
   {
     unsigned char c = s->bytes[k];
+    char encoded[5] = {(char)c};
+    int width = 1;
     if ( c == '"' || c == '\\' || (c == '?' && k && s->bytes[k - 1] == '?'
                                     && (!letters || (k + 1 < s->length && s->bytes[k + 1] && strchr("=(/)'<!>-", s->bytes[k + 1])))) )
-      out[n++] = '\\', out[n++] = (char)c;
-    else if ( c >= 32 && c < 127 )
-      out[n++] = (char)c;
-    else if ( letters && c >= 7 && c <= 13 )
-      out[n++] = '\\', out[n++] = "abtnvfr"[c - 7];
-    else
-      n += snprintf(out + n, (unsigned int)(size - n), "\\%03o", c);
+      encoded[0] = '\\', encoded[1] = (char)c, width = 2;
+    else if ( c < 32 || c >= 127 )
+    {
+      if ( letters && c >= 7 && c <= 13 )
+        encoded[0] = '\\', encoded[1] = "abtnvfr"[c - 7], width = 2;
+      else
+        width = snprintf(encoded, sizeof(encoded), "\\%03o", (unsigned int)c);
+    }
+    if ( width > size - n - 2 )  /* Reserve the closing quote and the NUL. */
+      return 0;
+    memcpy(out + n, encoded, (size_t)width);
+    n += width;
   }
-  if ( k < s->length )
-    return 0;
   out[n++] = '"', out[n] = 0;
   return n;
 }

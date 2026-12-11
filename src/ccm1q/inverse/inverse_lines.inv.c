@@ -234,8 +234,8 @@ static size_t quoted_width(const char *text)
    A term may be a product (switch lines_scaled_term): inst 0044db64 prints an index's scaled constant as "<s>*<k>"
    (the rule 004aa3c8's "{4*$r}(,{$l})", inv_lines_scaled_product below), which as68000 evaluates, "4*1(A5,D7.L*4)"
    the adapter's "4(A5,D7.L*4)" (the recorded example's `ad_buff[cnt_five + 1]`; traced:
-   the original compiler trace analysis/phase12/traces/array-sum-v1.txt).  The canonical text into out (numbers
-   in hex).  O(line) */
+   the original compiler trace analysis/phase12/traces/array-sum-v1.txt). Canonicalize complete numeric runs.
+   Other operators outside quoted tokens leave the comparison to the exact text. O(line) time, O(1) space. */
 static int assembled_text(const char *line, char *out, int size)
 {
   int i = 0, n = 0, immediate = 0, scaled_term_off = inv_rules_off("lines_scaled_term");
@@ -258,6 +258,22 @@ static int assembled_text(const char *line, char *out, int size)
       immediate = 0;
       continue;
     }
+    /* A register's fixed index scale is part of the addressing syntax. */
+    if ( c == '*' && line[i + 1] && strchr("1248", line[i + 1]) && strchr(",)", line[i + 2]) )
+    {
+      out[n++] = line[i++];
+      out[n++] = line[i++];
+      continue;
+    }
+    if ( c == '&' && ((line[i + 1] >= 'A' && line[i + 1] <= 'Z') || (line[i + 1] >= 'a' && line[i + 1] <= 'z'))
+         && line[i + 2] == '&' )
+    {
+      memcpy(out + n, line + i, 3);
+      n += 3, i += 3;
+      continue;
+    }
+    if ( strchr("*/<>=^&|~!", c) )
+      return -1;
     int term_start = (c >= '0' && c <= '9' && (!i || !word_character(line[i - 1])))
                      || ((c == '+' || c == '-') && line[i + 1] >= '0' && line[i + 1] <= '9');
     if ( term_start )
@@ -277,6 +293,12 @@ static int assembled_text(const char *line, char *out, int size)
         sum += term;
         i = (int)(end - line);
       }
+      const char *after = line + i + strspn(line + i, " \t");
+      /* An absolute operand can carry a size suffix, separate from its value. */
+      if ( after == line + i && after[0] == '.' && after[1] && strchr("WwLl", after[1]) )
+        after += 2;
+      if ( *after && !strchr(",()[]\r\n;", *after) )
+        return -1;
       if ( immediate )
         n += snprintf(out + n, (unsigned int)(size - n), "%#x", sum & mask);
       else if ( symbol_before && sum )
@@ -300,13 +322,26 @@ static int assembled_text(const char *line, char *out, int size)
   out[n] = 0;
   return line[i] ? -1 : n;
 }
+
+typedef struct { const char *label; int width; unsigned int address; } LinesLiteralBinding;
+
+/* Order literal label spellings without copying or terminating their tokens. O(label length) time, O(1) space. */
+static int by_literal_label(const void *a, const void *b)
+{
+  const LinesLiteralBinding *x = a, *y = b;
+  return x->width == y->width ? memcmp(x->label, y->label, (size_t)x->width) : x->width - y->width;
+}
+
 /* two lines the same code as the assembler evaluates them (assembled_text); a literal's internal label (`_<digits>`,
    put_internal_label_line of the constant's label: its address the link's) where the other has a number is that
-   number when the image has a literal there (the DATA rows' table, inv_gen_literal_words).  1 when equal.
-   O(line + log literals) */
+   number when the image has a literal there (the DATA rows' table, inv_gen_literal_words). Every use of a label
+   within the comparison must agree on its address. O(line + k log literals + line log k) time for k substitutions,
+   O(line) scratch bounded by INV_LINE. */
 int inv_lines_same_code(const char *a, const char *b)
 {
   char x[2 * INV_LINE], y[2 * INV_LINE];
+  LinesLiteralBinding bindings[INV_LINE];  /* Each substitution consumes at least two characters of x. */
+  int count = 0;
   const char *p, *q;
   if ( !strcmp(a, b) )
     return 1;
@@ -328,18 +363,37 @@ int inv_lines_same_code(const char *a, const char *b)
     const char *label = *p == '_' && p[1] >= '0' && p[1] <= '9' ? p : *q == '_' && q[1] >= '0' && q[1] <= '9' ? q : 0;
     const char *number = label == p ? q : p;
     unsigned int words[2];
-    if ( label && (label == (label == p ? x : y) || !word_character(label[-1])) && *number >= '0' && *number <= '9' && !inv_rules_off("lines_literal_label")
-         && inv_gen_literal_words((unsigned int)strtoul(number, 0, 0), words) )
+    if ( label && (label == (label == p ? x : y) || !word_character(label[-1]))
+         && *number >= '0' && *number <= '9' && (number == (number == p ? x : y) || !word_character(number[-1]))
+         && !inv_rules_off("lines_literal_label") )
     {
-      p += strspn(p, label == p ? "_0123456789" : "0123456789abcdefxABCDEFX");
-      q += strspn(q, label == q ? "_0123456789" : "0123456789abcdefxABCDEFX");
-      continue;
+      int width = 1 + (int)strspn(label + 1, "0123456789");
+      char *number_end;
+      unsigned int address = (unsigned int)strtoul(number, &number_end, 0);
+      if ( !word_character(label[width]) && !word_character(*number_end) && inv_gen_literal_words(address, words) )
+      {
+        bindings[count++] = (LinesLiteralBinding){label, width, address};
+        if ( label == p )
+          p += width, q = number_end;
+        else
+          q += width, p = number_end;
+        continue;
+      }
     }
     if ( *p != *q )
       return 0;
     ++p, ++q;
   }
-  return !*p && !*q;
+  if ( *p || *q )
+    return 0;
+  if ( count > 1 )
+  {
+    qsort(bindings, (size_t)count, sizeof(bindings[0]), by_literal_label);
+    for ( int i = 1; i < count; ++i )
+      if ( bindings[i - 1].address != bindings[i].address && !by_literal_label(bindings + i - 1, bindings + i) )
+        return 0;
+  }
+  return 1;
 }
 
 /* a region's text as the assembler evaluated it, undone for an index's scaled constant: an operand rule whose template

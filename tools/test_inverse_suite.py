@@ -105,6 +105,7 @@ def main():
                     command.append('check-memory-option')
             print(f'Running {name}', flush=True)
             env = dict(os.environ, LC_ALL='C', TZ='UTC')
+            env.pop('INV_BUILD_ONLY', None)
             env.setdefault('CCM1Q_INVERSE_TIMEOUT', '60')
             run = subprocess.run(command, env=env)
             if run.returncode:
