@@ -1,0 +1,588 @@
+{
+  "ida": "9.3",
+  "input_sha256": "24ab0df69c02fef1705add56bc3f5a3e7a9c0dbab4f193e4d80d3de81d96f13b",
+  "rows": [
+    {
+      "address": "00401282",
+      "source": "frontend/cxx/00401282_cxx_add_friend.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00401cb0",
+      "source": "optimizer/00401cb0_opt_freq.c",
+      "remaining_offsets": [
+        "unknown_2c"
+      ],
+      "context": "The variable payload at +0x2c refers to a separate lifetime record. Its +0x10 set is used to find available assignments and its +0x14 gates that query."
+    },
+    {
+      "address": "00404ec3",
+      "source": "optimizer/registers/00404ec3_repl_auto.c",
+      "remaining_offsets": [
+        "unknown_00",
+        "unknown_28"
+      ],
+      "context": "The error path prints the first word of the statement handle as a line number. The load-node variant at +0x28 retains the nominal variable when the load is materialized."
+    },
+    {
+      "address": "00405f4c",
+      "source": "backend/m68k/block_output/00405f4c_genasm.c",
+      "remaining_offsets": [
+        "unknown_0c"
+      ],
+      "context": "The assembly format that reaches this access treats the first word of source-analysis payload +0x0c as a gensym ID. Zero elides the name."
+    },
+    {
+      "address": "00406eec",
+      "source": "frontend/cxx/00406eec_cxx_mark_inline_arguments.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0040716d",
+      "source": "frontend/cxx/0040716d_cxx_substitute_inline_arguments.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00407454",
+      "source": "frontend/cxx/00407454_cxx_replace_symbol_in_expression.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004075e0",
+      "source": "frontend/cxx/004075e0_cxx_copy_saved_argument_tree.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004077cd",
+      "source": "frontend/cxx/004077cd_cxx_copy_saved_argument_parameters.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004083a1",
+      "source": "ir/actions/004083a1_add_asm_action.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0040878c",
+      "source": "ir/actions/0040878c_insert_action_before_tail.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00408da0",
+      "source": "frontend/types/00408da0_bb_ebcc.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00409125",
+      "source": "shared/00409125_bb_eret.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00409379",
+      "source": "frontend/types/00409379_bb_esw.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00409798",
+      "source": "ir/actions/00409798_add_home_reg.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00409843",
+      "source": "ir/actions/00409843_add_home_reg_at.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004098c8",
+      "source": "ir/actions/004098c8_add_home_frame.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0040994b",
+      "source": "ir/actions/0040994b_add_home_frame_at.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00409a4c",
+      "source": "ir/actions/00409a4c_add_home_arg.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00409c39",
+      "source": "output/00409c39_emit_string_data.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00409efc",
+      "source": "ir/actions/00409efc_new_data_string_action.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00409f57",
+      "source": "ir/actions/00409f57_add_data_int.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00409fd3",
+      "source": "ir/actions/00409fd3_add_data_float.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0040a059",
+      "source": "ir/actions/0040a059_add_data_pad.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0040a0cc",
+      "source": "ir/actions/0040a0cc_add_data_address.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0040a178",
+      "source": "ir/actions/0040a178_add_data_label.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0040a21b",
+      "source": "ir/actions/0040a21b_add_data_space.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0040a2b2",
+      "source": "backend/m68k/block_output/0040a2b2_block_count_expected.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0040aa91",
+      "source": "ir/actions/0040aa91_find_last_block_action_of_kind.c",
+      "remaining_offsets": [
+        "unknown_14"
+      ],
+      "context": "The first word of the block extension at +0x14 is the last action. The search walks backward from it until a matching action kind."
+    },
+    {
+      "address": "00415784",
+      "source": "frontend/cxx/00415784_cxx_resolve_member_call_arguments.c",
+      "remaining_offsets": [
+        "unknown_07"
+      ],
+      "context": "The high bit of the nominal byte at +0x07 selects a special member-call signature. The argument encoder and assignability check also inspect this bit."
+    },
+    {
+      "address": "00417505",
+      "source": "frontend/cxx/00417505_cxx_append_default_call_arguments.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0042101d",
+      "source": "backend/m68k/0042101d_backend_materialize_expression.c",
+      "remaining_offsets": [
+        "unknown_28"
+      ],
+      "context": "The materialized expression clears the +0x28 node word after marking the indirection. Other node variants use this word for context."
+    },
+    {
+      "address": "00421931",
+      "source": "ir/expressions/00421931_copy_expression_tree.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00425210",
+      "source": "frontend/cxx/00425210_cxx_member_initializers.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00425a0f",
+      "source": "frontend/cxx/00425a0f_cxx_begin_constructor_body.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0042737c",
+      "source": "frontend/cxx/0042737c_cxx_check_class_initialization.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0042977c",
+      "source": "ir/expressions/0042977c_node_allocate.c",
+      "remaining_offsets": [
+        "unknown_18"
+      ],
+      "context": "A newly allocated expression starts with a cleared +0x18 word. Parsing can reuse its low byte for declarator qualifiers."
+    },
+    {
+      "address": "0042991e",
+      "source": "optimizer/registers/0042991e_alloc_action.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00429ceb",
+      "source": "optimizer/flow/00429ceb_ccm_allocate_owner.c",
+      "remaining_offsets": [
+        "unknown_4c"
+      ],
+      "context": "The owner initializer writes the all-ones sentinel to the +0x4c word. This function provides no consumer for that value."
+    },
+    {
+      "address": "0042a033",
+      "source": "frontend/cxx/0042a033_cxx_linkage_differs.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0042b67a",
+      "source": "frontend/cxx/0042b67a_cxx_parse_default_argument.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0042b786",
+      "source": "frontend/cxx/0042b786_cxx_merge_function_defaults.c",
+      "remaining_offsets": [
+        "unknown_15"
+      ],
+      "context": "While searching earlier declarations, a nonzero +0x15 byte on a parameter rejects that candidate. The same offset is declared linkage in symbol records."
+    },
+    {
+      "address": "0042c318",
+      "source": "frontend/cxx/0042c318_cxx_make_static_initializer_guard.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0042fda1",
+      "source": "frontend/cxx/0042fda1_cxx_is_abstract_class.c",
+      "remaining_offsets": [
+        "unknown_09"
+      ],
+      "context": "The descriptor test reads only bit 7 of the byte at +0x09. This query uses that bit to decide whether the class is abstract."
+    },
+    {
+      "address": "0042ff5d",
+      "source": "frontend/cxx/0042ff5d_cxx_insert_symbol_at_scope.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004305d4",
+      "source": "frontend/cxx/004305d4_cxx_next_same_name_in_scope.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004315de",
+      "source": "frontend/types/004315de_encode_argument_types.c",
+      "remaining_offsets": [
+        "unknown_07"
+      ],
+      "context": "The nominal byte's high bit at +0x07 skips the explicit parameter-list encoding."
+    },
+    {
+      "address": "00434985",
+      "source": "backend/m68k/selection/00434985_fcnargmrg.c",
+      "remaining_offsets": [
+        "unknown_08"
+      ],
+      "context": "The argument merge clears bit 1 in the descriptor flags at +0x08 when processing case 4."
+    },
+    {
+      "address": "004387f5",
+      "source": "frontend/parser/004387f5_parse_declarator.c",
+      "remaining_offsets": [
+        "unknown_0b",
+        "unknown_18"
+      ],
+      "context": "The declarator scratch node tests bits 1 and 2 at +0x0b and accumulates token qualifiers in the low byte at +0x18. These are parser uses of expression storage."
+    },
+    {
+      "address": "0043be14",
+      "source": "frontend/cxx/0043be14_cxx_make_object_temporary.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00445424",
+      "source": "shared/00445424_dofunc.c",
+      "remaining_offsets": [
+        "unknown_08"
+      ],
+      "context": "The function descriptor at +0x08 receives bit 20 when the current function symbol receives the same bit."
+    },
+    {
+      "address": "004479d4",
+      "source": "backend/m68k/block_output/004479d4_genblk.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0044982a",
+      "source": "optimizer/flow/0044982a_get_def_handle.c",
+      "remaining_offsets": [
+        "unknown_14"
+      ],
+      "context": "A nonzero low byte of +0x14 leads this lookup through its follow-up path. The definition scan uses the same byte as its continuation test."
+    },
+    {
+      "address": "0044af23",
+      "source": "frontend/cxx/0044af23_cxx_complete_class_default_arguments.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0044b976",
+      "source": "frontend/cxx/0044b976_cxx_scan_function_for_inline.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00455323",
+      "source": "backend/m68k/00455323_backend_copy_expression_node.c",
+      "remaining_offsets": [
+        "unknown_18"
+      ],
+      "context": "The copied expression clears +0x18 after copying the entire node, as the allocator does for a new node."
+    },
+    {
+      "address": "0045615e",
+      "source": "frontend/lexer/0045615e_scan_defs.c",
+      "remaining_offsets": [
+        "unknown_14"
+      ],
+      "context": "The definition scan repeats while the low byte of the event handle word at +0x14 is set."
+    },
+    {
+      "address": "00456e6c",
+      "source": "optimizer/00456e6c_lv_repair_block.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0045b115",
+      "source": "support/0045b115_convert_argument_to_formal.c",
+      "remaining_offsets": [
+        "unknown_00",
+        "unknown_0c"
+      ],
+      "context": "The enum conversion checks the record-class byte at +0x14 and walks the enumerator list from the pointer at +0x00."
+    },
+    {
+      "address": "0045f3e0",
+      "source": "optimizer/0045f3e0_move_invariant.c",
+      "remaining_offsets": [
+        "unknown_08"
+      ],
+      "context": "The hoisted action inherits word +0x08 from the source item's block. This path copies it without interpreting it."
+    },
+    {
+      "address": "0045f69b",
+      "source": "optimizer/0045f69b_move_invar_temp.c",
+      "remaining_offsets": [
+        "unknown_08"
+      ],
+      "context": "The temporary assignment action copies +0x08 from the original item context before rewiring the invariant."
+    },
+    {
+      "address": "004618af",
+      "source": "optimizer/registers/004618af_new_rewrite_use.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00461c06",
+      "source": "optimizer/flow/00461c06_set_expression_use.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00462591",
+      "source": "optimizer/flow/00462591_note_use_related_both.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004627b7",
+      "source": "optimizer/flow/004627b7_count_alias_use_26.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00462843",
+      "source": "optimizer/flow/00462843_ccm_get_expression_owner.c",
+      "remaining_offsets": [
+        "unknown_40",
+        "unknown_60"
+      ],
+      "context": "New expression owners clear both phase words at +0x40 and +0x60. Their uses are outside this constructor."
+    },
+    {
+      "address": "00462b5d",
+      "source": "optimizer/flow/00462b5d_set_owner_access.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00462ebc",
+      "source": "optimizer/flow/00462ebc_object_owner.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004636a7",
+      "source": "output/004636a7_dump_indexed_action_details.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "00468f2d",
+      "source": "optimizer/flow/00468f2d_indexed_address_scale.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004696e5",
+      "source": "optimizer/flow/004696e5_find_indirect_of.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0046d3fd",
+      "source": "optimizer/0046d3fd_rd_repair_block.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004720f0",
+      "source": "output/004720f0_dump_blocks_to_stream.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0047238a",
+      "source": "output/0047238a_dump_block_action.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004743c6",
+      "source": "support/004743c6_dump_dominators_and_loops.c",
+      "remaining_offsets": [
+        "unknown_48"
+      ],
+      "context": "The dominator table prints the +0x48 word next to the weighted count. The print site establishes its width and placement."
+    },
+    {
+      "address": "00476376",
+      "source": "optimizer/00476376_add_orefs.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0047660c",
+      "source": "frontend/functions/0047660c_mark_objects_of_item.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0047bd6f",
+      "source": "shared/0047bd6f_toobj.c",
+      "remaining_offsets": [
+        "unknown_08"
+      ],
+      "context": "For the selected encoded-word variant, bit 3 at +0x08 participates in the decision to encode a derivation reference."
+    },
+    {
+      "address": "0047e883",
+      "source": "frontend/cxx/0047e883_cxx_finalize_translation_unit.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0047ee0e",
+      "source": "frontend/cxx/0047ee0e_cxx_emit_pending_static_objects.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0047f2d6",
+      "source": "frontend/cxx/0047f2d6_cxx_find_virtual_cast_thunk.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0047f36d",
+      "source": "frontend/cxx/0047f36d_cxx_create_virtual_cast_thunk.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0047f562",
+      "source": "frontend/cxx/0047f562_cxx_get_virtual_call_thunk.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "004864ef",
+      "source": "backend/m68k/selection/004864ef_complete_struct_descriptor.c",
+      "remaining_offsets": [
+        "unknown_0c"
+      ],
+      "context": "With descriptor flag 0x40, the object name starts at +0x10 of the trailing descriptor-sized record. The common form uses its own name field."
+    },
+    {
+      "address": "00487704",
+      "source": "backend/m68k/selection/00487704_parameters_assignable.c",
+      "remaining_offsets": [
+        "unknown_07"
+      ],
+      "context": "When bit 7 of the +0x07 parameter byte is set on either side, the assignability check returns true without walking the parameters."
+    },
+    {
+      "address": "0048b8e7",
+      "source": "backend/m68k/selection/0048b8e7_make_increment.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0048bc20",
+      "source": "frontend/cxx/0048bc20_cxx_promote_anonymous_union_members.c",
+      "remaining_offsets": [],
+      "context": null
+    },
+    {
+      "address": "0048c4b1",
+      "source": "frontend/cxx/0048c4b1_cxx_anonymous_union_member_expression.c",
+      "remaining_offsets": [],
+      "context": null
+    }
+  ]
+}

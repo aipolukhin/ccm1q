@@ -1,0 +1,122 @@
+/* 00480267 cxx_emit_virtual_call_thunk (READ: IDA. Builds a thunk argument tree from the object, virtual-table offset and slot, then emits the virtual dispatch helper call.) */
+#include "ccm1q_raw.h"
+extern SdsCompilerActionCandidate *add_scope_begin() __asm__("FUN_00409bb3");
+extern char *__cdecl lib_strcpy(char *Destination, const char *Source) __asm__("FUN_00496ee0");
+extern char identifier_text __asm__("DAT_004be4e0");
+extern char str_vfcall[] __asm__("s__vfcall_004ae98c");
+extern int __cdecl ccm_find_internal_symbol(char) __asm__("FUN_0047b644");
+extern __int16 push_numbered_scope() __asm__("FUN_0047b2a5");
+extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int) __asm__("FUN_004291f5");
+extern char str_virtual_call_helper_parameter[4] __asm__("DAT_004ae994");
+extern SdsDerivationEntryCandidate *__cdecl cxx_default_function_derivation_table() __asm__("FUN_0047f742");
+extern _DWORD __cdecl copy_words8(_DWORD *, const _DWORD *) __asm__("FUN_004291da");
+extern int __cdecl allocate_member_offset(int *byte_count, SdsTypeHeaderCandidate *type_header, int allocation_mode, void **diagnostic_context) __asm__("FUN_004345e8");
+extern void advance_counter() __asm__("FUN_0047b2c6");
+extern int *__cdecl allocate_derivation_table(int *, __int16) __asm__("FUN_004297e0");
+extern unsigned int __cdecl mark_parameters(SdsTypeHeaderCandidate *type_header) __asm__("FUN_0043581d");
+extern int __cdecl declare_implicit_with_storage(SdsTypeHeaderCandidate *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class) __asm__("FUN_00434d80");
+extern int cxx_virtual_call_thunk_member __asm__("DAT_004b9ce4");
+extern int __cdecl cxx_vtable_pointer_offset(SdsNominalRecordCandidate *) __asm__("FUN_0048c7cb");
+extern int cxx_virtual_call_thunk_class __asm__("DAT_004b9cdc");
+extern void __cdecl make_pointer_type(SdsTypeHeaderCandidate *source, SdsTypeHeaderCandidate *destination) __asm__("FUN_00486adc");
+extern SdsNodeCandidate *__cdecl make_typed_constant(unsigned int, _DWORD *) __asm__("FUN_004553a0");
+extern SdsNominalRecordCandidate *__cdecl cxx_this_symbol(void) __asm__("FUN_00431546");
+extern SdsNodeCandidate *__cdecl make_variable_node(int) __asm__("FUN_004555cf");
+extern SdsNodeCandidate *__cdecl make_indirection(SdsNodeCandidate *) __asm__("FUN_0048b806");
+extern ccm1q_node_candidate *__cdecl cxx_make_offset_argument_pair(SdsNodeCandidate *first, unsigned int a2, SdsTypeHeaderCandidate *a3) __asm__("FUN_0042c265");
+extern ccm1q_node_candidate *__cdecl ccm1q_construct_72(ccm1q_node_candidate *first, ccm1q_node_candidate *second) __asm__("FUN_0040d422");
+extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeaderCandidate *type_header) __asm__("FUN_004857aa");
+extern SdsNodeCandidate *__cdecl convert_call_argument(SdsNodeCandidate *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal) __asm__("FUN_0040c4c5");
+extern int __cdecl parameter_bytes(SdsNominalRecordCandidate *) __asm__("FUN_00488125");
+extern SdsNodeCandidate *__cdecl make_symbol_value(SdsDerivationEntryCandidate *, SdsTypeHeaderCandidate *, int) __asm__("FUN_0043e365");
+extern SdsNodeCandidate *__cdecl make_typed_node(int opcode, SdsNodeCandidate *left, SdsNodeCandidate *right, unsigned int auxiliary24, SdsTypeHeaderCandidate *result_type) __asm__("FUN_0040b773");
+extern SdsCompilerActionCandidate *__cdecl add_statement_expression(int) __asm__("FUN_00407ddb");
+extern SdsCompilerActionCandidate *add_scope_end() __asm__("FUN_00409bf6");
+int __cdecl cxx_emit_virtual_call_thunk(int mode) __asm__("FUN_00480267");
+
+int __cdecl cxx_emit_virtual_call_thunk(int mode)
+{
+  (void)mode;
+  int this_symbol_index;
+  SdsNodeCandidate *this_symbol_node;
+  SdsNodeCandidate *this_argument_node;
+  SdsNodeCandidate *offset_pair;
+  SdsNodeCandidate *wrapped_offset_pair;
+  SdsNodeCandidate *slot_pair;
+  SdsNominalRecordCandidate *helper_formals;
+  SdsNodeCandidate *helper_designator;
+  unsigned int vtable_argument_offset;
+  unsigned int helper_argument_layout;
+  SdsNodeCandidate *virtual_slot_node;
+  SdsDerivationEntryCandidate *new_helper_derivation;
+  unsigned int virtual_slot;
+  /* The existing-helper path of the original leaves this slot unwritten. */
+  int argument_bytes = 0;
+  SdsDerivationEntryCandidate *helper_derivation;
+  SdsNodeCandidate *argument_tree;
+  SdsTypeHeaderCandidate offset_type;
+  int argument_ordinal;
+  unsigned int vtable_offset;
+  SdsTypeHeaderCandidate helper_type;
+  int dispatch_helper;
+  int helper_parameter;
+  void *formal_cursor;
+
+  add_scope_begin();
+  lib_strcpy(&identifier_text, str_vfcall);
+  dispatch_helper = ccm_find_internal_symbol(0);
+  if ( !dispatch_helper )
+  {
+    argument_bytes = 0;
+    push_numbered_scope();
+    ccm_create_internal_symbol((int *)&formal_cursor, nullptr, 114, 0);
+    helper_parameter = *ccm_create_internal_symbol(&dispatch_helper, str_virtual_call_helper_parameter, 96, 0);
+    helper_type.kind_qualifiers = 1;
+    helper_type.derivation_count = 2;
+    helper_type.derivation_table = cxx_default_function_derivation_table();
+    helper_type.derivation_index = -4;
+    copy_words8((_DWORD *)(helper_parameter + 24), (const _DWORD *)&helper_type);
+    allocate_member_offset(&argument_bytes, &helper_type, 3, nullptr);
+    ccm_create_internal_symbol(&dispatch_helper, nullptr, 115, 0);
+    advance_counter();
+    *((_DWORD *)formal_cursor + 1) = (4 * argument_bytes) & 0x1FFFC | 3;
+    allocate_derivation_table((int *)&helper_derivation, 1);
+    new_helper_derivation = helper_derivation;
+    helper_derivation->kind_or_flags = 2;
+    new_helper_derivation->polymorphic_payload = (unsigned int)formal_cursor;
+    helper_type.derivation_count = 1;
+    helper_type.derivation_table = helper_derivation;
+    helper_type.derivation_index = 0;
+    mark_parameters(&helper_type);
+    dispatch_helper = declare_implicit_with_storage(&helper_type, 0, 1, 0);
+  }
+  virtual_slot = (unsigned __int16)*(_DWORD *)(cxx_virtual_call_thunk_member + 4);
+  vtable_offset = cxx_vtable_pointer_offset((SdsNominalRecordCandidate *)cxx_virtual_call_thunk_class);
+  helper_type.kind_qualifiers = 1;
+  helper_type.derivation_count = 2;
+  helper_type.derivation_table = cxx_default_function_derivation_table();
+  helper_type.derivation_index = -4;
+  make_pointer_type(&helper_type, &offset_type);
+  helper_type.kind_qualifiers = 5;
+  helper_type.derivation_count = 0;
+  virtual_slot_node = make_typed_constant(virtual_slot, &helper_type);
+  vtable_argument_offset = vtable_offset;
+  this_symbol_index = cxx_this_symbol();
+  this_symbol_node = make_variable_node(this_symbol_index);
+  this_argument_node = make_indirection(this_symbol_node);
+  offset_pair = (SdsNodeCandidate *)cxx_make_offset_argument_pair(this_argument_node, vtable_argument_offset, &offset_type);
+  wrapped_offset_pair = make_indirection(offset_pair);
+  slot_pair = (SdsNodeCandidate *)ccm1q_construct_72((ccm1q_node_candidate *)wrapped_offset_pair, (ccm1q_node_candidate *)virtual_slot_node);
+  argument_tree = make_indirection(slot_pair);
+  formal_cursor = (void *)ccm_function_descriptor((SdsTypeHeaderCandidate *)(dispatch_helper + 24));
+  argument_ordinal = 1;
+  argument_tree = convert_call_argument(argument_tree, &argument_bytes, &formal_cursor, &argument_ordinal);
+  helper_type.derivation_count = 0;
+  helper_formals = (SdsNominalRecordCandidate *)ccm_function_descriptor((SdsTypeHeaderCandidate *)(dispatch_helper + 24));
+  helper_argument_layout = parameter_bytes(helper_formals);
+  helper_designator = make_symbol_value((SdsDerivationEntryCandidate *)dispatch_helper, (SdsTypeHeaderCandidate *)(dispatch_helper + 24), 0);
+  argument_tree = make_typed_node(48, argument_tree, helper_designator, helper_argument_layout, &helper_type);
+  add_statement_expression((int)argument_tree);
+  add_scope_end();
+  return 0;
+}

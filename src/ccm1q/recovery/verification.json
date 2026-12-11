@@ -1,0 +1,34 @@
+{
+  "forward_objects": {
+    "total": 1715,
+    "byte_identical": 1715,
+    "changes": []
+  },
+  "inverse_objects": {
+    "total": 1101,
+    "byte_identical": 1101,
+    "changes": []
+  },
+  "elf_sections": {
+    ".text": {
+      "matches": true,
+      "sha256": "d0effe47791999e0269713ee8ca758bf5b21a4306c28dbd17bf704a391690cf8"
+    },
+    ".rdata": {
+      "matches": true,
+      "sha256": "8b921ecbf77f6c89535adb38f3408f0eb4277fc1ebd252ee03eb821365bb833c"
+    },
+    ".original_data": {
+      "matches": true,
+      "sha256": "59b77d2d82f6c6b3b74c2daa779a2efc5dce3cde809eda71673de75322213f4e"
+    }
+  },
+  "elf_sha256": "80d4fe2bc2909bc00020e39f2f28933ad9b05fc886aa75a6ffcd83be233f924b",
+  "commands": {
+    "make build": "PASS",
+    "make check": "PASS",
+    "make smoke": "PASS",
+    "make test": "PASS"
+  },
+  "published_tree_marker_matches": 0
+}

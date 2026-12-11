@@ -1,0 +1,46 @@
+{
+  "forward_flags": [
+    "-m32",
+    "-O1",
+    "-fno-builtin",
+    "-fno-strict-aliasing",
+    "-fwrapv",
+    "-fsigned-char",
+    "-mms-bitfields",
+    "-mlong-double-64",
+    "-mfpmath=sse",
+    "-msse2",
+    "-fshort-wchar",
+    "-fno-vectorize",
+    "-fno-slp-vectorize",
+    "-fno-stack-protector",
+    "-fno-pie",
+    "-fms-extensions",
+    "-Werror=implicit-function-declaration",
+    "-DCCM1Q_TRACE"
+  ],
+  "runtime_flags": [
+    "-m32",
+    "-O1",
+    "-g",
+    "-fno-pie",
+    "-fno-builtin",
+    "-fwrapv",
+    "-fno-strict-aliasing",
+    "-mfpmath=sse",
+    "-msse2",
+    "-mlong-double-64",
+    "-DCCM1Q_TRACE"
+  ],
+  "include_profiles": {
+    "backend-views": "include/compat/backend-views",
+    "hexrays": "include/compat/hexrays",
+    "host": "include/host",
+    "ida": "include/compat/ida-syntax",
+    "legacy-minimal-types": "include/compat/legacy-minimal-types",
+    "nominal-types": "include/compat/nominal-types",
+    "output-bindings": "include/compat/output-bindings",
+    "record16": "include/compat/record16",
+    "storage": "include/compat/storage"
+  }
+}

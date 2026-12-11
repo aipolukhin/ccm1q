@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "original_pe_sha256": "24ab0df69c02fef1705add56bc3f5a3e7a9c0dbab4f193e4d80d3de81d96f13b",
+  "data_declarations": {
+    ".data": {
+      "size": 126708,
+      "relocations": 3124,
+      "link_labels": 5402,
+      "initializer_counts": {
+        "alignment": 1310,
+        "byte_table": 55,
+        "link_address": 937,
+        "link_addresses": 550,
+        "named_tables": 18,
+        "record_bytes": 871,
+        "state": 1078,
+        "storage": 496,
+        "string": 2571,
+        "value": 48
+      }
+    },
+    ".rdata": {
+      "size": 3072,
+      "relocations": 4,
+      "link_labels": 108,
+      "initializer_counts": {
+        "alignment": 3,
+        "byte_table": 6,
+        "link_addresses": 2,
+        "named_tables": 1,
+        "record_bytes": 9,
+        "state": 4,
+        "string": 85
+      }
+    }
+  },
+  "object_comparison": {
+    "data": {
+      "size": 126708,
+      "alignment": 16,
+      "binding_count": 5402,
+      "relocations": 3124,
+      "bytes_sha256": "81d601d2473892262074cfed5acd90bcdc781974ea5c8ec81e71da31e299a3ba",
+      "relocations_and_bindings_equal": true
+    },
+    "rdata": {
+      "size": 3072,
+      "alignment": 16,
+      "binding_count": 108,
+      "relocations": 4,
+      "bytes_sha256": "198dd05beeb4806549ac2c3ff1ec3f4409121d6396f0c7fb6506f8080c607b4d",
+      "relocations_and_bindings_equal": true
+    }
+  },
+  "elf_comparison": {
+    "sections": {
+      ".text": {
+        "address": "00100000",
+        "size": 532614,
+        "sha256": "d0effe47791999e0269713ee8ca758bf5b21a4306c28dbd17bf704a391690cf8",
+        "matches": true
+      },
+      ".rdata": {
+        "address": "004a0000",
+        "size": 3072,
+        "sha256": "8b921ecbf77f6c89535adb38f3408f0eb4277fc1ebd252ee03eb821365bb833c",
+        "matches": true
+      },
+      ".original_data": {
+        "address": "004a1000",
+        "size": 126708,
+        "sha256": "59b77d2d82f6c6b3b74c2daa779a2efc5dce3cde809eda71673de75322213f4e",
+        "matches": true
+      }
+    },
+    "global_symbols": 7796,
+    "global_addresses_equal": true,
+    "before_sha256": "80d4fe2bc2909bc00020e39f2f28933ad9b05fc886aa75a6ffcd83be233f924b",
+    "after_sha256": "64941eb5203b93c9aa897cb473e511c7cb087eec447b21a75ed59084ce2a061f",
+    "elf_byte_identical": false,
+    "elf_without_symbols_and_debug_equal": true
+  },
+  "verification_without_original_pe": {
+    "isolated_build": true,
+    "checks": {
+      "make build": "PASS",
+      "make check": "PASS",
+      "make smoke": "PASS",
+      "make test": "PASS"
+    }
+  }
+}

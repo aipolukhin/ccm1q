@@ -1,0 +1,41 @@
+/* 0041dbe8 cxx_passes_class_copy (READ: IDA. Checks for copy construction, virtual structure or a nontrivial base or member after unwrapping array element types.) */
+#include "ccm1q_raw.h"
+extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *) __asm__("FUN_004291da");
+extern void __cdecl ccm_header_base_step(SdsTypeHeaderCandidate *, SdsTypeHeaderCandidate *) __asm__("FUN_00486a80");
+extern int __cdecl ccm_derivation_kind(SdsTypeHeaderCandidate *) __asm__("FUN_004856d0");
+extern SdsTypeDescriptorCandidate *__cdecl struct_descriptor(SdsTypeHeaderCandidate *) __asm__("FUN_00486495");
+extern SdsNominalRecordCandidate *__cdecl cxx_find_copy_constructor(SdsNominalRecordCandidate *) __asm__("FUN_0041daf6");
+extern SdsNominalRecordCandidate *__cdecl cxx_find_virtual_base_list(SdsNominalRecordCandidate *) __asm__("FUN_0041d735");
+extern SdsNominalRecordCandidate *__cdecl cxx_find_vtable_pointer(SdsNominalRecordCandidate *) __asm__("FUN_0048c740");
+extern SdsNominalRecordCandidate *__cdecl next_base_class_record(SdsNominalRecordCandidate *) __asm__("FUN_00430057");
+extern SdsNominalRecordCandidate **__cdecl next_member_record(SdsNominalRecordCandidate **, SdsNominalRecordCandidate **) __asm__("FUN_00486f3a");
+extern int __cdecl is_struct_or_union_type(const SdsTypeHeaderCandidate *) __asm__("FUN_0042f647");
+int __cdecl cxx_passes_class_copy(const SdsTypeHeaderCandidate *source_type) __asm__("FUN_0041dbe8");
+
+int __cdecl cxx_passes_class_copy(const SdsTypeHeaderCandidate *source_type)
+{
+  SdsTypeHeaderCandidate element_type;
+  copy_words8((unsigned int *)&element_type, (const unsigned int *)source_type);
+  while ( ccm_derivation_kind(&element_type) == 3 )
+    ccm_header_base_step(&element_type, &element_type);
+  if ( !is_struct_or_union_type(&element_type) )
+    return 0;
+
+  SdsNominalRecordCandidate *class_record = (SdsNominalRecordCandidate *)struct_descriptor(&element_type);
+  if ( cxx_find_copy_constructor(class_record) || cxx_find_virtual_base_list(class_record) || cxx_find_vtable_pointer(class_record) )
+    return 1;
+  for ( SdsNominalRecordCandidate *base = next_base_class_record(class_record); base; base = next_base_class_record(base) )
+  {
+    if ( cxx_passes_class_copy(&base->type_header_18) )
+      return 1;
+  }
+  SdsNominalRecordCandidate *member = class_record;
+  for ( ;; )
+  {
+    next_member_record(&member, &member);
+    if ( !member || member->record_class_14 != 'b' )
+      return 0;
+    if ( (member->flags_08 & 0x02002000) == 0 && cxx_passes_class_copy(&member->type_header_18) )
+      return 1;
+  }
+}

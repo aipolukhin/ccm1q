@@ -1,0 +1,11 @@
+char s1[] = "hello, world";
+char s2[] = "quote \" dollar $ backslash \\ tab\t bell\a end\n";
+char s3[40] = "short";
+char s4[3] = "abcdef";
+char s5[] = "a very long string literal that goes past thirty two characters on one line of data";
+static char s6[] = "\x01\x02\x7f\x80\xff mixed";
+char s7[] = "";
+char s8[2] = "";
+char *p1 = "pointer string";
+char t1[5] = { 'a', 'b' };
+char s9[] = "two" " parts" " joined";
