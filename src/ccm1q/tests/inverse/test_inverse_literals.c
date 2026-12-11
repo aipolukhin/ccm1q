@@ -1,16 +1,42 @@
 #include "ccm1q_raw.h"
+#include "compiler_init.h"
 #include "inverse.h"
 
 int test_main(int argc, const char **argv, const char **envp) __asm__("FUN_00418282");
+int write(int fd, const void *buffer, unsigned int size);
+extern int reset_symbol_tables(void) __asm__("FUN_0047b41a");
+
+/* Verify the allocated symbol's type and spelling for this literal. O(length) time, O(1) space. */
+static int literal_matches(unsigned int symbol, const InvType *type, int expected_width, const char *expected)
+{
+  int kind = 0, width = 0;
+  char text[32] = "";
+  if ( symbol )
+  {
+    inv_set_derivation_at(type, 0, &kind, &width);
+    inv_parse_postfix_expression_string_text(symbol, text, sizeof(text));
+  }
+  if ( symbol && kind == 3 && width == expected_width && !strcmp(text, expected) )
+    return 1;
+  char diagnostic[160];
+  int size = snprintf(diagnostic, sizeof(diagnostic), "Literal %s produced symbol %x, derivation %d of width %d, text %s\n",
+                      expected, symbol, kind, width, text);
+  if ( size > 0 && (size_t)size < sizeof(diagnostic) )
+    write(2, diagnostic, (unsigned int)size);
+  return 0;
+}
 
 /* Literal text from toobj (0047bd6f) and the image registry. O(1) time and space for these fixtures. */
 int test_main(int argc, const char **argv, const char **envp)
 {
   static const unsigned char old_image[] = "\0\0old";
-  static const unsigned char new_image[] = "\0\0new";
+  static const unsigned char new_image[] = "\0\0newer";
   const unsigned int base = 0x1000;
   const InvGenString *string;
-  (void)argc, (void)argv, (void)envp;
+  const InvType *type = 0;
+  unsigned int old_symbol, new_symbol;
+  char text[32];
+  (void)envp;
 
   if ( inv_lines_same_code("\tDC.B\t\"1+1\",0\n", "\tDC.B\t\"2\",0\n") )
     return 1;
@@ -19,16 +45,25 @@ int test_main(int argc, const char **argv, const char **envp)
   if ( inv_lines_same_code("\tDC.B\t\"x\\\"1+1\",0\n", "\tDC.B\t\"x\\\"2\",0\n") )
     return 3;
 
+  if ( argc < 2 )
+    return 4;
+  compiler_init(argv[1]);
+  reset_symbol_tables();
   inv_gen_strings_image(old_image, base, sizeof(old_image), base + 2, base + sizeof(old_image));
   string = inv_gen_string_in_image(base + 2);
-  if ( !string || string->length != 3 || memcmp(string->bytes, "old", 3) )
-    return 4;
-  inv_gen_strings_image(new_image, base, sizeof(new_image), base + 2, base + sizeof(new_image));
-  string = inv_gen_string_in_image(base + 2);
-  if ( !string || string->length != 3 || memcmp(string->bytes, "new", 3) )
+  old_symbol = inv_parse_postfix_expression_string_symbol(string, &type);
+  if ( !literal_matches(old_symbol, type, 4, "\"old\"") )
     return 5;
-  inv_gen_strings_image(0, 0, 0, 0, 0);
-  if ( inv_gen_string_in_image(base + 2) )
+  inv_gen_strings_image(new_image, base, sizeof(new_image), base + 2, base + sizeof(new_image));
+  if ( inv_parse_postfix_expression_string_address(old_symbol)
+       || inv_parse_postfix_expression_string_text(old_symbol, text, sizeof(text)) )
     return 6;
+  string = inv_gen_string_in_image(base + 2);
+  new_symbol = inv_parse_postfix_expression_string_symbol(string, &type);
+  if ( new_symbol == old_symbol || !literal_matches(new_symbol, type, 6, "\"newer\"") )
+    return 7;
+  inv_gen_strings_image(0, 0, 0, 0, 0);
+  if ( inv_gen_string_in_image(base + 2) || inv_parse_postfix_expression_string_address(new_symbol) )
+    return 8;
   return 0;
 }

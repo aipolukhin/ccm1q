@@ -20,7 +20,7 @@ CASES = {
     'test_edit': ('256',),
     'test_fold_stack': None,
     'test_inst': ('4',),
-    'test_inverse_literals': None,
+    'test_inverse_literals': (),
     'test_layer_frame': ('S',),
     'test_layer_inst': ('S',),
     'test_layer_peep': ('256',),
@@ -62,6 +62,7 @@ GATE = (
     'test_edit',
     'test_fold_stack',
     'test_inverse_literals',
+    'test_live_inst',
     'test_real_asm',
     'test_real_block_copy',
     'test_real_declared_split',
@@ -87,16 +88,21 @@ def main():
 
     failed = []
     with TemporaryDirectory(prefix='ccm1q-inverse-') as capture:
+        memory_options = Path(capture) / 'memory-options.bin'
+        memory_options.write_bytes(OPTIONS.read_bytes()[:-1] + b'M1\0\0')
         for name in selected:
             command = [sys.executable, RUNNER, TESTS / (name + '.c')]
             if CASES[name] is not None:
-                command.append(OPTIONS)
+                focused_options = name == 'test_live_inst' and not args.all
+                command.append(memory_options if focused_options else OPTIONS)
                 for arg in CASES[name]:
                     if arg.endswith('.i'):
                         fixture = (TESTS / arg).resolve(strict=True)
                         command.append(fixture)
                     else:
                         command.append(arg.format(capture=capture))
+                if focused_options:
+                    command.append('check-memory-option')
             print(f'Running {name}', flush=True)
             env = dict(os.environ, LC_ALL='C', TZ='UTC')
             env.setdefault('CCM1Q_INVERSE_TIMEOUT', '60')

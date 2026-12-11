@@ -14,6 +14,7 @@ static unsigned long trace_sequence;
 static const void *assembly_stream;
 static char assembly_line[8192];
 static size_t assembly_length;
+static int assembly_overflow;
 static unsigned matcher_depth;
 static uintptr_t node_registry[65536];
 static unsigned char node_snapshotted[65536];
@@ -853,22 +854,22 @@ int ccm_trace_match_return(int result, const char *function, int line,
     return result;
 }
 
+/* Map each source byte to the JSON character with the same code point.
+ * The return value counts the source bytes represented in the output. */
 static size_t escape_text(char *dest, size_t capacity, const char *src,
-                          size_t limit) {
-    size_t j = 0;
-    if (!src) { if (capacity) dest[0] = 0; return 0; }
-    for (size_t i = 0; i < limit && j + 7 < capacity; ++i) {
+                          size_t length) {
+    size_t i = 0, j = 0;
+    for (; i < length && j + 7 < capacity; ++i) {
         unsigned char c = (unsigned char)src[i];
-        if (!c) break;
         if (c == '"' || c == '\\') { dest[j++] = '\\'; dest[j++] = c; }
         else if (c == '\t') { dest[j++] = '\\'; dest[j++] = 't'; }
-        else if (c < 32) {
+        else if (c < 32 || c >= 127) {
             int n = snprintf(dest + j, capacity - j, "\\u%04x", (unsigned)c);
             j += (size_t)n;
         } else dest[j++] = c;
     }
     dest[j] = 0;
-    return j;
+    return i;
 }
 
 void ccm_trace_template(const char *function, int line, const void *record,
@@ -877,9 +878,9 @@ void ccm_trace_template(const char *function, int line, const void *record,
     char raw[1600], result[7200];
     node_snapshot(function, line, node);
     snapshot_unseen_children(function, line, node, 0);
-    escape_text(raw, sizeof(raw), source, 1000);
+    escape_text(raw, sizeof(raw), source, source ? strnlen(source, 1000) : 0);
     escape_text(result, sizeof(result), expanded,
-                expanded_bytes < 4096 ? expanded_bytes : 4096);
+                expanded ? strnlen(expanded, expanded_bytes < 4096 ? expanded_bytes : 4096) : 0);
     ccm_tracef("template_expand", function, line,
         "\"record\":%u,\"node\":%u,\"template\":\"%s\",\"expanded\":\"%s\",\"expanded_bytes\":%u",
         (unsigned)(uintptr_t)record, (unsigned)(uintptr_t)node,
@@ -890,20 +891,10 @@ void ccm_trace_set_asm_stream(const void *stream) { assembly_stream = stream; }
 
 static void emit_assembly_line(void) {
     char escaped[10500];
-    size_t j = 0;
-    for (size_t i = 0; i < assembly_length && j + 7 < sizeof(escaped); ++i) {
-        unsigned char c = (unsigned char)assembly_line[i];
-        if (c == '"' || c == '\\') { escaped[j++] = '\\'; escaped[j++] = c; }
-        else if (c == '\t') { escaped[j++] = '\\'; escaped[j++] = 't'; }
-        else if (c < 32) {
-            int n = snprintf(escaped + j, sizeof(escaped) - j, "\\u%04x", (unsigned)c);
-            j += (size_t)n;
-        } else escaped[j++] = c;
-    }
-    escaped[j] = 0;
+    size_t consumed = escape_text(escaped, sizeof(escaped), assembly_line, assembly_length);
     ccm_tracef("asm_line", "linux_runtime_v1.c", 0,
         "\"text\":\"%s\",\"truncated\":%s", escaped,
-        assembly_length == sizeof(assembly_line) ? "true" : "false");
+        assembly_overflow || consumed < assembly_length ? "true" : "false");
     if (assembly_length > 1 && assembly_line[0] == '_' &&
         ((assembly_line[1] >= 'A' && assembly_line[1] <= 'Z') ||
          (assembly_line[1] >= 'a' && assembly_line[1] <= 'z'))) {
@@ -916,6 +907,7 @@ static void emit_assembly_line(void) {
         if (i == assembly_length) trace_function_entry(escaped);
     }
     assembly_length = 0;
+    assembly_overflow = 0;
 }
 
 void ccm_trace_asm_char(const void *stream, int c) {
@@ -923,6 +915,8 @@ void ccm_trace_asm_char(const void *stream, int c) {
     if (c == '\n') { emit_assembly_line(); return; }
     if (assembly_length < sizeof(assembly_line))
         assembly_line[assembly_length++] = (char)c;
+    else
+        assembly_overflow = 1;
 }
 
 void ccm_trace_asm_close(const void *stream) {

@@ -2000,7 +2000,7 @@ enum { INV_DRIVER_OBJ_AN = 1, INV_DRIVER_ADJUST, INV_DRIVER_LV_ACTION, INV_DRIVE
        INV_DRIVER_APPLY_SWITCH_PRAGMA, INV_DRIVER_SET_DROP_LIMIT, INV_DRIVER_SET_ASM_DELIMITERS,
        INV_DRIVER_CONVERT_ARGUMENT, INV_DRIVER_SWITCH_BINARY, INV_DRIVER_WARNING_VALUE, INV_DRIVER_GLOBAL_REGISTER,
        INV_DRIVER_REGION_OPTION, INV_DRIVER_T_GROR, INV_DRIVER_HEADER_OPTION,
-       INV_DRIVER_DERIVE_OUTPUT_NAME };
+       INV_DRIVER_DERIVE_OUTPUT_NAME, INV_DRIVER_MEMORY_OPTION };
 typedef struct { int kind; unsigned int a, b, c, d, e, value, out; } InvDriverCall;   /* a small driver's top calls (arguments, value, an out word) */
 int inv_refresh_moved_objects(const unsigned char *block, const unsigned int *old_item, const unsigned int *new_item, const InvDriverCall *calls, int count);
 int inv_find_block_objects(const unsigned char *block, int value, const InvDriverCall *calls, int count);
@@ -3265,12 +3265,13 @@ const InvGenString *inv_gen_string_at(unsigned int address);
 /* the image's string area (the core's STRINGAREA row, the image's bytes from base): a literal starting at an address
    there (after a terminating zero, or the linker's 0x4E fill of an odd part at an even address), as an initializer's
    pointer names it; 0 none */
-/* Registers borrowed image bytes and invalidates string views from the previous registration. */
+/* Registers borrowed image bytes and invalidates the previous image's string views and symbol lookups. */
 void inv_gen_strings_image(const unsigned char *bytes, unsigned int base, unsigned int size, unsigned int lo, unsigned int hi);
 const InvGenString *inv_gen_string_in_image(unsigned int address);
 /* parse_postfix_expression 0043e553's string literal for an image's literal: its label symbol and its char array type
    (the symbol, 0 none); the C text of a literal's symbol ("..."; 0 when the symbol is no such literal) */
 unsigned int inv_parse_postfix_expression_string_symbol(const InvGenString *literal, const InvType **type);
+void inv_parse_postfix_expression_reset_string_symbols(void);
 int inv_parse_postfix_expression_string_text(unsigned int symbol, char *out, int size);
 unsigned int inv_parse_postfix_expression_string_address(unsigned int symbol);   /* its image address, 0 no literal */
 int inv_parse_postfix_expression_string_literal(const InvGenString *literal, char *out, int size);   /* its C text */

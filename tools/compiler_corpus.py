@@ -7,16 +7,18 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+from contextlib import nullcontext
 from tempfile import TemporaryDirectory
 
-from compiler_smoke import compiler_env, sha, win_path
+from compiler_smoke import compiler_env, normalized, sha, win_path
 
 
 # The preprocessed input can refer to source files used for listing and debug output.
 SOURCE_PATH = re.compile(rb'(?m)^(#(?:line\b|pragma srcfile\b)[^"\n]*")[A-Za-z]:[^"\n]*(")')
+NORMALIZATION = 'case-directory-v1'
 
 
-def run_case(compiler, case_directory, work, remap):
+def run_case(compiler, case_directory, work, remap, normalize_paths=False):
     work.mkdir()
     try:
         input_file = work / 'input.i'
@@ -33,9 +35,13 @@ def run_case(compiler, case_directory, work, remap):
         env = dict(compiler_env(), CCM1Q_TRACE_PATH=os.devnull)
         run = subprocess.run([compiler, win_path(option_file), win_path(input_file)], cwd=work, env=env,
                              capture_output=True, timeout=300)
-        files = {path.name: sha(path.read_bytes()) for path in work.iterdir()
+
+        def digest(data):
+            return sha(normalized(data, work) if normalize_paths else data)
+
+        files = {path.name: digest(path.read_bytes()) for path in work.iterdir()
                  if path.is_file() and path not in (input_file, option_file)}
-        return {'exit': run.returncode, 'stdout': sha(run.stdout), 'stderr': sha(run.stderr), 'files': files}
+        return {'exit': run.returncode, 'stdout': digest(run.stdout), 'stderr': digest(run.stderr), 'files': files}
     finally:
         shutil.rmtree(work)
 
@@ -44,32 +50,66 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('compiler', type=Path)
     parser.add_argument('corpus', type=Path, help='directory containing cases.json and inputs/')
-    parser.add_argument('--reference', type=Path, help='compare to this binary instead of original.json')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--reference', type=Path, help='compare to this binary instead of original.json')
+    mode.add_argument('--expected', type=Path, help='replay this digest manifest instead of original.json')
+    mode.add_argument('--record', type=Path, help='write a new path-normalized reference manifest')
     parser.add_argument('--remap-source-paths', action='store_true',
-                        help='map source directives to the staged input in both runs')
+                        help='map source directives to the staged input when recording or comparing binaries')
+    parser.add_argument('--work-root', type=Path, help='original parent of the case directories for raw replay')
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
-    if args.remap_source_paths and args.reference is None:
-        parser.error('remapping paths requires --reference')
     compiler = args.compiler.resolve(strict=True)
     reference = args.reference.resolve(strict=True) if args.reference else None
+    if args.record and args.record.exists():
+        parser.error(f'reference manifest already exists: {args.record}')
     cases = [row['case'] for row in json.loads((args.corpus / 'cases.json').read_text())['cases']]
     if not cases or len(set(cases)) != len(cases) or any(
         not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', case) for case in cases
     ):
         parser.error('invalid or duplicate case name')
-    recorded = {} if reference else json.loads((args.corpus / 'original.json').read_text())['runs']
+    manifest = {}
+    remap = args.remap_source_paths
+    normalization = NORMALIZATION if args.record else None
+    if not reference and not args.record:
+        manifest = json.loads((args.expected or args.corpus / 'original.json').read_text())
+        normalization = manifest.get('normalization')
+        if normalization is None and not args.work_root:
+            parser.error('raw reference digests require --work-root with the original staging path')
+        if normalization not in (None, NORMALIZATION):
+            parser.error(f'unsupported reference normalization: {normalization!r}')
+        remap = manifest.get('remap_source_paths', False)
+        if args.remap_source_paths and not remap:
+            parser.error('source remapping must match the reference manifest')
+        if missing := set(cases) - manifest['runs'].keys():
+            parser.error(f'reference manifest lacks cases: {", ".join(sorted(missing))}')
+
     results = {}
-    with TemporaryDirectory(prefix='ccm1q-corpus-') as name:
-        work = Path(name) / 'case'
+    if args.work_root:
+        args.work_root.mkdir(parents=True, exist_ok=True)
+    work_context = nullcontext(args.work_root) if args.work_root else TemporaryDirectory(prefix='ccm1q-corpus-')
+    with work_context as root:
         for case in cases:
             fixture = args.corpus / 'inputs' / case
-            candidate = run_case(compiler, fixture, work, args.remap_source_paths)
-            baseline = run_case(reference, fixture, work, args.remap_source_paths) if reference else recorded[case]
+            work = Path(root) / case
+            if work.exists() or work.is_symlink():
+                parser.error(f'case staging directory already exists: {work}')
+            candidate = run_case(compiler, fixture, work, remap, normalization == NORMALIZATION)
+            if args.record:
+                results[case] = candidate
+                continue
+            baseline = run_case(reference, fixture, work, remap) if reference else manifest['runs'][case]
             differences = [key for key, value in candidate.items() if value != baseline[key]]
             results[case] = {'differences': differences, 'compiler': candidate}
             if differences:
                 print(f'{case} differs in {", ".join(differences)}')
+    if args.record:
+        with args.record.open('x') as record:
+            json.dump({'normalization': normalization, 'remap_source_paths': remap,
+                       'compiler_sha256': sha(compiler.read_bytes()), 'runs': results}, record, indent=2)
+            record.write('\n')
+        print(f'{len(results)} corpus cases recorded')
+        return 0
     matched = sum(not result['differences'] for result in results.values())
     if args.report:
         args.report.write_text(json.dumps({'cases': len(cases), 'identical': matched, 'results': results},

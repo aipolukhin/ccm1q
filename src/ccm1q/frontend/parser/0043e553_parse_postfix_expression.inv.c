@@ -610,6 +610,21 @@ typedef struct
   const InvGenString *literal;
 } PpeLiteral;
 static void *ppe_by_address, *ppe_by_symbol;
+static void ppe_keep_literal(void *literal)
+{
+  (void)literal;
+}
+
+/* Drop both indices before the registered image expires. O(literals) time, O(tree height) stack. */
+void inv_parse_postfix_expression_reset_string_symbols(void)
+{
+  if ( ppe_by_symbol )
+    tdestroy(ppe_by_symbol, ppe_keep_literal);
+  if ( ppe_by_address )
+    tdestroy(ppe_by_address, free);
+  ppe_by_address = ppe_by_symbol = 0;
+}
+
 static int ppe_literal_address(const void *a, const void *b)
 {
   unsigned int x = ((const PpeLiteral *)a)->address, y = ((const PpeLiteral *)b)->address;
@@ -656,8 +671,17 @@ unsigned int inv_parse_postfix_expression_string_symbol(const InvGenString *lite
   allocate_derivation_table_ppe((unsigned int *)&made->type.derivation_table, 1);
   set_derivation_ppe((int)&made->type, 0, 3, (literal->length + 1) * char_type_width_ppe);
   memcpy((void *)(symbol + 24), &made->type, sizeof(InvType));
-  tsearch(made, &ppe_by_address, ppe_literal_address);
-  tsearch(made, &ppe_by_symbol, ppe_literal_symbol);
+  if ( !tsearch(made, &ppe_by_address, ppe_literal_address) )
+  {
+    free(made);
+    return 0;
+  }
+  if ( !tsearch(made, &ppe_by_symbol, ppe_literal_symbol) )
+  {
+    tdelete(made, &ppe_by_address, ppe_literal_address);
+    free(made);
+    return 0;
+  }
   *type = &made->type;
   return symbol;
 }

@@ -15760,11 +15760,19 @@ void __cdecl set_word_4b59c4_live(void)
   PREORDER120(INV_DRIVER_SET_WORD, 0, 0, 0, 0, 0, set_word_4b59c4_checked_b131(), 0);
 }
 
+extern void __cdecl read_memory_option_real(int option, char *text) __asm__("FUN_004916e0_real");
+void __cdecl read_memory_option_live(int option, char *text) __asm__("FUN_004916e0");
+void __cdecl read_memory_option_live(int option, char *text)
+{
+  PREORDER120(INV_DRIVER_MEMORY_OPTION, option, text, 0, 0, 0, read_memory_option_real(option, text), 0);
+}
+
 /* the driver */
 int open(const char *path, int flags, ...);
 long read(int fd, void *buffer, unsigned long size);
 int close(int fd);
 static unsigned char options_file_b131[65536];
+static int check_memory_option;
 extern short __cdecl read_options_file_real(char *file_name) __asm__("FUN_00418554_real");
 short __cdecl read_options_file_live(char *file_name) __asm__("FUN_00418554");
 static short read_options_file_live_checked_b205(char *file_name)
@@ -15788,6 +15796,28 @@ static short read_options_file_live_checked_b205(char *file_name)
   }
   FOUND131(0, got == 1 && size == (long)(0x80 + image.rest_size) && !memcmp(options_file_b131, image.block, 0x80)
                 && !memcmp(options_file_b131 + 0x80, image.rest, image.rest_size));
+  if ( check_memory_option && b131_found[0] )
+  {
+    /* Check the recorded call and reject a trace with the wrong memory-option argument. O(calls). */
+    int k;
+    for ( k = 0; k < count71; ++k )
+      if ( trace71[k].kind == INV_DRIVER_MEMORY_OPTION )
+      {
+        unsigned int text = trace71[k].b;
+        if ( text && !strcmp((const char *)text, "1") )
+        {
+          memcpy(extend_mutant_b97, trace71, count71 * sizeof(*trace71));
+          extend_mutant_b97[k].b = 0;
+          if ( !inv_read_options_file_member(file_name, value, extend_mutant_b97, count71, &image) )
+          {
+            static const char message[] = "M1 options round trip passed\n";
+            write(2, message, sizeof(message) - 1);
+            _exit(0);
+          }
+        }
+        break;
+      }
+  }
   if ( getenv("INV_DEBUG_OPTIONS") )   /* (the trace and the image's sizes) */
   {
     char line[160];
@@ -29554,6 +29584,12 @@ static void report(int status, void *argument)
 {
   if ( mit_child_b58 )
     return;   /* (a synthetic child ended by the template error: its counts not the run's) */
+  if ( check_memory_option )
+  {
+    static const char message[] = "M1 options round trip failed\n";
+    write(2, message, sizeof(message) - 1);
+    _exit(1);
+  }
   static const char *callbacks[5] = {"count_node_callback", "find_register_node_callback", "register_operand_in_mask_callback", "flagged_node_callback",
                                      "opcode_present_callback"};
   static const char *accessors[5] = {"ccm_derivation_kind", "ccm_function_descriptor", "ccm_header_mode_word", "set_derivation_at", "set_derivation"};
@@ -30578,9 +30614,13 @@ int test_main(int argc, const char **argv, const char **envp)
 {
   static const char *compile[3];
   B71State saved_b207;
-  (void)argc;
   if ( getenv("INV_BUILD_ONLY") )   /* (the build's own run: nothing) */
     return 0;
+  if ( argc < 3 )
+    return 2;
+  check_memory_option = argc > 3 && !strcmp(argv[3], "check-memory-option");
+  if ( check_memory_option )
+    synthetics_done = 1;
   on_exit(report, 0);
   if ( getenv("INV_FAULT_ADDR") )
   {

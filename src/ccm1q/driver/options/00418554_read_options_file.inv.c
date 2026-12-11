@@ -7,8 +7,8 @@
    specification (parse_target_spec with 'V', else trgt_init(0, -1)), then option letters up
    to a 0: 'r' a reserved register (reserve_register_option with 'r' and its string), 'l'
    home frames wanted (its string skipped), 'L' a region name (region_name_option with 'L'
-   and its string), 'a' a header line (header_line_option); M and other letters reach trap
-   stubs (-1);
+   and its string), 'a' a header line (header_line_option), 'M' memory settings
+   (read_memory_option, call at 00418717). Unknown letters give a fatal diagnostic (-1);
    the walk must end at the rest's last byte.  The block's words then set the flags (opt_1e:
    set_word_4b59c4; the keep-output flag, the opt_14 / opt_15 copies, the block's first word
    as the warning mask, the warning classes, and opt_08 as the symbol length limit, at most
@@ -40,9 +40,10 @@ extern char symbol_length_set_read __asm__("DAT_004a2768");
 extern unsigned int option_cursor_read __asm__("DAT_004a27a0");
 
 /* one next_option_string record at *k from the cursor: its string (0 for an empty one) */
-static int string_at(const InvDriverCall *calls, int count, int *k, unsigned int *cursor, unsigned int *string)
+static int string_at(const InvDriverCall *calls, int count, int *k, unsigned int *cursor, unsigned int end, unsigned int *string)
 {
-  if ( *k >= count || calls[*k].kind != INV_DRIVER_NEXT_OPTION || calls[*k].a != *cursor )
+  if ( *k >= count || calls[*k].kind != INV_DRIVER_NEXT_OPTION || calls[*k].a != *cursor
+       || calls[*k].out <= *cursor || calls[*k].out > end )
     return 0;
   *string = calls[*k].value, *cursor = calls[(*k)++].out;
   return 1;
@@ -50,7 +51,7 @@ static int string_at(const InvDriverCall *calls, int count, int *k, unsigned int
 
 int inv_read_options_file_member(const char *file_name, short value, const InvDriverCall *calls, int count, InvOptionsFileImage *image)
 {
-  unsigned int rest, rest_size, cursor, first, second, target, text;
+  unsigned int rest, rest_size, end, cursor, first, second, target, text;
   int k = 0;
   if ( count < 6 || calls[0].kind != INV_DRIVER_OPEN_FILE || calls[0].a != (unsigned int)file_name || calls[1].kind != INV_DRIVER_STREAM_SIZE
        || calls[1].a != calls[0].value )
@@ -66,7 +67,12 @@ int inv_read_options_file_member(const char *file_name, short value, const InvDr
   if ( opt_7c_magic_read != 322376978 )
     return -1;
   rest = calls[2].value, cursor = rest, k = 6;
-  if ( !string_at(calls, count, &k, &cursor, &first) || !string_at(calls, count, &k, &cursor, &second) || !string_at(calls, count, &k, &cursor, &target) )
+  end = rest + rest_size;
+  if ( !rest || end < rest )
+    return 0;
+  if ( !string_at(calls, count, &k, &cursor, end, &first)
+       || !string_at(calls, count, &k, &cursor, end, &second)
+       || !string_at(calls, count, &k, &cursor, end, &target) )
     return 0;
   if ( output_file_name_read != first || listing_file_name_read != second || output_file_given_read != (first != 0) )
     return 0;
@@ -78,12 +84,12 @@ int inv_read_options_file_member(const char *file_name, short value, const InvDr
   else if ( k >= count || calls[k].kind != INV_DRIVER_TRGT_INIT || calls[k].a || calls[k].b != 0xffffffffu )
     return 0;
   ++k;
-  while ( *(const unsigned char *)cursor )
+  while ( cursor < end && *(const unsigned char *)cursor )
   {
     unsigned char letter = *(const unsigned char *)cursor++;
-    if ( letter != 'r' && letter != 'l' && letter != 'L' && letter != 'a' )
+    if ( letter != 'r' && letter != 'l' && letter != 'L' && letter != 'a' && letter != 'M' )
       return -1;
-    if ( !string_at(calls, count, &k, &cursor, &text) )
+    if ( !string_at(calls, count, &k, &cursor, end, &text) )
       return 0;
     if ( letter == 'r' )
     {
@@ -103,10 +109,18 @@ int inv_read_options_file_member(const char *file_name, short value, const InvDr
         return 0;
       ++k;
     }
+    else if ( letter == 'M' )
+    {
+      if ( !text )
+        return -1;
+      if ( k >= count || calls[k].kind != INV_DRIVER_MEMORY_OPTION || calls[k].a != 'M' || calls[k].b != text )
+        return 0;
+      ++k;
+    }
     else if ( !home_frames_wanted_read )
       return 0;
   }
-  if ( cursor != rest + rest_size - 1 || option_cursor_read != cursor )
+  if ( cursor != end - 1 || option_cursor_read != cursor )
     return -1;
   if ( opt_1e_read )
   {

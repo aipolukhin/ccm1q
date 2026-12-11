@@ -44,7 +44,10 @@ selected target and type sizes. The source in the example defines the
 external symbol `_increment` in `SECTION code`.
 
 Set `CCM1Q_TRACE_PATH` to an output path to record JSON Lines tracing.
-An unset or empty value disables the trace.
+An unset or empty value disables the trace. In assembly and template
+strings, each input byte maps to the Unicode code point with the same
+value. After decoding the JSON, encode those strings as Latin-1 to
+recover the recorded bytes.
 
 For a preprocessed C++ input, set `header[0x50] = 1` when generating the
 options file. The option byte selects the dialect regardless of the input

@@ -71,18 +71,19 @@ int test_main(int argc, const char **argv, const char **envp)
     *end = 0;
     {
       const char *m = inv_inst_edit_displacement(text, edit, modelled), *u;
-      int same = 1, q;
+      int same = 1, model_matches, q;
       for ( q = 0; same && (m[q] || forward[q]); ++q )
         same = m[q] == forward[q];
-      model += same;
+      model_matches = same;
+      model += model_matches;
       u = inv_inst_unedit_displacement(forward, edit, undone);
       for ( same = 1, q = 0; same && (u[q] || text[q]); ++q )
         same = u[q] == text[q];
       back += same;
-      if ( (!same || m[0] != forward[0]) && shown++ < 10 )
+      if ( (!same || !model_matches) && shown++ < 10 )
         lib_printf("edit %d of \"%s\": forward \"%s\", model \"%s\", undone \"%s\"\n", edit, text, forward, m, u);
     }
   }
   lib_printf("ccm_edit_displacement round trip: %d edits, model equal %d, given back %d\n", n, model, back);
-  return 0;
+  return model != n || back != n;
 }

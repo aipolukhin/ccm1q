@@ -697,9 +697,10 @@ const InvGenString *inv_gen_string_at(unsigned int address)
 static const unsigned char *gen_image;
 static unsigned int gen_image_base, gen_image_size, gen_area_lo, gen_area_hi;
 static void *gen_image_strings;
-/* Registration invalidates all borrowed string views. O(cached strings) time, O(tree height) stack. */
+/* Registration invalidates borrowed views and their symbols. O(cached strings + symbols) time, O(tree height) stack. */
 void inv_gen_strings_image(const unsigned char *bytes, unsigned int base, unsigned int size, unsigned int lo, unsigned int hi)
 {
+  inv_parse_postfix_expression_reset_string_symbols();
   if ( gen_image_strings )
   {
     tdestroy(gen_image_strings, free);

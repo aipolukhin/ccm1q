@@ -35,11 +35,25 @@ with a `case` name per row. Each `inputs/<case>/` contains `input.i` and
 `exit`, `stdout`, `stderr`, and `files` per case. The latter three
 fields use SHA-256 digests.
 
-To check against the archived digests, keep any source paths referenced by
-the inputs available in the test environment.
+For raw archived digests, supply the original staging root with
+`--work-root` and make any source paths in the inputs available. Use a
+scratch directory mounted at that root if it contains existing case
+directories. The runner creates and removes its own case directories.
 
 ```sh
-python3 tools/compiler_corpus.py .work/ccm1q-named-build/ccm1q-named /path/to/corpus
+python3 tools/compiler_corpus.py .work/ccm1q-named-build/ccm1q-named /path/to/corpus \
+  --work-root /original/staging/root
+```
+
+For new reference manifests, record normalized digests from the chosen
+reference compiler and replay them from any temporary directory.
+The manifest records the compiler SHA-256 and the path normalization
+used. Add `--remap-source-paths` when recording if both runs should use
+the staged input for the source directives.
+
+```sh
+python3 tools/compiler_corpus.py /path/to/reference/ccm1q-named /path/to/corpus --record portable.json
+python3 tools/compiler_corpus.py .work/ccm1q-named-build/ccm1q-named /path/to/corpus --expected portable.json
 ```
 
 To compare two Linux builds in an isolated environment, map the same

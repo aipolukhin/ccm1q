@@ -15,5 +15,8 @@
 - The [C data definitions](../data/README.md) supply the initial tables,
   strings, state, and link bindings used by the build.
 
-[Current ELF and data verification](compiler-data.json) ·
+[Data-recovery ELF comparison from the v0.1.0-rc.6 source snapshot](compiler-data.json) ·
 [Baseline before the data reconstruction](verification.json).
+
+For the ELF built from your checkout, see the SHA-256 in the build
+directory's [report.json](../../../docs/toolchain.md#pinned-builds).

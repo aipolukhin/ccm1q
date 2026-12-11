@@ -96,6 +96,11 @@ __int16 __cdecl read_options_file(char *FileName)
         break;
       case 'M':
         upper_m_option_text = (char *)next_option_string();
+        if ( !upper_m_option_text )
+        {
+          report_fatal_error(str_bad_options_file);
+          return 0;
+        }
         read_memory_option(77, upper_m_option_text);
         break;
       case 'a':
