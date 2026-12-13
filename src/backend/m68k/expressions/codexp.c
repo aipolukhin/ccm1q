@@ -45,7 +45,7 @@ void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
         0);
       load(wanted_rule, (SdsExpression *)codegen_expression_root, 0);
     }
-    else if ( CCM1Q_LOW_U8(codegen_expression_root[1].derivation_index) == 19 )
+    else if ( ((const SdsExpression *)codegen_expression_root)->opcode == EXPR_INDIRECTION )
     {
       result_type_class = backend_type_class(codegen_expression_root);
       backend_select_result_rule(result_type_class, &requires_nonregister_path);

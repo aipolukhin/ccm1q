@@ -1,24 +1,14 @@
 #include "compiler_abi.h"
+#include "inline_assembly.h"
 
-unsigned int allocate_asm_text_record(int *);
-int append_asm_text_char(int text_record, char character)
+SdsAsmTextRecord *append_asm_text_char(SdsAsmTextRecord *record, char character)
 {
-  char kind;
-  int record;
-
-  record = text_record;
-  if ( (unsigned int)*(char *)(text_record + 4) >= 0x39 )
+  if ( record->length >= SDS_ASM_TEXT_LIMIT )
   {
-    *(unsigned char *)(*(char *)(text_record + 4) + text_record + 8) = 0;
-    kind = *(unsigned char *)(record + 5);
-    allocate_asm_text_record(&text_record);
-    *(unsigned int *)record = text_record;
-    record = text_record;
-    *(unsigned char *)(text_record + 5) = kind;
-    *(unsigned char *)(record + 6) = 1;
-    *(unsigned int *)record = 0;
-    *(unsigned char *)(record + 4) = 0;
+    terminate_counted_text(record);
+    record->next = new_asm_text_record(record->raw_mode);
+    record = record->next;
   }
-  *(unsigned char *)((char)(*(unsigned char *)(record + 4))++ + record + 8) = character;
-  return text_record;
+  record->text[record->length++] = character;
+  return record;
 }

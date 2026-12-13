@@ -1,15 +1,19 @@
 #include "compiler_abi.h"
 
-int lib_access(const char *FileName, int AccessMode);
-int lib_stat(const char *const FileName, struct _stat32 *const Stat);
-int file_accessible(char *FileName, int AccessMode)
-{
-  struct _stat32 Stat;
+int lib_access(const char *file_name, int access_mode);
+int lib_stat(const char *file_name, struct _stat32 *status);
 
-  if ( lib_access(FileName, 0) )
+enum {
+  CRT_FILE_TYPE_MASK = 0xf000,
+  CRT_FILE_DIRECTORY = 0x4000
+};
+
+int file_accessible(char *file_name, int access_mode)
+{
+  struct _stat32 status;
+  if ( lib_access(file_name, 0) || (access_mode && lib_access(file_name, access_mode)) )
     return 0;
-  if ( AccessMode && lib_access(FileName, AccessMode) )
+  if ( lib_stat(file_name, &status) )
     return 0;
-  lib_stat(FileName, &Stat);
-  return (CCM1Q_HIGH_U8(Stat.st_mode) & 0xF0) != 0x40;
+  return (status.st_mode & CRT_FILE_TYPE_MASK) != CRT_FILE_DIRECTORY;
 }

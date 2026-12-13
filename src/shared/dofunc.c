@@ -1,6 +1,7 @@
 /* The function descriptor at +0x08 receives bit 20 when the current function symbol receives the
  * same bit. */
 #include "compiler_abi.h"
+#include "expression_splitting.h"
 #include "symbol_lookup.h"
 #include "memory_options.h"
 #include "frontend_scope.h"
@@ -159,7 +160,6 @@ extern char str_branch_folding[];
 unsigned int dump_blocks(SdsBasicBlock *);
 int *remove_tail_recursion(int *, int);
 int fold_branches(unsigned int *, int, int);
-int split_calls(int *j);
 int lib_printf(const char *const Format, ...);
 extern char str_function[];
 extern char str_finding_objects[];
@@ -680,7 +680,7 @@ compare_definition_with_declaration:
     dump_blocks(first_block);
   tail_merged_flag = 0;
   fold_branches(first_block, 0, 1);
-  split_calls((int *)first_block);
+  split_calls((SdsSourceFlowBlock *)first_block);
   if ( compiler_options.dump_branch_folding )
     dump_blocks(first_block);
   tail_merged_flag = 0;

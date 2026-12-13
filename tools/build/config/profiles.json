@@ -33,14 +33,12 @@
   ],
   "data_profiles": [
     "compiler-records",
-    "host",
-    "field-access"
+    "host"
   ],
   "include_profiles": {
     "backend-views": "include/compat/backend-views",
     "compiler-records": "include/compat/compiler-records",
     "host": "include/host",
-    "field-access": "include/compat/field-access",
     "basic-records": "include/compat/basic-records",
     "nominal-types": "include",
     "output-bindings": "include/compat/output-bindings",

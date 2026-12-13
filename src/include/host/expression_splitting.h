@@ -1,0 +1,14 @@
+#ifndef CCM1Q_EXPRESSION_SPLITTING_H
+#define CCM1Q_EXPRESSION_SPLITTING_H
+
+#include "../compiler_records.h"
+
+SdsExpression *hoist_comma_effects(int *block_slot, SdsExpression *tree, int parent_opcode);
+SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsAction *split_action,
+                                       SdsExpression *tree, int parent_opcode, unsigned int *changed);
+SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction *split_action,
+                                            SdsExpression *argument, int in_sequence);
+int split_calls_in_tree(SdsSourceFlowBlock **block_slot, SdsAction *split_action, SdsExpression *tree);
+int split_calls(SdsSourceFlowBlock *first_block);
+
+#endif

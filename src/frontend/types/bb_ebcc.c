@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_splitting.h"
 #include "compiler_operators.h"
 
 SdsAction *append_expression(int, int);
@@ -11,7 +12,6 @@ int ccm1q_record_existing(int);
 void set_jump_target(int, int);
 int eval_en(ccm1q_expression_view *destination);
 int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
-int hoist_comma_effects(int *, int, int);
 extern char str_bb_ebcc[];
 int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
@@ -83,7 +83,7 @@ int bb_ebcc(ccm1q_expression_view *condition)
     split_off_effects = 0;
     if ( remove_sides((SdsTypeHeader *)condition, &split_off_effects, 4, 0) )
       eval_en(condition);
-    hoisted_condition = (SdsExpression *)hoist_comma_effects(&current_block, (int)condition, 4);
+    hoisted_condition = hoist_comma_effects(&current_block, (SdsExpression *)condition, EXPR_VOID);
     if ( !hoisted_condition )
       ccm_template_error(str_bb_ebcc);
     if ( constant_condition((int)hoisted_condition, constant_value) )

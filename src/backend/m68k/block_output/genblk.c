@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "inline_assembly.h"
 #include "statement_allocation.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
@@ -47,7 +48,6 @@ void print_expression_tree(FILE *, SdsExpression *);
 extern char str_loading[];
 int check_output_stream(int);
 unsigned int ccm_bind_special_temporary(int, SdsTypeHeader *);
-int genasm(int *, unsigned int event_index);
 extern int current_section;
 extern int tail_merged_flag;
 int set_statement_position(SdsSymbol *);
@@ -481,7 +481,7 @@ finish_pending_label:
               context_pair = record_statement_allocation(context_pair, source_context, scratch_registers_used);
               select_section(0);
             }
-            genasm((int *)current_action->payload, source_context->statement_index);
+            genasm(current_action->first_asm_text_record, source_context->statement_index);
             follows_jump = 0;
             current_section = 8;
             break;

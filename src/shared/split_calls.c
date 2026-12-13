@@ -1,73 +1,74 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
+#include "expression_splitting.h"
+#include "ir_action_codes.h"
 
-unsigned int split_conditional_values(int **, int *, void *, int, int *);
 int ccm_template_error(char *Source);
 extern char str_split_calls_1_bad_action[];
 extern char str_split_calls_1[];
 extern char str_split_calls_1_bad_action_3[];
 extern char str_split_calls_1_3[];
-unsigned int split_calls_in_tree(int **, int *, int);
 extern char str_split_calls_bad_action[];
 extern char str_split_calls[];
-int split_calls(int *block)
+int split_calls(SdsSourceFlowBlock *block)
 {
-  int expression_calls_split;
-  int exit_calls_split;
-  int *call_action;
-  void *marked_exit_tree;
-  int marked_exit_split;
-  const void *resplit_exit;
-  void *marked_expression_tree;
-  int marked_expression_split;
-  const void *resplit_expression;
-  int *resplit_action;
-  int *next_block;
-  void *exit_tree;
-  int exit_split;
-  const void *split_exit;
-  void *expression_tree;
-  int expression_split;
-  const void *split_expression;
-  int *first_pass_action;
-  int *first_pass_next_block;
-  int *first_block;
+  unsigned int expression_calls_split;
+  unsigned int exit_calls_split;
+  SdsAction *call_action;
+  SdsExpression *marked_exit_tree;
+  unsigned int marked_exit_split;
+  const SdsExpression *resplit_exit;
+  SdsExpression *marked_expression_tree;
+  unsigned int marked_expression_split;
+  const SdsExpression *resplit_expression;
+  SdsAction *resplit_action;
+  SdsSourceFlowBlock *next_block;
+  SdsExpression *exit_tree;
+  unsigned int exit_split;
+  const SdsExpression *split_exit;
+  SdsExpression *expression_tree;
+  unsigned int expression_split;
+  const SdsExpression *split_expression;
+  SdsAction *first_pass_action;
+  SdsSourceFlowBlock *first_pass_next_block;
+  SdsSourceFlowBlock *first_block;
   int calls_pending;
 
   first_block = block;
   calls_pending = 0;
   while ( block )
   {
-    first_pass_next_block = (int *)*block;
-    for ( first_pass_action = (int *)block[4]; first_pass_action; first_pass_action = (int *)*first_pass_action )
+    first_pass_next_block = block->next;
+    for ( first_pass_action = block->first_action; first_pass_action; first_pass_action = first_pass_action->next )
     {
-      switch ( *((unsigned char *)first_pass_action + 21) )
+      switch ( first_pass_action->kind )
       {
-        case 1:
-          expression_tree = (void *)first_pass_action[6];
+        case SDS_ACTION_EXPRESSION:
+          expression_tree = first_pass_action->expression;
           expression_split = 0;
-          split_expression = (const void *)split_conditional_values(&block, first_pass_action, expression_tree, 4, &expression_split);
-          ccm_copy_bytes_forward(expression_tree, split_expression, 0x30u);
+          split_expression = split_conditional_values(&block, first_pass_action, expression_tree, EXPR_VOID, &expression_split);
+          *expression_tree = *split_expression;
           break;
-        case 2:
-        case 3:
+        case SDS_ACTION_BIND_TEMPORARY:
+        case SDS_ACTION_ASSIGN_PARAMETER:
           ccm_template_error(str_split_calls_1_bad_action);
           break;
-        case 0x17:
-          switch ( *((unsigned char *)block + 36) )
+        case SDS_ACTION_BLOCK_TAIL:
+          switch ( block->branch_kind )
           {
-            case 0:
-            case 1:
-            case 2:
-            case 6:
-            case 7:
+            case SDS_BRANCH_NONE:
+            case SDS_BRANCH_FALL_THROUGH:
+            case SDS_BRANCH_JUMP:
+            case SDS_BRANCH_RETURN_MEMORY:
+            case SDS_BRANCH_JUMP_WITH_CONDITION:
               continue;
-            case 3:
-            case 4:
-            case 5:
-              exit_tree = (void *)block[12];
+            case SDS_BRANCH_CONDITIONAL:
+            case SDS_BRANCH_RETURN_VALUE:
+            case SDS_BRANCH_SWITCH:
+              exit_tree = block->branch_expression;
               exit_split = 0;
-              split_exit = (const void *)split_conditional_values(&block, first_pass_action, exit_tree, 4, &exit_split);
-              ccm_copy_bytes_forward(exit_tree, split_exit, 0x30u);
+              split_exit = split_conditional_values(&block, first_pass_action, exit_tree, EXPR_VOID, &exit_split);
+              *exit_tree = *split_exit;
               break;
             default:
               ccm_template_error(str_split_calls_1);
@@ -86,46 +87,46 @@ int split_calls(int *block)
     {
       for ( block = first_block; block; block = next_block )
       {
-        next_block = (int *)*block;
-        for ( resplit_action = (int *)block[4]; resplit_action; resplit_action = (int *)*resplit_action )
+        next_block = block->next;
+        for ( resplit_action = block->first_action; resplit_action; resplit_action = resplit_action->next )
         {
-          switch ( *((unsigned char *)resplit_action + 21) )
+          switch ( resplit_action->kind )
           {
-            case 1:
-              if ( (resplit_action[5] & 4) != 0 )
+            case SDS_ACTION_EXPRESSION:
+              if ( (resplit_action->flags & SDS_ACTION_ARGUMENT_SPLIT_PENDING) != 0 )
               {
-                marked_expression_tree = (void *)resplit_action[6];
+                marked_expression_tree = resplit_action->expression;
                 marked_expression_split = 0;
-                resplit_expression = (const void *)split_conditional_values(&block, resplit_action, marked_expression_tree, 4, &marked_expression_split);
-                ccm_copy_bytes_forward(marked_expression_tree, resplit_expression, 0x30u);
+                resplit_expression = split_conditional_values(&block, resplit_action, marked_expression_tree, EXPR_VOID, &marked_expression_split);
+                *marked_expression_tree = *resplit_expression;
                 if ( !marked_expression_split )
-                  *((unsigned char *)resplit_action + 20) &= ~4u;
+                  resplit_action->flags &= ~SDS_ACTION_ARGUMENT_SPLIT_PENDING;
               }
               break;
-            case 2:
-            case 3:
+            case SDS_ACTION_BIND_TEMPORARY:
+            case SDS_ACTION_ASSIGN_PARAMETER:
               ccm_template_error(str_split_calls_1_bad_action_3);
               break;
-            case 0x17:
-              switch ( *((unsigned char *)block + 36) )
+            case SDS_ACTION_BLOCK_TAIL:
+              switch ( block->branch_kind )
               {
-                case 0:
-                case 1:
-                case 2:
-                case 6:
-                case 7:
+                case SDS_BRANCH_NONE:
+                case SDS_BRANCH_FALL_THROUGH:
+                case SDS_BRANCH_JUMP:
+                case SDS_BRANCH_RETURN_MEMORY:
+                case SDS_BRANCH_JUMP_WITH_CONDITION:
                   continue;
-                case 3:
-                case 4:
-                case 5:
-                  if ( (resplit_action[5] & 4) != 0 )
+                case SDS_BRANCH_CONDITIONAL:
+                case SDS_BRANCH_RETURN_VALUE:
+                case SDS_BRANCH_SWITCH:
+                  if ( (resplit_action->flags & SDS_ACTION_ARGUMENT_SPLIT_PENDING) != 0 )
                   {
-                    marked_exit_tree = (void *)block[12];
+                    marked_exit_tree = block->branch_expression;
                     marked_exit_split = 0;
-                    resplit_exit = (const void *)split_conditional_values(&block, resplit_action, marked_exit_tree, 4, &marked_exit_split);
-                    ccm_copy_bytes_forward(marked_exit_tree, resplit_exit, 0x30u);
+                    resplit_exit = split_conditional_values(&block, resplit_action, marked_exit_tree, EXPR_VOID, &marked_exit_split);
+                    *marked_exit_tree = *resplit_exit;
                     if ( !marked_exit_split )
-                      *((unsigned char *)resplit_action + 20) &= ~4u;
+                      resplit_action->flags &= ~SDS_ACTION_ARGUMENT_SPLIT_PENDING;
                   }
                   break;
                 default:
@@ -142,39 +143,39 @@ int split_calls(int *block)
     calls_pending = 0;
     for ( block = first_block; block; block = next_block )
     {
-      next_block = (int *)*block;
-      for ( call_action = (int *)block[4]; call_action; call_action = (int *)*call_action )
+      next_block = block->next;
+      for ( call_action = block->first_action; call_action; call_action = call_action->next )
       {
-        switch ( *((unsigned char *)call_action + 21) )
+        switch ( call_action->kind )
         {
-          case 1:
-            if ( (call_action[5] & 4) != 0 )
+          case SDS_ACTION_EXPRESSION:
+            if ( (call_action->flags & SDS_ACTION_ARGUMENT_SPLIT_PENDING) != 0 )
             {
-              *((unsigned char *)call_action + 20) &= ~4u;
-              expression_calls_split = split_calls_in_tree(&block, call_action, call_action[6]);
+              call_action->flags &= ~SDS_ACTION_ARGUMENT_SPLIT_PENDING;
+              expression_calls_split = split_calls_in_tree(&block, call_action, call_action->expression);
               calls_pending |= expression_calls_split;
             }
             break;
-          case 2:
-          case 3:
+          case SDS_ACTION_BIND_TEMPORARY:
+          case SDS_ACTION_ASSIGN_PARAMETER:
             ccm_template_error(str_split_calls_bad_action);
             break;
-          case 0x17:
-            switch ( *((unsigned char *)block + 36) )
+          case SDS_ACTION_BLOCK_TAIL:
+            switch ( block->branch_kind )
             {
-              case 0:
-              case 1:
-              case 2:
-              case 6:
-              case 7:
+              case SDS_BRANCH_NONE:
+              case SDS_BRANCH_FALL_THROUGH:
+              case SDS_BRANCH_JUMP:
+              case SDS_BRANCH_RETURN_MEMORY:
+              case SDS_BRANCH_JUMP_WITH_CONDITION:
                 continue;
-              case 3:
-              case 4:
-              case 5:
-                if ( (call_action[5] & 4) != 0 )
+              case SDS_BRANCH_CONDITIONAL:
+              case SDS_BRANCH_RETURN_VALUE:
+              case SDS_BRANCH_SWITCH:
+                if ( (call_action->flags & SDS_ACTION_ARGUMENT_SPLIT_PENDING) != 0 )
                 {
-                  *((unsigned char *)call_action + 20) &= ~4u;
-                  exit_calls_split = split_calls_in_tree(&block, call_action, block[12]);
+                  call_action->flags &= ~SDS_ACTION_ARGUMENT_SPLIT_PENDING;
+                  exit_calls_split = split_calls_in_tree(&block, call_action, block->branch_expression);
                   calls_pending |= exit_calls_split;
                 }
                 break;

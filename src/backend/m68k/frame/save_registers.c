@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "m68k_register_mask.h"
 
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_fmovem_x[];
@@ -35,7 +36,7 @@ int save_registers(int mask)
 
   if ( mask )
   {
-    if ( compiler_options.use_fixed_frame_layout && CCM1Q_BYTE_2(mask) )
+    if ( compiler_options.use_fixed_frame_layout && (mask & M68K_FLOAT_REGISTER_MASK) )
     {
       lib_strcpy(line, str_fmovem_x);
       mnemonic_end = lib_strrchr(line, 77);
@@ -63,7 +64,7 @@ int save_registers(int mask)
       lib_strcat(line, str_a7_3);
       lib_fputs(line, asm_output);
     }
-    if ( !compiler_options.use_fixed_frame_layout && CCM1Q_BYTE_2(mask) )
+    if ( !compiler_options.use_fixed_frame_layout && (mask & M68K_FLOAT_REGISTER_MASK) )
     {
       lib_strcpy(line, str_fmovem_x_3);
       mnemonic_end = lib_strrchr(line, 77);

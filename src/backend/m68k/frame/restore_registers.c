@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "m68k_register_mask.h"
 
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
@@ -32,7 +33,7 @@ int restore_registers(int mask)
     result = lib_fprintf(asm_output, str_move_w_d0_2, saved_register_label_prefix, (const char *)(current_function_symbol + 48));
   if ( mask )
   {
-    if ( !compiler_options.use_fixed_frame_layout && CCM1Q_BYTE_2(registers_taken) )
+    if ( !compiler_options.use_fixed_frame_layout && (registers_taken & M68K_FLOAT_REGISTER_MASK) )
     {
       lib_strcpy(line, str_fmovem_x_a7);
       mnemonic_end = lib_strrchr(line, 77);
@@ -62,7 +63,7 @@ int restore_registers(int mask)
       lib_fputc(10, asm_output);
     }
     result = compiler_options.use_fixed_frame_layout;
-    if ( compiler_options.use_fixed_frame_layout && CCM1Q_BYTE_2(registers_taken) )
+    if ( compiler_options.use_fixed_frame_layout && (registers_taken & M68K_FLOAT_REGISTER_MASK) )
     {
       lib_strcpy(line, str_fmovem_x_a7_3);
       mnemonic_end = lib_strrchr(line, 77);

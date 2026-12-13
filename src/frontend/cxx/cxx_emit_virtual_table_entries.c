@@ -188,12 +188,13 @@ int cxx_emit_virtual_table_entries(
           class_record = cxx_find_or_declare_qualified_method(override_method, &lookup_state);
           if ( scope_pushed )
             ++scope_stack_top;
-          if ( class_record->record_class == 8 && (CCM1Q_BYTE_1(class_record->flags) & 0x44) == 0x40 )
+          if ( class_record->record_class == SDS_SYMBOL_DEFINITION
+            && (class_record->flags & (SDS_SYMBOL_INLINE | SDS_SYMBOL_ADDRESS_TAKEN)) == SDS_SYMBOL_INLINE )
           {
             if ( scope_pushed )
               ccm_template_error(str_vt_gen2);
             append_symbol_to_block_list(class_record, &cxx_static_initializers);
-            class_record->flags |= 0x400u;
+            class_record->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
           }
           if ( this_adjustment )
           {

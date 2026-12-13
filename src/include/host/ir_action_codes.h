@@ -33,6 +33,10 @@ enum SdsActionKind {
     SDS_ACTION_FUNCTION_ENTRY = 30
 };
 
+enum SdsActionFlags {
+    SDS_ACTION_ARGUMENT_SPLIT_PENDING = 4
+};
+
 enum SdsVariableHomeKind {
     SDS_HOME_REGISTER = 1,
     SDS_HOME_FRAME = 2,

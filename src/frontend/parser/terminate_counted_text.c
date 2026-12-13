@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "inline_assembly.h"
 
-int terminate_counted_text(int text_record)
+void terminate_counted_text(SdsAsmTextRecord *record)
 {
-  *(unsigned char *)(*(char *)(text_record + 4) + text_record + 8) = 0;
-  return text_record;
+  record->text[record->length] = '\0';
 }

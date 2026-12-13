@@ -1,15 +1,14 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
+#include "inline_assembly.h"
 
 unsigned int expect_token(int);
-unsigned int new_asm_text_record(char);
 int ccm_raw_template_message(char *Source);
 extern char str_missing_string[];
 int next_token(void);
 int unget_token(void);
 void begin_char_constant(void);
 int next_char_constant_char(unsigned char *);
-unsigned int append_asm_text_char(unsigned int, char);
 extern char asm_symbol_escape;
 extern char asm_symbol_open;
 char *backend_save_operand_text(char *Source);
@@ -20,12 +19,9 @@ extern int lib_mb_cur_max;
 extern char *lib_pctype;
 int lib_isctype(int C, int Type);
 int ccm_find_internal_symbol(char);
-unsigned int split_asm_text_record(unsigned int, int);
 int report_error_with_text(char *Format, int);
 extern char str_undeclared_symbol[];
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
-unsigned int terminate_counted_text(unsigned int);
-SdsAction *add_asm_action(int, unsigned int, unsigned int);
 extern int current_block;
 int parse_asm_statement(char kind, int no_action)
 {
@@ -40,8 +36,8 @@ int parse_asm_statement(char kind, int no_action)
   unsigned char literal_end[4];
   int character;
   char no_strings;
-  unsigned int first_text_record;
-  unsigned int current_text_record;
+  SdsAsmTextRecord *first_text_record = 0;
+  SdsAsmTextRecord *current_text_record = 0;
 
   expect_token(TOKEN_LEFT_PAREN);
   if ( next_token() == TOKEN_STRING_LITERAL )
@@ -120,7 +116,7 @@ int parse_asm_statement(char kind, int no_action)
           identifier_text[symbol_length] = 0;
           resolved_symbol = ccm_find_internal_symbol(0);
           if ( resolved_symbol )
-            current_text_record = split_asm_text_record(current_text_record, resolved_symbol);
+            current_text_record = split_asm_text_record(current_text_record, (SdsSourceVariableAnalysis *)resolved_symbol);
           else
             report_error_with_text(str_undeclared_symbol, (int)identifier_text);
         }
@@ -140,7 +136,7 @@ int parse_asm_statement(char kind, int no_action)
   }
   if ( !no_strings )
   {
-    current_text_record = terminate_counted_text(current_text_record);
+    terminate_counted_text(current_text_record);
     if ( !no_action )
       add_asm_action(current_block, first_text_record, current_text_record);
   }

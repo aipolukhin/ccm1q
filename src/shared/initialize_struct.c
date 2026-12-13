@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+#include "bit_field_layout.h"
+#include "expression_operands.h"
 #include "memory_options.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
-#include "compiler_operators.h"
 #include "symbol_kinds.h"
 
 int ccm_template_error(char *Source);
@@ -56,10 +57,9 @@ void initialize_struct(SdsTypeHeader *struct_type)
   char aggregate_seen;
   signed int data_offset;
   SdsExpression *field_value;
-  signed int mode_or_size;
+  signed int next_member_offset;
   SdsSymbol *next_cursor;
   signed int aggregate_offset;
-  SdsExpression *converted;
   unsigned int field_shift;
   SdsSymbol *member;
   SdsSymbol *cursor;
@@ -117,17 +117,17 @@ void initialize_struct(SdsTypeHeader *struct_type)
           member_taken = 1;
           node_allocate(&node_mark);
           field_value = parse_initializer_element();
-          if ( field_value->opcode != EXPR_CONSTANT || (field_value->flags & 8) != 0 )
+          if ( !expression_is_literal(field_value) )
           {
             ccm_raw_template_message(str_field_initializer_must_be_consta);
             field_value = (SdsExpression *)make_int_constant(0);
           }
           field_value = backend_convert_expression_type(field_value, &field_type);
-          converted = field_value;
-          mode_or_size = ccm_header_mode_word(&member_type);
-          field_bits = fold_to_width(converted->value_or_left, CCM1Q_BYTE_1(mode_or_size), 0);
-          field_shift = 8 * pending_word_bytes - CCM1Q_BYTE_2(mode_or_size) - CCM1Q_BYTE_1(mode_or_size);
-          pending_word |= field_bits << (8 * pending_word_bytes - CCM1Q_BYTE_2(mode_or_size) - CCM1Q_BYTE_1(mode_or_size));
+          unsigned int field_mode = ccm_header_mode_word(&member_type);
+          unsigned int bit_width = bit_field_mode_width(field_mode);
+          field_bits = fold_to_width(field_value->value_or_left, bit_width, 0);
+          field_shift = 8 * pending_word_bytes - bit_field_mode_offset(field_mode) - bit_width;
+          pending_word |= field_bits << field_shift;
           vfree((char *)node_pool, (unsigned int)node_mark);
         }
         else if ( cursor->name[0] )
@@ -150,8 +150,8 @@ void initialize_struct(SdsTypeHeader *struct_type)
       }
     }
     next_cursor = (SdsSymbol *)complete_struct_descriptor(struct_type);
-    mode_or_size = next_cursor->payload;
-    while ( mode_or_size > data_offset )
+    next_member_offset = next_cursor->payload;
+    while ( next_member_offset > data_offset )
     {
       if ( pending_word_bytes )
       {
@@ -161,11 +161,11 @@ void initialize_struct(SdsTypeHeader *struct_type)
       }
       else
       {
-        add_data_pad(initializer_space_kind, mode_or_size - data_offset);
-        data_offset = mode_or_size;
+        add_data_pad(initializer_space_kind, next_member_offset - data_offset);
+        data_offset = next_member_offset;
       }
     }
-    if ( mode_or_size != data_offset )
+    if ( next_member_offset != data_offset )
       ccm_template_error(str_initstr_bckwrd);
     if ( pending_word_bytes )
       ccm_template_error(str_initstr_field);

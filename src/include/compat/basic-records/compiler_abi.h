@@ -1,4 +1,4 @@
-#include "host_field_access.h"
+#include "../../host/host_scalar_types.h"
 #include "../../compiler_records.h"
 #ifndef true
 #define true 1

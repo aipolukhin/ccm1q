@@ -1,4 +1,4 @@
-#include "host_field_access.h"
+#include "../../host/host_scalar_types.h"
 #include "../../compiler_records.h"
 #include "ccm1q_public_aliases.h"
 #include "ccm1q_record_helpers.h"

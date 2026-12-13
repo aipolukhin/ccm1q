@@ -163,7 +163,7 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
     node_view = tree_node;
     *(unsigned int *)&tree_node[2].kind_qualifiers = CCM1Q_TYPE_KIND_UNSPECIFIED;
   }
-  tree_opcode = CCM1Q_LOW_CHAR(node_view[1].derivation_index);
+  tree_opcode = ((const SdsExpression *)node_view)->opcode;
   if ( (backend_opcode_class_flags[tree_opcode] & EXPR_CLASS_LEAF) != 0 )
     return 0;
   if ( (backend_opcode_class_flags[tree_opcode] & EXPR_CLASS_CALL) == 0 )
@@ -220,7 +220,7 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
         return ccm_template_error(str_remove_sides_unknown_op);
       branch_side_effects = 0;
       branch_operand = node_view[3].derivation_table;
-      if ( CCM1Q_BYTE_2(branch_operand[1].kind_or_flags) == 18 )
+      if ( ((const SdsExpression *)branch_operand)->opcode == EXPR_LOGICAL_NOT )
       {
         test_sense = branch_operand[4].polymorphic_payload;
         if ( branch_operand[2].kind_or_flags )
@@ -337,7 +337,7 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
       return assignment_changed | remove_sides(tree_node, side_effects, parent_opcode, assigned_slot);
     }
     second = *(SdsTypeHeader **)&tree_node[4].kind_qualifiers;
-    right_opcode = CCM1Q_LOW_CHAR(second[1].derivation_index);
+    right_opcode = ((const SdsExpression *)second)->opcode;
     first = (SdsTypeHeader *)tree_node[3].derivation_table;
     if ( right_opcode == EXPR_COMMA )
     {
@@ -413,7 +413,7 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
     {
       if ( tree_opcode != EXPR_ASSIGN
         || header_is_bit_field(tree_node)
-        || CCM1Q_LOW_U8(second[1].derivation_index) != 49
+        || ((const SdsExpression *)second)->opcode != EXPR_COMMA
         || !is_foldable_leaf(*(unsigned int *)&second[4].kind_qualifiers) )
       {
         copy_words8(&assignment_result_type, tree_node);

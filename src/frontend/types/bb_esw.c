@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_splitting.h"
 #include "compiler_operators.h"
 
 unsigned short *copy_expression_tree(unsigned int *);
@@ -11,7 +12,6 @@ extern char str_bb_esw_unexpected_side[];
 unsigned int bb_esw_conditional(int, SdsExpression *, int);
 unsigned int eval_en(SdsExpression *);
 int remove_sides(SdsTypeHeader *, unsigned int *, int, int);
-unsigned int hoist_comma_effects(int *, SdsExpression *, int);
 int copy_words8(unsigned int *, unsigned int *);
 unsigned int make_temporary(SdsTypeHeader *type_header);
 unsigned int make_assignment(int, unsigned short *, SdsExpression *node);
@@ -65,7 +65,7 @@ unsigned int *bb_esw(int switch_record, SdsExpression *selector)
     }
     if ( remove_sides(&selector->type_header, &split_off_effects, 4, 0) )
       eval_en(selector);
-    selector = (SdsExpression *)hoist_comma_effects(&current_block, selector, 4);
+    selector = hoist_comma_effects(&current_block, selector, EXPR_VOID);
     if ( selector )
     {
       value_opcode = (char)selector->opcode;

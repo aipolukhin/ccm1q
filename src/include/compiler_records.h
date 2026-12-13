@@ -5,6 +5,7 @@ typedef struct SdsInstructionRuleView SdsInstructionRuleView;
 typedef struct SdsBitmapChunk SdsBitmapChunk;
 typedef struct SdsReuseSnapshot SdsReuseSnapshot;
 typedef struct SdsAction SdsAction;
+typedef struct SdsAsmTextRecord SdsAsmTextRecord;
 typedef struct SdsBasicBlock SdsBasicBlock;
 typedef struct SdsCostPair SdsCostPair;
 typedef struct SdsDerivationEntry SdsDerivationEntry;
@@ -721,13 +722,14 @@ struct SdsAction
     SdsExpression *expression;
     SdsSymbol *source_label;
     SdsSourceVariableAnalysis *parameter;
+    SdsAsmTextRecord *first_asm_text_record;
     struct {
       unsigned char home_kind;
       unsigned char home_kind_padding[3];
     };
   };
   union {
-    unsigned int last_asm_text_record;
+    SdsAsmTextRecord *last_asm_text_record;
     unsigned int home_register;
     unsigned int home_stack_offset;
     unsigned int string_alignment;

@@ -1,30 +1,23 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
+#include "expression_splitting.h"
+#include "ir_action_codes.h"
 
-unsigned int find_argument_sequence(int, unsigned char *);
-unsigned int split_argument_sequence(unsigned int, int, unsigned int, unsigned int);
-int split_calls_in_tree(unsigned int *block_slot, int split_item, int tree)
+int find_argument_sequence(int tree, unsigned char *marked);
+
+int split_calls_in_tree(SdsSourceFlowBlock **block_slot, SdsAction *split_item, SdsExpression *tree)
 {
-  int split_any;
-  int sequence;
-  unsigned char marked_byte[4];
+  unsigned char marked;
+  SdsExpression *sequence = (SdsExpression *)find_argument_sequence((int)tree, &marked);
+  if ( marked )
+    split_item->flags |= SDS_ACTION_ARGUMENT_SPLIT_PENDING;
 
-  sequence = find_argument_sequence(tree, marked_byte);
-  if ( marked_byte[0] )
-  {
-    *(unsigned char *)(split_item + 20) |= 4u;
-    split_any = 1;
-  }
-  else
-  {
-    split_any = 0;
-  }
-  if ( sequence )
-  {
-    split_any = 1;
-    *block_slot = split_argument_sequence(*block_slot, split_item, *(unsigned int *)(sequence + 28), 0);
-    split_calls_in_tree(block_slot, split_item, *(unsigned int *)(sequence + 32));
-    *(unsigned char *)(sequence + 10) = 31;
-    *(unsigned int *)(sequence + 28) = *(unsigned int *)(sequence + 32);
-  }
-  return split_any;
+  if ( !sequence )
+    return marked != 0;
+
+  *block_slot = split_argument_sequence(*block_slot, split_item, (SdsExpression *)sequence->value_or_left, 0);
+  split_calls_in_tree(block_slot, split_item, (SdsExpression *)sequence->high_word_or_right);
+  sequence->opcode = EXPR_CALL_NO_ARGUMENTS;
+  sequence->value_or_left = sequence->high_word_or_right;
+  return 1;
 }
