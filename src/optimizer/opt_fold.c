@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
 #include "flow_labels.h"
 #include "branch_folding.h"
 #include "options_file.h"
@@ -10,12 +11,10 @@ unsigned int dump_blocks(int *);
 int poll_break(void);
 extern int poll_break_counter;
 int *rebuild_block_items(unsigned int *);
-int find_block_objects(int);
 SdsExpression *make_logical_not(SdsExpression *);
 int add_predecessors(int, int);
 int is_empty_jump_block(int);
 int falls_into(unsigned int *, int);
-int merge_empty_chain(int);
 void set_jump_target(int, int);
 int is_empty_fall_block(int);
 int block_ends_in_jump(int);
@@ -128,7 +127,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
               if ( fold_pass )
               {
                 rebuild_block_items((unsigned int *)block);
-                find_block_objects((int)block);
+                find_block_objects(block);
               }
               ++changes;
             }
@@ -161,7 +160,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
             target_block = successor_block->next;
             if ( target_block )
             {
-              set_jump_target((int)block, merge_empty_chain((int)successor_block));
+              set_jump_target((int)block, (int)merge_empty_chain(successor_block));
               ++changes;
             }
           }
@@ -175,7 +174,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
             target_block = successor_block->next;
             if ( target_block )
             {
-              set_jump_target((int)block, merge_empty_chain((int)successor_block));
+              set_jump_target((int)block, (int)merge_empty_chain(successor_block));
               ++changes;
             }
           }
@@ -189,7 +188,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
                 target_block = successor_block->next;
                 if ( target_block )
                 {
-                  target_block = (SdsSourceFlowBlock *)merge_empty_chain((int)successor_block);
+                  target_block = merge_empty_chain(successor_block);
                   case_chunk_a->entries[case_index].target_block = target_block;
                   add_predecessors((int)target_block, 1);
                   ++changes;
@@ -223,7 +222,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
               add_predecessors((int)successor_block, -1);
               ++changes;
               if ( fold_pass )
-                find_block_objects((int)block);
+                find_block_objects(block);
             }
           }
         }
@@ -237,7 +236,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
             {
               if ( successor_block->branch_target != successor_block )
               {
-                set_jump_target((int)block, merge_empty_chain((int)successor_block));
+                set_jump_target((int)block, (int)merge_empty_chain(successor_block));
                 ++changes;
               }
             }
@@ -252,7 +251,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
             target_block = successor_block->branch_target;
             if ( target_block != successor_block )
             {
-              set_jump_target((int)block, merge_empty_chain((int)successor_block));
+              set_jump_target((int)block, (int)merge_empty_chain(successor_block));
               ++changes;
             }
           }
@@ -266,7 +265,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
                 target_block = successor_block->branch_target;
                 if ( target_block != successor_block )
                 {
-                  target_block = (SdsSourceFlowBlock *)merge_empty_chain((int)successor_block);
+                  target_block = merge_empty_chain(successor_block);
                   case_chunk_b->entries[case_index].target_block = target_block;
                   add_predecessors((int)target_block, 1);
                   ++changes;
@@ -313,7 +312,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
                 add_predecessors((int)successor_block->branch_target, -1);
                 ++changes;
                 if ( fold_pass )
-                  find_block_objects((int)block);
+                  find_block_objects(block);
               }
             }
           }
@@ -334,7 +333,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
           }
           ++changes;
           if ( fold_pass )
-            find_block_objects((int)block);
+            find_block_objects(block);
           number_blocks((unsigned int *)first_block);
         }
         if ( (fold_flags & BRANCH_FOLD_CONSTANT_JUMP_WITH_CONDITION) != 0 && block->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION )

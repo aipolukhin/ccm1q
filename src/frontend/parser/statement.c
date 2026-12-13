@@ -5,6 +5,7 @@
 #include "compiler_operators.h"
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
+#include "goto_labels.h"
 #include "options_file.h"
 
 int poll_break(void);
@@ -12,7 +13,6 @@ extern int poll_break_counter;
 extern int identifier_pending;
 int next_token(void);
 unsigned int clear_unreachable_statement(int);
-int find_label_record(char *Source);
 extern char identifier_text;
 int report_error_with_text(char *Format, int);
 extern char str_statement_label_already_use[];
@@ -22,7 +22,6 @@ extern int token_position;
 extern char labels_used;
 SdsAction *add_label_action(unsigned int *, unsigned int);
 extern int current_block;
-int define_label_here(int, int);
 int listing_note_label(char *Buffer, int);
 extern char listing_open;
 int name_in_list(char *Str2);
@@ -117,8 +116,6 @@ int pop_diagnostic_position(void);
 SdsAction *add_scope_end(void);
 char *copy_token_name(void);
 int close_with_labelled_jump(int, int);
-void cxx_note_defined_goto(const void *label_record, unsigned int statement_flags);
-int *allocate_pending_goto(int *);
 int cxx_current_scope_mark(void);
 extern char str_goto_needs_label_identifier[];
 extern char keyword_if_text[];
@@ -216,11 +213,9 @@ unsigned int statement(int parse_flags)
   int while_body_unreached;
   int else_body_unreached;
   int then_body_unreached;
-  int label_record;
-  unsigned int *pending_goto_slot;
-  int pending_label;
-  int goto_label_record;
-  unsigned int *pending_goto;
+  SdsGotoLabel *label_record;
+  SdsGotoLabel *goto_label_record;
+  SdsPendingGoto *pending_goto;
   SdsTypeHeader returned_type;
   int returned_class_object;
   SdsTypeHeader destination;
@@ -303,7 +298,7 @@ read_label_colon:
     {
       label_flags = clear_unreachable_statement(statement_flags);
       label_record = find_label_record(&identifier_text);
-      if ( *(unsigned char *)(label_record + 8) == 1 )
+      if ( label_record->state == SDS_GOTO_LABEL_DEFINED )
       {
         report_error_with_text(str_statement_label_already_use, (int)&identifier_text);
       }
@@ -312,9 +307,9 @@ read_label_colon:
         if ( (label_flags & 0x200) == 0 )
         {
           bb_beg();
-          label_entry = *ccm_create_internal_symbol(&label_symbol, &identifier_text, 20, 0);
-          *(unsigned int *)(label_entry + 12) = 0;
-          *(unsigned int *)(label_entry + 8) &= ~4u;
+          label_entry = *ccm_create_internal_symbol(&label_symbol, &identifier_text, SDS_SYMBOL_USER_LABEL, 0);
+          ((SdsSymbol *)label_entry)->generated_label = 0;
+          ((SdsSymbol *)label_entry)->flags &= ~SDS_SYMBOL_SOURCE_LABEL;
           ((SdsSymbol *)label_entry)->label_source_position = token_position;
           labels_used = 1;
           add_label_action((unsigned int *)current_block, label_symbol);
@@ -322,7 +317,7 @@ read_label_colon:
         define_label_here(label_record, label_flags);
         if ( (label_flags & 0x200) == 0 )
         {
-          *(unsigned int *)(current_block + 4) |= 8u;
+          ((SdsSourceFlowBlock *)current_block)->flags |= SDS_BLOCK_ENDED;
           bb_beg();
         }
       }
@@ -895,25 +890,20 @@ consume_statement_semicolon:
             close_with_labelled_jump(current_block, label_symbol);
           }
           goto_label_record = find_label_record(&identifier_text);
-          if ( *(unsigned char *)(goto_label_record + 8) == 1 )
+          if ( goto_label_record->state == SDS_GOTO_LABEL_DEFINED )
           {
             if ( (goto_flags & 0x200) == 0 )
-              set_jump_target(current_block, *(unsigned int *)(goto_label_record + 12));
+              set_jump_target(current_block, (int)goto_label_record->target);
             if ( compiler_options.dialect )
-              cxx_note_defined_goto((const void *)goto_label_record, goto_flags);
+              cxx_note_defined_goto(goto_label_record, goto_flags);
           }
           else
           {
-            allocate_pending_goto((int *)&pending_goto_slot);
-            pending_goto = pending_goto_slot;
-            pending_goto_slot[1] = current_block;
-            if ( compiler_options.dialect )
-              pending_goto[2] = cxx_current_scope_mark();
-            else
-              pending_goto[2] = 0;
-            pending_label = goto_label_record;
-            *pending_goto = *(unsigned int *)(goto_label_record + 12);
-            *(unsigned int *)(pending_label + 12) = pending_goto_slot;
+            pending_goto = allocate_pending_goto();
+            pending_goto->source = (SdsSourceFlowBlock *)current_block;
+            pending_goto->scope_mark = compiler_options.dialect ? cxx_current_scope_mark() : 0;
+            pending_goto->next = goto_label_record->pending;
+            goto_label_record->pending = pending_goto;
           }
           if ( (goto_flags & 0x200) == 0 )
             bb_beg();

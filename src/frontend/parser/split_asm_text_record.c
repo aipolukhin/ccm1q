@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "inline_assembly.h"
 
-SdsAsmTextRecord *split_asm_text_record(SdsAsmTextRecord *record, SdsSourceVariableAnalysis *symbol)
+SdsAsmTextRecord *split_asm_text_record(SdsAsmTextRecord *record, SdsSymbol *symbol)
 {
   terminate_counted_text(record);
   SdsAsmTextRecord *reference = allocate_asm_text_record();

@@ -1,21 +1,19 @@
 #include "compiler_abi.h"
+#include "goto_labels.h"
 #include "options_file.h"
 
-void set_jump_target(int, int);
+void set_jump_target(int block, int destination);
 extern int current_block;
-int cxx_resolve_goto_scope_mark(const void *label_record, const void *pending_goto, int statement_flags);
-int define_label_here(int label_record, int statement_flags)
-{
-  unsigned int *pending_goto;
 
-  for ( pending_goto = *(unsigned int **)(label_record + 12); pending_goto; pending_goto = (unsigned int *)*pending_goto )
+void define_label_here(SdsGotoLabel *label, int statement_flags)
+{
+  for ( SdsPendingGoto *pending = label->pending; pending; pending = pending->next )
   {
     if ( (statement_flags & 0x200) == 0 )
-      set_jump_target(pending_goto[1], current_block);
+      set_jump_target((int)pending->source, current_block);
     if ( compiler_options.dialect )
-      statement_flags = cxx_resolve_goto_scope_mark((const void *)label_record, pending_goto, statement_flags);
+      statement_flags = cxx_resolve_goto_scope_mark(label, pending, statement_flags);
   }
-  *(unsigned int *)(label_record + 12) = current_block;
-  *(unsigned char *)(label_record + 8) = 1;
-  return label_record;
+  label->target = (SdsSourceFlowBlock *)current_block;
+  label->state = SDS_GOTO_LABEL_DEFINED;
 }

@@ -1,63 +1,61 @@
 #include "compiler_abi.h"
+#include "branch_folding.h"
 #include "flow_labels.h"
+#include "ir_action_codes.h"
 
 int poll_break(void);
 extern int poll_break_counter;
-int is_empty_jump_block(int);
-int is_empty_fall_block(int);
-int add_predecessors(int, int);
-void set_jump_target(int, int);
-int merge_empty_chain(int start_block)
-{
-  int walk;
-  int clear_walk;
-  int chain_end;
-  int stepped;
-  int old_target;
+int is_empty_jump_block(int block);
+int is_empty_fall_block(int block);
+int add_predecessors(int block, int change);
+void set_jump_target(int block, int target);
 
-  walk = start_block;
+SdsSourceFlowBlock *merge_empty_chain(SdsSourceFlowBlock *start)
+{
+  SdsSourceFlowBlock *end = start;
+  int followed;
   do
   {
     if ( (unsigned int)++poll_break_counter >= 0x32 )
       poll_break();
-    stepped = 0;
-    if ( is_empty_fall_block(walk) && *(unsigned int *)walk )
+    followed = 0;
+    if ( is_empty_fall_block((int)end) && end->next )
     {
-      *(unsigned int *)(walk + 4) |= 0x100u;
-      walk = *(unsigned int *)walk;
-      stepped = 1;
+      end->flags |= SDS_BLOCK_CHAIN_VISITED;
+      end = end->next;
+      followed = 1;
     }
-    else if ( is_empty_jump_block(walk) )
+    else if ( is_empty_jump_block((int)end) )
     {
-      *(unsigned int *)(walk + 4) |= 0x100u;
-      walk = *(unsigned int *)(walk + 40);
-      stepped = 1;
+      end->flags |= SDS_BLOCK_CHAIN_VISITED;
+      end = end->branch_target;
+      followed = 1;
     }
   }
-  while ( stepped && (*(unsigned char *)(walk + 5) & 1) == 0 );
-  chain_end = walk;
-  clear_walk = start_block;
-  add_predecessors(start_block, -1);
-  move_labels((SdsSourceFlowBlock *)chain_end, (SdsSourceFlowBlock *)start_block, 0, 0);
+  while ( followed && !(end->flags & SDS_BLOCK_CHAIN_VISITED) );
+
+  SdsSourceFlowBlock *block = start;
+  add_predecessors((int)start, -1);
+  move_labels(end, start, 0, 0);
   do
   {
     if ( (unsigned int)++poll_break_counter >= 0x32 )
       poll_break();
-    *(unsigned int *)(clear_walk + 4) &= ~0x100u;
-    if ( is_empty_fall_block(clear_walk) && *(unsigned int *)clear_walk )
+    block->flags &= ~SDS_BLOCK_CHAIN_VISITED;
+    if ( is_empty_fall_block((int)block) && block->next )
     {
-      clear_walk = *(unsigned int *)clear_walk;
-      move_labels((SdsSourceFlowBlock *)chain_end, (SdsSourceFlowBlock *)clear_walk, 0, 0);
+      block = block->next;
+      move_labels(end, block, 0, 0);
     }
-    else if ( is_empty_jump_block(clear_walk) )
+    else if ( is_empty_jump_block((int)block) )
     {
-      old_target = *(unsigned int *)(clear_walk + 40);
-      add_predecessors(old_target, -1);
-      set_jump_target(clear_walk, chain_end);
-      clear_walk = old_target;
-      move_labels((SdsSourceFlowBlock *)chain_end, (SdsSourceFlowBlock *)old_target, 0, 0);
+      SdsSourceFlowBlock *old_target = block->branch_target;
+      add_predecessors((int)old_target, -1);
+      set_jump_target((int)block, (int)end);
+      block = old_target;
+      move_labels(end, block, 0, 0);
     }
   }
-  while ( (*(unsigned char *)(clear_walk + 5) & 1) != 0 );
-  return chain_end;
+  while ( block->flags & SDS_BLOCK_CHAIN_VISITED );
+  return end;
 }

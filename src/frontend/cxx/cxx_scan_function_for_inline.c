@@ -1,5 +1,6 @@
 /* Scans a function body, records the inline candidate and restores the enclosing function and parser state. */
 #include "compiler_abi.h"
+#include "goto_labels.h"
 #include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "options_file.h"
@@ -17,7 +18,6 @@ extern int current_block_scope;
 extern SdsSymbol *current_function_symbol;
 char *backend_save_operand_text(char *Source);
 extern char identifier_text;
-extern int label_list;
 extern int function_call_count;
 extern int block_nesting_depth;
 extern short scope_initializer_counts[64];
@@ -142,11 +142,11 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
   SdsSymbol *symbol;
   int saved_replay_flag;
   int saved_block_scope;
-  int saved_label_list;
+  SdsGotoLabel *saved_label_list;
   SdsSymbol *cursor;
   int parameter_flags;
   int brace_depth;
-  int label_cursor;
+  const SdsGotoLabel *label_cursor;
 
   function_label = 0;
   needs_redeclaration_fixup = 0;
@@ -370,10 +370,10 @@ finish_function_declaration:
   leave_block_scope(0);
   symbol_use_limit_active = 0;
   home_frames_off = 0;
-  for ( label_cursor = label_list; label_cursor; label_cursor = *(unsigned int *)label_cursor )
+  for ( label_cursor = label_list; label_cursor; label_cursor = label_cursor->next )
   {
-    if ( *(unsigned char *)(label_cursor + 8) == 2 )
-      report_error_with_text(str_goto_label_was_not_defined, *(unsigned int *)(label_cursor + 4));
+    if ( label_cursor->state == SDS_GOTO_LABEL_UNRESOLVED )
+      report_error_with_text(str_goto_label_was_not_defined, (int)label_cursor->name);
   }
   for ( cursor = local_declaration_head->next; cursor; cursor = cursor->next )
   {

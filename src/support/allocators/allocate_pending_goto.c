@@ -1,10 +1,10 @@
-/* Allocate 12 bytes from the block part pool and return the output slot. */
 #include "compiler_abi.h"
+#include "goto_labels.h"
 #include "memory_options.h"
 
 extern SdsVirtualPool *block_part_pool;
-unsigned int *allocate_pending_goto(unsigned int *allocation_out)
+
+SdsPendingGoto *allocate_pending_goto(void)
 {
-  *allocation_out = bufd_ptrs(block_part_pool, 12);
-  return allocation_out;
+  return (SdsPendingGoto *)bufd_ptrs(block_part_pool, sizeof(SdsPendingGoto));
 }

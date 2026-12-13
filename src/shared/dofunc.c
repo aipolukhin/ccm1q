@@ -11,6 +11,7 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
+#include "goto_labels.h"
 
 extern int allocation_size;
 extern int registers_taken;
@@ -75,7 +76,6 @@ extern SdsTypeHeader *codegen_expression_root;
 void ccm_spill_all_temporaries(void);
 int bb_beg(void);
 int add_entry_action(unsigned int *);
-extern int label_list;
 int begin_function_scope(void);
 short push_scope_same(short);
 unsigned int *enter_block_scope(int);
@@ -151,7 +151,6 @@ unsigned int return_memory_without_value(int);
 extern int current_block;
 unsigned int place_new_label(int);
 extern char str_goto_label_was_not_defined[];
-int define_label_here(int, int);
 extern char shift_registers_allowed;
 int phase_end(void);
 int clear_expression_identity_buckets(void);
@@ -292,7 +291,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   int needs_frame_link;
   SdsSymbol *cursor;
   int formal_offset;
-  int label;
+  SdsGotoLabel *label;
   unsigned int *saved_be880;
   int scopes_found_early;
 
@@ -652,11 +651,11 @@ compare_definition_with_declaration:
   exit_block = bb_beg();
   if ( storage_class != 66 )
     return_label = place_new_label(17);
-  for ( label = label_list; label; label = *(unsigned int *)label )
+  for ( label = label_list; label; label = label->next )
   {
-    if ( *(unsigned char *)(label + 8) == 2 )
+    if ( label->state == SDS_GOTO_LABEL_UNRESOLVED )
     {
-      report_error_with_text(str_goto_label_was_not_defined, *(unsigned int *)(label + 4));
+      report_error_with_text(str_goto_label_was_not_defined, (int)label->name);
       define_label_here(label, 0);
     }
   }

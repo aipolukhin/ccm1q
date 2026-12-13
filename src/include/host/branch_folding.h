@@ -25,4 +25,6 @@ enum SdsBranchFoldFlags {
 
 int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_pass);
 
+SdsSourceFlowBlock *merge_empty_chain(SdsSourceFlowBlock *start);
+
 #endif

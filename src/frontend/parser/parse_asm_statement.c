@@ -116,7 +116,7 @@ int parse_asm_statement(char kind, int no_action)
           identifier_text[symbol_length] = 0;
           resolved_symbol = ccm_find_internal_symbol(0);
           if ( resolved_symbol )
-            current_text_record = split_asm_text_record(current_text_record, (SdsSourceVariableAnalysis *)resolved_symbol);
+            current_text_record = split_asm_text_record(current_text_record, (SdsSymbol *)resolved_symbol);
           else
             report_error_with_text(str_undeclared_symbol, (int)identifier_text);
         }

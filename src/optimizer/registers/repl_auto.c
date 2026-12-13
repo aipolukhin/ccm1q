@@ -1,6 +1,7 @@
 /* The error path prints the first word of the statement handle as a line number. The load-node
  * variant at +0x28 retains the nominal variable when the load is materialized. */
 #include "compiler_abi.h"
+#include "object_uses.h"
 #include "compiler_operators.h"
 
 int ccm_template_error(char *Source);
@@ -28,7 +29,6 @@ extern char str_bad_objref_list[];
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
 extern char auto_load_flags;
 int frame_off(int, int);
-int is_variable_address(int, unsigned int *);
 void repl_auto(unsigned int event_index, SdsExpression *load_parent, SdsExpression *address_node, int allow_direct);
 
 void repl_auto(
@@ -63,7 +63,7 @@ void repl_auto(
   SdsSourceVariableAnalysis *source_variable;
   unsigned int location_value;
 
-  if ( is_variable_address((int)address_node, 0) )
+  if ( is_variable_address((const SdsExpression *)address_node, 0) )
   {
     source_variable = 0;
     opcode = (char)address_node->opcode;

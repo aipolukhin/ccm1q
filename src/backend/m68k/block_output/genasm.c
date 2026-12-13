@@ -46,7 +46,7 @@ int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
     }
     else if ( piece->kind == SDS_ASM_SYMBOL_REFERENCE )
     {
-      source_analysis = piece->symbol;
+      source_analysis = (SdsSourceVariableAnalysis *)piece->symbol;
       if ( source_analysis->storage_class == 102 )
       {
         get_local_data(source_analysis, event_index, &location_class, &location_value);

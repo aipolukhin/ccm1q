@@ -1,70 +1,70 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
+#include "object_uses.h"
+#include "ir_action_codes.h"
 
 int refind_item_objects(void *, SdsExpression *);
-int *note_asm_operands(void *, int *);
 int ccm_template_error(char *Source);
 extern char str_find_obj_an[];
 int clear_use_list(int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-void note_variable_use(void *current_context, void *source_record);
 extern unsigned int alias_definition_index_limit;
 extern unsigned int definition_count;
 extern char str_find_obj_an_bad_action[];
-int find_obj_an(int action_block, int objects_action)
+int find_obj_an(SdsSourceFlowBlock *block, SdsAction *action)
 {
   SdsSymbol **parameter_slot;
   SdsSymbol *cursor;
   int size_sum;
-  void *action_item;
+  SdsSourceStatement *statement;
 
   size_sum = 0;
-  action_item = *(void **)(objects_action + 12);
-  switch ( *(unsigned char *)(objects_action + 21) )
+  statement = action->source_statement;
+  switch ( action->kind )
   {
-    case 1:
-      size_sum = refind_item_objects(action_item, *(SdsExpression **)(objects_action + 24));
+    case SDS_ACTION_EXPRESSION:
+      size_sum = refind_item_objects(statement, action->expression);
       break;
-    case 4:
-      note_asm_operands(action_item, *(int **)(objects_action + 24));
+    case SDS_ACTION_INLINE_ASSEMBLY:
+      note_asm_operands(statement, action->first_asm_text_record);
       break;
-    case 0x14:
+    case SDS_ACTION_NO_OP:
       return size_sum;
-    case 0x17:
-      switch ( *(unsigned char *)(action_block + 36) )
+    case SDS_ACTION_BLOCK_TAIL:
+      switch ( block->branch_kind )
       {
-        case 0:
-        case 1:
-        case 2:
-        case 6:
+        case SDS_BRANCH_NONE:
+        case SDS_BRANCH_FALL_THROUGH:
+        case SDS_BRANCH_JUMP:
+        case SDS_BRANCH_RETURN_MEMORY:
           goto clear_action_uses;
-        case 3:
-        case 4:
-        case 5:
-        case 7:
-          size_sum = refind_item_objects(action_item, *(SdsExpression **)(action_block + 48));
+        case SDS_BRANCH_CONDITIONAL:
+        case SDS_BRANCH_RETURN_VALUE:
+        case SDS_BRANCH_SWITCH:
+        case SDS_BRANCH_JUMP_WITH_CONDITION:
+          size_sum = refind_item_objects(statement, block->branch_expression);
           break;
         default:
           ccm_template_error(str_find_obj_an);
           break;
       }
       break;
-    case 0x1C:
-    case 0x1D:
+    case SDS_ACTION_COLLAPSED_INCREMENT:
+    case SDS_ACTION_ELIDED_EXPRESSION:
 clear_action_uses:
-      clear_use_list((int)action_item);
+      clear_use_list((int)statement);
       break;
-    case 0x1E:
+    case SDS_ACTION_FUNCTION_ENTRY:
       cursor = (SdsSymbol *)ccm_function_descriptor(&function_type);
       while ( 1 )
       {
         parameter_slot = next_parameter_record(&cursor, &cursor);
         if ( (*parameter_slot)->record_class == SDS_SYMBOL_FORMAL_END )
           break;
-        if ( ((*parameter_slot)->flags & 0x200) != 0 )
-          note_variable_use(action_item, cursor);
+        if ( ((*parameter_slot)->flags & SDS_SYMBOL_FORMAL_PARAMETER) != 0 )
+          note_variable_use(statement, cursor);
       }
       alias_definition_index_limit = definition_count;
       break;

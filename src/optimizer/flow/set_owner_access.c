@@ -1,27 +1,27 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
 
 SdsSourceScopeOwner *ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
-void set_owner_access(int access_owner, char access_kind, unsigned int *access_pair, SdsExpression *expression, int inner_pair)
-{
-  int pair_high;
-  SdsSourceScopeOwner *inner_owner;
 
-  if ( access_owner )
+void set_owner_access(SdsSourceScopeOwner *owner, signed char access_kind, const SdsCostPair *cost,
+                      SdsExpression *expression, const SdsCostPair *inner_cost)
+{
+  if ( !owner )
+    return;
+
+  owner->source_cost_kind = access_kind;
+  owner->first_cost_scale = cost->first;
+  owner->second_cost_scale = cost->second;
+  if ( access_kind == SDS_ACCESS_COST_PARENT )
   {
-    *(unsigned char *)(access_owner + 48) = access_kind;
-    pair_high = access_pair[1];
-    *(unsigned int *)(access_owner + 56) = *access_pair;
-    *(unsigned int *)(access_owner + 60) = pair_high;
-    if ( access_kind == 18 )
-    {
-      inner_owner = ccm_get_expression_owner(expression, *(unsigned char *)(access_owner + 20) & 4, *(void **)(access_owner + 36));
-      expression->rewrite_owner = (unsigned int)inner_owner;
-      set_owner_access(inner_owner, 16, inner_pair, 0, 0);
-      *(unsigned int *)(access_owner + 52) = inner_owner;
-    }
-    else
-    {
-      *(unsigned int *)(access_owner + 52) = 0;
-    }
+    SdsSourceScopeOwner *operand_owner = ccm_get_expression_owner(expression, owner->binding_success_flags & 4,
+                                                                  owner->source_analysis_or_payload);
+    expression->rewrite_owner = (unsigned int)operand_owner;
+    set_owner_access(operand_owner, SDS_ACCESS_COST_COMPUTED, inner_cost, 0, 0);
+    owner->parent_cost_owner = operand_owner;
+  }
+  else
+  {
+    owner->parent_cost_owner = 0;
   }
 }

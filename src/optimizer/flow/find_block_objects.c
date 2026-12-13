@@ -1,20 +1,12 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
+#include "ir_action_codes.h"
 
-int find_obj_an(int, int);
-int find_block_objects(int objects_block)
+void find_block_objects(SdsSourceFlowBlock *block)
 {
-  int result;
-  int block_action;
-
-  result = *(unsigned int *)(objects_block + 16);
-  for ( block_action = result; block_action; block_action = *(unsigned int *)block_action )
+  for ( SdsAction *action = block->first_action; action; action = action->next )
   {
-    if ( *(unsigned char *)(block_action + 21) != 30 )
-    {
-      if ( *(unsigned int *)(block_action + 12) )
-        find_obj_an(objects_block, block_action);
-    }
-    result = *(unsigned int *)block_action;
+    if ( action->kind != SDS_ACTION_FUNCTION_ENTRY && action->source_statement )
+      find_obj_an(block, action);
   }
-  return result;
 }

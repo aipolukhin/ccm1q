@@ -17,7 +17,7 @@ struct SdsAsmTextRecord {
     unsigned char kind;
     union {
         char text[SDS_ASM_TEXT_LIMIT + 1];
-        SdsSourceVariableAnalysis *symbol;
+        SdsSymbol *symbol;
     };
 };
 
@@ -28,7 +28,7 @@ _Static_assert(__builtin_offsetof(SdsAsmTextRecord, raw_mode) == 5
 SdsAsmTextRecord *allocate_asm_text_record(void);
 SdsAsmTextRecord *new_asm_text_record(char raw_mode);
 SdsAsmTextRecord *append_asm_text_char(SdsAsmTextRecord *record, char character);
-SdsAsmTextRecord *split_asm_text_record(SdsAsmTextRecord *record, SdsSourceVariableAnalysis *symbol);
+SdsAsmTextRecord *split_asm_text_record(SdsAsmTextRecord *record, SdsSymbol *symbol);
 void terminate_counted_text(SdsAsmTextRecord *record);
 SdsAction *add_asm_action(int block, SdsAsmTextRecord *first, SdsAsmTextRecord *last);
 int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index);

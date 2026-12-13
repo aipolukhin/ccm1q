@@ -1,0 +1,23 @@
+#ifndef CCM1Q_OBJECT_USES_H
+#define CCM1Q_OBJECT_USES_H
+
+#include "../compiler_records.h"
+#include "inline_assembly.h"
+
+enum SdsOperandAccessCost {
+    SDS_ACCESS_COST_COMPUTED = 16,
+    SDS_ACCESS_COST_PARENT = 18,
+    SDS_ACCESS_COST_ARRAY_ADDRESS = 19,
+};
+
+extern const SdsCostPair operand_cost_by_class[21];
+
+int find_obj_an(SdsSourceFlowBlock *block, SdsAction *action);
+void find_block_objects(SdsSourceFlowBlock *block);
+void note_asm_operands(SdsSourceStatement *statement, const SdsAsmTextRecord *pieces);
+void note_variable_use(SdsSourceStatement *statement, SdsSymbol *symbol);
+int is_variable_address(const SdsExpression *tree, SdsSymbol **symbol_out);
+void set_owner_access(SdsSourceScopeOwner *owner, signed char access_kind, const SdsCostPair *cost,
+                      SdsExpression *expression, const SdsCostPair *inner_cost);
+
+#endif

@@ -1,32 +1,26 @@
 #include "compiler_abi.h"
+#include "goto_labels.h"
 
-extern int label_list;
-int lib_strcmp(const char *Str1, const char *Str2);
-unsigned int allocate_label_record(int *);
-size_t lib_strlen(const char *Str);
-unsigned int allocate_action_bytes(char **, size_t);
-char *lib_strcpy(char *Destination, const char *Source);
-int find_label_record(char *name)
+int lib_strcmp(const char *left, const char *right);
+size_t lib_strlen(const char *text);
+unsigned int *allocate_action_bytes(unsigned int *output, int byte_count);
+char *lib_strcpy(char *destination, const char *source);
+
+SdsGotoLabel *find_label_record(const char *name)
 {
-  size_t name_length;
-  char *name_copy;
-  int new_record;
-  int record;
-
-  for ( record = label_list; record && lib_strcmp(name, *(const char **)(record + 4)); record = *(unsigned int *)record )
-    ;
-  if ( !record )
+  for ( SdsGotoLabel *label = label_list; label; label = label->next )
   {
-    allocate_label_record(&record);
-    new_record = record;
-    *(unsigned int *)record = label_list;
-    *(unsigned char *)(new_record + 8) = 2;
-    *(unsigned int *)(new_record + 12) = 0;
-    name_length = lib_strlen(name);
-    allocate_action_bytes(&name_copy, name_length + 1);
-    lib_strcpy(name_copy, name);
-    *(unsigned int *)(record + 4) = name_copy;
-    label_list = record;
+    if ( lib_strcmp(name, label->name) == 0 )
+      return label;
   }
-  return record;
+
+  SdsGotoLabel *label = allocate_label_record();
+  label->next = label_list;
+  label->state = SDS_GOTO_LABEL_UNRESOLVED;
+  label->pending = 0;
+  unsigned int name_address;
+  allocate_action_bytes(&name_address, (int)lib_strlen(name) + 1);
+  label->name = lib_strcpy((char *)name_address, name);
+  label_list = label;
+  return label;
 }

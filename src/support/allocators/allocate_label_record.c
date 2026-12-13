@@ -1,10 +1,10 @@
-/* Allocate 16 bytes from the block part pool and return the output slot. */
 #include "compiler_abi.h"
+#include "goto_labels.h"
 #include "memory_options.h"
 
 extern SdsVirtualPool *block_part_pool;
-unsigned int *allocate_label_record(unsigned int *allocation_out)
+
+SdsGotoLabel *allocate_label_record(void)
 {
-  *allocation_out = bufd_ptrs(block_part_pool, 16);
-  return allocation_out;
+  return (SdsGotoLabel *)bufd_ptrs(block_part_pool, sizeof(SdsGotoLabel));
 }

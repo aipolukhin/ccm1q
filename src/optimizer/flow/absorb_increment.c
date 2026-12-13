@@ -1,5 +1,6 @@
 /* Absorb an increment at the first eligible neighbouring use. */
 #include "compiler_abi.h"
+#include "object_uses.h"
 #include "liveness_actions.h"
 #include "options_file.h"
 #include "address_increments.h"
@@ -20,7 +21,6 @@ extern char str_ignoring_expression_regular_ac[];
 int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char absorbed_regular_increment_trace_end[];
-int find_obj_an(int block, int action);
 int is_flagged_variable_indirection(int expression);
 int find_single_occurrence(SdsExpression *node, int expression);
 SdsPendingAddressIncrement **allocate_pending_address_increment(SdsPendingAddressIncrement **slot);
@@ -113,8 +113,8 @@ int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceSc
         print_hex_word(&debug_output_file, (int)increment_action);
         lib_printf(trace_suffix);
       }
-      find_obj_an((int)block, (int)increment_action);
-      find_obj_an((int)block, (int)other->action_or_context);
+      find_obj_an((SdsSourceFlowBlock *)block, increment_action);
+      find_obj_an((SdsSourceFlowBlock *)block, other->action_or_context);
       lv_repair_action((SdsSourceStatement *)item);
       lv_repair_action((SdsSourceStatement *)other);
       return 1;

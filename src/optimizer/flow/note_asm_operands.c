@@ -1,53 +1,40 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
+#include "symbol_kinds.h"
 
 extern void *current_use_context;
 int clear_use_list(int);
 SdsSourceScopeOwner *variable_owner(signed char flags, unsigned int *source_record);
 char alias_access_kind(int, SdsTypeHeader *type_header);
-void set_owner_access(int, char, unsigned int *, SdsExpression *expression, unsigned int *);
-extern unsigned int operand_cost_by_class[42];
 void note_use_routing(SdsExpression *expression_or_null, void *owner_identity, int);
 void note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode);
 void note_use_multiplicity(SdsExpression *expression_or_null, void *owner_identity, int);
 int ccm_template_error(char *Source);
 extern char str_bad_asmt_type[];
-int *note_asm_operands(void *asm_context, int *operand_list)
+void note_asm_operands(SdsSourceStatement *statement, const SdsAsmTextRecord *pieces)
 {
-  int *result;
-  int operand_kind;
-  SdsSourceScopeOwner *owner_or_null;
-  char access_kind;
-  int operand_symbol;
-  int *operand;
-
-  current_use_context = asm_context;
-  clear_use_list((int)asm_context);
-  result = operand_list;
-  for ( operand = operand_list; operand; operand = (int *)*operand )
+  current_use_context = statement;
+  clear_use_list((int)statement);
+  for ( const SdsAsmTextRecord *piece = pieces; piece; piece = piece->next )
   {
-    operand_kind = *((char *)operand + 6);
-    if ( operand_kind != 1 )
+    if ( piece->kind == SDS_ASM_LITERAL_TEXT )
+      continue;
+    if ( piece->kind != SDS_ASM_SYMBOL_REFERENCE )
     {
-      if ( operand_kind == 2 )
-      {
-        operand_symbol = operand[2];
-        *(unsigned int *)(operand_symbol + 8) |= 0x800000u;
-        if ( (*(unsigned char *)(operand_symbol + 9) & 3) != 0 )
-        {
-          owner_or_null = variable_owner(4, (unsigned int *)operand_symbol);
-          access_kind = alias_access_kind(operand_symbol, (SdsTypeHeader *)(operand_symbol + 24));
-          set_owner_access((int)owner_or_null, access_kind, &operand_cost_by_class[2 * access_kind], 0, 0);
-          note_use_routing(0, owner_or_null, 0);
-          note_use_related(0, owner_or_null, 0);
-          note_use_multiplicity(0, owner_or_null, 0);
-        }
-      }
-      else
-      {
-        ccm_template_error(str_bad_asmt_type);
-      }
+      ccm_template_error(str_bad_asmt_type);
+      continue;
     }
-    result = (int *)*operand;
+
+    SdsSymbol *symbol = piece->symbol;
+    symbol->flags |= SDS_SYMBOL_ANALYZED_OPERAND;
+    if ( symbol->flags & (SDS_SYMBOL_LOCAL_OBJECT | SDS_SYMBOL_FORMAL_PARAMETER) )
+    {
+      SdsSourceScopeOwner *owner = variable_owner(4, (unsigned int *)symbol);
+      signed char access_kind = alias_access_kind((int)symbol, &symbol->type_header);
+      set_owner_access(owner, access_kind, &operand_cost_by_class[access_kind], 0, 0);
+      note_use_routing(0, owner, 0);
+      note_use_related(0, owner, 0);
+      note_use_multiplicity(0, owner, 0);
+    }
   }
-  return result;
 }

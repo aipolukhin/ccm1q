@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
 #include "options_file.h"
 
-int find_obj_an(int, int);
 int dump_source_objects(void);
 int find_objects(unsigned int *first_block_words)
 {
@@ -15,7 +15,7 @@ int find_objects(unsigned int *first_block_words)
   {
     for ( statement = block->first_statement; statement; statement = statement->next )
     {
-      statement_cost = find_obj_an((int)block, (int)statement->action_or_context);
+      statement_cost = find_obj_an(block, statement->action_or_context);
       if ( largest_cost < statement_cost )
         largest_cost = statement_cost;
     }

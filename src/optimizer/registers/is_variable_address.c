@@ -1,28 +1,30 @@
-/* VAR, ADD(CONST, VAR) or ADD(VAR, CONST); marks the entry +8 |= 0x800000 */
 #include "compiler_abi.h"
+#include "compiler_operators.h"
+#include "object_uses.h"
+#include "symbol_kinds.h"
 
-int is_variable_address(int node, unsigned int *entry_out)
+int is_variable_address(const SdsExpression *tree, SdsSymbol **symbol_out)
 {
-  int variable;
-
-  variable = node;
-  if ( *(unsigned char *)(node + 10) == 9
-    || *(unsigned char *)(node + 10) == 72
-    && *(unsigned char *)(*(unsigned int *)(node + 28) + 10) == 8
-    && (variable = *(unsigned int *)(node + 32), *(unsigned char *)(variable + 10) == 9)
-    || *(unsigned char *)(node + 10) == 72
-    && *(unsigned char *)(*(unsigned int *)(node + 32) + 10) == 8
-    && (variable = *(unsigned int *)(node + 28), *(unsigned char *)(variable + 10) == 9) )
+  const SdsExpression *variable = tree;
+  if ( tree->opcode == EXPR_ADD )
   {
-    if ( entry_out )
-      *entry_out = *(unsigned int *)(variable + 28);
-    *(unsigned int *)(*(unsigned int *)(variable + 28) + 8) |= 0x800000u;
+    const SdsExpression *left = (const SdsExpression *)tree->value_or_left;
+    const SdsExpression *right = (const SdsExpression *)tree->high_word_or_right;
+    if ( left->opcode == EXPR_CONSTANT && right->opcode == EXPR_VARIABLE )
+      variable = right;
+    else if ( right->opcode == EXPR_CONSTANT && left->opcode == EXPR_VARIABLE )
+      variable = left;
+  }
+
+  if ( variable->opcode == EXPR_VARIABLE )
+  {
+    SdsSymbol *symbol = (SdsSymbol *)variable->value_or_left;
+    if ( symbol_out )
+      *symbol_out = symbol;
+    symbol->flags |= SDS_SYMBOL_ANALYZED_OPERAND;
     return 1;
   }
-  else
-  {
-    if ( entry_out )
-      *entry_out = 0;
-    return 0;
-  }
+  if ( symbol_out )
+    *symbol_out = 0;
+  return 0;
 }
