@@ -9,7 +9,7 @@ int cxx_qualifier_allowed(void)
     const int depth = name_lookup_cache.depth;
     if (!cxx_current_class || depth == -1)
         return 0;
-    /* The original indexes 32-bit words from the start of the depth header. */
+    /* Test the qualified lookup entry at the current nesting depth. */
     if (!depth) {
         const unsigned int header_word = (unsigned int)name_lookup_cache.reserved << 16;
         return header_word == (unsigned int)cxx_current_class;

@@ -12,7 +12,7 @@ int ccm_template_error(char *Source);
 extern char str_remove_lives[];
 int bv_is_sub_null(unsigned int *, unsigned int *);
 int free_bitmap(SdsBitmapChunk *bitmap);
-SdsSourceScopeOwner *remove_lives()
+SdsSourceScopeOwner *remove_lives(void)
 {
   SdsSourceScopeOwner *result;
   unsigned int head_word;

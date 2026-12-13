@@ -32,7 +32,7 @@ typedef int bool;
 #define CCM1Q_HIGH_I16(object) CCM1Q_PART(short, object, CCM1Q_LAST_PART(short, object))
 #define CCM1Q_HIGH_I32(object) CCM1Q_PART(int, object, CCM1Q_LAST_PART(int, object))
 
-/* Pair the two 32-bit halves, as in EDX:EAX on i386. */
+/* Pack the two 32-bit words into one 64-bit value. */
 #define CCM1Q_JOIN_U32(high, low) (((unsigned long long)(unsigned int)(high) << 32) | (unsigned int)(low))
 
 /* Preserve the low 32 bits of the absolute value, including INT_MIN. */

@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 
 int switch_prepare(int, unsigned int *, unsigned int *, unsigned int *);
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span);
 int select_section(int);
 int put_internal_label_line(unsigned int);

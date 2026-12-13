@@ -13,7 +13,7 @@ int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern SdsSymbol *ccm1q_ref_symbol_out;
 int copy_words8(unsigned int *, unsigned int *);
 extern SdsTypeHeader shift_count_type;
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 unsigned char *gensym(unsigned int);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int type_alignment(SdsTypeHeader *type_header);

@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 int is_empty_jump_block(int);
 int is_empty_fall_block(int);

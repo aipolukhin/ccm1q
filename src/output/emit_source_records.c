@@ -2,7 +2,7 @@
 
 unsigned int toobj(int, unsigned int);
 extern int internal_symbol_head;
-int emit_source_records()
+int emit_source_records(void)
 {
   int result;
   int *source_symbol;

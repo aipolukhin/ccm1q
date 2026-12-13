@@ -11,7 +11,7 @@ extern char str_t_gsdirect[];
 int spill_temporary_register(int);
 extern char count_scratch_rule;
 extern char index_scratch_rule;
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 unsigned char *gensym(unsigned int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;

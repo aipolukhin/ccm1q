@@ -6,7 +6,7 @@ extern char identifier_text;
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_pure_error[];
 int ccm_find_internal_symbol(char);
-SdsDerivationEntry *cxx_default_function_derivation_table();
+SdsDerivationEntry *cxx_default_function_derivation_table(void);
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 int cxx_get_pure_virtual_handler(void)

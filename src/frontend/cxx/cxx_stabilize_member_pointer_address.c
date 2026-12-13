@@ -1,4 +1,4 @@
-/* Materializes a shared address once and overwrites the original node with the temporary reference. */
+/* Save a shared member-pointer address in a temporary. */
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"

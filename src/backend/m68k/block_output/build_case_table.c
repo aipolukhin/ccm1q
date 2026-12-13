@@ -2,7 +2,7 @@
 
 const void **copy_block_list(unsigned int *, int, int);
 int *allocate_block128(int *);
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 void lib_qsort(void *Base, size_t NumOfElements, size_t SizeOfElements, _CoreCrtNonSecureSearchSortCompareFunction CompareFunction);
 int compare_case_values(unsigned int *, unsigned int *);

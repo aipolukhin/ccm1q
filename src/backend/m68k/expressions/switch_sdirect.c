@@ -4,7 +4,7 @@ int switch_prepare(int, unsigned int *, unsigned int *, unsigned int *);
 int fits_unsigned(int, int);
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 unsigned int t_gsdirect(unsigned int, unsigned int, unsigned int, unsigned int, int, int *, int);
 int select_section(int);
 int put_internal_label_line(unsigned int);

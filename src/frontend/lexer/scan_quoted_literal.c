@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "scanner_text.h"
 
-int source_getc();
+int source_getc(void);
 int ccm_raw_template_message(char *Source);
 extern char str_illegal_newline_in_character_or_s[];
 extern char suppress_quoted_newline_diagnostic;

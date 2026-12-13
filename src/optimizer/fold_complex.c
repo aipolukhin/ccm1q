@@ -9,7 +9,7 @@ void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_vie
 int push_diagnostic_position(int);
 int item_tree(int);
 int eval_en(int);
-int pop_diagnostic_position();
+int pop_diagnostic_position(void);
 int lib_printf(const char *const Format, ...);
 extern char str_fold_complex_constant_en[];
 int print_hex_word(FILE *Stream, int);

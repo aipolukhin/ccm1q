@@ -1,4 +1,4 @@
-/* Compares the declaration linkage byte with the current linkage, with the original exception for function declarations carrying flag 0x40. */
+/* Compare the declaration linkage with the current linkage context. */
 #include "compiler_abi.h"
 
 extern signed char current_storage_class;

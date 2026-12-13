@@ -1,4 +1,4 @@
-/* Recognize a type name followed by parentheses, then build a scalar conversion or a class temporary through the original initialization helpers. */
+/* Parse a parenthesized type name as a scalar conversion or class temporary. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
 

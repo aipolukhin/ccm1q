@@ -4,7 +4,7 @@
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int type_alignment(SdsTypeHeader *type_header);
 extern short data_pointer_width;
-int nominal_record_unflagged();
+int nominal_record_unflagged(void);
 int is_struct_or_union_type(const SdsTypeHeader *source_type);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_type_has_outermost_scope(void *descriptor, void *reference_record);

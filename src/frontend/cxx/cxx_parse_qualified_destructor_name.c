@@ -3,14 +3,14 @@
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 
-char *copy_token_name();
+char *copy_token_name(void);
 char ccm_raw_template_message(char *Source);
 extern char str_destructor_name_mismatch[];
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
-int unget_token();
+int unget_token(void);
 extern char str_invalid_use_of_complement_operat[];
-int next_token();
+int next_token(void);
 extern char str_not_followed_by_identifier[];
 int cxx_parse_qualified_destructor_name(int *token_out, SdsClassLookupState *lookup_state)
 {

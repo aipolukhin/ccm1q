@@ -8,7 +8,7 @@ extern unsigned short *scope_stack_top;
 int ccm_find_internal_symbol(char);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char identifier_text;
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 unsigned int copy_words8(unsigned int *, const unsigned int *);
 int ccm_install_internal_symbol(int, int);
 SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up_in_class_scope, const SdsTypeHeader *table_type)

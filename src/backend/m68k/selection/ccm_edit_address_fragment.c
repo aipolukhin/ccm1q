@@ -57,7 +57,7 @@ void ccm_edit_address_fragment(char *source, int source_length, char *operand,
       ccm_template_error(str_per_adjust_2_3);
       return;
     }
-    /* The original shifts the suffix at the exclusive end, before copying. */
+    /* Move the suffix before copying the replacement into place. */
     rt_memmove(operand + length, operand, previous_end - (unsigned int)operand);
     lib_strncpy(operand, insertion, length);
     operand += length;

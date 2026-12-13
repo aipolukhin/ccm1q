@@ -9,7 +9,7 @@ extern char identifier_text;
 extern unsigned short symbol_length_limit;
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
-int nominal_record_unflagged();
+int nominal_record_unflagged(void);
 int find_typedef_symbol(int);
 int find_declared_symbol(int type_token, int storage_class)
 {

@@ -4,7 +4,7 @@
 unsigned int ccm_scan_token(unsigned char *, int);
 int ccm_raw_template_message(char *Source);
 extern char str_missing_parenthesis[];
-short expect_pragma_open()
+short expect_pragma_open(void)
 {
   short open_code;
   unsigned char open_token[56];

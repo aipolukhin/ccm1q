@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-void ccm_spill_all_temporaries();
+void ccm_spill_all_temporaries(void);
 SdsDerivationEntry *test_condition(ccm1q_expression_view *, int *);
 void clear_and_jump(int, int, char *Source);
 int put_internal_label_line(unsigned int);

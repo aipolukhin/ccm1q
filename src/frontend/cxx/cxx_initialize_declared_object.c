@@ -33,7 +33,7 @@ SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBloc
 extern SdsNameListBlock *cxx_static_constructor_list;
 extern SdsSymbol *initializer_symbol;
 extern int initializer_aggregate;
-void finish_initializer();
+void finish_initializer(void);
 int cxx_queue_declared_object_destructor(SdsSymbol *, int);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type);
 unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
@@ -56,7 +56,7 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
 
   copy_words8((unsigned int *)&type_header, (const unsigned int *)&declared_record->type_header);
   saved_current_class = cxx_current_class;
-  /* At depth zero the original reads the lookup header word itself. */
+  /* At the outermost lookup level, use the scope header entry. */
   if ( !cxx_current_class && cxx_explicit_scope && name_lookup_cache.depth >= 0 )
     cxx_current_class = name_lookup_cache.depth
       ? name_lookup_cache.scopes[name_lookup_cache.depth - 1]

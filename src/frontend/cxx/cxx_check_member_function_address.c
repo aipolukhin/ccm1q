@@ -1,4 +1,4 @@
-/* Checks how a member function address is used, resolves its qualified symbol and queues that symbol. All callers discard EAX. */
+/* Resolve and queue the qualified symbol for a member function address. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"

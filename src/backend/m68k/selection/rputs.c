@@ -3,7 +3,7 @@
 
 int lib_printf(const char *const Format, ...);
 extern char str_rputs[];
-/* The forward and reverse passes share these two original 0x400-byte halves. */
+/* The forward and reverse passes share both halves of the output buffer. */
 extern char rputs_workspace[0x800];
 extern char rputs_pending[0x400];
 char *lib_strcpy(char *Destination, const char *Source);

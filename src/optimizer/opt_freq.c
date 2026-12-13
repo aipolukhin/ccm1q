@@ -1,6 +1,7 @@
 /* Query available assignments
  * over the lifetime bitmap when the descriptor has a nonzero context count. */
 #include "compiler_abi.h"
+#include "statement_allocation.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
@@ -13,7 +14,7 @@ extern int allocation_list_tail;
 int make_lifetimes(SdsSourceFlowBlock *first_block);
 SdsSourceBinding *cost_order_raise(SdsSourceBinding *binding);
 int dump_binding_allocations(void);
-SdsSourceBinding *group_disjoint_bindings();
+SdsSourceBinding *group_disjoint_bindings(void);
 extern int current_block;
 extern char shift_registers;
 int allocfreq(unsigned int ignored_argument, signed char already_placed);
@@ -30,7 +31,7 @@ extern char str_opt_freq_no_obj_ndx[];
 long long avail_asn(void *selection_bitmap, int reset_event_flags);
 int mark_frame_lives(int, int);
 extern int current_function_symbol;
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 extern char str_opt_freq_bad_locvar[];
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
@@ -47,7 +48,6 @@ int free_bitmap(SdsBitmapChunk *bitmap);
 extern int owner_ordinal_count;
 int *repl_actions(int *);
 SdsEventHandleRecord *get_act_handle(unsigned int event_index);
-long long get_ian_asn(void *source_context);
 extern char str_ending_opt_freq[];
 void opt_freq(void *phase_graph)
 {
@@ -305,7 +305,7 @@ void opt_freq(void *phase_graph)
     dump_binding_allocations();
   repl_actions((int *)phase_graph);
   first_action_handle = get_act_handle(0);
-  CCM1Q_SPLIT_U64(registers_taken, allocation_size, get_ian_asn(first_action_handle));
+  CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation((const SdsSourceStatement *)first_action_handle));
   if ( compiler_options.dump_flow_optimization )
   {
     lib_printf(str_ending_opt_freq);

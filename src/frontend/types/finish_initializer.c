@@ -22,7 +22,7 @@ SdsExpression *make_int_constant(unsigned int);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_logical_not(SdsExpression *);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
-void finish_initializer()
+void finish_initializer(void)
 {
   unsigned int alignment;
   SdsExpression *zero_constant;

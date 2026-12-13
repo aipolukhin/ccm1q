@@ -1,15 +1,15 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 
-short expect_pragma_open();
+short expect_pragma_open(void);
 short ccm_scan_token(unsigned int *, int);
 unsigned int copy_token_text(unsigned int *, unsigned char *, int);
 int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_argument[];
 unsigned int apply_switch_pragma(unsigned char *, unsigned char *);
 extern char str_invalid_pragma_delimeter[];
-short expect_pragma_close();
-short parse_pragma_switch()
+short expect_pragma_close(void);
+short parse_pragma_switch(void)
 {
   unsigned char scope_word[256];
   int token_code;

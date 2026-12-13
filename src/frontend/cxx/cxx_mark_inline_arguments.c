@@ -1,4 +1,4 @@
-/* Marks actual arguments that need temporaries when an inline body uses their formals. The single external caller discards EAX. */
+/* Mark actual arguments whose inline formals require temporary storage. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
@@ -34,7 +34,7 @@ void cxx_mark_inline_arguments(const SdsExpression *expression, SdsSymbol *const
     return;
   if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_ASSIGNMENT) != 0 )
   {
-    /* Preserve the original right-first handling of the destination operand. */
+    /* Visit the right operand before recording uses of the destination. */
     cxx_mark_inline_arguments((const SdsExpression *)expression->high_word_or_right, formals, needs_temporary, argument_count);
     const SdsExpression *left = (const SdsExpression *)expression->value_or_left;
     const int destination_use = find_flagged_symbol((int)left, (int)&symbol, 0x200);

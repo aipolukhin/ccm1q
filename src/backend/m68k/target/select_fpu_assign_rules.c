@@ -21,7 +21,7 @@ extern int assign_rules_54;
 extern char fmove_s_through_d0_assign_rule;
 extern int assign_rules_55;
 extern char fmove_d_through_d0_assign_rule;
-short select_fpu_assign_rules()
+short select_fpu_assign_rules(void)
 {
   short target_word;
 

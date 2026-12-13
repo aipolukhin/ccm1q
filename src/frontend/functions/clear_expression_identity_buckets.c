@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-int clear_expression_identity_buckets()
+int clear_expression_identity_buckets(void)
 {
   int result;
   int i;

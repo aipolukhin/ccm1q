@@ -7,8 +7,8 @@ extern int stack_pop_region_begin;
 extern int stack_pop_region_end;
 extern int emitted_stack_pop_bytes;
 extern int pending_stack_pop_bytes;
-void backend_begin_saved_codegen_context();
-void backend_end_saved_codegen_context()
+void backend_begin_saved_codegen_context(void);
+void backend_end_saved_codegen_context(void)
 {
   if ( stack_pop_region_begin )
   {

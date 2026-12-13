@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "statement_allocation.h"
 
-extern int ccm1q_index_chunks;
 extern unsigned int statement_count;
 int ccm_template_error(char *Source);
 extern char str_avail_asn_no_ran[];
@@ -13,28 +13,30 @@ long long avail_asn(void *selection_bitmap, int reset_event_flags)
   int word_position;
   int in_run;
   int chunk_count;
-  unsigned int *last_chunk;
-  unsigned int *chunk;
+  SdsStatementAllocationChunk *last_chunk;
+  SdsStatementAllocationChunk *chunk;
   unsigned int statements_left;
   signed int minimum;
   int chunk_used;
   int last_index;
-  unsigned int *next_chunk;
+  SdsStatementAllocationChunk *next_chunk;
+  const SdsBitmapChunk *selection = selection_bitmap;
   unsigned int or_flags;
 
   or_flags = 0;
   minimum = 0;
   in_run = 0;
-  next_chunk = (unsigned int *)ccm1q_index_chunks;
+  next_chunk = statement_allocation_chunks;
   chunk_used = 0;
   chunk_count = 0;
   statements_left = statement_count;
-  while ( statements_left && selection_bitmap )
+  while ( statements_left && selection )
   {
-    words = *((unsigned int *)selection_bitmap + 1);
+    words = selection->word_count;
+    const unsigned int *selection_words = &selection->first_word;
     for ( word_position = 0; statements_left && words > word_position; ++word_position )
     {
-      bits = *((unsigned int *)selection_bitmap + word_position + 2);
+      bits = selection_words[word_position];
       for ( bit = 0; statements_left && bit < 32; ++bit )
       {
         if ( chunk_used == chunk_count )
@@ -42,21 +44,21 @@ long long avail_asn(void *selection_bitmap, int reset_event_flags)
           if ( !next_chunk )
             ccm_template_error(str_avail_asn_no_ran);
           chunk = next_chunk;
-          next_chunk = (unsigned int *)*next_chunk;
-          chunk_count = *((unsigned short *)chunk + 2);
+          next_chunk = next_chunk->next;
+          chunk_count = chunk->count;
           chunk_used = 0;
         }
         if ( reset_event_flags )
-          *((unsigned char *)chunk + chunk_used + 6) = 0;
+          chunk->lifetime_marks[chunk_used] = 0;
         if ( (bits & 1) != 0 )
         {
           if ( in_run )
-            *((unsigned char *)chunk + chunk_used + 6) |= 1u;
+            chunk->lifetime_marks[chunk_used] |= STATEMENT_IN_LIVE_RANGE;
           else
-            *((unsigned char *)chunk + chunk_used + 6) |= 3u;
-          or_flags |= chunk[2 * chunk_used + 31];
-          if ( (signed int)chunk[2 * chunk_used + 30] < (signed int)minimum )
-            minimum = chunk[2 * chunk_used + 30];
+            chunk->lifetime_marks[chunk_used] |= STATEMENT_IN_LIVE_RANGE | STATEMENT_STARTS_LIVE_RANGE;
+          or_flags |= chunk->entries[chunk_used].registers;
+          if ( chunk->entries[chunk_used].frame_offset < minimum )
+            minimum = chunk->entries[chunk_used].frame_offset;
           last_chunk = chunk;
           last_index = chunk_used;
           in_run = 1;
@@ -64,7 +66,7 @@ long long avail_asn(void *selection_bitmap, int reset_event_flags)
         else
         {
           if ( in_run )
-            *((unsigned char *)last_chunk + last_index + 6) |= 4u;
+            last_chunk->lifetime_marks[last_index] |= STATEMENT_ENDS_LIVE_RANGE;
           in_run = 0;
         }
         ++chunk_used;
@@ -72,11 +74,11 @@ long long avail_asn(void *selection_bitmap, int reset_event_flags)
         bits >>= 1;
       }
     }
-    selection_bitmap = *(void **)selection_bitmap;
+    selection = selection->next;
   }
   if ( in_run )
-    *((unsigned char *)last_chunk + last_index + 6) |= 4u;
+    last_chunk->lifetime_marks[last_index] |= STATEMENT_ENDS_LIVE_RANGE;
   if ( !or_flags )
     ccm_template_error(str_avail_asn);
-  return CCM1Q_JOIN_U32(or_flags, minimum);
+  return pack_statement_allocation(minimum, or_flags);
 }

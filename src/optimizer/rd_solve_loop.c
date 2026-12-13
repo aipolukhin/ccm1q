@@ -5,7 +5,7 @@ extern int (*reaching_definitions_block_filter)(int);
 int block_in_reaching_definitions_sweep(int);
 extern int ccm1q_ref_current_flow_block_address_storage;
 extern int ccm1q_ref_active_loop_membership_address_storage;
-unsigned int rd_solve();
+unsigned int rd_solve(void);
 extern SdsSourceFlowBlock *ccm1q_flow_tail;
 unsigned int records_forward(SdsSourceFlowBlock *block);
 unsigned int ccm1q_ref_dump_reaching_definitions_actions(SdsSourceFlowBlock *);

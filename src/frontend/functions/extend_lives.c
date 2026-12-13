@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "statement_allocation.h"
 
 #include "flow_lists.h"
 
@@ -11,7 +12,6 @@ unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_va
 void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int bv_count_bits(unsigned int *);
 extern SdsSourceFlowBlock *ccm1q_flow_tail;
-unsigned int set_ian_asn_by_kind(int, int, int);
 SdsSourceBinding *slide_life_window(SdsLifeWindow *window, int **events, unsigned int bitmap_position, SdsSourceScopeOwner *owner);
 int print_live_bit(const SdsSourceVariableAnalysis *, unsigned int, const char *);
 extern char str_ldl_1_lbl[];
@@ -45,7 +45,7 @@ int home_fits_entry(int, int, int, unsigned int *, int *);
 SdsSourceBinding *successor_binding(int *, int, SdsSourceScopeOwner *owner);
 int lib_printf(const char *const Format, ...);
 extern char str_variants_passes_cha[];
-int extend_lives()
+int extend_lives(void)
 {
   int result;
   int home_kind;
@@ -117,7 +117,7 @@ int extend_lives()
                   bv_set(chosen_binding->statement_index_bitmap, bit_index, 1);
                   bv_set(destination, bit_index, 0);
                   --bits_left;
-                  set_ian_asn_by_kind(each_statement, home_kind, home_place);
+                  record_statement_home((SdsSourceStatement *)each_statement, home_kind, home_place);
                   slide_life_window(&window, lives, bit_index, scope_owner);
                   switch ( window.next.kind + 8 * (window.current.kind + 8 * window.previous.kind) )
                   {

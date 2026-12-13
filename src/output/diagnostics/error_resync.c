@@ -7,7 +7,7 @@ extern char str_compile_aborted[];
 _Noreturn void lib_longjmp(jmp_buf Buf, int Value);
 extern jmp_buf compile_abort_jump;
 extern int error_count;
-int next_token();
+int next_token(void);
 int error_resync(short resync_flags)
 {
   int result;

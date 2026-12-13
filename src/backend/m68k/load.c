@@ -16,7 +16,7 @@ void ccm_release_tree_registers(int);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 int reuse_register_matches(int, int);
 SdsReuseEntry *copy_register_reuse_entries(int destination_register, int source_register);
-int load_hook_false();
+int load_hook_false(void);
 void reuse_register_value(unsigned int);
 extern int conflict_register_mask;
 extern unsigned int register_masks[24];

@@ -2,7 +2,7 @@
 
 extern int ccm1q_ref_rewrite_use_free_list_storage;
 SdsSourceRewriteUse **allocate_rewrite_use(SdsSourceRewriteUse **output);
-SdsSourceRewriteUse *new_rewrite_use()
+SdsSourceRewriteUse *new_rewrite_use(void)
 {
   SdsSourceRewriteUse *output;
   SdsSourceRewriteUse *record;

@@ -3,13 +3,13 @@
 #include "options_file.h"
 
 int cxx_begin_full_expression(void);
-int next_token();
+int next_token(void);
 int make_int_constant(int);
 unsigned char *parse_nested(int, int);
-int unget_token();
-int peek_token();
+int unget_token(void);
+int peek_token(void);
 unsigned int expect_token(int);
-unsigned char *parse_initializer_element()
+unsigned char *parse_initializer_element(void)
 {
   int minimum_priority;
   unsigned char *element;

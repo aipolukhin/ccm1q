@@ -13,7 +13,7 @@ extern unsigned int register_masks[24];
 extern int registers_taken;
 int build_case_table(int, int);
 int trailing_zeros(unsigned int);
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;

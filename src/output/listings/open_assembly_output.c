@@ -27,7 +27,7 @@ extern char *header_lines[];
 extern int header_line_count;
 extern char *assembler_options_text;
 int check_output_stream(int);
-int open_assembly_output()
+int open_assembly_output(void)
 {
   char *base_name;
   int line_index;

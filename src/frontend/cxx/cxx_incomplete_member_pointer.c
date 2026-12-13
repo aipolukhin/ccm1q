@@ -1,4 +1,5 @@
-/* Select the representation of a member pointer whose owner is incomplete and diagnose an incompatible -Tmptr option. The sole call in parse_declarator discards EAX. */
+/* Select a pointer-to-member representation for an incomplete class and
+   diagnose incompatible representation options. */
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"

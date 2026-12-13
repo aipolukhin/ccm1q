@@ -1,4 +1,4 @@
-/* Counts argument entries down the right spine of the original opcode-50 list. */
+/* Count the arguments in an argument-list expression. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 

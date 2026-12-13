@@ -1,17 +1,13 @@
-/* A newly allocated expression starts with a cleared +0x18 word. Parsing can reuse its low byte
- * for declarator qualifiers. */
+/* Allocate an expression and clear its bookkeeping fields. */
 #include "ccm1q_types.h"
-/* Initialize the node header and leave the remaining storage for the caller. */
 
+extern void *node_pool;
+void *ccm1q_allocate_node(void *pool, ccm1q_i16 bytes);
 
-extern void *dat_node_pool;
-void *ccm1q_allocate_node(void *, ccm1q_i16);
-ccm1q_expression_view **ccm1q_node_allocate(ccm1q_expression_view **);
 ccm1q_expression_view **ccm1q_node_allocate(ccm1q_expression_view **output)
 {
-    ccm1q_expression_view *node;
-    *output = (ccm1q_expression_view *)ccm1q_allocate_node(dat_node_pool, 48);
-    node = *output;
+    ccm1q_expression_view *node = ccm1q_allocate_node(node_pool, sizeof(*node));
+    *output = node;
     node->flags = 0;
     node->source_or_rewrite = 0;
     node->pending_effects = 0;

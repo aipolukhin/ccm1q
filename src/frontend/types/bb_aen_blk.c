@@ -23,7 +23,7 @@ extern char str_bb_aen_blk_2_bad_side[];
 int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_logical_not(SdsExpression *);
 int bb_ebcc(int);
-int bb_beg();
+int bb_beg(void);
 SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 SdsAction *add_statement_expression(int);
 int ccm1q_record_existing(int);

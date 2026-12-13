@@ -67,7 +67,7 @@ void find_inv_lives(SdsSourceFlowBlock *first_block)
           {
             for ( pred_index = 0; pred_chunk->count > (int)pred_index; ++pred_index )
             {
-              predecessor = *(&pred_chunk->first_neighbor + pred_index);
+              predecessor = pred_chunk->neighbors[pred_index];
               predecessor->flags |= 0x4000u;
               if ( (predecessor->flags & 0x2000) == 0 )
                 worklist = push_worklist_block(worklist, predecessor);

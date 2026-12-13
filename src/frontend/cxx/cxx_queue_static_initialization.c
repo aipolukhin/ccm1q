@@ -1,4 +1,4 @@
-/* Builds the initializer assignment, appends temporary cleanup and queues the expression on the original initialization list. */
+/* Queue the initializer assignment and its temporary cleanup. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"

@@ -1,13 +1,13 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 
-short expect_pragma_open();
+short expect_pragma_open(void);
 short ccm_scan_token(unsigned int *, int);
 unsigned int copy_token_text(unsigned int *, char *, int);
 int add_name_to_list(char *Source);
 unsigned int push_back_token(unsigned int *);
-short expect_pragma_close();
-short parse_pragma_noreturn()
+short expect_pragma_close(void);
+short parse_pragma_noreturn(void)
 {
   short status;
   unsigned int token[14];

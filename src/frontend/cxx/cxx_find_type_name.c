@@ -14,7 +14,7 @@ extern SdsSymbol *cxx_access_symbol;
 extern SdsTypeHeader *cxx_access_class;
 extern int cxx_access_flags;
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-int nominal_record_unflagged();
+int nominal_record_unflagged(void);
 int ccm_find_internal_symbol(char);
 extern const unsigned short *scope_stack_top;
 int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);

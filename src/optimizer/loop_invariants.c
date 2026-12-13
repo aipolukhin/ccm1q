@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "options_file.h"
 
 int report_warning_with_text(char *Format, int);
@@ -26,7 +27,7 @@ int unlink_block_list(unsigned int *, int);
 int append_block_list(unsigned int *, int);
 int uses_covered(int);
 int is_simple_address(int);
-int add_preheader(int *, int *);
+int add_preheader(SdsSourceFlowBlock *, SdsLoopRecord *);
 extern int invariant_analysis_first_block;
 int move_invariant(unsigned int *, unsigned int *);
 int move_invar_temp(unsigned int *, unsigned int *);
@@ -146,7 +147,7 @@ int loop_invariants(int loop_record)
   }
   if ( invariant_queue || temporary_invariant_queue )
   {
-    result = add_preheader((int *)invariant_analysis_first_block, (int *)ccm1q_ref_membership);
+    result = add_preheader((SdsSourceFlowBlock *)invariant_analysis_first_block, (SdsLoopRecord *)ccm1q_ref_membership);
     preheader = (unsigned int *)result;
     if ( result )
     {

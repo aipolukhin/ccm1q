@@ -1,4 +1,4 @@
-/* Choose an available scratch register in the original register bank. */
+/* Choose an available scratch register from the same register bank. */
 #include "compiler_abi.h"
 
 extern unsigned int scratch_registers;

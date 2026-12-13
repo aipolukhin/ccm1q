@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "statement_allocation.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
@@ -10,7 +11,6 @@ unsigned int fold_constants(unsigned int *, int, int, unsigned int *);
 unsigned int find_fold_use(unsigned int *, int, int *, int);
 unsigned int fold_exp(int *, unsigned int *, int);
 unsigned int fold_last(int *, unsigned int *, int);
-int copy_ian_asn(int, void *source_context);
 unsigned int refresh_moved_objects(int *, unsigned int *, int);
 unsigned int foldable_constant_definition(unsigned int *, int);
 unsigned int fold_intermediate(int *, unsigned int *, int, int, unsigned int *);
@@ -86,7 +86,7 @@ examine_next_block:
           {
             use_item = *(unsigned int *)(use_record + 4);
             if ( fold_mode )
-              copy_ian_asn(use_item, definition_item);
+              copy_statement_allocation((SdsSourceStatement *)use_item, (const SdsSourceStatement *)definition_item);
             else
               refresh_moved_objects(fold_block, definition_item, use_item);
             block_changed |= folded_use;
@@ -135,7 +135,7 @@ examine_next_block:
                   if ( fold_mode )
                   {
 copy_assignment_state:
-                    copy_ian_asn(fold_block[7], definition_item);
+                    copy_statement_allocation((SdsSourceStatement *)fold_block[7], (const SdsSourceStatement *)definition_item);
                     continue;
                   }
                   refresh_moved_objects(fold_block, definition_item, fold_block[7]);

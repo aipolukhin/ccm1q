@@ -9,7 +9,7 @@ int close_stream_slot(FILE **);
 int malloc_or_fatal(size_t Size);
 extern int listing_stack;
 extern int listing_last_line;
-unsigned int *push_source_listing()
+unsigned int *push_source_listing(void)
 {
   CcmListingFrame *frame;
 

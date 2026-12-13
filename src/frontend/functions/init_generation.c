@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+#include "statement_allocation.h"
 
-unsigned int reset_analysis_state();
+unsigned int reset_analysis_state(void);
 extern SdsBasicBlock *unit_block;
 SdsAction *init_block_tail(int);
 extern int current_block;
@@ -17,11 +18,10 @@ extern void *ccm_owner_pool;
 extern void *ccm1q_ref_object_reference_pool;
 void __stdcall reset_state(void);
 int reset_pred_chunk_free_list(void);
-extern int ccm1q_index_chunks;
 int ccm_template_error(char *Source);
 extern char str_initgen[];
-int new_block();
-void reset_listing_action_state();
+int new_block(void);
+void reset_listing_action_state(void);
 int reuse_entries_clear(int);
 extern char shift_registers;
 int init_generation(struct SdsBasicBlock *resume_block)
@@ -62,7 +62,7 @@ int init_generation(struct SdsBasicBlock *resume_block)
       init_block_tail((int)unit_block);
       current_block = (int)unit_block;
       unit_block->next = 0;
-      ccm1q_index_chunks = 0;
+      statement_allocation_chunks = NULL;
     }
     else
     {

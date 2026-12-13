@@ -1,5 +1,4 @@
-/* Note an interruption, unwind console modes, then call the
- * previous break hook. The installed poll callback discards EAX. */
+/* Unwind the active console modes and invoke the previous break hook. */
 #include "compiler_abi.h"
 
 typedef void (*ConsoleBreakHook)(int);

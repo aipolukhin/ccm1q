@@ -75,7 +75,6 @@ SdsSymbol *cxx_check_class_initialization(SdsSymbol *class_record, int completin
       }
     }
     member = class_record;
-    /* EAX carries the iterator, record class, or comparison result on exit. */
     while ( 1 )
     {
       result = (SdsSymbol *)next_member_record(&member, &member);

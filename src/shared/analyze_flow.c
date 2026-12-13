@@ -54,7 +54,7 @@ extern char str_empty_invariant_lifetimes;
 void find_inv_lives(SdsSourceFlowBlock *first_block);
 int dump_invariant_frequencies(const SdsSourceFlowBlock *);
 int dump_invariant_lifetimes(const SdsSourceFlowBlock *);
-int dump_invariant_load_points();
+int dump_invariant_load_points(void);
 int analyze_flow(void *first_block)
 {
   int late_branches_folded;

@@ -1,4 +1,4 @@
-/* Converts pointers, references and member pointers across class relationships. Emits the original base adjustment, null test and ambiguity diagnostics. */
+/* Adjust a class pointer, reference, or member pointer for a base conversion. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 

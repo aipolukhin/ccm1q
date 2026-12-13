@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+#include "statement_allocation.h"
 #include "ir_action_codes.h"
 
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 void repl_tree(unsigned int event_index, SdsExpression *load_parent, int allow_direct);
 char *repl_local(int);
@@ -10,11 +11,9 @@ int ccm_template_error(char *Source);
 extern char str_unknown_action_3[];
 extern int registers_taken;
 extern int allocation_size;
-long long get_ian_asn(void *source_context);
 int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
 extern SdsTypeHeader return_type;
 ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
-int set_ian_asn(int, int, int);
 int *repl_actions(int *blocks)
 {
   int *result;
@@ -96,10 +95,10 @@ int *repl_actions(int *blocks)
         break;
       case 6:
         *((unsigned char *)block + 36) = 4;
-        CCM1Q_SPLIT_U64(registers_taken, allocation_size, get_ian_asn((void *)block[7]));
+        CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation((const SdsSourceStatement *)block[7]));
         frame_result_offset = allocate_frame_slot(&return_type, 0);
         block[12] = (int)frame_off(frame_result_offset, &return_type);
-        set_ian_asn(block[7], allocation_size, registers_taken);
+        update_statement_allocation((SdsSourceStatement *)block[7], allocation_size, registers_taken);
         break;
       default:
         break;

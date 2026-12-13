@@ -1,33 +1,29 @@
 #include "compiler_abi.h"
 
-int new_pred_chunk(void);
-void add_predecessor(int successor_block, int predecessor_block)
-{
-  int new_chunk;
-  int entry_index;
-  int insertion_chunk;
-  int chunk;
+SdsSourceNeighborChunk *new_pred_chunk(void);
 
-  if ( successor_block )
-  {
-    if ( !*(unsigned int *)(successor_block + 96) )
-      *(unsigned int *)(successor_block + 96) = new_pred_chunk();
-    insertion_chunk = 0;
-    for ( chunk = *(unsigned int *)(successor_block + 96); chunk; chunk = *(unsigned int *)chunk )
-    {
-      insertion_chunk = chunk;
-      for ( entry_index = 0; *(unsigned short *)(chunk + 4) > entry_index; ++entry_index )
-      {
-        if ( predecessor_block == *(unsigned int *)(chunk + 4 * entry_index + 8) )
-          return;
-      }
+void add_predecessor(int successor_address, int predecessor_address)
+{
+  SdsSourceFlowBlock *successor = (SdsSourceFlowBlock *)successor_address;
+  SdsSourceFlowBlock *predecessor = (SdsSourceFlowBlock *)predecessor_address;
+
+  if (!successor)
+    return;
+  if (!successor->neighbor_chunks)
+    successor->neighbor_chunks = new_pred_chunk();
+
+  SdsSourceNeighborChunk *last = 0;
+  for (SdsSourceNeighborChunk *chunk = successor->neighbor_chunks; chunk; chunk = chunk->next) {
+    last = chunk;
+    for (unsigned int index = 0; index < chunk->count; ++index) {
+      if (chunk->neighbors[index] == predecessor)
+        return;
     }
-    if ( *(unsigned short *)(insertion_chunk + 4) >= 5u )
-    {
-      new_chunk = new_pred_chunk();
-      *(unsigned int *)insertion_chunk = new_chunk;
-      insertion_chunk = new_chunk;
-    }
-    *(unsigned int *)(insertion_chunk + 4 * (unsigned short)(*(unsigned short *)(insertion_chunk + 4))++ + 8) = predecessor_block;
   }
+
+  if (last->count >= SDS_NEIGHBORS_PER_CHUNK) {
+    last->next = new_pred_chunk();
+    last = last->next;
+  }
+  last->neighbors[last->count++] = predecessor;
 }

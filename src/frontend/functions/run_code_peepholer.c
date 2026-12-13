@@ -12,7 +12,7 @@ extern char keep_output_flag;
 char *ccm1q_make_output_name(const char *);
 extern char source_temporary_tag[];
 int lib_unlink(const char *filename);
-int run_code_peepholer()
+int run_code_peepholer(void)
 {
   int result;
   char *scratch_filename;

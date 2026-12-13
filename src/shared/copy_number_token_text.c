@@ -10,7 +10,7 @@ char *lib_strncat(char *Destination, const char *Source, size_t Count);
 int ccm_raw_template_message(char *Source);
 extern char str_numeric_token_overflows_buffer[];
 char *lib_strcat(char *Destination, const char *Source);
-char *copy_number_token_text()
+char *copy_number_token_text(void)
 {
   char *result;
   size_t Count;

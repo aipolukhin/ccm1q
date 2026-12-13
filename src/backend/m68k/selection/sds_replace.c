@@ -4,8 +4,7 @@
 
 char *ccm_expand_template(char *,int,int);
 
-/* Only the observed nine temporary-use bytes are initialized; all strings,
-   globals, original diagnostics and recursive side effects are preserved. */
+/* Track the temporary registers used while expanding a replacement template. */
 
 char *ccm_expand_template(char *text,int target_region,int skip_quoted_text)
 {

@@ -1,4 +1,4 @@
-/* Aligns the next offset, advances it by the occupied size, and returns the original offset for this member. */
+/* Align the next virtual member, reserve its storage, and return its offset. */
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "symbol_kinds.h"

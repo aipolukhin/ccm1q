@@ -8,7 +8,7 @@ extern int listing_stack;
 extern int listing_saved_position;
 extern int listing_last_line;
 void lib_free(void *Block);
-void pop_source_listing()
+void pop_source_listing(void)
 {
   CcmListingFrame *frame;
 

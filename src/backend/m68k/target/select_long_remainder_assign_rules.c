@@ -8,7 +8,7 @@ extern int unsigned_long_remainder_stack_rule_slot;
 extern char unsigned_long_remainder_stack_rule;
 extern int signed_long_remainder_stack_rule_slot;
 extern char signed_long_remainder_stack_rule;
-void select_long_remainder_assign_rules()
+void select_long_remainder_assign_rules(void)
 {
   unsigned_long_remainder_rule_slot = &ccm1q_ref_long_remainder_assign_rules_supplementary_forms;
   signed_long_remainder_rule_slot = &ccm1q_ref_long_remainder_assign_rules_supplementary_forms_2;

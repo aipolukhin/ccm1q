@@ -3,7 +3,7 @@
 int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
 int check_output_stream(int);
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 int put_stmt_label(unsigned int);
 int put_internal_label(unsigned int);
 int put_type_record_reference(int record_address)

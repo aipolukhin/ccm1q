@@ -4,7 +4,7 @@
 int lib_printf(const char *const Format, ...);
 extern char str_starting_opt_fold[];
 unsigned int dump_blocks(int *);
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 int *rebuild_block_items(unsigned int *);
 int find_block_objects(int);
@@ -21,7 +21,7 @@ int push_diagnostic_position(int);
 void reset_expression_rewrite_state(int);
 SdsExpression *effects_of(int);
 SdsAction *append_expression(int, int);
-int pop_diagnostic_position();
+int pop_diagnostic_position(void);
 int contains_conditional(SdsExpression *);
 unsigned int *number_blocks(unsigned int *);
 int constant_condition(int, unsigned char *);

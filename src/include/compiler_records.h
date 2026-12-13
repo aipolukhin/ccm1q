@@ -817,7 +817,10 @@ struct SdsSourceFlowBlock
 {
   struct SdsSourceFlowBlock *next;
   unsigned int flags;
-  unsigned char block_prefix_storage[16];
+  unsigned int incoming_branches;
+  unsigned int emission_label;
+  SdsAction *first_action;
+  SdsAction *last_action;
   SdsSourceStatement *first_statement;
   SdsSourceStatement *statement_tail;
   unsigned int branch_context_storage;
@@ -856,13 +859,19 @@ struct SdsSourceBranchTable
   SdsSourceBranchTargetChunk *targets;
 };
 
+enum { SDS_NEIGHBORS_PER_CHUNK = 5 };
+
 struct SdsSourceNeighborChunk
 {
   struct SdsSourceNeighborChunk *next;
   unsigned short count;
   unsigned short count_padding;
-  struct SdsSourceFlowBlock *first_neighbor;
+  SdsSourceFlowBlock *neighbors[SDS_NEIGHBORS_PER_CHUNK];
 };
+
+_Static_assert(sizeof(SdsSourceNeighborChunk) == 28
+               && __builtin_offsetof(SdsSourceNeighborChunk, neighbors) == 8,
+               "flow neighbor chunk layout");
 
 struct SdsSourceBranchTargetChunk
 {

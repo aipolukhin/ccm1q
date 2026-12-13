@@ -4,7 +4,7 @@ extern char peep_pending_label;
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern FILE *asm_output;
 int check_output_stream(int);
-int peep_flush_pending_label()
+int peep_flush_pending_label(void)
 {
   int result;
 

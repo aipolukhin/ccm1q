@@ -7,13 +7,13 @@ int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 SdsSymbol *cxx_find_lookahead_type(int flags, SdsClassLookupState *lookup_state);
 char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *saved);
-int next_token();
+int next_token(void);
 int cxx_scan_declarator_tokens(int);
 int cxx_is_parenthesized_declarator_name(SdsDeclaratorLookahead *saved);
 void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *saved);
 extern SdsClassLookupState name_lookup_cache;
 extern int cxx_lookahead_name_copied;
-int peek_token();
+int peek_token(void);
 int cxx_is_noninitializer_prefix(int token);
 int cxx_read_type_start(int *token_in_out);
 int cxx_declaration_follows(int identifier_already_read, int next_token_code)

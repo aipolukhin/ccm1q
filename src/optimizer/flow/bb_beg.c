@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
 
-int new_block();
+int new_block(void);
 int ccm_template_error(char *Source);
 extern char str_bb_beg[];
 extern int current_block;
-int bb_beg()
+int bb_beg(void)
 {
   unsigned int *successor_block;
 

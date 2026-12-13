@@ -27,7 +27,7 @@ extern SdsTypeHeader void_type_header;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 int ccm_find_internal_symbol(char);
-short push_numbered_scope();
+short push_numbered_scope(void);
 SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
 int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
 extern SdsTypeHeader cxx_void_pointer_type;

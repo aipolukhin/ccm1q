@@ -7,7 +7,7 @@ int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_srcpath[];
 int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
 extern char srcpath_directory;
-short pragma_srcpath()
+short pragma_srcpath(void)
 {
   short result;
   short path_code;

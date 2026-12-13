@@ -1,4 +1,4 @@
-/* Copies source spacing and comments with the original five scanner states, newline handling and nested and unterminated comment diagnostics. */
+/* Copy source whitespace and comments, diagnosing nested and unterminated comments. */
 #include "compiler_abi.h"
 
 void out_spaces(void);

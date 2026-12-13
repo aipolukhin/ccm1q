@@ -1,4 +1,4 @@
-/* Read an indexed derivation payload with the original count limit, first-entry marker, and negative direct-table index encoding. */
+/* Read a derivation payload from either a linked list or a direct table. */
 #include "compiler_abi.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);

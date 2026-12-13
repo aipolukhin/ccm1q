@@ -7,7 +7,7 @@ extern int (*liveness_block_filter)(int);
 int block_in_liveness_sweep(int);
 extern int liveness_sweep_header;
 extern int liveness_sweep_block_list;
-int lv_solve();
+int lv_solve(void);
 extern SdsSourceFlowBlock *ccm1q_flow_tail;
 unsigned int live_out_backward(SdsSourceFlowBlock *block);
 unsigned int ccm1q_ref_dump_live_variables_actions(SdsSourceFlowBlock *);

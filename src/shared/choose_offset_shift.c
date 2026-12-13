@@ -3,7 +3,7 @@
 extern char shift_cost_rows;
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int offset_pair_width(int, int, int, unsigned int);
-unsigned int first_minimum_of_five(int, int, int, int, int);
+int first_minimum_of_five(int, int, int, int, int);
 int choose_offset_shift(int operand, unsigned int *first_sum, unsigned int *second_sum, int row, int second_pair, int fixed, unsigned int *chosen)
 {
   int upper_bound;

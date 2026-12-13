@@ -4,7 +4,7 @@
 extern int internal_label_counter;
 int ccm_template_error(char *Source);
 extern char str_gnext[];
-int ccm_new_internal_name_id()
+int ccm_new_internal_name_id(void)
 {
   int id;
 

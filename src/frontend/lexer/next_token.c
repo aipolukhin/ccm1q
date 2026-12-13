@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 extern SdsTokenReplay *replayed_token_list;
 extern SdsTokenReplay *token_replay_list;
@@ -16,7 +16,7 @@ extern int scanned_token;
 SdsSavedToken *record_scanned_token(SdsTokenReplay *, int);
 extern SdsTokenReplay *token_recording_stream;
 extern SdsTokenReplay *recording_stream_at_unget;
-int next_token()
+int next_token(void)
 {
   unsigned short replayed_kind;
   unsigned short scanned_kind;

@@ -4,9 +4,9 @@
 #include "cxx_parse_state.h"
 
 char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *);
-int next_token();
-char *copy_token_name();
-int peek_token();
+int next_token(void);
+char *copy_token_name(void);
+int peek_token(void);
 void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *);
 int cxx_is_noninitializer_prefix(int);
 int cxx_read_type_start(int *);

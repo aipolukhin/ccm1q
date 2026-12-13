@@ -25,7 +25,7 @@ find_binding_at
 binding_at_or_new
 new_binding_at
 new_owner_binding
-copy_ian_asn
+copy_statement_allocation
 repl_actions
 repl_tree
 repl_auto
@@ -43,9 +43,9 @@ terminate_counted_text
 genasm
 genasm_put_raw
 init_index_chunks
-get_ian_asn
-get_ian_asn_entry
-set_ian_asn
+read_statement_allocation
+read_unmasked_statement_allocation
+update_statement_allocation
 avail_asn
 mark_register_lives
 mark_frame_lives
@@ -343,8 +343,8 @@ allocate_index_chunk
 ccm_allocate_owner
 allocate_rewrite_use
 allocate_related_record
-allocate_definition_index_chunk
-allocate_block28_3c
+allocate_statement_allocation_chunk
+allocate_predecessor_chunk
 allocate_bitmap
 allocate_natural_loop
 allocate_loop_members_chunk
@@ -545,7 +545,7 @@ common_binding_of_sources
 successor_binding
 binding_or_lookup
 home_fits_entry
-set_ian_asn_by_kind
+record_statement_home
 remove_lives
 home_unused_by_sources
 find_loops
@@ -559,7 +559,7 @@ list_contains
 dissolve_loop
 take_and_add_member
 keep_deepest_block
-same_word_0c
+loops_share_entry
 decrement_tree_counts
 has_unmarked_member
 is_mem_exit

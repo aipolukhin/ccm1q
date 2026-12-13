@@ -10,8 +10,7 @@ void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *saved);
 int cxx_read_type_start(int *token_in_out);
 int cxx_type_name_follows(void)
 {
-    /* The original table at cxx_cast_start_tokens puts starts requiring name and
-       declarator lookahead in the first eleven positions. */
+    /* Name and declarator tokens are grouped together for lookahead. */
     static const unsigned char type_start_tokens[] = {
         69, 74, 78, 82, 83, 86, 87, 94, 95, 57, 53, 70, 96, 113, 90, 93, 76
     };

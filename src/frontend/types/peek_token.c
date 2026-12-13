@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
 
-int next_token();
-int unget_token();
-int peek_token()
+int next_token(void);
+int unget_token(void);
+int peek_token(void)
 {
   int peeked_kind;
 

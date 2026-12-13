@@ -15,8 +15,8 @@ extern void *node_pool;
 SdsExpression **node_allocate(SdsExpression **output);
 extern void *ccm1q_ref_type_part_pool;
 unsigned int *allocate_derivation_table(unsigned int *, int);
-int clear_derivation_cache();
-int reset_symbol_tables()
+int clear_derivation_cache(void);
+int reset_symbol_tables(void)
 {
   int i;
   SdsExpression *output;

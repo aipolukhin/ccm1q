@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 
 int lib_close(int FileHandle);
-int close_all_handles()
+int close_all_handles(void)
 {
   int result;
   int FileHandle;

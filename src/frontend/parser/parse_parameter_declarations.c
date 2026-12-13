@@ -17,11 +17,11 @@ int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
 int copy_words8(unsigned int *, unsigned int *);
 extern char str_parameter_omitted[];
-int next_token();
-int unget_token();
-int peek_token();
+int next_token(void);
+int unget_token(void);
+int peek_token(void);
 int expect_token(int);
-int parse_parameter_declarations()
+int parse_parameter_declarations(void)
 {
   int result;
   SdsTypeHeader specifier_type;

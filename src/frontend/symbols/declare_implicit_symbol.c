@@ -19,7 +19,7 @@ int ccm_derivation_kind(SdsTypeHeader *type_header);
 extern char str_identifier_redefined[];
 extern char str_using_previous_type_for[];
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 int header_is_function(SdsTypeHeader *type_header);
 int ccm_install_internal_symbol(int, int);
 int declare_implicit_symbol(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name)

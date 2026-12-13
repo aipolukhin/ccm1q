@@ -13,14 +13,14 @@ int ccm_template_error(char *Source);
 extern char str_dovfthk[];
 extern char str_this_adj[];
 int ccm_find_internal_symbol(char);
-short push_numbered_scope();
+short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_adjustment_helper_first_parameter[4];
 unsigned int copy_words8(unsigned int *, const unsigned int *);
 extern SdsTypeHeader *sizeof_result_type;
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_adjustment_helper_second_parameter[8];
-SdsDerivationEntry *cxx_default_function_derivation_table();
+SdsDerivationEntry *cxx_default_function_derivation_table(void);
 int *allocate_derivation_table(int *, short);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
@@ -43,7 +43,7 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
   unsigned int helper_argument_layout;
   SdsExpression *target_designator;
   SdsDerivationEntry *new_helper_derivation;
-  /* The existing-helper path of the original leaves this slot unwritten. */
+  /* A previously declared helper needs no new identifier record. */
   int argument_bytes = 0;
   SdsDerivationEntry *helper_derivation;
   SdsDerivationEntry *target_symbol;

@@ -15,15 +15,15 @@ extern int diagnostic_position;
 extern char saved_name_known;
 extern char presumed_name_known;
 short ccm_scan_token(unsigned int *, int);
-int ccm_process_pragma();
+int ccm_process_pragma(void);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char ccm1q_ref_text_line[];
-char *line_directive();
+char *line_directive(void);
 extern char str_pragma[];
 unsigned int token_message_text(int);
 int report_error_with_text(char *Format, int);
 extern char str_invalid_directive[];
-short get_token()
+short get_token(void)
 {
   short first_code;
   short directive_code;

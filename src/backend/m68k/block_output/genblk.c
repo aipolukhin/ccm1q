@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "statement_allocation.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
 
@@ -13,7 +14,7 @@ extern int reserved_registers;
 extern int last_statement_symbol;
 extern char genblk_cleared_flag;
 unsigned int dump_blocks(SdsBasicBlock *);
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 void mark_label_awaiting_code(int);
 int debug_line_wanted(int);
 extern char str_gen_cnvt_local[];
@@ -27,10 +28,9 @@ void reuse_entries_clear(int);
 int block_count_expected(SdsBasicBlock *block);
 unsigned int emit_pending_label(unsigned int, unsigned int, int);
 int select_section(int);
-int put_stk_directive();
+int put_stk_directive(void);
 extern unsigned int ccm_internal_stack_adjustment;
 extern char str_using_fp_and_notreg_inconsistent_3[];
-long long get_ian_asn(void *source_context);
 extern unsigned int scratch_registers_used;
 void codexp(SdsInstructionRule *, SdsTypeHeader *);
 long long record_statement_allocation(long long context_pair, void *source_context, unsigned int previous_committed_mask);
@@ -51,8 +51,8 @@ extern int current_section;
 extern int tail_merged_flag;
 int set_statement_position(int);
 int open_source_listing(char *FileName);
-unsigned int *push_source_listing();
-void pop_source_listing();
+unsigned int *push_source_listing(void);
+void pop_source_listing(void);
 void copy_source_lines(unsigned int);
 extern char str_empty_8[];
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
@@ -83,8 +83,8 @@ int *allocate_block16_pool(int *);
 extern int pending_stack_pop_bytes;
 extern int stack_pop_region_begin;
 extern int stack_pop_region_end;
-void backend_begin_saved_codegen_context();
-void backend_end_saved_codegen_context();
+void backend_begin_saved_codegen_context(void);
+void backend_end_saved_codegen_context(void);
 extern char str_gen_svstk_head_empty[];
 extern char str_gen_bad_action[];
 extern char str_using_fp_and_notreg_inconsistent_5[];
@@ -95,7 +95,7 @@ void emit_folded_exit(int, SdsTypeHeader *, unsigned int, char *Source);
 extern char folded_exit_comment_none[4];
 void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char branch_comment_none[4];
-SdsReuseSnapshot *save_reuse_list();
+SdsReuseSnapshot *save_reuse_list(void);
 extern SdsInstructionRuleView *return_rule;
 extern char str_gen_bad_fold_closesym[];
 extern char str_return[];
@@ -114,7 +114,7 @@ extern char str_genblk_unused_fold_sn[];
 extern char str_gen_stack_not_cleaned[];
 extern int emitted_stack_pop_bytes;
 extern int requested_stack_pop_bytes;
-int pop_diagnostic_position();
+int pop_diagnostic_position(void);
 extern int error_count;
 int genblk(SdsBasicBlock *first_block)
 {
@@ -144,7 +144,7 @@ int genblk(SdsBasicBlock *first_block)
   SdsAction *label_start_action;
   const char **offset_forms;
   SdsBasicBlock *block;
-  void *source_context;
+  SdsSourceStatement *source_context;
   int temp_register;
   int label_awaiting_code;
   char follows_jump;
@@ -283,7 +283,7 @@ finish_pending_label:
           case SDS_ACTION_ELIDED_EXPRESSION:
           case SDS_ACTION_FUNCTION_ENTRY:
             source_context = action->source_statement;
-            if ( compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info && source_context && *((unsigned int *)source_context + 6) != -1 )
+            if ( compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info && source_context && source_context->statement_index != -1 )
             {
               if ( !pending_label )
               {
@@ -358,7 +358,7 @@ finish_pending_label:
     }
     mark_label_awaiting_code(label_awaiting_code);
     push_diagnostic_position(0);
-    context_pair = CCM1Q_JOIN_U32(registers_taken, allocation_size);
+    context_pair = pack_statement_allocation(allocation_size, registers_taken);
     pending_label = 0;
     follows_jump = 0;
     for ( block = first_block; block; block = block->next )
@@ -392,7 +392,7 @@ finish_pending_label:
             source_context = current_action->source_statement;
             if ( compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info )
               pending_label = emit_pending_label(pending_label, current_action->emission_label, current_action->flags & 1);
-            CCM1Q_SPLIT_U64(registers_taken, allocation_size, get_ian_asn(source_context));
+            CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(source_context));
             previous_committed_mask = scratch_registers_used;
             codexp(0, (SdsTypeHeader *)current_action->payload);
             context_pair = record_statement_allocation(context_pair, source_context, previous_committed_mask);
@@ -448,7 +448,7 @@ finish_pending_label:
             }
             if ( !context_found )
               ccm_template_error(str_gen_bad_exp2);
-            CCM1Q_SPLIT_U64(registers_taken, allocation_size, get_ian_asn(source_context));
+            CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(source_context));
             current_action = action;
             if ( action->kind == SDS_ACTION_BIND_TEMPORARY )
             {
@@ -468,15 +468,15 @@ finish_pending_label:
             break;
           case SDS_ACTION_INLINE_ASSEMBLY:
             source_context = current_action->source_statement;
-            if ( *((unsigned int *)source_context + 6) != -1 )
+            if ( source_context->statement_index != -1 )
             {
               if ( compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info )
                 pending_label = emit_pending_label(pending_label, current_action->emission_label, current_action->flags & 1);
-              CCM1Q_SPLIT_U64(registers_taken, allocation_size, get_ian_asn(source_context));
+              CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(source_context));
               context_pair = record_statement_allocation(context_pair, source_context, scratch_registers_used);
               select_section(0);
             }
-            genasm((int *)current_action->payload, *((unsigned int *)source_context + 6));
+            genasm((int *)current_action->payload, source_context->statement_index);
             follows_jump = 0;
             current_section = 8;
             break;
@@ -630,7 +630,7 @@ check_emitted_output:
           case SDS_ACTION_ELIDED_EXPRESSION:
           case SDS_ACTION_FUNCTION_ENTRY:
             source_context = current_action->source_statement;
-            if ( compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info && !fold_label_symbol && source_context && *((unsigned int *)source_context + 6) != -1 )
+            if ( compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info && !fold_label_symbol && source_context && source_context->statement_index != -1 )
             {
               pending_label = emit_pending_label(pending_label, current_action->emission_label, current_action->flags & 1);
               follows_jump = 0;
@@ -680,7 +680,7 @@ check_emitted_output:
           if ( block->source_context )
           {
             source_context = block->source_context;
-            CCM1Q_SPLIT_U64(registers_taken, allocation_size, get_ian_asn(source_context));
+            CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(source_context));
             context_pair = record_statement_allocation(context_pair, source_context, scratch_registers_used);
           }
           follows_jump = 0;
@@ -688,7 +688,7 @@ check_emitted_output:
         case SDS_BRANCH_JUMP:
         case SDS_BRANCH_JUMP_WITH_CONDITION:
           source_context = block->source_context;
-          CCM1Q_SPLIT_U64(registers_taken, allocation_size, get_ian_asn(source_context));
+          CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(source_context));
           previous_committed_mask = scratch_registers_used;
           emit_jump_to_label(branch_always_code, block->target_block->emission_label, jump_comment_none);
           context_pair = record_statement_allocation(context_pair, source_context, previous_committed_mask);
@@ -696,7 +696,7 @@ check_emitted_output:
           goto visit_jump_target;
         case SDS_BRANCH_CONDITIONAL:
           source_context = block->source_context;
-          CCM1Q_SPLIT_U64(registers_taken, allocation_size, get_ian_asn(block->source_context));
+          CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(block->source_context));
           previous_committed_mask = scratch_registers_used;
           if ( (block->flags & 0x10000) != 0 && fold_label_symbol )
           {
@@ -726,7 +726,7 @@ visit_jump_target:
           break;
         case SDS_BRANCH_RETURN_VALUE:
           source_context = block->source_context;
-          CCM1Q_SPLIT_U64(registers_taken, allocation_size, get_ian_asn(block->source_context));
+          CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(block->source_context));
           previous_committed_mask = scratch_registers_used;
           codexp((SdsInstructionRule *)return_rule, (SdsTypeHeader *)block[1].flags);
           return_target = block->target_block;
@@ -751,7 +751,7 @@ visit_jump_target:
           break;
         case SDS_BRANCH_SWITCH:
           source_context = block->source_context;
-          CCM1Q_SPLIT_U64(registers_taken, allocation_size, get_ian_asn(block->source_context));
+          CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(block->source_context));
           previous_committed_mask = scratch_registers_used;
           emit_switch(((const SdsSwitchBlock *)block)->case_set, (int)block);
           context_pair = record_statement_allocation(context_pair, source_context, previous_committed_mask);

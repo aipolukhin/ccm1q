@@ -6,7 +6,7 @@ int item_tree(int);
 int push_diagnostic_position(int);
 int report_warning_with_text(char *Format, int);
 extern char unused_value_warning;
-int pop_diagnostic_position();
+int pop_diagnostic_position(void);
 int warning_enabled(int, const char *, ...);
 int effects_of(int);
 int refind_item_objects(void *, SdsExpression *);

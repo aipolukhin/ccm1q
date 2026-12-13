@@ -15,7 +15,7 @@ size_t lib_strlen(const char *Str);
 extern char identifier_text[256];
 char cxx_append_identifier_component(char *name_component);
 extern char str_vtbl[];
-SdsDerivationEntry *cxx_default_function_derivation_table();
+SdsDerivationEntry *cxx_default_function_derivation_table(void);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_deferred_definitions;
 SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);

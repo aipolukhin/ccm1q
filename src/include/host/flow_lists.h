@@ -32,12 +32,13 @@ typedef struct SdsLoopMembers {
 } SdsLoopMembers;
 
 typedef struct SdsLoopRecord {
-    unsigned int loop_header_storage;
+    struct SdsLoopRecord *parent;
     struct SdsLoopRecord *next_sibling;
     struct SdsLoopRecord *first_child;
     SdsSourceFlowBlock *entry_block;
     SdsLoopMembers *members;
     int pending_count;
+    unsigned char entry_flags;
 } SdsLoopRecord;
 
 typedef struct SdsLoopMembership {
@@ -76,7 +77,9 @@ _Static_assert(sizeof(SdsLifeInfo) == 20 && sizeof(SdsLifeWindow) == 60, "SDS li
 _Static_assert(__builtin_offsetof(SdsLifeInfo, event_index) == 0x0c
                && __builtin_offsetof(SdsLifeInfo, event_list) == 0x10, "SDS life event fields");
 _Static_assert(sizeof(SdsLoopMembers) == 128 && __builtin_offsetof(SdsLoopMembers, flags) == 0x68, "SDS loop members");
-_Static_assert(__builtin_offsetof(SdsLoopRecord, members) == 0x10, "SDS loop member list");
+_Static_assert(__builtin_offsetof(SdsLoopRecord, members) == 16
+               && __builtin_offsetof(SdsLoopRecord, entry_flags) == 24
+               && sizeof(SdsLoopRecord) == 28, "SDS loop record layout");
 _Static_assert(__builtin_offsetof(SdsFlowListEntry, next) == 0x40
                && __builtin_offsetof(SdsFlowListEntry, previous) == 0x44, "SDS flow list links");
 

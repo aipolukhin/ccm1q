@@ -1,5 +1,4 @@
-/* Format one 32-bit argument into the internal diagnostic buffer
- * and dispatch it with the original internal, fatal flags. */
+/* Format an argument and dispatch a fatal internal diagnostic. */
 #include "compiler_abi.h"
 
 extern char diagnostic_message[512];

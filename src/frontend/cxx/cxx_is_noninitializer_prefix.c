@@ -1,4 +1,4 @@
-/* Tests a token against the original 14-entry table of tokens indicating a declaration during parenthesis lookahead. */
+/* Check whether a parenthesized prefix starts a declaration. */
 #include "compiler_abi.h"
 
 extern char cxx_noninitializer_prefix_tokens[14];

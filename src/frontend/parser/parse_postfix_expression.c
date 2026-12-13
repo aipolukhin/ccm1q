@@ -118,7 +118,7 @@ int ccm_install_internal_symbol(int, int);
 extern int current_block_scope;
 int peek_token(void);
 extern int char_kind_code;
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 unsigned int new_valued_label_symbol(int, char);
 int type_alignment(SdsTypeHeader *type_header);
 unsigned int emit_string_data(int, int, int, unsigned int);

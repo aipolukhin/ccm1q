@@ -1,5 +1,4 @@
-/* Recognize a qualified pseudo-destructor on a pointer to a
- * non-class type. Diagnose the invalid forms at the original token boundary. */
+/* Recognize qualified pseudo-destructors and diagnose invalid member access. */
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"

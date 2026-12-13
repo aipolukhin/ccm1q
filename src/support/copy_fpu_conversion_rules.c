@@ -4,7 +4,7 @@
 extern char *fpu_conversion_rules;
 extern char *fpu_library_fintrz_conversion_rules;
 extern char *conversion_rules;
-unsigned int *copy_fpu_conversion_rules()
+unsigned int *copy_fpu_conversion_rules(void)
 {
   unsigned int *last_slot;
   unsigned int *destination_slot;

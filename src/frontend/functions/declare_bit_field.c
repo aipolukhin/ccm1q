@@ -15,7 +15,7 @@ unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *name,
                                                     char symbol_class, int hash_it);
 extern char anonymous_bit_field_alignment_marker[];
 extern char anonymous_c_bit_field_alignment_name[8];
-int nominal_record_unflagged();
+int nominal_record_unflagged(void);
 void declare_bit_field(SdsSymbol **first_member, int *byte_count, signed char *used_bits,
                                 int allocation_mode, SdsSymbol *owner_record,
                                 SdsTypeHeader *member_type, int width, int member_flags);

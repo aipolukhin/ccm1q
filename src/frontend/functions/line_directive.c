@@ -14,7 +14,7 @@ extern char source_file_name[1032];
 extern char presumed_file_name;
 extern char presumed_name_known;
 extern char names_to_save;
-char *line_directive()
+char *line_directive(void)
 {
   char *result;
   unsigned char file_name[1028];

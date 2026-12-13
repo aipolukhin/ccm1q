@@ -5,7 +5,7 @@ extern char str_ungettok[];
 extern char position_saved;
 extern int scanned_token;
 extern int spare_token;
-int unget_token_words()
+int unget_token_words(void)
 {
   int last_scanned_token;
 

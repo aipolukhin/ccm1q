@@ -70,7 +70,7 @@ ccm1q_scope_owner_view *ccm_get_expression_owner(
         if(owner->promotion_expression->opcode==EXPR_VARIABLE) {
             if(!source_record) ccm_owner_error(ccm_missing_owner_source);
             source_view=(ccm1q_symbol_view *)source_record;
-            /* Preserve the original byte+9 access, not a widened flags read. */
+            /* Read the high byte of the flags for the owner lookup. */
             if(((ccm1q_u8 *)source_record)[9] & 2u) {
                 owner->binding_flags|=1u;
                 owner->guarded_source_value=source_view->payload;

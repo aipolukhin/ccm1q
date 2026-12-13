@@ -7,7 +7,7 @@ extern int current_block;
 int ccm1q_record_existing(int);
 void set_jump_target(int, int);
 int *allocate_block_part_cell(int *);
-int bb_beg();
+int bb_beg(void);
 int ccm1q_prepare_record(unsigned int *jump_pair, int label)
 {
   unsigned int *new_cell;

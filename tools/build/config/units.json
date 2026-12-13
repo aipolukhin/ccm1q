@@ -277,8 +277,8 @@
       ]
     },
     {
-      "link_key": "copy_ian_asn",
-      "file": "optimizer/flow/copy_ian_asn.c",
+      "link_key": "copy_statement_allocation",
+      "file": "optimizer/flow/copy_statement_allocation.c",
       "include_profile": [
         "basic-records",
         "field-access"
@@ -421,26 +421,27 @@
       ]
     },
     {
-      "link_key": "get_ian_asn",
-      "file": "backend/m68k/block_output/get_ian_asn.c",
+      "link_key": "read_statement_allocation",
+      "file": "backend/m68k/block_output/read_statement_allocation.c",
       "include_profile": [
         "compiler-records",
         "field-access"
       ]
     },
     {
-      "link_key": "get_ian_asn_entry",
-      "file": "frontend/functions/get_ian_asn_entry.c",
+      "link_key": "read_unmasked_statement_allocation",
+      "file": "frontend/functions/read_unmasked_statement_allocation.c",
       "include_profile": [
         "compiler-records",
         "field-access"
       ]
     },
     {
-      "link_key": "set_ian_asn",
-      "file": "backend/m68k/block_output/set_ian_asn.c",
+      "link_key": "update_statement_allocation",
+      "file": "backend/m68k/block_output/update_statement_allocation.c",
       "include_profile": [
-        "nominal-types"
+        "compiler-records",
+        "field-access"
       ]
     },
     {
@@ -3886,16 +3887,16 @@
       ]
     },
     {
-      "link_key": "allocate_definition_index_chunk",
-      "file": "frontend/functions/allocate_definition_index_chunk.c",
+      "link_key": "allocate_statement_allocation_chunk",
+      "file": "frontend/functions/allocate_statement_allocation_chunk.c",
       "include_profile": [
         "basic-records",
         "field-access"
       ]
     },
     {
-      "link_key": "allocate_block28_3c",
-      "file": "optimizer/flow/allocate_block28_3c.c",
+      "link_key": "allocate_predecessor_chunk",
+      "file": "optimizer/flow/allocate_predecessor_chunk.c",
       "include_profile": [
         "basic-records",
         "field-access"
@@ -6662,8 +6663,8 @@
       ]
     },
     {
-      "link_key": "set_ian_asn_by_kind",
-      "file": "frontend/functions/set_ian_asn_by_kind.c",
+      "link_key": "record_statement_home",
+      "file": "frontend/functions/record_statement_home.c",
       "include_profile": [
         "basic-records",
         "field-access"
@@ -6774,8 +6775,8 @@
       ]
     },
     {
-      "link_key": "same_word_0c",
-      "file": "optimizer/flow/same_word_0c.c",
+      "link_key": "loops_share_entry",
+      "file": "optimizer/flow/loops_share_entry.c",
       "include_profile": [
         "basic-records",
         "field-access"

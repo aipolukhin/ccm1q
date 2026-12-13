@@ -18,7 +18,7 @@ unsigned int __stdcall get_state(void);
 int reads_volatile(SdsTypeHeader *snapshot_node);
 int find_reused_register(unsigned int, int, int, int, int);
 void backend_copy_node48(ccm1q_expression_view *conversion_type, ccm1q_expression_view *source_type);
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 int backend_type_size_bytes(SdsTypeHeader *snapshot_node);
 int integer_class_of_size(int object_size);
@@ -51,8 +51,8 @@ int ccm_same_expression(int, int);
 extern int pending_stack_pop_bytes;
 extern int stack_pop_region_begin;
 extern int stack_pop_region_end;
-void backend_begin_saved_codegen_context();
-void backend_end_saved_codegen_context();
+void backend_begin_saved_codegen_context(void);
+void backend_end_saved_codegen_context(void);
 SdsExpression *make_logical_not(SdsExpression *);
 SdsExpression *make_comparison_expression(int, SdsExpression *, SdsExpression *node);
 extern unsigned int backend_register_masks[24];
@@ -63,11 +63,11 @@ extern char ccm_drop_left_fragment;
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
 int ccm_header_is_integer(SdsTypeHeader *snapshot_node);
 int backend_lower_condition_selector(int condition_code, signed char type_class, int *auxiliary_output);
-SdsInstructionRule **backend_condition_preparation_rules();
+SdsInstructionRule **backend_condition_preparation_rules(void);
 int spill_temporary_register(int);
 int ccm_any_register_rule_free(SdsInstructionRule **records);
-void backend_prepare_codegen_state();
-SdsInstructionRule **backend_alternate_preparation_rules();
+void backend_prepare_codegen_state(void);
+SdsInstructionRule **backend_alternate_preparation_rules(void);
 extern int condition_code_map[];
 SdsDerivationEntry *test_condition(ccm1q_expression_view *, int *);
 void backend_materialize_expression(SdsExpression *node, int mode);
@@ -112,7 +112,7 @@ int rputs(const char *, FILE *File);
 extern char *backend_operand_text;
 SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_ternary_node(unsigned char, unsigned int, unsigned int, unsigned int, unsigned int *);
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 void *negate_in_place(void *);
 void jump_on_condition(int, int, char *Source);
 extern char str_empty_inverted_jump[4];
@@ -267,8 +267,8 @@ int ccm_normalize_and_lower_node(
       children_prepared = 0;
       use_rhs_rule_list = 0;
       if ( opcode == EXPR_ADD
-        && *(unsigned char *)(snapshot_node.value_or_left + 10) == 16
-        && *(unsigned char *)(snapshot_node.high_word_or_right + 10) != 16 )
+        && BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_NEGATE
+        && BACKEND_OPCODE_U(snapshot_node.high_word_or_right) != EXPR_NEGATE )
       {
         node_or_type_view = &node->type_header;
         node->value_or_left = snapshot_node.high_word_or_right;
@@ -281,10 +281,10 @@ int ccm_normalize_and_lower_node(
         {
           node_or_type_view = (SdsTypeHeader *)snapshot_node.value_or_left;
           other_operand_word = snapshot_node.high_word_or_right;
-          if ( *(unsigned char *)(snapshot_node.value_or_left + 10) != 8
+          if ( BACKEND_OPCODE_U(snapshot_node.value_or_left) != EXPR_CONSTANT
             || (BACKEND_NODE_FLAGS(node_or_type_view) & 8) != 0 )
           {
-            if ( *(unsigned char *)(other_operand_word + 10) != 8 || (*(unsigned short *)(other_operand_word + 8) & 8) != 0 )
+            if ( BACKEND_OPCODE_U(other_operand_word) != EXPR_CONSTANT || (((const SdsExpression *)other_operand_word)->flags & 8) != 0 )
               break;
             swapped_left_type_view = node_or_type_view;
             node_or_type_view = (SdsTypeHeader *)other_operand_word;
@@ -292,10 +292,10 @@ int ccm_normalize_and_lower_node(
           }
           class_size_or_flags = backend_type_size_bytes((SdsTypeHeader *)&snapshot_node);
           if ( (int)class_size_or_flags < 2
-            || ((-1 << (4 * class_size_or_flags)) & (int)BACKEND_LEFT_CARRIER(node_or_type_view)) != 0
+            || ((-1 << (4 * class_size_or_flags)) & (int)BACKEND_LEFT_WORD(node_or_type_view)) != 0
             || get_state()
-            && *(unsigned char *)(other_operand_word + 10) != 10
-            && (*(unsigned char *)(other_operand_word + 10) != 25 || *(unsigned char *)(*(unsigned int *)(other_operand_word + 28) + 10) != 10) )
+            && BACKEND_OPCODE_U(other_operand_word) != EXPR_REGISTER
+            && (BACKEND_OPCODE_U(other_operand_word) != EXPR_CONVERT || BACKEND_OPCODE_U(((SdsExpression *)other_operand_word)->value_or_left) != EXPR_REGISTER) )
           {
             break;
           }
@@ -323,23 +323,23 @@ int ccm_normalize_and_lower_node(
         {
           node_or_type_view = (SdsTypeHeader *)snapshot_node.value_or_left;
           constant_operand_word = snapshot_node.high_word_or_right;
-          if ( *(unsigned char *)(snapshot_node.value_or_left + 10) != 83 )
+          if ( BACKEND_OPCODE_U(snapshot_node.value_or_left) != EXPR_BITWISE_AND )
           {
             swapped_type_view = node_or_type_view;
             node_or_type_view = (SdsTypeHeader *)constant_operand_word;
             constant_operand_word = (ccm1q_u32)swapped_type_view;
           }
-          if ( BACKEND_NODE_OPCODE(node_or_type_view) != 83
-            || *(unsigned char *)(constant_operand_word + 10) != 8
-            || (*(unsigned short *)(constant_operand_word + 8) & 8) != 0 )
+          if ( BACKEND_NODE_OPCODE(node_or_type_view) != EXPR_BITWISE_AND
+            || BACKEND_OPCODE_U(constant_operand_word) != EXPR_CONSTANT
+            || (((const SdsExpression *)constant_operand_word)->flags & 8) != 0 )
           {
             break;
           }
-          nested_operand_carrier = BACKEND_LEFT_CARRIER(node_or_type_view);
-          nested_right_type_view = BACKEND_RIGHT_TYPE_VIEW(node_or_type_view);
-          if ( CCM1Q_BYTE_2(nested_operand_carrier[1].kind_or_flags) != 8 || (nested_operand_carrier[1].kind_or_flags & 8) != 0 )
+          nested_operand_carrier = (SdsDerivationEntry *)BACKEND_LEFT_WORD(node_or_type_view);
+          nested_right_type_view = (SdsTypeHeader *)BACKEND_RIGHT_WORD(node_or_type_view);
+          if ( BACKEND_OPCODE_U(nested_operand_carrier) != EXPR_CONSTANT || (BACKEND_NODE_FLAGS(nested_operand_carrier) & 8) != 0 )
           {
-            if ( BACKEND_NODE_OPCODE(nested_right_type_view) != 8 || (BACKEND_NODE_FLAGS(nested_right_type_view) & 8) != 0 )
+            if ( BACKEND_NODE_OPCODE(nested_right_type_view) != EXPR_CONSTANT || (BACKEND_NODE_FLAGS(nested_right_type_view) & 8) != 0 )
               break;
             swapped_type_view = (SdsTypeHeader *)nested_operand_carrier;
             nested_operand_carrier = (SdsDerivationEntry *)nested_right_type_view;
@@ -349,11 +349,11 @@ int ccm_normalize_and_lower_node(
           if ( (int)class_size_or_flags < 2 )
             break;
           constant_bit_mask = -1 << (4 * class_size_or_flags);
-          if ( (*(unsigned int *)(constant_operand_word + 28) & constant_bit_mask) != 0
+          if ( (((const SdsExpression *)constant_operand_word)->value_or_left & constant_bit_mask) != 0
             || (BACKEND_LEFT_WORD((SdsTypeHeader *)nested_operand_carrier) & constant_bit_mask) != 0
             || get_state()
-            && BACKEND_NODE_OPCODE(nested_right_type_view) != 10
-            && (BACKEND_NODE_OPCODE(nested_right_type_view) != 25 || CCM1Q_BYTE_2(BACKEND_LEFT_CARRIER(nested_right_type_view)[1].kind_or_flags) != 10) )
+            && BACKEND_NODE_OPCODE(nested_right_type_view) != EXPR_REGISTER
+            && (BACKEND_NODE_OPCODE(nested_right_type_view) != EXPR_CONVERT || BACKEND_OPCODE_U(BACKEND_LEFT_WORD(nested_right_type_view)) != EXPR_REGISTER) )
           {
             break;
           }
@@ -386,10 +386,10 @@ int ccm_normalize_and_lower_node(
         else if ( opcode == EXPR_ADD )
         {
           node_or_type_view = (SdsTypeHeader *)snapshot_node.high_word_or_right;
-          if ( *(unsigned char *)(snapshot_node.high_word_or_right + 10) == 16 )
+          if ( BACKEND_OPCODE_U(snapshot_node.high_word_or_right) == EXPR_NEGATE )
           {
             backend_copy_header8(&conversion_type, node_or_type_view);
-            backend_copy_node48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)BACKEND_LEFT_CARRIER(node_or_type_view));
+            backend_copy_node48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)BACKEND_LEFT_WORD(node_or_type_view));
             backend_copy_header8(node_or_type_view, &conversion_type);
             node_or_type_view = &node->type_header;
             opcode = 87;
@@ -402,8 +402,8 @@ int ccm_normalize_and_lower_node(
       class_size_or_flags = backend_type_class((SdsTypeHeader *)&snapshot_node);
       node_or_type_view = (SdsTypeHeader *)snapshot_node.value_or_left;
       first_type_class = backend_type_class((SdsTypeHeader *)snapshot_node.value_or_left);
-      if ( BACKEND_NODE_OPCODE(node_or_type_view) == 10 )
-        operand_register_id = (int)BACKEND_LEFT_CARRIER(node_or_type_view);
+      if ( BACKEND_NODE_OPCODE(node_or_type_view) == EXPR_REGISTER )
+        operand_register_id = (int)BACKEND_LEFT_WORD(node_or_type_view);
       else
         operand_register_id = -1;
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
@@ -444,9 +444,9 @@ int ccm_normalize_and_lower_node(
               if ( context_operand_slot )
               {
                 node_or_type_view = (SdsTypeHeader *)*context_operand_slot;
-                if ( BACKEND_NODE_OPCODE(node_or_type_view) == 10 )
+                if ( BACKEND_NODE_OPCODE(node_or_type_view) == EXPR_REGISTER )
                 {
-                  if ( ccm_is_address_register_id((int)BACKEND_LEFT_CARRIER(node_or_type_view)) )
+                  if ( ccm_is_address_register_id((int)BACKEND_LEFT_WORD(node_or_type_view)) )
                   {
                     backend_copy_header8(&conversion_type, node_or_type_view);
                     copied_operand = backend_copy_expression_node(node_or_type_view);
@@ -468,10 +468,10 @@ int ccm_normalize_and_lower_node(
         {
           if ( opcode == EXPR_ADD || opcode == EXPR_MULTIPLY || opcode == EXPR_BITWISE_AND || opcode == EXPR_BITWISE_XOR || opcode == EXPR_BITWISE_OR )
           {
-            other_opcode = *(char *)(snapshot_node.high_word_or_right + 10);
+            other_opcode = BACKEND_OPCODE_S(snapshot_node.high_word_or_right);
             if ( other_opcode != EXPR_REGISTER && other_opcode != EXPR_NEGATE && other_opcode != EXPR_CONSTANT )
             {
-              if ( *(unsigned char *)(snapshot_node.value_or_left + 10) == 10
+              if ( BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_REGISTER
                 || (!track_node_context
                   ? (can_swap_operands = 0)
                   : (can_swap_operands = find_reused_register(snapshot_node.value_or_left, request_flags & 0x10, 1, (char)snapshot_node.opcode, 1) != -1),
@@ -486,7 +486,7 @@ int ccm_normalize_and_lower_node(
           }
           if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
           {
-            class_size_or_flags = *(char *)(snapshot_node.value_or_left + 10);
+            class_size_or_flags = BACKEND_OPCODE_S(snapshot_node.value_or_left);
             if ( class_size_or_flags == 8 || class_size_or_flags == 12 )
             {
               ccm_normalize_and_lower_node(
@@ -522,7 +522,7 @@ int ccm_normalize_and_lower_node(
           node_or_type_view = &node->type_header;
           node->opcode = opcode;
           BACKEND_NODE_FLAGS(node_or_type_view) = 0;
-          BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)rewritten_operand;
+          BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)rewritten_operand;
           backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
           if ( children_prepared )
           {
@@ -547,9 +547,9 @@ int ccm_normalize_and_lower_node(
       {
         if ( opcode != EXPR_ASSIGN && (backend_opcode_class_flags[opcode] & EXPR_CLASS_ASSIGNMENT) != 0 )
         {
-          other_opcode = *(char *)(snapshot_node.high_word_or_right + 10);
+          other_opcode = BACKEND_OPCODE_S(snapshot_node.high_word_or_right);
           if ( (backend_opcode_class_flags[other_opcode] & EXPR_CLASS_LEAF) != 0
-            && *(unsigned char *)(snapshot_node.value_or_left + 10) == 19
+            && BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_INDIRECTION
             && track_node_context
             && find_reused_register(snapshot_node.value_or_left, request_flags & 0x10, 2, (char)snapshot_node.opcode, 1) != -1 )
           {
@@ -570,24 +570,24 @@ int ccm_normalize_and_lower_node(
       if ( opcode == EXPR_ASSIGN && !use_rhs_rule_list )
       {
         node_or_type_view = (SdsTypeHeader *)snapshot_node.high_word_or_right;
-        other_opcode = *(char *)(snapshot_node.high_word_or_right + 10);
+        other_opcode = BACKEND_OPCODE_S(snapshot_node.high_word_or_right);
         if ( other_opcode == EXPR_NEGATE || other_opcode == EXPR_COMPLEMENT )
         {
-          if ( *(unsigned char *)(snapshot_node.value_or_left + 10) == 10
+          if ( BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_REGISTER
             || (queried_type_class_1 = backend_type_class(node_or_type_view), unary_float_conversion(other_opcode, queried_type_class_1)) )
           {
             if ( backend_normalized_opcodes[other_opcode] )
             {
               second_operand_node = (SdsExpression *)snapshot_node.high_word_or_right;
               node_or_type_view = (SdsTypeHeader *)snapshot_node.high_word_or_right;
-              *(unsigned char *)(snapshot_node.high_word_or_right + 10) = 51;
-              BACKEND_RIGHT_WORD(node_or_type_view) = BACKEND_LEFT_CARRIER(node_or_type_view);
+              second_operand_node->opcode = EXPR_ASSIGN;
+              BACKEND_RIGHT_WORD(node_or_type_view) = BACKEND_LEFT_WORD(node_or_type_view);
               backend_copy_header8(node_or_type_view, &snapshot_node);
-              BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)snapshot_node.value_or_left;
+              BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)snapshot_node.value_or_left;
               node_or_type_view = &node->type_header;
               node->opcode = backend_normalized_opcodes[other_opcode];
               opcode = BACKEND_NODE_OPCODE_SIGNED(node_or_type_view);
-              BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)second_operand_node;
+              BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)second_operand_node;
               backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
             }
           }
@@ -597,7 +597,7 @@ int ccm_normalize_and_lower_node(
       {
         second_operand_node = (SdsExpression *)snapshot_node.high_word_or_right;
         node_or_type_view = (SdsTypeHeader *)snapshot_node.high_word_or_right;
-        if ( backend_normalized_opcodes[*(char *)(snapshot_node.high_word_or_right + 10)] )
+        if ( backend_normalized_opcodes[BACKEND_OPCODE_S(snapshot_node.high_word_or_right)] )
         {
           saved_operand_predicate = header_is_bit_field(&snapshot_node);
           backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
@@ -605,8 +605,8 @@ int ccm_normalize_and_lower_node(
           class_size_or_flags = backend_type_class((SdsTypeHeader *)&snapshot_node);
           node_or_type_view = (SdsTypeHeader *)snapshot_node.value_or_left;
           first_type_class = backend_type_class((SdsTypeHeader *)snapshot_node.value_or_left);
-          if ( BACKEND_NODE_OPCODE(node_or_type_view) == 10 )
-            operand_register_id = (int)BACKEND_LEFT_CARRIER(node_or_type_view);
+          if ( BACKEND_NODE_OPCODE(node_or_type_view) == EXPR_REGISTER )
+            operand_register_id = (int)BACKEND_LEFT_WORD(node_or_type_view);
           else
             operand_register_id = -1;
           if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
@@ -630,10 +630,10 @@ int ccm_normalize_and_lower_node(
       if ( opcode == EXPR_ASSIGN && !use_rhs_rule_list )
       {
         node_or_type_view = (SdsTypeHeader *)snapshot_node.value_or_left;
-        if ( *(unsigned char *)(snapshot_node.value_or_left + 10) == 10 )
+        if ( BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_REGISTER )
         {
-          operand_register_id = (int)BACKEND_LEFT_CARRIER(node_or_type_view);
-          other_opcode = *(char *)(snapshot_node.high_word_or_right + 10);
+          operand_register_id = (int)BACKEND_LEFT_WORD(node_or_type_view);
+          other_opcode = BACKEND_OPCODE_S(snapshot_node.high_word_or_right);
           if ( operand_register_id != -1 && ((backend_opcode_class_flags[other_opcode] & EXPR_CLASS_BINARY) != 0 || other_opcode == EXPR_CONVERT) )
           {
             replacement_opcode = backend_normalized_opcodes[other_opcode];
@@ -649,7 +649,7 @@ int ccm_normalize_and_lower_node(
                 first_type_class = backend_type_class(&second_operand_node->type_header);
                 if ( other_opcode != EXPR_CONVERT )
                 {
-                  third_arm_type_view = BACKEND_RIGHT_TYPE_VIEW(node_or_type_view);
+                  third_arm_type_view = (SdsTypeHeader *)BACKEND_RIGHT_WORD(node_or_type_view);
                   right_type_class = backend_type_class(third_arm_type_view);
                 }
                 operand_node = (SdsExpression *)snapshot_node.value_or_left;
@@ -674,9 +674,9 @@ int ccm_normalize_and_lower_node(
                   node_or_type_view = &node->type_header;
                   opcode = replacement_opcode;
                   node->opcode = replacement_opcode;
-                  BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)operand_node;
+                  BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)operand_node;
                   if ( other_opcode != EXPR_CONVERT )
-                    BACKEND_RIGHT_WORD(node_or_type_view) = third_arm_type_view;
+                    BACKEND_RIGHT_WORD(node_or_type_view) = (unsigned int)third_arm_type_view;
                   backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
                 }
               }
@@ -692,7 +692,7 @@ int ccm_normalize_and_lower_node(
           if ( backend_parent_rules_by_opcode[EXPR_SUBTRACT_ASSIGN] )
           {
             second_operand_node = (SdsExpression *)snapshot_node.high_word_or_right;
-            if ( *(unsigned char *)(snapshot_node.high_word_or_right + 10) == 16 )
+            if ( BACKEND_OPCODE_U(snapshot_node.high_word_or_right) == EXPR_NEGATE )
             {
               node_or_type_view = &node->type_header;
               opcode = 53;
@@ -700,7 +700,7 @@ int ccm_normalize_and_lower_node(
               backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
               node_or_type_view = &second_operand_node->type_header;
               backend_copy_header8(&conversion_type, second_operand_node);
-              third_arm_type_view = (SdsTypeHeader *)BACKEND_LEFT_CARRIER(node_or_type_view);
+              third_arm_type_view = (SdsTypeHeader *)BACKEND_LEFT_WORD(node_or_type_view);
               backend_copy_node48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)third_arm_type_view);
               backend_copy_header8(node_or_type_view, &conversion_type);
             }
@@ -711,7 +711,7 @@ int ccm_normalize_and_lower_node(
         {
           class_size_or_flags |= 2u;
           backend_match_parent_rule_list(
-            backend_parent_rules_by_opcode[*(char *)(snapshot_node.high_word_or_right + 10)],
+            backend_parent_rules_by_opcode[BACKEND_OPCODE_S(snapshot_node.high_word_or_right)],
             node,
             rule,
             class_size_or_flags);
@@ -722,7 +722,7 @@ int ccm_normalize_and_lower_node(
           selection_flags = 0;
           if ( children_prepared
             || (opcode == EXPR_PUSH_ARGUMENT || opcode == EXPR_ASSIGN)
-            && (opcode != EXPR_PUSH_ARGUMENT || (other_opcode = *(char *)(snapshot_node.value_or_left + 10), (backend_opcode_class_flags[other_opcode] & EXPR_CLASS_CALL) == 0))
+            && (opcode != EXPR_PUSH_ARGUMENT || (other_opcode = BACKEND_OPCODE_S(snapshot_node.value_or_left), (backend_opcode_class_flags[other_opcode] & EXPR_CLASS_CALL) == 0))
             && (opcode != EXPR_PUSH_ARGUMENT || (snapshot_node.flags & 0x40) == 0)
             && (opcode != EXPR_ASSIGN || ccm_is_address_register_id(-1) && simple_address_operand((SdsExpression *)snapshot_node.high_word_or_right)) )
           {
@@ -733,8 +733,8 @@ int ccm_normalize_and_lower_node(
           {
             if ( opcode == EXPR_ASSIGN
               && (node_or_type_view = (SdsTypeHeader *)snapshot_node.value_or_left,
-                  *(unsigned char *)(snapshot_node.value_or_left + 10) == 10)
-              && BACKEND_LEFT_CARRIER(node_or_type_view) == (SdsDerivationEntry *)-1 )
+                  BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_REGISTER)
+              && BACKEND_LEFT_WORD(node_or_type_view) == (unsigned int)-1 )
             {
               rhs_wanted_rule = rule;
             }
@@ -803,10 +803,10 @@ int ccm_normalize_and_lower_node(
               selection_flags = 256;
           }
           if ( constant_fold_candidate
-            && *(unsigned char *)(snapshot_node.value_or_left + 10) == 8
+            && BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_CONSTANT
             && (*(unsigned short *)(snapshot_node.value_or_left + 8) & 8) == 0
             && (opcode == EXPR_TEST_VALUE
-             || *(unsigned char *)(snapshot_node.high_word_or_right + 10) == 8
+             || BACKEND_OPCODE_U(snapshot_node.high_word_or_right) == EXPR_CONSTANT
              && (*(unsigned short *)(snapshot_node.high_word_or_right + 8) & 8) == 0) )
           {
             if ( opcode == EXPR_TEST_VALUE )
@@ -824,7 +824,7 @@ int ccm_normalize_and_lower_node(
             node_or_type_view = &node->type_header;
             opcode = 8;
             node->opcode = EXPR_CONSTANT;
-            BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)rewritten_operand->value_or_left;
+            BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)rewritten_operand->value_or_left;
           }
           if ( opcode == EXPR_EXTEND_IN_PLACE
             && types_compatible(
@@ -838,9 +838,9 @@ int ccm_normalize_and_lower_node(
           else if ( opcode != EXPR_CONSTANT )
           {
             if ( (opcode == EXPR_ADD_ASSIGN || opcode == EXPR_MULTIPLY_ASSIGN || opcode == EXPR_AND_ASSIGN || opcode == EXPR_OR_ASSIGN || opcode == EXPR_XOR_ASSIGN)
-              && *(unsigned char *)(snapshot_node.value_or_left + 10) == 19
+              && BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_INDIRECTION
               && (*(unsigned short *)(snapshot_node.value_or_left + 8) & 1) != 0
-              && *(unsigned char *)(snapshot_node.high_word_or_right + 10) == 10
+              && BACKEND_OPCODE_U(snapshot_node.high_word_or_right) == EXPR_REGISTER
               && (backend_register_masks[*(unsigned int *)(snapshot_node.high_word_or_right + 28)]
                 & backend_blocked_register_mask) == 0 )
             {
@@ -863,7 +863,7 @@ int ccm_normalize_and_lower_node(
                 ccm_template_error(str_crunch_notcrunched);
               if ( track_node_context )
                 find_reused_register(snapshot_node.high_word_or_right, request_flags & 0x10, 0, (char)snapshot_node.opcode, 0);
-              if ( *(unsigned char *)(snapshot_node.value_or_left + 10) == 19 && track_node_context )
+              if ( BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_INDIRECTION && track_node_context )
                 find_reused_register(snapshot_node.value_or_left, 1, 0, (char)snapshot_node.opcode, 1);
             }
             if ( opcode != EXPR_PUSH_ARGUMENT || (snapshot_node.flags & 0x40) == 0 )
@@ -890,12 +890,12 @@ int ccm_normalize_and_lower_node(
         auxiliary_output = 0;
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_COMPARE;
-        BACKEND_THIRD_CARRIER(node_or_type_view) = (SdsDerivationEntry *)(opcode << 8);
+        BACKEND_THIRD_WORD(node_or_type_view) = (unsigned int)(opcode << 8);
         if ( opcode == EXPR_EQUAL || opcode == EXPR_NOT_EQUAL )
-          BACKEND_THIRD_CARRIER(node_or_type_view) = (SdsDerivationEntry *)((int)BACKEND_THIRD_CARRIER(node_or_type_view) | 1);
-        node_or_type_view = BACKEND_RIGHT_TYPE_VIEW(node_or_type_view);
+          BACKEND_THIRD_WORD(node_or_type_view) = (unsigned int)(BACKEND_THIRD_WORD(node_or_type_view) | 1);
+        node_or_type_view = (SdsTypeHeader *)BACKEND_RIGHT_WORD(node_or_type_view);
         class_size_or_flags = backend_type_class(node_or_type_view);
-        if ( BACKEND_NODE_OPCODE(node_or_type_view) == 8 && (BACKEND_NODE_FLAGS(node_or_type_view) & 8) == 0 )
+        if ( BACKEND_NODE_OPCODE(node_or_type_view) == EXPR_CONSTANT && (BACKEND_NODE_FLAGS(node_or_type_view) & 8) == 0 )
           ccm_header_is_integer(node_or_type_view);
         condition_carrier = (SdsDerivationEntry *)backend_lower_condition_selector(opcode, class_size_or_flags, &auxiliary_output);
         if ( auxiliary_output )
@@ -913,7 +913,7 @@ int ccm_normalize_and_lower_node(
         ccm_normalize_and_lower_node(node, 0, 1, 0, context_opcode, context_operand_slot);
         node_or_type_view = &node->type_header;
         if ( !node->value_or_left )
-          BACKEND_LEFT_CARRIER(node_or_type_view) = condition_carrier;
+          BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)condition_carrier;
         goto refresh_node_snapshot;
       }
       if ( opcode == EXPR_LOGICAL_NOT )
@@ -968,7 +968,7 @@ int ccm_normalize_and_lower_node(
         }
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_CONDITION_CODES;
-        BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)class_size_or_flags;
+        BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)class_size_or_flags;
         backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       }
       else if ( opcode == EXPR_ADDRESS_OF )
@@ -987,7 +987,7 @@ int ccm_normalize_and_lower_node(
           backend_materialize_expression(operand_node, 0);
           node_or_type_view = &operand_node->type_header;
         }
-        operand_node = (SdsExpression *)BACKEND_LEFT_CARRIER(node_or_type_view);
+        operand_node = (SdsExpression *)BACKEND_LEFT_WORD(node_or_type_view);
         node_or_type_view = &node->type_header;
         backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)operand_node);
         backend_copy_header8(node_or_type_view, &snapshot_node);
@@ -1012,7 +1012,7 @@ int ccm_normalize_and_lower_node(
           node_or_type_view = &node->type_header;
           opcode = 31;
           node->opcode = EXPR_CALL_NO_ARGUMENTS;
-          BACKEND_LEFT_CARRIER(node_or_type_view) = *(SdsDerivationEntry **)&node_or_type_view[4].kind_qualifiers;
+          BACKEND_LEFT_WORD(node_or_type_view) = BACKEND_RIGHT_WORD(node_or_type_view);
           backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
         }
         backend_copy_header8(&source_type, (unsigned int *)snapshot_node.value_or_left);
@@ -1026,7 +1026,7 @@ int ccm_normalize_and_lower_node(
           {
             if ( opcode != EXPR_CALL_WITH_RESULT_ADDRESS )
             {
-              if ( context_opcode == EXPR_ASSIGN && context_operand_slot && *(unsigned char *)(*context_operand_slot + 10) == 19 )
+              if ( context_opcode == EXPR_ASSIGN && context_operand_slot && BACKEND_OPCODE_U(*context_operand_slot) == EXPR_INDIRECTION )
               {
                 saved_context.byte_count = pending_stack_pop_bytes;
                 saved_context.region_begin = stack_pop_region_begin;
@@ -1046,7 +1046,7 @@ int ccm_normalize_and_lower_node(
               opcode = 59;
               node->opcode = EXPR_CALL_WITH_RESULT_ADDRESS;
               needs_hidden_result = 1;
-              BACKEND_RIGHT_WORD(node_or_type_view) = second_operand_node;
+              BACKEND_RIGHT_WORD(node_or_type_view) = (unsigned int)second_operand_node;
               backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
             }
           }
@@ -1076,13 +1076,13 @@ int ccm_normalize_and_lower_node(
         node_or_type_view = &node->type_header;
         if ( context_opcode == EXPR_VOID || header_is_void(node_or_type_view) )
         {
-          BACKEND_NODE_OPCODE(node_or_type_view) = 4;
+          BACKEND_NODE_OPCODE(node_or_type_view) = EXPR_VOID;
         }
         else if ( requires_nonregister_path )
         {
-          BACKEND_NODE_OPCODE(node_or_type_view) = 19;
+          BACKEND_NODE_OPCODE(node_or_type_view) = EXPR_INDIRECTION;
           BACKEND_NODE_FLAGS(node_or_type_view) = 0;
-          if ( context_opcode == EXPR_ASSIGN && context_operand_slot && *(unsigned char *)(*context_operand_slot + 10) == 19 )
+          if ( context_opcode == EXPR_ASSIGN && context_operand_slot && BACKEND_OPCODE_U(*context_operand_slot) == EXPR_INDIRECTION )
             operand_node = backend_clone_expression_form(*(ccm1q_expression_view **)(*context_operand_slot + 28), 0);
           else
             ccm_template_error(str_bad_non_register_return_value);
@@ -1091,8 +1091,8 @@ int ccm_normalize_and_lower_node(
         }
         else
         {
-          BACKEND_NODE_OPCODE(node_or_type_view) = 10;
-          BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)result_rule_view->opcode_dependent_aux;
+          BACKEND_NODE_OPCODE(node_or_type_view) = EXPR_REGISTER;
+          BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)result_rule_view->opcode_dependent_aux;
           backend_prepare_register_rule((SdsInstructionRule *)result_rule_view, 0);
         }
         function_descriptor_word = ccm_function_descriptor(&source_type);
@@ -1126,7 +1126,7 @@ int ccm_normalize_and_lower_node(
         node_or_type_view = &node->type_header;
         if ( opcode != EXPR_COMMA_KEEP_OPERANDS )
           backend_copy_header8(&conversion_type, node_or_type_view);
-        third_arm_type_view = BACKEND_RIGHT_TYPE_VIEW(node_or_type_view);
+        third_arm_type_view = (SdsTypeHeader *)BACKEND_RIGHT_WORD(node_or_type_view);
         backend_copy_node48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)third_arm_type_view);
         if ( opcode != EXPR_COMMA_KEEP_OPERANDS )
           backend_copy_header8(node_or_type_view, &conversion_type);
@@ -1152,7 +1152,7 @@ refresh_node_snapshot:
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_TEST_VALUE;
         snapshot_copy_node = backend_copy_expression_node(&snapshot_node);
-        BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)snapshot_copy_node;
+        BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)snapshot_copy_node;
         backend_copy_header8(node_or_type_view, int_type_header);
         ccm_normalize_and_lower_node(node, 0, 1, 0, context_opcode, context_operand_slot);
         backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node);
@@ -1163,9 +1163,9 @@ refresh_node_snapshot:
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_CONDITION_CODES;
         if ( condition_probe[0] )
-          BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)branch_always_code;
+          BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)branch_always_code;
         else
-          BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)condition_never_code;
+          BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)condition_never_code;
         backend_copy_header8(node_or_type_view, int_type_header);
         backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       }
@@ -1217,7 +1217,7 @@ refresh_node_snapshot:
     backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
     backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
 lower_conditional_node:
-    /* The original three operand slots drive this conditional route. */
+    /* Select a rule for the condition and both result operands. */
     operand_node = (SdsExpression *)snapshot_node.value_or_left;
     second_operand_node = (SdsExpression *)snapshot_node.high_word_or_right;
     third_arm_type_view = (SdsTypeHeader *)snapshot_node.third_or_mode;
@@ -1227,7 +1227,7 @@ lower_conditional_node:
       second_arm_carrier = (SdsDerivationEntry *)-1;
       if ( second_operand_node->opcode == EXPR_CONSTANT && (second_operand_node->flags & 8) == 0 )
         second_arm_carrier = test_condition((ccm1q_expression_view *)second_operand_node, 0);
-      if ( BACKEND_NODE_OPCODE(third_arm_type_view) == 8 && (BACKEND_NODE_FLAGS(third_arm_type_view) & 8) == 0 )
+      if ( BACKEND_NODE_OPCODE(third_arm_type_view) == EXPR_CONSTANT && (BACKEND_NODE_FLAGS(third_arm_type_view) & 8) == 0 )
         third_arm_carrier = (int)test_condition((ccm1q_expression_view *)third_arm_type_view, 0);
       if ( second_arm_carrier == (SdsDerivationEntry *)-1 || third_arm_carrier == -1 )
       {
@@ -1263,7 +1263,7 @@ lower_conditional_node:
             stack_pop_region_end = saved_context.region_end;
             node_or_type_view = &node->type_header;
             node->opcode = EXPR_CONDITION_CODES;
-            BACKEND_LEFT_CARRIER(node_or_type_view) = second_arm_carrier;
+            BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)second_arm_carrier;
             backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
           }
           else
@@ -1284,7 +1284,7 @@ lower_conditional_node:
             stack_pop_region_end = saved_context.region_end;
             node_or_type_view = &node->type_header;
             node->opcode = EXPR_CONDITION_CODES;
-            BACKEND_LEFT_CARRIER(node_or_type_view) = second_arm_carrier;
+            BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)second_arm_carrier;
             backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
           }
         }
@@ -1314,7 +1314,7 @@ lower_conditional_node:
         }
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_CONDITION_CODES;
-        BACKEND_LEFT_CARRIER(node_or_type_view) = second_arm_carrier;
+        BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)second_arm_carrier;
         backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       }
     }

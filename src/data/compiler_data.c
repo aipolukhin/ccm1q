@@ -18,6 +18,7 @@
 #include "options_file.h"
 #include "peephole_state.h"
 #include "switch_strategy.h"
+#include "statement_allocation.h"
 #include "target_profile.h"
 #include "../runtime/linux/crt_data.h"
 #include "../runtime/linux/linux_console_tables.h"
@@ -1145,7 +1146,7 @@ extern SdsInstructionRule *operand_register_rules_2[] __asm__("ccm_link_operand_
 extern SdsInstructionRule *operand_subtract_rules_2[] __asm__("ccm_link_operand_subtract_rules");
 extern SdsInstructionRule *operand_symbol_or_constant_rules_2[] __asm__("ccm_link_operand_symbol_or_constant_rules");
 extern SdsInstructionRule *operand_symbol_or_pc_relative_symbol_rules_2[] __asm__("ccm_link_operand_symbol_or_pc_relative_symbol_rules");
-extern const char operand_template[] __asm__("ccm_link_a00");
+extern const char single_float_immediate_template[] __asm__("ccm_link_single_float_word_template");
 extern const char ref_right_operand_size_template_3[] __asm__("ccm_link_right_operand_size_template_3");
 extern const char ref_right_operand_size_template_4[] __asm__("ccm_link_right_operand_size_template_4");
 extern const char ref_right_operand_size_template_5[] __asm__("ccm_link_right_operand_size_template_5");
@@ -1156,7 +1157,7 @@ extern const char operand_template_16[] __asm__("ccm_link_text_extb_ll");
 extern const char operand_template_17[] __asm__("ccm_link_text_move_bla7");
 extern const char operand_template_18[] __asm__("ccm_link_text_move_lla7_0");
 extern const char operand_template_19[] __asm__("ccm_link_extended_floating_condition_value_form_extension_slot");
-extern const char operand_template_2[] __asm__("ccm_link_a0001");
+extern const char wide_float_immediate_template[] __asm__("ccm_link_wide_float_word_pair_template");
 extern const char operand_template_20[] __asm__("ccm_link_text_move_ll2_a7_move_l");
 extern const char operand_template_21[] __asm__("ccm_link_left_operand_suffix_template");
 extern const char operand_template_22[] __asm__("ccm_link_text_move_llx4_a7_move_0");
@@ -1772,7 +1773,7 @@ extern const char mcf5204_text[] __asm__("ccm_link_text_mcf5204");
 extern const char mcf5206_text[] __asm__("ccm_link_text_mcf5206");
 extern const char mcf5206_e_text[] __asm__("ccm_link_text_mcf5206_e");
 extern const char mcf5307_text[] __asm__("ccm_link_text_mcf5307");
-extern const unsigned char ref_a20[] __asm__("ccm_link_a20");
+extern const unsigned char ref_assembler_column_width_text[] __asm__("ccm_link_assembler_column_width_text");
 extern const char size_set_unspecified[] __asm__("ccm_link_unspecified_rule_size_set");
 extern const char size_set_byte[] __asm__("ccm_link_rule_size_sets");
 extern const char size_set_byte_aligned_word[] __asm__("ccm_link_byte_rule_size_set_slot");
@@ -1947,7 +1948,7 @@ static char text_lr_autop4[12] CCM1Q_DATA_AT(text_lr_autop4) = "LR_AUTOP4";
 static char text_data_0x_02_2x[12] CCM1Q_DATA_AT(text_data_0x_02_2x) = "0x%02.2x";
 static char text_uses_ld_ld_savings_ld_l[96] CCM1Q_DATA_AT(text_uses_ld_ld_savings_ld_l) = "\n\tuses = %ld,%ld, savings = %ld,%ld, rank=%ld, score = %ld, type = %s, length = %ld, flags = ";
 CCM1Q_ZERO_SPAN(4);
-static char a0[4] CCM1Q_DATA_AT(a0) = "0";
+static char decimal_zero_text[4] CCM1Q_DATA_AT(decimal_zero_text) = "0";
 static char text_lf_alloc[12] CCM1Q_DATA_AT(text_lf_alloc) = "LF_ALLOC";
 static char text_lf_moved[12] CCM1Q_DATA_AT(text_lf_moved) = "LF_MOVED";
 static char text_lf_ordered[12] CCM1Q_DATA_AT(text_lf_ordered) = "LF_ORDERED";
@@ -1993,9 +1994,9 @@ static char text_genasm_bad_symbol[20] CCM1Q_DATA_AT(text_genasm_bad_symbol) = "
 static char text_genasm_bad_type[20] CCM1Q_DATA_AT(text_genasm_bad_type) = "genasm - bad type";
 static char asm_marker_line_end[4] CCM1Q_DATA_AT(asm_marker_line_end) = "=\n";
 static char asm_raw_marker_line_end[4] CCM1Q_DATA_AT(asm_raw_marker_line_end) = "=\n";
-static char text_get_ian_asn[12] CCM1Q_DATA_AT(text_get_ian_asn) = "get_ian_asn";
-static char text_get_ian_asn_2[12] CCM1Q_DATA_AT(text_get_ian_asn_2) = "get_ian_asn";
-static char text_set_ian_asn[12] CCM1Q_DATA_AT(text_set_ian_asn) = "set_ian_asn";
+static char read_statement_allocation_text[12] CCM1Q_DATA_AT(read_statement_allocation_text) = "get_ian_asn";
+static char read_unmasked_statement_allocation_text[12] CCM1Q_DATA_AT(read_unmasked_statement_allocation_text) = "get_ian_asn";
+static char update_statement_allocation_text[12] CCM1Q_DATA_AT(update_statement_allocation_text) = "set_ian_asn";
 static char text_avail_asn_no_ran[20] CCM1Q_DATA_AT(text_avail_asn_no_ran) = "avail_asn - no ran";
 static char text_avail_asn[16] CCM1Q_DATA_AT(text_avail_asn) = "avail_asn";
 static char maybe_uninitialized_warning[40] CCM1Q_DATA_AT(maybe_uninitialized_warning) = "\024" "'%s' may be used before initialized";
@@ -3053,7 +3054,7 @@ static char fold_constant_result_trace_end[4] CCM1Q_DATA_AT(fold_constant_result
 static char text_rejecting_fold_exp_due_to_no_lv_i[52] CCM1Q_DATA_AT(text_rejecting_fold_exp_due_to_no_lv_i) = "Rejecting fold_exp due to no LV information. ian = ";
 static char str_fold_use_newline[4] CCM1Q_DATA_AT(str_fold_use_newline) = "\n";
 static char text_rejecting_fold_exp_due_to_variab[52] CCM1Q_DATA_AT(text_rejecting_fold_exp_due_to_variab) = "Rejecting fold_exp due to variable not being alive\n";
-static char text_mismatch_at_var_index_d_v1_d_v[44] CCM1Q_DATA_AT(text_mismatch_at_var_index_d_v1_d_v) = "\tmismatch at var_index %d:  v1=%d  v2=%d\n";
+static char definition_bits_mismatch_text[44] CCM1Q_DATA_AT(definition_bits_mismatch_text) = "\tmismatch at var_index %d:  v1=%d  v2=%d\n";
 static char text_fold_exp[12] CCM1Q_DATA_AT(text_fold_exp) = "fold_exp";
 static char text_fold_exp_action[20] CCM1Q_DATA_AT(text_fold_exp_action) = "Fold exp: action:";
 static char fold_exp_trace_separator[4] CCM1Q_DATA_AT(fold_exp_trace_separator) = ", ";
@@ -4058,9 +4059,9 @@ static SdsInstructionRule constant_supplementary_forms_7[] CCM1Q_DATA_AT(constan
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONSTANT, 28, 0,
          0, 0, empty_template_3),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONSTANT, 28, 0,
-         0, 0, operand_template),
+         0, 0, single_float_immediate_template),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONSTANT, 29, 0,
-         0, 0, operand_template_2),
+         0, 0, wide_float_immediate_template),
 };
 static SdsInstructionRule constant_or_symbol_integers_and_pointers_forms[] CCM1Q_DATA_AT(constant_or_symbol_integers_and_pointers_forms) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONSTANT, 31, 0,
@@ -5521,8 +5522,8 @@ static SdsInstructionRule **four_preferred_register_temporary_slots[] CCM1Q_DATA
     (SdsInstructionRule **)preferred_register_scratch_choices_data, (SdsInstructionRule **)preferred_register_scratch_choices_data,
     0,
 };
-static char a00[8] CCM1Q_DATA_AT(a00) = "{$0:0}";
-static char a0001[16] CCM1Q_DATA_AT(a0001) = "{$0:0}{$0:1}";
+static char single_float_word_template[8] CCM1Q_DATA_AT(single_float_word_template) = "{$0:0}";
+static char wide_float_word_pair_template[16] CCM1Q_DATA_AT(wide_float_word_pair_template) = "{$0:0}{$0:1}";
 static char lowest_set_bit_templates[][4] CCM1Q_DATA_AT(lowest_set_bit_templates) = {
     "$%", "$%", "$%",
     "$%", "$%", "$%",
@@ -6021,7 +6022,7 @@ static const char * branch_condition_names[23] CCM1Q_DATA_AT(branch_condition_na
     ref_text_nle,
 };
 CCM1Q_ZERO_SPAN(4);
-static const void * assembler_field_width_spelling CCM1Q_DATA_AT(assembler_field_width_spelling) = ref_a20;
+static const void * assembler_field_width_spelling CCM1Q_DATA_AT(assembler_field_width_spelling) = ref_assembler_column_width_text;
 static uint8_t float_rules_flag CCM1Q_DATA_AT(float_rules_flag) = 0;
 CCM1Q_ZERO_SPAN(3);
 static char register_placeholder_text[TARGET_REGISTER_COUNT][4] CCM1Q_DATA_AT(register_placeholder_text) = {
@@ -6240,7 +6241,7 @@ static char text_lt_0[4] CCM1Q_DATA_AT(text_lt_0) = "LT";
 static char text_nlt[4] CCM1Q_DATA_AT(text_nlt) = "NLT";
 static char text_le_0[4] CCM1Q_DATA_AT(text_le_0) = "LE";
 static char text_nle[4] CCM1Q_DATA_AT(text_nle) = "NLE";
-static char a20[4] CCM1Q_DATA_AT(a20) = "20";
+static char assembler_column_width_text[4] CCM1Q_DATA_AT(assembler_column_width_text) = "20";
 static char text_trgt_init[12] CCM1Q_DATA_AT(text_trgt_init) = "trgt_init";
 static char text_trgt_init_2[12] CCM1Q_DATA_AT(text_trgt_init_2) = "trgt_init";
 static char text_align[12] CCM1Q_DATA_AT(text_align) = "\t.ALIGN\t";
@@ -6319,7 +6320,7 @@ static char text_rpl_succ[12] CCM1Q_DATA_AT(text_rpl_succ) = "rpl_succ";
 static char text_rpl_succ2[12] CCM1Q_DATA_AT(text_rpl_succ2) = "rpl_succ2";
 static char text_rpl_succ3[12] CCM1Q_DATA_AT(text_rpl_succ3) = "rpl_succ3";
 static char text_rpl_succ4[16] CCM1Q_DATA_AT(text_rpl_succ4) = "rpl_succ4";
-static char a8[2] CCM1Q_DATA_AT(a8) = "8";
+static char decimal_eight_text[2] CCM1Q_DATA_AT(decimal_eight_text) = "8";
 static uint8_t scanner_stream_prefix[110] CCM1Q_DATA_AT(scanner_stream_prefix) = { [0] = 1, [14] = 32, [54] = 65 };
 static uint32_t newline_seen CCM1Q_DATA_AT(newline_seen) = 1;
 static uint32_t token_pushed_back CCM1Q_DATA_AT(token_pushed_back) = 0;
@@ -10769,7 +10770,8 @@ static uint32_t alias_definition_index_limit_storage CCM1Q_DATA_AT(alias_definit
 static int32_t block_ordinal_count CCM1Q_DATA_AT(block_ordinal_count) = 0;
 static uint32_t owner_ordinal_count CCM1Q_DATA_AT(owner_ordinal_count) = 0;
 static uint32_t definition_set_bits CCM1Q_DATA_AT(definition_set_bits) = 0;
-static uint32_t ccm1q_index_chunks CCM1Q_DATA_AT(ccm1q_index_chunks) = 0;
+static SdsStatementAllocationChunk *statement_allocation_chunk_storage
+    CCM1Q_DATA_AT(statement_allocation_chunk_storage) = 0;
 static uint32_t current_block CCM1Q_DATA_AT(current_block) = 0;
 static uint32_t unit_block CCM1Q_DATA_AT(unit_block) = 0;
 static uint32_t function_call_count CCM1Q_DATA_AT(function_call_count) = 0;

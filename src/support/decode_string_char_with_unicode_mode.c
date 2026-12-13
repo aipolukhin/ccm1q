@@ -1,5 +1,4 @@
-/* Set the Unicode-escape mode for this decode and clear it
- * afterward, as the original does. */
+/* Enable Unicode escapes for this decode and reset the mode afterward. */
 #include "compiler_abi.h"
 
 extern int decode_unicode_escape_mode;

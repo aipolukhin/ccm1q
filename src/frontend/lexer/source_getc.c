@@ -11,7 +11,7 @@ int lib_ungetc(int Character, FILE *Stream);
 int ccm_pragma_warning(char *Source);
 extern char ccm1q_ref_text_missing_newline[];
 int src_push(int);
-int source_getc()
+int source_getc(void)
 {
   int character;
   int following;

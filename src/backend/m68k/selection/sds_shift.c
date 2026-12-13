@@ -1,4 +1,4 @@
-/* Right-shift two words and return the original low bit. */
+/* Shift a pair of words right and return the shifted-out bit. */
 #include "compiler_abi.h"
 
 int sds_shift(unsigned int *high_part, int *low_part, int shift_count, int fill)

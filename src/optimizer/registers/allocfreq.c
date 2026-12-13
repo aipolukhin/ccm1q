@@ -2,7 +2,7 @@
 #include "options_file.h"
 
 extern SdsSourceBinding *ccm1q_cost_head;
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 int ccm_template_error(char *Source);
 extern char str_allocfreq_null_sn[];

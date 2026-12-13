@@ -1,9 +1,5 @@
 /* Match an operand against an ordered rule list and keep the selected rule's packed
  * score. */
-/* Match the operand against the instruction rules.
- * Rule order, short-circuit order, signed opcode reads, packed low/high scores,
- * unknown snapshot words and recursive operand swapping are preserved.
- */
 #include "ccm_matcher_views.h"
 #include "instruction_rules.h"
 
@@ -60,10 +56,10 @@ int backend_match_operand_rule_list(
   unsigned int excluded_register_mask;
   unsigned int candidate_register_mask;
   int left_operand_mask;
-  backend_match_state32 best_match;
+  BackendMatchState best_match;
   int right_operand_mask;
   int operands_swapped;
-  backend_match_state32 saved_match;
+  BackendMatchState saved_match;
   unsigned int consider_auxiliary_operand;
   int candidate_high_score;
   SdsInstructionRule **next_rule;
@@ -72,13 +68,12 @@ int backend_match_operand_rule_list(
   char *right_buffer;
   SdsTypeHeader left_type;
   SdsExpression *swapped_node;
-  SdsDerivationEntry *register_carrier;
+  unsigned int rule_register;
   SdsInstructionRule *record;
   int candidate_opcode;
-  SdsDerivationEntry *left_carrier;
   int operand_type_mask;
   int candidate_score;
-  backend_node_snapshot48 node_snapshot;
+  SdsExpression node_snapshot;
 
   matched_result = 1;
   excluded_register_mask = backend_context_register_mask | operand_mask & ~backend_blocked_register_mask;
@@ -88,8 +83,8 @@ int backend_match_operand_rule_list(
     backend_auxiliary_node_bits = 0;
     flags &= ~2u;
   }
-  ccm_copy_bytes_forward(node_snapshot.headers, node, sizeof(node_snapshot.headers));
-  /* Original clears only the three candidate words, not the full snapshot. */
+  ccm_copy_bytes_forward(&node_snapshot, node, sizeof(node_snapshot));
+  /* Reset the candidate words before retrying the match. */
   memset(&best_match.matched_node_address, 0, 12);
   best_match.operand_register_mask = 0;
   if ( !records )
@@ -101,10 +96,10 @@ publish_unmatched_candidate:
     backend_pending_score_bits = best_match.packed_score;
     return 0;
   }
-  operand_type_class = backend_type_class(node_snapshot.headers);
+  operand_type_class = backend_type_class(&node_snapshot.type_header);
   operand_type_mask = 1 << operand_type_class;
   if ( operand_type_class == 19 )
-    type_selector = backend_query_type_selector(node_snapshot.headers);
+    type_selector = backend_query_type_selector(&node_snapshot.type_header);
   else
     type_selector = 0;
   next_rule = records;
@@ -122,26 +117,25 @@ try_next_rule:
             record = *next_rule++;
             if ( !record )
               goto publish_unmatched_candidate;
-            candidate_opcode = BACKEND_NODE_OPCODE_SIGNED(node_snapshot.headers);
+            candidate_opcode = (signed char)node_snapshot.opcode;
           }
           while ( (record->type_class_mask & operand_type_mask) == 0 || type_selector && !lib_strchr(type_selector_sets[record->size_set], type_selector) );
           if ( consider_auxiliary_operand || record->node_opcode != EXPR_REGISTER )
             break;
-          register_carrier = (SdsDerivationEntry *)record->opcode_dependent_aux;
-          candidate_register_mask = backend_register_masks[(unsigned int)register_carrier];
-          left_carrier = BACKEND_LEFT_CARRIER(node_snapshot.headers);
+          rule_register = record->opcode_dependent_aux;
+          candidate_register_mask = backend_register_masks[rule_register];
           if ( (candidate_register_mask & excluded_register_mask) == 0
             && ((backend_blocked_register_mask & candidate_register_mask) == 0
-             || candidate_opcode == EXPR_REGISTER && left_carrier == register_carrier) )
+             || candidate_opcode == EXPR_REGISTER && node_snapshot.value_or_left == rule_register) )
           {
-            if ( candidate_opcode == EXPR_REGISTER && left_carrier == register_carrier )
+            if ( candidate_opcode == EXPR_REGISTER && node_snapshot.value_or_left == rule_register )
               goto match_leaf_or_children;
-            candidate_score = candidate_opcode == EXPR_REGISTER && left_carrier == (SdsDerivationEntry *)-1;
-            if ( (SdsDerivationEntry *)wanted_register == register_carrier )
+            candidate_score = candidate_opcode == EXPR_REGISTER && node_snapshot.value_or_left == (unsigned int)-1;
+            if ( (unsigned int)wanted_register == rule_register )
               ++candidate_score;
             if ( !best_match.matched_node_address
-              || (new_register_available = (backend_register_masks[(unsigned int)register_carrier] & ccm_busy_register_mask) == 0,
-                  old_register_available = (backend_register_masks[*(unsigned char *)(best_match.matched_rule_address + 6)] & ccm_busy_register_mask) == 0,
+              || (new_register_available = (backend_register_masks[rule_register] & ccm_busy_register_mask) == 0,
+                  old_register_available = (backend_register_masks[((const SdsInstructionRule *)best_match.matched_rule_address)->opcode_dependent_aux] & ccm_busy_register_mask) == 0,
                   new_register_available > old_register_available)
               || new_register_available == old_register_available && CCM1Q_LOW_I16(best_match.packed_score) < candidate_score )
             {
@@ -177,7 +171,7 @@ try_next_rule:
           || (operand_measure = ccm_count_tree_nodes(node), operand_measure >= record->opcode_dependent_aux) )
         {
           if ( candidate_opcode != EXPR_COMPARE && candidate_opcode != EXPR_COMPARE_REGISTER
-            || ((int)BACKEND_THIRD_CARRIER(node_snapshot.headers) & 1) != 0
+            || ((int)node_snapshot.flags_or_third & 1) != 0
             || record->opcode_dependent_aux != 1 )
           {
             break;
@@ -191,29 +185,29 @@ match_leaf_or_children:
     switch ( candidate_opcode )
     {
       case EXPR_CONSTANT:
-        if ( !ccm_header_is_integer(node_snapshot.headers) && !header_is_pointer(node_snapshot.headers) )
+        if ( !ccm_header_is_integer(&node_snapshot.type_header) && !header_is_pointer(&node_snapshot.type_header) )
           goto test_floating_constant_constraint;
-        if ( (node_snapshot.headers[1].kind_qualifiers & 8) != 0 )
+        if ( (node_snapshot.flags & 8) != 0 )
         {
           if ( !ccm_frame_offset_fit_allowed(record->opcode_dependent_aux) )
             goto try_next_rule;
         }
         else if ( !chkcon(
-                     (int)BACKEND_LEFT_CARRIER(node_snapshot.headers),
+                     (int)node_snapshot.value_or_left,
                      record->opcode_dependent_aux,
-                     node_snapshot.headers) )
+                     &node_snapshot.type_header) )
         {
           goto try_next_rule;
         }
 test_floating_constant_constraint:
-        if ( !ccm_header_is_floating(node_snapshot.headers)
-          || chkfcon(&BACKEND_LEFT_CARRIER(node_snapshot.headers), record->opcode_dependent_aux) )
+        if ( !ccm_header_is_floating(&node_snapshot.type_header.kind_qualifiers)
+          || chkfcon(&node_snapshot.value_or_left, record->opcode_dependent_aux) )
         {
 expand_operand_template:
           backend_expand_rule_template(record, node, 0, 0, 0);
           backend_operand_text = &ccm_output_storage;
           backend_operand_mask = 0;
-          *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.headers[0];
+          *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.type_header;
           return matched_result;
         }
         break;
@@ -223,7 +217,7 @@ expand_operand_template:
         backend_operand_mask = candidate_register_mask;
         backend_expand_rule_template(record, node, 0, 0, 0);
         backend_operand_text = &ccm_output_storage;
-        *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.headers[0];
+        *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.type_header;
         return matched_result;
       case EXPR_SYMBOL:
       case EXPR_PC_RELATIVE_SYMBOL:
@@ -232,7 +226,7 @@ expand_operand_template:
         backend_operand_mask = 0;
         ccm_output_storage = 0;
         backend_operand_text = &ccm_output_storage;
-        *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.headers[0];
+        *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.type_header;
         return matched_result;
       default:
         ccm1q_table_failure(str_modes, candidate_opcode);
@@ -240,8 +234,8 @@ expand_operand_template:
     }
   }
 match_child_lists:
-  /* Try children in original order, then only the enumerated commutative
-   * opcodes may retry with swapped carriers. Nested calls share state. */
+  /* Match children before trying swapped operands for commutative operators.
+   Nested matches share the operand state. */
   for ( operands_swapped = 0; ; operands_swapped = 1 )
   {
     if ( candidate_opcode == SDS_RULE_DELEGATE )
@@ -249,7 +243,7 @@ match_child_lists:
     else
       left_matched = backend_match_operand_rule_list(
              record->left_rule_list,
-             (SdsExpression *)BACKEND_LEFT_CARRIER(node_snapshot.headers),
+             (SdsExpression *)node_snapshot.value_or_left,
              operand_mask,
              -1,
              flags);
@@ -257,7 +251,7 @@ match_child_lists:
     {
       if ( candidate_opcode != EXPR_DECREMENT_IN_PLACE && candidate_opcode != EXPR_INCREMENT_IN_PLACE && backend_pending_node_bits )
       {
-        candidate_high_score = (SdsDerivationEntry *)backend_pending_node_bits == BACKEND_LEFT_CARRIER(node_snapshot.headers)
+        candidate_high_score = (unsigned int)backend_pending_node_bits == node_snapshot.value_or_left
            && (backend_opcode_class_flags[candidate_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0
             ? 1
             : CCM1Q_HIGH_I16(backend_pending_score_bits);
@@ -274,7 +268,7 @@ match_child_lists:
           {
             if ( backend_match_operand_rule_list(
                    record->right_rule_list,
-                   (SdsExpression *)(ccm1q_u32)BACKEND_RIGHT_WORD(node_snapshot.headers),
+                   (SdsExpression *)(ccm1q_u32)node_snapshot.high_word_or_right,
                    operand_mask | best_match.operand_register_mask,
                    -1,
                    flags) )
@@ -307,7 +301,7 @@ match_child_lists:
       break;
     if ( backend_match_operand_rule_list(
            record->right_rule_list,
-           (SdsExpression *)(ccm1q_u32)BACKEND_RIGHT_WORD(node_snapshot.headers),
+           (SdsExpression *)(ccm1q_u32)node_snapshot.high_word_or_right,
            operand_mask | backend_operand_mask,
            -1,
            flags) )
@@ -344,10 +338,10 @@ retry_swapped_operands:
       || candidate_opcode == EXPR_BITWISE_XOR )
     {
       swapped_node = node;
-      node->value_or_left = BACKEND_RIGHT_WORD(node_snapshot.headers);
-      swapped_node->high_word_or_right = (unsigned int)BACKEND_LEFT_CARRIER(node_snapshot.headers);
-      BACKEND_LEFT_CARRIER(node_snapshot.headers) = (SdsDerivationEntry *)swapped_node->value_or_left;
-      BACKEND_RIGHT_WORD(node_snapshot.headers) = swapped_node->high_word_or_right;
+      node->value_or_left = node_snapshot.high_word_or_right;
+      swapped_node->high_word_or_right = node_snapshot.value_or_left;
+      node_snapshot.value_or_left = swapped_node->value_or_left;
+      node_snapshot.high_word_or_right = swapped_node->high_word_or_right;
       if ( !operands_swapped )
         continue;
     }
@@ -362,17 +356,17 @@ publish_matched_operands:
   backend_expand_rule_template(record, node, 0, left_buffer, right_buffer);
   backend_operand_text = &ccm_output_storage;
   backend_operand_mask = right_operand_mask | left_operand_mask;
-  *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.headers[0];
+  *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.type_header;
   backend_release_operand_text((int)left_buffer);
   if ( right_buffer )
     backend_release_operand_text((int)right_buffer);
   if ( operands_swapped )
   {
     swapped_node = node;
-    node->value_or_left = BACKEND_RIGHT_WORD(node_snapshot.headers);
-    swapped_node->high_word_or_right = (unsigned int)BACKEND_LEFT_CARRIER(node_snapshot.headers);
-    BACKEND_LEFT_CARRIER(node_snapshot.headers) = (SdsDerivationEntry *)swapped_node->value_or_left;
-    BACKEND_RIGHT_WORD(node_snapshot.headers) = swapped_node->high_word_or_right;
+    node->value_or_left = node_snapshot.high_word_or_right;
+    swapped_node->high_word_or_right = node_snapshot.value_or_left;
+    node_snapshot.value_or_left = swapped_node->value_or_left;
+    node_snapshot.high_word_or_right = swapped_node->high_word_or_right;
   }
   return matched_result;
 }

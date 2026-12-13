@@ -41,7 +41,7 @@ SdsExpression *cxx_member_address(SdsExpression *expression)
     unsigned char *temporary_copy = (unsigned char *)copy_expression_tree((unsigned int *)temporary);
     SdsExpression *assignment = make_assignment(EXPR_ASSIGN, temporary_copy, address_copy);
     SdsExpression *sequence = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)temporary);
-    /* Preserve the original node address for expressions that share it. */
+    /* Keep the shared node address when replacing its contents. */
     copy_words48((unsigned int *)address, (const unsigned int *)sequence);
     address = (SdsExpression *)copy_expression_tree((unsigned int *)temporary);
   }

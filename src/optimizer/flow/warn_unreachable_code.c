@@ -10,8 +10,8 @@ int warning_enabled(int, char *, ...);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_from_lines_to[];
 extern int unreachable_first_line;
-int pop_diagnostic_position();
-void warn_unreachable_code()
+int pop_diagnostic_position(void);
+void warn_unreachable_code(void)
 {
   char Buffer[36];
 

@@ -1,4 +1,4 @@
-/* Rebinds symbol leaves or substitutes a fresh argument tree for reads of an inline formal, preserving the original type and expression flags. */
+/* Replace inline formal reads with rebound symbols or copies of the arguments. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 

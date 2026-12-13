@@ -3,7 +3,7 @@
 
 unsigned int *allocate_mode_stack_cell(unsigned int *);
 extern int mode_stack_top;
-int init_mode_stack()
+int init_mode_stack(void)
 {
   int frame_address;
 

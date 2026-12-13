@@ -3,7 +3,7 @@
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
 
-short push_numbered_scope();
+short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 int *allocate_derivation_table(int *, short);
 extern int ccm1q_ref_derivation_table_out;

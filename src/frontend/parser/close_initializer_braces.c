@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 
-int unget_token();
-int next_token();
+int unget_token(void);
+int next_token(void);
 int ccm_raw_template_message(char *Source);
 extern char str_too_many_initializers[];
 void close_initializer_braces(int open_brace)

@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 
 int select_section(int);
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 int put_internal_label(unsigned int);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *align_directive_text;

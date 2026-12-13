@@ -19,7 +19,7 @@ extern char str_fold_use_newline[];
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_and(unsigned int *, int *);
 extern char str_rejecting_fold_exp_due_to_variab[];
-extern char str_mismatch_at_var_index_v1_v[];
+extern char definition_bits_mismatch_message[];
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
 int chkalias(int, int);
 int free_bitmap(SdsBitmapChunk *bitmap);
@@ -158,7 +158,7 @@ int find_fold_use(unsigned int *definition_item, int *definition_use, SdsSourceR
             needed_bit = bv_test(live_needed, var_index);
             kept_bit = bv_test(live_kept, var_index);
             if ( kept_bit != needed_bit )
-              lib_printf(str_mismatch_at_var_index_v1_v, var_index, needed_bit, kept_bit);
+              lib_printf(definition_bits_mismatch_message, var_index, needed_bit, kept_bit);
           }
           return 0;
         }

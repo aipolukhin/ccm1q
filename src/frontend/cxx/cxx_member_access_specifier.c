@@ -2,9 +2,9 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 
-int peek_token();
-int next_token();
-int unget_token();
+int peek_token(void);
+int next_token(void);
+int unget_token(void);
 char ccm_raw_template_message(char *Source);
 extern char str_missing_colon_after_access_spec[];
 int cxx_member_access_specifier(int *current_access)

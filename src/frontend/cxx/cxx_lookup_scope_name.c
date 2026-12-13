@@ -3,8 +3,8 @@
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
 
-int peek_token();
-int next_token();
+int peek_token(void);
+int next_token(void);
 int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
 char cxx_report_ambiguous_lookup(int, int, int);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *source, int);
@@ -19,8 +19,8 @@ void *cxx_push_class_scope(void *, SdsSymbol *);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 char ccm_raw_template_message(char *Source);
 extern char str_maximum_number_of_class_qualifie[];
-char *copy_token_name();
-int unget_token();
+char *copy_token_name(void);
+int unget_token(void);
 int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
 
 int cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_out, int lookup_flags, int *unqualified_token_out);

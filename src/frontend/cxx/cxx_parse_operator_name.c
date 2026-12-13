@@ -2,8 +2,8 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 
-int next_token();
-int unget_token();
+int next_token(void);
+int unget_token(void);
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
 char ccm_raw_template_message(char *Source);
 extern char str_storage_class_invalid_in_type_na[];

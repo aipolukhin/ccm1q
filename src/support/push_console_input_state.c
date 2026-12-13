@@ -1,5 +1,4 @@
-/* Save input behavior and optionally install the console break
- * hook. Both callers discard the return register. */
+/* Save the console input mode and optionally install the break hook. */
 #include "compiler_abi.h"
 
 typedef void (*ConsoleBreakHook)(int);

@@ -18,7 +18,7 @@ extern char str_into[];
 extern char fold_constant_operand_trace_end[];
 int push_diagnostic_position(int);
 int eval_en(int);
-int pop_diagnostic_position();
+int pop_diagnostic_position(void);
 int refind_item_objects(void *, SdsExpression *);
 void lv_repair_action(int);
 int header_is_pointer(SdsTypeHeader *type_header);

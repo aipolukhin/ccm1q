@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
 int *allocate_natural_loop(int *);
 extern int ccm1q_ref_member_worklist_storage;
 int add_member_listed(int, int, int);
 int dissolve_loop(int, int);
 int has_unmarked_member(int);
-int same_word_0c(int, int);
+int loops_share_entry(const SdsLoopRecord *, const SdsLoopRecord *);
 int all_members_listed(int, int);
 extern int last_natural_loop;
 extern int ccm1q_ref_loop_roots;
@@ -50,7 +51,7 @@ unsigned int *add_natural_loop(int header_block, int back_block)
         add_member_listed((int)new_loop, (int)pred_chunk_view[pred_index + 2], 0);
     }
   }
-  for ( header_loop = *(unsigned int **)(header_block + 136); header_loop && same_word_0c((int)header_loop, (int)new_loop) && !all_members_listed((int)header_loop, (int)new_loop); header_loop = next_loop )
+  for ( header_loop = *(unsigned int **)(header_block + 136); header_loop && loops_share_entry((const SdsLoopRecord *)header_loop, (const SdsLoopRecord *)new_loop) && !all_members_listed((int)header_loop, (int)new_loop); header_loop = next_loop )
   {
     next_loop = (unsigned int *)*header_loop;
     if ( has_unmarked_member((int)header_loop) )
@@ -84,7 +85,7 @@ unsigned int *add_natural_loop(int header_block, int back_block)
     same_header_loop = (unsigned int *)ccm1q_ref_loop_roots;
   }
   previous_sibling = 0;
-  while ( same_header_loop && (new_loop == same_header_loop || !same_word_0c((int)new_loop, (int)same_header_loop)) )
+  while ( same_header_loop && (new_loop == same_header_loop || !loops_share_entry((const SdsLoopRecord *)new_loop, (const SdsLoopRecord *)same_header_loop)) )
   {
     previous_sibling = same_header_loop;
     same_header_loop = (unsigned int *)same_header_loop[1];

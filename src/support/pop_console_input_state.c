@@ -1,5 +1,4 @@
-/* Restore the saved read mode and interrupt hook.
- * Both callers discard EAX. Slots above the third reuse the final slot. */
+/* Restore a saved read mode and interrupt hook. Higher slots share the final entry. */
 #include "compiler_abi.h"
 
 typedef void (*ConsoleBreakHook)(int);

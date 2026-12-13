@@ -1,4 +1,4 @@
-/* Removes the final pending member name when it has the same spelling as the current identifier. Its only caller overwrites EAX. */
+/* Pop the pending member name when it matches the current identifier. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 

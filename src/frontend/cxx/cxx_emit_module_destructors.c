@@ -2,13 +2,13 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 
-SdsAction *add_scope_begin();
+SdsAction *add_scope_begin(void);
 extern SdsNameListBlock *cxx_static_destructor_list;
 void cxx_rebind_initializer_symbols(SdsExpression *);
 extern int function_call_count;
 int cxx_tree_has_function_call(SdsExpression *);
 SdsAction *add_statement_expression(int);
-SdsAction *add_scope_end();
+SdsAction *add_scope_end(void);
 int cxx_emit_module_destructors(int mode)
 {
   (void)mode;

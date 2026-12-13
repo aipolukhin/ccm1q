@@ -1,4 +1,4 @@
-/* Appends a component to the active identifier while reporting truncation at 255 characters. Only the low byte of EAX is typed as a result. */
+/* Append an identifier component and report truncation at 255 characters. */
 #include "compiler_abi.h"
 
 size_t lib_strlen(const char *Str);

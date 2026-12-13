@@ -6,7 +6,7 @@ extern char labels_used;
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char source_file_name[1032];
 extern char str_system[];
-void close_unit_symbol()
+void close_unit_symbol(void)
 {
   int *unit;
   int next_symbol;

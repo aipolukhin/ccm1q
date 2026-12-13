@@ -2,7 +2,7 @@
 #include "cxx_parse_state.h"
 #include "scanner_tokens.h"
 
-short expect_pragma_open();
+short expect_pragma_open(void);
 short ccm_scan_token(unsigned int *, int);
 unsigned int push_back_token(unsigned int *);
 int set_asm_symbol_delimiters(char *Str);
@@ -10,8 +10,8 @@ extern char empty_pragma_text[4];
 int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
 int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_argument[];
-short expect_pragma_close();
-short parse_pragma_asm_symbols()
+short expect_pragma_close(void);
+short parse_pragma_asm_symbols(void)
 {
   short token_code;
   short status;

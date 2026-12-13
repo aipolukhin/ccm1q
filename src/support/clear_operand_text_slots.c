@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 
 extern unsigned char operand_text_slots[10 * 50];
-unsigned char *clear_operand_text_slots()
+unsigned char *clear_operand_text_slots(void)
 {
   unsigned char *last_slot;
   int slot_index;

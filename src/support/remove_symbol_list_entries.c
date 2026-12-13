@@ -10,7 +10,7 @@ unsigned int remove_symbol_list_entries(int remaining, SdsNameListBlock **head)
         block = block->next;
 
     if (!remaining) {
-        /* EAX carries the first nonzero count or the final empty block. */
+        /* Return the first nonempty block count, or zero when the list is empty. */
         return block->count ? (unsigned int)block->count : (unsigned int)block;
     }
 

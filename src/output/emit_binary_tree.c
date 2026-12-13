@@ -16,7 +16,7 @@ extern unsigned int int_type_header[2];
 int emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 int backend_type_class(SdsTypeHeader *type_header);
 int backend_lower_condition_selector(int condition_code, signed char type_class, int *auxiliary_output);
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 extern char str_0x_0x[];
 int put_internal_label_line(unsigned int);
 extern char str_cases_0x_to_0x[];

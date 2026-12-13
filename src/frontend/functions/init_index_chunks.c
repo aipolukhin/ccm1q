@@ -1,42 +1,25 @@
 #include "compiler_abi.h"
+#include "statement_allocation.h"
 
-unsigned int allocate_definition_index_chunk(int);
-extern int ccm1q_index_chunks;
 int init_index_chunks(unsigned int entry_count, int flags_word, int minimum_word)
 {
-  int result;
-  unsigned int *entry_words;
-  unsigned short entry_at;
-  int chunk;
-
-  allocate_definition_index_chunk(&ccm1q_index_chunks);
-  result = ccm1q_index_chunks;
-  chunk = ccm1q_index_chunks;
-  while ( entry_count )
-  {
-    if ( entry_count > 0x70 )
-      *(unsigned short *)(chunk + 4) = 112;
-    else
-      *(unsigned short *)(chunk + 4) = entry_count;
-    for ( entry_at = 0; *(unsigned short *)(chunk + 4) > (int)entry_at; ++entry_at )
-    {
-      entry_words = (unsigned int *)(chunk + 8 * entry_at + 120);
-      *entry_words = minimum_word;
-      entry_words[1] = flags_word;
-      *(unsigned char *)(entry_at + chunk + 6) = 0;
+  allocate_statement_allocation_chunk(&statement_allocation_chunks);
+  SdsStatementAllocationChunk *chunk = statement_allocation_chunks;
+  while (entry_count) {
+    chunk->count = entry_count > STATEMENT_ALLOCATIONS_PER_CHUNK
+        ? STATEMENT_ALLOCATIONS_PER_CHUNK : entry_count;
+    for (unsigned int entry = 0; entry < chunk->count; ++entry) {
+      chunk->entries[entry].frame_offset = minimum_word;
+      chunk->entries[entry].registers = flags_word;
+      chunk->lifetime_marks[entry] = 0;
     }
-    entry_count -= *(unsigned short *)(chunk + 4);
-    if ( entry_count )
-    {
-      allocate_definition_index_chunk(chunk);
-      result = *(unsigned int *)chunk;
-      chunk = *(unsigned int *)chunk;
-    }
-    else
-    {
-      result = chunk;
-      *(unsigned int *)chunk = 0;
+    entry_count -= chunk->count;
+    if (entry_count) {
+      allocate_statement_allocation_chunk(&chunk->next);
+      chunk = chunk->next;
+    } else {
+      chunk->next = NULL;
     }
   }
-  return result;
+  return (int)chunk;
 }

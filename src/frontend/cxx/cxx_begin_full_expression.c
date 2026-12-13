@@ -1,4 +1,4 @@
-/* Resets the temporary destructor list, nested-expression depth and pending-temporary count. Returns zero in EAX. */
+/* Reset the temporary destructor list, nesting depth, and pending temporaries. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 

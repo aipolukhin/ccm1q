@@ -1,4 +1,4 @@
-/* Replaces matching symbol leaves using the opcode shape table to visit children. Only the mutation is observable through the original return chain. */
+/* Replace matching parameter symbols in an inline expression tree. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 

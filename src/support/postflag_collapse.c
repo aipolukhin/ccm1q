@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "statement_allocation.h"
 #include "options_file.h"
 #include "address_increments.h"
 #include "compiler_operators.h"
@@ -6,7 +7,6 @@
 SdsPendingAddressIncrement *reset_counter_once(int reset);
 SdsExpression *backend_copy_expression_node(const void *);
 void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
-int copy_ian_asn(int, void *source_context);
 int lib_printf(const char *const Format, ...);
 extern char str_postflag_collapse_action_index[];
 int ccm_same_expression(int, int);
@@ -82,7 +82,7 @@ int postflag_collapse(int *block_list)
                     read_copy = backend_copy_expression_node(read_node);
                     copy_words48(read_node, use_assignment);
                     read_node->value_or_left = (ccm1q_u32)read_copy;
-                    copy_ian_asn((int)pending_increment->use_item, neighbour_item);
+                    copy_statement_allocation((SdsSourceStatement *)pending_increment->use_item, (const SdsSourceStatement *)neighbour_item);
                     if ( compiler_options.dump_function_passes )
                       lib_printf(str_postflag_collapse_action_index, neighbour_item[6]);
                   }
@@ -110,7 +110,7 @@ int postflag_collapse(int *block_list)
                         if ( assignment_tree->opcode == EXPR_ASSIGN && (SdsTypeHeader *)assignment_tree->value_or_left == second )
                         {
                           *(unsigned char *)(item_action + 21) = 28;
-                          copy_ian_asn((int)neighbour_item, pending_increment->use_item);
+                          copy_statement_allocation((SdsSourceStatement *)neighbour_item, (const SdsSourceStatement *)pending_increment->use_item);
                           if ( compiler_options.dump_function_passes )
                             lib_printf(str_preflag_ba_last_action_index, neighbour_item[6]);
                           copy_words48(first, assignment_tree);
@@ -137,7 +137,7 @@ int postflag_collapse(int *block_list)
                   *(unsigned char *)(*(unsigned int *)((int)pending_increment->increment_item + 16) + 21) = 28;
                   if ( compiler_options.dump_function_passes )
                     lib_printf(str_preflag_not_last_action_index, *(unsigned int *)((int)pending_increment->increment_item + 24));
-                  copy_ian_asn((int)pending_increment->use_item, pending_increment->increment_item);
+                  copy_statement_allocation((SdsSourceStatement *)pending_increment->use_item, (const SdsSourceStatement *)pending_increment->increment_item);
                 }
               }
             }

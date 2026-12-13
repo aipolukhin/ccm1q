@@ -3,7 +3,7 @@
 #include "driver_regions.h"
 #include "instruction_rules.h"
 
-int init_opcode_classes();
+int init_opcode_classes(void);
 int init_integer_kinds(void);
 extern char backend_normalized_opcodes[EXPRESSION_OPCODE_COUNT];
 extern short ccm_type_widths[CCM1Q_TYPE_KIND_COUNT];
@@ -29,7 +29,7 @@ SdsTypeHeader *integer_type_of_size(int object_size, int signed_requested);
 extern char size_type_signed;
 extern char byte_order_flag;
 extern int byte_order_word;
-int init_target_description();
+int init_target_description(void);
 int set_rule_mode(int);
 extern int char_kind_code;
 int report_fatal_error(char *Source);
@@ -42,7 +42,7 @@ int backend_type_class(SdsTypeHeader *type_header);
 extern SdsTypeHeader shift_count_type;
 extern SdsTypeHeader signed_char_type_header;
 extern unsigned int char_type_class;
-unsigned int init_backend_tables()
+unsigned int init_backend_tables(void)
 {
   unsigned int result;
   int opcode_slot;

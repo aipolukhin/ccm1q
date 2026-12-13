@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "driver_diagnostics.h"
 
-int run_code_peepholer();
+int run_code_peepholer(void);
 extern FILE *asm_output;
 extern FILE *final_output;
 extern FILE debug_output_file;
@@ -19,7 +19,7 @@ extern char standard_output_filename[];
 int lib_access(const char *FileName, int AccessMode);
 int lib_remove(const char *FileName);
 extern int error_count;
-int finish_output()
+int finish_output(void)
 {
   int result;
   char *base_name;

@@ -15,7 +15,7 @@ int hoist_comma_effects(int *, int, int);
 int ccm_template_error(char *Source);
 extern char str_bb_eret_unexpected_side[];
 int bb_ebcc(ccm1q_expression_view *);
-int bb_beg();
+int bb_beg(void);
 void set_jump_target(int, int);
 int bb_eret(SdsExpression *return_value)
 {

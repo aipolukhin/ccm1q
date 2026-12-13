@@ -29,8 +29,7 @@ int ccm_bind_special_temporary(ccm1q_u32,ccm1q_type_header_view *);
 extern ccm1q_u32 ccm_busy_register_mask;
 ccm1q_u32 ccm_expand_rule(ccm1q_instruction_rule_view *,ccm1q_expression_view *,ccm1q_u32,char *,char *);
 
-/* These are the original bounded local capacities (9 choices, 12 bytes).
-   The special path and all helper/global effects remain in their original order. */
+/* Expand the selected rule into assembly, preserving the temporary register state. */
 ccm1q_u32 ccm_expand_rule(ccm1q_instruction_rule_view *record,
     ccm1q_expression_view *node,ccm1q_u32 excluded_mask,char *left,char *right)
 {

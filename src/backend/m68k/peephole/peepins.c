@@ -16,7 +16,7 @@ extern char peep_rewrite_text[];
 extern FILE *asm_output;
 int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char str_beq[];
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 int put_internal_label_line(unsigned int);
 extern char str_bra[];
 extern char str_bne_3[];

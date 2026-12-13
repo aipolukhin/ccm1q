@@ -5,13 +5,13 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 
-int next_token();
+int next_token(void);
 extern int cxx_explicit_scope;
 extern int identifier_pending;
 extern char identifier_text;
 int ccm_raw_template_message(char *Source);
 extern char str_in_declarator_not_followed_by_i[];
-char *copy_token_name();
+char *copy_token_name(void);
 extern int cxx_lookup_pending;
 int report_error_with_text(char *Format, int);
 extern char str_abstract_declarator_contains[];
@@ -32,8 +32,8 @@ void cxx_parse_operator_name(int *, SdsTypeHeader *);
 extern int cxx_operator_symbol;
 extern char cxx_operator_type;
 extern int cxx_scope_qualifier;
-int unget_token();
-int peek_token();
+int unget_token(void);
+int peek_token(void);
 int cxx_lookahead_member_pointer_declarator(void);
 int expect_token(int);
 extern int variable_dimension;
@@ -53,7 +53,7 @@ SdsSymbol *cxx_member_function_scope(const SdsDerivationEntry *, int);
 int begin_parameter_scope(SdsSymbol *);
 extern int cxx_constructor_initializer;
 int cxx_paren_is_initializer(void);
-short push_numbered_scope();
+short push_numbered_scope(void);
 extern SdsSymbol *cxx_current_class;
 SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol *);
 extern char str_old_style_function_definition_il[];

@@ -1,17 +1,18 @@
 #include "compiler_abi.h"
+#include "statement_allocation.h"
 
 extern int allocation_size;
 extern int registers_taken;
-int set_ian_asn(int, int, int);
 extern unsigned int scratch_registers_used;
 long long record_statement_allocation(long long context_pair, void *source_context, unsigned int previous_committed_mask)
 {
-  if ( allocation_size < (int)context_pair )
-    CCM1Q_LOW_U32(context_pair) = allocation_size;
-  CCM1Q_HIGH_U32(context_pair) |= registers_taken;
-  set_ian_asn(
-    (int)source_context,
+  int frame_offset = (int)context_pair;
+  if (allocation_size < frame_offset)
+    frame_offset = allocation_size;
+  unsigned int used_registers = statement_allocation_registers(context_pair) | registers_taken;
+  update_statement_allocation(
+    source_context,
     allocation_size,
     scratch_registers_used & ~previous_committed_mask | registers_taken);
-  return context_pair;
+  return pack_statement_allocation(frame_offset, used_registers);
 }

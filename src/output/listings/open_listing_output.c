@@ -7,7 +7,7 @@ extern FILE *listing_stream;
 int ccm1q_open_output(char *FileName, char *Mode);
 extern char *listing_file_name;
 extern char ccm1q_ref_text_a_0[];
-void open_listing_output()
+void open_listing_output(void)
 {
   if ( listing_file_name )
   {

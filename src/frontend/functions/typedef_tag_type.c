@@ -2,7 +2,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 
-int nominal_record_unflagged();
+int nominal_record_unflagged(void);
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
 int ccm_find_internal_symbol(char);

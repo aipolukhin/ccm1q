@@ -7,7 +7,7 @@ extern char str_uninitialized_intermediate[];
 int push_diagnostic_position(int);
 int report_warning_with_text(char *Format, int);
 extern char use_before_definition_warning;
-int pop_diagnostic_position();
+int pop_diagnostic_position(void);
 int warning_enabled(int, const char *, ...);
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);

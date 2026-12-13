@@ -1,4 +1,4 @@
-/* Saves a token cursor for a class default argument and leaves the parameter delimiter for its caller. The only caller discards EAX. */
+/* Save a token cursor for a default argument and leave the parameter delimiter. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "scanner_tokens.h"

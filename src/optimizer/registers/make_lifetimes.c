@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 
-int enqueue_owner_bindings();
+int enqueue_owner_bindings(void);
 int ccm_template_error(char *Source);
 extern char str_make_lifetimes[];
 extern char str_make_lifetimes_inv[];

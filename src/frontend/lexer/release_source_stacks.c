@@ -6,7 +6,7 @@ extern int listing_stack;
 int close_stream_slot(FILE **);
 extern FILE *source_listing_stream;
 extern char source_listing_open;
-void clear_source_name_hook();
+void clear_source_name_hook(void);
 void release_source_stacks(int reserved)
 {
   void *listing_cell;

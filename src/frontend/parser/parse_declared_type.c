@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 
-/* Original 512-byte pair table is followed directly by the live source header.
-   The extra pair view preserves the original boundary-alias error path at index64. */
+/* Keep the token-pair table adjacent to the source type header. Its final
+   slot shares the header prefix used during error recovery. */
   typedef union ccm_type_rows_frame520 { unsigned int slots[130]; struct { unsigned int rows[128]; SdsTypeHeader source; } physical; } ccm_type_rows_frame520;
   typedef char frame520_size[(sizeof(ccm_type_rows_frame520)==520)?1:-1];
   typedef char frame_source512[(__builtin_offsetof(ccm_type_rows_frame520,physical.source)==512)?1:-1];

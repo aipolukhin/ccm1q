@@ -1,4 +1,4 @@
-/* Clones the member-pointer operand and gives it the leading field type of its function or data member-pointer representation. The eventual callers discard EAX. */
+/* Copy a member-pointer operand and use the type of its leading field. */
 #include "compiler_abi.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);

@@ -1,6 +1,4 @@
-/* Underlying types queried from compiler record definitions.
- * See ../public-types-v2.json: jmp_buf int[16], wctype_t unsigned16,
- * LPDWORD -> DWORD, PINPUT_RECORD -> existing _INPUT_RECORD (20 bytes). */
+/* Host ABI types shared by the compiler and runtime declarations. */
 typedef int jmp_buf[16];
 typedef unsigned short wctype_t;
 typedef DWORD *LPDWORD;

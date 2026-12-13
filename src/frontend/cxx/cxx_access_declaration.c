@@ -1,5 +1,4 @@
-/* Re-declare the access of an inherited member in a derived
- * class. Preserve the original base lookup and member diagnostics. */
+/* Resolve an inherited member and redeclare its access in the derived class. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 

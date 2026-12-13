@@ -2,14 +2,14 @@
 #include "scanner_text.h"
 #include "scanner_tokens.h"
 
-int source_getc();
-int line_comments_allowed();
+int source_getc(void);
+int line_comments_allowed(void);
 int src_push(int);
 extern int lib_mb_cur_max;
 extern char *lib_pctype;
 int lib_isctype(int C, int Type);
 extern int diagnostic_position;
-int source_char_line();
+int source_char_line(void);
 int ccm_pragma_warning(char *Source);
 extern const char nested_comment_warning;
 int ccm_raw_template_message(char *Source);

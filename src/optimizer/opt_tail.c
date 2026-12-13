@@ -2,7 +2,7 @@
 #include "options_file.h"
 
 unsigned int *find_block_predecessors(unsigned int *first_block);
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 int *allocate_tail_merge_group(int *pool_mark);
 extern int tail_match_groups;

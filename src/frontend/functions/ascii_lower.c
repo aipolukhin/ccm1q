@@ -1,4 +1,4 @@
-/* Fold uppercase ASCII while preserving the original integer otherwise. */
+/* Fold uppercase ASCII and leave other values unchanged. */
 #include "compiler_abi.h"
 
 int ascii_lower(int character)

@@ -27,7 +27,5 @@ int reuse_entries_clear(int reset_pool)
   if ( invalidated_scratch_mask )
     backend_invalidate_register_mask(invalidated_scratch_mask);
 
-  /* The original either leaves the last next pointer in EAX or loads the
-     drained list head in backend_invalidate_register_mask. Both are null. */
   return 0;
 }

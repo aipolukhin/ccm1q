@@ -1,4 +1,4 @@
-/* Emit queued static data, replay deferred definitions, and compile referenced adjustment thunks in the original order. */
+/* Emit pending static objects, deferred definitions, and adjustment thunks. */
 #include "compiler_abi.h"
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"

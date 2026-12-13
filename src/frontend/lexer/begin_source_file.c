@@ -13,7 +13,7 @@ extern int spare_token;
 extern char second_token_buffer;
 extern char srcpath_directory;
 int set_source_stream(FILE *stream, int first_line);
-short get_token();
+short get_token(void);
 int unget_token_words(void);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char saved_presumed_name[1026];

@@ -6,7 +6,7 @@ int lib_fputs(const char *Buffer, FILE *Stream);
 extern char begin_drop_region_marker[4];
 int lib_fputc(int Character, FILE *Stream);
 extern char drop_region_open;
-int begin_drop_region()
+int begin_drop_region(void)
 {
   int position;
 

@@ -19,7 +19,7 @@ int find_back_edges(SdsSourceFlowBlock *first)
     pred_count = pred_chunk->count;
     for ( pred_index = 0; pred_count > pred_index; ++pred_index )
     {
-      predecessor = *(&pred_chunk->first_neighbor + pred_index);
+      predecessor = pred_chunk->neighbors[pred_index];
       if ( block_in_relation(first, predecessor) )
         add_natural_loop(first, predecessor);
     }

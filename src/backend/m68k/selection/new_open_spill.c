@@ -3,7 +3,7 @@
 SdsSpillBookkeeping **allocate_spill_record(SdsSpillBookkeeping **output);
 SdsSpillBookkeeping *spill_list_push(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
 extern SdsSpillBookkeeping *spill_open_records;
-SdsSpillBookkeeping *new_open_spill()
+SdsSpillBookkeeping *new_open_spill(void)
 {
   SdsSpillBookkeeping *output;
   SdsSpillBookkeeping *spill_record;

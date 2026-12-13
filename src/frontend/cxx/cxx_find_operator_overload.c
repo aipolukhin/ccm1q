@@ -1,4 +1,4 @@
-/* Finds a viable member or nonmember operator and builds its call with the original argument list and implicit object. */
+/* Resolve an operator overload and build a call for its arguments and object. */
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
@@ -13,11 +13,11 @@ int cxx_rank_operator_argument(const SdsSymbol *, SdsTypeHeader *, SdsExpression
 int is_struct_or_union_type(const SdsTypeHeader *source_type);
 int ccm_find_internal_symbol(char);
 SdsExpression *make_indirection(SdsExpression *);
-int unget_token();
+int unget_token(void);
 SdsExpression *parse_expression(int);
 SdsExpression *decay_operand(SdsExpression *source);
 int expect_token(int);
-int next_token();
+int next_token(void);
 SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *expression);
@@ -98,7 +98,7 @@ int cxx_find_operator_overload(
             }
         }
     }
-    /* The original looks for nonmembers only for tokens that allow them. */
+    /* Search nonmember overloads only for operators that permit them. */
     if ( !selected_operator && operator_token != 11 && operator_token != 13 && operator_token != 15 && operator_token != 31 )
     {
         for ( selected_operator = (SdsSymbol *)ccm_find_internal_symbol(0); selected_operator; selected_operator = cxx_next_same_name_in_scope(selected_operator, 0) )

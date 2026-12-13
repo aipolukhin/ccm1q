@@ -1,13 +1,13 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 
-short expect_pragma_open();
+short expect_pragma_open(void);
 int ccm_raw_template_message(char *Source);
 extern char str_pragma_interrupt_not_allowed_i[];
 int exchange_unit_flag(char);
-int nominal_record_unflagged();
-short expect_pragma_close();
-short parse_pragma_interrupt()
+int nominal_record_unflagged(void);
+short expect_pragma_close(void);
+short parse_pragma_interrupt(void)
 {
   short open_code;
 

@@ -2,7 +2,7 @@
 #include "scanner_text.h"
 #include "scanner_tokens.h"
 
-int source_getc();
+int source_getc(void);
 extern char identifier_extra_char;
 extern int lib_mb_cur_max;
 extern char *lib_pctype;

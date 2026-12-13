@@ -1,4 +1,4 @@
-/* Rewrites an indirect member reference or a constant symbol into the expression used by the backend. Its three callers discard EAX. */
+/* Lower an indirect member reference or constant symbol for the backend. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"

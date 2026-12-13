@@ -1,4 +1,4 @@
-/* Walk pending local static objects in original order and queue a destructor expression conditional on each initialization guard. */
+/* Queue destructors for local static objects in initialization-list order. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 

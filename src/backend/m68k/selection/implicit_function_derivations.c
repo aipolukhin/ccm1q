@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
 
 extern int implicit_derivations_cache;
-int stack_top_mode();
+int stack_top_mode(void);
 int *allocate_derivation_table(int *, short);
 int begin_parameter_scope(SdsSymbol *);
-unsigned int *implicit_function_derivations()
+unsigned int *implicit_function_derivations(void)
 {
   unsigned int *entry;
   unsigned int *table;

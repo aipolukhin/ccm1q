@@ -4,15 +4,15 @@
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-SdsAction *add_scope_begin();
+SdsAction *add_scope_begin(void);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_vfcall[];
 int ccm_find_internal_symbol(char);
-short push_numbered_scope();
+short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_virtual_call_helper_parameter[4];
-SdsDerivationEntry *cxx_default_function_derivation_table();
+SdsDerivationEntry *cxx_default_function_derivation_table(void);
 unsigned int copy_words8(unsigned int *, const unsigned int *);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 int *allocate_derivation_table(int *, short);
@@ -34,7 +34,7 @@ int parameter_bytes(SdsSymbol *);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
 SdsAction *add_statement_expression(int);
-SdsAction *add_scope_end();
+SdsAction *add_scope_end(void);
 int cxx_emit_virtual_call_thunk(int mode)
 {
   (void)mode;
@@ -51,7 +51,7 @@ int cxx_emit_virtual_call_thunk(int mode)
   SdsExpression *virtual_slot_node;
   SdsDerivationEntry *new_helper_derivation;
   unsigned int virtual_slot;
-  /* The existing-helper path of the original leaves this slot unwritten. */
+  /* A previously declared helper needs no new identifier record. */
   int argument_bytes = 0;
   SdsDerivationEntry *helper_derivation;
   SdsExpression *argument_tree;

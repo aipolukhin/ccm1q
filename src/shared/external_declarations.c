@@ -5,7 +5,7 @@
 #include "symbol_kinds.h"
 
 int peek_token(void);
-int next_token();
+int next_token(void);
 int parse_asm_statement(char, int);
 extern int home_frames_off;
 unsigned int expect_token(int);
@@ -74,7 +74,7 @@ int cxx_class_has_constructor(const SdsTypeHeader *);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int type_alignment(SdsTypeHeader *type_header);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 unsigned char *gensym(unsigned int);
 extern int initializer_space_kind;
 void redirect_static_initializer_actions(int);

@@ -22,7 +22,7 @@ extern char *scaled_index_displacement_rule_slot;
 extern char ccm1q_ref_scaled_index_forms_supplementary_forms_3;
 extern int word_or_long_index_delegate_rule_slot;
 extern char ccm1q_ref_delegate_word_or_long_integers_and_pointers_forms;
-void select_scaled_index_forms()
+void select_scaled_index_forms(void)
 {
   ccm1q_ref_delegate_integers_and_pointers_operand_rules_table = &ccm1q_ref_scaled_index_forms_supplementary_forms;
   scaled_index_identity_rule_slot = &ccm1q_ref_scaled_index_forms_supplementary_forms_2;

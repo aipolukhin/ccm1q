@@ -2,9 +2,9 @@
 #include "scanner_tokens.h"
 #include "options_file.h"
 
-int peek_token();
+int peek_token(void);
 extern int cxx_constructor_initializer;
-int initializer_follows()
+int initializer_follows(void)
 {
   int following_token;
 

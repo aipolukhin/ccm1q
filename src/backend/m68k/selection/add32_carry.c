@@ -4,6 +4,6 @@
 int add32_carry(unsigned int *sum, const unsigned int *addend)
 {
     *sum += *addend;
-    /* The original reads the addend again after writing the sum. */
+    /* Reload the addend after storing the sum so overlapping operands work. */
     return *addend > *sum;
 }

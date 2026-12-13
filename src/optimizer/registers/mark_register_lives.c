@@ -1,37 +1,34 @@
 #include "compiler_abi.h"
+#include "statement_allocation.h"
 
 extern unsigned int register_masks[24];
-extern int ccm1q_index_chunks;
 int add_location_life(int, int, int, int);
 int mark_register_lives(int variable, int register_index)
 {
-  int result;
   char chunk_flags;
   unsigned short j;
   unsigned int live_mask;
   int base_event;
-  int chunk;
+  SdsStatementAllocationChunk *chunk;
 
   live_mask = register_masks[register_index];
   base_event = 0;
-  result = ccm1q_index_chunks;
-  for ( chunk = ccm1q_index_chunks; chunk; chunk = *(unsigned int *)chunk )
+  for ( chunk = statement_allocation_chunks; chunk; chunk = chunk->next )
   {
-    for ( j = 0; *(unsigned short *)(chunk + 4) > (int)j; ++j )
+    for ( j = 0; chunk->count > (int)j; ++j )
     {
-      chunk_flags = *(unsigned char *)(j + chunk + 6);
-      if ( (chunk_flags & 1) != 0 )
-        *(unsigned int *)(chunk + 8 * j + 124) |= live_mask;
+      chunk_flags = chunk->lifetime_marks[j];
+      if ( (chunk_flags & STATEMENT_IN_LIVE_RANGE) != 0 )
+        chunk->entries[j].registers |= live_mask;
       if ( variable )
       {
-        if ( (chunk_flags & 2) != 0 )
+        if ( (chunk_flags & STATEMENT_STARTS_LIVE_RANGE) != 0 )
           add_location_life(variable, 1, register_index, base_event + j);
-        if ( (chunk_flags & 4) != 0 )
+        if ( (chunk_flags & STATEMENT_ENDS_LIVE_RANGE) != 0 )
           add_location_life(variable, 0, 0, base_event + j + 1);
       }
     }
-    base_event += *(unsigned short *)(chunk + 4);
-    result = *(unsigned int *)chunk;
+    base_event += chunk->count;
   }
-  return result;
+  return 0;
 }

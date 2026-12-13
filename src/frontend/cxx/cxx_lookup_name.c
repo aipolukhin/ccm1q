@@ -8,7 +8,7 @@ extern int cxx_lookup_pending;
 extern int cxx_explicit_scope;
 int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
-int next_token();
+int next_token(void);
 int cxx_parse_qualified_destructor_name(int *, SdsClassLookupState *);
 extern char identifier_text[256];
 int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);

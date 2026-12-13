@@ -8,7 +8,7 @@ extern int scanned_token;
 size_t lib_strlen(const char *Str);
 char *lib_strncat(char *Destination, const char *Source, size_t Count);
 char *lib_strcat(char *Destination, const char *Source);
-char *copy_token_name()
+char *copy_token_name(void)
 {
   char *result;
   size_t Count;

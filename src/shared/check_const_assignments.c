@@ -2,7 +2,7 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 int ccm_raw_template_message(char *Source);
 extern char str_assigning_to_a_variable_declared[];

@@ -7,7 +7,7 @@ extern char str_cpytrklist[];
 SdsReuseEntry *copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list);
 extern SdsReuseEntry *reuse_entries;
 int *allocate_block8(int *);
-SdsReuseSnapshot *save_reuse_list()
+SdsReuseSnapshot *save_reuse_list(void)
 {
   int saved_reference_count;
   SdsReuseSnapshot *allocated_snapshot;

@@ -7,7 +7,7 @@ int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char bbl_beg_trace_end[];
 extern int current_block;
-int bb_beg();
+int bb_beg(void);
 int bbl_beg(int predecessor_block)
 {
   int result;

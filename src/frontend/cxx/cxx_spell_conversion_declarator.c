@@ -81,7 +81,7 @@ void cxx_spell_conversion_declarator(char *spelling, SdsTypeHeader *type_header)
       array_size = ccm_header_mode_word(type_header);
       element_count = array_size / backend_type_size_bytes(&element_type);
       digit_cursor = 16;
-      /* The closing bracket in the original starts 16 bytes into the buffer. */
+      /* Close the suffix after the operator and type prefix. */
       lib_strcpy(digit_buffer + 16, "]");
       do
       {

@@ -3,7 +3,7 @@
 extern char object_mode;
 extern char object_mode_stack[64];
 extern int object_mode_depth;
-void pop_object_mode()
+void pop_object_mode(void)
 {
   if ( object_mode_depth > 0 )
   {

@@ -1,5 +1,4 @@
-/* Write the default notices, optional notices in their original
- * order, and the release line before calling the extension hook. */
+/* Write the notices and release line before calling the extension hook. */
 #include "compiler_abi.h"
 
 const char *write_paged_message_list(const char *const *, const char *, const char *);

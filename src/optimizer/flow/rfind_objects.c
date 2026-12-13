@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 int sizeof_units(SdsTypeHeader *type_header);
 unsigned int object_owner(SdsExpression *node);

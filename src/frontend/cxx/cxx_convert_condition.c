@@ -1,4 +1,5 @@
-/* Converts a reference, member pointer or class operand for a condition and preserves the value across temporary cleanup when requested. All callers discard EAX. */
+/* Convert an operand for a conditional test, saving it across temporary
+   cleanup when needed. */
 #include "compiler_abi.h"
 
 void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot);

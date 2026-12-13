@@ -7,7 +7,7 @@ void *lib_realloc(void *reserve_probe, size_t new_size);
 void *checked_malloc(size_t new_size);
 extern size_t allocation_reserve_size;
 void lib_free(void *reserve_probe);
-int lib_heapmin();
+int lib_heapmin(void);
 int lib_sprintf(char *const limit_message, const char *const Format, ...);
 extern char str_not_enough_memory_for_specified[];
 extern char diagnostic_message;

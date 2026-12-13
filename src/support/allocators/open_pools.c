@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "statement_allocation.h"
 #include "memory_options.h"
 
 extern void *symbol_pool;
@@ -36,8 +37,7 @@ void fatal_tail_merge_pool_limit(void);
 int init_generation(struct SdsBasicBlock *);
 void __stdcall reset_state(void);
 int reset_pred_chunk_free_list(void);
-extern int ccm1q_index_chunks;
-int open_pools()
+int open_pools(void)
 {
   int result;
 
@@ -59,6 +59,6 @@ int open_pools()
   init_generation(0);
   reset_state();
   result = reset_pred_chunk_free_list();
-  ccm1q_index_chunks = 0;
+  statement_allocation_chunks = NULL;
   return result;
 }

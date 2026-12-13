@@ -1,5 +1,5 @@
-/* Read words after the encoded type and optional name.
- * Preserve the original forward copy when the arrays overlap. */
+/* Read words after the encoded type and optional name. Copy forward even
+ * when the arrays overlap. */
 #include "compiler_abi.h"
 
 int encoded_record_words(const SdsObjectRecordHeader *header, const unsigned int *words);

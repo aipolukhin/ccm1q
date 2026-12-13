@@ -4,7 +4,7 @@ SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
 extern SdsSourceBinding *ccm1q_cost_head;
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-SdsSourceBinding *new_group_binding();
+SdsSourceBinding *new_group_binding(void);
 struct SdsSourceBinding *ccm1q_cost_prepend(struct SdsSourceBinding *, struct SdsSourceBinding *);
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
@@ -12,7 +12,7 @@ int bv_is_and_null(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
 SdsSourceBinding *cost_order_raise(SdsSourceBinding *binding);
 SdsSourceBinding *cost_order_unlink(SdsSourceBinding **);
 SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding);
-SdsSourceBinding *group_disjoint_bindings()
+SdsSourceBinding *group_disjoint_bindings(void)
 {
   SdsSourceBinding *result;
   SdsSourceScopeOwner *alias_owner;

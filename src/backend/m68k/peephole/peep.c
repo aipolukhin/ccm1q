@@ -6,7 +6,7 @@ extern char *region_directive;
 int peep_reset(void);
 extern char peep_pending_label;
 extern char peep_pending_text;
-int poll_break();
+int poll_break(void);
 extern int poll_break_counter;
 extern char peep_input_line[256];
 int ccm_template_error(char *Source);
@@ -35,7 +35,7 @@ extern char shift_registers;
 int peepins(char *Source, char *Str1);
 char *lib_fgets(char *Buffer, int MaxCount, FILE *Stream);
 int peep_flush_pending_text(void);
-int peep_finish();
+int peep_finish(void);
 int peep(FILE *assembly_input)
 {
   char *flushed_char;

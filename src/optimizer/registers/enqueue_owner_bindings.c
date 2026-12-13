@@ -2,7 +2,7 @@
 
 extern SdsSourceScopeOwner *scope_owner_list;
 unsigned int *ccm1q_cost_prepend(unsigned int *, int);
-int enqueue_owner_bindings()
+int enqueue_owner_bindings(void)
 {
   int result;
   unsigned int *first_chain_binding;

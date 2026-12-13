@@ -4,7 +4,7 @@
 #include "symbol_kinds.h"
 
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *parameter_type);
-short push_numbered_scope();
+short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_thunk_this_parameter[];
 unsigned int copy_words8(unsigned int *, const unsigned int *);

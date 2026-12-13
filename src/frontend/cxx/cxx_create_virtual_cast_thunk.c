@@ -10,7 +10,7 @@ extern char str_mkvcthk[];
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char *const cxx_virtual_cast_thunk_name_table[5];
 unsigned int copy_words8(unsigned int *, const unsigned int *);
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 extern SdsNameListBlock *cxx_virtual_cast_thunk_groups;
 extern int cxx_virtual_cast_group_count;
@@ -42,7 +42,7 @@ SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *source, int thunk_kind, 
   }
   else
   {
-    /* The original allocates eight 8-byte units and clears all 64 bytes. */
+    /* Clear the entire thunk record before filling its fields. */
     allocate_derivation_table((int *)&group, 8);
     *group = (SdsVirtualCastThunkGroup){0};
     if ( cxx_symbol_scope_id(class_record) )

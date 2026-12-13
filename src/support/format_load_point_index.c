@@ -1,4 +1,4 @@
-/* Render the load point index or the original eight-space field. */
+/* Render the load point index or an eight-space field. */
 #include "compiler_abi.h"
 
 int lib_sprintf(char *, const char *, ...);

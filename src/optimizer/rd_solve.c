@@ -14,7 +14,7 @@ void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
 int free_bitmap(SdsBitmapChunk *bitmap);
-unsigned int rd_solve()
+unsigned int rd_solve(void)
 {
   int neighbor_index;
   unsigned int bit_index;
@@ -64,7 +64,7 @@ unsigned int rd_solve()
           for ( neighbor_index = 0; chunk->count > neighbor_index; ++neighbor_index )
             bv_or(
               swept->reaching_definitions_in,
-              *(const SdsBitmapChunk **)(*((unsigned int *)&chunk->first_neighbor + neighbor_index) + 104));
+              chunk->neighbors[neighbor_index]->reaching_definitions_out);
         }
         if ( !changed )
           bv_cpy(previous_out, swept->reaching_definitions_out);

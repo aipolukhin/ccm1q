@@ -2,7 +2,7 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 
-int next_token();
+int next_token(void);
 int cxx_scan_declarator_brackets(void);
 int cxx_scan_declarator_tokens(int open_parentheses)
 {

@@ -6,13 +6,13 @@
 
 int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
-int next_token();
-char *copy_token_name();
+int next_token(void);
+char *copy_token_name(void);
 extern int cxx_lookahead_name_copied;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 SdsSymbol *cxx_find_lookahead_type(int, SdsClassLookupState *);
-int unget_token();
+int unget_token(void);
 extern char cxx_builtin_type_tokens[9];
 int cxx_read_type_start(int *token_in_out)
 {

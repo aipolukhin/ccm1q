@@ -2,7 +2,7 @@
 
 SdsSourceBinding **allocate_binding(SdsSourceBinding **output);
 unsigned int lifetime_ordinal(SdsSourceBinding *binding);
-SdsSourceBinding *new_group_binding()
+SdsSourceBinding *new_group_binding(void)
 {
   unsigned int ordinal;
   SdsSourceBinding *output;

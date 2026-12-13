@@ -1,5 +1,4 @@
-/* The temporary assignment action copies +0x08 from the original item context before rewiring the
- * invariant. */
+/* Insert a temporary assignment before redirecting the invariant use. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 

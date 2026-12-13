@@ -22,7 +22,7 @@ extern char peep_window_move_l_pair_line[256];
 extern PeepholeStage peephole_after_long_register_move;
 extern PeepholeStage peephole_after_compare_of_increment;
 extern enum PeepholeState peephole_state;
-int peep_emit_rewrite_prefix()
+int peep_emit_rewrite_prefix(void)
 {
   int label_after_word_move;
   int result;

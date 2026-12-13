@@ -7,7 +7,6 @@ int lib_strcmp(const char *, const char *);
 int cxx_linkage_specification(void)
 {
     enum { LINKAGE_C = 0, LINKAGE_UNKNOWN = 1, LINKAGE_CXX = 2 };
-    /* Original spellings and result codes at link_addresses_9 and byte_table_9. */
     static const struct {
         const char *name;
         int code;
@@ -21,7 +20,7 @@ int cxx_linkage_specification(void)
         const int decoded = next_char_constant_char(&at_end);
         if (at_end)
             break;
-        /* The original consumes the eighth character and selects C. */
+        /* Use C linkage as the fallback for an overlong language name. */
         if (length == sizeof(language) - 1)
             return LINKAGE_C;
         language[length++] = (char)decoded;

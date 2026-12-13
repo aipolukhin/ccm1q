@@ -6,7 +6,7 @@ extern int requested_stack_pop_bytes;
 extern int pending_stack_pop_bytes;
 int select_section(int);
 extern int stack_pop_region_begin;
-int begin_drop_region();
+int begin_drop_region(void);
 extern int stack_pop_drop_limit;
 SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 SdsExpression *backend_copy_expression_node(const void *);
@@ -17,9 +17,9 @@ extern char crunching_stack_pop;
 int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 void ccm_release_tree_registers(int);
 extern int stack_pop_region_end;
-int end_drop_region();
+int end_drop_region(void);
 extern int emitted_stack_pop_bytes;
-void backend_begin_saved_codegen_context();
+void backend_begin_saved_codegen_context(void);
 void emit_stack_pop(int pop_bytes)
 {
   SdsExpression *stack_pointer_copy;

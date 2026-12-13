@@ -1,4 +1,4 @@
-/* Constructs the helper declaration if needed, emits the original unsupported conversion diagnostic and returns a zero node. Both callers supply four stack slots that the original does not read. */
+/* Declare the conversion helper on demand and diagnose unsupported conversions. */
 #include "compiler_abi.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
@@ -7,7 +7,7 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_cast_mptr[];
 int ccm_find_internal_symbol(char);
-short push_numbered_scope();
+short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char member_pointer_destination_argument_name[4];
 int copy_words8(unsigned int *, unsigned int *);
@@ -25,8 +25,6 @@ SdsExpression *make_int_constant(unsigned int);
 SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *temporary, SdsSymbol *source_class, SdsSymbol *target_class, SdsTypeHeader *storage_type)
 {
 
-  /* The caller passes the conversion context in four slots. The original
-     builds the helper declaration and reports the diagnostic without reading them. */
   (void)temporary;
   (void)source_class;
   (void)target_class;

@@ -2,7 +2,7 @@
 
 SdsExpression *make_logical_not(SdsExpression *);
 int bb_ebcc(int);
-int bb_beg();
+int bb_beg(void);
 SdsAction *add_statement_expression(int);
 int ccm1q_record_existing(int);
 extern int current_block;

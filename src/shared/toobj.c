@@ -11,7 +11,7 @@ extern char type_record_directive[];
 char push_object_mode(char);
 extern int scope_stack_base;
 extern char symbol_record_directive[];
-void pop_object_mode();
+void pop_object_mode(void);
 int check_output_stream(int);
 extern char object_mode;
 unsigned char *ccm_symbol_text(int);

@@ -33,6 +33,10 @@ enum SdsActionKind {
     SDS_ACTION_FUNCTION_ENTRY = 30
 };
 
+enum SdsBlockFlags {
+    SDS_BLOCK_NO_FALL_THROUGH_ENTRY = 2
+};
+
 enum SdsBranchKind {
     SDS_BRANCH_NONE = 0,
     SDS_BRANCH_FALL_THROUGH = 1,

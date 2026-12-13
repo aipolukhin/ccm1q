@@ -12,11 +12,8 @@ int print_block_predecessor_row(const SdsSourceFlowBlock *block, FILE *stream)
 
     unsigned int emitted = 0;
     for (; chunk; chunk = chunk->next) {
-        const unsigned char *start = (const unsigned char *)chunk
-            + __builtin_offsetof(SdsSourceNeighborChunk, first_neighbor);
         for (unsigned int i = 0; i < chunk->count; ++i) {
-            const SdsSourceFlowBlock *neighbor;
-            __builtin_memcpy(&neighbor, start + i * sizeof(neighbor), sizeof(neighbor));
+            const SdsSourceFlowBlock *neighbor = chunk->neighbors[i];
             if (emitted == 0)
                 lib_fprintf(stream, "Block %4u = ", block->dominator_index);
             else if (emitted % 10 == 0)

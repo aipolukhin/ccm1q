@@ -1,4 +1,5 @@
-/* Resolves unary and postfix operators on class operands with the original conversion mask and postfix int argument. */
+/* Resolve unary operators on a class, supplying the postfix int argument
+   for increment and decrement when required. */
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 

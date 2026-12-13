@@ -1,4 +1,4 @@
-/* Uses the declarator lookahead and token replay state to recognize a parenthesized type, with the original nesting counter transitions. */
+/* Recognize a parenthesized type using declarator lookahead and token replay. */
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"

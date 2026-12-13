@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-int new_block();
+int new_block(void);
 void replace_in_successor_preds(int *, int *);
 void add_predecessor(int, int);
 int bbc_hascode(int);

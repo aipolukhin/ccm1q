@@ -28,7 +28,7 @@ extern short function_pointer_width;
 extern short ccm_type_widths[];
 extern SdsTypeHeader *sizeof_result_type;
 int check_output_stream(int);
-int emit_target_options()
+int emit_target_options(void)
 {
   char *target_name;
   char flag_letters[20];

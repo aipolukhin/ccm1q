@@ -1,5 +1,5 @@
-/* Keep a saved block and count in the current list and return
- * the records added since that snapshot, in their original list order. */
+/* Restore the saved symbol-list block and count. Return later records in
+ * list order. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 

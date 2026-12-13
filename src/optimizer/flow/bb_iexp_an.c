@@ -13,7 +13,7 @@ SdsAction **alloc_action(SdsAction **output);
 int return_third(int, int, int);
 unsigned int *new_item(int, int);
 int insert_action_before(int, int, unsigned int *, unsigned short);
-int pop_diagnostic_position();
+int pop_diagnostic_position(void);
 SdsAction *bb_iexp_an(int block, int anchor_action, int expression)
 {
   SdsAction *expression_action;

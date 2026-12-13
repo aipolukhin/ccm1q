@@ -2,7 +2,7 @@
 
 extern int name_list_head;
 extern char name_list_kept;
-void reset_name_list()
+void reset_name_list(void)
 {
   name_list_head = 0;
   name_list_kept = 1;

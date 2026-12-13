@@ -3,7 +3,7 @@
 
 int select_scaled_index_forms(void);
 int select_displacement_address_form(void);
-short select_indexed_address_rules()
+short select_indexed_address_rules(void)
 {
   short result;
 

@@ -21,7 +21,7 @@ extern unsigned int ccm1q_ref_lifetime_handle_chunks[2];
 extern int ccm1q_ref_lifetime_ordinal_count_storage;
 extern SdsSourceScopeOwner *scope_owner_list;
 extern int ccm1q_ref_owner_ordinal_limit_storage;
-unsigned int reset_analysis_state()
+unsigned int reset_analysis_state(void)
 {
   unsigned int result;
 

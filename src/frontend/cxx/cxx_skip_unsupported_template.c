@@ -1,4 +1,4 @@
-/* Diagnose the template declaration and consume tokens until the original recovery terminator. */
+/* Diagnose an unsupported template declaration and skip to its terminator. */
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 

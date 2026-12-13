@@ -1104,8 +1104,8 @@ rt_unsigned_remainder64(unsigned long long dividend, unsigned long long divisor)
     return dividend % divisor;
 }
 
-/* The original CRT packs a character class in the low nibble and a
- * transition in the high nibble of each byte in this read-only table. */
+/* The CRT formatting table stores a character class in the low nibble
+ * and its transition in the high nibble. */
 extern const unsigned char crt_format_table[89] __asm__("ccm_link_crt_format_table");
 extern const uint16_t *native_ctype_table __asm__("ccm_link_lib_pctype");
 extern const char *crt_null_text __asm__("ccm_link_crt_null_text");
@@ -1232,8 +1232,8 @@ static void format_number(WinFile *stream, CrtFormatField *field, int conversion
     emit_format_field(stream, field, prefix, prefix_length, written);
 }
 
-/* Apply the original grammar and field widths. Use libc only
- * for the unpadded magnitude, after reading the Win32 argument type. */
+/* Read Win32 argument widths and apply the format grammar. Use libc for
+ * conversion of the magnitude before padding. */
 int rt_format_output(WinFile *stream, const char *format, va_list arguments)
 {
     enum CrtFormatState state = FORMAT_LITERAL;
@@ -2104,8 +2104,8 @@ int rt_init_multibyte_table(void)
     return rt_set_multibyte_code_page(-3);
 }
 
-/* At the byte limit, both original CRT wrappers return the count even
- * if their final NUL check succeeds. */
+/* At the byte limit, both conversion wrappers return the count even if
+ * the final NUL check succeeds. */
 size_t rt_strncnt(const char *text, size_t limit)
 {
     return strnlen(text, limit);
@@ -2430,9 +2430,8 @@ int rt_wctomb(char *destination, uint16_t unit)
     return -1;
 }
 
-/* The whole-string conversion can write a prefix before
- * reporting a short buffer. The original retries one unit at a time
- * with composition disabled, keeping complete encoded characters.
+/* After a short whole-string conversion, retry individual input units
+ * without composition to keep complete encoded characters.
  * O(n log r) time and O(1) space for n units and r composition pairs. */
 size_t rt_wcstombs(char *destination, const uint16_t *source, size_t maximum)
 {
@@ -3273,9 +3272,8 @@ static int is_multibyte_lead(unsigned char byte)
     return (multibyte_types[1 + byte] & MULTIBYTE_LEAD) != 0;
 }
 
-/* The caller supplies a sign-extended drive byte. For
- * a packed value the ANSI mapper can write one byte, in which case
- * this runtime supplies zero for the original's untouched stack byte. */
+/* The ANSI mapper can write one byte for a packed drive value. Start with
+ * a zero high byte before converting the sign-extended input. */
 uint32_t rt_mbctolower(uint32_t character)
 {
     if (character <= UINT8_MAX)
@@ -3464,9 +3462,8 @@ static void emit_command_byte(unsigned char **output, int *bytes, unsigned char 
     ++*bytes;
 }
 
-/* Each string starts with the original first byte, which
- * tells wildcard expansion whether the argument started with a quote.
- * O(command length) time and O(1) space besides the caller's buffers. */
+/* Save the argument's first input byte for the wildcard pass, which uses
+ * it to detect quotes. O(command length) time and O(1) additional space. */
 unsigned char *rt_parse_command_line(const unsigned char *command, unsigned char **arguments,
                                      unsigned char *output, int *argument_slots, int *bytes)
 {
@@ -3576,8 +3573,8 @@ static int compare_wildcard_keys(const void *first, const void *second)
            (left->original_position < right->original_position);
 }
 
-/* Fenwick tree of occupied positions. Prefix sums and rank selection
- * keep tie-order reconstruction logarithmic in the group size. */
+/* Fenwick tree of occupied positions. Prefix sums and rank selection keep
+ * tie ordering logarithmic in the size of the group. */
 static size_t wildcard_prefix_count(const size_t *tree, size_t position)
 {
     size_t count = 0;
@@ -3609,9 +3606,9 @@ static size_t wildcard_select_position(const size_t *tree, size_t size, size_t r
     return position;
 }
 
-/* Project the original exchange sort onto keys <= this group. Every
- * strictly lower key rotates the preceding group members left by one.
- * Undo the growing prefix rotations and remove the final member each time. */
+/* Restrict the exchange ordering to keys in or below the group. Each lower
+ * key rotates the preceding group members left by one. Undo the rotations
+ * in reverse order. */
 static void wildcard_order_equal_keys(const CrtWildcardSortKey *keys, size_t size, size_t total,
                                       const size_t *lower, size_t *positions, unsigned char **texts)
 {
@@ -3633,8 +3630,7 @@ static void wildcard_order_equal_keys(const CrtWildcardSortKey *keys, size_t siz
     }
 }
 
-/* The original can complete without scratch allocation. Keep its exact
- * exchange order as the allocation-failure path. */
+/* Use the exchange ordering if scratch space cannot be allocated. */
 static void wildcard_sort_without_storage(CrtWildcardArgument *first)
 {
     for (CrtWildcardArgument *left = first; left; left = left->next)
@@ -4535,8 +4531,7 @@ unsigned char *rt_find_wildcard_file(const unsigned char *pattern)
     return NULL;
 }
 
-/* Preserve the argument's directory prefix and append just the
- * new matches. The original keeps the literal argument if nothing matches. */
+/* Keep the directory prefix for each match and retain an unmatched argument. */
 int rt_match_wildcard_argument(const unsigned char *source, const unsigned char *wildcard)
 {
     const unsigned char *separator = wildcard_last_separator(source, wildcard);
@@ -6271,7 +6266,7 @@ void rt_raise_console_interrupt(void)
     rt_raise_signal(CRT_SIGINT);
 }
 
-/* CRT streams retain the original ILP32 descriptor slot. */
+/* CRT streams keep their ILP32 descriptor slot. */
 int rt_fileno(const WinFile *stream)
 {
     return stream->file;
@@ -6540,8 +6535,8 @@ void rt_ensure_tz(void)
     }
 }
 
-/* rt_cvtdate converts a calendar transition to year day and milliseconds.
- * The original cutoff correction adjusts the milliseconds field itself. */
+/* Convert a calendar transition to year day and milliseconds. Apply the
+ * cutoff correction to the milliseconds field. */
 int rt_cvtdate(int entering_dst, int recurring, int year, int month, int week,
                int weekday, int day, int hour, int minute, int second, int millis)
 {
@@ -6638,8 +6633,8 @@ static int32_t floor_calendar_field(int32_t value, int unit, int *field)
     return value / unit - (remainder < 0);
 }
 
-/* rt_localtime32 avoids shifting a time32 value beyond its range near the epoch
- * and the upper bound. That branch keeps the original calendar corrections. */
+/* Apply calendar corrections at the epoch and near the upper time32 bound
+ * without shifting the time value out of range. */
 SdsCrtTm32 *rt_localtime32(const int32_t *seconds)
 {
     if (*seconds < 0)
@@ -6735,8 +6730,8 @@ int32_t rt_mktime32(SdsCrtTm32 *calendar)
     return rt_make_time32(calendar, 1);
 }
 
-/* rt_ftime samples the OS local clock, then interprets the wall calendar
- * with the CRT timezone. Its stored epoch and EAX return are identical. */
+/* Interpret the local wall clock in the CRT timezone and return the same
+ * epoch value stored in the destination. */
 int32_t rt_ftime(SdsCrtTimeb32 *sample)
 {
     rt_ensure_tz();

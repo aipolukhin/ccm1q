@@ -5,7 +5,7 @@ unsigned int expect_token(int);
 unsigned int new_asm_text_record(char);
 int ccm_raw_template_message(char *Source);
 extern char str_missing_string[];
-int next_token();
+int next_token(void);
 int unget_token(void);
 void begin_char_constant(void);
 int next_char_constant_char(unsigned char *);

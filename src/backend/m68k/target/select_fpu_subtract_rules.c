@@ -8,7 +8,7 @@ extern int sub_assign_rules_29;
 extern char fsub_s_sub_assign_rule;
 extern int sub_assign_rules_30;
 extern char fsub_d_sub_assign_rule;
-void select_fpu_subtract_rules()
+void select_fpu_subtract_rules(void)
 {
   sub_assign_rules_27 = &fsub_x_sub_assign_rule;
   sub_assign_rules_28 = &fsub_s_immediate_sub_assign_rule;

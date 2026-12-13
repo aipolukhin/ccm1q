@@ -1,12 +1,12 @@
 /* Emits the saved adjustment expression in the synthesized function context. */
 #include "compiler_abi.h"
 
-SdsAction *add_scope_begin();
+SdsAction *add_scope_begin(void);
 extern int function_call_count;
 int cxx_tree_has_function_call(SdsExpression *);
 extern SdsExpression *cxx_saved_adjustment_expression;
 SdsAction *add_statement_expression(int);
-SdsAction *add_scope_end();
+SdsAction *add_scope_end(void);
 int cxx_emit_saved_thunk_tree(int mode)
 {
   (void)mode;

@@ -1,10 +1,6 @@
-/* MC68332 field compositions used by the C printer.
- * PLATFORM: Motorola MC68332UM/AD, Appendix D.
- * Values and plain-int expression types preserve the declared bit-field assignments.
- * Omitted fields have value zero. SLOCK is read-only; its original write
- * bit is retained. TPU function/host codes remain numeric: their meaning depends
- * on the installed microcode. No TPU parameter-RAM words are renamed here.
- * Field arguments below are the shown valid constants, not runtime validators. */
+/* Field values for MC68332 peripheral registers. See Motorola
+ * MC68332UM/AD, Appendix D. Omitted fields use zero. SLOCK is read-only.
+ * TPU function and host codes depend on the installed microcode. */
 #ifndef CCM1Q_MC68332_FIELDS_H
 #define CCM1Q_MC68332_FIELDS_H
 

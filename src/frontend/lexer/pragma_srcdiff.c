@@ -6,7 +6,7 @@ extern int listing_line_offset;
 char ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_srcdiff[];
 short ccm_scan_token(unsigned int *, int);
-short pragma_srcdiff()
+short pragma_srcdiff(void)
 {
   short end_code;
   short token_code;

@@ -7,10 +7,10 @@ SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
 extern int cxx_explicit_scope;
 extern int cxx_lookup_pending;
-int next_token();
+int next_token(void);
 char ccm_raw_template_message(char *Source);
 extern char str_invalid_member_name_expression[];
-int unget_token();
+int unget_token(void);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
 char *cxx_class_name_text(SdsSymbol *class_record);
 char report_error_with_two_texts(char *Format, int, int);
@@ -112,7 +112,7 @@ SdsSymbol *cxx_find_member(
   }
   else
   {
-    /* The original reuses peek_token's stack word if the first base is ambiguous. */
+    /* Keep the lookahead token available when the first base is ambiguous. */
     ambiguity = cxx_lookup_unqualified_member(lookup_class, &selected_record, path_out,
                                               access_out, 0, unqualified_token);
   }

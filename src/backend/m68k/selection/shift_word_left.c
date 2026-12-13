@@ -1,4 +1,4 @@
-/* Shift the word left and return its original high bit. */
+/* Shift the word left and return the shifted-out bit. */
 #include "compiler_abi.h"
 
 int shift_word_left(unsigned int *word, int shift_count, unsigned int fill_bits)

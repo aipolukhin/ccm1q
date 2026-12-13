@@ -38,7 +38,7 @@ extern char str_v_tmrg[];
 extern void *ccm1q_ref_tail_merge_pool;
 void free_virtual_space(unsigned short *Block);
 extern char keep_output_flag;
-void print_space_sizes()
+void print_space_sizes(void)
 {
   if ( compiler_options.report_pool_sizes )
   {

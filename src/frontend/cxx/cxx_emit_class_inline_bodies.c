@@ -44,7 +44,7 @@ SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBloc
 extern SdsNameListBlock *cxx_inline_owner_records;
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 int ccm_install_internal_symbol(int, int);
-int ccm_new_internal_name_id();
+int ccm_new_internal_name_id(void);
 extern int cxx_saved_inline_count;
 int header_is_function(SdsTypeHeader *type_header);
 void cxx_emit_class_inline_bodies(SdsSymbol *parent_class)

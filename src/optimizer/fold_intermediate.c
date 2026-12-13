@@ -13,7 +13,7 @@ int push_diagnostic_position(int);
 int item_tree(int);
 int eval_en(ccm1q_expression_view *destination);
 int has_side_effects(int);
-int pop_diagnostic_position();
+int pop_diagnostic_position(void);
 int fold_intermediate(int block, int fold_item, int fold_expression, ccm1q_expression_view *destination, unsigned int *changed)
 {
   int *source_item;

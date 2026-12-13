@@ -256,35 +256,33 @@
     "lib_fputs": "ccm_link_lib_fputs"
   },
   "init_index_chunks": {
-    "ccm1q_index_chunks": "ccm_link_ccm1q_index_chunks"
+    "statement_allocation_chunks": "ccm_link_statement_allocation_chunks"
   },
-  "get_ian_asn": {
-    "ccm1q_index_chunks": "ccm_link_ccm1q_index_chunks",
+  "read_statement_allocation": {
+    "statement_allocation_chunks": "ccm_link_statement_allocation_chunks",
     "scratch_registers": "ccm_link_scratch_registers",
-    "str_get_ian_asn": "ccm_link_str_get_ian_asn"
+    "read_statement_allocation_message": "ccm_link_read_statement_allocation_message"
   },
-  "get_ian_asn_entry": {
-    "ccm1q_index_chunks": "ccm_link_ccm1q_index_chunks",
-    "str_get_ian_asn_3": "ccm_link_str_get_ian_asn_3"
+  "read_unmasked_statement_allocation": {
+    "statement_allocation_chunks": "ccm_link_statement_allocation_chunks",
+    "read_unmasked_statement_allocation_message": "ccm_link_read_unmasked_statement_allocation_message"
   },
-  "set_ian_asn": {
-    "ccm1q_index_chunks": "ccm_link_ccm1q_index_chunks",
-    "ccm1q_index_failure": "ccm_template_error",
-    "ccm1q_index_failure_text": "ccm_link_ccm1q_index_failure_text",
-    "ccm1q_index_update": "set_ian_asn"
+  "update_statement_allocation": {
+    "statement_allocation_chunks": "ccm_link_statement_allocation_chunks",
+    "update_statement_allocation_message": "ccm_link_update_statement_allocation_message"
   },
   "avail_asn": {
-    "ccm1q_index_chunks": "ccm_link_ccm1q_index_chunks",
+    "statement_allocation_chunks": "ccm_link_statement_allocation_chunks",
     "statement_count": "ccm_link_statement_count",
     "str_avail_asn": "ccm_link_str_avail_asn",
     "str_avail_asn_no_ran": "ccm_link_str_avail_asn_no_ran"
   },
   "mark_register_lives": {
-    "ccm1q_index_chunks": "ccm_link_ccm1q_index_chunks",
+    "statement_allocation_chunks": "ccm_link_statement_allocation_chunks",
     "register_masks": "ccm_link_register_masks"
   },
   "mark_frame_lives": {
-    "ccm1q_index_chunks": "ccm_link_ccm1q_index_chunks"
+    "statement_allocation_chunks": "ccm_link_statement_allocation_chunks"
   },
   "check_const_assignments": {
     "backend_opcode_class_flags": "ccm_link_backend_opcode_class_flags",
@@ -538,7 +536,7 @@
     "current_block_scope": "ccm_link_current_block_scope"
   },
   "init_generation": {
-    "ccm1q_index_chunks": "ccm_link_ccm1q_index_chunks",
+    "statement_allocation_chunks": "ccm_link_statement_allocation_chunks",
     "ccm1q_ref_block_part_pool": "ccm_link_block_part_pool",
     "ccm1q_ref_action_part_pool": "ccm_link_action_part_pool",
     "ccm1q_ref_predecessor_pool": "ccm_link_predecessor_pool",
@@ -2216,7 +2214,7 @@
     "scope_stack_top": "ccm_link_scope_stack_top_3"
   },
   "open_pools": {
-    "ccm1q_index_chunks": "ccm_link_ccm1q_index_chunks",
+    "statement_allocation_chunks": "ccm_link_statement_allocation_chunks",
     "ccm1q_ref_type_part_pool": "ccm_link_type_part_pool",
     "ccm1q_ref_block_part_pool": "ccm_link_block_part_pool",
     "ccm1q_ref_action_part_pool": "ccm_link_action_part_pool",
@@ -2235,7 +2233,7 @@
     "virtual_pool_options": "ccm_link_virtual_pool_options"
   },
   "node_allocate": {
-    "dat_node_pool": "ccm_link_node_pool",
+    "node_pool": "ccm_link_node_pool",
     "ccm1q_allocate_node": "bufd_ptrs",
     "ccm1q_node_allocate": "node_allocate"
   },
@@ -2315,10 +2313,10 @@
   "allocate_related_record": {
     "ccm1q_ref_object_reference_pool": "ccm_link_object_reference_pool"
   },
-  "allocate_definition_index_chunk": {
+  "allocate_statement_allocation_chunk": {
     "assignment_pool": "ccm_link_assignment_pool"
   },
-  "allocate_block28_3c": {
+  "allocate_predecessor_chunk": {
     "predecessor_pool": "ccm_link_predecessor_pool"
   },
   "allocate_bitmap": {
@@ -3556,7 +3554,7 @@
     "membership_set_bits": "ccm_link_membership_set_bits",
     "stack_pointer_register": "ccm_link_stack_pointer_register",
     "str_fold_use_newline": "ccm_link_str_fold_use_newline",
-    "str_mismatch_at_var_index_v1_v": "ccm_link_str_mismatch_at_var_index_v1_v",
+    "definition_bits_mismatch_message": "ccm_link_definition_bits_mismatch_message",
     "str_rejecting_fold_exp_due_to_no_lv_i": "ccm_link_str_rejecting_fold_exp_due_to_no_lv_i",
     "str_rejecting_fold_exp_due_to_variab": "ccm_link_str_rejecting_fold_exp_due_to_variab"
   },
@@ -4291,7 +4289,7 @@
   "home_fits_entry": {
     "register_masks": "ccm_link_register_masks"
   },
-  "set_ian_asn_by_kind": {
+  "record_statement_home": {
     "register_masks": "ccm_link_register_masks"
   },
   "print_live_bit": {
@@ -6116,7 +6114,7 @@
     "lib_sprintf": "ccm_link_lib_sprintf"
   },
   "print_record_allocation": {
-    "ccm1q_index_chunks": "ccm_link_ccm1q_index_chunks",
+    "statement_allocation_chunks": "ccm_link_statement_allocation_chunks",
     "lib_fprintf": "ccm_link_lib_fprintf"
   },
   "print_action_source_record": {

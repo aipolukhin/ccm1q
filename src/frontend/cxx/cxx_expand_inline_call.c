@@ -1,4 +1,5 @@
-/* Expands a saved inline expression using up to eight actual arguments. For calls that stay out of line, queues the callee and emits the original warning when requested. */
+/* Expand an inline call with up to eight arguments. Queue the callee and
+   report a warning when the call stays out of line. */
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"

@@ -9,7 +9,7 @@ unsigned int token_decimal_value(unsigned char *, int);
 unsigned int scan_signed_decimal(unsigned char *);
 unsigned int listing_source_line(int);
 extern int diagnostic_position;
-SdsAction *add_listing_suspend();
+SdsAction *add_listing_suspend(void);
 extern char home_frames_wanted;
 extern char source_listing_open;
 extern char presumed_name_known;
@@ -18,7 +18,7 @@ extern int include_stack;
 extern int unit_symbol;
 extern char labels_used;
 extern int presumed_name_depth;
-SdsAction *add_listing_resume();
+SdsAction *add_listing_resume(void);
 int close_unit_symbol(void);
 void lib_free(void *Block);
 extern char source_file_name;
@@ -30,9 +30,9 @@ SdsAction *bb_aopen(char *Source);
 int begin_unit(char *Source, int);
 int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_srcfile[];
-short pragma_srcfile()
+short pragma_srcfile(void)
 {
-  bool depth_edge; // cf
+  bool depth_edge;
   char file_name[1028];
   int entering;
   int token;

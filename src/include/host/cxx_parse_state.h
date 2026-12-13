@@ -9,7 +9,7 @@ enum {
     CXX_CONVERSION_RANK_BYTES = 68,
 };
 
-/* Original x86 layouts used by the C++ name lookup and token lookahead code. */
+/* Records for C++ qualified lookup and token lookahead. */
 typedef struct SdsClassLookupState {
     short depth;
     unsigned short reserved;

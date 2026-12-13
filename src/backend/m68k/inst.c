@@ -130,12 +130,12 @@ int backend_match_parent_rule_list(
   int type_selector;
   int operand_opcode;
   SdsExpression *left_node;
-  backend_match_state32 best_right_match;
+  BackendMatchState best_right_match;
   unsigned int consider_auxiliary_operand;
   int required_temporary_count;
   SdsInstructionRule **next_parent_rule;
   SdsInstructionRule *best_parent_rule;
-  backend_match_state32 best_auxiliary_match;
+  BackendMatchState best_auxiliary_match;
   int restricted_condition_mode;
   int wanted_register;
   unsigned int allow_normalization_fallback;
@@ -146,7 +146,7 @@ int backend_match_parent_rule_list(
   int pending_right_rule;
   int right_score;
   SdsTypeHeader *node_or_type_view;
-  backend_match_state32 best_left_match;
+  BackendMatchState best_left_match;
   SdsExpression *rewritten_operand;
   SdsInstructionRule *candidate_rule;
   unsigned int operand_match_flags;
@@ -180,7 +180,7 @@ int backend_match_parent_rule_list(
   node_or_type_view = &node->type_header;
   opcode = (char)node->opcode;
   if ( wanted_rule
-    && (opcode == EXPR_ASSIGN && CCM1Q_BYTE_2(BACKEND_LEFT_CARRIER(node_or_type_view)[1].kind_or_flags) == 10
+    && (opcode == EXPR_ASSIGN && BACKEND_OPCODE_U(BACKEND_LEFT_WORD(node_or_type_view)) == EXPR_REGISTER
      || ((unsigned short)register_type_class_masks[wanted_rule->opcode_dependent_aux]
        & (unsigned short)backend_opcode_register_classes[opcode]) != 0) )
   {
@@ -194,8 +194,8 @@ int backend_match_parent_rule_list(
     operand_match_flags = 0;
   else
     operand_match_flags = 32;
-  restricted_condition_mode = (opcode == EXPR_COMPARE || opcode == EXPR_COMPARE_REGISTER) && ((int)BACKEND_THIRD_CARRIER(node_or_type_view) & 1) == 0;
-  left_node = (SdsExpression *)BACKEND_LEFT_CARRIER(node_or_type_view);
+  restricted_condition_mode = (opcode == EXPR_COMPARE || opcode == EXPR_COMPARE_REGISTER) && (BACKEND_THIRD_WORD(node_or_type_view) & 1) == 0;
+  left_node = (SdsExpression *)BACKEND_LEFT_WORD(node_or_type_view);
   right_node = (SdsExpression *)(ccm1q_u32)BACKEND_RIGHT_WORD(node_or_type_view);
   type_selector = backend_type_class(node_or_type_view);
   node_type_class_bit = 1 << type_selector;
@@ -206,11 +206,11 @@ int backend_match_parent_rule_list(
   if ( opcode == EXPR_ASSIGN )
   {
     node_or_type_view = &left_node->type_header;
-    if ( left_node->opcode == EXPR_REGISTER && BACKEND_LEFT_CARRIER(node_or_type_view) == (SdsDerivationEntry *)-1 )
+    if ( left_node->opcode == EXPR_REGISTER && BACKEND_LEFT_WORD(node_or_type_view) == (unsigned int)-1 )
     {
       node_or_type_view = &right_node->type_header;
       if ( right_node->opcode == EXPR_REGISTER
-        && (backend_register_masks[(int)BACKEND_LEFT_CARRIER(node_or_type_view)] & backend_blocked_register_mask) == 0 )
+        && (backend_register_masks[(int)BACKEND_LEFT_WORD(node_or_type_view)] & backend_blocked_register_mask) == 0 )
       {
         node_or_type_view = &node->type_header;
         backend_copy_header8(left_header_words, node);
@@ -238,8 +238,8 @@ int backend_match_parent_rule_list(
     backend_context_register_mask = 0;
   }
   best_parent_rule = 0;
-  /* Visit parent rules in original table order. Each recursive match updates
-   * the shared eight-word operand state; snapshot it before trying the right. */
+  /* Try parent rules in table order. Snapshot the shared operand state before
+   matching the right operand. */
   while ( 1 )
   {
     candidate_rule = *next_parent_rule;
@@ -279,7 +279,7 @@ int backend_match_parent_rule_list(
       if ( !backend_pending_node_bits
         || (SdsExpression *)backend_pending_node_bits == left_node
         && (backend_opcode_class_flags[opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0
-        && *(unsigned char *)(backend_pending_node_bits + 10) == 14 )
+        && BACKEND_OPCODE_U(backend_pending_node_bits) == EXPR_NO_VALUE )
       {
         goto try_next_parent_rule;
       }
@@ -379,19 +379,19 @@ int backend_match_parent_rule_list(
           if ( left_node->opcode == EXPR_REGISTER )
           {
             if ( opcode == EXPR_ASSIGN )
-              ccm_bind_special_temporary((int)BACKEND_LEFT_CARRIER(node_or_type_view), &right_node->type_header);
+              ccm_bind_special_temporary((int)BACKEND_LEFT_WORD(node_or_type_view), &right_node->type_header);
             else
-              backend_invalidate_register_mask(backend_register_masks[(int)BACKEND_LEFT_CARRIER(node_or_type_view)]);
+              backend_invalidate_register_mask(backend_register_masks[(int)BACKEND_LEFT_WORD(node_or_type_view)]);
           }
           else
           {
-            if ( BACKEND_NODE_OPCODE(node_or_type_view) == 19 && (BACKEND_NODE_FLAGS(node_or_type_view) & 3) != 0 )
+            if ( BACKEND_NODE_OPCODE(node_or_type_view) == EXPR_INDIRECTION && (BACKEND_NODE_FLAGS(node_or_type_view) & 3) != 0 )
             {
               invalidate_reuse_through((int)left_node);
             }
             else if ( (BACKEND_NODE_FLAGS(node_or_type_view) & 4) != 0 )
             {
-              invalidate_memory_class((int)node_or_type_view[5].derivation_table);
+              invalidate_memory_class((int)left_node->saved_type_class);
             }
             else
             {
@@ -412,8 +412,8 @@ int backend_match_parent_rule_list(
             {
               node_or_type_view = &left_node->type_header;
               if ( !header_is_bit_field(left_node)
-                && BACKEND_NODE_OPCODE(node_or_type_view) != 10
-                && (BACKEND_NODE_OPCODE(node_or_type_view) != 19 || (BACKEND_NODE_FLAGS(node_or_type_view) & 1) == 0) )
+                && BACKEND_NODE_OPCODE(node_or_type_view) != EXPR_REGISTER
+                && (BACKEND_NODE_OPCODE(node_or_type_view) != EXPR_INDIRECTION || (BACKEND_NODE_FLAGS(node_or_type_view) & 1) == 0) )
               {
                 node_replaced = 1;
                 backend_release_operand_text((int)left_operand_text);
@@ -454,15 +454,15 @@ return_after_node_replacement:
           ccm_release_tree_registers((int)left_node);
           node_or_type_view = &node->type_header;
           node->opcode = EXPR_CONDITION_CODES;
-          BACKEND_LEFT_CARRIER(node_or_type_view) = 0;
+          BACKEND_LEFT_WORD(node_or_type_view) = 0;
         }
         else if ( opcode == EXPR_TEST_VALUE || opcode == EXPR_TEST_BIT || request_value_flag && candidate_rule->opcode_dependent_aux )
         {
           ccm_release_tree_registers((int)left_node);
           node_or_type_view = &node->type_header;
           node->opcode = EXPR_CONDITION_CODES;
-          BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)candidate_rule->opcode_dependent_aux;
-          if ( !BACKEND_LEFT_CARRIER(node_or_type_view) )
+          BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)candidate_rule->opcode_dependent_aux;
+          if ( !BACKEND_LEFT_WORD(node_or_type_view) )
             ccm_template_error(str_inst_data);
         }
         else
@@ -627,8 +627,8 @@ consider_normalization_fallback:
         rewritten_operand = make_node(opcode, (unsigned int)left_node, (unsigned int)right_node, left_header_words);
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_ASSIGN;
-        BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)pending_left_node;
-        BACKEND_RIGHT_WORD(node_or_type_view) = rewritten_operand;
+        BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)pending_left_node;
+        BACKEND_RIGHT_WORD(node_or_type_view) = (unsigned int)rewritten_operand;
         backend_match_parent_rule_list(rule_list, rewritten_operand, 0, remaining_flags & 0xFFFFFFFE);
         backend_normalize_and_lower_node(node, wanted_rule, assignment_return_flag, 0, 0, 0);
         return 0;
@@ -692,8 +692,8 @@ consider_normalization_fallback:
         {
           ccm_release_tree_registers(best_left_match.matched_node_address);
           node_or_type_view = (SdsTypeHeader *)best_left_match.matched_node_address;
-          *(unsigned char *)(best_left_match.matched_node_address + 10) = 10;
-          BACKEND_LEFT_CARRIER(node_or_type_view) = (SdsDerivationEntry *)-1;
+          BACKEND_NODE_OPCODE(node_or_type_view) = EXPR_REGISTER;
+          BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)-1;
         }
       }
     }

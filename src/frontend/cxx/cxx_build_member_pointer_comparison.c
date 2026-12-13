@@ -1,4 +1,5 @@
-/* Compare the code address and displacements of the pointer representation in the original order, stabilizing operands with side effects. */
+/* Compare the code address and displacements of two member pointers.
+   Save operands with side effects before comparing their components. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
@@ -79,7 +80,7 @@ SdsExpression *cxx_build_member_pointer_comparison(int comparison, SdsExpression
     if (sequence)
         offset_comparison = make_comma_expression(EXPR_COMMA, sequence, offset_comparison);
 
-    /* Each successful component comparison supplies the true arm of the original conditional. */
+    /* Continue to the next component only if this comparison succeeds. */
     if (owner->flags & 0x4000000) {
         field = field->next;
         field_offset = field->payload;

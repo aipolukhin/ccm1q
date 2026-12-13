@@ -4,8 +4,8 @@
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 
-char *copy_token_name();
-int next_token();
+char *copy_token_name(void);
+int next_token(void);
 int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 int ccm_find_internal_symbol(char);
