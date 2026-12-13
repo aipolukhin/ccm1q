@@ -121,7 +121,6 @@ unsigned int new_valued_label_symbol(int, char);
 int type_alignment(SdsTypeHeader *type_header);
 unsigned int emit_string_data(int, int, int, unsigned int);
 unsigned int *allocate_derivation_table(unsigned int *, int);
-int set_derivation(int, int, int, int);
 extern int statement_kinds_seen;
 extern short char_type_width;
 void begin_char_constant(void);
@@ -783,7 +782,7 @@ record_identifier_reference:
       destination.derivation_count = 1;
       destination.derivation_index = 0;
       allocate_derivation_table(&destination.derivation_table, 1);
-      set_derivation((int)&destination, 0, 3, string_data_label);
+      set_derivation(&destination, 0, 3, string_data_label);
       source = (SdsTypeHeader *)make_symbol_reference((int)found_symbol, &destination, 1);
       *pending_indirection = 1;
       statement_kinds_seen |= 0x80u;

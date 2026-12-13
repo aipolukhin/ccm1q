@@ -6,28 +6,26 @@
 short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 int *allocate_derivation_table(int *, short);
-extern int unspecified_formal_derivation;
+extern SdsDerivationEntry *unspecified_formal_derivation;
 extern int unknown_formal_derivation_initialized;
 int cxx_unknown_formal_derivation(void)
 {
-  int formal_derivation;
-  int first_formal;
-  int end_formal;
+  SdsFunctionDescriptor *formals;
+  SdsSymbol *formal_end;
 
   if ( !unknown_formal_derivation_initialized )
   {
     push_numbered_scope();
-    ccm_create_internal_symbol(&first_formal, 0, SDS_SYMBOL_FORMAL_LIST, 0);
-    ccm_create_internal_symbol(&end_formal, 0, SDS_SYMBOL_FORMAL_END, 0);
+    ccm_create_internal_symbol((int *)&formals, 0, SDS_SYMBOL_FORMAL_LIST, 0);
+    ccm_create_internal_symbol((int *)&formal_end, 0, SDS_SYMBOL_FORMAL_END, 0);
     advance_counter();
-    *(unsigned int *)(end_formal + 8) |= 8u;
-    *(unsigned int *)(first_formal + 8) |= 8u;
-    *(unsigned int *)(first_formal + 4) = 0x80000000;
-    allocate_derivation_table(&unspecified_formal_derivation, 1);
-    formal_derivation = unspecified_formal_derivation;
-    *(unsigned int *)unspecified_formal_derivation = 2;
-    *(unsigned int *)(formal_derivation + 4) = first_formal;
+    formal_end->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
+    formals->declaration_flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
+    formals->flags_and_parameter_count = 0x80000000u;
+    allocate_derivation_table((int *)&unspecified_formal_derivation, 1);
+    unspecified_formal_derivation->kind_or_flags = SDS_DERIVATION_FUNCTION;
+    unspecified_formal_derivation->polymorphic_payload = (unsigned int)formals;
     unknown_formal_derivation_initialized = 1;
   }
-  return unspecified_formal_derivation;
+  return (int)unspecified_formal_derivation;
 }

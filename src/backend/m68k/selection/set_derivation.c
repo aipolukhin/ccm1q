@@ -1,23 +1,19 @@
 #include "compiler_abi.h"
 
-int set_derivation(int header, int entry, int kind, int payload)
+int set_derivation(SdsTypeHeader *header, int entry, int kind, int payload)
 {
-  unsigned int *entry_words;
+  SdsDerivationEntry *row;
 
-  if ( *(short *)(header + 2) >= 0 )
-  {
-    entry_words = (unsigned int *)(8 * entry + 8 * *(short *)(header + 2) + *(unsigned int *)(header + 4));
-  }
-  else
-  {
-    if ( !entry )
-    {
-      *(unsigned short *)(header + 2) = -(short)kind;
+  if (header->derivation_index >= 0) {
+    row = &header->derivation_table[header->derivation_index + entry];
+  } else {
+    if (!entry) {
+      header->derivation_index = -(short)kind;
       return -kind;
     }
-    entry_words = (unsigned int *)(8 * entry - 8 + *(unsigned int *)(header + 4));
+    row = &header->derivation_table[entry - 1];
   }
-  *entry_words = kind;
-  entry_words[1] = payload;
+  row->kind_or_flags = kind;
+  row->polymorphic_payload = payload;
   return payload;
 }

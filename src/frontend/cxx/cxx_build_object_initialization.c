@@ -11,7 +11,6 @@ int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot
 int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **node_slot);
 int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
 unsigned int *allocate_derivation_table(unsigned int *table_slot, int slots);
-int set_derivation(int header, int entry, int kind, int payload);
 int set_derivation_at(int header, int entry, int kind, int payload);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
@@ -40,7 +39,7 @@ SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsEx
         argument_type.kind_qualifiers = object_type->kind_qualifiers;
         argument_type.derivation_count = 1;
         argument_type.derivation_index = 0;
-        set_derivation((int)&argument_type, 0, 8, 0);
+        set_derivation(&argument_type, 0, 8, 0);
         set_derivation_at((int)&argument_type, 1, 0, (int)owner);
         arguments = backend_convert_expression_type(arguments, &argument_type);
     }

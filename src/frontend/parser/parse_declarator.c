@@ -59,7 +59,7 @@ extern char str_old_style_function_definition_il[];
 char report_message_0x12(char *Source);
 extern char str_old_style_function_definition_is[];
 extern char str_missing_identifier_in_declarator[];
-void parse_declarator(int derivation_rows, unsigned int *row_count, int row_capacity, int declarator_flags)
+void parse_declarator(SdsDerivationEntry *rows, int *row_count, int row_capacity, int declarator_flags)
 {
   SdsExpression *dimension_expression;
   SdsExpression *dimension_mark;
@@ -124,9 +124,9 @@ parse_pointer_prefix:
     if ( token_value != TOKEN_IDENTIFIER )
     {
       if ( token_value == TOKEN_STAR )
-        prefix_row_kind = 4;
+        prefix_row_kind = SDS_DERIVATION_POINTER;
       else
-        prefix_row_kind = 8;
+        prefix_row_kind = SDS_DERIVATION_REFERENCE;
       goto read_pointer_qualifiers;
     }
     cxx_copy_lookup_state(&saved_lookup, &cxx_class_depth);
@@ -145,7 +145,7 @@ parse_pointer_prefix:
     if ( token_value != TOKEN_STAR )
       break;
     cxx_explicit_scope = 0;
-    prefix_row_kind = 16;
+    prefix_row_kind = SDS_DERIVATION_MEMBER_POINTER;
 read_pointer_qualifiers:
     while ( 1 )
     {
@@ -153,18 +153,18 @@ read_pointer_qualifiers:
       if ( token_value != TOKEN_KEYWORD_CONST && token_value != TOKEN_KEYWORD_VOLATILE )
         break;
       if ( token_value == TOKEN_KEYWORD_CONST )
-        prefix_row_kind |= 1u;
+        prefix_row_kind |= SDS_DERIVATION_CONST;
       else
-        prefix_row_kind |= 2u;
+        prefix_row_kind |= SDS_DERIVATION_VOLATILE;
     }
     if ( prefix_rows + *row_count < row_capacity )
     {
-      ++prefix_rows;
-      *(unsigned int *)(derivation_rows + 8 * (row_capacity - prefix_rows)) = prefix_row_kind;
-      if ( (prefix_row_kind & 0x10) != 0 )
+      SdsDerivationEntry *row = &rows[row_capacity - ++prefix_rows];
+      row->kind_or_flags = prefix_row_kind;
+      if ( (prefix_row_kind & SDS_DERIVATION_MEMBER_POINTER) != 0 )
       {
         member_pointer_class = saved_lookup.scopes[saved_lookup.depth - 1];
-        *(unsigned int *)(derivation_rows + 8 * (row_capacity - prefix_rows) + 4) = (unsigned int)member_pointer_class;
+        row->polymorphic_payload = (unsigned int)member_pointer_class;
         if ( member_pointer_class->payload )
         {
           if ( (member_pointer_class->flags & 0x02000000u) != 0 )
@@ -198,7 +198,7 @@ read_pointer_qualifiers:
       }
       else
       {
-        *(unsigned int *)(derivation_rows + 8 * (row_capacity - prefix_rows) + 4) = 0;
+        row->polymorphic_payload = 0;
       }
     }
     else
@@ -291,7 +291,7 @@ parse_direct_declarator:
         default:
           break;
       }
-      parse_declarator(derivation_rows, row_count, row_capacity - prefix_rows, declarator_flags & 0xFFFFFFFB);
+      parse_declarator(rows, row_count, row_capacity - prefix_rows, declarator_flags & 0xFFFFFFFB);
       expect_token(TOKEN_RIGHT_PAREN);
       while ( 1 )
       {
@@ -349,8 +349,8 @@ parse_array_or_function_suffix:
           }
           if ( prefix_rows + *row_count < row_capacity )
           {
-            *(unsigned int *)(derivation_rows + 8 * *row_count) = 3;
-            *(unsigned int *)(derivation_rows + 8 * (*row_count)++ + 4) = dimension;
+            rows[*row_count].kind_or_flags = SDS_DERIVATION_ARRAY;
+            rows[(*row_count)++].polymorphic_payload = dimension;
             continue;
           }
         }
@@ -360,7 +360,7 @@ parse_array_or_function_suffix:
             break;
           member_function_scope = 0;
           if ( compiler_options.dialect )
-            member_function_scope = cxx_member_function_scope((const SdsDerivationEntry *)derivation_rows, *row_count);
+            member_function_scope = cxx_member_function_scope(rows, *row_count);
           token_value = next_token();
           if ( token_value == TOKEN_RIGHT_PAREN )
           {
@@ -417,8 +417,8 @@ parse_array_or_function_suffix:
           }
           if ( prefix_rows + *row_count < row_capacity )
           {
-            *(unsigned int *)(derivation_rows + 8 * *row_count) = 2;
-            *(unsigned int *)(derivation_rows + 8 * (*row_count)++ + 4) = parameters_descriptor;
+            rows[*row_count].kind_or_flags = SDS_DERIVATION_FUNCTION;
+            rows[(*row_count)++].polymorphic_payload = (unsigned int)parameters_descriptor;
             continue;
           }
         }
@@ -428,9 +428,9 @@ parse_array_or_function_suffix:
   }
   while ( prefix_rows )
   {
-    *(unsigned int *)(derivation_rows + 8 * *row_count) = *(unsigned int *)(derivation_rows + 8 * (row_capacity - prefix_rows));
-    prefix_row_kind = *(unsigned int *)(derivation_rows + 8 * *row_count);
-    *(unsigned int *)(derivation_rows + 8 * (*row_count)++ + 4) = *(unsigned int *)(derivation_rows + 8 * (row_capacity - prefix_rows--) + 4);
+    int index = row_capacity - prefix_rows;
+    rows[(*row_count)++] = rows[index];
+    --prefix_rows;
   }
   if ( (declarator_flags & 1) != 0 && !identifier_text )
     ccm_raw_template_message(str_missing_identifier_in_declarator);

@@ -41,7 +41,6 @@ extern char str_inst_using_plate_0x_rbusy_0x[];
 extern unsigned int ccm_busy_register_mask;
 extern SdsTypeHeader left_operand_type;
 extern SdsTypeHeader right_operand_type;
-void close_call_spills(int);
 int save_registers(int);
 int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
@@ -337,7 +336,7 @@ int inst(
         node_replaced = 0;
         copy_words8(&left_operand_type, left_header_words);
         copy_words8(&right_operand_type, right_header_words);
-        close_call_spills((int)node);
+        close_call_spills(node);
         preserved_register_mask = backend_expand_rule_template(
                                                        candidate_rule,
                                                        node,

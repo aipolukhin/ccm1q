@@ -20,7 +20,6 @@ int header_is_function(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
 int make_tagged_type(int, int);
 SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size);
-int set_derivation(int, int, int, int);
 int set_derivation_at(int, int, int, int);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
@@ -112,7 +111,7 @@ void cxx_complete_virtual_class_layout(SdsSymbol *defining_class)
         make_tagged_type((int)&type_header, (int)defining_class);
         type_header.derivation_table = cxx_make_thunk_parameter_table(&type_header, 4, 3);
         type_header.derivation_count = 2;
-        set_derivation((int)&type_header, 1, 8, 0);
+        set_derivation(&type_header, 1, 8, 0);
         set_derivation_at((int)&type_header, 2, 0, (int)defining_class);
         mark_parameters(&type_header);
         member_record = (SdsSymbol *)*ccm_create_internal_symbol((int *)&cursor, str_operator_2, SDS_SYMBOL_MEMBER, 0);

@@ -6,7 +6,6 @@ void flush_bit_fields(SdsSymbol **first_member, int *byte_count,
                                        signed char *used_bits, int allocation_mode);
 extern short int_type_width;
 unsigned int *allocate_derivation_table(unsigned int *derivation_table_out, int entry_count);
-int set_derivation(int header, int entry, int kind, int payload);
 extern char identifier_text;
 int add_member_symbol(SdsSymbol *owner_record, SdsTypeHeader *member_type,
                                      int member_flags);
@@ -36,7 +35,7 @@ void declare_bit_field(SdsSymbol **first_member, int *byte_count, signed char *u
         allocate_derivation_table((unsigned int *)&member_type->derivation_table, 1);
         member_type->derivation_index = 0;
         unsigned int mode_word = 1u | ((unsigned int)width << 8) | ((unsigned int)*used_bits << 16);
-        set_derivation((int)member_type, 0, 0, mode_word);
+        set_derivation(member_type, 0, 0, mode_word);
         *used_bits += width;
         if (identifier_text)
         {

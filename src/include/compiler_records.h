@@ -408,11 +408,26 @@ struct SdsTypeHeader
   SdsDerivationEntry *derivation_table;
 };
 
+enum SdsDerivationKind {
+  SDS_DERIVATION_FUNCTION = 2,
+  SDS_DERIVATION_ARRAY = 3,
+  SDS_DERIVATION_POINTER = 4,
+  SDS_DERIVATION_REFERENCE = 8,
+  SDS_DERIVATION_MEMBER_POINTER = 16
+};
+
+enum SdsDerivationQualifier {
+  SDS_DERIVATION_CONST = 1,
+  SDS_DERIVATION_VOLATILE = 2,
+};
+
 struct SdsDerivationEntry
 {
   int kind_or_flags;
   unsigned int polymorphic_payload;
 };
+
+int set_derivation(SdsTypeHeader *header, int entry, int kind, int payload);
 
 struct SdsExpression
 {

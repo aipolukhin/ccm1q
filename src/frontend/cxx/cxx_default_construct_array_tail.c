@@ -28,7 +28,6 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 unsigned int *allocate_derivation_table(unsigned int *table_slot, int slots);
-int set_derivation(int header, int entry, int kind, int payload);
 int set_derivation_at(int header, int entry, int kind, int payload);
 int cxx_default_construct_array(int destination_object, SdsTypeHeader *array_type, int construction_mode);
 void add_or_note_expression(int statement_tree);
@@ -71,7 +70,7 @@ void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int 
     array_type.derivation_count = 1;
     array_type.derivation_index = 0;
     allocate_derivation_table((unsigned int *)&array_type.derivation_table, 2);
-    set_derivation((int)&array_type, 0, 3, remaining_bytes);
+    set_derivation(&array_type, 0, 3, remaining_bytes);
     set_derivation_at((int)&array_type, 1, 0, (int)owner);
     int initialization = cxx_default_construct_array((int)tail_address, &array_type, 0);
     if (initializer_symbol->record_class == SDS_SYMBOL_FRAME_OBJECT) {

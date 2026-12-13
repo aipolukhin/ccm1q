@@ -209,7 +209,6 @@ int unlink_internal_symbol_from_hash(SdsSymbol *);
 int shift_register(int);
 int absorb_open_spills(int, int stack_offset);
 int derivation_entry_count(SdsTypeHeader *type_header);
-int set_derivation(int, int, int, int);
 extern unsigned int scratch_registers;
 extern int interrupt_saved_registers;
 int endfrm(int, int, int, int);
@@ -889,7 +888,7 @@ compare_definition_with_declaration:
      || frame_pointer_mode == 3 && (frame_link_bytes + formal_area_bias != formal_area_end || allocation_size);
   negative_frame_size = -allocation_size;
   frame_entry_index = derivation_entry_count(&function_type);
-  set_derivation((int)&function_type, frame_entry_index, 0, negative_frame_size);
+  set_derivation(&function_type, frame_entry_index, 0, negative_frame_size);
   if ( is_interrupt )
     unsaved_registers = scratch_registers & ~interrupt_saved_registers;
   else
@@ -898,7 +897,7 @@ compare_definition_with_declaration:
                                        & (scratch_registers_used | registers_taken);
   registers_word = registers_taken | (!needs_frame_link ? 0x40000000 : 0);
   registers_entry_index = derivation_entry_count(&function_type);
-  set_derivation((int)&function_type, registers_entry_index + 1, 0, registers_word);
+  set_derivation(&function_type, registers_entry_index + 1, 0, registers_word);
   select_section(0);
   if ( returns_void || return_in_memory )
     endfrm(needs_frame_link, is_interrupt, argument_bytes, -1);

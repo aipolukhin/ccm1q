@@ -8,7 +8,6 @@ char ccm_raw_template_message(char *Source);
 extern char str_constructor_destructor_cannot_ha[];
 extern char identifier_text[256];
 void *copy_type_derivations(SdsTypeHeader *type_header, int, int);
-int set_derivation(int, int, int, int);
 int set_derivation_at(int, int, int, int);
 int copy_words8(unsigned int *, unsigned int *);
 extern int cxx_lookup_pending;
@@ -77,7 +76,7 @@ SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int
         else
           prepared_type.kind_qualifiers = CCM1Q_TYPE_KIND_UNION;
         prepared_type.derivation_count = 2;
-        set_derivation((int)&prepared_type, 1, 4, 0);
+        set_derivation(&prepared_type, 1, 4, 0);
         set_derivation_at((int)&prepared_type, 2, 0, (int)lookup_class);
         copy_words8(function_type, &prepared_type);
         identifier_text[0] = 0;
@@ -176,7 +175,7 @@ SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int
               {
                 copy_type_derivations(function_type, (int)&type_header, 0);
                 marked_count = ccm_derivation_kind(&type_header);
-                set_derivation((int)&type_header, 0, marked_count, byte_count);
+                set_derivation(&type_header, 0, marked_count, byte_count);
                 copy_words8(function_type, &type_header);
               }
             }

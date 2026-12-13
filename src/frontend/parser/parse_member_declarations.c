@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
 #include "frontend_scope.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
@@ -276,7 +277,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
           if ( peek_token() == TOKEN_SEMICOLON )
           {
             next_token();
-            if ( aggregate_kind != 12 || (member_symbol = ccm_function_descriptor(&destination), *(unsigned char *)(member_symbol + 48)) )
+            if ( aggregate_kind != 12 || (member_symbol = ccm_function_descriptor(&destination), ((const SdsSymbol *)member_symbol)->name[0]) )
             {
               if ( (char)member_storage == 115 )
                 friend_list = (int)cxx_add_friend((SdsSymbol *)friend_list, &destination);
@@ -363,12 +364,12 @@ finish_member_type:
           if ( !lib_strcmp(struct_record->name, &identifier_text) )
             report_error_with_text(str_member_has_same_name_as_class, (int)&identifier_text);
           created_symbol = *ccm_create_internal_symbol(&member_symbol, &identifier_text, SDS_SYMBOL_TYPEDEF, 0);
-          copy_words8((unsigned int *)(created_symbol + 24), &member_type);
+          ((SdsSymbol *)created_symbol)->type_header = member_type;
           if ( typedef_tag_type((unsigned int *)member_symbol, &member_type) )
             copy_words8(&destination, &member_type);
           cxx_declare_nested_type(&member_type, 2);
           if ( member_access_flags )
-            *(unsigned int *)(member_symbol + 8) |= member_access_flags;
+            ((SdsSymbol *)member_symbol)->flags |= member_access_flags;
         }
         else if ( (char)member_storage == 89 )
         {
@@ -377,7 +378,7 @@ finish_member_type:
           if ( scope_stack_top->lookup_floor )
             ccm_raw_template_message(str_static_members_not_allowed_for_l);
           member_symbol = add_member_symbol(struct_record, &member_type, member_access_flags);
-          *(unsigned int *)(member_symbol + 8) |= 0x2000000u;
+          ((SdsSymbol *)member_symbol)->flags |= SDS_MEMBER_STATIC;
         }
         else
         {
@@ -394,7 +395,7 @@ finish_member_type:
             {
               member_symbol = (int)complete_struct_descriptor(&source);
               created_symbol = member_symbol;
-              if ( !*(unsigned int *)(member_symbol + 4) )
+              if ( !((const SdsTypeDescriptor *)member_symbol)->size )
               {
                 make_pointer_type(&member_type, &source);
                 copy_words8(&member_type, &source);
@@ -414,10 +415,10 @@ finish_member_type:
             field_width_expression = parse_nested(1, 0);
             member_symbol = (int)decay_operand(field_width_expression);
             type_header = (SdsTypeHeader *)member_symbol;
-            if ( *(unsigned char *)(member_symbol + 10) == 8 && ccm_header_is_integer(type_header) )
+            if ( ((const SdsExpression *)member_symbol)->opcode == EXPR_CONSTANT && ccm_header_is_integer(type_header) )
             {
-              if ( (int)type_header[3].derivation_table >= 0 )
-                field_width = (int)type_header[3].derivation_table;
+              if ( (int)((const SdsExpression *)member_symbol)->value_or_left >= 0 )
+                field_width = (int)((const SdsExpression *)member_symbol)->value_or_left;
               else
                 ccm_raw_template_message(str_field_width_must_be_positive);
             }
@@ -448,7 +449,7 @@ finish_member_type:
           {
             member_offset = allocate_member_offset(&allocation_size, &member_type, allocation_mode, 0);
             member_symbol = add_member_symbol(struct_record, &member_type, member_access_flags);
-            *(unsigned int *)(member_symbol + 4) = member_offset;
+            ((SdsSymbol *)member_symbol)->payload = member_offset;
           }
         }
         goto read_member_separator;

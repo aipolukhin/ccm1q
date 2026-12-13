@@ -30,7 +30,6 @@ unsigned int copy_words8(unsigned int *, const unsigned int *);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 int set_derivation_at(int, int, int, int);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-int set_derivation(int, int, int, int);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern int cxx_operator_symbol;
@@ -198,7 +197,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
               else
               {
                 return_type_payload = ccm_header_mode_word(&conversion_type_copy);
-                set_derivation((int)&rebuilt_function_type, work_count, return_derivation, return_type_payload);
+                set_derivation(&rebuilt_function_type, work_count, return_derivation, return_type_payload);
               }
               ccm_header_base_step(&conversion_type_copy, &conversion_type_copy);
               ++rebuilt_function_type.derivation_count;

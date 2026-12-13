@@ -4,7 +4,6 @@
 int copy_words8(unsigned int *, unsigned int *);
 void *copy_type_derivations(SdsTypeHeader *type_header, int, int);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
-int set_derivation(int, int, int, int);
 int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_type)
 {
   int derivation_kind;
@@ -13,5 +12,5 @@ int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_typ
   copy_words8(&type_header, source_type);
   copy_type_derivations(&type_header, destination_type, 0);
   derivation_kind = ccm_derivation_kind(&type_header);
-  return set_derivation(destination_type, 0, derivation_kind ^ 0xC, 0);
+  return set_derivation((SdsTypeHeader *)destination_type, 0, derivation_kind ^ 0xC, 0);
 }

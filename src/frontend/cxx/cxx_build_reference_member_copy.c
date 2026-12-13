@@ -3,7 +3,6 @@
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 int *new_scoped_symbol(int *, char *Source, char);
 extern char reference_wrapper_tag_name[4];
 int backend_type_size_bytes(SdsTypeHeader *type_header);
@@ -17,7 +16,7 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-SdsExpression *cxx_build_reference_member_copy(unsigned int *member_type, SdsExpression *destination_object, SdsExpression *source_object)
+SdsExpression *cxx_build_reference_member_copy(const SdsTypeHeader *member_type, SdsExpression *destination_object, SdsExpression *source_object)
 {
   int record_bytes;
   SdsExpression *destination_record_address;
@@ -25,26 +24,26 @@ SdsExpression *cxx_build_reference_member_copy(unsigned int *member_type, SdsExp
   SdsTypeHeader source;
   int temporary_symbol;
   SdsTypeHeader type_header;
-  int current_record;
+  SdsSymbol *current_record;
   int wrapper_record;
   SdsExpression *destination_record;
   SdsExpression *source_record;
 
-  copy_words8(&type_header, member_type);
-  current_record = *new_scoped_symbol(&wrapper_record, reference_wrapper_tag_name, SDS_SYMBOL_STRUCT_TAG);
+  type_header = *member_type;
+  current_record = (SdsSymbol *)*new_scoped_symbol(&wrapper_record, reference_wrapper_tag_name, SDS_SYMBOL_STRUCT_TAG);
   record_bytes = backend_type_size_bytes(&type_header);
-  *(unsigned int *)(current_record + 4) = record_bytes;
-  *(unsigned int *)(current_record + 8) |= 0x88u;
+  current_record->payload = record_bytes;
+  current_record->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT | 0x80u;
   make_tagged_type((int)&source, wrapper_record);
   push_new_scope();
   temporary_symbol = add_member_symbol((SdsSymbol *)wrapper_record, &type_header, 0);
-  current_record = temporary_symbol;
-  *(unsigned int *)(temporary_symbol + 4) = 0;
-  *(unsigned int *)(current_record + 8) |= 8u;
+  current_record = (SdsSymbol *)temporary_symbol;
+  current_record->payload = 0;
+  current_record->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
   advance_scope_stack();
-  current_record = *ccm_create_internal_symbol(&temporary_symbol, reference_wrapper_end_name, SDS_SYMBOL_STRUCT_END, 0);
-  *(unsigned int *)(current_record + 4) = 0;
-  *(unsigned int *)(current_record + 8) |= 8u;
+  current_record = (SdsSymbol *)*ccm_create_internal_symbol(&temporary_symbol, reference_wrapper_end_name, SDS_SYMBOL_STRUCT_END, 0);
+  current_record->payload = 0;
+  current_record->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
   make_pointer_type(&source, &type_header);
   destination_record_address = backend_convert_expression_type(destination_object, &type_header);
   destination_record = make_indirection(destination_record_address);

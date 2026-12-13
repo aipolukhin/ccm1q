@@ -7,7 +7,6 @@ int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header,
                                            int allocation_mode, void **diagnostic_context);
 extern short ccm_type_widths[];
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-int set_derivation(int header, int entry, int kind, int payload);
 void flush_bit_fields(SdsSymbol **first_member, int *byte_count,
                                signed char *used_bits, int allocation_mode);
 
@@ -38,7 +37,7 @@ void flush_bit_fields(SdsSymbol **first_member, int *byte_count,
         if (unit_bytes != 1)
         {
             unsigned int mode = ccm_header_mode_word(&member->type_header);
-            set_derivation((int)&member->type_header, 0, 0,
+            set_derivation(&member->type_header, 0, 0,
                            unit_bytes | (mode & 0x00ffff00u));
         }
     }

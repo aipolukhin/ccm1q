@@ -13,7 +13,6 @@ int copy_words8(unsigned int *, unsigned int *);
 int accept_left_brace(void);
 unsigned int emit_string_data(int, int, int, unsigned int);
 extern int initializer_space_kind;
-int set_derivation(int, int, int, int);
 unsigned int add_data_pad(int, unsigned int);
 int ccm_raw_template_message(char *Source);
 extern char str_string_too_large_for_array[];
@@ -62,7 +61,7 @@ int initialize_array(SdsTypeHeader *array_type)
     if ( open_bound )
     {
       string_length = emit_string_data(initializer_space_kind, 0, 0, 0);
-      set_derivation((int)array_type, 0, 3, string_length);
+      set_derivation(array_type, 0, 3, string_length);
     }
     else
     {
@@ -99,7 +98,7 @@ int initialize_array(SdsTypeHeader *array_type)
             break;
           expect_token(TOKEN_COMMA);
         }
-        set_derivation((int)array_type, 0, 3, total_bytes);
+        set_derivation(array_type, 0, 3, total_bytes);
       }
       else
       {

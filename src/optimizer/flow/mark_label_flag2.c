@@ -10,7 +10,7 @@ void mark_label_flag2(SdsSourceFlowBlock *block, const SdsSourceStatement *defin
       return;
     if (action->kind == SDS_ACTION_SOURCE_LABEL && action->source_label->label_source_position) {
       action->flags |= SDS_ACTION_FOLD;
-      block->flags |= 0x10000u;
+      block->flags |= SDS_BLOCK_FOLDED_EXIT;
       return;
     }
   }

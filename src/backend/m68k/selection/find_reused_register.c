@@ -14,7 +14,6 @@ int ccm_same_expression(int left, int right);
 int tree_uses_register_mask(int tree, int register_id);
 extern SdsTypeHeader *codegen_expression_root;
 SdsExpression *backend_copy_expression_node(const void *tree);
-void claim_reused_registers_in_tree(unsigned int tree, int skip_search, int parent_opcode, int operand_in_place);
 
 static const SdsReuseEntry *find_cached_expression(SdsExpression *tree)
 {
@@ -95,6 +94,6 @@ int find_reused_register(SdsExpression *tree, int skip_search, enum SdsReuseLook
   }
   if ( mode == SDS_REUSE_USE_REGISTER && opcode == EXPR_INDIRECTION
     && (tree->flags & (EXPR_STACK_OFFSET | 1)) == 0 )
-    claim_reused_registers_in_tree(tree->value_or_left, 0, tree->opcode, 1);
+    claim_reused_registers_in_tree((SdsExpression *)tree->value_or_left, 0, tree->opcode, 1);
   return -1;
 }

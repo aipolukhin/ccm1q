@@ -10316,7 +10316,7 @@ static uint8_t conversion_best_result_type[8] CCM1Q_DATA_AT(conversion_best_resu
 static uint32_t unknown_formal_derivation_initialized_storage CCM1Q_DATA_AT(unknown_formal_derivation_initialized_storage) = 0;
 static uint32_t conversion_kind CCM1Q_DATA_AT(conversion_kind) = 0;
 static uint8_t conversion_target_type[8] CCM1Q_DATA_AT(conversion_target_type) = {0};
-static uint32_t unspecified_formal_derivation CCM1Q_DATA_AT(unspecified_formal_derivation) = 0;
+static SdsDerivationEntry *unspecified_formal_derivation CCM1Q_DATA_AT(unspecified_formal_derivation) = 0;
 CCM1Q_ZERO_SPAN(4);
 static char *header_line_storage[ASSEMBLY_HEADER_LINE_LIMIT] CCM1Q_DATA_AT(header_line_storage) = {0};
 static int32_t listing_saved_position_storage CCM1Q_DATA_AT(listing_saved_position_storage) = 0;

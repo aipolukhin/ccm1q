@@ -3,7 +3,6 @@
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 int copy_words8(unsigned int *, unsigned int *);
 unsigned int copy_type_derivations(SdsTypeHeader *type_header, SdsTypeHeader *, unsigned int);
-int set_derivation(int, int, int, int);
 unsigned int derivation_payload_at(SdsTypeHeader *type_header, int index);
 unsigned int set_derivation_at(SdsTypeHeader *, int, unsigned int, int);
 SdsTypeHeader *add_type_qualifier(SdsTypeHeader *type_header, char base_qualifier, int pointer_qualifier)
@@ -34,7 +33,7 @@ SdsTypeHeader *add_type_qualifier(SdsTypeHeader *type_header, char base_qualifie
   copy_words8(&saved_type, type_header);
   copy_type_derivations(&saved_type, type_header, 0);
   if ( ((unsigned char)derivation_kind_value & 0x10) == 0 )
-    return (SdsTypeHeader *)set_derivation((int)type_header, index, (unsigned int)derivation_kind_value | pointer_qualifier, 0);
+    return (SdsTypeHeader *)set_derivation(type_header, index, (unsigned int)derivation_kind_value | pointer_qualifier, 0);
   derivation_payload = derivation_payload_at(&saved_type, index);
   return (SdsTypeHeader *)set_derivation_at(type_header, index, (unsigned int)derivation_kind_value | pointer_qualifier, derivation_payload);
 }

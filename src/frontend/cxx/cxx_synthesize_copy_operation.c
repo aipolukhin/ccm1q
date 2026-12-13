@@ -43,7 +43,7 @@ int derivation_has_kind8(SdsTypeHeader *type_header);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int check_const_assignments(int);
 int base_type_is_array(SdsTypeHeader *);
-unsigned int cxx_build_reference_member_copy(SdsTypeHeader *, SdsExpression *node, SdsExpression *);
+SdsExpression *cxx_build_reference_member_copy(const SdsTypeHeader *, SdsExpression *, SdsExpression *);
 int header_is_function(SdsTypeHeader *type_header);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
@@ -217,7 +217,7 @@ append_member_copy:
             member_copy = (SdsExpression *)check_const_assignments((int)member_assignment);
             goto append_member_copy;
           }
-          reference_member_copy = (SdsExpression *)cxx_build_reference_member_copy(&cursor->type_header, offset_argument_pair, source_member_address);
+          reference_member_copy = cxx_build_reference_member_copy(&cursor->type_header, offset_argument_pair, source_member_address);
           append_expression_sequence((SdsExpression **)&copy_sequence, (SdsExpression *)reference_member_copy);
         }
       }

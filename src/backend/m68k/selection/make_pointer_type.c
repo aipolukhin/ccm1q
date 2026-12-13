@@ -2,7 +2,6 @@
 
 int derivation_entry_count(SdsTypeHeader *type_header);
 unsigned int *allocate_derivation_table(unsigned int *, int);
-int set_derivation(int, int, int, int);
 void *copy_derivations(void *, void *Src, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination)
 {
@@ -17,10 +16,10 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination)
     needs_descriptor_entry = (destination->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) >= 9 && (destination->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) <= 0xC;
     allocate_derivation_table(&destination->derivation_table, needs_descriptor_entry + destination->derivation_count);
     destination->derivation_index = 0;
-    set_derivation((int)destination, 0, 4, 0);
+    set_derivation(destination, 0, 4, 0);
     if ( source->derivation_count && source->derivation_index < 0 )
     {
-      set_derivation((int)destination, 1, -source->derivation_index, 0);
+      set_derivation(destination, 1, -source->derivation_index, 0);
       if ( source_entry_count )
         copy_derivations(&destination->derivation_table[2], source->derivation_table, source_entry_count);
     }

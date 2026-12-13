@@ -7,12 +7,10 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *parameter_type);
 short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_thunk_this_parameter[];
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_dtor[];
 extern char str_thunk_that_parameter[];
 int *allocate_derivation_table(int *, short);
-int set_derivation(int, int, int, int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int set_derivation_at(int, int, int, int);
 int cxx_encode_formal_byte_count(int);
@@ -23,46 +21,46 @@ SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, i
   SdsDerivationEntry *formals_derivation;
   int byte_count;
   SdsTypeHeader parameter_type;
-  int formal_list;
-  int parameter_symbol;
+  SdsFunctionDescriptor *formal_list;
+  SdsSymbol *parameter_symbol;
 
   make_pointer_type(type_header, &parameter_type);
   byte_count = 0;
   push_numbered_scope();
-  ccm_create_internal_symbol(&formal_list, 0, SDS_SYMBOL_FORMAL_LIST, 0);
-  ccm_create_internal_symbol(&parameter_symbol, str_thunk_this_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
-  *(unsigned int *)(parameter_symbol + 8) |= 0x200u;
-  copy_words8((unsigned int *)(parameter_symbol + 24), (const unsigned int *)&parameter_type);
+  ccm_create_internal_symbol((int *)&formal_list, 0, SDS_SYMBOL_FORMAL_LIST, 0);
+  ccm_create_internal_symbol((int *)&parameter_symbol, str_thunk_this_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
+  parameter_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
+  parameter_symbol->type_header = parameter_type;
   allocate_member_offset(&byte_count, &parameter_type, 3, 0);
   if ( thunk_kind == 2 )
   {
-    ccm_create_internal_symbol(&parameter_symbol, str_dtor, SDS_SYMBOL_FRAME_OBJECT, 0);
-    *(unsigned int *)(parameter_symbol + 8) |= 0x200u;
+    ccm_create_internal_symbol((int *)&parameter_symbol, str_dtor, SDS_SYMBOL_FRAME_OBJECT, 0);
+    parameter_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
     parameter_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
     parameter_type.derivation_count = 0;
-    copy_words8((unsigned int *)(parameter_symbol + 24), (const unsigned int *)&parameter_type);
+    parameter_symbol->type_header = parameter_type;
     allocate_member_offset(&byte_count, &parameter_type, 3, 0);
   }
   else if ( thunk_kind == 3 || thunk_kind == 4 )
   {
-    ccm_create_internal_symbol(&parameter_symbol, str_thunk_that_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
-    *(unsigned int *)(parameter_symbol + 8) |= 0x200u;
+    ccm_create_internal_symbol((int *)&parameter_symbol, str_thunk_that_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
+    parameter_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
     allocate_derivation_table((int *)&parameter_type.derivation_table, 2);
     parameter_type.kind_qualifiers = type_header->kind_qualifiers;
     parameter_type.derivation_count = 1;
     parameter_type.derivation_index = 0;
-    set_derivation((int)&parameter_type, 0, 8, 0);
+    set_derivation(&parameter_type, 0, 8, 0);
     class_referent = ccm_function_descriptor(type_header);
     set_derivation_at((int)&parameter_type, 1, 0, class_referent);
-    copy_words8((unsigned int *)(parameter_symbol + 24), (const unsigned int *)&parameter_type);
+    parameter_symbol->type_header = parameter_type;
     allocate_member_offset(&byte_count, &parameter_type, 3, 0);
   }
-  ccm_create_internal_symbol(&parameter_symbol, 0, SDS_SYMBOL_FORMAL_END, 0);
+  ccm_create_internal_symbol((int *)&parameter_symbol, 0, SDS_SYMBOL_FORMAL_END, 0);
   advance_counter();
   formal_list_flags = cxx_encode_formal_byte_count(byte_count);
-  *(unsigned int *)(formal_list + 4) = formal_list_flags;
+  formal_list->flags_and_parameter_count = formal_list_flags;
   allocate_derivation_table((int *)&formals_derivation, derivation_size);
-  formals_derivation->kind_or_flags = 2;
-  formals_derivation->polymorphic_payload = formal_list;
+  formals_derivation->kind_or_flags = SDS_DERIVATION_FUNCTION;
+  formals_derivation->polymorphic_payload = (unsigned int)formal_list;
   return formals_derivation;
 }
