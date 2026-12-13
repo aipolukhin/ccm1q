@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 
-int set_derivation_at(int header, int entry, int kind, int payload)
+int set_derivation_at(SdsTypeHeader *header, int entry, int kind, int payload)
 {
-  unsigned int *entry_words;
-
-  entry_words = (unsigned int *)(8 * entry + 8 * *(short *)(header + 2) + *(unsigned int *)(header + 4));
-  *entry_words = kind;
-  entry_words[1] = payload;
+  SdsDerivationEntry *row = &header->derivation_table[header->derivation_index + entry];
+  row->kind_or_flags = kind;
+  row->polymorphic_payload = payload;
   return payload;
 }

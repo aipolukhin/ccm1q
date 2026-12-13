@@ -27,10 +27,9 @@ int test_bit_field(int test_node, int crunch_flags)
   int field_shift;
   SdsExpression *truth_value;
 
-  field_view = (SdsTypeHeader *)test_node;
-  if ( *(unsigned char *)(test_node + 10) != 34 )
+  if ( ((const SdsExpression *)test_node)->opcode != EXPR_TEST_VALUE )
     return 0;
-  field_operand = (SdsTypeHeader *)field_view[3].derivation_table;
+  field_operand = &((SdsExpression *)((SdsExpression *)test_node)->value_or_left)->type_header;
   field_view = field_operand;
   if ( !header_is_bit_field(field_operand) )
     return 0;

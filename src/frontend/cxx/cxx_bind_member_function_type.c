@@ -10,8 +10,6 @@ unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 int make_tagged_type(int, int);
 int copy_words8(unsigned int *, unsigned int *);
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
-void *copy_type_derivations(SdsTypeHeader *, int, int);
-int set_derivation_at(int, int, int, int);
 extern char implicit_this_name[];
 extern char copied_parameter_name[];
 void cxx_bind_member_function_type(SdsTypeHeader *type, SdsSymbol *owner)
@@ -38,7 +36,7 @@ void cxx_bind_member_function_type(SdsTypeHeader *type, SdsSymbol *owner)
     }
     ccm_create_internal_symbol((unsigned int *)&new_parameter, 0, SDS_SYMBOL_FORMAL_END, 0);
     advance_counter();
-    copy_type_derivations(type, (int)&member_type, 0);
-    set_derivation_at((int)&member_type, 0, 2, (int)scope_start);
+    copy_type_derivations(type, &member_type, 0);
+    set_derivation_at(&member_type, 0, 2, (int)scope_start);
     copy_words8((unsigned int *)type, (unsigned int *)&member_type);
 }

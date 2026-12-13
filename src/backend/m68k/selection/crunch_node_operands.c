@@ -17,7 +17,7 @@ void crunch_node_operands(SdsExpression *node)
     if ( backend_parent_rules_by_opcode[EXPR_SUBTRACT] )
     {
       right_operand = (ccm1q_expression_view *)snapshot.high_word_or_right;
-      if ( *(unsigned char *)(snapshot.high_word_or_right + 10) == 16 )
+      if ( right_operand->opcode == EXPR_NEGATE )
       {
         snapshot.opcode = EXPR_SUBTRACT;
         node->opcode = EXPR_SUBTRACT;

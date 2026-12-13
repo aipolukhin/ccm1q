@@ -48,7 +48,7 @@ int multiply_by_constant(int constant_node, int operand)
   int operand_effects;
 
   constant_view = constant_node;
-  multiplier = *(unsigned int *)(constant_node + 28);
+  multiplier = ((const SdsExpression *)constant_node)->value_or_left;
   top_bit_position = 0;
   add_terms = 0;
   sub_terms = 0;
@@ -111,6 +111,7 @@ int multiply_by_constant(int constant_node, int operand)
         bit >>= 1;
         --bit_position;
       }
+      const SdsExpression *multiplicand = (const SdsExpression *)operand;
       product = 0;
       if ( compiler_options.force_additive_constant_products || compiler_options.force_subtractive_constant_products || term_limit >= add_terms || term_limit >= sub_terms )
       {
@@ -118,8 +119,8 @@ int multiply_by_constant(int constant_node, int operand)
           || !add_terms
           || !sub_terms
           || !has_side_effects(operand)
-          && (*(unsigned char *)(operand + 10) != 19 || (backend_opcode_class_flags[*(char *)(*(unsigned int *)(operand + 28) + 10)] & EXPR_CLASS_LEAF) != 0)
-          && (*(unsigned char *)(operand + 10) == 19 || (backend_opcode_class_flags[*(char *)(operand + 10)] & EXPR_CLASS_LEAF) != 0) )
+          && (multiplicand->opcode != EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)((const SdsExpression *)multiplicand->value_or_left)->opcode] & EXPR_CLASS_LEAF) != 0)
+          && (multiplicand->opcode == EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)multiplicand->opcode] & EXPR_CLASS_LEAF) != 0) )
         {
           product = copy_expression_tree(operand);
         }

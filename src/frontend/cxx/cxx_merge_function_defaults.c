@@ -1,6 +1,4 @@
 /* Checks overload redeclarations and merges default arguments from an earlier declaration, updating inline parameter references when needed. */
-/* While searching earlier declarations, a nonzero +0x15 byte on a parameter rejects that
- * candidate. The same offset is declared linkage in symbol records. */
 #include "compiler_abi.h"
 #include "frontend_scope.h"
 #include "symbol_lookup.h"
@@ -28,7 +26,6 @@ int header_is_function(SdsTypeHeader *type_header);
 void *rt_memmove(void *, const void *, size_t);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void cxx_update_inline_parameters(int, SdsSymbol *, SdsSymbol *);
-int set_derivation_at(int, int, int, int);
 extern SdsScopeEntry *scope_stack_top;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern char str_redefinition_of_default_argument[];
@@ -122,7 +119,7 @@ merge_defaults:
         cxx_update_inline_parameters(declaration->payload, old_parameters, new_parameters);
       }
       new_function_descriptor = ccm_function_descriptor(type_header);
-      set_derivation_at((int)&declaration->type_header, 0, 2, new_function_descriptor);
+      set_derivation_at(&declaration->type_header, 0, 2, new_function_descriptor);
     }
     misplaced_default_boundary = 0;
     seen_default = 0;

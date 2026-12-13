@@ -1,6 +1,4 @@
 /* Collects call argument nodes, resolves overloads and default arguments, and builds the implicit object or virtual dispatch operand. */
-/* The high bit of the nominal byte at +0x07 selects a special member-call signature. The argument
- * encoder and assignability check also inspect this bit. */
 #include "compiler_abi.h"
 #include "symbol_lookup.h"
 #include "cxx_parse_state.h"
@@ -64,8 +62,6 @@ SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 extern SdsNameListBlock *cxx_referenced_static_functions;
 unsigned int symbol_list_contains(SdsSymbol *, SdsNameListBlock **);
 int cxx_unknown_formal_derivation(void);
-void *copy_type_derivations(SdsTypeHeader *type_header, int, int);
-int set_derivation_at(int, int, int, int);
 int derivation_entry_count(SdsTypeHeader *type_header);
 extern char str_no_match_for_function[];
 SdsExpression *cxx_resolve_member_call_arguments(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags, unsigned int *result_flags);
@@ -368,9 +364,9 @@ finish_call_resolution:
     }
     else
     {
-      copy_type_derivations(callee_type, (int)&destination, 0);
+      copy_type_derivations(callee_type, &destination, 0);
       unknown_formal_entry = cxx_unknown_formal_derivation();
-      set_derivation_at((int)&destination, 0, 2, *(unsigned int *)(unknown_formal_entry + 4));
+      set_derivation_at(&destination, 0, 2, *(unsigned int *)(unknown_formal_entry + 4));
       copy_words8(callee_type, &destination);
     }
     (*selected_symbol)->flags |= 0x10000u;

@@ -428,6 +428,8 @@ struct SdsDerivationEntry
 };
 
 int set_derivation(SdsTypeHeader *header, int entry, int kind, int payload);
+int set_derivation_at(SdsTypeHeader *header, int entry, int kind, int payload);
+void copy_type_derivations(SdsTypeHeader *source, SdsTypeHeader *destination, int extra_entries);
 
 struct SdsExpression
 {
@@ -992,6 +994,13 @@ struct SdsSpillBookkeeping
   int position_after;
   int stack_offset;
   int stack_delta;
+};
+
+enum SdsFunctionDescriptorFlags {
+  SDS_FUNCTION_HAS_PROTOTYPE = 1u,
+  SDS_FUNCTION_CALLEE_POPS_ARGUMENTS = 2u,
+  SDS_FUNCTION_PARAMETER_BYTES_SHIFT = 2,
+  SDS_FUNCTION_PARAMETER_BYTES_MASK = 0x1fffcu
 };
 
 struct SdsFunctionDescriptor

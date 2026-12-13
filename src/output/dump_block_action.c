@@ -6,8 +6,7 @@
 int lib_fprintf(FILE *, const char *, ...);
 int print_hex_word(FILE *, int);
 const char *print_dump_flag(FILE *, int, const char *, const char *);
-struct SdsDumpSourceRecord;
-int print_action_source_record(FILE *, const struct SdsDumpSourceRecord *);
+int print_action_source_record(FILE *, const SdsSourceStatement *);
 int print_record_allocation(FILE *, const char *, void *);
 int dump_expression_node(int);
 char *format_dump_symbol_class(char *, char);
@@ -23,7 +22,7 @@ int dump_block_action(FILE *stream, const SdsAction *action,
     const char *separator = print_dump_flag(stream, action->flags & SDS_ACTION_DEBUG_SYMBOL, "", "AF_DBSYM");
     separator = print_dump_flag(stream, action->flags & SDS_ACTION_FOLD, separator, "AF_FOLD");
     print_dump_flag(stream, action->flags & SDS_ACTION_SPLIT, separator, "AF_SPLIT");
-    const struct SdsDumpSourceRecord *source = (const struct SdsDumpSourceRecord *)action->source_statement;
+    const SdsSourceStatement *source = action->source_statement;
     const unsigned int payload = action->payload;
 
     switch (action->kind) {
@@ -106,11 +105,9 @@ int dump_block_action(FILE *stream, const SdsAction *action,
         print_action_source_record(stream, source);
         if (block->branch_kind == SDS_BRANCH_CONDITIONAL || block->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION
             || block->branch_kind == SDS_BRANCH_RETURN_VALUE || block->branch_kind == SDS_BRANCH_SWITCH) {
-            /* The expression word follows the common prefix and reserved +0x2c. */
-            int expression;
-            __builtin_memcpy(&expression, (const char *)block + 0x30, sizeof(expression));
+            const SdsExpression *expression = ((const SdsSourceFlowBlock *)block)->branch_expression;
             print_record_allocation(stream, "\t", block->source_context);
-            dump_expression_node(expression);
+            dump_expression_node((int)expression);
         }
         break;
     default:

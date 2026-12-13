@@ -34,7 +34,6 @@ int types_assignable(unsigned int *, unsigned int *, int);
 int ccm_new_internal_name_id(void);
 extern char current_storage_class;
 extern SdsSymbol *cxx_function_record;
-void *copy_type_derivations(SdsTypeHeader *type_header, int, int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int ccm_template_error(char *Source);
 extern char str_dofunc_no_barg_2[];
@@ -193,7 +192,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
     if ( !function_label )
       function_label = ccm_new_internal_name_id();
   }
-  copy_type_derivations(definition_type, (int)&function_type, 2);
+  copy_type_derivations(definition_type, &function_type, 2);
   definition_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&function_type);
   if ( !definition_descriptor )
     ccm_template_error(str_dofunc_no_barg_2);

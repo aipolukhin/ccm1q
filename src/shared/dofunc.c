@@ -36,7 +36,6 @@ extern char shift_registers;
 SdsExpression **node_allocate(SdsExpression **output);
 int exchange_unit_flag(char);
 extern unsigned int scratch_registers_used;
-void *copy_type_derivations(SdsTypeHeader *type_header, int, int);
 extern SdsTypeHeader function_type;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int ccm_template_error(char *Source);
@@ -320,7 +319,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   scratch_registers_used = 0;
   if ( storage_class == 77 )
     storage_class = 0;
-  copy_type_derivations(declarator_type, (int)&function_type, 2);
+  copy_type_derivations(declarator_type, &function_type, 2);
   function_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&function_type);
   if ( !function_descriptor )
     ccm_template_error(str_dofunc_no_barg);

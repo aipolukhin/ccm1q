@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
 
 extern unsigned int register_masks[24];
-int backend_materialize_expression(int, int);
+void backend_materialize_expression(SdsExpression *node, int mode);
 extern int conflict_register_mask;
-int ccm_spill_if_conflicting(int node, int mode)
+void ccm_spill_if_conflicting(int node_address, int mode)
 {
-  int node_register_mask;
-
-  node_register_mask = register_masks[*(unsigned int *)(node + 28)];
-  if ( (node_register_mask & conflict_register_mask) != 0 )
-    return backend_materialize_expression(node, mode);
-  return node_register_mask;
+  SdsExpression *node = (SdsExpression *)node_address;
+  unsigned int mask = register_masks[node->value_or_left];
+  if (mask & conflict_register_mask)
+    backend_materialize_expression(node, mode);
 }

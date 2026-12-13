@@ -19,7 +19,6 @@ SdsDerivationEntry *cxx_make_vector_apply_formals(void);
 extern char vector_apply_function_argument_name[4];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
 int *allocate_derivation_table(int *, short);
-int set_derivation_at(int, int, int, int);
 int copy_words8(unsigned int *, unsigned int *);
 extern SdsTypeHeader vector_apply_type;
 unsigned int mark_parameters(SdsTypeHeader *type_header);
@@ -87,7 +86,7 @@ SdsExpression *cxx_build_vector_apply_call(
     parameter_type.derivation_count = 1;
     parameter_type.derivation_index = 0;
     allocate_derivation_table((int *)&parameter_type.derivation_table, 1);
-    set_derivation_at((int)&parameter_type, 0, 2, (int)descriptor);
+    set_derivation_at(&parameter_type, 0, 2, (int)descriptor);
     copy_words8(&vector_apply_type, &parameter_type);
     mark_parameters(&vector_apply_type);
   }

@@ -21,7 +21,7 @@ int simple_address_operand(SdsExpression *node)
       right_offset = (SdsExpression *)node->high_word_or_right;
       if ( right_offset->opcode == EXPR_CONSTANT )
         return 1;
-      if ( right_offset->opcode == EXPR_CONVERT && *(unsigned char *)(right_offset->value_or_left + 10) == 12 )
+      if ( right_offset->opcode == EXPR_CONVERT && ((const SdsExpression *)right_offset->value_or_left)->opcode == EXPR_SYMBOL )
         return 1;
     }
     else
@@ -32,7 +32,7 @@ int simple_address_operand(SdsExpression *node)
         left_offset = (SdsExpression *)node->value_or_left;
         if ( left_offset->opcode == EXPR_CONSTANT )
           return 1;
-        if ( left_offset->opcode == EXPR_CONVERT && *(unsigned char *)(left_offset->value_or_left + 10) == 12 )
+        if ( left_offset->opcode == EXPR_CONVERT && ((const SdsExpression *)left_offset->value_or_left)->opcode == EXPR_SYMBOL )
           return 1;
       }
     }

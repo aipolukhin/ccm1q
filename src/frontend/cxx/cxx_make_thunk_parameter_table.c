@@ -12,7 +12,6 @@ extern char str_dtor[];
 extern char str_thunk_that_parameter[];
 int *allocate_derivation_table(int *, short);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-int set_derivation_at(int, int, int, int);
 int cxx_encode_formal_byte_count(int);
 SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size)
 {
@@ -51,7 +50,7 @@ SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, i
     parameter_type.derivation_index = 0;
     set_derivation(&parameter_type, 0, 8, 0);
     class_referent = ccm_function_descriptor(type_header);
-    set_derivation_at((int)&parameter_type, 1, 0, class_referent);
+    set_derivation_at(&parameter_type, 1, 0, class_referent);
     parameter_symbol->type_header = parameter_type;
     allocate_member_offset(&byte_count, &parameter_type, 3, 0);
   }

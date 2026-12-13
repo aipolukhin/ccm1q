@@ -1,6 +1,4 @@
-/* Finds the last action of the requested kind in the current compiler block. Offset 0x14 supplies the tail and offset 0x10 the list head. */
-/* +0x14 is the last action. Return it if its kind matches;
- * otherwise scan the list from +0x10 to retain the last matching action. */
+/* Find the last action of the requested kind in the current block. */
 #include "compiler_abi.h"
 
 extern SdsBasicBlock *current_block;

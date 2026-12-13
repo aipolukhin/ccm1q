@@ -1,10 +1,12 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
 
 extern unsigned int register_masks[24];
 extern int registers_taken;
-int ccm_is_temporary_register_node(int node)
+int ccm_is_temporary_register_node(int node_address)
 {
-  return *(unsigned char *)(node + 10) == 10
-      && (*(unsigned int *)(node + 28) == -1
-       || (register_masks[*(unsigned int *)(node + 28)] & registers_taken) == 0);
+  const SdsExpression *node = (const SdsExpression *)node_address;
+  return node->opcode == EXPR_REGISTER &&
+         (node->value_or_left == (unsigned int)-1 ||
+          (register_masks[node->value_or_left] & registers_taken) == 0);
 }

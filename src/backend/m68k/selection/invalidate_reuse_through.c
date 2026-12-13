@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
+#include "compiler_operators.h"
 
 int invalidate_reuse_of(int);
-int copy_words8(unsigned int *, unsigned int *);
 extern SdsReuseEntry *reuse_entries;
 void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 SdsExpression *backend_copy_expression_node(const void *);
@@ -15,25 +15,25 @@ int invalidate_reuse_through(int invalid_through)
 {
   int result;
   SdsTypeHeader register_type;
-  unsigned int *operand;
+  SdsExpression *operand;
   SdsReuseEntry *entry_match;
   SdsReuseEntry *entry;
   SdsExpression *operand_copy;
   int register_number;
   SdsExpression *indirection_copy;
-  int indirection_address;
+  const SdsExpression *indirection;
 
   invalidate_reuse_of(invalid_through);
-  indirection_address = invalid_through;
-  result = *(char *)(invalid_through + 10);
-  if ( result == 19 )
+  indirection = (const SdsExpression *)invalid_through;
+  result = (signed char)indirection->opcode;
+  if ( result == EXPR_INDIRECTION )
   {
     indirection_copy = 0;
-    operand = *(unsigned int **)(indirection_address + 28);
-    if ( *((unsigned char *)operand + 10) == 10 )
+    operand = (SdsExpression *)indirection->value_or_left;
+    if ( operand->opcode == EXPR_REGISTER )
     {
-      register_number = operand[7];
-      copy_words8(&register_type, operand);
+      register_number = operand->value_or_left;
+      register_type = operand->type_header;
       result = (int)reuse_entries;
       for ( entry = reuse_entries; entry; entry = entry->next )
       {
@@ -50,7 +50,7 @@ int invalidate_reuse_through(int invalid_through)
             operand_copy = backend_copy_expression_node(entry_match->expression);
             indirection_copy->value_or_left = (unsigned int)operand_copy;
           }
-          copy_words8(operand_copy, &register_type);
+          operand_copy->type_header = register_type;
           invalidate_reuse_of((int)indirection_copy);
         }
         result = (int)entry->next;
@@ -70,7 +70,7 @@ int invalidate_reuse_through(int invalid_through)
           else
           {
             indirection_copy = backend_copy_expression_node((const void *)invalid_through);
-            operand_copy = make_register_node(entry->register_id, *(unsigned int **)(invalid_through + 28));
+            operand_copy = make_register_node(entry->register_id, (unsigned int *)&operand->type_header);
             indirection_copy->value_or_left = (unsigned int)operand_copy;
           }
           invalidate_reuse_through((int)indirection_copy);

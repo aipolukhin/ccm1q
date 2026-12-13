@@ -106,7 +106,6 @@ int cxx_declare_member_function(char, char, SdsTypeHeader *, int, int, char);
 int unget_token(void);
 int expect_token(int);
 unsigned int *allocate_derivation_table(unsigned int *, int);
-unsigned int set_derivation_at(SdsTypeHeader *, unsigned int, int, int);
 extern int cxx_lookup_pending;
 char *lib_strcpy(char *Destination, const char *Source);
 int begin_parameter_scope(SdsSymbol *);

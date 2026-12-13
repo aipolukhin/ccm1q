@@ -28,7 +28,6 @@ int ccm_new_internal_name_id(void);
 unsigned char *gensym(unsigned int);
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
 SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
-int set_derivation_at(int, int, int, int);
 SdsNameListBlock *split_symbol_list_at_snapshot(SdsNameListBlock **, SdsNameListBlock *, short);
 void prepend_symbol_list_blocks(SdsNameListBlock **, SdsNameListBlock *);
 extern SdsClassLookupState cxx_class_depth;
@@ -192,7 +191,7 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
             while ((*next_member_record(&record, &record))->record_class == SDS_SYMBOL_MEMBER)
                 ;
             if (nominal_record_unflagged())
-                set_derivation_at((int)&record->type_header, 0, 0, (int)cxx_current_class);
+                set_derivation_at(&record->type_header, 0, 0, (int)cxx_current_class);
             else
                 record->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_UNSPECIFIED;
             if (saved_scopes) {

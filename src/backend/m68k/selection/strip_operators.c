@@ -24,7 +24,8 @@ void strip_operators(ccm1q_expression_view *expression)
       if ( opcode == EXPR_DECREMENT_IN_PLACE )
       {
         expression->opcode = EXPR_ADD;
-        *(unsigned int *)(destination->high_word_or_right + 28) = -*(unsigned int *)(destination->high_word_or_right + 28);
+        SdsExpression *constant = (SdsExpression *)destination->high_word_or_right;
+        constant->value_or_left = -constant->value_or_left;
       }
       else
       {

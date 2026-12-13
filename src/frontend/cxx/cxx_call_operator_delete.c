@@ -33,7 +33,6 @@ extern SdsTypeHeader cxx_void_pointer_type;
 extern char operator_delete_pointer_argument_name[4];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
 int *allocate_derivation_table(int *, short);
-int set_derivation_at(int, int, int, int);
 extern SdsTypeHeader operator_delete_function_type;
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
@@ -103,7 +102,7 @@ SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descript
         operator_type.derivation_count = 1;
         operator_type.derivation_index = 0;
         allocate_derivation_table((int *)&operator_type.derivation_table, 1);
-        set_derivation_at((int)&operator_type, 0, 2, (int)global_delete_formals);
+        set_derivation_at(&operator_type, 0, 2, (int)global_delete_formals);
         copy_words8(&operator_delete_function_type, &operator_type);
         mark_parameters(&operator_delete_function_type);
       }

@@ -1,5 +1,4 @@
-/* When bit 7 of the +0x07 parameter byte is set on either side, the assignability check returns
- * true without walking the parameters. */
+/* An unchecked parameter list is compatible without comparing its parameter types. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
 

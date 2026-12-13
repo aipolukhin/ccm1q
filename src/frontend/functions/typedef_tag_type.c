@@ -22,7 +22,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char anonymous_typedef_tag_prefix[];
 char *lib_strcat(char *Destination, const char *Source);
 unsigned int replace_descriptor(int, int, int);
-unsigned int set_derivation_at(int, unsigned int, unsigned int, int);
 extern int internal_symbol_tail;
 int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
 {
@@ -96,7 +95,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
         replacement->flags |= 0x01000000u;
     }
 
-    set_derivation_at((int)type_header, 0, 0, replacement_address);
+    set_derivation_at(type_header, 0, 0, replacement_address);
     ccm1q_symbol_view *alias = (ccm1q_symbol_view *)typedef_record;
     *typedef_record = 0;
     internal_symbol_tail = (int)typedef_record;
@@ -106,7 +105,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
     if (replacement->record_class == ENUM_TAG)
     {
         if (record->record_class == MEMBER_RECORD)
-            set_derivation_at((int)&record->type_header, 0, 0, replacement_address);
+            set_derivation_at(&record->type_header, 0, 0, replacement_address);
     }
     else if (compiler_options.dialect)
     {
@@ -121,7 +120,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
                 --nesting_depth;
             if (!nesting_depth && (record_class == STRUCT_END || record_class == UNION_END || record_class == RELATED_TYPE)
                 && *(const unsigned char *)&record->type_header)
-                set_derivation_at((int)&record->type_header, 0, 0, replacement_address);
+                set_derivation_at(&record->type_header, 0, 0, replacement_address);
             record = record->next;
         }
     }

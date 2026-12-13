@@ -1,4 +1,4 @@
-/* The argument merge clears bit 1 in the descriptor flags at +0x08 when processing case 4. */
+/* Reconcile argument size and prototype information across redeclarations. */
 #include "compiler_abi.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -20,16 +20,16 @@ void fcnargmrg(SdsTypeHeader *first_header, SdsTypeHeader *second_header)
   unsigned int flags_and_parameter_count;
   SdsFunctionDescriptor *descriptor;
   int first_descriptor_word;
-  unsigned int first_descriptor;
+  const SdsFunctionDescriptor *first_descriptor;
   int first_class;
 
-  first_descriptor = ccm_function_descriptor(first_header);
+  first_descriptor = (const SdsFunctionDescriptor *)ccm_function_descriptor(first_header);
   descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(second_header);
   if ( !first_descriptor )
     ccm_template_error(str_fcnargmrg_no_barg1);
   if ( !descriptor )
     ccm_template_error(str_fcnargmrg_no_barg2);
-  first_descriptor_word = *(unsigned int *)(first_descriptor + 4);
+  first_descriptor_word = first_descriptor->flags_and_parameter_count;
   first_class = descriptor_class_code(first_descriptor_word);
   flags_and_parameter_count = descriptor->flags_and_parameter_count;
   category = descriptor_class_code(flags_and_parameter_count) | (8 * first_class);
@@ -56,41 +56,41 @@ void fcnargmrg(SdsTypeHeader *first_header, SdsTypeHeader *second_header)
     case 7:
     case 12:
     case 15:
-      descriptor->flags_and_parameter_count &= ~2u;
+      descriptor->flags_and_parameter_count &= ~SDS_FUNCTION_CALLEE_POPS_ARGUMENTS;
       ccm_set_descriptor_count(descriptor, 0, &identifier_text, 1);
       break;
     case 32:
-      descriptor->flags_and_parameter_count = 2;
+      descriptor->flags_and_parameter_count = SDS_FUNCTION_CALLEE_POPS_ARGUMENTS;
       break;
     case 33:
-      descriptor->flags_and_parameter_count |= 2u;
+      descriptor->flags_and_parameter_count |= SDS_FUNCTION_CALLEE_POPS_ARGUMENTS;
       parameter_size = parameter_bytes(descriptor);
       ccm_set_descriptor_count(descriptor, parameter_size, &identifier_text, 1);
       break;
     case 48:
-      descriptor->flags_and_parameter_count = 2;
-      ccm_set_descriptor_count(descriptor, (*(unsigned int *)(first_descriptor + 4) & 0x1FFFCu) >> 2, &identifier_text, 1);
+      descriptor->flags_and_parameter_count = SDS_FUNCTION_CALLEE_POPS_ARGUMENTS;
+      ccm_set_descriptor_count(descriptor, (first_descriptor->flags_and_parameter_count & SDS_FUNCTION_PARAMETER_BYTES_MASK) >> SDS_FUNCTION_PARAMETER_BYTES_SHIFT, &identifier_text, 1);
       break;
     case 49:
-      if ( parameter_bytes(descriptor) != (first_descriptor_word & 0x1FFFCu) >> 2 )
+      if ( parameter_bytes(descriptor) != (first_descriptor_word & SDS_FUNCTION_PARAMETER_BYTES_MASK) >> SDS_FUNCTION_PARAMETER_BYTES_SHIFT )
         report_error_with_text(&differing_function_argument_size_warning, (int)&identifier_text);
       goto set_merged_argument_count;
     case 52:
-      ccm_set_descriptor_count(descriptor, (*(unsigned int *)(first_descriptor + 4) & 0x1FFFCu) >> 2, &identifier_text, 1);
+      ccm_set_descriptor_count(descriptor, (first_descriptor->flags_and_parameter_count & SDS_FUNCTION_PARAMETER_BYTES_MASK) >> SDS_FUNCTION_PARAMETER_BYTES_SHIFT, &identifier_text, 1);
       break;
     case 55:
     case 63:
-      if ( (flags_and_parameter_count & 0x1FFFC) != (first_descriptor_word & 0x1FFFC) )
+      if ( (flags_and_parameter_count & SDS_FUNCTION_PARAMETER_BYTES_MASK) != (first_descriptor_word & SDS_FUNCTION_PARAMETER_BYTES_MASK) )
         report_error_with_text(&differing_function_argument_size_warning, (int)&identifier_text);
       break;
     case 56:
     case 57:
 set_merged_argument_count:
-      descriptor->flags_and_parameter_count |= 2u;
-      ccm_set_descriptor_count(descriptor, (first_descriptor_word & 0x1FFFCu) >> 2, &identifier_text, 1);
+      descriptor->flags_and_parameter_count |= SDS_FUNCTION_CALLEE_POPS_ARGUMENTS;
+      ccm_set_descriptor_count(descriptor, (first_descriptor_word & SDS_FUNCTION_PARAMETER_BYTES_MASK) >> SDS_FUNCTION_PARAMETER_BYTES_SHIFT, &identifier_text, 1);
       break;
     case 60:
-      ccm_set_descriptor_count(descriptor, (first_descriptor_word & 0x1FFFCu) >> 2, &identifier_text, 1);
+      ccm_set_descriptor_count(descriptor, (first_descriptor_word & SDS_FUNCTION_PARAMETER_BYTES_MASK) >> SDS_FUNCTION_PARAMETER_BYTES_SHIFT, &identifier_text, 1);
       break;
     default:
       ccm_template_error(str_fcnargmrg_bad_category);

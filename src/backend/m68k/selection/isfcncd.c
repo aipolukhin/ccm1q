@@ -6,12 +6,12 @@ int ccm_template_error(char *Source);
 extern char str_isfcncd_no_barg[];
 int isfcncd(SdsTypeHeader *type_header)
 {
-  unsigned int descriptor;
+  const SdsFunctionDescriptor *descriptor;
 
   if ( !header_is_function(type_header) )
     return 0;
-  descriptor = ccm_function_descriptor(type_header);
+  descriptor = (const SdsFunctionDescriptor *)ccm_function_descriptor(type_header);
   if ( !descriptor )
     ccm_template_error(str_isfcncd_no_barg);
-  return (*(unsigned char *)(descriptor + 4) & 2) != 0;
+  return (descriptor->flags_and_parameter_count & SDS_FUNCTION_CALLEE_POPS_ARGUMENTS) != 0;
 }

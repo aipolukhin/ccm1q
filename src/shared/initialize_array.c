@@ -8,7 +8,6 @@ unsigned int base_type_is_array(SdsTypeHeader *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-unsigned int copy_type_derivations(SdsTypeHeader *type_header, unsigned int *, unsigned int);
 int copy_words8(unsigned int *, unsigned int *);
 int accept_left_brace(void);
 unsigned int emit_string_data(int, int, int, unsigned int);
@@ -39,7 +38,7 @@ int initialize_array(SdsTypeHeader *array_type)
   unsigned int string_length;
   int total_bytes;
   SdsTypeHeader element_type;
-  unsigned int derivations[2];
+  SdsTypeHeader derivations;
   int open_bound;
   int element_bytes;
 
@@ -52,8 +51,8 @@ int initialize_array(SdsTypeHeader *array_type)
   if ( !remaining )
   {
     open_bound = 1;
-    copy_type_derivations(array_type, derivations, 0);
-    copy_words8(array_type, derivations);
+    copy_type_derivations(array_type, &derivations, 0);
+    *array_type = derivations;
   }
   braced = accept_left_brace();
   if ( next_token() == TOKEN_STRING_LITERAL && type_base_code(&element_type) == 2 )

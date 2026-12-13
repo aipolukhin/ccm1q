@@ -1,5 +1,4 @@
-/* The definition table holds related source records.
- * A nonzero free marker at +0x14 excludes the record from lookup. */
+/* Look up a live definition record. */
 #include "compiler_abi.h"
 
 int ccm_template_error(char *Source);

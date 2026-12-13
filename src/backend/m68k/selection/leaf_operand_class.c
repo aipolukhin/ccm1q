@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
+#include "symbol_kinds.h"
 
 int header_is_pointer(SdsTypeHeader *type_header);
 int ccm_header_is_integer(SdsTypeHeader *type_header);
@@ -17,9 +18,9 @@ int leaf_operand_class(SdsExpression *node, void **payload_output)
 {
   int result;
   int type_class;
-  unsigned int entry;
+  const SdsSymbol *entry;
   signed char opcode;
-  unsigned int register_value;
+  int register_value;
 
   if ( payload_output )
     *payload_output = 0;
@@ -29,7 +30,7 @@ int leaf_operand_class(SdsExpression *node, void **payload_output)
   switch ( opcode )
   {
     case EXPR_CONSTANT:
-      if ( (node->flags & 8) != 0 )
+      if ( (node->flags & EXPR_STACK_OFFSET) != 0 )
       {
         result = -2;
       }
@@ -38,12 +39,9 @@ int leaf_operand_class(SdsExpression *node, void **payload_output)
         result = -1;
       }
       else if ( ccm_header_is_integer(&node->type_header)
-             && ((int (*)(int, int))((char *)fits_unsigned
-                                            + (((char *)fits_signed
-                                              - (char *)fits_unsigned)
-                                             & (((node->type_header.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) != 0) - 1))))(
-                  node->value_or_left,
-                  16) )
+             && ((node->type_header.kind_qualifiers & CCM1Q_TYPE_UNSIGNED)
+                  ? fits_unsigned(node->value_or_left, 16)
+                  : fits_signed(node->value_or_left, 16)) )
       {
         result = -1;
       }
@@ -61,7 +59,7 @@ int leaf_operand_class(SdsExpression *node, void **payload_output)
         return -2;
       if ( payload_output )
         *payload_output = (void *)node->value_or_left;
-      *(unsigned int *)(node->value_or_left + 8) |= 0x800000u;
+      ((SdsSourceVariableAnalysis *)node->value_or_left)->flags |= SDS_SYMBOL_ANALYZED_OPERAND;
       result = 19;
       break;
     case EXPR_REGISTER:
@@ -76,8 +74,8 @@ int leaf_operand_class(SdsExpression *node, void **payload_output)
       break;
     case EXPR_SYMBOL:
     case EXPR_PC_RELATIVE_SYMBOL:
-      entry = node->value_or_left;
-      if ( !*(unsigned int *)(entry + 12) || (*(unsigned char *)(entry + 8) & 0x40) != 0 && *(unsigned char *)(entry + 48) )
+      entry = (const SdsSymbol *)node->value_or_left;
+      if ( !entry->generated_label || (entry->flags & SDS_SYMBOL_HAS_TYPE_RECORD) && entry->name[0] )
       {
         if ( payload_output )
           *payload_output = (void *)node->value_or_left;

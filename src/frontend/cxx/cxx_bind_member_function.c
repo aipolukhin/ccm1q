@@ -3,7 +3,6 @@
 
 int derivation_entry_count(SdsTypeHeader *type_header);
 unsigned int *allocate_derivation_table(unsigned int *destination, int count);
-int set_derivation_at(int header, int entry, int kind, int payload);
 void *copy_derivations(void *destination, const void *source, int entry_count);
 int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner)
 {
@@ -14,7 +13,7 @@ int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_t
     const int is_aggregate = base_kind >= 9 && base_kind <= 12;
     allocate_derivation_table((unsigned int *)&target_type->derivation_table, is_aggregate + target_type->derivation_count);
     target_type->derivation_index = 0;
-    set_derivation_at((int)target_type, 0, 16, (int)owner);
+    set_derivation_at(target_type, 0, 16, (int)owner);
 
     if (source_type->derivation_count && source_type->derivation_index < 0) {
         const int inline_kind = -source_type->derivation_index;

@@ -7,7 +7,6 @@ int header_is_void(unsigned char *);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int copy_words8(unsigned int *, unsigned int *);
-unsigned int copy_type_derivations(SdsTypeHeader *type_header, SdsTypeHeader *, unsigned int);
 int cxx_is_abstract_class(SdsTypeHeader *, int);
 extern char str_cannot_instantiate_abstract_clas[];
 int adjust_parameter_type(SdsTypeHeader *type_header)

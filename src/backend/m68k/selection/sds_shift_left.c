@@ -2,26 +2,18 @@
 
 int sds_shift_left(int high_word, int *low_part, int shift_count, int fill)
 {
-  int sign_bit;
-
-  sign_bit = *(char *)(high_word + 3) < 0;
-  if ( shift_count >= 32 )
-  {
-    *(unsigned int *)high_word = *low_part;
+  unsigned int *high = (unsigned int *)high_word;
+  int sign_bit = (*high & (1u << 31)) != 0;
+  if (shift_count >= 32) {
+    *high = *low_part;
     *low_part = 0;
     shift_count -= 32;
   }
-  if ( shift_count < 32 )
-  {
-    if ( shift_count > 0 )
-    {
-      *(unsigned int *)high_word = ((unsigned int)*low_part >> (32 - shift_count)) | (*(unsigned int *)high_word << shift_count);
-      *low_part = fill | (*low_part << shift_count);
-    }
-  }
-  else
-  {
-    *(unsigned int *)high_word = 0;
+  if (shift_count >= 32) {
+    *high = 0;
+  } else if (shift_count > 0) {
+    *high = ((unsigned int)*low_part >> (32 - shift_count)) | (*high << shift_count);
+    *low_part = (unsigned int)fill | ((unsigned int)*low_part << shift_count);
   }
   return sign_bit;
 }

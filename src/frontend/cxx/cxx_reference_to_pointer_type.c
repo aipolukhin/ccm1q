@@ -2,7 +2,6 @@
 #include "compiler_abi.h"
 
 int copy_words8(unsigned int *, unsigned int *);
-void *copy_type_derivations(SdsTypeHeader *type_header, int, int);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_type)
 {
@@ -10,7 +9,7 @@ int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_typ
   SdsTypeHeader type_header;
 
   copy_words8(&type_header, source_type);
-  copy_type_derivations(&type_header, destination_type, 0);
+  copy_type_derivations(&type_header, (SdsTypeHeader *)destination_type, 0);
   derivation_kind = ccm_derivation_kind(&type_header);
   return set_derivation((SdsTypeHeader *)destination_type, 0, derivation_kind ^ 0xC, 0);
 }

@@ -117,7 +117,7 @@ void jump_on_condition(int, int, char *Source);
 extern char str_empty_inverted_jump[4];
 int jump_pair_first_label(int);
 extern char str_empty_second_operand_jump[4];
-int jump_pair_second_label(int);
+int jump_pair_second_label(unsigned int labels[2]);
 void clear_and_jump(int, int, char *Source);
 extern char str_empty_always_jump[4];
 int emit_label_symbol(int, int);
@@ -1095,7 +1095,7 @@ int crunch(
         descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&source_type);
         if ( !descriptor )
           ccm_template_error(str_crunch_no_barg);
-        if ( (descriptor->flags_and_parameter_count & 2u) != 0 )
+        if ( (descriptor->flags_and_parameter_count & SDS_FUNCTION_CALLEE_POPS_ARGUMENTS) != 0 )
         {
           if ( ccm_internal_stack_adjustment )
           {
@@ -1246,7 +1246,7 @@ lower_conditional_node:
             pending_stack_pop_bytes = saved_context.byte_count;
             stack_pop_region_begin = saved_context.region_begin;
             stack_pop_region_end = saved_context.region_end;
-            second_jump_label = jump_pair_second_label((int)jump_pair);
+            second_jump_label = jump_pair_second_label((unsigned int *)jump_pair);
             clear_and_jump(branch_always_code, second_jump_label, str_empty_always_jump);
             emit_label_symbol(branch_label, 8);
             saved_context.byte_count = pending_stack_pop_bytes;
@@ -1268,7 +1268,7 @@ lower_conditional_node:
             if ( branch_always_code == second_arm_condition )
               selected_jump_label = jump_pair_first_label((int)jump_pair);
             else
-              selected_jump_label = jump_pair_second_label((int)jump_pair);
+              selected_jump_label = jump_pair_second_label((unsigned int *)jump_pair);
             jump_on_condition((int)operand_node, selected_jump_label, str_empty_selected_jump);
             saved_context.byte_count = pending_stack_pop_bytes;
             saved_context.region_begin = stack_pop_region_begin;

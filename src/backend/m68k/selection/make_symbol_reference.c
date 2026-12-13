@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
 #include "options_file.h"
 
 int header_is_function(SdsTypeHeader *type_header);
@@ -16,7 +17,7 @@ SdsExpression *make_symbol_reference(int symbol, SdsTypeHeader *type_header, int
   SdsExpression *frame_copy;
   SdsExpression *base_symbol;
   SdsExpression *frame_symbol;
-  int symbol_node;
+  SdsExpression *symbol_node;
   int is_const;
   int is_function;
   char symbol_opcode;
@@ -36,11 +37,11 @@ SdsExpression *make_symbol_reference(int symbol, SdsTypeHeader *type_header, int
     else
     {
       if ( compiler_options.pc_relative_functions && is_function || compiler_options.pc_relative_constants && is_const || compiler_options.pc_relative_writable_data && !is_const && !is_function )
-        symbol_opcode = 13;
+        symbol_opcode = EXPR_PC_RELATIVE_SYMBOL;
       else
-        symbol_opcode = 12;
-      symbol_node = make_symbol_node(symbol, type_header);
-      *(unsigned char *)(symbol_node + 10) = symbol_opcode;
+        symbol_opcode = EXPR_SYMBOL;
+      symbol_node = (SdsExpression *)make_symbol_node(symbol, type_header);
+      symbol_node->opcode = symbol_opcode;
     }
   }
   else
@@ -49,5 +50,5 @@ SdsExpression *make_symbol_reference(int symbol, SdsTypeHeader *type_header, int
     base_copy = backend_copy_expression_node(&base_register_node);
     return make_addition_expression(base_copy, base_symbol);
   }
-  return (SdsExpression *)symbol_node;
+  return symbol_node;
 }

@@ -1,4 +1,4 @@
-/* The nominal byte's high bit at +0x07 skips the explicit parameter-list encoding. */
+/* Omit explicit parameter types for unchecked declarations. */
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "symbol_kinds.h"

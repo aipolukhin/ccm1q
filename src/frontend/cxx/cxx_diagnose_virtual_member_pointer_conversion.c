@@ -16,7 +16,6 @@ extern char member_pointer_source_argument_name[4];
 extern char member_pointer_adjustment_argument_name[4];
 int cxx_encode_formal_byte_count(int byte_count);
 int *allocate_derivation_table(int *, short);
-int set_derivation_at(int, int, int, int);
 extern SdsTypeHeader member_pointer_helper_function_type;
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 char ccm_raw_template_message(char *Source);
@@ -68,7 +67,7 @@ SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *tem
       helper_type.derivation_count = 1;
       helper_type.derivation_index = 0;
       allocate_derivation_table((int *)&helper_type.derivation_table, 1);
-      set_derivation_at((int)&helper_type, 0, 2, record_type);
+      set_derivation_at(&helper_type, 0, 2, record_type);
       copy_words8(&member_pointer_helper_function_type, &helper_type);
     }
     helper_symbol = declare_implicit_with_storage(&member_pointer_helper_function_type, 0, 1, 1);

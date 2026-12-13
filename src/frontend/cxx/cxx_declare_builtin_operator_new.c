@@ -8,7 +8,6 @@ extern SdsTypeHeader *sizeof_result_type;
 extern char cxx_operator_new_parameter_name[];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *, int);
 int *allocate_derivation_table(int *, short);
-int set_derivation_at(int, int, int, int);
 int copy_words8(unsigned int *, unsigned int *);
 extern SdsTypeHeader cxx_operator_new_type;
 unsigned int mark_parameters(SdsTypeHeader *);
@@ -26,7 +25,7 @@ int cxx_declare_builtin_operator_new(void)
 
   SdsTypeHeader operator_type = {1, 2, 0, 0};
   allocate_derivation_table((int *)&operator_type.derivation_table, 2);
-  set_derivation_at((int)&operator_type, 0, 2, (int)descriptor);
+  set_derivation_at(&operator_type, 0, 2, (int)descriptor);
   set_derivation(&operator_type, 1, 4, 0);
   copy_words8((unsigned int *)&cxx_operator_new_type, (unsigned int *)&operator_type);
   mark_parameters(&cxx_operator_new_type);

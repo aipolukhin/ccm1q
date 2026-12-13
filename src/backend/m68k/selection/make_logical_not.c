@@ -1,76 +1,58 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
-unsigned char *decay_operand(unsigned char *);
-int copy_words8(unsigned int *, unsigned int *);
-void cxx_lower_member_pointer_condition(SdsExpression **);
+unsigned char *decay_operand(unsigned char *operand);
+void cxx_lower_member_pointer_condition(SdsExpression **operand);
 int derivation_has_kind16(int);
-unsigned int make_unary_node(char, unsigned char *, void *);
-extern unsigned int int_type_header[2];
-unsigned int constant_is_nonzero(unsigned char *);
-int ccm_raw_template_message(char *Source);
+unsigned int make_unary_node(char opcode, unsigned char *operand, void *result_type);
+extern SdsTypeHeader int_type_header;
+int constant_is_nonzero(int node_address);
+int ccm_raw_template_message(char *message);
 extern char str_cannot_test_non_scalar_type[];
-int make_int_constant(int);
-unsigned int header_is_scalar(unsigned char *);
+int make_int_constant(int value);
+unsigned int header_is_scalar(unsigned char *header);
+
 int make_logical_not(unsigned char *operand)
 {
-  int constant_nonzero;
-  unsigned int *negated_comma_right;
-  int negated_false_arm;
-  unsigned int *negated_true_arm;
-  int decayed_node;
-  unsigned char *folded_constant;
-  unsigned int *conditional_node;
-
-  operand = decay_operand(operand);
-  decayed_node = (int)operand;
-  if ( header_is_scalar(operand) )
-  {
-    if ( *(unsigned char *)(decayed_node + 10) != 8 || (*(unsigned short *)(decayed_node + 8) & 8) != 0 )
-    {
-      switch ( *(unsigned char *)(decayed_node + 10) )
-      {
-        case 0x12:
-          *((unsigned int *)operand + 9) ^= 1u;
-          break;
-        case 0x31:
-          negated_comma_right = (unsigned int *)make_logical_not(*(unsigned int *)(decayed_node + 32));
-          *((unsigned int *)operand + 8) = negated_comma_right;
-          copy_words8(operand, negated_comma_right);
-          break;
-        case 0x60:
-        case 0x61:
-          negated_true_arm = (unsigned int *)make_logical_not(*((unsigned int *)operand + 8));
-          negated_false_arm = make_logical_not(*((unsigned int *)operand + 9));
-          conditional_node = operand;
-          *((unsigned int *)operand + 8) = negated_true_arm;
-          conditional_node[9] = negated_false_arm;
-          copy_words8(conditional_node, negated_true_arm);
-          break;
-        default:
-          if ( derivation_has_kind16(decayed_node) )
-            cxx_lower_member_pointer_condition((SdsExpression **)&operand);
-          operand = (unsigned char *)make_unary_node(EXPR_LOGICAL_NOT, operand, &int_type_header);
-          *((unsigned int *)operand + 9) = 1;
-          break;
-      }
-    }
-    else
-    {
-      constant_nonzero = constant_is_nonzero(operand);
-      folded_constant = operand;
-      *operand = 4;
-      folded_constant[1] = 0;
-      if ( constant_nonzero )
-        *((unsigned int *)folded_constant + 7) = 0;
-      else
-        *((unsigned int *)folded_constant + 7) = 1;
-    }
-    return (int)operand;
-  }
-  else
-  {
+  SdsExpression *node = (SdsExpression *)decay_operand(operand);
+  if (!header_is_scalar(&node->type_header.kind_qualifiers)) {
     ccm_raw_template_message(str_cannot_test_non_scalar_type);
     return make_int_constant(0);
   }
+
+  if (node->opcode == EXPR_CONSTANT && !(node->flags & EXPR_STACK_OFFSET)) {
+    int nonzero = constant_is_nonzero((int)node);
+    node->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
+    node->type_header.derivation_count = 0;
+    node->value_or_left = !nonzero;
+    return (int)node;
+  }
+
+  SdsExpression *negated;
+  switch (node->opcode) {
+    case EXPR_LOGICAL_NOT:
+      node->flags_or_third ^= 1u;
+      break;
+    case EXPR_COMMA:
+      negated = (SdsExpression *)make_logical_not((unsigned char *)node->high_word_or_right);
+      node->high_word_or_right = (unsigned int)negated;
+      node->type_header = negated->type_header;
+      break;
+    case EXPR_CONDITIONAL:
+    case EXPR_CONDITIONAL_EFFECTS: {
+      SdsExpression *true_arm = (SdsExpression *)make_logical_not((unsigned char *)node->high_word_or_right);
+      SdsExpression *false_arm = (SdsExpression *)make_logical_not((unsigned char *)node->flags_or_third);
+      node->high_word_or_right = (unsigned int)true_arm;
+      node->flags_or_third = (unsigned int)false_arm;
+      node->type_header = true_arm->type_header;
+      break;
+    }
+    default:
+      if (derivation_has_kind16((int)node))
+        cxx_lower_member_pointer_condition(&node);
+      node = (SdsExpression *)make_unary_node(EXPR_LOGICAL_NOT, (unsigned char *)node, &int_type_header);
+      node->flags_or_third = 1;
+      break;
+  }
+  return (int)node;
 }

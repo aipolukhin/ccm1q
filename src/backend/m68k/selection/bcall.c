@@ -5,7 +5,6 @@
 
 extern int diagnostic_function_symbol;
 extern char str_empty_name;
-int copy_words8(unsigned int *, unsigned int *);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int ccm_template_error(char *Source);
 extern char str_bcall_no_barg[];
@@ -37,29 +36,31 @@ SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
   SdsFunctionDescriptor *function_descriptor;
   SdsSymbol *parameter_cursor;
   SdsTypeHeader callee_type;
+  SdsSymbol *callee_symbol;
 
-  if ( diagnostic_function_symbol )
-    callee_name = (char *)(diagnostic_function_symbol + 48);
+  callee_symbol = (SdsSymbol *)diagnostic_function_symbol;
+  if ( callee_symbol )
+    callee_name = callee_symbol->name;
   else
     callee_name = (char *)&str_empty_name;
-  copy_words8(&callee_type, callee_node);
+  callee_type = callee_node->type_header;
   function_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&callee_type);
   if ( !function_descriptor )
     ccm_template_error(str_bcall_no_barg);
-  has_prototype = (function_descriptor->flags_and_parameter_count & 1) != 0;
+  has_prototype = (function_descriptor->flags_and_parameter_count & SDS_FUNCTION_HAS_PROTOTYPE) != 0;
   if ( has_prototype )
   {
     parameter_cursor = (SdsSymbol *)function_descriptor;
   }
   else
   {
-    if ( !diagnostic_function_symbol || (*(unsigned char *)(diagnostic_function_symbol + 10) & 1) == 0 )
+    if ( !callee_symbol || !(callee_symbol->flags & SDS_SYMBOL_WARNED_MISSING_PROTOTYPE) )
     {
       if ( warning_enabled(compiler_options.additional_warning_level, &str_without_prototype) )
       {
         report_format2_0x1b(&str_without_prototype, (int)callee_name, (int)str_call);
-        if ( diagnostic_function_symbol )
-          *(unsigned int *)(diagnostic_function_symbol + 8) |= 0x10000u;
+        if ( callee_symbol )
+          callee_symbol->flags |= SDS_SYMBOL_WARNED_MISSING_PROTOTYPE;
       }
     }
     parameter_cursor = 0;
@@ -84,15 +85,16 @@ SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
       }
     }
   }
-  if ( diagnostic_function_symbol )
-    callee_name = (char *)(diagnostic_function_symbol + 48);
+  callee_symbol = (SdsSymbol *)diagnostic_function_symbol;
+  if ( callee_symbol )
+    callee_name = callee_symbol->name;
   else
     callee_name = (char *)&str_empty_name_3;
   ccm_set_descriptor_count(function_descriptor, pushed_argument_bytes, callee_name, 1);
   ccm_header_base_step(&callee_type, &call_result_type);
   if ( compiler_options.dialect
     && *callee_name
-    && (*(unsigned char *)(diagnostic_function_symbol + 9) & 0x40) != 0
+    && (callee_symbol->flags & SDS_SYMBOL_INLINE) != 0
     && cxx_expand_inline_call(&dialect_call_node, argument_tree, &call_result_type) )
   {
     return dialect_call_node;

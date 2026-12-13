@@ -31,7 +31,6 @@ void flush_bit_fields(SdsSymbol **first_member, int *byte_count,
         if (member->record_class != MEMBER_RECORD)
             break;
 
-        /* The word at +0x04 holds the offset for a member record. */
         member->signed_payload = unit_offset;
         *first_member = member->next;
         if (unit_bytes != 1)

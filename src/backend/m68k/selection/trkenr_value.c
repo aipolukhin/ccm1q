@@ -24,7 +24,7 @@ SdsExpression *trkenr_value(int register_node)
   int node_register;
 
   node_words = (unsigned int *)register_node;
-  if ( *(unsigned char *)(register_node + 10) != 10 )
+  if ( ((const SdsExpression *)register_node)->opcode != EXPR_REGISTER )
     ccm_template_error(str_trkenr);
   node_register = node_words[7];
   copy_words8(&node_type, node_words);

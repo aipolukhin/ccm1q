@@ -1,18 +1,17 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
-int find_register_node(int, int);
-int expression_has_indirection(int);
-int operand_reusable(int expression)
-{
-  int left_operand;
-  int right_operand;
-  int left_opcode;
+int find_register_node(int tree, int register_id);
+int expression_has_indirection(int tree);
 
-  right_operand = *(unsigned int *)(expression + 32);
-  left_operand = *(unsigned int *)(expression + 28);
-  left_opcode = (char)((const SdsExpression *)left_operand)->opcode;
-  if ( left_opcode == EXPR_REGISTER && (*(unsigned int *)(left_operand + 28) == -1 || !find_register_node(right_operand, *(unsigned int *)(left_operand + 28))) )
+int operand_reusable(int expression_address)
+{
+  const SdsExpression *expression = (const SdsExpression *)expression_address;
+  const SdsExpression *left = (const SdsExpression *)expression->value_or_left;
+  int right = expression->high_word_or_right;
+
+  if (left->opcode == EXPR_REGISTER &&
+      (left->value_or_left == (unsigned int)-1 || !find_register_node(right, left->value_or_left)))
     return 1;
-  return left_opcode == EXPR_INDIRECTION && !expression_has_indirection(right_operand);
+  return left->opcode == EXPR_INDIRECTION && !expression_has_indirection(right);
 }

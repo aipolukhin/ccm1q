@@ -25,10 +25,8 @@ extern SdsClassLookupState cxx_class_depth;
 extern char str_tag_name_mismatch_for_destructor[];
 extern char str_conversion_function_cannot_have_a[];
 extern SdsTypeHeader cxx_operator_type;
-void *copy_type_derivations(SdsTypeHeader *type_header, int, int);
 unsigned int copy_words8(unsigned int *, const unsigned int *);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
-int set_derivation_at(int, int, int, int);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -183,7 +181,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
           {
             if ( (cxx_operator_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) >= 9 && (cxx_operator_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) <= 0xC )
               ++work_count;
-            copy_type_derivations(function_type, (int)&rebuilt_function_type, work_count);
+            copy_type_derivations(function_type, &rebuilt_function_type, work_count);
             copy_words8((unsigned int *)&conversion_type_copy, (const unsigned int *)&cxx_operator_type);
             work_count = 1;
             while ( conversion_type_copy.derivation_count )
@@ -192,7 +190,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
               if ( return_derivation == 2 || (return_derivation & 0x10) != 0 )
               {
                 return_type_referent = ccm_function_descriptor(&conversion_type_copy);
-                set_derivation_at((int)&rebuilt_function_type, work_count, return_derivation, return_type_referent);
+                set_derivation_at(&rebuilt_function_type, work_count, return_derivation, return_type_referent);
               }
               else
               {
@@ -206,7 +204,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
             if ( (cxx_operator_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) >= 9 && (cxx_operator_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) <= 0xC )
             {
               return_type_descriptor = struct_descriptor(&conversion_type_copy);
-              set_derivation_at((int)&rebuilt_function_type, rebuilt_function_type.derivation_count, 0, (int)return_type_descriptor);
+              set_derivation_at(&rebuilt_function_type, rebuilt_function_type.derivation_count, 0, (int)return_type_descriptor);
             }
             rebuilt_function_type.kind_qualifiers = cxx_operator_type.kind_qualifiers;
             copy_words8((unsigned int *)function_type, (const unsigned int *)&rebuilt_function_type);

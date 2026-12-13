@@ -1,6 +1,4 @@
 /* Prepares a copy of the input type and tests the abstract marker on an underived class descriptor. */
-/* The descriptor test reads only bit 7 of the byte at +0x09. This query uses that bit to decide
- * whether the class is abstract. */
 #include "compiler_abi.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
