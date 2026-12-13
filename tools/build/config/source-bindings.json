@@ -230,8 +230,8 @@
     "identifier_extra_char": "ccm_link_identifier_extra_char",
     "identifier_text": "ccm_link_identifier_text",
     "lib_isctype": "ccm_link_isctype",
-    "lib_mb_cur_max": "ccm_link_lib_mb_cur_max",
-    "lib_pctype": "ccm_link_lib_pctype",
+    "lib_mb_cur_max": "ctype_maximum_bytes",
+    "lib_pctype": "native_ctype_table",
     "str_missing_string": "ccm_link_str_missing_string",
     "str_undeclared_symbol": "ccm_link_str_undeclared_symbol"
   },
@@ -465,8 +465,8 @@
     "char_type_width": "ccm_link_char_type_width",
     "current_block": "ccm_link_current_block",
     "lib_isctype": "ccm_link_isctype",
-    "lib_mb_cur_max": "ccm_link_lib_mb_cur_max",
-    "lib_pctype": "ccm_link_lib_pctype",
+    "lib_mb_cur_max": "ctype_maximum_bytes",
+    "lib_pctype": "native_ctype_table",
     "lib_strlen": "ccm_link_lib_strlen"
   },
   "add_data_int": {
@@ -1834,12 +1834,12 @@
   "t_gsdirect": {
     "asm_output": "ccm_link_asm_output",
     "count_scratch_register": "ccm_link_count_scratch_register",
-    "count_scratch_rule": "ccm_link_count_scratch_rule",
+    "count_scratch_rule": "compiler_rule_operand_register_form_2",
     "dc_byte_text": "ccm_link_dc_byte_text",
     "dc_long_text": "ccm_link_dc_long_text",
     "dc_word_text": "ccm_link_dc_word_text",
     "index_scratch_register": "ccm_link_index_scratch_register",
-    "index_scratch_rule": "ccm_link_index_scratch_rule",
+    "index_scratch_rule": "compiler_rule_operand_register_form_9",
     "lib_fprintf": "ccm_link_lib_fprintf",
     "register_names": "ccm_link_register_names",
     "str_addq_l": "ccm_link_str_addq_l",
@@ -4551,7 +4551,6 @@
   },
   "lv_solve_loop": {
     "ccm1q_flow_tail": "ccm_link_ccm1q_flow_tail",
-    "dump_live_variables_actions": "dump_live_variables_actions",
     "liveness_sweep_block_list": "ccm_link_liveness_sweep_block_list",
     "liveness_block_filter": "ccm_link_liveness_block_filter",
     "liveness_sweep_header": "ccm_link_liveness_sweep_header",
@@ -4564,14 +4563,12 @@
     "liveness_sweep_header": "ccm_link_liveness_sweep_header"
   },
   "lv_propagate": {
-    "dump_live_variables_actions": "dump_live_variables_actions",
     "liveness_block_filter": "ccm_link_liveness_block_filter",
     "compiler_options": "ccm_link_compiler_options"
   },
   "lv_solve": {
     "ccm1q_flow_head": "ccm_link_ccm1q_flow_head",
     "ccm1q_flow_tail": "ccm_link_ccm1q_flow_tail",
-    "dump_live_variables_sweep": "dump_live_variables_sweep",
     "liveness_block_filter": "ccm_link_liveness_block_filter",
     "compiler_options": "ccm_link_compiler_options",
     "membership_set_bits": "ccm_link_membership_set_bits"
@@ -5192,9 +5189,9 @@
     "indexed_add_displacement_rule": "ccm_link_indexed_add_displacement_rule"
   },
   "select_scaled_index_forms": {
-    "delegate_integers_and_pointers_forms": "ccm_link_delegate_integers_and_pointers_forms",
-    "scaled_index_long_identity_rule": "ccm_link_scaled_index_long_identity_rule",
-    "delegate_integers_and_pointers_operand_rules_table": "ccm_link_delegate_integers_and_pointers_operand_rules_table",
+    "delegate_integers_and_pointers_forms": "rule_delegate_integers_and_pointers_forms_choice_1",
+    "scaled_index_long_identity_rule": "rule_delegate_integers_and_pointers_forms_choice_2",
+    "delegate_integers_and_pointers_operand_rules_table": "delegate_integers_and_pointers_operand_rules",
     "scaled_index_identity_rule_slot": "ccm_link_scaled_index_identity_rule_slot",
     "word_scale_by_eight_rule_slot": "ccm_link_word_scale_by_eight_rule_slot",
     "scaled_index_delegate_rule_slot": "ccm_link_scaled_index_delegate_rule_slot",
@@ -5208,10 +5205,10 @@
     "long_scale_by_two_rule": "ccm_link_long_scale_by_two_rule",
     "long_scale_by_four_rule": "ccm_link_long_scale_by_four_rule",
     "long_scale_by_eight_rule": "ccm_link_long_scale_by_eight_rule",
-    "scaled_index_forms_supplementary_forms_3": "ccm_link_scaled_index_forms_supplementary_forms_3",
-    "delegate_word_or_long_integers_and_pointers_forms": "ccm_link_delegate_word_or_long_integers_and_pointers_forms",
+    "scaled_index_forms_supplementary_forms_3": "rule_operand_add_form_2",
+    "delegate_word_or_long_integers_and_pointers_forms": "rule_delegate_word_or_long_integers_and_pointers_forms",
     "scaled_index_forms_supplementary_forms_4": "ccm_link_scaled_index_forms_supplementary_forms_4",
-    "add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2_table": "ccm_link_add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2_table",
+    "add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2_table": "add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2",
     "scaled_index_displacement_rule_slot": "ccm_link_scaled_index_displacement_rule_slot",
     "word_or_long_index_delegate_rule_slot": "ccm_link_word_or_long_index_delegate_rule_slot"
   },
@@ -5386,7 +5383,7 @@
     "register_rule_a4": "ccm_link_register_rule_a4",
     "register_rule_a5": "ccm_link_register_rule_a5",
     "register_rule_a6": "ccm_link_register_rule_a6",
-    "register_rule_d0_override": "ccm_link_register_rule_d0_override",
+    "register_rule_d0_override": "compiler_rule_operand_register_form",
     "register_rule_d2": "ccm_link_register_rule_d2",
     "register_rule_d3": "ccm_link_register_rule_d3",
     "register_rule_d4": "ccm_link_register_rule_d4",
@@ -5401,7 +5398,7 @@
     "register_rule_fp7": "ccm_link_register_rule_fp7",
     "register_rules": "ccm_link_register_rules",
     "reserved_registers": "ccm_link_reserved_registers",
-    "result_rule_override": "ccm_link_result_rule_override",
+    "result_rule_override": "result_rule_override_operand_rules",
     "scratch_registers": "ccm_link_scratch_registers",
     "size_suffix_l_text": "ccm_link_size_suffix_l_text",
     "size_suffix_w_text": "ccm_link_size_suffix_w_text",
@@ -5671,8 +5668,8 @@
     "copy_source_spacing": "ccm_link_copy_source_spacing",
     "diagnostic_position": "ccm_link_diagnostic_position",
     "lib_isctype": "ccm_link_isctype",
-    "lib_mb_cur_max": "ccm_link_lib_mb_cur_max",
-    "lib_pctype": "ccm_link_lib_pctype",
+    "lib_mb_cur_max": "ctype_maximum_bytes",
+    "lib_pctype": "native_ctype_table",
     "newline_seen": "ccm_link_newline_seen",
     "str_comment_not_terminated": "ccm_link_str_comment_not_terminated"
   },
@@ -5681,8 +5678,8 @@
     "current_token": "ccm_link_current_token",
     "diagnostic_position": "ccm_link_diagnostic_position",
     "lib_isctype": "ccm_link_isctype",
-    "lib_mb_cur_max": "ccm_link_lib_mb_cur_max",
-    "lib_pctype": "ccm_link_lib_pctype",
+    "lib_mb_cur_max": "ctype_maximum_bytes",
+    "lib_pctype": "native_ctype_table",
     "newline_seen": "ccm_link_newline_seen",
     "str_comment_not_terminated": "ccm_link_str_comment_not_terminated",
     "token_text_cursor": "ccm_link_token_text_cursor",
@@ -5691,15 +5688,15 @@
   "copy_number_text": {
     "identifier_extra_char": "ccm_link_identifier_extra_char",
     "lib_isctype": "ccm_link_isctype",
-    "lib_mb_cur_max": "ccm_link_lib_mb_cur_max",
-    "lib_pctype": "ccm_link_lib_pctype"
+    "lib_mb_cur_max": "ctype_maximum_bytes",
+    "lib_pctype": "native_ctype_table"
   },
   "scan_number_token": {
     "current_token": "ccm_link_current_token",
     "identifier_extra_char": "ccm_link_identifier_extra_char",
     "lib_isctype": "ccm_link_isctype",
-    "lib_mb_cur_max": "ccm_link_lib_mb_cur_max",
-    "lib_pctype": "ccm_link_lib_pctype",
+    "lib_mb_cur_max": "ctype_maximum_bytes",
+    "lib_pctype": "native_ctype_table",
     "token_text_cursor": "ccm_link_token_text_cursor",
     "token_text_room": "ccm_link_token_text_room"
   },
@@ -5710,8 +5707,8 @@
     "dialect_option": "ccm_link_dialect_option",
     "identifier_extra_char": "ccm_link_identifier_extra_char",
     "lib_isctype": "ccm_link_isctype",
-    "lib_mb_cur_max": "ccm_link_lib_mb_cur_max",
-    "lib_pctype": "ccm_link_lib_pctype",
+    "lib_mb_cur_max": "ctype_maximum_bytes",
+    "lib_pctype": "native_ctype_table",
     "newline_seen": "ccm_link_newline_seen",
     "previous_token_line": "ccm_link_previous_token_line",
     "pushed_back_token": "ccm_link_pushed_back_token",
@@ -5741,7 +5738,6 @@
   },
   "rd_solve_loop": {
     "ccm1q_flow_tail": "ccm_link_ccm1q_flow_tail",
-    "dump_reaching_definitions_actions": "dump_reaching_definitions_actions",
     "active_loop_record": "ccm_link_active_loop_membership_address",
     "reaching_definitions_block_filter": "ccm_link_reaching_definitions_block_filter",
     "current_flow_block": "ccm_link_current_flow_block",
@@ -5752,13 +5748,11 @@
     "current_flow_block_address": "ccm_link_current_flow_block"
   },
   "rd_propagate": {
-    "dump_reaching_definitions_actions": "dump_reaching_definitions_actions",
     "reaching_definitions_block_filter": "ccm_link_reaching_definitions_block_filter",
     "compiler_options": "ccm_link_compiler_options"
   },
   "rd_solve": {
     "ccm1q_flow_tail": "ccm_link_ccm1q_flow_tail",
-    "dump_reaching_definitions_sweep": "dump_reaching_definitions_sweep",
     "reaching_definitions_block_filter": "ccm_link_reaching_definitions_block_filter",
     "alias_definition_index_limit": "ccm_link_alias_definition_index_limit",
     "compiler_options": "ccm_link_compiler_options",
@@ -5922,26 +5916,26 @@
     "floating_condition_value_rules": "ccm_link_floating_condition_value_rules"
   },
   "backend_alternate_preparation_rules": {
-    "register_integers_and_pointers_operand_rules_table": "ccm_link_register_integers_and_pointers_operand_rules_table"
+    "register_integers_and_pointers_operand_rules_table": "compiler_register_integers_and_pointers_operand_rules"
   },
   "backend_condition_preparation_rules": {
-    "register_integers_and_pointers_operand_rules_table": "ccm_link_register_integers_and_pointers_operand_rules_table"
+    "register_integers_and_pointers_operand_rules_table": "compiler_register_integers_and_pointers_operand_rules"
   },
   "switch_rules": {
-    "register_rule_d0_override": "ccm_link_register_rule_d0_override"
+    "register_rule_d0_override": "compiler_rule_operand_register_form"
   },
   "backend_select_result_rule": {
-    "alternate_result_register_rule": "ccm_link_alternate_result_register_rule",
+    "alternate_result_register_rule": "compiler_rule_register_supplementary_forms_choice_17",
     "float_rules_flag": "ccm_link_float_rules_flag",
-    "register_rule_d0_override": "ccm_link_register_rule_d0_override",
-    "result_rule_override": "ccm_link_result_rule_override"
+    "register_rule_d0_override": "compiler_rule_operand_register_form",
+    "result_rule_override": "result_rule_override_operand_rules"
   },
   "backend_select_arm_result_rule": {
-    "alternate_result_register_rule": "ccm_link_alternate_result_register_rule",
+    "alternate_result_register_rule": "compiler_rule_register_supplementary_forms_choice_17",
     "float_rules_flag": "ccm_link_float_rules_flag",
-    "index_scratch_rule": "ccm_link_index_scratch_rule",
-    "register_rule_d0_override": "ccm_link_register_rule_d0_override",
-    "result_rule_override": "ccm_link_result_rule_override"
+    "index_scratch_rule": "compiler_rule_operand_register_form_9",
+    "register_rule_d0_override": "compiler_rule_operand_register_form",
+    "result_rule_override": "result_rule_override_operand_rules"
   },
   "chkcon": {
     "str_chkcon": "ccm_link_str_chkcon"
@@ -6999,19 +6993,19 @@
     "push_rules_28": "ccm_link_push_rules_28"
   },
   "rule_mode_tables_a": {
-    "btst_bit_test_rule": "ccm_link_btst_bit_test_rule",
+    "btst_bit_test_rule": "rule_test_bit_forms_choice_5",
     "btst_bit_test_rule_slot": "ccm_link_btst_bit_test_rule_slot"
   },
   "rule_mode_tables_b": {
-    "and_assign_supplementary_forms": "ccm_link_and_assign_supplementary_forms",
-    "and_assign_forms": "ccm_link_and_assign_forms",
-    "and_assign_byte_rule": "ccm_link_and_assign_byte_rule",
-    "clear_word_bits_0_to_7_rule": "ccm_link_clear_word_bits_0_to_7_rule",
-    "clear_word_bits_8_to_15_rule": "ccm_link_clear_word_bits_8_to_15_rule",
-    "clear_long_bits_0_to_7_rule": "ccm_link_clear_long_bits_0_to_7_rule",
-    "clear_long_bits_8_to_15_rule": "ccm_link_clear_long_bits_8_to_15_rule",
-    "clear_long_bits_16_to_23_rule": "ccm_link_clear_long_bits_16_to_23_rule",
-    "clear_long_bits_24_to_31_rule": "ccm_link_clear_long_bits_24_to_31_rule",
+    "and_assign_supplementary_forms": "rule_byte_and_assign_form",
+    "and_assign_forms": "rule_and_assign_forms_choice_1",
+    "and_assign_byte_rule": "rule_and_assign_forms_choice_3",
+    "clear_word_bits_0_to_7_rule": "rule_and_assign_forms_choice_5",
+    "clear_word_bits_8_to_15_rule": "rule_and_assign_forms_choice_6",
+    "clear_long_bits_0_to_7_rule": "rule_and_assign_forms_choice_11",
+    "clear_long_bits_8_to_15_rule": "rule_and_assign_forms_choice_12",
+    "clear_long_bits_16_to_23_rule": "rule_and_assign_forms_choice_13",
+    "clear_long_bits_24_to_31_rule": "rule_and_assign_forms_choice_14",
     "and_assign_rules_table": "ccm_link_and_assign_rules",
     "clear_word_bits_0_to_7_rule_slot": "ccm_link_clear_word_bits_0_to_7_rule_slot",
     "clear_word_bits_8_to_15_rule_slot": "ccm_link_clear_word_bits_8_to_15_rule_slot",
@@ -7021,15 +7015,15 @@
     "clear_long_bits_24_to_31_rule_slot": "ccm_link_clear_long_bits_24_to_31_rule_slot"
   },
   "rule_mode_tables_c": {
-    "or_assign_forms": "ccm_link_or_assign_forms",
-    "or_assign_byte_alternate_rule": "ccm_link_or_assign_byte_alternate_rule",
-    "or_assign_byte_rule": "ccm_link_or_assign_byte_rule",
-    "set_word_bits_0_to_7_rule": "ccm_link_set_word_bits_0_to_7_rule",
-    "set_word_bits_8_to_15_rule": "ccm_link_set_word_bits_8_to_15_rule",
-    "set_long_bits_0_to_7_rule": "ccm_link_set_long_bits_0_to_7_rule",
-    "set_long_bits_8_to_15_rule": "ccm_link_set_long_bits_8_to_15_rule",
-    "set_long_bits_16_to_23_rule": "ccm_link_set_long_bits_16_to_23_rule",
-    "set_long_bits_24_to_31_rule": "ccm_link_set_long_bits_24_to_31_rule",
+    "or_assign_forms": "rule_or_assign_forms_choice_1",
+    "or_assign_byte_alternate_rule": "rule_or_assign_forms_choice_2",
+    "or_assign_byte_rule": "rule_or_assign_forms_choice_4",
+    "set_word_bits_0_to_7_rule": "rule_or_assign_forms_choice_6",
+    "set_word_bits_8_to_15_rule": "rule_or_assign_forms_choice_7",
+    "set_long_bits_0_to_7_rule": "rule_or_assign_forms_choice_12",
+    "set_long_bits_8_to_15_rule": "rule_or_assign_forms_choice_13",
+    "set_long_bits_16_to_23_rule": "rule_or_assign_forms_choice_14",
+    "set_long_bits_24_to_31_rule": "rule_or_assign_forms_choice_15",
     "or_assign_rules_table": "ccm_link_or_assign_rules_table",
     "set_word_bits_0_to_7_rule_slot": "ccm_link_set_word_bits_0_to_7_rule_slot",
     "set_word_bits_8_to_15_rule_slot": "ccm_link_set_word_bits_8_to_15_rule_slot",
@@ -7039,13 +7033,13 @@
     "set_long_bits_24_to_31_rule_slot": "ccm_link_set_long_bits_24_to_31_rule_slot"
   },
   "rule_mode_tables_d": {
-    "xor_assign_byte_rule": "ccm_link_xor_assign_byte_rule",
-    "toggle_word_bits_0_to_7_rule": "ccm_link_toggle_word_bits_0_to_7_rule",
-    "toggle_word_bits_8_to_15_rule": "ccm_link_toggle_word_bits_8_to_15_rule",
-    "toggle_long_bits_0_to_7_rule": "ccm_link_toggle_long_bits_0_to_7_rule",
-    "toggle_long_bits_8_to_15_rule": "ccm_link_toggle_long_bits_8_to_15_rule",
-    "toggle_long_bits_16_to_23_rule": "ccm_link_toggle_long_bits_16_to_23_rule",
-    "toggle_long_bits_24_to_31_rule": "ccm_link_toggle_long_bits_24_to_31_rule",
+    "xor_assign_byte_rule": "rule_xor_assign_forms_choice_3",
+    "toggle_word_bits_0_to_7_rule": "rule_xor_assign_forms_choice_5",
+    "toggle_word_bits_8_to_15_rule": "rule_xor_assign_forms_choice_6",
+    "toggle_long_bits_0_to_7_rule": "rule_xor_assign_forms_choice_10",
+    "toggle_long_bits_8_to_15_rule": "rule_xor_assign_forms_choice_11",
+    "toggle_long_bits_16_to_23_rule": "rule_xor_assign_forms_choice_12",
+    "toggle_long_bits_24_to_31_rule": "rule_xor_assign_forms_choice_13",
     "toggle_word_bits_0_to_7_rule_slot": "ccm_link_toggle_word_bits_0_to_7_rule_slot",
     "toggle_word_bits_8_to_15_rule_slot": "ccm_link_toggle_word_bits_8_to_15_rule_slot",
     "toggle_long_bits_0_to_7_rule_slot": "ccm_link_toggle_long_bits_0_to_7_rule_slot",
@@ -7105,9 +7099,9 @@
   },
   "rule_mode_tables_e": {
     "assign_rules": "ccm_link_assign_rules",
-    "assign_supplementary_forms": "ccm_link_assign_supplementary_forms",
-    "clear_word_assignment_rule": "ccm_link_clear_word_assignment_rule",
-    "clear_long_assignment_rule": "ccm_link_clear_long_assignment_rule",
+    "assign_supplementary_forms": "rule_byte_assign_form",
+    "clear_word_assignment_rule": "rule_direct_move_assignment_forms_choice_4",
+    "clear_long_assignment_rule": "rule_direct_move_assignment_forms_choice_11",
     "clear_word_assignment_rule_slot": "ccm_link_clear_word_assignment_rule_slot",
     "clear_long_assignment_rule_slot": "ccm_link_clear_long_assignment_rule_slot",
     "byte_clear_alternate_assignment_rule": "ccm_link_byte_clear_alternate_assignment_rule",
@@ -7152,8 +7146,8 @@
   "token_decimal_value": {
     "ccm_digit_values": "ccm_link_ccm_digit_values",
     "lib_isctype": "ccm_link_isctype",
-    "lib_mb_cur_max": "ccm_link_lib_mb_cur_max",
-    "lib_pctype": "ccm_link_lib_pctype"
+    "lib_mb_cur_max": "ctype_maximum_bytes",
+    "lib_pctype": "native_ctype_table"
   },
   "token_message_text": {
     "token_message_buffer": "ccm_link_token_message_buffer"
@@ -7913,7 +7907,7 @@
     "pool_allocation_limit_context": "ccm_link_pool_allocation_limit_context",
     "allocate_counted_trace_end": "ccm_link_allocate_counted_trace_end",
     "diagnostic_message": "ccm_link_diagnostic_message",
-    "lib_errno": "ccm_link_lib_errno",
+    "lib_errno": "native_errno",
     "lib_sprintf": "ccm_link_lib_sprintf",
     "lib_strchr": "ccm_link_lib_strchr",
     "str_empty_32": "ccm_link_str_empty_23",
@@ -8043,7 +8037,7 @@
     "page_lines_remaining": "ccm_link_page_lines_remaining",
     "pager_quit_callback": "ccm_link_pager_quit_callback",
     "pager_stderr": "ccm_link_error_output_file",
-    "pager_stdin": "ccm_link_pager_stdin",
+    "pager_stdin": "crt_initial_streams",
     "pager_stdout": "ccm_link_debug_output_file",
     "poll_break_counter": "ccm_link_poll_break_counter",
     "reset_page_length": "ccm_link_reset_page_length"
@@ -8067,7 +8061,7 @@
     "release_without_date": "ccm_link_release_without_date"
   },
   "checked_malloc": {
-    "lib_errno": "ccm_link_lib_errno",
+    "lib_errno": "native_errno",
     "lib_malloc": "ccm_link_lib_malloc"
   },
   "drive_letter_number": {
@@ -8157,7 +8151,7 @@
     "enabled_warning_classes": "ccm_link_enabled_warning_classes",
     "error_count": "ccm_link_error_count",
     "fatal_exit_hook": "ccm_link_fatal_exit_hook",
-    "lib_errno": "ccm_link_lib_errno",
+    "lib_errno": "native_errno",
     "lib_sprintf": "ccm_link_lib_sprintf",
     "options_warning_mask": "ccm_link_options_warning_mask",
     "report_program_name": "ccm_link_report_program_name",
@@ -8385,7 +8379,7 @@
     "pager_clear_prompt": "ccm_link_pager_clear_prompt",
     "pager_help": "ccm_link_pager_help",
     "pager_prompt": "ccm_link_pager_prompt",
-    "pager_stdin": "ccm_link_pager_stdin",
+    "pager_stdin": "crt_initial_streams",
     "pager_stdout": "ccm_link_debug_output_file"
   },
   "write_pager_byte": {
@@ -8438,7 +8432,7 @@
   },
   "system_error_text": {
     "system_error_detail_format": "ccm_link_system_error_detail_format",
-    "lib_errno": "ccm_link_lib_errno",
+    "lib_errno": "native_errno",
     "lib_sprintf": "ccm_link_lib_sprintf",
     "lib_sys_errlist": "ccm_link_lib_sys_errlist",
     "lib_sys_nerr": "ccm_link_lib_sys_nerr",
@@ -8515,22 +8509,22 @@
     "console_interrupted": "ccm_link_console_interrupted",
     "console_read_can_fail": "ccm_link_console_read_can_fail",
     "console_retry_ticks": "ccm_link_console_retry_ticks",
-    "crt_errno": "ccm_link_lib_errno"
+    "crt_errno": "native_errno"
   },
   "sample_console_ticks": {
     "console_time_sample": "ccm_link_console_time_sample",
     "crt_ftime": "ccm_link_ftime"
   },
   "console_key_hit": {
-    "console_input": "ccm_link_console_input",
+    "console_input": "native_conin",
     "console_key_hit": "ccm_link_console_key_hit",
-    "console_pending_byte": "ccm_link_console_pending_byte",
+    "console_pending_byte": "native_console_pending",
     "init_console_input": "ccm_link_init_console_input"
   },
   "runtime_add_cell": {
-    "runtime_add_cell": "ccm_link_runtime_add_cell",
-    "runtime_list_head": "ccm_link_runtime_list_head",
-    "runtime_list_tail_address": "ccm_link_runtime_list_tail_address",
+    "runtime_add_cell": "crt_append_wildcard_cell",
+    "runtime_list_head": "crt_wildcard_head",
+    "runtime_list_tail_address": "crt_wildcard_tail",
     "runtime_malloc": "ccm_link_lib_malloc"
   },
   "query_process_id_thunk": {

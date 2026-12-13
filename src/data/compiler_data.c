@@ -26,1871 +26,1850 @@
 #include "../runtime/linux/linux_console_tables.h"
 
 
-extern const char a0_5_template[] __asm__("ccm_link_a0_5");
-extern const char a0_6_template[] __asm__("ccm_link_a0_6");
-extern const char a0_7_template[] __asm__("ccm_link_a0_7");
-extern const char a0_l_0_template[] __asm__("ccm_link_a0_l_0");
-extern const char a0_l_1_template[] __asm__("ccm_link_a0_l_1");
-extern const char a0_l_template[] __asm__("ccm_link_a0_l");
-extern const char a0_s_template[] __asm__("ccm_link_a0_s");
-extern const char a0_w_0_template[] __asm__("ccm_link_a0_w_0");
-extern const char a0_w_template[] __asm__("ccm_link_a0_w");
-extern const char a0_zpc_template[] __asm__("ccm_link_a0_zpc");
-extern SdsInstructionRule *add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules[] __asm__("ccm_link_add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_2[] __asm__("ccm_link_add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *add_assign_word_or_long_integers_and_pointers_operand_rules[] __asm__("ccm_link_add_assign_word_or_long_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *add_assign_word_or_long_integers_and_pointers_operand_rules_2[] __asm__("ccm_link_add_assign_word_or_long_integers_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *add_assign_word_or_long_integers_and_pointers_operand_rules_3[] __asm__("ccm_link_add_assign_word_or_long_integers_and_pointers_operand_rules_3_table");
-extern const char add_bll_template[] __asm__("ccm_link_text_add_b_l_l");
-extern const char add_brl_template[] __asm__("ccm_link_text_add_b_r_l");
-extern const char add_lll_template[] __asm__("ccm_link_text_add_l_l_l");
-extern const char add_lrl_template[] __asm__("ccm_link_text_add_l_r_l");
-extern SdsInstructionRule *add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules[] __asm__("ccm_link_add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_2[] __asm__("ccm_link_add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules[] __asm__("ccm_link_add_or_delegate_word_or_long_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2[] __asm__("ccm_link_add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_3[] __asm__("ccm_link_add_operand_supplementary_table_9");
-extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_4[] __asm__("ccm_link_add_operand_supplementary_table_8");
-extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_5[] __asm__("ccm_link_add_or_delegate_word_or_long_integers_and_pointers_operand_rules_5_table");
-extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_6[] __asm__("ccm_link_add_or_delegate_word_or_long_integers_and_pointers_operand_rules_6_table");
-extern const char add_wll_template[] __asm__("ccm_link_text_add_w_l_l");
-extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules[] __asm__("ccm_link_add_word_or_long_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_2[] __asm__("ccm_link_add_word_or_long_integers_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_3[] __asm__("ccm_link_add_word_or_long_integers_and_pointers_operand_rules_3_table");
-extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_4[] __asm__("ccm_link_add_word_or_long_integers_and_pointers_operand_rules_4_table");
-extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_5[] __asm__("ccm_link_add_word_or_long_integers_and_pointers_operand_rules_5_table");
-extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_6[] __asm__("ccm_link_add_word_or_long_integers_and_pointers_operand_rules_6_table");
-extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_7[] __asm__("ccm_link_add_word_or_long_integers_and_pointers_operand_rules_7_table");
-extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_8[] __asm__("ccm_link_add_word_or_long_integers_and_pointers_operand_rules_8_table");
-extern const char add_wrl_template[] __asm__("ccm_link_text_add_w_r_l");
-extern const char addq_brl_0_template[] __asm__("ccm_link_text_addq_b_r_l_2");
-extern const char addq_brl_template[] __asm__("ccm_link_text_addq_b_r_l");
-extern const char addq_lrl_0_template[] __asm__("ccm_link_text_addq_l_r_l_2");
-extern const char addq_lrl_template[] __asm__("ccm_link_text_addq_l_r_l");
-extern const char addq_wrl_0_template[] __asm__("ccm_link_text_addq_w_r_l_2");
-extern const char addq_wrl_template[] __asm__("ccm_link_text_addq_w_r_l");
-extern const char and_b1_r1_l_template[] __asm__("ccm_link_text_and_b_1_r_1_l");
-extern const char and_brl_template[] __asm__("ccm_link_text_and_b_r_l");
-extern const char and_l0xff_l_template[] __asm__("ccm_link_text_and_l0xff_l");
-extern const char and_l0xff_land_w0_0_template[] __asm__("ccm_link_text_and_l_0xff_l_and_w_0xff_r_di_2");
-extern const char and_l0xff_land_w0_template[] __asm__("ccm_link_text_and_l_0xff_l_and_w_0xff_r_di");
-extern const char and_l0xffff_l_template[] __asm__("ccm_link_text_and_l0xffff_l");
-extern const char and_l0xffff_ldiv_0_template[] __asm__("ccm_link_text_and_l_0xffff_l_divu_w_r_l_sw");
-extern const char and_l0xffff_ldiv_template[] __asm__("ccm_link_text_and_l_0xffff_l_divu_w_r_l");
-extern const char and_l1_r1_l_template[] __asm__("ccm_link_text_and_l_1_r_1_l");
-extern const char and_lrl_template[] __asm__("ccm_link_text_and_l_r_l");
-extern const char and_w0xff_l_template[] __asm__("ccm_link_text_and_w0xff_l");
-extern const char and_w1_r1_l_template[] __asm__("ccm_link_text_and_w_1_r_1_l");
-extern const char and_wrl_template[] __asm__("ccm_link_text_and_w_r_l");
-extern const char asr_brl_0_template[] __asm__("ccm_link_text_asr_b_r_l_2");
-extern const char asr_lrl_0_template[] __asm__("ccm_link_text_asr_l_r_l_2");
-extern const char asr_lrl_template[] __asm__("ccm_link_text_asr_l_r_l");
-extern const char asr_wl_template[] __asm__("ccm_link_text_asr_w_l");
-extern const char asr_wrl_0_template[] __asm__("ccm_link_text_asr_w_r_l_2");
-extern const char asr_wrl_template[] __asm__("ccm_link_text_asr_w_r_l");
-extern const char bchg_r0x10_lx1_template[] __asm__("ccm_link_text_bchg_r_0x10_l_x1");
-extern const char bchg_r0x18_l_template[] __asm__("ccm_link_text_bchg_r_0x18_l");
-extern const char bchg_r8_l_template[] __asm__("ccm_link_text_bchg_r_8_l");
-extern const char bchg_r8_lx2_template[] __asm__("ccm_link_text_bchg_r_8_l_x2");
-extern const char bchg_rl_template[] __asm__("ccm_link_text_bchg_r_l");
-extern const char bchg_rlx1_template[] __asm__("ccm_link_text_bchg_r_l_x1");
-extern const char bchg_rlx3_template[] __asm__("ccm_link_text_bchg_r_l_x3");
-extern const char bclr_r0x10_lx1_template[] __asm__("ccm_link_text_bclr_r_0x10_l_x1");
-extern const char bclr_r0x18_l_template[] __asm__("ccm_link_text_bclr_r_0x18_l");
-extern const char bclr_r8_l_template[] __asm__("ccm_link_text_bclr_r_8_l");
-extern const char bclr_r8_lx2_template[] __asm__("ccm_link_text_bclr_r_8_l_x2");
-extern const char bclr_rl_template[] __asm__("ccm_link_text_bclr_r_l");
-extern const char bclr_rlx1_template[] __asm__("ccm_link_text_bclr_r_l_x1");
-extern const char bclr_rlx3_template[] __asm__("ccm_link_text_bclr_r_l_x3");
-extern const char bset_r0x10_lx1_template[] __asm__("ccm_link_text_bset_r_0x10_l_x1");
-extern const char bset_r0x18_l_template[] __asm__("ccm_link_text_bset_r_0x18_l");
-extern const char bset_r8_l_template[] __asm__("ccm_link_text_bset_r_8_l");
-extern const char bset_r8_lx2_template[] __asm__("ccm_link_text_bset_r_8_l_x2");
-extern const char bset_rl_template[] __asm__("ccm_link_text_bset_r_l");
-extern const char bset_rlx1_template[] __asm__("ccm_link_text_bset_r_l_x1");
-extern const char bset_rlx3_template[] __asm__("ccm_link_text_bset_r_l_x3");
-extern const char btst_l0x10_rx1_template[] __asm__("ccm_link_text_btst_l_0x10_r_x1");
-extern const char btst_l0x18_r_template[] __asm__("ccm_link_text_btst_l_0x18_r");
-extern const char btst_l8_r_template[] __asm__("ccm_link_text_btst_l_8_r");
-extern const char btst_l8_rx2_template[] __asm__("ccm_link_text_btst_l_8_r_x2");
-extern const char btst_lr1_lbeq_sgo_0_template[] __asm__("ccm_link_text_btst_l_r_1_l_beq_s_g_or_w");
-extern const char btst_lr1_lbeq_sgo_1_template[] __asm__("ccm_link_text_btst_l_r_1_l_beq_s_g_or_l");
-extern const char btst_lr1_lbeq_sgo_template[] __asm__("ccm_link_text_btst_l_r_1_l_beq_s_g_or_b");
-extern const char btst_lr_template[] __asm__("ccm_link_text_btst_l_r");
-extern const char btst_lrx1_template[] __asm__("ccm_link_text_btst_l_r_x1");
-extern const char btst_lrx3_template[] __asm__("ccm_link_text_btst_l_r_x3");
-extern const char btst_r0x10_lx1_template[] __asm__("ccm_link_text_btst_r_0x10_l_x1");
-extern const char btst_r0x18_l_template[] __asm__("ccm_link_text_btst_r_0x18_l");
-extern const char btst_r8_l_template[] __asm__("ccm_link_text_btst_r_8_l");
-extern const char btst_r8_lx2_template[] __asm__("ccm_link_text_btst_r_8_l_x2");
-extern const char btst_rl_template[] __asm__("ccm_link_text_btst_r_l");
-extern const char btst_rlx1_template[] __asm__("ccm_link_text_btst_r_l_x1");
-extern const char btst_rlx3_template[] __asm__("ccm_link_text_btst_r_l_x3");
-extern const char clr_la7_template[] __asm__("ccm_link_text_clr_la7");
-extern const char clr_ll_template[] __asm__("ccm_link_text_clr_l_l");
-extern const char clr_wl_template[] __asm__("ccm_link_text_clr_w_l");
-extern const char clr_wlmove_br1_lc_template[] __asm__("ccm_link_text_clr_w_l_move_b_r_1_l_clr_w_1");
-extern const char clr_wlmove_brl_template[] __asm__("ccm_link_text_clr_w_l_move_b_r_l");
-extern const char cmp_brl_template[] __asm__("ccm_link_text_cmp_b_r_l");
-extern const char cmp_lrl_template[] __asm__("ccm_link_text_cmp_l_r_l");
-extern const char cmp_wrl_0_template[] __asm__("ccm_link_text_cmp_w_r_l_2");
-extern const char cmp_wrl_template[] __asm__("ccm_link_text_cmp_w_r_l");
-extern SdsInstructionRule *constant_byte_integers_operand_rules[] __asm__("ccm_link_constant_byte_integers_operand_rules_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_10[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_10_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_11[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_11_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_12[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_12_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_13[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_13_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_14[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_14_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_15[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_15_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_16[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_16_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_17[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_17_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_18[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_18_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_19[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_19_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_2[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_20[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_20_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_21[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_21_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_22[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_22_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_23[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_23_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_24[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_24_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_25[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_25_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_26[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_26_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_27[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_27_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_28[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_28_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_29[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_29_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_3[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_3_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_30[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_30_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_31[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_31_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_32[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_32_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_33[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_33_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_34[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_34_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_4[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_4_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_5[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_5_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_6[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_6_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_7[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_7_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_8[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_8_table");
-extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_9[] __asm__("ccm_link_constant_integers_and_pointers_operand_rules_9_table");
-extern SdsInstructionRule *constant_or_delegate_longs_and_pointers_operand_rules[] __asm__("ccm_link_constant_or_delegate_longs_and_pointers_operand_rules_table");
-extern SdsInstructionRule *constant_or_delegate_words_and_pointers_operand_rules[] __asm__("ccm_link_constant_or_delegate_words_and_pointers_operand_rules_table");
-extern SdsInstructionRule *constant_or_symbol_integers_and_pointers_operand_rules[] __asm__("ccm_link_constant_or_symbol_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *convert_longs_and_pointers_operand_rules[] __asm__("ccm_link_convert_longs_and_pointers_operand_rules_table");
-extern SdsInstructionRule *convert_or_delegate_longs_and_pointers_operand_rules[] __asm__("ccm_link_convert_or_delegate_longs_and_pointers_operand_rules_table");
-extern SdsInstructionRule *convert_signed_integers_operand_rules[] __asm__("ccm_link_convert_signed_integers_operand_rules_table");
-extern SdsInstructionRule *convert_signed_integers_operand_rules_2[] __asm__("ccm_link_convert_signed_integers_operand_rules_2_table");
-extern SdsInstructionRule *convert_unsigned_integers_and_pointers_operand_rules[] __asm__("ccm_link_convert_unsigned_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *convert_words_and_pointers_operand_rules[] __asm__("ccm_link_convert_words_and_pointers_operand_rules_table");
-extern SdsInstructionRule *delegate_byte_integers_operand_rules[] __asm__("ccm_link_delegate_byte_integers_operand_rules_table");
-extern SdsInstructionRule *delegate_byte_integers_operand_rules_2[] __asm__("ccm_link_delegate_byte_integers_operand_rules_2_table");
-extern SdsInstructionRule *delegate_function_operand_rules[] __asm__("ccm_link_delegate_function_operand_rules_table");
-extern SdsInstructionRule *delegate_integers_and_pointers_operand_rules[] __asm__("ccm_link_delegate_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules[] __asm__("ccm_link_delegate_operand_supplementary_table");
-extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_2[] __asm__("ccm_link_delegate_longs_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_3[] __asm__("ccm_link_delegate_longs_and_pointers_operand_rules_3_table");
-extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_4[] __asm__("ccm_link_delegate_longs_and_pointers_operand_rules_4_table");
-extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_5[] __asm__("ccm_link_delegate_longs_and_pointers_operand_rules_5_table");
-extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_6[] __asm__("ccm_link_delegate_longs_and_pointers_operand_rules_6_table");
-extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_7[] __asm__("ccm_link_delegate_operand_supplementary_table_8");
-extern SdsInstructionRule *delegate_signed_byte_operand_rules[] __asm__("ccm_link_delegate_signed_byte_operand_rules_table");
-extern SdsInstructionRule *delegate_signed_byte_operand_rules_2[] __asm__("ccm_link_delegate_signed_byte_operand_rules_2_table");
-extern SdsInstructionRule *delegate_signed_integers_operand_rules[] __asm__("ccm_link_delegate_signed_integers_operand_rules_table");
-extern SdsInstructionRule *delegate_signed_long_operand_rules[] __asm__("ccm_link_delegate_signed_long_operand_rules_table");
-extern SdsInstructionRule *delegate_signed_long_operand_rules_2[] __asm__("ccm_link_delegate_signed_long_operand_rules_2_table");
-extern SdsInstructionRule *delegate_signed_long_operand_rules_3[] __asm__("ccm_link_delegate_signed_long_operand_rules_3_table");
-extern SdsInstructionRule *delegate_signed_word_operand_rules[] __asm__("ccm_link_delegate_signed_word_operand_rules_table");
-extern SdsInstructionRule *delegate_signed_word_operand_rules_2[] __asm__("ccm_link_delegate_signed_word_operand_rules_2_table");
-extern SdsInstructionRule *delegate_signed_word_operand_rules_3[] __asm__("ccm_link_delegate_signed_word_operand_rules_3_table");
-extern SdsInstructionRule *delegate_signed_word_operand_rules_4[] __asm__("ccm_link_delegate_signed_word_operand_rules_4_table");
-extern SdsInstructionRule *delegate_single_float_operand_rules[] __asm__("ccm_link_delegate_single_float_operand_rules_table");
-extern SdsInstructionRule *delegate_unsigned_byte_operand_rules[] __asm__("ccm_link_delegate_unsigned_byte_operand_rules_table");
-extern SdsInstructionRule *delegate_unsigned_byte_operand_rules_2[] __asm__("ccm_link_delegate_unsigned_byte_operand_rules_2_table");
-extern SdsInstructionRule *delegate_unsigned_integers_and_pointers_operand_rules[] __asm__("ccm_link_delegate_unsigned_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *delegate_unsigned_longs_and_pointers_operand_rules[] __asm__("ccm_link_delegate_unsigned_longs_and_pointers_operand_rules_table");
-extern SdsInstructionRule *delegate_unsigned_longs_and_pointers_operand_rules_2[] __asm__("ccm_link_delegate_unsigned_longs_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *delegate_unsigned_longs_and_pointers_operand_rules_3[] __asm__("ccm_link_delegate_unsigned_longs_and_pointers_operand_rules_3_table");
-extern SdsInstructionRule *delegate_unsigned_words_and_pointers_operand_rules[] __asm__("ccm_link_delegate_unsigned_words_and_pointers_operand_rules_table");
-extern SdsInstructionRule *delegate_unsigned_words_and_pointers_operand_rules_2[] __asm__("ccm_link_delegate_unsigned_words_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *delegate_unsigned_words_and_pointers_operand_rules_3[] __asm__("ccm_link_delegate_unsigned_words_and_pointers_operand_rules_3_table");
-extern SdsInstructionRule *delegate_unsigned_words_and_pointers_operand_rules_4[] __asm__("ccm_link_delegate_unsigned_words_and_pointers_operand_rules_4_table");
-extern SdsInstructionRule *delegate_word_or_long_integers_and_pointers_operand_rules[] __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *delegate_word_or_long_integers_and_pointers_operand_rules_2[] __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *delegate_word_or_long_integers_and_pointers_operand_rules_3[] __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_operand_rules_3_table");
-extern SdsInstructionRule *delegate_word_or_long_integers_and_pointers_operand_rules_4[] __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_operand_rules_4_table");
-extern SdsInstructionRule *delegate_words_and_pointers_operand_rules[] __asm__("ccm_link_delegate_words_and_pointers_operand_rules_table");
-extern SdsInstructionRule *delegate_words_and_pointers_operand_rules_2[] __asm__("ccm_link_delegate_words_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *delegate_words_and_pointers_operand_rules_3[] __asm__("ccm_link_delegate_words_and_pointers_operand_rules_3_table");
-extern SdsInstructionRule *delegate_words_and_pointers_operand_rules_4[] __asm__("ccm_link_delegate_words_and_pointers_operand_rules_4_table");
-extern const char ref_left_operand_template[] __asm__("ccm_link_left_operand_template");
-extern const char ref_lowest_set_bit_template_7[] __asm__("ccm_link_lowest_set_bit_template_7");
-extern const char ref_lowest_set_bit_template_8[] __asm__("ccm_link_lowest_set_bit_template_8");
-extern const char ref_lowest_set_bit_template_9[] __asm__("ccm_link_lowest_set_bit_template_9");
-extern const char ref_lowest_clear_bit_template_1[] __asm__("ccm_link_lowest_clear_bit_template_1");
-extern const char ref_lowest_clear_bit_template_2[] __asm__("ccm_link_lowest_clear_bit_template_2");
-extern const char ref_lowest_clear_bit_template_3[] __asm__("ccm_link_lowest_clear_bit_template_3");
-extern const char ref_lowest_clear_bit_template_4[] __asm__("ccm_link_lowest_clear_bit_template_4");
-extern const char ref_lowest_clear_bit_template_5[] __asm__("ccm_link_lowest_clear_bit_template_5");
-extern const char ref_lowest_clear_bit_template_6[] __asm__("ccm_link_lowest_clear_bit_template_6");
-extern const char ref_lowest_clear_bit_template_7[] __asm__("ccm_link_lowest_clear_bit_template_7");
-extern const char empty_template_2[] __asm__("ccm_link_empty_operand_template_storage");
-extern const char ref_lowest_clear_bit_template_8[] __asm__("ccm_link_lowest_clear_bit_template_8");
-extern const char ref_lowest_clear_bit_template_9[] __asm__("ccm_link_lowest_clear_bit_template_9");
-extern const char ref_indirect_left_operand_template[] __asm__("ccm_link_indirect_left_operand_template");
-extern const char ref_immediate_left_operand_template[] __asm__("ccm_link_immediate_left_operand_template");
-extern const char empty_template_3[] __asm__("ccm_link_zero_operand_template");
-extern const char ref_lowest_set_bit_template_1[] __asm__("ccm_link_lowest_set_bit_template_1");
-extern const char ref_lowest_set_bit_template_2[] __asm__("ccm_link_lowest_set_bit_template_2");
-extern const char ref_lowest_set_bit_template_3[] __asm__("ccm_link_lowest_set_bit_template_3");
-extern const char ref_lowest_set_bit_template_4[] __asm__("ccm_link_lowest_set_bit_template_4");
-extern const char ref_lowest_set_bit_template_5[] __asm__("ccm_link_lowest_set_bit_template_5");
-extern const char ref_lowest_set_bit_template_6[] __asm__("ccm_link_lowest_set_bit_template_6");
-extern const char eor_brl_template[] __asm__("ccm_link_text_eor_b_r_l");
-extern const char eor_lrl_template[] __asm__("ccm_link_text_eor_l_r_l");
-extern const char eor_wrl_template[] __asm__("ccm_link_text_eor_w_r_l");
-extern const char eori_w0x8000_l_template[] __asm__("ccm_link_text_eori_w0x8000_l");
-extern const char exg_d0_d1_xlmul_ye_template[] __asm__("ccm_link_text_exg_d0_d1_x_lmul_y_exg_d0_d1");
-extern const char ext_ll_template[] __asm__("ccm_link_text_ext_ll");
-extern const char ext_lldivs_wrl_template[] __asm__("ccm_link_text_ext_l_l_divs_w_r_l");
-extern const char ext_lldivs_wrlsw_template[] __asm__("ccm_link_text_ext_l_l_divs_w_r_l_swap_l");
-extern const char ext_wl_template[] __asm__("ccm_link_text_ext_wl");
-extern const char ext_wlext_ll_template[] __asm__("ccm_link_text_ext_wlext_ll");
-extern const char ext_wlext_llext_w_0_template[] __asm__("ccm_link_text_ext_w_l_ext_l_l_ext_w_r_divs_2");
-extern const char ext_wlext_llext_w_template[] __asm__("ccm_link_text_ext_w_l_ext_l_l_ext_w_r_divs");
-extern const char imoveq_lr1_zadd_l_template[] __asm__("ccm_link_text_i_moveq_l_r_1_z_add_l_1_l");
-extern const char imoveq_lr1_zand_l_template[] __asm__("ccm_link_text_i_moveq_l_r_1_z_and_l_1_l");
-extern const char imoveq_lr1_zcmp_l_template[] __asm__("ccm_link_text_i_moveq_l_r_1_z_cmp_l_1_l");
-extern const char imoveq_lr1_zeor_l_template[] __asm__("ccm_link_text_i_moveq_l_r_1_z_eor_l_1_l");
-extern const char imoveq_lr1_zmove_template[] __asm__("ccm_link_text_i_moveq_l_r_1_z_move_l_1");
-extern const char imoveq_lr1_zor_l1_template[] __asm__("ccm_link_text_i_moveq_l_r_1_z_or_l_1_l");
-extern const char imoveq_lr1_zsub_l_template[] __asm__("ccm_link_text_i_moveq_l_r_1_z_sub_l_1_l");
-extern SdsInstructionRule *indirection_aggregate_or_member_pointer_operand_rules[] __asm__("ccm_link_indirection_aggregate_or_member_pointer_operand_rules_table");
-extern SdsInstructionRule *indirection_all_matchable_operand_rules[] __asm__("ccm_link_indirection_all_matchable_operand_rules_table");
-extern SdsInstructionRule *indirection_all_matchable_operand_rules_2[] __asm__("ccm_link_indirection_all_matchable_operand_rules_2_table");
-extern SdsInstructionRule *indirection_all_matchable_operand_rules_3[] __asm__("ccm_link_indirection_all_matchable_operand_rules_3_table");
-extern SdsInstructionRule *indirection_all_matchable_operand_rules_4[] __asm__("ccm_link_indirection_all_matchable_operand_rules_4_table");
-extern SdsInstructionRule *indirection_byte_integers_operand_rules[] __asm__("ccm_link_indirection_byte_integers_operand_rules_table");
-extern SdsInstructionRule *indirection_floats_operand_rules[] __asm__("ccm_link_indirection_floats_operand_rules_table");
-extern SdsInstructionRule *indirection_longs_and_pointers_operand_rules[] __asm__("ccm_link_indirection_longs_and_pointers_operand_rules_table");
-extern SdsInstructionRule *indirection_or_delegate_byte_integers_operand_rules[] __asm__("ccm_link_indirection_operand_supplementary_table");
-extern SdsInstructionRule *indirection_or_delegate_byte_integers_operand_rules_2[] __asm__("ccm_link_indirection_or_delegate_byte_integers_operand_rules_2_table");
-extern SdsInstructionRule *indirection_or_delegate_longs_and_pointers_operand_rules[] __asm__("ccm_link_indirection_operand_supplementary_table_2");
-extern SdsInstructionRule *indirection_or_delegate_longs_and_pointers_operand_rules_2[] __asm__("ccm_link_indirection_or_delegate_longs_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *indirection_or_delegate_single_float_operand_rules[] __asm__("ccm_link_indirection_or_delegate_single_float_operand_rules_table");
-extern SdsInstructionRule *indirection_or_delegate_words_and_pointers_operand_rules[] __asm__("ccm_link_indirection_or_delegate_words_and_pointers_operand_rules_table");
-extern SdsInstructionRule *indirection_or_delegate_words_and_pointers_operand_rules_2[] __asm__("ccm_link_indirection_or_delegate_words_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *indirection_single_float_operand_rules[] __asm__("ccm_link_indirection_single_float_operand_rules_table");
-extern SdsInstructionRule *indirection_single_float_operand_rules_2[] __asm__("ccm_link_indirection_single_float_operand_rules_2_table");
-extern SdsInstructionRule *indirection_wide_float_operand_rules[] __asm__("ccm_link_indirection_wide_float_operand_rules_table");
-extern SdsInstructionRule *indirection_wide_float_operand_rules_2[] __asm__("ccm_link_indirection_wide_float_operand_rules_2_table");
-extern SdsInstructionRule *indirection_words_and_pointers_operand_rules[] __asm__("ccm_link_indirection_words_and_pointers_operand_rules_table");
-extern const char jsr_l_template[] __asm__("ccm_link_text_jsr_l");
-extern const char l0_0_template[] __asm__("ccm_link_text_l0_0");
-extern const char l0_1_template[] __asm__("ccm_link_text_l0_1");
-extern const char l0_2_template[] __asm__("ccm_link_text_l0_2");
-extern const char l0_3_template[] __asm__("ccm_link_text_l0_3");
-extern const char l0_4_template[] __asm__("ccm_link_text_l0_4");
-extern const char l0_5_template[] __asm__("ccm_link_text_l0_5");
-extern const char l0_6_template[] __asm__("ccm_link_text_l0_6");
-extern const char l0_7_template[] __asm__("ccm_link_text_l0_7");
-extern const char l0_8_template[] __asm__("ccm_link_text_l0_8");
-extern const char l0_template[] __asm__("ccm_link_text_l0");
-extern const char l1_l2_r_0_template[] __asm__("ccm_link_text_l_1_l_2_r_2");
-extern const char l1_l2_r_1_template[] __asm__("ccm_link_text_l_1_l_2_r_4");
-extern const char l1_l2_r_template[] __asm__("ccm_link_text_l_1_l_2_r");
-extern const char lea_r1_move_l1_l_template[] __asm__("ccm_link_text_lea_r_1_move_l_1_l");
-extern const char lea_r1_move_w1_l_template[] __asm__("ccm_link_text_lea_r_1_move_w_1_l");
-extern const char lea_rl_template[] __asm__("ccm_link_text_lea_r_l");
-extern const char lea_rll_template[] __asm__("ccm_link_text_lea_r_l_l");
-extern const char ll_template[] __asm__("ccm_link_text_ll");
-extern const char lr_0_template[] __asm__("ccm_link_text_l_r_2");
-extern const char lr_1_template[] __asm__("ccm_link_text_l_r_4");
-extern const char lr_2_template[] __asm__("ccm_link_text_l_r_6");
-extern const char lr_4_template[] __asm__("ccm_link_text_l_r_10");
-extern const char lr_6_template[] __asm__("ccm_link_text_l_r_14");
-extern const char lr_template[] __asm__("ccm_link_text_l_r");
-extern const char lsl_brl_0_template[] __asm__("ccm_link_text_lsl_b_r_l_2");
-extern const char lsl_brl_template[] __asm__("ccm_link_text_lsl_b_r_l");
-extern const char lsl_lrl_0_template[] __asm__("ccm_link_text_lsl_l_r_l_2");
-extern const char lsl_lrl_template[] __asm__("ccm_link_text_lsl_l_r_l");
-extern const char lsl_wl_template[] __asm__("ccm_link_text_lsl_w_l");
-extern const char lsl_wrl_0_template[] __asm__("ccm_link_text_lsl_w_r_l_2");
-extern const char lsl_wrl_template[] __asm__("ccm_link_text_lsl_w_r_l");
-extern const char lsr_brl_0_template[] __asm__("ccm_link_text_lsr_b_r_l_2");
-extern const char lsr_brl_template[] __asm__("ccm_link_text_lsr_b_r_l");
-extern const char lsr_lrl_0_template[] __asm__("ccm_link_text_lsr_l_r_l_2");
-extern const char lsr_lrl_template[] __asm__("ccm_link_text_lsr_l_r_l");
-extern const char lsr_wl_template[] __asm__("ccm_link_text_lsr_w_l");
-extern const char lsr_wrl_0_template[] __asm__("ccm_link_text_lsr_w_r_l_2");
-extern const char lsr_wrl_template[] __asm__("ccm_link_text_lsr_w_r_l");
-extern const char lw_template[] __asm__("ccm_link_text_lw");
-extern const char lz_0_template[] __asm__("ccm_link_text_l_z_2");
-extern const char lz_template[] __asm__("ccm_link_text_l_z");
-extern const char move_br1_lext_wlm_template[] __asm__("ccm_link_text_move_b_r_1_l_ext_w_l_move_b");
-extern const char move_brl_template[] __asm__("ccm_link_text_move_b_r_l");
-extern const char move_ll1_template[] __asm__("ccm_link_text_move_ll1");
-extern const char move_ll2_a7_move_l_0_template[] __asm__("ccm_link_text_move_l_l_2_a7_move_l_d0_a7");
-extern const char move_ll2_a7_move_l_1_template[] __asm__("ccm_link_text_move_l_l_2_a7_move_l_d0_a7_2");
-extern const char move_ll41_gmove_l_template[] __asm__("ccm_link_text_move_l_l_4_1_g_move_l_r_z");
-extern const char move_lla7_1_template[] __asm__("ccm_link_text_move_lla7_1");
-extern const char move_lla7_eori_b0_template[] __asm__("ccm_link_text_move_lla7_eori_b0");
-extern const char move_lla7_template[] __asm__("ccm_link_text_move_lla7");
-extern const char move_llx4_a7_move_template[] __asm__("ccm_link_text_move_llx4_a7_move");
-extern const char move_lrg1_glea_gp_template[] __asm__("ccm_link_text_move_l_r_g_1_g_lea_g_pc_1");
-extern const char move_lrglglea_gp_template[] __asm__("ccm_link_text_move_l_r_g_l_g_lea_g_pc_l");
-extern const char move_lrl_template[] __asm__("ccm_link_text_move_l_r_l");
-extern const char move_wl1_template[] __asm__("ccm_link_text_move_wl1");
-extern const char move_wla7_template[] __asm__("ccm_link_text_move_wla7");
-extern const char move_wr1_lmuls_wr_template[] __asm__("ccm_link_text_move_w_r_1_l_muls_w_r_2_l");
-extern const char move_wr1_lmulu_wr_template[] __asm__("ccm_link_text_move_w_r_1_l_mulu_w_r_2_l");
-extern const char move_wrl_0_template[] __asm__("ccm_link_text_move_w_r_l_2");
-extern const char move_wrl_template[] __asm__("ccm_link_text_move_w_r_l");
-extern const char moveq_l0_lmove_br_template[] __asm__("ccm_link_text_moveq_l_0_l_move_b_r_l");
-extern const char moveq_lrl_template[] __asm__("ccm_link_text_moveq_l_r_l");
-extern SdsInstructionRule *multiply_bytes_words_and_pointers_operand_rules[] __asm__("ccm_link_multiply_bytes_words_and_pointers_operand_rules_table");
-extern SdsInstructionRule *multiply_bytes_words_and_pointers_operand_rules_2[] __asm__("ccm_link_multiply_bytes_words_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *multiply_words_longs_and_pointers_operand_rules[] __asm__("ccm_link_multiply_words_longs_and_pointers_operand_rules_table");
-extern SdsInstructionRule *multiply_words_longs_and_pointers_operand_rules_2[] __asm__("ccm_link_multiply_words_longs_and_pointers_operand_rules_2_table");
-extern const char mulu_wrl_template[] __asm__("ccm_link_text_mulu_w_r_l");
-extern const char neg_bl_template[] __asm__("ccm_link_text_neg_bl");
-extern const char neg_ll_template[] __asm__("ccm_link_text_neg_ll");
-extern const char neg_wl_template[] __asm__("ccm_link_text_neg_wl");
-extern SdsInstructionRule *negate_single_float_operand_rules[] __asm__("ccm_link_negate_single_float_operand_rules_table");
-extern SdsInstructionRule *negate_wide_float_operand_rules[] __asm__("ccm_link_negate_wide_float_operand_rules_table");
-extern const char not_bl_template[] __asm__("ccm_link_text_not_bl");
-extern const char not_ll_template[] __asm__("ccm_link_text_not_ll");
-extern const char not_wl_template[] __asm__("ccm_link_text_not_wl");
-extern SdsInstructionRule *operand_byte_integers_operand_rules[] __asm__("ccm_link_operand_byte_integers_operand_rules_table");
-extern SdsInstructionRule *operand_byte_integers_operand_rules_2[] __asm__("ccm_link_operand_byte_integers_operand_rules_2_table");
-extern SdsInstructionRule *operand_integers_and_pointers_operand_rules[] __asm__("ccm_link_operand_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *operand_integers_and_pointers_operand_rules_2[] __asm__("ccm_link_operand_integers_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *operand_longs_and_pointers_operand_rules[] __asm__("ccm_link_operand_longs_and_pointers_operand_rules_table");
-extern SdsInstructionRule *operand_longs_and_pointers_operand_rules_2[] __asm__("ccm_link_operand_longs_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *operand_words_and_pointers_operand_rules[] __asm__("ccm_link_operand_words_and_pointers_operand_rules_table");
-extern SdsInstructionRule *operand_words_and_pointers_operand_rules_2[] __asm__("ccm_link_operand_words_and_pointers_operand_rules_2_table");
-extern const char or_brl_template[] __asm__("ccm_link_text_or_b_r_l");
-extern const char or_lrl_template[] __asm__("ccm_link_text_or_l_r_l");
-extern const char or_wrl_template[] __asm__("ccm_link_text_or_w_r_l");
-extern SdsInstructionRule *pc_relative_symbol_word_or_long_integers_and_pointers_operand_rules[] __asm__("ccm_link_pc_relative_symbol_word_or_long_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *pc_relative_symbol_word_or_long_integers_and_pointers_operand_rules_2[] __asm__("ccm_link_pc_relative_symbol_word_or_long_integers_and_pointers_operand_rules_2_table");
-extern const char pea_l_template[] __asm__("ccm_link_text_pea_l");
-extern const char r1_lr2_0_template[] __asm__("ccm_link_text_r_1_l_r_2_2");
-extern const char r1_lr2_1_template[] __asm__("ccm_link_text_r_1_l_r_2_4");
-extern const char r1_lr2_template[] __asm__("ccm_link_text_r_1_l_r_2");
-extern SdsInstructionRule *register_integers_and_pointers_operand_rules[] __asm__("ccm_link_register_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *register_integers_and_pointers_operand_rules_2[] __asm__("ccm_link_register_integers_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *register_integers_and_pointers_operand_rules_3[] __asm__("ccm_link_register_integers_and_pointers_operand_rules_3_table");
-extern SdsInstructionRule *register_word_or_long_integers_and_pointers_operand_rules[] __asm__("ccm_link_register_word_or_long_integers_and_pointers_operand_rules_table");
-extern SdsInstructionRule *register_word_or_long_integers_and_pointers_operand_rules_2[] __asm__("ccm_link_register_word_or_long_integers_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *result_rule_override_operand_rules[] __asm__("ccm_link_result_rule_override");
-extern const char rl_1_template[] __asm__("ccm_link_text_r_l_4");
-extern const char rl_2_template[] __asm__("ccm_link_text_r_l_6");
-extern const char rl_5_template[] __asm__("ccm_link_text_r_l_12");
-extern const char rl_7_template[] __asm__("ccm_link_text_r_l_16");
-extern const char rl_8_template[] __asm__("ccm_link_text_r_l_18");
-extern const char rl_template[] __asm__("ccm_link_text_r_l");
-extern const char sub_brl_template[] __asm__("ccm_link_text_sub_b_r_l");
-extern const char sub_lll_template[] __asm__("ccm_link_text_sub_l_l_l");
-extern const char sub_lrl_template[] __asm__("ccm_link_text_sub_l_r_l");
-extern const char sub_wrl_0_template[] __asm__("ccm_link_text_sub_w_r_l_2");
-extern const char sub_wrl_template[] __asm__("ccm_link_text_sub_w_r_l");
-extern const char subq_brl_0_template[] __asm__("ccm_link_text_subq_b_r_l_2");
-extern const char subq_brl_template[] __asm__("ccm_link_text_subq_b_r_l");
-extern const char subq_lrl_0_template[] __asm__("ccm_link_text_subq_l_r_l_2");
-extern const char subq_lrl_template[] __asm__("ccm_link_text_subq_l_r_l");
-extern const char subq_wrl_0_template[] __asm__("ccm_link_text_subq_w_r_l_2");
-extern const char subq_wrl_template[] __asm__("ccm_link_text_subq_w_r_l");
-extern SdsInstructionRule *symbol_or_constant_words_and_pointers_operand_rules[] __asm__("ccm_link_symbol_or_constant_words_and_pointers_operand_rules_table");
-extern SdsInstructionRule *symbol_or_constant_words_and_pointers_operand_rules_2[] __asm__("ccm_link_symbol_or_constant_words_and_pointers_operand_rules_2_table");
-extern SdsInstructionRule *symbol_signed_word_operand_rules[] __asm__("ccm_link_symbol_signed_word_operand_rules_table");
-extern const char tst_bl_template[] __asm__("ccm_link_text_tst_b_l");
-extern const char tst_ll_template[] __asm__("ccm_link_text_tst_l_l");
-extern const char tst_wl_template[] __asm__("ccm_link_text_tst_w_l");
-extern const char xldivs_y_template[] __asm__("ccm_link_text_x_ldivs_y");
-extern const char xldivu_y_template[] __asm__("ccm_link_text_x_ldivu_y");
-extern const char xlmods_y_template[] __asm__("ccm_link_text_x_lmods_y");
-extern const char xlmodu_y_template[] __asm__("ccm_link_text_x_lmodu_y");
-extern const char xlmul_y_template[] __asm__("ccm_link_text_x_lmul_y");
-extern const char xnadded_yj2_template[] __asm__("ccm_link_text_x_n_added_y_j2");
-extern const char xnaddes_yj2_template[] __asm__("ccm_link_text_x_n_addes_y_j2");
-extern const char xncmpd_yj2_tst_wd_template[] __asm__("ccm_link_text_x_n_cmpd_y_j2_tst_w_d0");
-extern const char xncmps_yj2_tst_wd_template[] __asm__("ccm_link_text_x_n_cmps_y_j2_tst_w_d0");
-extern const char xndived_yj2_template[] __asm__("ccm_link_text_x_n_dived_y_j2");
-extern const char xndives_yj2_template[] __asm__("ccm_link_text_x_n_dives_y_j2");
-extern const char xndtosl_yj1_template[] __asm__("ccm_link_text_x_n_dtosl_y_j1");
-extern const char xnmuled_yj2_template[] __asm__("ccm_link_text_x_n_muled_y_j2");
-extern const char xnmules_yj2_template[] __asm__("ccm_link_text_x_n_mules_y_j2");
-extern const char xnstosl_yj1_template[] __asm__("ccm_link_text_x_n_stosl_y_j1");
-extern const char xnstoul_yj1_template[] __asm__("ccm_link_text_x_n_stoul_y_j1");
-extern const char xnsubed_yj2_template[] __asm__("ccm_link_text_x_n_subed_y_j2");
-extern const char xnsubes_yj2_template[] __asm__("ccm_link_text_x_n_subes_y_j2");
-extern const char xntstd_yj1_tst_bd_template[] __asm__("ccm_link_text_xntstd_yj1_tst_bd");
-extern const char xntsts_yj1_tst_bd_template[] __asm__("ccm_link_text_xntsts_yj1_tst_bd");
+extern const char a0_5_template[];
+extern const char a0_6_template[];
+extern const char a0_7_template[];
+extern const char a0_l_0_template[];
+extern const char a0_l_1_template[];
+extern const char a0_l_template[];
+extern const char a0_s_template[];
+extern const char a0_w_0_template[];
+extern const char a0_w_template[];
+extern const char a0_zpc_template[];
+extern SdsInstructionRule *add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *add_assign_word_or_long_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *add_assign_word_or_long_integers_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *add_assign_word_or_long_integers_and_pointers_operand_rules_3[];
+extern const char add_bll_template[];
+extern const char add_brl_template[];
+extern const char add_lll_template[];
+extern const char add_lrl_template[];
+extern SdsInstructionRule *add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_3[];
+extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_4[];
+extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_5[];
+extern SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_6[];
+extern const char add_wll_template[];
+extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_3[];
+extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_4[];
+extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_5[];
+extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_6[];
+extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_7[];
+extern SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_8[];
+extern const char add_wrl_template[];
+extern const char addq_brl_0_template[];
+extern const char addq_brl_template[];
+extern const char addq_lrl_0_template[];
+extern const char addq_lrl_template[];
+extern const char addq_wrl_0_template[];
+extern const char addq_wrl_template[];
+extern const char and_b1_r1_l_template[];
+extern const char and_brl_template[];
+extern const char and_l0xff_l_template[];
+extern const char and_l0xff_land_w0_0_template[];
+extern const char and_l0xff_land_w0_template[];
+extern const char and_l0xffff_l_template[];
+extern const char and_l0xffff_ldiv_0_template[];
+extern const char and_l0xffff_ldiv_template[];
+extern const char and_l1_r1_l_template[];
+extern const char and_lrl_template[];
+extern const char and_w0xff_l_template[];
+extern const char and_w1_r1_l_template[];
+extern const char and_wrl_template[];
+extern const char asr_brl_0_template[];
+extern const char asr_lrl_0_template[];
+extern const char asr_lrl_template[];
+extern const char asr_wl_template[];
+extern const char asr_wrl_0_template[];
+extern const char asr_wrl_template[];
+extern const char bchg_r0x10_lx1_template[];
+extern const char bchg_r0x18_l_template[];
+extern const char bchg_r8_l_template[];
+extern const char bchg_r8_lx2_template[];
+extern const char bchg_rl_template[];
+extern const char bchg_rlx1_template[];
+extern const char bchg_rlx3_template[];
+extern const char bclr_r0x10_lx1_template[];
+extern const char bclr_r0x18_l_template[];
+extern const char bclr_r8_l_template[];
+extern const char bclr_r8_lx2_template[];
+extern const char bclr_rl_template[];
+extern const char bclr_rlx1_template[];
+extern const char bclr_rlx3_template[];
+extern const char bset_r0x10_lx1_template[];
+extern const char bset_r0x18_l_template[];
+extern const char bset_r8_l_template[];
+extern const char bset_r8_lx2_template[];
+extern const char bset_rl_template[];
+extern const char bset_rlx1_template[];
+extern const char bset_rlx3_template[];
+extern const char btst_l0x10_rx1_template[];
+extern const char btst_l0x18_r_template[];
+extern const char btst_l8_r_template[];
+extern const char btst_l8_rx2_template[];
+extern const char btst_lr1_lbeq_sgo_0_template[];
+extern const char btst_lr1_lbeq_sgo_1_template[];
+extern const char btst_lr1_lbeq_sgo_template[];
+extern const char btst_lr_template[];
+extern const char btst_lrx1_template[];
+extern const char btst_lrx3_template[];
+extern const char btst_r0x10_lx1_template[];
+extern const char btst_r0x18_l_template[];
+extern const char btst_r8_l_template[];
+extern const char btst_r8_lx2_template[];
+extern const char btst_rl_template[];
+extern const char btst_rlx1_template[];
+extern const char btst_rlx3_template[];
+extern const char clr_la7_template[];
+extern const char clr_ll_template[];
+extern const char clr_wl_template[];
+extern const char clr_wlmove_br1_lc_template[];
+extern const char clr_wlmove_brl_template[];
+extern const char cmp_brl_template[];
+extern const char cmp_lrl_template[];
+extern const char cmp_wrl_0_template[];
+extern const char cmp_wrl_template[];
+extern SdsInstructionRule *constant_byte_integers_operand_rules[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_10[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_11[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_12[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_13[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_14[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_15[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_16[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_17[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_18[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_19[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_20[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_21[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_22[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_23[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_24[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_25[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_26[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_27[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_28[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_29[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_3[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_30[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_31[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_32[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_33[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_34[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_4[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_5[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_6[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_7[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_8[];
+extern SdsInstructionRule *constant_integers_and_pointers_operand_rules_9[];
+extern SdsInstructionRule *constant_or_delegate_longs_and_pointers_operand_rules[];
+extern SdsInstructionRule *constant_or_delegate_words_and_pointers_operand_rules[];
+extern SdsInstructionRule *constant_or_symbol_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *convert_longs_and_pointers_operand_rules[];
+extern SdsInstructionRule *convert_or_delegate_longs_and_pointers_operand_rules[];
+extern SdsInstructionRule *convert_signed_integers_operand_rules[];
+extern SdsInstructionRule *convert_signed_integers_operand_rules_2[];
+extern SdsInstructionRule *convert_unsigned_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *convert_words_and_pointers_operand_rules[];
+extern SdsInstructionRule *delegate_byte_integers_operand_rules[];
+extern SdsInstructionRule *delegate_byte_integers_operand_rules_2[];
+extern SdsInstructionRule *delegate_function_operand_rules[];
+extern SdsInstructionRule *delegate_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules[];
+extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_3[];
+extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_4[];
+extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_5[];
+extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_6[];
+extern SdsInstructionRule *delegate_longs_and_pointers_operand_rules_7[];
+extern SdsInstructionRule *delegate_signed_byte_operand_rules[];
+extern SdsInstructionRule *delegate_signed_byte_operand_rules_2[];
+extern SdsInstructionRule *delegate_signed_integers_operand_rules[];
+extern SdsInstructionRule *delegate_signed_long_operand_rules[];
+extern SdsInstructionRule *delegate_signed_long_operand_rules_2[];
+extern SdsInstructionRule *delegate_signed_long_operand_rules_3[];
+extern SdsInstructionRule *delegate_signed_word_operand_rules[];
+extern SdsInstructionRule *delegate_signed_word_operand_rules_2[];
+extern SdsInstructionRule *delegate_signed_word_operand_rules_3[];
+extern SdsInstructionRule *delegate_signed_word_operand_rules_4[];
+extern SdsInstructionRule *delegate_single_float_operand_rules[];
+extern SdsInstructionRule *delegate_unsigned_byte_operand_rules[];
+extern SdsInstructionRule *delegate_unsigned_byte_operand_rules_2[];
+extern SdsInstructionRule *delegate_unsigned_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *delegate_unsigned_longs_and_pointers_operand_rules[];
+extern SdsInstructionRule *delegate_unsigned_longs_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *delegate_unsigned_longs_and_pointers_operand_rules_3[];
+extern SdsInstructionRule *delegate_unsigned_words_and_pointers_operand_rules[];
+extern SdsInstructionRule *delegate_unsigned_words_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *delegate_unsigned_words_and_pointers_operand_rules_3[];
+extern SdsInstructionRule *delegate_unsigned_words_and_pointers_operand_rules_4[];
+extern SdsInstructionRule *delegate_word_or_long_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *delegate_word_or_long_integers_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *delegate_word_or_long_integers_and_pointers_operand_rules_3[];
+extern SdsInstructionRule *delegate_word_or_long_integers_and_pointers_operand_rules_4[];
+extern SdsInstructionRule *delegate_words_and_pointers_operand_rules[];
+extern SdsInstructionRule *delegate_words_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *delegate_words_and_pointers_operand_rules_3[];
+extern SdsInstructionRule *delegate_words_and_pointers_operand_rules_4[];
+extern const char ref_left_operand_template[];
+extern const char ref_lowest_set_bit_template_7[];
+extern const char ref_lowest_set_bit_template_8[];
+extern const char ref_lowest_set_bit_template_9[];
+extern const char ref_lowest_clear_bit_template_1[];
+extern const char ref_lowest_clear_bit_template_2[];
+extern const char ref_lowest_clear_bit_template_3[];
+extern const char ref_lowest_clear_bit_template_4[];
+extern const char ref_lowest_clear_bit_template_5[];
+extern const char ref_lowest_clear_bit_template_6[];
+extern const char ref_lowest_clear_bit_template_7[];
+extern const char compiler_empty_template_2[];
+extern const char ref_lowest_clear_bit_template_8[];
+extern const char ref_lowest_clear_bit_template_9[];
+extern const char ref_indirect_left_operand_template[];
+extern const char ref_immediate_left_operand_template[];
+extern const char empty_template_3[];
+extern const char ref_lowest_set_bit_template_1[];
+extern const char ref_lowest_set_bit_template_2[];
+extern const char ref_lowest_set_bit_template_3[];
+extern const char ref_lowest_set_bit_template_4[];
+extern const char ref_lowest_set_bit_template_5[];
+extern const char ref_lowest_set_bit_template_6[];
+extern const char eor_brl_template[];
+extern const char eor_lrl_template[];
+extern const char eor_wrl_template[];
+extern const char eori_w0x8000_l_template[];
+extern const char exg_d0_d1_xlmul_ye_template[];
+extern const char ext_ll_template[];
+extern const char ext_lldivs_wrl_template[];
+extern const char ext_lldivs_wrlsw_template[];
+extern const char ext_wl_template[];
+extern const char ext_wlext_ll_template[];
+extern const char ext_wlext_llext_w_0_template[];
+extern const char ext_wlext_llext_w_template[];
+extern const char imoveq_lr1_zadd_l_template[];
+extern const char imoveq_lr1_zand_l_template[];
+extern const char imoveq_lr1_zcmp_l_template[];
+extern const char imoveq_lr1_zeor_l_template[];
+extern const char imoveq_lr1_zmove_template[];
+extern const char imoveq_lr1_zor_l1_template[];
+extern const char imoveq_lr1_zsub_l_template[];
+extern SdsInstructionRule *indirection_aggregate_or_member_pointer_operand_rules[];
+extern SdsInstructionRule *indirection_all_matchable_operand_rules[];
+extern SdsInstructionRule *indirection_all_matchable_operand_rules_2[];
+extern SdsInstructionRule *indirection_all_matchable_operand_rules_3[];
+extern SdsInstructionRule *indirection_all_matchable_operand_rules_4[];
+extern SdsInstructionRule *indirection_byte_integers_operand_rules[];
+extern SdsInstructionRule *indirection_floats_operand_rules[];
+extern SdsInstructionRule *indirection_longs_and_pointers_operand_rules[];
+extern SdsInstructionRule *compiler_indirection_or_delegate_byte_integers_operand_rules[];
+extern SdsInstructionRule *indirection_or_delegate_byte_integers_operand_rules_2[];
+extern SdsInstructionRule *compiler_indirection_or_delegate_longs_and_pointers_operand_rules[];
+extern SdsInstructionRule *indirection_or_delegate_longs_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *indirection_or_delegate_single_float_operand_rules[];
+extern SdsInstructionRule *indirection_or_delegate_words_and_pointers_operand_rules[];
+extern SdsInstructionRule *indirection_or_delegate_words_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *indirection_single_float_operand_rules[];
+extern SdsInstructionRule *indirection_single_float_operand_rules_2[];
+extern SdsInstructionRule *indirection_wide_float_operand_rules[];
+extern SdsInstructionRule *indirection_wide_float_operand_rules_2[];
+extern SdsInstructionRule *indirection_words_and_pointers_operand_rules[];
+extern const char jsr_l_template[];
+extern const char l0_0_template[];
+extern const char l0_1_template[];
+extern const char l0_2_template[];
+extern const char l0_3_template[];
+extern const char l0_4_template[];
+extern const char l0_5_template[];
+extern const char l0_6_template[];
+extern const char l0_7_template[];
+extern const char l0_8_template[];
+extern const char l0_template[];
+extern const char l1_l2_r_0_template[];
+extern const char l1_l2_r_1_template[];
+extern const char l1_l2_r_template[];
+extern const char lea_r1_move_l1_l_template[];
+extern const char lea_r1_move_w1_l_template[];
+extern const char lea_rl_template[];
+extern const char lea_rll_template[];
+extern const char ll_template[];
+extern const char lr_0_template[];
+extern const char lr_1_template[];
+extern const char lr_2_template[];
+extern const char lr_4_template[];
+extern const char lr_6_template[];
+extern const char lr_template[];
+extern const char lsl_brl_0_template[];
+extern const char lsl_brl_template[];
+extern const char lsl_lrl_0_template[];
+extern const char lsl_lrl_template[];
+extern const char lsl_wl_template[];
+extern const char lsl_wrl_0_template[];
+extern const char lsl_wrl_template[];
+extern const char lsr_brl_0_template[];
+extern const char lsr_brl_template[];
+extern const char lsr_lrl_0_template[];
+extern const char lsr_lrl_template[];
+extern const char lsr_wl_template[];
+extern const char lsr_wrl_0_template[];
+extern const char lsr_wrl_template[];
+extern const char lw_template[];
+extern const char lz_0_template[];
+extern const char lz_template[];
+extern const char move_br1_lext_wlm_template[];
+extern const char move_brl_template[];
+extern const char move_ll1_template[];
+extern const char move_ll2_a7_move_l_0_template[];
+extern const char move_ll2_a7_move_l_1_template[];
+extern const char move_ll41_gmove_l_template[];
+extern const char move_lla7_1_template[];
+extern const char move_lla7_eori_b0_template[];
+extern const char move_lla7_template[];
+extern const char move_llx4_a7_move_template[];
+extern const char move_lrg1_glea_gp_template[];
+extern const char move_lrglglea_gp_template[];
+extern const char move_lrl_template[];
+extern const char move_wl1_template[];
+extern const char move_wla7_template[];
+extern const char move_wr1_lmuls_wr_template[];
+extern const char move_wr1_lmulu_wr_template[];
+extern const char move_wrl_0_template[];
+extern const char move_wrl_template[];
+extern const char moveq_l0_lmove_br_template[];
+extern const char moveq_lrl_template[];
+extern SdsInstructionRule *multiply_bytes_words_and_pointers_operand_rules[];
+extern SdsInstructionRule *multiply_bytes_words_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *multiply_words_longs_and_pointers_operand_rules[];
+extern SdsInstructionRule *multiply_words_longs_and_pointers_operand_rules_2[];
+extern const char mulu_wrl_template[];
+extern const char neg_bl_template[];
+extern const char neg_ll_template[];
+extern const char neg_wl_template[];
+extern SdsInstructionRule *negate_single_float_operand_rules[];
+extern SdsInstructionRule *negate_wide_float_operand_rules[];
+extern const char not_bl_template[];
+extern const char not_ll_template[];
+extern const char not_wl_template[];
+extern SdsInstructionRule *operand_byte_integers_operand_rules[];
+extern SdsInstructionRule *operand_byte_integers_operand_rules_2[];
+extern SdsInstructionRule *operand_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *operand_integers_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *operand_longs_and_pointers_operand_rules[];
+extern SdsInstructionRule *operand_longs_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *operand_words_and_pointers_operand_rules[];
+extern SdsInstructionRule *operand_words_and_pointers_operand_rules_2[];
+extern const char or_brl_template[];
+extern const char or_lrl_template[];
+extern const char or_wrl_template[];
+extern SdsInstructionRule *pc_relative_symbol_word_or_long_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *pc_relative_symbol_word_or_long_integers_and_pointers_operand_rules_2[];
+extern const char pea_l_template[];
+extern const char r1_lr2_0_template[];
+extern const char r1_lr2_1_template[];
+extern const char r1_lr2_template[];
+extern SdsInstructionRule *compiler_register_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *register_integers_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *register_integers_and_pointers_operand_rules_3[];
+extern SdsInstructionRule *compiler_register_word_or_long_integers_and_pointers_operand_rules[];
+extern SdsInstructionRule *register_word_or_long_integers_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *result_rule_override_operand_rules[];
+extern const char rl_1_template[];
+extern const char rl_2_template[];
+extern const char rl_5_template[];
+extern const char rl_7_template[];
+extern const char rl_8_template[];
+extern const char rl_template[];
+extern const char sub_brl_template[];
+extern const char sub_lll_template[];
+extern const char sub_lrl_template[];
+extern const char sub_wrl_0_template[];
+extern const char sub_wrl_template[];
+extern const char subq_brl_0_template[];
+extern const char subq_brl_template[];
+extern const char subq_lrl_0_template[];
+extern const char subq_lrl_template[];
+extern const char subq_wrl_0_template[];
+extern const char subq_wrl_template[];
+extern SdsInstructionRule *symbol_or_constant_words_and_pointers_operand_rules[];
+extern SdsInstructionRule *symbol_or_constant_words_and_pointers_operand_rules_2[];
+extern SdsInstructionRule *symbol_signed_word_operand_rules[];
+extern const char tst_bl_template[];
+extern const char tst_ll_template[];
+extern const char tst_wl_template[];
+extern const char xldivs_y_template[];
+extern const char xldivu_y_template[];
+extern const char xlmods_y_template[];
+extern const char xlmodu_y_template[];
+extern const char xlmul_y_template[];
+extern const char xnadded_yj2_template[];
+extern const char xnaddes_yj2_template[];
+extern const char xncmpd_yj2_tst_wd_template[];
+extern const char xncmps_yj2_tst_wd_template[];
+extern const char xndived_yj2_template[];
+extern const char xndives_yj2_template[];
+extern const char xndtosl_yj1_template[];
+extern const char xnmuled_yj2_template[];
+extern const char xnmules_yj2_template[];
+extern const char xnstosl_yj1_template[];
+extern const char xnstoul_yj1_template[];
+extern const char xnsubed_yj2_template[];
+extern const char xnsubes_yj2_template[];
+extern const char xntstd_yj1_tst_bd_template[];
+extern const char xntsts_yj1_tst_bd_template[];
 
-extern const char r_l_8[] __asm__("ccm_link_text_r_l_8");
-extern const char l_w_8[] __asm__("ccm_link_text_l_w_8");
-extern const char l_l_2[] __asm__("ccm_link_text_l_l_2");
-extern const char l_l_4[] __asm__("ccm_link_text_l_l_4");
-extern const char l_l_8[] __asm__("ccm_link_text_l_l_8");
-extern const char fadd_s_r_l_2[] __asm__("ccm_link_text_fadd_s_r_l_2");
-extern const char fadd_d_r_l[] __asm__("ccm_link_text_fadd_d_r_l");
-extern const char fsub_s_r_l_2[] __asm__("ccm_link_text_fsub_s_r_l_2");
-extern const char fsub_d_r_l[] __asm__("ccm_link_text_fsub_d_r_l");
-extern const char fcmp_x_r_l[] __asm__("ccm_link_text_fcmp_x_r_l");
-extern const char fcmp_s_r_l[] __asm__("ccm_link_text_fcmp_s_r_l");
-extern const char fcmp_s_r_l_2[] __asm__("ccm_link_text_fcmp_s_r_l_2");
-extern const char fmul_s_r_l_2[] __asm__("ccm_link_text_fmul_s_r_l_2");
-extern const char fmul_d_r_l[] __asm__("ccm_link_text_fmul_d_r_l");
-extern const char fdiv_s_r_l_2[] __asm__("ccm_link_text_fdiv_s_r_l_2");
-extern const char fdiv_d_r_l[] __asm__("ccm_link_text_fdiv_d_r_l");
-extern const char move_l_r_a7_divul_l_a7_r[] __asm__("ccm_link_text_move_l_r_a7_divul_l_a7_r");
-extern const char move_l_r_a7_divsl_l_a7_r[] __asm__("ccm_link_text_move_l_r_a7_divsl_l_a7_r");
-extern SdsInstructionRule *signed_word_delegate_operand_choices_rules[] __asm__("ccm_link_signed_word_delegate_operand_choices");
-extern SdsInstructionRule *signed_truncation_assignment_operand_choices_rules[] __asm__("ccm_link_signed_truncation_assignment_operand_choices");
-extern const char fintrz_x_r_1_fmove_b_1_l[] __asm__("ccm_link_text_fintrz_x_r_1_fmove_b_1_l");
-extern SdsInstructionRule *unsigned_word_delegate_operand_choices_rules[] __asm__("ccm_link_unsigned_word_delegate_operand_choices");
-extern const char fintrz_x_r_1_fmove_w_1_l[] __asm__("ccm_link_text_fintrz_x_r_1_fmove_w_1_l");
-extern SdsInstructionRule *unsigned_long_delegate_operand_choices_rules[] __asm__("ccm_link_unsigned_long_delegate_operand_choices");
-extern const char fintrz_x_r_1_fmove_l_1_l[] __asm__("ccm_link_text_fintrz_x_r_1_fmove_l_1_l");
-extern SdsInstructionRule *unsigned_truncation_assignment_operand_choices_rules[] __asm__("ccm_link_unsigned_truncation_assignment_operand_choices");
-extern const char fintrz_x_r_1_fsub_s_4f_1_fm[] __asm__("ccm_link_text_fintrz_x_r_1_fsub_s_4f_1_fm");
-extern SdsInstructionRule *link_address_operand_rules[] __asm__("ccm_link_alternate_register_operand_choices");
-extern SdsInstructionRule *signed_library_truncation_operand_choices_rules[] __asm__("ccm_link_signed_library_truncation_operand_choices");
-extern const char x_fintrz_y[] __asm__("ccm_link_text_x_fintrz_y");
+extern const char r_l_8[];
+extern const char l_w_8[];
+extern const char l_l_2[];
+extern const char l_l_4[];
+extern const char l_l_8[];
+extern const char fadd_s_r_l_2[];
+extern const char fadd_d_r_l[];
+extern const char fsub_s_r_l_2[];
+extern const char fsub_d_r_l[];
+extern const char fcmp_x_r_l[];
+extern const char fcmp_s_r_l[];
+extern const char fcmp_s_r_l_2[];
+extern const char fmul_s_r_l_2[];
+extern const char fmul_d_r_l[];
+extern const char fdiv_s_r_l_2[];
+extern const char fdiv_d_r_l[];
+extern const char move_l_r_a7_divul_l_a7_r[];
+extern const char move_l_r_a7_divsl_l_a7_r[];
+extern SdsInstructionRule *signed_word_delegate_operand_choices_rules[];
+extern SdsInstructionRule *signed_truncation_assignment_operand_choices_rules[];
+extern const char fintrz_x_r_1_fmove_b_1_l[];
+extern SdsInstructionRule *unsigned_word_delegate_operand_choices_rules[];
+extern const char fintrz_x_r_1_fmove_w_1_l[];
+extern SdsInstructionRule *unsigned_long_delegate_operand_choices_rules[];
+extern const char fintrz_x_r_1_fmove_l_1_l[];
+extern SdsInstructionRule *unsigned_truncation_assignment_operand_choices_rules[];
+extern const char fintrz_x_r_1_fsub_s_4f_1_fm[];
+extern SdsInstructionRule *link_address_operand_rules[];
+extern SdsInstructionRule *signed_library_truncation_operand_choices_rules[];
+extern const char x_fintrz_y[];
 
-extern SdsInstructionRule *integer_register_delegate_choices_rules[] __asm__("ccm_link_integer_register_delegate_choices");
-extern const char address_register_indirect_template_template[] __asm__("ccm_link_address_register_indirect_template");
-extern const char address_register_indirect_alternate_template_template[] __asm__("ccm_link_address_register_indirect_alternate_template");
-extern SdsInstructionRule *indirect_operand_variants_rules[] __asm__("ccm_link_indirect_operand_variants");
-extern const char fcmp_d_r_l[] __asm__("ccm_link_text_fcmp_d_r_l");
-extern SdsInstructionRule *library_float_negation_rules[] __asm__("ccm_link_library_float_negation_operand_choices");
-extern const char x_n_negs_y_j2[] __asm__("ccm_link_text_x_n_negs_y_j2");
-extern const char x_n_negd_y_j2[] __asm__("ccm_link_text_x_n_negd_y_j2");
-extern SdsInstructionRule *wide_constant_conversion_operand_choices_rules[] __asm__("ccm_link_wide_constant_conversion_operand_choices");
-extern const char fmove_s_r_l_4[] __asm__("ccm_link_text_fmove_s_r_l_4");
-extern SdsInstructionRule *single_constant_conversion_operand_choices_rules[] __asm__("ccm_link_single_constant_conversion_operand_choices");
-extern const char fmove_d_r_l_2[] __asm__("ccm_link_text_fmove_d_r_l_2");
-extern SdsInstructionRule *unsigned_library_truncation_operand_choices_rules[] __asm__("ccm_link_unsigned_library_truncation_operand_choices");
-extern const char x_fuintrz_y[] __asm__("ccm_link_text_x_fuintrz_y");
-extern SdsInstructionRule *fpu_signed_byte_operand_choices_rules[] __asm__("ccm_link_fpu_signed_byte_operand_choices");
-extern const char fmove_b_r_l[] __asm__("ccm_link_text_fmove_b_r_l");
-extern SdsInstructionRule *fpu_signed_word_operand_choices_rules[] __asm__("ccm_link_fpu_signed_word_operand_choices");
-extern const char fmove_w_r_l[] __asm__("ccm_link_text_fmove_w_r_l");
-extern SdsInstructionRule *fpu_signed_long_operand_choices_rules[] __asm__("ccm_link_fpu_signed_long_operand_choices");
-extern const char fmove_l_r_l[] __asm__("ccm_link_text_fmove_l_r_l");
-extern SdsInstructionRule *fpu_unsigned_byte_operand_choices_rules[] __asm__("ccm_link_fpu_unsigned_byte_operand_choices");
-extern const char moveq_l_0_1_move_b_r_1_fmove[] __asm__("ccm_link_text_moveq_l_0_1_move_b_r_1_fmove");
-extern SdsInstructionRule *fpu_unsigned_word_operand_choices_rules[] __asm__("ccm_link_fpu_unsigned_word_operand_choices");
-extern const char moveq_l_0_1_move_w_r_1_fmove[] __asm__("ccm_link_text_moveq_l_0_1_move_w_r_1_fmove");
-extern SdsInstructionRule *fpu_unsigned_long_operand_choices_rules[] __asm__("ccm_link_fpu_unsigned_long_operand_choices");
-extern const char move_l_r_1_bchg_l_31_1_fmove[] __asm__("ccm_link_text_move_l_r_1_bchg_l_31_1_fmove");
+extern SdsInstructionRule *integer_register_delegate_choices_rules[];
+extern const char address_register_indirect_template_template[];
+extern const char address_register_indirect_alternate_template_template[];
+extern SdsInstructionRule *indirect_operand_variants_rules[];
+extern const char fcmp_d_r_l[];
+extern SdsInstructionRule *library_float_negation_rules[];
+extern const char x_n_negs_y_j2[];
+extern const char x_n_negd_y_j2[];
+extern SdsInstructionRule *wide_constant_conversion_operand_choices_rules[];
+extern const char fmove_s_r_l_4[];
+extern SdsInstructionRule *single_constant_conversion_operand_choices_rules[];
+extern const char fmove_d_r_l_2[];
+extern SdsInstructionRule *unsigned_library_truncation_operand_choices_rules[];
+extern const char x_fuintrz_y[];
+extern SdsInstructionRule *fpu_signed_byte_operand_choices_rules[];
+extern const char fmove_b_r_l[];
+extern SdsInstructionRule *fpu_signed_word_operand_choices_rules[];
+extern const char fmove_w_r_l[];
+extern SdsInstructionRule *fpu_signed_long_operand_choices_rules[];
+extern const char fmove_l_r_l[];
+extern SdsInstructionRule *fpu_unsigned_byte_operand_choices_rules[];
+extern const char moveq_l_0_1_move_b_r_1_fmove[];
+extern SdsInstructionRule *fpu_unsigned_word_operand_choices_rules[];
+extern const char moveq_l_0_1_move_w_r_1_fmove[];
+extern SdsInstructionRule *fpu_unsigned_long_operand_choices_rules[];
+extern const char move_l_r_1_bchg_l_31_1_fmove[];
 
 _Static_assert(sizeof(SdsInstructionRule) == 24, "instruction table entry");
 #define RULE(classes, selector, operation, auxiliary, temporary, left, right, text) \
     { (classes), (selector), (operation), (auxiliary), (temporary), (left), (right), (text), 0 }
 
-extern SdsInstructionRule rule_add_assign_forms_choice_1 __asm__("ccm_link_add_assign_forms");
-extern SdsInstructionRule rule_add_assign_forms_choice_10 __asm__("ccm_link_add_assign_forms_choice_10");
-extern SdsInstructionRule rule_add_assign_forms_choice_11 __asm__("ccm_link_add_assign_forms_choice_11");
-extern SdsInstructionRule rule_add_assign_forms_choice_12 __asm__("ccm_link_add_assign_forms_choice_12");
-extern SdsInstructionRule rule_add_assign_forms_choice_13 __asm__("ccm_link_add_assign_forms_choice_13");
-extern SdsInstructionRule rule_add_assign_forms_choice_14 __asm__("ccm_link_add_assign_forms_choice_14");
-extern SdsInstructionRule rule_add_assign_forms_choice_15 __asm__("ccm_link_add_assign_forms_choice_15");
-extern SdsInstructionRule rule_add_assign_forms_choice_16 __asm__("ccm_link_add_assign_forms_choice_16");
-extern SdsInstructionRule rule_add_assign_forms_choice_17 __asm__("ccm_link_add_assign_forms_choice_17");
-extern SdsInstructionRule rule_add_assign_forms_choice_18 __asm__("ccm_link_add_assign_forms_choice_18");
-extern SdsInstructionRule rule_add_assign_forms_choice_19 __asm__("ccm_link_add_assign_forms_choice_19");
-extern SdsInstructionRule rule_add_assign_forms_choice_2 __asm__("ccm_link_add_assign_forms_choice_2");
-extern SdsInstructionRule rule_add_assign_forms_choice_20 __asm__("ccm_link_add_assign_forms_choice_20");
-extern SdsInstructionRule rule_add_assign_forms_choice_21 __asm__("ccm_link_add_assign_forms_choice_21");
-extern SdsInstructionRule rule_add_assign_forms_choice_22 __asm__("ccm_link_add_assign_forms_choice_22");
-extern SdsInstructionRule rule_add_assign_forms_choice_23 __asm__("ccm_link_add_assign_forms_choice_23");
-extern SdsInstructionRule rule_add_assign_forms_choice_24 __asm__("ccm_link_add_assign_forms_choice_24");
-extern SdsInstructionRule rule_add_assign_forms_choice_25 __asm__("ccm_link_add_assign_forms_choice_25");
-extern SdsInstructionRule rule_add_assign_forms_choice_26 __asm__("ccm_link_add_assign_forms_choice_26");
-extern SdsInstructionRule rule_add_assign_forms_choice_27 __asm__("ccm_link_add_assign_forms_choice_27");
-extern SdsInstructionRule rule_add_assign_forms_choice_28 __asm__("ccm_link_add_assign_forms_choice_28");
-extern SdsInstructionRule rule_add_assign_forms_choice_29 __asm__("ccm_link_add_assign_forms_choice_29");
-extern SdsInstructionRule rule_add_assign_forms_choice_3 __asm__("ccm_link_add_assign_forms_choice_3");
-extern SdsInstructionRule rule_add_assign_forms_choice_4 __asm__("ccm_link_add_assign_forms_choice_4");
-extern SdsInstructionRule rule_add_assign_forms_choice_5 __asm__("ccm_link_add_assign_forms_choice_5");
-extern SdsInstructionRule rule_add_assign_forms_choice_6 __asm__("ccm_link_add_assign_forms_choice_6");
-extern SdsInstructionRule rule_add_assign_forms_choice_7 __asm__("ccm_link_add_assign_forms_choice_7");
-extern SdsInstructionRule rule_add_assign_forms_choice_8 __asm__("ccm_link_add_assign_forms_choice_8");
-extern SdsInstructionRule rule_add_assign_forms_choice_9 __asm__("ccm_link_add_assign_forms_choice_9");
-extern SdsInstructionRule rule_addition_assign_before_postincrement_forms_choice_1 __asm__("ccm_link_addition_assign_before_postincrement_forms");
-extern SdsInstructionRule rule_addition_assign_before_postincrement_forms_choice_2 __asm__("ccm_link_addition_assign_before_postincrement_forms_choice_2");
-extern SdsInstructionRule rule_addition_assign_before_postincrement_forms_choice_3 __asm__("ccm_link_addition_assign_before_postincrement_forms_choice_3");
-extern SdsInstructionRule rule_addition_assign_with_predecrement_forms_choice_1 __asm__("ccm_link_addition_assign_with_predecrement_forms");
-extern SdsInstructionRule rule_addition_assign_with_predecrement_forms_choice_2 __asm__("ccm_link_addition_assign_with_predecrement_forms_choice_2");
-extern SdsInstructionRule rule_addition_assign_with_predecrement_forms_choice_3 __asm__("ccm_link_addition_assign_with_predecrement_forms_choice_3");
-extern SdsInstructionRule rule_addition_with_postincrement_forms_choice_1 __asm__("ccm_link_addition_with_postincrement_forms");
-extern SdsInstructionRule rule_addition_with_postincrement_forms_choice_2 __asm__("ccm_link_addition_with_postincrement_forms_choice_2");
-extern SdsInstructionRule rule_addition_with_postincrement_forms_choice_3 __asm__("ccm_link_addition_with_postincrement_forms_choice_3");
-extern SdsInstructionRule rule_address_postincrement_forms __asm__("ccm_link_address_postincrement_forms");
-extern SdsInstructionRule rule_address_predecrement_forms __asm__("ccm_link_address_predecrement_forms");
-extern SdsInstructionRule rule_and_assign_forms_choice_1 __asm__("ccm_link_and_assign_forms");
-extern SdsInstructionRule rule_and_assign_forms_choice_10 __asm__("ccm_link_and_assign_forms_choice_10");
-extern SdsInstructionRule rule_and_assign_forms_choice_11 __asm__("ccm_link_clear_long_bits_0_to_7_rule");
-extern SdsInstructionRule rule_and_assign_forms_choice_12 __asm__("ccm_link_clear_long_bits_8_to_15_rule");
-extern SdsInstructionRule rule_and_assign_forms_choice_13 __asm__("ccm_link_clear_long_bits_16_to_23_rule");
-extern SdsInstructionRule rule_and_assign_forms_choice_14 __asm__("ccm_link_clear_long_bits_24_to_31_rule");
-extern SdsInstructionRule rule_and_assign_forms_choice_15 __asm__("ccm_link_and_assign_forms_choice_15");
-extern SdsInstructionRule rule_and_assign_forms_choice_16 __asm__("ccm_link_and_assign_forms_choice_16");
-extern SdsInstructionRule rule_and_assign_forms_choice_17 __asm__("ccm_link_and_assign_forms_choice_17");
-extern SdsInstructionRule rule_and_assign_forms_choice_18 __asm__("ccm_link_and_assign_forms_choice_18");
-extern SdsInstructionRule rule_and_assign_forms_choice_2 __asm__("ccm_link_and_assign_forms_choice_2");
-extern SdsInstructionRule rule_and_assign_forms_choice_3 __asm__("ccm_link_and_assign_byte_rule");
-extern SdsInstructionRule rule_and_assign_forms_choice_4 __asm__("ccm_link_and_assign_forms_choice_4");
-extern SdsInstructionRule rule_and_assign_forms_choice_5 __asm__("ccm_link_clear_word_bits_0_to_7_rule");
-extern SdsInstructionRule rule_and_assign_forms_choice_6 __asm__("ccm_link_clear_word_bits_8_to_15_rule");
-extern SdsInstructionRule rule_and_assign_forms_choice_7 __asm__("ccm_link_and_assign_forms_choice_7");
-extern SdsInstructionRule rule_and_assign_forms_choice_8 __asm__("ccm_link_and_assign_forms_choice_8");
-extern SdsInstructionRule rule_and_assign_forms_choice_9 __asm__("ccm_link_and_assign_forms_choice_9");
-extern SdsInstructionRule rule_block_move_assignment_forms __asm__("ccm_link_block_move_assignment_forms");
-extern SdsInstructionRule rule_byte_and_assign_form __asm__("ccm_link_and_assign_supplementary_forms");
-extern SdsInstructionRule rule_byte_assign_form __asm__("ccm_link_assign_supplementary_forms");
-extern SdsInstructionRule rule_byte_multiplication_expression_forms __asm__("ccm_link_byte_multiplication_expression_forms");
-extern SdsInstructionRule rule_byte_multiply_assign_form __asm__("ccm_link_multiply_assign_supplementary_forms");
-extern SdsInstructionRule rule_comparison_forms_choice_1 __asm__("ccm_link_comparison_forms");
-extern SdsInstructionRule rule_comparison_forms_choice_10 __asm__("ccm_link_comparison_forms_choice_10");
-extern SdsInstructionRule rule_comparison_forms_choice_11 __asm__("ccm_link_comparison_forms_choice_11");
-extern SdsInstructionRule rule_comparison_forms_choice_12 __asm__("ccm_link_comparison_forms_choice_12");
-extern SdsInstructionRule rule_comparison_forms_choice_13 __asm__("ccm_link_comparison_forms_choice_13");
-extern SdsInstructionRule rule_comparison_forms_choice_14 __asm__("ccm_link_comparison_forms_choice_14");
-extern SdsInstructionRule rule_comparison_forms_choice_15 __asm__("ccm_link_comparison_forms_choice_15");
-extern SdsInstructionRule rule_comparison_forms_choice_16 __asm__("ccm_link_comparison_forms_choice_16");
-extern SdsInstructionRule rule_comparison_forms_choice_2 __asm__("ccm_link_comparison_forms_choice_2");
-extern SdsInstructionRule rule_comparison_forms_choice_3 __asm__("ccm_link_comparison_forms_choice_3");
-extern SdsInstructionRule rule_comparison_forms_choice_4 __asm__("ccm_link_comparison_forms_choice_4");
-extern SdsInstructionRule rule_comparison_forms_choice_5 __asm__("ccm_link_comparison_forms_choice_5");
-extern SdsInstructionRule rule_comparison_forms_choice_6 __asm__("ccm_link_comparison_forms_choice_6");
-extern SdsInstructionRule rule_comparison_forms_choice_7 __asm__("ccm_link_comparison_forms_choice_7");
-extern SdsInstructionRule rule_comparison_forms_choice_8 __asm__("ccm_link_comparison_forms_choice_8");
-extern SdsInstructionRule rule_comparison_forms_choice_9 __asm__("ccm_link_comparison_forms_choice_9");
-extern SdsInstructionRule rule_complement_in_place_forms_choice_1 __asm__("ccm_link_complement_in_place_forms");
-extern SdsInstructionRule rule_complement_in_place_forms_choice_2 __asm__("ccm_link_complement_in_place_forms_choice_2");
-extern SdsInstructionRule rule_complement_in_place_forms_choice_3 __asm__("ccm_link_complement_in_place_forms_choice_3");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms __asm__("ccm_link_constant_integers_and_pointers_forms");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_2_choice_1 __asm__("ccm_link_constant_integers_and_pointers_forms_2");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_2_choice_2 __asm__("ccm_link_constant_integers_and_pointers_forms_2_choice_2");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_1 __asm__("ccm_link_constant_integers_and_pointers_forms_3");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_2 __asm__("ccm_link_constant_integers_and_pointers_forms_3_choice_2");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_3 __asm__("ccm_link_constant_integers_and_pointers_forms_3_choice_3");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_4 __asm__("ccm_link_constant_integers_and_pointers_forms_3_choice_4");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_5 __asm__("ccm_link_constant_integers_and_pointers_forms_3_choice_5");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_6 __asm__("ccm_link_constant_integers_and_pointers_forms_3_choice_6");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_7 __asm__("ccm_link_constant_integers_and_pointers_forms_3_choice_7");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_4 __asm__("ccm_link_constant_integers_and_pointers_forms_4");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_1 __asm__("ccm_link_constant_integers_and_pointers_forms_5");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_2 __asm__("ccm_link_constant_integers_and_pointers_forms_5_choice_2");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_3 __asm__("ccm_link_constant_integers_and_pointers_forms_5_choice_3");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_4 __asm__("ccm_link_constant_integers_and_pointers_forms_5_choice_4");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_5 __asm__("ccm_link_constant_integers_and_pointers_forms_5_choice_5");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_6 __asm__("ccm_link_constant_integers_and_pointers_forms_5_choice_6");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_6_choice_1 __asm__("ccm_link_constant_integers_and_pointers_forms_6");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_6_choice_2 __asm__("ccm_link_constant_integers_and_pointers_forms_6_choice_2");
-extern SdsInstructionRule rule_constant_integers_and_pointers_forms_6_choice_3 __asm__("ccm_link_constant_integers_and_pointers_forms_6_choice_3");
-extern SdsInstructionRule rule_constant_or_delegate_byte_integers_forms_choice_1 __asm__("ccm_link_constant_or_delegate_byte_integers_forms");
-extern SdsInstructionRule rule_constant_or_delegate_byte_integers_forms_choice_2 __asm__("ccm_link_constant_or_delegate_byte_integers_forms_choice_2");
-extern SdsInstructionRule rule_constant_or_delegate_byte_integers_forms_choice_3 __asm__("ccm_link_constant_or_delegate_byte_integers_forms_choice_3");
-extern SdsInstructionRule rule_constant_or_delegate_byte_integers_forms_choice_4 __asm__("ccm_link_constant_or_delegate_byte_integers_forms_choice_4");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_1 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_10 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_10");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_11 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_11");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_12 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_12");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_13 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_13");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_14 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_14");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_15 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_15");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_16 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_16");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_17 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_17");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_18 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_18");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_19 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_19");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_2 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_2");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_3 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_3");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_4 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_4");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_5 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_5");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_6 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_6");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_7 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_7");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_8 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_8");
-extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_9 __asm__("ccm_link_constant_or_symbol_integers_and_pointers_forms_choice_9");
-extern SdsInstructionRule rule_convert_longs_and_pointers_forms_choice_1 __asm__("ccm_link_convert_longs_and_pointers_forms");
-extern SdsInstructionRule rule_convert_longs_and_pointers_forms_choice_2 __asm__("ccm_link_convert_longs_and_pointers_forms_choice_2");
-extern SdsInstructionRule rule_convert_or_delegate_longs_and_pointers_forms_choice_1 __asm__("ccm_link_convert_or_delegate_longs_and_pointers_forms");
-extern SdsInstructionRule rule_convert_or_delegate_longs_and_pointers_forms_choice_2 __asm__("ccm_link_convert_or_delegate_longs_and_pointers_forms_choice_2");
-extern SdsInstructionRule rule_convert_or_symbol_longs_and_pointers_forms_choice_1 __asm__("ccm_link_convert_or_symbol_longs_and_pointers_forms");
-extern SdsInstructionRule rule_convert_or_symbol_longs_and_pointers_forms_choice_2 __asm__("ccm_link_convert_or_symbol_longs_and_pointers_forms_choice_2");
-extern SdsInstructionRule rule_convert_signed_integers_forms_choice_1 __asm__("ccm_link_convert_signed_integers_forms");
-extern SdsInstructionRule rule_convert_signed_integers_forms_choice_2 __asm__("ccm_link_convert_signed_integers_forms_choice_2");
-extern SdsInstructionRule rule_convert_signed_integers_forms_choice_3 __asm__("ccm_link_convert_signed_integers_forms_choice_3");
-extern SdsInstructionRule rule_convert_signed_integers_forms_choice_4 __asm__("ccm_link_convert_signed_integers_forms_choice_4");
-extern SdsInstructionRule rule_delegate_byte_integers_forms_2_choice_1 __asm__("ccm_link_delegate_byte_integers_forms_2");
-extern SdsInstructionRule rule_delegate_byte_integers_forms_2_choice_2 __asm__("ccm_link_delegate_byte_integers_forms_2_choice_2");
-extern SdsInstructionRule rule_delegate_byte_integers_forms_2_choice_3 __asm__("ccm_link_delegate_byte_integers_forms_2_choice_3");
-extern SdsInstructionRule rule_delegate_byte_integers_forms_2_choice_4 __asm__("ccm_link_delegate_byte_integers_forms_2_choice_4");
-extern SdsInstructionRule rule_delegate_byte_integers_forms_3_choice_1 __asm__("ccm_link_delegate_byte_integers_forms_3");
-extern SdsInstructionRule rule_delegate_byte_integers_forms_3_choice_2 __asm__("ccm_link_delegate_byte_integers_forms_3_choice_2");
-extern SdsInstructionRule rule_delegate_byte_integers_forms_choice_1 __asm__("ccm_link_delegate_byte_integers_forms");
-extern SdsInstructionRule rule_delegate_byte_integers_forms_choice_2 __asm__("ccm_link_delegate_byte_integers_forms_choice_2");
-extern SdsInstructionRule rule_delegate_byte_integers_forms_choice_3 __asm__("ccm_link_delegate_byte_integers_forms_choice_3");
-extern SdsInstructionRule rule_delegate_integers_and_pointers_forms_choice_1 __asm__("ccm_link_delegate_integers_and_pointers_forms");
-extern SdsInstructionRule rule_delegate_integers_and_pointers_forms_choice_2 __asm__("ccm_link_scaled_index_long_identity_rule");
-extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_2_choice_1 __asm__("ccm_link_delegate_longs_and_pointers_forms_2");
-extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_2_choice_2 __asm__("ccm_link_delegate_longs_and_pointers_forms_2_choice_2");
-extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_2_choice_3 __asm__("ccm_link_delegate_longs_and_pointers_forms_2_choice_3");
-extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_3 __asm__("ccm_link_delegate_longs_and_pointers_forms_3");
-extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_4 __asm__("ccm_link_delegate_longs_and_pointers_forms_4");
-extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_choice_1 __asm__("ccm_link_delegate_longs_and_pointers_forms");
-extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_choice_2 __asm__("ccm_link_delegate_longs_and_pointers_forms_choice_2");
-extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_choice_3 __asm__("ccm_link_delegate_longs_and_pointers_forms_choice_3");
-extern SdsInstructionRule rule_delegate_signed_byte_forms_choice_1 __asm__("ccm_link_delegate_signed_byte_forms");
-extern SdsInstructionRule rule_delegate_signed_byte_forms_choice_2 __asm__("ccm_link_delegate_signed_byte_forms_choice_2");
-extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_1 __asm__("ccm_link_delegate_signed_integers_forms");
-extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_2 __asm__("ccm_link_delegate_signed_integers_forms_choice_2");
-extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_3 __asm__("ccm_link_delegate_signed_integers_forms_choice_3");
-extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_4 __asm__("ccm_link_delegate_signed_integers_forms_choice_4");
-extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_5 __asm__("ccm_link_delegate_signed_integers_forms_choice_5");
-extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_6 __asm__("ccm_link_delegate_signed_integers_forms_choice_6");
-extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_7 __asm__("ccm_link_delegate_signed_integers_forms_choice_7");
-extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_8 __asm__("ccm_link_delegate_signed_integers_forms_choice_8");
-extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_9 __asm__("ccm_link_delegate_signed_integers_forms_choice_9");
-extern SdsInstructionRule rule_delegate_signed_word_forms_2_choice_1 __asm__("ccm_link_delegate_signed_word_forms_2");
-extern SdsInstructionRule rule_delegate_signed_word_forms_2_choice_2 __asm__("ccm_link_delegate_signed_word_forms_2_choice_2");
-extern SdsInstructionRule rule_delegate_signed_word_forms_choice_1 __asm__("ccm_link_delegate_signed_word_forms");
-extern SdsInstructionRule rule_delegate_signed_word_forms_choice_2 __asm__("ccm_link_delegate_signed_word_forms_choice_2");
-extern SdsInstructionRule rule_delegate_unsigned_byte_forms_choice_1 __asm__("ccm_link_delegate_unsigned_byte_forms");
-extern SdsInstructionRule rule_delegate_unsigned_byte_forms_choice_2 __asm__("ccm_link_delegate_unsigned_byte_forms_choice_2");
-extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_forms");
-extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_1 __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_forms_2");
-extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_2 __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_forms_2_choice_2");
-extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_3 __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_forms_2_choice_3");
-extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_4 __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_forms_2_choice_4");
-extern SdsInstructionRule rule_delegate_words_and_pointers_forms_2_choice_1 __asm__("ccm_link_delegate_words_and_pointers_forms_2");
-extern SdsInstructionRule rule_delegate_words_and_pointers_forms_2_choice_2 __asm__("ccm_link_delegate_words_and_pointers_forms_2_choice_2");
-extern SdsInstructionRule rule_delegate_words_and_pointers_forms_choice_1 __asm__("ccm_link_delegate_words_and_pointers_forms");
-extern SdsInstructionRule rule_delegate_words_and_pointers_forms_choice_2 __asm__("ccm_link_delegate_words_and_pointers_forms_choice_2");
-extern SdsInstructionRule rule_delegate_words_and_pointers_forms_choice_3 __asm__("ccm_link_delegate_words_and_pointers_forms_choice_3");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_1 __asm__("ccm_link_direct_move_assignment_forms");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_10 __asm__("ccm_link_direct_move_assignment_forms_choice_10");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_11 __asm__("ccm_link_clear_long_assignment_rule");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_12 __asm__("ccm_link_direct_move_assignment_forms_choice_12");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_13 __asm__("ccm_link_direct_move_assignment_forms_choice_13");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_14 __asm__("ccm_link_direct_move_assignment_forms_choice_14");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_15 __asm__("ccm_link_direct_move_assignment_forms_choice_15");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_16 __asm__("ccm_link_direct_move_assignment_forms_choice_16");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_2 __asm__("ccm_link_direct_move_assignment_forms_choice_2");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_3 __asm__("ccm_link_direct_move_assignment_forms_choice_3");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_4 __asm__("ccm_link_clear_word_assignment_rule");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_5 __asm__("ccm_link_direct_move_assignment_forms_choice_5");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_6 __asm__("ccm_link_direct_move_assignment_forms_choice_6");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_7 __asm__("ccm_link_direct_move_assignment_forms_choice_7");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_8 __asm__("ccm_link_direct_move_assignment_forms_choice_8");
-extern SdsInstructionRule rule_direct_move_assignment_forms_choice_9 __asm__("ccm_link_direct_move_assignment_forms_choice_9");
-extern SdsInstructionRule rule_displacement_plus_base_forms __asm__("ccm_link_displacement_plus_base_forms");
-extern SdsInstructionRule rule_displacement_plus_base_with_index_choice_forms_choice_1 __asm__("ccm_link_displacement_plus_base_with_index_choice_forms");
-extern SdsInstructionRule rule_displacement_plus_base_with_index_choice_forms_choice_2 __asm__("ccm_link_displacement_plus_base_with_index_choice_forms_choice_2");
-extern SdsInstructionRule rule_displacement_plus_register_forms __asm__("ccm_link_displacement_plus_register_forms");
-extern SdsInstructionRule rule_div_assign_forms_choice_1 __asm__("ccm_link_div_assign_forms");
-extern SdsInstructionRule rule_div_assign_forms_choice_2 __asm__("ccm_link_div_assign_forms_choice_2");
-extern SdsInstructionRule rule_div_assign_forms_choice_3 __asm__("ccm_link_div_assign_forms_choice_3");
-extern SdsInstructionRule rule_div_assign_forms_choice_4 __asm__("ccm_link_div_assign_forms_choice_4");
-extern SdsInstructionRule rule_div_assign_forms_choice_5 __asm__("ccm_link_div_assign_forms_choice_5");
-extern SdsInstructionRule rule_div_assign_forms_choice_6 __asm__("ccm_link_div_assign_forms_choice_6");
-extern SdsInstructionRule rule_div_assign_forms_choice_7 __asm__("ccm_link_div_assign_forms_choice_7");
-extern SdsInstructionRule rule_div_assign_forms_choice_8 __asm__("ccm_link_div_assign_forms_choice_8");
-extern SdsInstructionRule rule_effective_address_assignment_forms_choice_1 __asm__("ccm_link_effective_address_assignment_forms");
-extern SdsInstructionRule rule_effective_address_assignment_forms_choice_2 __asm__("ccm_link_effective_address_assignment_forms_choice_2");
-extern SdsInstructionRule rule_effective_address_assignment_forms_choice_3 __asm__("ccm_link_effective_address_assignment_forms_choice_3");
-extern SdsInstructionRule rule_effective_address_assignment_forms_choice_4 __asm__("ccm_link_effective_address_assignment_forms_choice_4");
-extern SdsInstructionRule rule_effective_address_assignment_forms_choice_5 __asm__("ccm_link_effective_address_assignment_forms_choice_5");
-extern SdsInstructionRule rule_extend_in_place_forms_choice_1 __asm__("ccm_link_extend_in_place_forms");
-extern SdsInstructionRule rule_extend_in_place_forms_choice_10 __asm__("ccm_link_extend_in_place_forms_choice_10");
-extern SdsInstructionRule rule_extend_in_place_forms_choice_11 __asm__("ccm_link_extend_in_place_forms_choice_11");
-extern SdsInstructionRule rule_extend_in_place_forms_choice_2 __asm__("ccm_link_extend_in_place_forms_choice_2");
-extern SdsInstructionRule rule_extend_in_place_forms_choice_3 __asm__("ccm_link_extend_in_place_forms_choice_3");
-extern SdsInstructionRule rule_extend_in_place_forms_choice_4 __asm__("ccm_link_extend_in_place_forms_choice_4");
-extern SdsInstructionRule rule_extend_in_place_forms_choice_5 __asm__("ccm_link_extend_in_place_forms_choice_5");
-extern SdsInstructionRule rule_extend_in_place_forms_choice_6 __asm__("ccm_link_extend_in_place_forms_choice_6");
-extern SdsInstructionRule rule_extend_in_place_forms_choice_7 __asm__("ccm_link_extend_in_place_forms_choice_7");
-extern SdsInstructionRule rule_extend_in_place_forms_choice_8 __asm__("ccm_link_extend_in_place_forms_choice_8");
-extern SdsInstructionRule rule_extend_in_place_forms_choice_9 __asm__("ccm_link_extend_in_place_forms_choice_9");
-extern SdsInstructionRule rule_float_to_integer_library_conversion_forms_choice_1 __asm__("ccm_link_float_to_integer_library_conversion_forms");
-extern SdsInstructionRule rule_float_to_integer_library_conversion_forms_choice_2 __asm__("ccm_link_float_to_integer_library_conversion_forms_choice_2");
-extern SdsInstructionRule rule_float_to_integer_library_conversion_forms_choice_3 __asm__("ccm_link_float_to_integer_library_conversion_forms_choice_3");
-extern SdsInstructionRule rule_immediate_displacement_addition_forms __asm__("ccm_link_immediate_displacement_addition_forms");
-extern SdsInstructionRule rule_indexed_addition_with_fallback_forms_choice_1 __asm__("ccm_link_indexed_addition_with_fallback_forms");
-extern SdsInstructionRule rule_indexed_addition_with_fallback_forms_choice_2 __asm__("ccm_link_indexed_addition_with_fallback_forms_choice_2");
-extern SdsInstructionRule rule_indexed_addition_with_fallback_forms_choice_3 __asm__("ccm_link_indexed_addition_with_fallback_forms_choice_3");
-extern SdsInstructionRule rule_indexed_addition_with_fallback_forms_choice_4 __asm__("ccm_link_indexed_addition_with_fallback_forms_choice_4");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_1 __asm__("ccm_link_indirection_all_matchable_forms");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_10 __asm__("ccm_link_indirection_all_matchable_forms_choice_10");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_11 __asm__("ccm_link_indirection_all_matchable_forms_choice_11");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_12 __asm__("ccm_link_indirection_all_matchable_forms_choice_12");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_13 __asm__("ccm_link_indirection_all_matchable_forms_choice_13");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_14 __asm__("ccm_link_indirection_all_matchable_forms_choice_14");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_15 __asm__("ccm_link_indirection_all_matchable_forms_choice_15");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_2 __asm__("ccm_link_indirection_all_matchable_forms_choice_2");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_3 __asm__("ccm_link_indirection_all_matchable_forms_choice_3");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_4 __asm__("ccm_link_indirection_all_matchable_forms_choice_4");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_5 __asm__("ccm_link_indirection_all_matchable_forms_choice_5");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_6 __asm__("ccm_link_indirection_all_matchable_forms_choice_6");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_7 __asm__("ccm_link_indirection_all_matchable_forms_choice_7");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_8 __asm__("ccm_link_indirection_all_matchable_forms_choice_8");
-extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_9 __asm__("ccm_link_indirection_all_matchable_forms_choice_9");
-extern SdsInstructionRule rule_indirection_byte_integers_forms_choice_1 __asm__("ccm_link_indirection_byte_integers_forms");
-extern SdsInstructionRule rule_indirection_byte_integers_forms_choice_2 __asm__("ccm_link_indirection_byte_integers_forms_choice_2");
-extern SdsInstructionRule rule_long_assign_form __asm__("ccm_link_assign_supplementary_forms_2");
-extern SdsInstructionRule rule_long_assign_form_2 __asm__("ccm_link_assign_supplementary_forms_3");
-extern SdsInstructionRule rule_long_assign_form_3 __asm__("ccm_link_assign_or_convert_supplementary_forms");
-extern SdsInstructionRule rule_long_delegate_form __asm__("ccm_link_delegate_or_constant_supplementary_forms");
-extern SdsInstructionRule rule_long_delegate_form_2 __asm__("ccm_link_delegate_supplementary_forms_4");
-extern SdsInstructionRule rule_long_extend_in_place_form __asm__("ccm_link_extend_in_place_supplementary_forms");
-extern SdsInstructionRule rule_long_indexed_addition_forms_choice_1 __asm__("ccm_link_long_indexed_addition_forms");
-extern SdsInstructionRule rule_long_indexed_addition_forms_choice_2 __asm__("ccm_link_long_indexed_addition_forms_choice_2");
-extern SdsInstructionRule rule_long_indexed_addition_forms_choice_3 __asm__("ccm_link_long_indexed_addition_forms_choice_3");
-extern SdsInstructionRule rule_long_indirection_form __asm__("ccm_link_indirection_supplementary_forms");
-extern SdsInstructionRule rule_long_indirection_form_2 __asm__("ccm_link_indirection_supplementary_forms_2");
-extern SdsInstructionRule rule_long_multiply_words_form __asm__("ccm_link_multiply_words_supplementary_forms");
-extern SdsInstructionRule rule_mul_assign_forms_choice_1 __asm__("ccm_link_mul_assign_forms");
-extern SdsInstructionRule rule_mul_assign_forms_choice_2 __asm__("ccm_link_mul_assign_forms_choice_2");
-extern SdsInstructionRule rule_mul_assign_forms_choice_3 __asm__("ccm_link_mul_assign_forms_choice_3");
-extern SdsInstructionRule rule_mul_assign_forms_choice_4 __asm__("ccm_link_mul_assign_forms_choice_4");
-extern SdsInstructionRule rule_mul_assign_forms_choice_5 __asm__("ccm_link_mul_assign_forms_choice_5");
-extern SdsInstructionRule rule_neg_in_place_forms_choice_1 __asm__("ccm_link_neg_in_place_forms");
-extern SdsInstructionRule rule_neg_in_place_forms_choice_2 __asm__("ccm_link_neg_in_place_forms_choice_2");
-extern SdsInstructionRule rule_neg_in_place_forms_choice_3 __asm__("ccm_link_neg_in_place_forms_choice_3");
-extern SdsInstructionRule rule_neg_in_place_forms_choice_4 __asm__("ccm_link_neg_in_place_forms_choice_4");
-extern SdsInstructionRule rule_no_value_word_or_long_integers_and_pointers_forms_choice_1 __asm__("ccm_link_no_value_word_or_long_integers_and_pointers_forms");
-extern SdsInstructionRule rule_no_value_word_or_long_integers_and_pointers_forms_choice_2 __asm__("ccm_link_no_value_word_or_long_integers_and_pointers_forms_choice_2");
-extern SdsInstructionRule rule_no_value_word_or_long_integers_and_pointers_forms_choice_3 __asm__("ccm_link_no_value_word_or_long_integers_and_pointers_forms_choice_3");
-extern SdsInstructionRule rule_operand_add_form __asm__("ccm_link_add_supplementary_forms_2");
-extern SdsInstructionRule rule_operand_add_form_2 __asm__("ccm_link_scaled_index_forms_supplementary_forms_3");
-extern SdsInstructionRule rule_operand_add_form_3 __asm__("ccm_link_add_supplementary_forms_9");
-extern SdsInstructionRule rule_operand_add_form_4 __asm__("ccm_link_add_supplementary_forms_10");
-extern SdsInstructionRule rule_operand_add_form_5 __asm__("ccm_link_add_supplementary_forms_11");
-extern SdsInstructionRule rule_operand_assign_form __asm__("ccm_link_assign_supplementary_forms_3_choice_2");
-extern SdsInstructionRule rule_operand_assign_form_10 __asm__("ccm_link_assign_supplementary_forms_3_choice_11");
-extern SdsInstructionRule rule_operand_assign_form_11 __asm__("ccm_link_assign_supplementary_forms_3_choice_12");
-extern SdsInstructionRule rule_operand_assign_form_12 __asm__("ccm_link_assign_supplementary_forms_3_choice_13");
-extern SdsInstructionRule rule_operand_assign_form_13 __asm__("ccm_link_assign_supplementary_forms_3_choice_14");
-extern SdsInstructionRule rule_operand_assign_form_14 __asm__("ccm_link_assign_supplementary_forms_3_choice_15");
-extern SdsInstructionRule rule_operand_assign_form_15 __asm__("ccm_link_assign_supplementary_forms_3_choice_16");
-extern SdsInstructionRule rule_operand_assign_form_16 __asm__("ccm_link_assign_or_convert_supplementary_forms_2");
-extern SdsInstructionRule rule_operand_assign_form_2 __asm__("ccm_link_assign_supplementary_forms_3_choice_3");
-extern SdsInstructionRule rule_operand_assign_form_3 __asm__("ccm_link_assign_supplementary_forms_3_choice_4");
-extern SdsInstructionRule rule_operand_assign_form_4 __asm__("ccm_link_assign_supplementary_forms_3_choice_5");
-extern SdsInstructionRule rule_operand_assign_form_5 __asm__("ccm_link_assign_supplementary_forms_3_choice_6");
-extern SdsInstructionRule rule_operand_assign_form_6 __asm__("ccm_link_assign_supplementary_forms_3_choice_7");
-extern SdsInstructionRule rule_operand_assign_form_7 __asm__("ccm_link_assign_supplementary_forms_3_choice_8");
-extern SdsInstructionRule rule_operand_assign_form_8 __asm__("ccm_link_assign_supplementary_forms_3_choice_9");
-extern SdsInstructionRule rule_operand_assign_form_9 __asm__("ccm_link_assign_supplementary_forms_3_choice_10");
-extern SdsInstructionRule rule_operand_constant_form __asm__("ccm_link_constant_supplementary_forms_6");
-extern SdsInstructionRule rule_operand_delegate_form __asm__("ccm_link_delegate_supplementary_forms_7_choice_3");
-extern SdsInstructionRule rule_operand_delegate_form_2 __asm__("ccm_link_delegate_supplementary_forms_7_choice_4");
-extern SdsInstructionRule rule_operand_delegate_form_3 __asm__("ccm_link_delegate_supplementary_forms_7_choice_5");
-extern SdsInstructionRule rule_operand_delegate_form_4 __asm__("ccm_link_delegate_supplementary_forms_7_choice_6");
-extern SdsInstructionRule rule_operand_delegate_form_5 __asm__("ccm_link_delegate_supplementary_forms_5");
-extern SdsInstructionRule rule_operand_divide_form __asm__("ccm_link_divide_supplementary_forms");
-extern SdsInstructionRule rule_operand_indirection_form __asm__("ccm_link_indirection_supplementary_forms_3");
-extern SdsInstructionRule rule_operand_indirection_form_2 __asm__("ccm_link_indirection_supplementary_forms_3_choice_2");
-extern SdsInstructionRule rule_operand_indirection_form_3 __asm__("ccm_link_indirection_supplementary_forms_4_choice_5");
-extern SdsInstructionRule rule_operand_indirection_form_4 __asm__("ccm_link_indirection_supplementary_forms_4_choice_6");
-extern SdsInstructionRule rule_operand_indirection_form_5 __asm__("ccm_link_indirection_supplementary_forms_4_choice_7");
-extern SdsInstructionRule rule_operand_multiply_form __asm__("ccm_link_multiply_supplementary_forms");
-extern SdsInstructionRule rule_operand_push_argument_form __asm__("ccm_link_push_argument_supplementary_forms");
-extern SdsInstructionRule rule_operand_push_argument_form_10 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_7");
-extern SdsInstructionRule rule_operand_push_argument_form_11 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_8");
-extern SdsInstructionRule rule_operand_push_argument_form_12 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_9");
-extern SdsInstructionRule rule_operand_push_argument_form_13 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_10");
-extern SdsInstructionRule rule_operand_push_argument_form_14 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_11");
-extern SdsInstructionRule rule_operand_push_argument_form_15 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_12");
-extern SdsInstructionRule rule_operand_push_argument_form_16 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_13");
-extern SdsInstructionRule rule_operand_push_argument_form_17 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_14");
-extern SdsInstructionRule rule_operand_push_argument_form_18 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_15");
-extern SdsInstructionRule rule_operand_push_argument_form_19 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_16");
-extern SdsInstructionRule rule_operand_push_argument_form_2 __asm__("ccm_link_push_argument_or_negate_supplementary_forms");
-extern SdsInstructionRule rule_operand_push_argument_form_20 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_17");
-extern SdsInstructionRule rule_operand_push_argument_form_3 __asm__("ccm_link_push_argument_or_negate_supplementary_forms_2");
-extern SdsInstructionRule rule_operand_push_argument_form_4 __asm__("ccm_link_push_argument_supplementary_forms_2");
-extern SdsInstructionRule rule_operand_push_argument_form_5 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_2");
-extern SdsInstructionRule rule_operand_push_argument_form_6 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_3");
-extern SdsInstructionRule rule_operand_push_argument_form_7 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_4");
-extern SdsInstructionRule rule_operand_push_argument_form_8 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_5");
-extern SdsInstructionRule rule_operand_push_argument_form_9 __asm__("ccm_link_push_argument_supplementary_forms_2_choice_6");
-extern SdsInstructionRule rule_operand_register_form __asm__("ccm_link_register_rule_d0_override");
-extern SdsInstructionRule rule_operand_register_form_10 __asm__("ccm_link_register_supplementary_forms_choice_10");
-extern SdsInstructionRule rule_operand_register_form_11 __asm__("ccm_link_register_supplementary_forms_choice_11");
-extern SdsInstructionRule rule_operand_register_form_12 __asm__("ccm_link_register_supplementary_forms_choice_12");
-extern SdsInstructionRule rule_operand_register_form_13 __asm__("ccm_link_register_supplementary_forms_choice_13");
-extern SdsInstructionRule rule_operand_register_form_14 __asm__("ccm_link_register_supplementary_forms_choice_14");
-extern SdsInstructionRule rule_operand_register_form_15 __asm__("ccm_link_register_supplementary_forms_choice_15");
-extern SdsInstructionRule rule_operand_register_form_16 __asm__("ccm_link_register_supplementary_forms_choice_16");
-extern SdsInstructionRule rule_operand_register_form_2 __asm__("ccm_link_count_scratch_rule");
-extern SdsInstructionRule rule_operand_register_form_3 __asm__("ccm_link_register_supplementary_forms_choice_3");
-extern SdsInstructionRule rule_operand_register_form_4 __asm__("ccm_link_register_supplementary_forms_choice_4");
-extern SdsInstructionRule rule_operand_register_form_5 __asm__("ccm_link_register_supplementary_forms_choice_5");
-extern SdsInstructionRule rule_operand_register_form_6 __asm__("ccm_link_register_supplementary_forms_choice_6");
-extern SdsInstructionRule rule_operand_register_form_7 __asm__("ccm_link_register_supplementary_forms_choice_7");
-extern SdsInstructionRule rule_operand_register_form_8 __asm__("ccm_link_register_supplementary_forms_choice_8");
-extern SdsInstructionRule rule_operand_register_form_9 __asm__("ccm_link_index_scratch_rule");
-extern SdsInstructionRule rule_operand_subtract_form __asm__("ccm_link_subtract_supplementary_forms");
-extern SdsInstructionRule rule_operand_test_value_form __asm__("ccm_link_test_value_supplementary_forms");
-extern SdsInstructionRule rule_or_assign_forms_choice_1 __asm__("ccm_link_or_assign_forms");
-extern SdsInstructionRule rule_or_assign_forms_choice_10 __asm__("ccm_link_or_assign_forms_choice_10");
-extern SdsInstructionRule rule_or_assign_forms_choice_11 __asm__("ccm_link_or_assign_forms_choice_11");
-extern SdsInstructionRule rule_or_assign_forms_choice_12 __asm__("ccm_link_set_long_bits_0_to_7_rule");
-extern SdsInstructionRule rule_or_assign_forms_choice_13 __asm__("ccm_link_set_long_bits_8_to_15_rule");
-extern SdsInstructionRule rule_or_assign_forms_choice_14 __asm__("ccm_link_set_long_bits_16_to_23_rule");
-extern SdsInstructionRule rule_or_assign_forms_choice_15 __asm__("ccm_link_set_long_bits_24_to_31_rule");
-extern SdsInstructionRule rule_or_assign_forms_choice_16 __asm__("ccm_link_or_assign_forms_choice_16");
-extern SdsInstructionRule rule_or_assign_forms_choice_17 __asm__("ccm_link_or_assign_forms_choice_17");
-extern SdsInstructionRule rule_or_assign_forms_choice_18 __asm__("ccm_link_or_assign_forms_choice_18");
-extern SdsInstructionRule rule_or_assign_forms_choice_19 __asm__("ccm_link_or_assign_forms_choice_19");
-extern SdsInstructionRule rule_or_assign_forms_choice_2 __asm__("ccm_link_or_assign_byte_alternate_rule");
-extern SdsInstructionRule rule_or_assign_forms_choice_3 __asm__("ccm_link_or_assign_forms_choice_3");
-extern SdsInstructionRule rule_or_assign_forms_choice_4 __asm__("ccm_link_or_assign_byte_rule");
-extern SdsInstructionRule rule_or_assign_forms_choice_5 __asm__("ccm_link_or_assign_forms_choice_5");
-extern SdsInstructionRule rule_or_assign_forms_choice_6 __asm__("ccm_link_set_word_bits_0_to_7_rule");
-extern SdsInstructionRule rule_or_assign_forms_choice_7 __asm__("ccm_link_set_word_bits_8_to_15_rule");
-extern SdsInstructionRule rule_or_assign_forms_choice_8 __asm__("ccm_link_or_assign_forms_choice_8");
-extern SdsInstructionRule rule_or_assign_forms_choice_9 __asm__("ccm_link_or_assign_forms_choice_9");
-extern SdsInstructionRule rule_pc_relative_symbol_address_forms __asm__("ccm_link_pc_relative_symbol_address_forms");
-extern SdsInstructionRule rule_pc_relative_symbol_operand_forms __asm__("ccm_link_pc_relative_symbol_operand_forms");
-extern SdsInstructionRule rule_push_argument_scalar_or_aggregate_forms_2 __asm__("ccm_link_push_argument_scalar_or_aggregate_forms_2");
-extern SdsInstructionRule rule_push_argument_scalar_or_aggregate_forms_choice_1 __asm__("ccm_link_push_argument_scalar_or_aggregate_forms");
-extern SdsInstructionRule rule_push_argument_scalar_or_aggregate_forms_choice_2 __asm__("ccm_link_push_argument_scalar_or_aggregate_forms_choice_2");
-extern SdsInstructionRule rule_push_forms_choice_1 __asm__("ccm_link_push_forms");
-extern SdsInstructionRule rule_push_forms_choice_2 __asm__("ccm_link_push_forms_choice_2");
-extern SdsInstructionRule rule_push_forms_choice_3 __asm__("ccm_link_push_forms_choice_3");
-extern SdsInstructionRule rule_push_forms_choice_4 __asm__("ccm_link_push_forms_choice_4");
-extern SdsInstructionRule rule_register_pair_addition_forms __asm__("ccm_link_register_pair_addition_forms");
-extern SdsInstructionRule rule_remainder_assign_forms_choice_1 __asm__("ccm_link_remainder_assign_forms");
-extern SdsInstructionRule rule_remainder_assign_forms_choice_2 __asm__("ccm_link_remainder_assign_forms_choice_2");
-extern SdsInstructionRule rule_remainder_assign_forms_choice_3 __asm__("ccm_link_remainder_assign_forms_choice_3");
-extern SdsInstructionRule rule_remainder_assign_forms_choice_4 __asm__("ccm_link_remainder_assign_forms_choice_4");
-extern SdsInstructionRule rule_remainder_assign_forms_choice_5 __asm__("ccm_link_remainder_assign_forms_choice_5");
-extern SdsInstructionRule rule_remainder_assign_forms_choice_6 __asm__("ccm_link_remainder_assign_forms_choice_6");
-extern SdsInstructionRule rule_single_float_assign_form __asm__("ccm_link_assign_supplementary_forms_2_choice_2");
-extern SdsInstructionRule rule_single_float_assign_form_2 __asm__("ccm_link_assign_supplementary_forms_2_choice_3");
-extern SdsInstructionRule rule_single_float_assign_form_3 __asm__("ccm_link_assign_supplementary_forms_8_choice_2");
-extern SdsInstructionRule rule_single_float_assign_form_4 __asm__("ccm_link_assign_supplementary_forms_9");
-extern SdsInstructionRule rule_single_float_assign_form_5 __asm__("ccm_link_assign_supplementary_forms_9_choice_2");
-extern SdsInstructionRule rule_single_float_assign_form_6 __asm__("ccm_link_assign_supplementary_forms_9_choice_3");
-extern SdsInstructionRule rule_single_float_assign_form_7 __asm__("ccm_link_assign_supplementary_forms_9_choice_4");
-extern SdsInstructionRule rule_single_float_assign_form_8 __asm__("ccm_link_assign_supplementary_forms_9_choice_5");
-extern SdsInstructionRule rule_single_float_assign_form_9 __asm__("ccm_link_assign_supplementary_forms_9_choice_6");
-extern SdsInstructionRule rule_single_float_constant_form __asm__("ccm_link_constant_supplementary_forms_7_choice_2");
-extern SdsInstructionRule rule_single_float_convert_form __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_2");
-extern SdsInstructionRule rule_single_float_convert_form_2 __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_3");
-extern SdsInstructionRule rule_single_float_convert_form_3 __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_4");
-extern SdsInstructionRule rule_single_float_convert_form_4 __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_5");
-extern SdsInstructionRule rule_single_float_convert_form_5 __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_6");
-extern SdsInstructionRule rule_single_float_convert_form_6 __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_7");
-extern SdsInstructionRule rule_single_float_delegate_form __asm__("ccm_link_delegate_supplementary_forms_7");
-extern SdsInstructionRule rule_single_float_delegate_form_2 __asm__("ccm_link_delegate_supplementary_forms_4_choice_2");
-extern SdsInstructionRule rule_single_float_extend_in_place_form __asm__("ccm_link_extend_in_place_supplementary_forms_choice_2");
-extern SdsInstructionRule rule_single_float_indirection_form __asm__("ccm_link_indirection_supplementary_forms_2_choice_2");
-extern SdsInstructionRule rule_single_float_indirection_form_2 __asm__("ccm_link_indirection_supplementary_forms_choice_2");
-extern SdsInstructionRule rule_single_float_indirection_form_3 __asm__("ccm_link_indirection_supplementary_forms_4");
-extern SdsInstructionRule rule_single_float_indirection_form_4 __asm__("ccm_link_indirection_supplementary_forms_4_choice_2");
-extern SdsInstructionRule rule_single_float_negate_form __asm__("ccm_link_push_argument_or_negate_supplementary_forms_choice_2");
-extern SdsInstructionRule rule_single_float_negate_in_place_form __asm__("ccm_link_negate_in_place_supplementary_forms");
-extern SdsInstructionRule rule_sub_assign_forms_choice_1 __asm__("ccm_link_sub_assign_forms");
-extern SdsInstructionRule rule_sub_assign_forms_choice_10 __asm__("ccm_link_sub_assign_forms_choice_10");
-extern SdsInstructionRule rule_sub_assign_forms_choice_11 __asm__("ccm_link_sub_assign_forms_choice_11");
-extern SdsInstructionRule rule_sub_assign_forms_choice_12 __asm__("ccm_link_sub_assign_forms_choice_12");
-extern SdsInstructionRule rule_sub_assign_forms_choice_13 __asm__("ccm_link_sub_assign_forms_choice_13");
-extern SdsInstructionRule rule_sub_assign_forms_choice_14 __asm__("ccm_link_sub_assign_forms_choice_14");
-extern SdsInstructionRule rule_sub_assign_forms_choice_15 __asm__("ccm_link_sub_assign_forms_choice_15");
-extern SdsInstructionRule rule_sub_assign_forms_choice_16 __asm__("ccm_link_sub_assign_forms_choice_16");
-extern SdsInstructionRule rule_sub_assign_forms_choice_17 __asm__("ccm_link_sub_assign_forms_choice_17");
-extern SdsInstructionRule rule_sub_assign_forms_choice_18 __asm__("ccm_link_sub_assign_forms_choice_18");
-extern SdsInstructionRule rule_sub_assign_forms_choice_19 __asm__("ccm_link_sub_assign_forms_choice_19");
-extern SdsInstructionRule rule_sub_assign_forms_choice_2 __asm__("ccm_link_sub_assign_forms_choice_2");
-extern SdsInstructionRule rule_sub_assign_forms_choice_20 __asm__("ccm_link_sub_assign_forms_choice_20");
-extern SdsInstructionRule rule_sub_assign_forms_choice_21 __asm__("ccm_link_sub_assign_forms_choice_21");
-extern SdsInstructionRule rule_sub_assign_forms_choice_22 __asm__("ccm_link_sub_assign_forms_choice_22");
-extern SdsInstructionRule rule_sub_assign_forms_choice_23 __asm__("ccm_link_sub_assign_forms_choice_23");
-extern SdsInstructionRule rule_sub_assign_forms_choice_24 __asm__("ccm_link_sub_assign_forms_choice_24");
-extern SdsInstructionRule rule_sub_assign_forms_choice_25 __asm__("ccm_link_sub_assign_forms_choice_25");
-extern SdsInstructionRule rule_sub_assign_forms_choice_26 __asm__("ccm_link_sub_assign_forms_choice_26");
-extern SdsInstructionRule rule_sub_assign_forms_choice_27 __asm__("ccm_link_sub_assign_forms_choice_27");
-extern SdsInstructionRule rule_sub_assign_forms_choice_28 __asm__("ccm_link_sub_assign_forms_choice_28");
-extern SdsInstructionRule rule_sub_assign_forms_choice_29 __asm__("ccm_link_sub_assign_forms_choice_29");
-extern SdsInstructionRule rule_sub_assign_forms_choice_3 __asm__("ccm_link_sub_assign_forms_choice_3");
-extern SdsInstructionRule rule_sub_assign_forms_choice_4 __asm__("ccm_link_sub_assign_forms_choice_4");
-extern SdsInstructionRule rule_sub_assign_forms_choice_5 __asm__("ccm_link_sub_assign_forms_choice_5");
-extern SdsInstructionRule rule_sub_assign_forms_choice_6 __asm__("ccm_link_sub_assign_forms_choice_6");
-extern SdsInstructionRule rule_sub_assign_forms_choice_7 __asm__("ccm_link_sub_assign_forms_choice_7");
-extern SdsInstructionRule rule_sub_assign_forms_choice_8 __asm__("ccm_link_sub_assign_forms_choice_8");
-extern SdsInstructionRule rule_sub_assign_forms_choice_9 __asm__("ccm_link_sub_assign_forms_choice_9");
-extern SdsInstructionRule rule_symbol_or_constant_words_and_pointers_forms_choice_1 __asm__("ccm_link_symbol_or_constant_words_and_pointers_forms");
-extern SdsInstructionRule rule_symbol_or_constant_words_and_pointers_forms_choice_2 __asm__("ccm_link_symbol_or_constant_words_and_pointers_forms_choice_2");
-extern SdsInstructionRule rule_symbol_or_constant_words_and_pointers_forms_choice_3 __asm__("ccm_link_symbol_or_constant_words_and_pointers_forms_choice_3");
-extern SdsInstructionRule rule_symbol_or_constant_words_and_pointers_forms_choice_4 __asm__("ccm_link_symbol_or_constant_words_and_pointers_forms_choice_4");
-extern SdsInstructionRule rule_symbol_or_constant_words_and_pointers_forms_choice_5 __asm__("ccm_link_symbol_or_constant_words_and_pointers_forms_choice_5");
-extern SdsInstructionRule rule_symbol_or_constant_words_and_pointers_forms_choice_6 __asm__("ccm_link_symbol_or_constant_words_and_pointers_forms_choice_6");
-extern SdsInstructionRule rule_test_bit_forms_choice_1 __asm__("ccm_link_test_bit_forms");
-extern SdsInstructionRule rule_test_bit_forms_choice_10 __asm__("ccm_link_test_bit_forms_choice_10");
-extern SdsInstructionRule rule_test_bit_forms_choice_11 __asm__("ccm_link_test_bit_forms_choice_11");
-extern SdsInstructionRule rule_test_bit_forms_choice_12 __asm__("ccm_link_test_bit_forms_choice_12");
-extern SdsInstructionRule rule_test_bit_forms_choice_13 __asm__("ccm_link_test_bit_forms_choice_13");
-extern SdsInstructionRule rule_test_bit_forms_choice_14 __asm__("ccm_link_test_bit_forms_choice_14");
-extern SdsInstructionRule rule_test_bit_forms_choice_15 __asm__("ccm_link_test_bit_forms_choice_15");
-extern SdsInstructionRule rule_test_bit_forms_choice_16 __asm__("ccm_link_test_bit_forms_choice_16");
-extern SdsInstructionRule rule_test_bit_forms_choice_17 __asm__("ccm_link_test_bit_forms_choice_17");
-extern SdsInstructionRule rule_test_bit_forms_choice_18 __asm__("ccm_link_test_bit_forms_choice_18");
-extern SdsInstructionRule rule_test_bit_forms_choice_2 __asm__("ccm_link_test_bit_forms_choice_2");
-extern SdsInstructionRule rule_test_bit_forms_choice_3 __asm__("ccm_link_test_bit_forms_choice_3");
-extern SdsInstructionRule rule_test_bit_forms_choice_4 __asm__("ccm_link_test_bit_forms_choice_4");
-extern SdsInstructionRule rule_test_bit_forms_choice_5 __asm__("ccm_link_btst_bit_test_rule");
-extern SdsInstructionRule rule_test_bit_forms_choice_6 __asm__("ccm_link_test_bit_forms_choice_6");
-extern SdsInstructionRule rule_test_bit_forms_choice_7 __asm__("ccm_link_test_bit_forms_choice_7");
-extern SdsInstructionRule rule_test_bit_forms_choice_8 __asm__("ccm_link_test_bit_forms_choice_8");
-extern SdsInstructionRule rule_test_bit_forms_choice_9 __asm__("ccm_link_test_bit_forms_choice_9");
-extern SdsInstructionRule rule_test_forms_choice_1 __asm__("ccm_link_test_forms");
-extern SdsInstructionRule rule_test_forms_choice_2 __asm__("ccm_link_test_forms_choice_2");
-extern SdsInstructionRule rule_test_forms_choice_3 __asm__("ccm_link_test_forms_choice_3");
-extern SdsInstructionRule rule_test_forms_choice_4 __asm__("ccm_link_test_forms_choice_4");
-extern SdsInstructionRule rule_test_forms_choice_5 __asm__("ccm_link_test_forms_choice_5");
-extern SdsInstructionRule rule_test_forms_choice_6 __asm__("ccm_link_test_forms_choice_6");
-extern SdsInstructionRule rule_wide_float_assign_form __asm__("ccm_link_assign_supplementary_forms_2_choice_4");
-extern SdsInstructionRule rule_wide_float_assign_form_2 __asm__("ccm_link_assign_supplementary_forms_2_choice_5");
-extern SdsInstructionRule rule_wide_float_assign_form_3 __asm__("ccm_link_assign_supplementary_forms_8");
-extern SdsInstructionRule rule_wide_float_assign_form_4 __asm__("ccm_link_assign_supplementary_forms_10");
-extern SdsInstructionRule rule_wide_float_assign_form_5 __asm__("ccm_link_assign_supplementary_forms_10_choice_2");
-extern SdsInstructionRule rule_wide_float_assign_form_6 __asm__("ccm_link_assign_supplementary_forms_10_choice_3");
-extern SdsInstructionRule rule_wide_float_assign_form_7 __asm__("ccm_link_assign_supplementary_forms_10_choice_4");
-extern SdsInstructionRule rule_wide_float_assign_form_8 __asm__("ccm_link_assign_supplementary_forms_10_choice_5");
-extern SdsInstructionRule rule_wide_float_assign_form_9 __asm__("ccm_link_assign_supplementary_forms_10_choice_6");
-extern SdsInstructionRule rule_wide_float_constant_form __asm__("ccm_link_constant_supplementary_forms_7_choice_3");
-extern SdsInstructionRule rule_wide_float_convert_form __asm__("ccm_link_assign_or_convert_supplementary_forms_choice_2");
-extern SdsInstructionRule rule_wide_float_convert_form_2 __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_8");
-extern SdsInstructionRule rule_wide_float_convert_form_3 __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_9");
-extern SdsInstructionRule rule_wide_float_convert_form_4 __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_10");
-extern SdsInstructionRule rule_wide_float_convert_form_5 __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_11");
-extern SdsInstructionRule rule_wide_float_convert_form_6 __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_12");
-extern SdsInstructionRule rule_wide_float_convert_form_7 __asm__("ccm_link_assign_or_convert_supplementary_forms_2_choice_13");
-extern SdsInstructionRule rule_wide_float_delegate_form __asm__("ccm_link_delegate_supplementary_forms_7_choice_2");
-extern SdsInstructionRule rule_wide_float_delegate_form_2 __asm__("ccm_link_delegate_supplementary_forms_4_choice_3");
-extern SdsInstructionRule rule_wide_float_extend_in_place_form __asm__("ccm_link_extend_in_place_supplementary_forms_choice_3");
-extern SdsInstructionRule rule_wide_float_indirection_form __asm__("ccm_link_indirection_supplementary_forms_4_choice_3");
-extern SdsInstructionRule rule_wide_float_indirection_form_2 __asm__("ccm_link_indirection_supplementary_forms_4_choice_4");
-extern SdsInstructionRule rule_wide_float_negate_form __asm__("ccm_link_push_argument_or_negate_supplementary_forms_2_choice_2");
-extern SdsInstructionRule rule_wide_float_negate_in_place_form __asm__("ccm_link_negate_in_place_supplementary_forms_choice_2");
-extern SdsInstructionRule rule_word_convert_form __asm__("ccm_link_convert_supplementary_forms_4");
-extern SdsInstructionRule rule_word_indexed_addition_forms_choice_1 __asm__("ccm_link_word_indexed_addition_forms");
-extern SdsInstructionRule rule_word_indexed_addition_forms_choice_2 __asm__("ccm_link_word_indexed_addition_forms_choice_2");
-extern SdsInstructionRule rule_word_indexed_addition_forms_choice_3 __asm__("ccm_link_word_indexed_addition_forms_choice_3");
-extern SdsInstructionRule rule_word_multiplication_expression_forms __asm__("ccm_link_word_multiplication_expression_forms");
-extern SdsInstructionRule rule_word_multiply_bytes_form __asm__("ccm_link_multiply_bytes_supplementary_forms");
-extern SdsInstructionRule rule_xor_assign_forms_choice_1 __asm__("ccm_link_xor_assign_forms");
-extern SdsInstructionRule rule_xor_assign_forms_choice_10 __asm__("ccm_link_toggle_long_bits_0_to_7_rule");
-extern SdsInstructionRule rule_xor_assign_forms_choice_11 __asm__("ccm_link_toggle_long_bits_8_to_15_rule");
-extern SdsInstructionRule rule_xor_assign_forms_choice_12 __asm__("ccm_link_toggle_long_bits_16_to_23_rule");
-extern SdsInstructionRule rule_xor_assign_forms_choice_13 __asm__("ccm_link_toggle_long_bits_24_to_31_rule");
-extern SdsInstructionRule rule_xor_assign_forms_choice_14 __asm__("ccm_link_xor_assign_forms_choice_14");
-extern SdsInstructionRule rule_xor_assign_forms_choice_15 __asm__("ccm_link_xor_assign_forms_choice_15");
-extern SdsInstructionRule rule_xor_assign_forms_choice_16 __asm__("ccm_link_xor_assign_forms_choice_16");
-extern SdsInstructionRule rule_xor_assign_forms_choice_2 __asm__("ccm_link_xor_assign_forms_choice_2");
-extern SdsInstructionRule rule_xor_assign_forms_choice_3 __asm__("ccm_link_xor_assign_byte_rule");
-extern SdsInstructionRule rule_xor_assign_forms_choice_4 __asm__("ccm_link_xor_assign_forms_choice_4");
-extern SdsInstructionRule rule_xor_assign_forms_choice_5 __asm__("ccm_link_toggle_word_bits_0_to_7_rule");
-extern SdsInstructionRule rule_xor_assign_forms_choice_6 __asm__("ccm_link_toggle_word_bits_8_to_15_rule");
-extern SdsInstructionRule rule_xor_assign_forms_choice_7 __asm__("ccm_link_xor_assign_forms_choice_7");
-extern SdsInstructionRule rule_xor_assign_forms_choice_8 __asm__("ccm_link_xor_assign_forms_choice_8");
-extern SdsInstructionRule rule_xor_assign_forms_choice_9 __asm__("ccm_link_xor_assign_forms_choice_9");
-extern SdsInstructionRule rule_zero_extend_byte_assignment_forms_choice_1 __asm__("ccm_link_zero_extend_byte_assignment_forms");
-extern SdsInstructionRule rule_zero_extend_byte_assignment_forms_choice_2 __asm__("ccm_link_zero_extend_byte_assignment_forms_choice_2");
+extern SdsInstructionRule rule_add_assign_forms_choice_1;
+extern SdsInstructionRule rule_add_assign_forms_choice_10;
+extern SdsInstructionRule rule_add_assign_forms_choice_11;
+extern SdsInstructionRule rule_add_assign_forms_choice_12;
+extern SdsInstructionRule rule_add_assign_forms_choice_13;
+extern SdsInstructionRule rule_add_assign_forms_choice_14;
+extern SdsInstructionRule rule_add_assign_forms_choice_15;
+extern SdsInstructionRule rule_add_assign_forms_choice_16;
+extern SdsInstructionRule rule_add_assign_forms_choice_17;
+extern SdsInstructionRule rule_add_assign_forms_choice_18;
+extern SdsInstructionRule rule_add_assign_forms_choice_19;
+extern SdsInstructionRule rule_add_assign_forms_choice_2;
+extern SdsInstructionRule rule_add_assign_forms_choice_20;
+extern SdsInstructionRule rule_add_assign_forms_choice_21;
+extern SdsInstructionRule rule_add_assign_forms_choice_22;
+extern SdsInstructionRule rule_add_assign_forms_choice_23;
+extern SdsInstructionRule rule_add_assign_forms_choice_24;
+extern SdsInstructionRule rule_add_assign_forms_choice_25;
+extern SdsInstructionRule rule_add_assign_forms_choice_26;
+extern SdsInstructionRule rule_add_assign_forms_choice_27;
+extern SdsInstructionRule rule_add_assign_forms_choice_28;
+extern SdsInstructionRule rule_add_assign_forms_choice_29;
+extern SdsInstructionRule rule_add_assign_forms_choice_3;
+extern SdsInstructionRule rule_add_assign_forms_choice_4;
+extern SdsInstructionRule rule_add_assign_forms_choice_5;
+extern SdsInstructionRule rule_add_assign_forms_choice_6;
+extern SdsInstructionRule rule_add_assign_forms_choice_7;
+extern SdsInstructionRule rule_add_assign_forms_choice_8;
+extern SdsInstructionRule rule_add_assign_forms_choice_9;
+extern SdsInstructionRule rule_addition_assign_before_postincrement_forms_choice_1;
+extern SdsInstructionRule rule_addition_assign_before_postincrement_forms_choice_2;
+extern SdsInstructionRule rule_addition_assign_before_postincrement_forms_choice_3;
+extern SdsInstructionRule rule_addition_assign_with_predecrement_forms_choice_1;
+extern SdsInstructionRule rule_addition_assign_with_predecrement_forms_choice_2;
+extern SdsInstructionRule rule_addition_assign_with_predecrement_forms_choice_3;
+extern SdsInstructionRule rule_addition_with_postincrement_forms_choice_1;
+extern SdsInstructionRule rule_addition_with_postincrement_forms_choice_2;
+extern SdsInstructionRule rule_addition_with_postincrement_forms_choice_3;
+extern SdsInstructionRule compiler_rule_address_postincrement_forms;
+extern SdsInstructionRule compiler_rule_address_predecrement_forms;
+extern SdsInstructionRule rule_and_assign_forms_choice_1;
+extern SdsInstructionRule rule_and_assign_forms_choice_10;
+extern SdsInstructionRule rule_and_assign_forms_choice_11;
+extern SdsInstructionRule rule_and_assign_forms_choice_12;
+extern SdsInstructionRule rule_and_assign_forms_choice_13;
+extern SdsInstructionRule rule_and_assign_forms_choice_14;
+extern SdsInstructionRule rule_and_assign_forms_choice_15;
+extern SdsInstructionRule rule_and_assign_forms_choice_16;
+extern SdsInstructionRule rule_and_assign_forms_choice_17;
+extern SdsInstructionRule rule_and_assign_forms_choice_18;
+extern SdsInstructionRule rule_and_assign_forms_choice_2;
+extern SdsInstructionRule rule_and_assign_forms_choice_3;
+extern SdsInstructionRule rule_and_assign_forms_choice_4;
+extern SdsInstructionRule rule_and_assign_forms_choice_5;
+extern SdsInstructionRule rule_and_assign_forms_choice_6;
+extern SdsInstructionRule rule_and_assign_forms_choice_7;
+extern SdsInstructionRule rule_and_assign_forms_choice_8;
+extern SdsInstructionRule rule_and_assign_forms_choice_9;
+extern SdsInstructionRule rule_block_move_assignment_forms;
+extern SdsInstructionRule rule_byte_and_assign_form;
+extern SdsInstructionRule rule_byte_assign_form;
+extern SdsInstructionRule rule_byte_multiplication_expression_forms;
+extern SdsInstructionRule rule_byte_multiply_assign_form;
+extern SdsInstructionRule rule_comparison_forms_choice_1;
+extern SdsInstructionRule rule_comparison_forms_choice_10;
+extern SdsInstructionRule rule_comparison_forms_choice_11;
+extern SdsInstructionRule rule_comparison_forms_choice_12;
+extern SdsInstructionRule rule_comparison_forms_choice_13;
+extern SdsInstructionRule rule_comparison_forms_choice_14;
+extern SdsInstructionRule rule_comparison_forms_choice_15;
+extern SdsInstructionRule rule_comparison_forms_choice_16;
+extern SdsInstructionRule rule_comparison_forms_choice_2;
+extern SdsInstructionRule rule_comparison_forms_choice_3;
+extern SdsInstructionRule rule_comparison_forms_choice_4;
+extern SdsInstructionRule rule_comparison_forms_choice_5;
+extern SdsInstructionRule rule_comparison_forms_choice_6;
+extern SdsInstructionRule rule_comparison_forms_choice_7;
+extern SdsInstructionRule rule_comparison_forms_choice_8;
+extern SdsInstructionRule rule_comparison_forms_choice_9;
+extern SdsInstructionRule rule_complement_in_place_forms_choice_1;
+extern SdsInstructionRule rule_complement_in_place_forms_choice_2;
+extern SdsInstructionRule rule_complement_in_place_forms_choice_3;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_2_choice_1;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_2_choice_2;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_1;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_2;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_3;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_4;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_5;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_6;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_3_choice_7;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_4;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_1;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_2;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_3;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_4;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_5;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_5_choice_6;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_6_choice_1;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_6_choice_2;
+extern SdsInstructionRule rule_constant_integers_and_pointers_forms_6_choice_3;
+extern SdsInstructionRule rule_constant_or_delegate_byte_integers_forms_choice_1;
+extern SdsInstructionRule rule_constant_or_delegate_byte_integers_forms_choice_2;
+extern SdsInstructionRule rule_constant_or_delegate_byte_integers_forms_choice_3;
+extern SdsInstructionRule rule_constant_or_delegate_byte_integers_forms_choice_4;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_1;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_10;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_11;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_12;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_13;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_14;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_15;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_16;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_17;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_18;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_19;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_2;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_3;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_4;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_5;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_6;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_7;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_8;
+extern SdsInstructionRule rule_constant_or_symbol_integers_and_pointers_forms_choice_9;
+extern SdsInstructionRule rule_convert_longs_and_pointers_forms_choice_1;
+extern SdsInstructionRule rule_convert_longs_and_pointers_forms_choice_2;
+extern SdsInstructionRule rule_convert_or_delegate_longs_and_pointers_forms_choice_1;
+extern SdsInstructionRule rule_convert_or_delegate_longs_and_pointers_forms_choice_2;
+extern SdsInstructionRule rule_convert_or_symbol_longs_and_pointers_forms_choice_1;
+extern SdsInstructionRule rule_convert_or_symbol_longs_and_pointers_forms_choice_2;
+extern SdsInstructionRule rule_convert_signed_integers_forms_choice_1;
+extern SdsInstructionRule rule_convert_signed_integers_forms_choice_2;
+extern SdsInstructionRule rule_convert_signed_integers_forms_choice_3;
+extern SdsInstructionRule rule_convert_signed_integers_forms_choice_4;
+extern SdsInstructionRule rule_delegate_byte_integers_forms_2_choice_1;
+extern SdsInstructionRule rule_delegate_byte_integers_forms_2_choice_2;
+extern SdsInstructionRule rule_delegate_byte_integers_forms_2_choice_3;
+extern SdsInstructionRule rule_delegate_byte_integers_forms_2_choice_4;
+extern SdsInstructionRule rule_delegate_byte_integers_forms_3_choice_1;
+extern SdsInstructionRule rule_delegate_byte_integers_forms_3_choice_2;
+extern SdsInstructionRule rule_delegate_byte_integers_forms_choice_1;
+extern SdsInstructionRule rule_delegate_byte_integers_forms_choice_2;
+extern SdsInstructionRule rule_delegate_byte_integers_forms_choice_3;
+extern SdsInstructionRule rule_delegate_integers_and_pointers_forms_choice_1;
+extern SdsInstructionRule rule_delegate_integers_and_pointers_forms_choice_2;
+extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_2_choice_1;
+extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_2_choice_2;
+extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_2_choice_3;
+extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_3;
+extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_4;
+extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_choice_1;
+extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_choice_2;
+extern SdsInstructionRule rule_delegate_longs_and_pointers_forms_choice_3;
+extern SdsInstructionRule rule_delegate_signed_byte_forms_choice_1;
+extern SdsInstructionRule rule_delegate_signed_byte_forms_choice_2;
+extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_1;
+extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_2;
+extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_3;
+extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_4;
+extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_5;
+extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_6;
+extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_7;
+extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_8;
+extern SdsInstructionRule rule_delegate_signed_integers_forms_choice_9;
+extern SdsInstructionRule rule_delegate_signed_word_forms_2_choice_1;
+extern SdsInstructionRule rule_delegate_signed_word_forms_2_choice_2;
+extern SdsInstructionRule rule_delegate_signed_word_forms_choice_1;
+extern SdsInstructionRule rule_delegate_signed_word_forms_choice_2;
+extern SdsInstructionRule rule_delegate_unsigned_byte_forms_choice_1;
+extern SdsInstructionRule rule_delegate_unsigned_byte_forms_choice_2;
+extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms;
+extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_1;
+extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_2;
+extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_3;
+extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_4;
+extern SdsInstructionRule rule_delegate_words_and_pointers_forms_2_choice_1;
+extern SdsInstructionRule rule_delegate_words_and_pointers_forms_2_choice_2;
+extern SdsInstructionRule rule_delegate_words_and_pointers_forms_choice_1;
+extern SdsInstructionRule rule_delegate_words_and_pointers_forms_choice_2;
+extern SdsInstructionRule rule_delegate_words_and_pointers_forms_choice_3;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_1;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_10;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_11;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_12;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_13;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_14;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_15;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_16;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_2;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_3;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_4;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_5;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_6;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_7;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_8;
+extern SdsInstructionRule rule_direct_move_assignment_forms_choice_9;
+extern SdsInstructionRule rule_displacement_plus_base_forms;
+extern SdsInstructionRule rule_displacement_plus_base_with_index_choice_forms_choice_1;
+extern SdsInstructionRule rule_displacement_plus_base_with_index_choice_forms_choice_2;
+extern SdsInstructionRule rule_displacement_plus_register_forms;
+extern SdsInstructionRule rule_div_assign_forms_choice_1;
+extern SdsInstructionRule rule_div_assign_forms_choice_2;
+extern SdsInstructionRule rule_div_assign_forms_choice_3;
+extern SdsInstructionRule rule_div_assign_forms_choice_4;
+extern SdsInstructionRule rule_div_assign_forms_choice_5;
+extern SdsInstructionRule rule_div_assign_forms_choice_6;
+extern SdsInstructionRule rule_div_assign_forms_choice_7;
+extern SdsInstructionRule rule_div_assign_forms_choice_8;
+extern SdsInstructionRule rule_effective_address_assignment_forms_choice_1;
+extern SdsInstructionRule rule_effective_address_assignment_forms_choice_2;
+extern SdsInstructionRule rule_effective_address_assignment_forms_choice_3;
+extern SdsInstructionRule rule_effective_address_assignment_forms_choice_4;
+extern SdsInstructionRule rule_effective_address_assignment_forms_choice_5;
+extern SdsInstructionRule rule_extend_in_place_forms_choice_1;
+extern SdsInstructionRule rule_extend_in_place_forms_choice_10;
+extern SdsInstructionRule rule_extend_in_place_forms_choice_11;
+extern SdsInstructionRule rule_extend_in_place_forms_choice_2;
+extern SdsInstructionRule rule_extend_in_place_forms_choice_3;
+extern SdsInstructionRule rule_extend_in_place_forms_choice_4;
+extern SdsInstructionRule rule_extend_in_place_forms_choice_5;
+extern SdsInstructionRule rule_extend_in_place_forms_choice_6;
+extern SdsInstructionRule rule_extend_in_place_forms_choice_7;
+extern SdsInstructionRule rule_extend_in_place_forms_choice_8;
+extern SdsInstructionRule rule_extend_in_place_forms_choice_9;
+extern SdsInstructionRule rule_float_to_integer_library_conversion_forms_choice_1;
+extern SdsInstructionRule rule_float_to_integer_library_conversion_forms_choice_2;
+extern SdsInstructionRule rule_float_to_integer_library_conversion_forms_choice_3;
+extern SdsInstructionRule rule_immediate_displacement_addition_forms;
+extern SdsInstructionRule rule_indexed_addition_with_fallback_forms_choice_1;
+extern SdsInstructionRule rule_indexed_addition_with_fallback_forms_choice_2;
+extern SdsInstructionRule rule_indexed_addition_with_fallback_forms_choice_3;
+extern SdsInstructionRule rule_indexed_addition_with_fallback_forms_choice_4;
+extern SdsInstructionRule compiler_rule_indirection_all_matchable_forms_choice_1;
+extern SdsInstructionRule compiler_rule_indirection_all_matchable_forms_choice_10;
+extern SdsInstructionRule compiler_rule_indirection_all_matchable_forms_choice_11;
+extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_12;
+extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_13;
+extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_14;
+extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_15;
+extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_2;
+extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_3;
+extern SdsInstructionRule compiler_rule_indirection_all_matchable_forms_choice_4;
+extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_5;
+extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_6;
+extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_7;
+extern SdsInstructionRule compiler_rule_indirection_all_matchable_forms_choice_8;
+extern SdsInstructionRule rule_indirection_all_matchable_forms_choice_9;
+extern SdsInstructionRule rule_indirection_byte_integers_forms_choice_1;
+extern SdsInstructionRule rule_indirection_byte_integers_forms_choice_2;
+extern SdsInstructionRule rule_long_assign_form;
+extern SdsInstructionRule rule_long_assign_form_2;
+extern SdsInstructionRule rule_long_assign_form_3;
+extern SdsInstructionRule rule_long_delegate_form;
+extern SdsInstructionRule rule_long_delegate_form_2;
+extern SdsInstructionRule rule_long_extend_in_place_form;
+extern SdsInstructionRule rule_long_indexed_addition_forms_choice_1;
+extern SdsInstructionRule rule_long_indexed_addition_forms_choice_2;
+extern SdsInstructionRule rule_long_indexed_addition_forms_choice_3;
+extern SdsInstructionRule rule_long_indirection_form;
+extern SdsInstructionRule rule_long_indirection_form_2;
+extern SdsInstructionRule rule_long_multiply_words_form;
+extern SdsInstructionRule rule_mul_assign_forms_choice_1;
+extern SdsInstructionRule rule_mul_assign_forms_choice_2;
+extern SdsInstructionRule rule_mul_assign_forms_choice_3;
+extern SdsInstructionRule rule_mul_assign_forms_choice_4;
+extern SdsInstructionRule rule_mul_assign_forms_choice_5;
+extern SdsInstructionRule rule_neg_in_place_forms_choice_1;
+extern SdsInstructionRule rule_neg_in_place_forms_choice_2;
+extern SdsInstructionRule rule_neg_in_place_forms_choice_3;
+extern SdsInstructionRule rule_neg_in_place_forms_choice_4;
+extern SdsInstructionRule rule_no_value_word_or_long_integers_and_pointers_forms_choice_1;
+extern SdsInstructionRule rule_no_value_word_or_long_integers_and_pointers_forms_choice_2;
+extern SdsInstructionRule rule_no_value_word_or_long_integers_and_pointers_forms_choice_3;
+extern SdsInstructionRule rule_operand_add_form;
+extern SdsInstructionRule rule_operand_add_form_2;
+extern SdsInstructionRule rule_operand_add_form_3;
+extern SdsInstructionRule rule_operand_add_form_4;
+extern SdsInstructionRule rule_operand_add_form_5;
+extern SdsInstructionRule rule_operand_assign_form;
+extern SdsInstructionRule rule_operand_assign_form_10;
+extern SdsInstructionRule rule_operand_assign_form_11;
+extern SdsInstructionRule rule_operand_assign_form_12;
+extern SdsInstructionRule rule_operand_assign_form_13;
+extern SdsInstructionRule rule_operand_assign_form_14;
+extern SdsInstructionRule rule_operand_assign_form_15;
+extern SdsInstructionRule rule_operand_assign_form_16;
+extern SdsInstructionRule rule_operand_assign_form_2;
+extern SdsInstructionRule rule_operand_assign_form_3;
+extern SdsInstructionRule rule_operand_assign_form_4;
+extern SdsInstructionRule rule_operand_assign_form_5;
+extern SdsInstructionRule rule_operand_assign_form_6;
+extern SdsInstructionRule rule_operand_assign_form_7;
+extern SdsInstructionRule rule_operand_assign_form_8;
+extern SdsInstructionRule rule_operand_assign_form_9;
+extern SdsInstructionRule rule_operand_constant_form;
+extern SdsInstructionRule rule_operand_delegate_form;
+extern SdsInstructionRule rule_operand_delegate_form_2;
+extern SdsInstructionRule rule_operand_delegate_form_3;
+extern SdsInstructionRule rule_operand_delegate_form_4;
+extern SdsInstructionRule rule_operand_delegate_form_5;
+extern SdsInstructionRule rule_operand_divide_form;
+extern SdsInstructionRule rule_operand_indirection_form;
+extern SdsInstructionRule rule_operand_indirection_form_2;
+extern SdsInstructionRule rule_operand_indirection_form_3;
+extern SdsInstructionRule rule_operand_indirection_form_4;
+extern SdsInstructionRule rule_operand_indirection_form_5;
+extern SdsInstructionRule rule_operand_multiply_form;
+extern SdsInstructionRule rule_operand_push_argument_form;
+extern SdsInstructionRule rule_operand_push_argument_form_10;
+extern SdsInstructionRule rule_operand_push_argument_form_11;
+extern SdsInstructionRule rule_operand_push_argument_form_12;
+extern SdsInstructionRule rule_operand_push_argument_form_13;
+extern SdsInstructionRule rule_operand_push_argument_form_14;
+extern SdsInstructionRule rule_operand_push_argument_form_15;
+extern SdsInstructionRule rule_operand_push_argument_form_16;
+extern SdsInstructionRule rule_operand_push_argument_form_17;
+extern SdsInstructionRule rule_operand_push_argument_form_18;
+extern SdsInstructionRule rule_operand_push_argument_form_19;
+extern SdsInstructionRule rule_operand_push_argument_form_2;
+extern SdsInstructionRule rule_operand_push_argument_form_20;
+extern SdsInstructionRule rule_operand_push_argument_form_3;
+extern SdsInstructionRule rule_operand_push_argument_form_4;
+extern SdsInstructionRule rule_operand_push_argument_form_5;
+extern SdsInstructionRule rule_operand_push_argument_form_6;
+extern SdsInstructionRule rule_operand_push_argument_form_7;
+extern SdsInstructionRule rule_operand_push_argument_form_8;
+extern SdsInstructionRule rule_operand_push_argument_form_9;
+extern SdsInstructionRule compiler_rule_operand_register_form;
+extern SdsInstructionRule compiler_rule_operand_register_form_10;
+extern SdsInstructionRule rule_operand_register_form_11;
+extern SdsInstructionRule rule_operand_register_form_12;
+extern SdsInstructionRule rule_operand_register_form_13;
+extern SdsInstructionRule rule_operand_register_form_14;
+extern SdsInstructionRule rule_operand_register_form_15;
+extern SdsInstructionRule rule_operand_register_form_16;
+extern SdsInstructionRule compiler_rule_operand_register_form_2;
+extern SdsInstructionRule rule_operand_register_form_3;
+extern SdsInstructionRule rule_operand_register_form_4;
+extern SdsInstructionRule rule_operand_register_form_5;
+extern SdsInstructionRule rule_operand_register_form_6;
+extern SdsInstructionRule rule_operand_register_form_7;
+extern SdsInstructionRule rule_operand_register_form_8;
+extern SdsInstructionRule compiler_rule_operand_register_form_9;
+extern SdsInstructionRule rule_operand_subtract_form;
+extern SdsInstructionRule rule_operand_test_value_form;
+extern SdsInstructionRule rule_or_assign_forms_choice_1;
+extern SdsInstructionRule rule_or_assign_forms_choice_10;
+extern SdsInstructionRule rule_or_assign_forms_choice_11;
+extern SdsInstructionRule rule_or_assign_forms_choice_12;
+extern SdsInstructionRule rule_or_assign_forms_choice_13;
+extern SdsInstructionRule rule_or_assign_forms_choice_14;
+extern SdsInstructionRule rule_or_assign_forms_choice_15;
+extern SdsInstructionRule rule_or_assign_forms_choice_16;
+extern SdsInstructionRule rule_or_assign_forms_choice_17;
+extern SdsInstructionRule rule_or_assign_forms_choice_18;
+extern SdsInstructionRule rule_or_assign_forms_choice_19;
+extern SdsInstructionRule rule_or_assign_forms_choice_2;
+extern SdsInstructionRule rule_or_assign_forms_choice_3;
+extern SdsInstructionRule rule_or_assign_forms_choice_4;
+extern SdsInstructionRule rule_or_assign_forms_choice_5;
+extern SdsInstructionRule rule_or_assign_forms_choice_6;
+extern SdsInstructionRule rule_or_assign_forms_choice_7;
+extern SdsInstructionRule rule_or_assign_forms_choice_8;
+extern SdsInstructionRule rule_or_assign_forms_choice_9;
+extern SdsInstructionRule rule_pc_relative_symbol_address_forms;
+extern SdsInstructionRule rule_pc_relative_symbol_operand_forms;
+extern SdsInstructionRule rule_push_argument_scalar_or_aggregate_forms_2;
+extern SdsInstructionRule rule_push_argument_scalar_or_aggregate_forms_choice_1;
+extern SdsInstructionRule rule_push_argument_scalar_or_aggregate_forms_choice_2;
+extern SdsInstructionRule rule_push_forms_choice_1;
+extern SdsInstructionRule rule_push_forms_choice_2;
+extern SdsInstructionRule rule_push_forms_choice_3;
+extern SdsInstructionRule rule_push_forms_choice_4;
+extern SdsInstructionRule rule_register_pair_addition_forms;
+extern SdsInstructionRule rule_remainder_assign_forms_choice_1;
+extern SdsInstructionRule rule_remainder_assign_forms_choice_2;
+extern SdsInstructionRule rule_remainder_assign_forms_choice_3;
+extern SdsInstructionRule rule_remainder_assign_forms_choice_4;
+extern SdsInstructionRule rule_remainder_assign_forms_choice_5;
+extern SdsInstructionRule rule_remainder_assign_forms_choice_6;
+extern SdsInstructionRule rule_single_float_assign_form;
+extern SdsInstructionRule rule_single_float_assign_form_2;
+extern SdsInstructionRule rule_single_float_assign_form_3;
+extern SdsInstructionRule rule_single_float_assign_form_4;
+extern SdsInstructionRule rule_single_float_assign_form_5;
+extern SdsInstructionRule rule_single_float_assign_form_6;
+extern SdsInstructionRule rule_single_float_assign_form_7;
+extern SdsInstructionRule rule_single_float_assign_form_8;
+extern SdsInstructionRule rule_single_float_assign_form_9;
+extern SdsInstructionRule rule_single_float_constant_form;
+extern SdsInstructionRule rule_single_float_convert_form;
+extern SdsInstructionRule rule_single_float_convert_form_2;
+extern SdsInstructionRule rule_single_float_convert_form_3;
+extern SdsInstructionRule rule_single_float_convert_form_4;
+extern SdsInstructionRule rule_single_float_convert_form_5;
+extern SdsInstructionRule rule_single_float_convert_form_6;
+extern SdsInstructionRule rule_single_float_delegate_form;
+extern SdsInstructionRule rule_single_float_delegate_form_2;
+extern SdsInstructionRule rule_single_float_extend_in_place_form;
+extern SdsInstructionRule rule_single_float_indirection_form;
+extern SdsInstructionRule rule_single_float_indirection_form_2;
+extern SdsInstructionRule rule_single_float_indirection_form_3;
+extern SdsInstructionRule rule_single_float_indirection_form_4;
+extern SdsInstructionRule rule_single_float_negate_form;
+extern SdsInstructionRule rule_single_float_negate_in_place_form;
+extern SdsInstructionRule rule_sub_assign_forms_choice_1;
+extern SdsInstructionRule rule_sub_assign_forms_choice_10;
+extern SdsInstructionRule rule_sub_assign_forms_choice_11;
+extern SdsInstructionRule rule_sub_assign_forms_choice_12;
+extern SdsInstructionRule rule_sub_assign_forms_choice_13;
+extern SdsInstructionRule rule_sub_assign_forms_choice_14;
+extern SdsInstructionRule rule_sub_assign_forms_choice_15;
+extern SdsInstructionRule rule_sub_assign_forms_choice_16;
+extern SdsInstructionRule rule_sub_assign_forms_choice_17;
+extern SdsInstructionRule rule_sub_assign_forms_choice_18;
+extern SdsInstructionRule rule_sub_assign_forms_choice_19;
+extern SdsInstructionRule rule_sub_assign_forms_choice_2;
+extern SdsInstructionRule rule_sub_assign_forms_choice_20;
+extern SdsInstructionRule rule_sub_assign_forms_choice_21;
+extern SdsInstructionRule rule_sub_assign_forms_choice_22;
+extern SdsInstructionRule rule_sub_assign_forms_choice_23;
+extern SdsInstructionRule rule_sub_assign_forms_choice_24;
+extern SdsInstructionRule rule_sub_assign_forms_choice_25;
+extern SdsInstructionRule rule_sub_assign_forms_choice_26;
+extern SdsInstructionRule rule_sub_assign_forms_choice_27;
+extern SdsInstructionRule rule_sub_assign_forms_choice_28;
+extern SdsInstructionRule rule_sub_assign_forms_choice_29;
+extern SdsInstructionRule rule_sub_assign_forms_choice_3;
+extern SdsInstructionRule rule_sub_assign_forms_choice_4;
+extern SdsInstructionRule rule_sub_assign_forms_choice_5;
+extern SdsInstructionRule rule_sub_assign_forms_choice_6;
+extern SdsInstructionRule rule_sub_assign_forms_choice_7;
+extern SdsInstructionRule rule_sub_assign_forms_choice_8;
+extern SdsInstructionRule rule_sub_assign_forms_choice_9;
+extern SdsInstructionRule compiler_rule_symbol_or_constant_words_and_pointers_forms_choice_1;
+extern SdsInstructionRule rule_symbol_or_constant_words_and_pointers_forms_choice_2;
+extern SdsInstructionRule compiler_rule_symbol_or_constant_words_and_pointers_forms_choice_3;
+extern SdsInstructionRule rule_symbol_or_constant_words_and_pointers_forms_choice_4;
+extern SdsInstructionRule rule_symbol_or_constant_words_and_pointers_forms_choice_5;
+extern SdsInstructionRule rule_symbol_or_constant_words_and_pointers_forms_choice_6;
+extern SdsInstructionRule rule_test_bit_forms_choice_1;
+extern SdsInstructionRule rule_test_bit_forms_choice_10;
+extern SdsInstructionRule rule_test_bit_forms_choice_11;
+extern SdsInstructionRule rule_test_bit_forms_choice_12;
+extern SdsInstructionRule rule_test_bit_forms_choice_13;
+extern SdsInstructionRule rule_test_bit_forms_choice_14;
+extern SdsInstructionRule rule_test_bit_forms_choice_15;
+extern SdsInstructionRule rule_test_bit_forms_choice_16;
+extern SdsInstructionRule rule_test_bit_forms_choice_17;
+extern SdsInstructionRule rule_test_bit_forms_choice_18;
+extern SdsInstructionRule rule_test_bit_forms_choice_2;
+extern SdsInstructionRule rule_test_bit_forms_choice_3;
+extern SdsInstructionRule rule_test_bit_forms_choice_4;
+extern SdsInstructionRule rule_test_bit_forms_choice_5;
+extern SdsInstructionRule rule_test_bit_forms_choice_6;
+extern SdsInstructionRule rule_test_bit_forms_choice_7;
+extern SdsInstructionRule rule_test_bit_forms_choice_8;
+extern SdsInstructionRule rule_test_bit_forms_choice_9;
+extern SdsInstructionRule rule_test_forms_choice_1;
+extern SdsInstructionRule rule_test_forms_choice_2;
+extern SdsInstructionRule rule_test_forms_choice_3;
+extern SdsInstructionRule rule_test_forms_choice_4;
+extern SdsInstructionRule rule_test_forms_choice_5;
+extern SdsInstructionRule rule_test_forms_choice_6;
+extern SdsInstructionRule rule_wide_float_assign_form;
+extern SdsInstructionRule rule_wide_float_assign_form_2;
+extern SdsInstructionRule rule_wide_float_assign_form_3;
+extern SdsInstructionRule rule_wide_float_assign_form_4;
+extern SdsInstructionRule rule_wide_float_assign_form_5;
+extern SdsInstructionRule rule_wide_float_assign_form_6;
+extern SdsInstructionRule rule_wide_float_assign_form_7;
+extern SdsInstructionRule rule_wide_float_assign_form_8;
+extern SdsInstructionRule rule_wide_float_assign_form_9;
+extern SdsInstructionRule rule_wide_float_constant_form;
+extern SdsInstructionRule rule_wide_float_convert_form;
+extern SdsInstructionRule rule_wide_float_convert_form_2;
+extern SdsInstructionRule rule_wide_float_convert_form_3;
+extern SdsInstructionRule rule_wide_float_convert_form_4;
+extern SdsInstructionRule rule_wide_float_convert_form_5;
+extern SdsInstructionRule rule_wide_float_convert_form_6;
+extern SdsInstructionRule rule_wide_float_convert_form_7;
+extern SdsInstructionRule rule_wide_float_delegate_form;
+extern SdsInstructionRule rule_wide_float_delegate_form_2;
+extern SdsInstructionRule rule_wide_float_extend_in_place_form;
+extern SdsInstructionRule rule_wide_float_indirection_form;
+extern SdsInstructionRule rule_wide_float_indirection_form_2;
+extern SdsInstructionRule rule_wide_float_negate_form;
+extern SdsInstructionRule rule_wide_float_negate_in_place_form;
+extern SdsInstructionRule rule_word_convert_form;
+extern SdsInstructionRule rule_word_indexed_addition_forms_choice_1;
+extern SdsInstructionRule rule_word_indexed_addition_forms_choice_2;
+extern SdsInstructionRule rule_word_indexed_addition_forms_choice_3;
+extern SdsInstructionRule rule_word_multiplication_expression_forms;
+extern SdsInstructionRule rule_word_multiply_bytes_form;
+extern SdsInstructionRule rule_xor_assign_forms_choice_1;
+extern SdsInstructionRule rule_xor_assign_forms_choice_10;
+extern SdsInstructionRule rule_xor_assign_forms_choice_11;
+extern SdsInstructionRule rule_xor_assign_forms_choice_12;
+extern SdsInstructionRule rule_xor_assign_forms_choice_13;
+extern SdsInstructionRule rule_xor_assign_forms_choice_14;
+extern SdsInstructionRule rule_xor_assign_forms_choice_15;
+extern SdsInstructionRule rule_xor_assign_forms_choice_16;
+extern SdsInstructionRule rule_xor_assign_forms_choice_2;
+extern SdsInstructionRule rule_xor_assign_forms_choice_3;
+extern SdsInstructionRule rule_xor_assign_forms_choice_4;
+extern SdsInstructionRule rule_xor_assign_forms_choice_5;
+extern SdsInstructionRule rule_xor_assign_forms_choice_6;
+extern SdsInstructionRule rule_xor_assign_forms_choice_7;
+extern SdsInstructionRule rule_xor_assign_forms_choice_8;
+extern SdsInstructionRule rule_xor_assign_forms_choice_9;
+extern SdsInstructionRule rule_zero_extend_byte_assignment_forms_choice_1;
+extern SdsInstructionRule rule_zero_extend_byte_assignment_forms_choice_2;
 
-extern const char operand_2_r_l_template[] __asm__("ccm_link_text_data_2_r_l");
-extern const char operand_2_r_l_template_2[] __asm__("ccm_link_text_data_2_r_l_2");
-extern const char operand_4_r_l_template[] __asm__("ccm_link_text_data_4_r_l");
-extern const char operand_4_r_l_template_2[] __asm__("ccm_link_text_data_4_r_l_2");
-extern const char operand_8_r_l_template[] __asm__("ccm_link_text_data_8_r_l");
-extern const char operand_8_r_l_template_2[] __asm__("ccm_link_text_data_8_r_l_2");
-extern SdsInstructionRule *add_assign_operand_supplementary_table_2_2[] __asm__("ccm_link_add_assign_operand_supplementary_table_2");
-extern SdsInstructionRule *add_assign_operand_supplementary_table_3[] __asm__("ccm_link_add_assign_operand_supplementary_table");
-extern SdsInstructionRule *add_operand_supplementary_table_10[] __asm__("ccm_link_add_operand_supplementary_table");
-extern SdsInstructionRule *add_operand_supplementary_table_2_2[] __asm__("ccm_link_add_operand_supplementary_table_2");
-extern SdsInstructionRule *add_operand_supplementary_table_3_2[] __asm__("ccm_link_add_operand_supplementary_table_3");
-extern SdsInstructionRule *add_operand_supplementary_table_4_2[] __asm__("ccm_link_add_operand_supplementary_table_4");
-extern SdsInstructionRule *add_operand_supplementary_table_5_2[] __asm__("ccm_link_add_operand_supplementary_table_5");
-extern SdsInstructionRule *add_operand_supplementary_table_6_2[] __asm__("ccm_link_add_operand_supplementary_table_6");
-extern SdsInstructionRule *add_operand_supplementary_table_7_2[] __asm__("ccm_link_add_operand_supplementary_table_7");
-extern const char and_l_0xff_d0_x_z_n_ultod_y_j_template[] __asm__("ccm_link_text_and_l_0xff_d0_x_z_n_ultod_y_j");
-extern const char and_l_0xff_d0_x_z_n_ultos_y_j_template[] __asm__("ccm_link_text_and_l_0xff_d0_x_z_n_ultos_y_j");
-extern const char and_l_0xffff_d0_x_z_n_ultod_y_template[] __asm__("ccm_link_text_and_l_0xffff_d0_x_z_n_ultod_y");
-extern const char and_l_0xffff_d0_x_z_n_ultos_y_template[] __asm__("ccm_link_text_and_l_0xffff_d0_x_z_n_ultos_y");
-extern const char asr_b_r_l_template[] __asm__("ccm_link_text_asr_b_r_l");
-extern const char bfclr_l_o_l_template[] __asm__("ccm_link_text_bfclr_l_o_l");
-extern const char bfexts_r_l_template[] __asm__("ccm_link_text_bfexts_r_l");
-extern const char bfextu_r_l_template[] __asm__("ccm_link_text_bfextu_r_l");
-extern const char bfins_r_l_o_l_template[] __asm__("ccm_link_text_bfins_r_l_o_l");
-extern const char clr_b_l_template[] __asm__("ccm_link_text_clr_b_l");
-extern SdsInstructionRule *constant_operand_supplementary_table_10[] __asm__("ccm_link_constant_operand_supplementary_table");
-extern SdsInstructionRule *constant_operand_supplementary_table_2_2[] __asm__("ccm_link_constant_operand_supplementary_table_2");
-extern SdsInstructionRule *constant_operand_supplementary_table_3_2[] __asm__("ccm_link_constant_operand_supplementary_table_3");
-extern SdsInstructionRule *constant_operand_supplementary_table_4_2[] __asm__("ccm_link_constant_operand_supplementary_table_4");
-extern SdsInstructionRule *constant_operand_supplementary_table_5_2[] __asm__("ccm_link_constant_operand_supplementary_table_5");
-extern SdsInstructionRule *constant_operand_supplementary_table_6_2[] __asm__("ccm_link_constant_operand_supplementary_table_6");
-extern SdsInstructionRule *constant_operand_supplementary_table_7_2[] __asm__("ccm_link_constant_operand_supplementary_table_7");
-extern SdsInstructionRule *constant_operand_supplementary_table_8_2[] __asm__("ccm_link_constant_operand_supplementary_table_8");
-extern SdsInstructionRule *constant_operand_supplementary_table_9_2[] __asm__("ccm_link_constant_operand_supplementary_table_9");
-extern SdsInstructionRule *convert_operand_supplementary_table_2_2[] __asm__("ccm_link_convert_operand_supplementary_table_2");
-extern SdsInstructionRule *convert_operand_supplementary_table_3_2[] __asm__("ccm_link_convert_operand_supplementary_table_3");
-extern SdsInstructionRule *convert_operand_supplementary_table_4_2[] __asm__("ccm_link_convert_operand_supplementary_table_4");
-extern SdsInstructionRule *convert_operand_supplementary_table_5_2[] __asm__("ccm_link_convert_operand_supplementary_table_5");
-extern SdsInstructionRule *convert_operand_supplementary_table_6_2[] __asm__("ccm_link_convert_operand_supplementary_table_6");
-extern SdsInstructionRule *convert_operand_supplementary_table_7[] __asm__("ccm_link_convert_operand_supplementary_table");
-extern SdsInstructionRule *delegate_operand_supplementary_table_2_2[] __asm__("ccm_link_delegate_operand_supplementary_table_2");
-extern SdsInstructionRule *delegate_operand_supplementary_table_3_2[] __asm__("ccm_link_delegate_operand_supplementary_table_3");
-extern SdsInstructionRule *delegate_operand_supplementary_table_4_2[] __asm__("ccm_link_delegate_operand_supplementary_table_4");
-extern SdsInstructionRule *delegate_operand_supplementary_table_5_2[] __asm__("ccm_link_delegate_operand_supplementary_table_5");
-extern SdsInstructionRule *delegate_operand_supplementary_table_6_2[] __asm__("ccm_link_delegate_operand_supplementary_table_6");
-extern SdsInstructionRule *delegate_operand_supplementary_table_7_2[] __asm__("ccm_link_delegate_operand_supplementary_table_7");
-extern const char divs_l_r_l_template[] __asm__("ccm_link_text_divs_l_r_l");
-extern const char divsl_l_r_1_l_move_l_1_l_template[] __asm__("ccm_link_text_divsl_l_r_1_l_move_l_1_l");
-extern const char divu_l_r_l_template[] __asm__("ccm_link_text_divu_l_r_l");
-extern const char divul_l_r_1_l_move_l_1_l_template[] __asm__("ccm_link_text_divul_l_r_1_l_move_l_1_l");
-extern const char eori_l_0x80000000_l_template[] __asm__("ccm_link_text_eori_l_0x80000000_l");
-extern const char ext_l_d0_x_z_n_sltod_y_j1_template[] __asm__("ccm_link_text_ext_l_d0_x_z_n_sltod_y_j1");
-extern const char ext_l_d0_x_z_n_sltos_y_j1_template[] __asm__("ccm_link_text_ext_l_d0_x_z_n_sltos_y_j1");
-extern const char ext_w_d0_ext_l_d0_x_z_n_sltod_template[] __asm__("ccm_link_text_ext_w_d0_ext_l_d0_x_z_n_sltod");
-extern const char ext_w_d0_ext_l_d0_x_z_n_sltos_template[] __asm__("ccm_link_text_ext_w_d0_ext_l_d0_x_z_n_sltos");
-extern const char extb_l_d0_x_z_n_sltod_y_j1_template[] __asm__("ccm_link_text_extb_l_d0_x_z_n_sltod_y_j1");
-extern const char extb_l_d0_x_z_n_sltos_y_j1_template[] __asm__("ccm_link_text_extb_l_d0_x_z_n_sltos_y_j1");
-extern const char extb_l_l_ext_w_r_divs_w_r_l_s_template[] __asm__("ccm_link_text_extb_l_l_ext_w_r_divs_w_r_l_s");
-extern const char extb_l_l_ext_w_r_divs_w_r_l_template[] __asm__("ccm_link_text_extb_l_l_ext_w_r_divs_w_r_l");
-extern const char fadd_s_r_l_template[] __asm__("ccm_link_text_fadd_s_r_l");
-extern const char fadd_x_r_l_template[] __asm__("ccm_link_text_fadd_x_r_l");
-extern const char fdiv_s_r_l_template[] __asm__("ccm_link_text_fdiv_s_r_l");
-extern const char fdiv_x_r_l_template[] __asm__("ccm_link_text_fdiv_x_r_l");
-extern const char fmul_s_r_l_template[] __asm__("ccm_link_text_fmul_s_r_l");
-extern const char fmul_x_r_l_template[] __asm__("ccm_link_text_fmul_x_r_l");
-extern const char fneg_x_l_template[] __asm__("ccm_link_text_fneg_x_l");
-extern const char fsub_s_r_l_template[] __asm__("ccm_link_text_fsub_s_r_l");
-extern const char fsub_x_r_l_template[] __asm__("ccm_link_text_fsub_x_r_l");
-extern const char ftst_d_l_template[] __asm__("ccm_link_text_ftst_d_l");
-extern const char ftst_s_l_template[] __asm__("ccm_link_text_ftst_s_l");
-extern const char ftst_x_l_template[] __asm__("ccm_link_text_ftst_x_l");
-extern const char l_1_l_2_l_2_template[] __asm__("ccm_link_text_l_1_l_2_l_2");
-extern const char l_1_l_2_l_4_template[] __asm__("ccm_link_text_l_1_l_2_l_4");
-extern const char l_1_l_2_l_8_template[] __asm__("ccm_link_text_l_1_l_2_l_8");
-extern const char l_1_l_2_w_2_template[] __asm__("ccm_link_text_l_1_l_2_w_2");
-extern const char l_1_l_2_w_4_template[] __asm__("ccm_link_text_l_1_l_2_w_4");
-extern const char l_1_l_2_w_8_template[] __asm__("ccm_link_text_l_1_l_2_w_8");
-extern const char l_r_template[] __asm__("ccm_link_text_l_r_8");
-extern const char l_r_template_2[] __asm__("ccm_link_text_l_r_12");
-extern const char l_w_2_template[] __asm__("ccm_link_text_l_w_2");
-extern const char l_w_4_template[] __asm__("ccm_link_text_l_w_4");
-extern const char move_b_r_z_1_l_1_move_b_template[] __asm__("ccm_link_text_move_b_r_z_1_l_1_move_b");
-extern const char move_b_r_z_1_l_1_move_b_template_2[] __asm__("ccm_link_text_move_b_r_z_1_l_1_move_b_2");
-extern const char move_b_r_z_1_l_1_move_b_template_3[] __asm__("ccm_link_text_move_b_r_z_1_l_1_move_b_4");
-extern const char move_l_l_1_1_g_move_b_r_z_template[] __asm__("ccm_link_text_move_l_l_1_1_g_move_b_r_z");
-extern const char move_l_l_1_g_move_b_r_z_1_template[] __asm__("ccm_link_text_move_l_l_1_g_move_b_r_z_1");
-extern const char move_l_l_2_4_1_1_g_move_template[] __asm__("ccm_link_text_move_l_l_2_4_1_1_g_move");
-extern const char move_l_l_2_4_1_g_move_l_template[] __asm__("ccm_link_text_move_l_l_2_4_1_g_move_l");
-extern const char move_l_l_2_a7_move_l_d0_a7_template[] __asm__("ccm_link_text_move_l_l_2_a7_move_l_d0_a7_4");
-extern const char move_l_l_4_1_1_g_move_l_template[] __asm__("ccm_link_text_move_l_l_4_1_1_g_move_l");
-extern const char move_l_r_1_l_move_l_r_2_l_template[] __asm__("ccm_link_text_move_l_r_1_l_move_l_r_2_l");
-extern const char move_l_r_g_1_g_lea_g_pc_1_template[] __asm__("ccm_link_text_move_l_r_g_1_g_lea_g_pc_1_2");
-extern const char move_l_r_l_move_l_r_x4_l_x4_template[] __asm__("ccm_link_text_move_l_r_l_move_l_r_x4_l_x4");
-extern const char move_l_r_l_template[] __asm__("ccm_link_text_move_l_r_l_2");
-extern const char move_l_r_z_1_l_1_move_l_template[] __asm__("ccm_link_text_move_l_r_z_1_l_1_move_l");
-extern const char move_l_r_z_1_l_1_move_l_template_2[] __asm__("ccm_link_text_move_l_r_z_1_l_1_move_l_2");
-extern const char move_l_r_z_1_l_1_move_l_template_3[] __asm__("ccm_link_text_move_l_r_z_1_l_1_move_l_4");
-extern const char move_l_r_z_1_l_1_move_w_template[] __asm__("ccm_link_text_move_l_r_z_1_l_1_move_w");
-extern const char moveq_l_0_l_move_w_r_l_template[] __asm__("ccm_link_text_moveq_l_0_l_move_w_r_l");
-extern const char mulu_l_r_l_template[] __asm__("ccm_link_text_mulu_l_r_l");
-extern SdsInstructionRule *operand_add_assign_or_increment_in_place_rules_2[] __asm__("ccm_link_operand_add_assign_or_increment_in_place_rules");
-extern SdsInstructionRule *operand_add_or_decrement_in_place_rules_2[] __asm__("ccm_link_operand_add_or_decrement_in_place_rules");
-extern SdsInstructionRule *operand_add_rules_2[] __asm__("ccm_link_operand_add_rules");
-extern SdsInstructionRule *operand_alternatives_rules_2[] __asm__("ccm_link_operand_alternatives_rules");
-extern SdsInstructionRule *operand_constant_rules_2_2[] __asm__("ccm_link_operand_constant_rules_2");
-extern SdsInstructionRule *operand_constant_rules_3_2[] __asm__("ccm_link_operand_constant_rules_3");
-extern SdsInstructionRule *operand_constant_rules_4[] __asm__("ccm_link_operand_constant_rules");
-extern SdsInstructionRule *operand_convert_rules_10_2[] __asm__("ccm_link_operand_convert_rules_10");
-extern SdsInstructionRule *operand_convert_rules_11_2[] __asm__("ccm_link_operand_convert_rules_11");
-extern SdsInstructionRule *operand_convert_rules_12_2[] __asm__("ccm_link_operand_convert_rules_12");
-extern SdsInstructionRule *operand_convert_rules_13_2[] __asm__("ccm_link_operand_convert_rules_13");
-extern SdsInstructionRule *operand_convert_rules_14_2[] __asm__("ccm_link_operand_convert_rules_14");
-extern SdsInstructionRule *operand_convert_rules_15_2[] __asm__("ccm_link_operand_convert_rules_15");
-extern SdsInstructionRule *operand_convert_rules_16[] __asm__("ccm_link_operand_convert_rules");
-extern SdsInstructionRule *operand_convert_rules_2_2[] __asm__("ccm_link_operand_convert_rules_2");
-extern SdsInstructionRule *operand_convert_rules_3_2[] __asm__("ccm_link_operand_convert_rules_3");
-extern SdsInstructionRule *operand_convert_rules_4_2[] __asm__("ccm_link_operand_convert_rules_4");
-extern SdsInstructionRule *operand_convert_rules_5_2[] __asm__("ccm_link_operand_convert_rules_5");
-extern SdsInstructionRule *operand_convert_rules_6_2[] __asm__("ccm_link_operand_convert_rules_6");
-extern SdsInstructionRule *operand_convert_rules_7_2[] __asm__("ccm_link_operand_convert_rules_7");
-extern SdsInstructionRule *operand_convert_rules_8_2[] __asm__("ccm_link_operand_convert_rules_8");
-extern SdsInstructionRule *operand_convert_rules_9_2[] __asm__("ccm_link_operand_convert_rules_9");
-extern SdsInstructionRule *operand_delegate_rules_10_2[] __asm__("ccm_link_operand_delegate_rules_10");
-extern SdsInstructionRule *operand_delegate_rules_11_2[] __asm__("ccm_link_operand_delegate_rules_11");
-extern SdsInstructionRule *operand_delegate_rules_12[] __asm__("ccm_link_operand_delegate_rules");
-extern SdsInstructionRule *operand_delegate_rules_2_2[] __asm__("ccm_link_operand_delegate_rules_2");
-extern SdsInstructionRule *operand_delegate_rules_3_2[] __asm__("ccm_link_operand_delegate_rules_3");
-extern SdsInstructionRule *operand_delegate_rules_4_2[] __asm__("ccm_link_operand_delegate_rules_4");
-extern SdsInstructionRule *operand_delegate_rules_5_2[] __asm__("ccm_link_operand_delegate_rules_5");
-extern SdsInstructionRule *operand_delegate_rules_6_2[] __asm__("ccm_link_operand_delegate_rules_6");
-extern SdsInstructionRule *operand_delegate_rules_7_2[] __asm__("ccm_link_operand_delegate_rules_7");
-extern SdsInstructionRule *operand_delegate_rules_8_2[] __asm__("ccm_link_operand_delegate_rules_8");
-extern SdsInstructionRule *operand_delegate_rules_9_2[] __asm__("ccm_link_operand_delegate_rules_9");
-extern SdsInstructionRule *operand_divide_rules_2[] __asm__("ccm_link_operand_divide_rules");
-extern SdsInstructionRule *operand_indirection_or_delegate_rules_2[] __asm__("ccm_link_operand_indirection_or_delegate_rules");
-extern SdsInstructionRule *operand_indirection_rules_2_2[] __asm__("ccm_link_operand_indirection_rules_2");
-extern SdsInstructionRule *operand_indirection_rules_3_2[] __asm__("ccm_link_operand_indirection_rules_3");
-extern SdsInstructionRule *operand_indirection_rules_4_2[] __asm__("ccm_link_operand_indirection_rules_4");
-extern SdsInstructionRule *operand_indirection_rules_5_2[] __asm__("ccm_link_operand_indirection_rules_5");
-extern SdsInstructionRule *operand_indirection_rules_6[] __asm__("ccm_link_operand_indirection_rules");
-extern SdsInstructionRule *operand_multiply_rules_2[] __asm__("ccm_link_operand_multiply_rules");
-extern SdsInstructionRule *operand_no_value_rules_2_2[] __asm__("ccm_link_operand_no_value_rules_2");
-extern SdsInstructionRule *operand_no_value_rules_3_2[] __asm__("ccm_link_operand_no_value_rules_3");
-extern SdsInstructionRule *operand_no_value_rules_4[] __asm__("ccm_link_operand_no_value_rules");
-extern SdsInstructionRule *operand_register_rules_2[] __asm__("ccm_link_operand_register_rules");
-extern SdsInstructionRule *operand_subtract_rules_2[] __asm__("ccm_link_operand_subtract_rules");
-extern SdsInstructionRule *operand_symbol_or_constant_rules_2[] __asm__("ccm_link_operand_symbol_or_constant_rules");
-extern SdsInstructionRule *operand_symbol_or_pc_relative_symbol_rules_2[] __asm__("ccm_link_operand_symbol_or_pc_relative_symbol_rules");
-extern const char single_float_immediate_template[] __asm__("ccm_link_single_float_word_template");
-extern const char ref_right_operand_size_template_3[] __asm__("ccm_link_right_operand_size_template_3");
-extern const char ref_right_operand_size_template_4[] __asm__("ccm_link_right_operand_size_template_4");
-extern const char ref_right_operand_size_template_5[] __asm__("ccm_link_right_operand_size_template_5");
-extern const char ref_right_operand_size_template_6[] __asm__("ccm_link_right_operand_size_template_6");
-extern const char ref_right_operand_size_template_7[] __asm__("ccm_link_right_operand_size_template_7");
-extern const char operand_template_15[] __asm__("ccm_link_text_bftst_lol");
-extern const char operand_template_16[] __asm__("ccm_link_text_extb_ll");
-extern const char operand_template_17[] __asm__("ccm_link_text_move_bla7");
-extern const char operand_template_18[] __asm__("ccm_link_text_move_lla7_0");
-extern const char operand_template_19[] __asm__("ccm_link_extended_floating_condition_value_form_extension_slot");
-extern const char wide_float_immediate_template[] __asm__("ccm_link_wide_float_word_pair_template");
-extern const char operand_template_20[] __asm__("ccm_link_text_move_ll2_a7_move_l");
-extern const char operand_template_21[] __asm__("ccm_link_left_operand_suffix_template");
-extern const char operand_template_22[] __asm__("ccm_link_text_move_llx4_a7_move_0");
-extern const char operand_template_23[] __asm__("ccm_link_text_sub_lma7_move_blx");
-extern const char operand_template_24[] __asm__("ccm_link_text_sub_lma7_move_blx_0");
-extern const char operand_template_25[] __asm__("ccm_link_text_sub_l4_a7_move_blx");
-extern const char operand_template_26[] __asm__("ccm_link_text_sub_l4_a7_move_blx_0");
-extern const char operand_template_27[] __asm__("ccm_link_text_sub_llm1_m1_a7_mov");
-extern const char operand_template_28[] __asm__("ccm_link_text_sub_llm1_m1_a7_mov_0");
-extern const char operand_template_29[] __asm__("ccm_link_text_sub_lma7_move_wlx");
-extern const char operand_template_3[] __asm__("ccm_link_text_l1_l2");
-extern const char operand_template_30[] __asm__("ccm_link_text_sub_lma7_move_wlx_0");
-extern const char operand_template_31[] __asm__("ccm_link_text_move_llx4_a7_move_1");
-extern const char operand_template_32[] __asm__("ccm_link_text_sub_lma7_move_wlx_1");
-extern const char operand_template_33[] __asm__("ccm_link_text_move_llx8_a7_move");
-extern const char operand_template_34[] __asm__("ccm_link_text_sub_llm1_m1_a7_mov_1");
-extern const char operand_template_35[] __asm__("ccm_link_text_sub_llm1_m1_a7_mov_2");
-extern const char operand_template_36[] __asm__("ccm_link_text_sub_lla7_move_la7");
-extern const char operand_template_37[] __asm__("ccm_link_text_sub_lla7_move_la7_0");
-extern const char operand_template_38[] __asm__("ccm_link_text_lol");
-extern const char operand_template_39[] __asm__("ccm_link_text_lol_0");
-extern const char ref_grouped_address_indirect_template[] __asm__("ccm_link_grouped_address_indirect_template");
-extern const char ref_immediate_left_operand_alternate_template[] __asm__("ccm_link_immediate_left_operand_alternate_template");
-extern const char operand_template_6[] __asm__("ccm_link_a0_8");
-extern const char operand_template_7[] __asm__("ccm_link_a0_9");
-extern const char ref_right_operand_size_template_1[] __asm__("ccm_link_right_operand_size_template_1");
-extern const char ref_right_operand_size_template_2[] __asm__("ccm_link_right_operand_size_template_2");
-extern const char r_l_template[] __asm__("ccm_link_text_r_l_2");
-extern const char r_l_template_2[] __asm__("ccm_link_text_r_l_10");
-extern const char r_l_template_3[] __asm__("ccm_link_text_r_l_14");
-extern const char r_l_template_4[] __asm__("ccm_link_text_r_l_20");
-extern SdsInstructionRule *register_operand_supplementary_table_2[] __asm__("ccm_link_register_operand_supplementary_table");
-extern SdsInstructionRule rule_add_assign_supplementary_forms __asm__("ccm_link_add_assign_supplementary_forms");
-extern SdsInstructionRule rule_add_assign_supplementary_forms_2 __asm__("ccm_link_add_assign_supplementary_forms_2");
-extern SdsInstructionRule rule_add_supplementary_forms __asm__("ccm_link_add_supplementary_forms");
-extern SdsInstructionRule rule_add_supplementary_forms_3 __asm__("ccm_link_add_supplementary_forms_3");
-extern SdsInstructionRule rule_add_supplementary_forms_4 __asm__("ccm_link_add_supplementary_forms_4");
-extern SdsInstructionRule rule_add_supplementary_forms_5 __asm__("ccm_link_add_supplementary_forms_5");
-extern SdsInstructionRule rule_add_supplementary_forms_6 __asm__("ccm_link_add_supplementary_forms_6");
-extern SdsInstructionRule rule_add_supplementary_forms_7 __asm__("ccm_link_add_supplementary_forms_7");
-extern SdsInstructionRule rule_add_supplementary_forms_8 __asm__("ccm_link_add_supplementary_forms_8");
-extern SdsInstructionRule rule_assign_or_convert_supplementary_forms_choice_3 __asm__("ccm_link_assign_or_convert_supplementary_forms_choice_3");
-extern SdsInstructionRule rule_assign_supplementary_forms_4_choice_1 __asm__("ccm_link_assign_supplementary_forms_4");
-extern SdsInstructionRule rule_assign_supplementary_forms_4_choice_2 __asm__("ccm_link_assign_supplementary_forms_4_choice_2");
-extern SdsInstructionRule rule_assign_supplementary_forms_5_choice_1 __asm__("ccm_link_assign_supplementary_forms_5");
-extern SdsInstructionRule rule_assign_supplementary_forms_5_choice_2 __asm__("ccm_link_assign_supplementary_forms_5_choice_2");
-extern SdsInstructionRule rule_assign_supplementary_forms_6_choice_1 __asm__("ccm_link_assign_supplementary_forms_6");
-extern SdsInstructionRule rule_assign_supplementary_forms_6_choice_2 __asm__("ccm_link_assign_supplementary_forms_6_choice_2");
-extern SdsInstructionRule rule_assign_supplementary_forms_7_choice_1 __asm__("ccm_link_assign_supplementary_forms_7");
-extern SdsInstructionRule rule_assign_supplementary_forms_7_choice_2 __asm__("ccm_link_assign_supplementary_forms_7_choice_2");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_1 __asm__("ccm_link_bit_field_test_forms");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_10 __asm__("ccm_link_bit_field_test_forms_choice_10");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_11 __asm__("ccm_link_bit_field_test_forms_choice_11");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_12 __asm__("ccm_link_bit_field_test_forms_choice_12");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_2 __asm__("ccm_link_bit_field_test_forms_choice_2");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_3 __asm__("ccm_link_bit_field_test_forms_choice_3");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_4 __asm__("ccm_link_bit_field_test_forms_choice_4");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_5 __asm__("ccm_link_bit_field_test_forms_choice_5");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_6 __asm__("ccm_link_bit_field_test_forms_choice_6");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_7 __asm__("ccm_link_bit_field_test_forms_choice_7");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_8 __asm__("ccm_link_bit_field_test_forms_choice_8");
-extern SdsInstructionRule rule_bit_field_test_forms_choice_9 __asm__("ccm_link_bit_field_test_forms_choice_9");
-extern SdsInstructionRule rule_byte_multiplication_result_forms_choice_1 __asm__("ccm_link_byte_multiplication_result_forms");
-extern SdsInstructionRule rule_byte_multiplication_result_forms_choice_2 __asm__("ccm_link_byte_multiplication_result_forms_choice_2");
-extern SdsInstructionRule rule_call_no_arguments_supplementary_forms __asm__("ccm_link_call_no_arguments_supplementary_forms");
-extern SdsInstructionRule rule_call_with_result_address_forms __asm__("ccm_link_call_with_result_address_forms");
-extern SdsInstructionRule rule_call_with_result_address_supplementary_forms __asm__("ccm_link_call_with_result_address_supplementary_forms");
-extern SdsInstructionRule rule_call_without_arguments_forms __asm__("ccm_link_call_without_arguments_forms");
-extern SdsInstructionRule rule_constant_supplementary_forms __asm__("ccm_link_constant_supplementary_forms");
-extern SdsInstructionRule rule_constant_supplementary_forms_2 __asm__("ccm_link_constant_supplementary_forms_2");
-extern SdsInstructionRule rule_constant_supplementary_forms_3 __asm__("ccm_link_constant_supplementary_forms_3");
-extern SdsInstructionRule rule_constant_supplementary_forms_4 __asm__("ccm_link_constant_supplementary_forms_4");
-extern SdsInstructionRule rule_constant_supplementary_forms_5 __asm__("ccm_link_constant_supplementary_forms_5");
-extern SdsInstructionRule rule_constant_supplementary_forms_6_choice_2 __asm__("ccm_link_constant_supplementary_forms_6_choice_2");
-extern SdsInstructionRule rule_constant_supplementary_forms_7_choice_1 __asm__("ccm_link_constant_supplementary_forms_7");
-extern SdsInstructionRule rule_convert_supplementary_forms __asm__("ccm_link_convert_supplementary_forms");
-extern SdsInstructionRule rule_convert_supplementary_forms_2 __asm__("ccm_link_convert_supplementary_forms_2");
-extern SdsInstructionRule rule_convert_supplementary_forms_3 __asm__("ccm_link_convert_supplementary_forms_3");
-extern SdsInstructionRule rule_convert_supplementary_forms_5 __asm__("ccm_link_convert_supplementary_forms_5");
-extern SdsInstructionRule rule_convert_supplementary_forms_6 __asm__("ccm_link_convert_supplementary_forms_6");
-extern SdsInstructionRule rule_delegate_or_constant_supplementary_forms_choice_2 __asm__("ccm_link_delegate_or_constant_supplementary_forms_choice_2");
-extern SdsInstructionRule rule_delegate_or_constant_supplementary_forms_choice_3 __asm__("ccm_link_delegate_or_constant_supplementary_forms_choice_3");
-extern SdsInstructionRule rule_delegate_supplementary_forms __asm__("ccm_link_delegate_supplementary_forms");
-extern SdsInstructionRule rule_delegate_supplementary_forms_10_choice_1 __asm__("ccm_link_delegate_supplementary_forms_10");
-extern SdsInstructionRule rule_delegate_supplementary_forms_10_choice_2 __asm__("ccm_link_delegate_supplementary_forms_10_choice_2");
-extern SdsInstructionRule rule_delegate_supplementary_forms_2 __asm__("ccm_link_delegate_supplementary_forms_2");
-extern SdsInstructionRule rule_delegate_supplementary_forms_3 __asm__("ccm_link_delegate_supplementary_forms_3");
-extern SdsInstructionRule rule_delegate_supplementary_forms_6 __asm__("ccm_link_delegate_supplementary_forms_6");
-extern SdsInstructionRule rule_delegate_supplementary_forms_7_choice_7 __asm__("ccm_link_delegate_supplementary_forms_7_choice_7");
-extern SdsInstructionRule rule_delegate_supplementary_forms_8 __asm__("ccm_link_delegate_supplementary_forms_8");
-extern SdsInstructionRule rule_delegate_supplementary_forms_9 __asm__("ccm_link_delegate_supplementary_forms_9");
-extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_5 __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_forms_2_choice_5");
-extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_6 __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_forms_2_choice_6");
-extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_7 __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_forms_2_choice_7");
-extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_8 __asm__("ccm_link_delegate_word_or_long_integers_and_pointers_forms_2_choice_8");
-extern SdsInstructionRule rule_displacement_plus_base_with_suppressed_index_forms __asm__("ccm_link_displacement_plus_base_with_suppressed_index_forms");
-extern SdsInstructionRule rule_displacement_plus_suppressed_base_index_forms __asm__("ccm_link_displacement_plus_suppressed_base_index_forms");
-extern SdsInstructionRule rule_indirection_supplementary_forms_2_choice_3 __asm__("ccm_link_indirection_supplementary_forms_2_choice_3");
-extern SdsInstructionRule rule_indirection_supplementary_forms_choice_3 __asm__("ccm_link_indirection_supplementary_forms_choice_3");
-extern SdsInstructionRule rule_register_supplementary_forms_choice_17 __asm__("ccm_link_alternate_result_register_rule");
-extern SdsInstructionRule rule_register_supplementary_forms_choice_18 __asm__("ccm_link_register_supplementary_forms_choice_18");
-extern SdsInstructionRule rule_register_supplementary_forms_choice_19 __asm__("ccm_link_register_supplementary_forms_choice_19");
-extern SdsInstructionRule rule_register_supplementary_forms_choice_20 __asm__("ccm_link_register_supplementary_forms_choice_20");
-extern SdsInstructionRule rule_register_supplementary_forms_choice_21 __asm__("ccm_link_register_supplementary_forms_choice_21");
-extern SdsInstructionRule rule_register_supplementary_forms_choice_22 __asm__("ccm_link_register_supplementary_forms_choice_22");
-extern SdsInstructionRule rule_register_supplementary_forms_choice_23 __asm__("ccm_link_register_supplementary_forms_choice_23");
-extern SdsInstructionRule rule_register_supplementary_forms_choice_24 __asm__("ccm_link_register_supplementary_forms_choice_24");
-extern SdsInstructionRule rule_shift_left_assign_forms_choice_1 __asm__("ccm_link_shift_left_assign_forms");
-extern SdsInstructionRule rule_shift_left_assign_forms_choice_10 __asm__("ccm_link_shift_left_assign_forms_choice_10");
-extern SdsInstructionRule rule_shift_left_assign_forms_choice_2 __asm__("ccm_link_shift_left_assign_forms_choice_2");
-extern SdsInstructionRule rule_shift_left_assign_forms_choice_3 __asm__("ccm_link_shift_left_assign_forms_choice_3");
-extern SdsInstructionRule rule_shift_left_assign_forms_choice_4 __asm__("ccm_link_shift_left_assign_forms_choice_4");
-extern SdsInstructionRule rule_shift_left_assign_forms_choice_5 __asm__("ccm_link_shift_left_assign_forms_choice_5");
-extern SdsInstructionRule rule_shift_left_assign_forms_choice_6 __asm__("ccm_link_shift_left_assign_forms_choice_6");
-extern SdsInstructionRule rule_shift_left_assign_forms_choice_7 __asm__("ccm_link_shift_left_assign_forms_choice_7");
-extern SdsInstructionRule rule_shift_left_assign_forms_choice_8 __asm__("ccm_link_shift_left_assign_forms_choice_8");
-extern SdsInstructionRule rule_shift_left_assign_forms_choice_9 __asm__("ccm_link_shift_left_assign_forms_choice_9");
-extern SdsInstructionRule rule_shift_left_supplementary_forms __asm__("ccm_link_shift_left_supplementary_forms");
-extern SdsInstructionRule rule_shift_left_supplementary_forms_2 __asm__("ccm_link_shift_left_supplementary_forms_2");
-extern SdsInstructionRule rule_shift_left_supplementary_forms_3 __asm__("ccm_link_shift_left_supplementary_forms_3");
-extern SdsInstructionRule rule_shift_left_supplementary_forms_4 __asm__("ccm_link_shift_left_supplementary_forms_4");
-extern SdsInstructionRule rule_shift_left_supplementary_forms_5 __asm__("ccm_link_shift_left_supplementary_forms_5");
-extern SdsInstructionRule rule_shift_left_supplementary_forms_6 __asm__("ccm_link_shift_left_supplementary_forms_6");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_1 __asm__("ccm_link_shift_right_assign_forms");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_10 __asm__("ccm_link_shift_right_assign_forms_choice_10");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_11 __asm__("ccm_link_shift_right_assign_forms_choice_11");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_12 __asm__("ccm_link_shift_right_assign_forms_choice_12");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_13 __asm__("ccm_link_shift_right_assign_forms_choice_13");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_2 __asm__("ccm_link_shift_right_assign_forms_choice_2");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_3 __asm__("ccm_link_shift_right_assign_forms_choice_3");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_4 __asm__("ccm_link_shift_right_assign_forms_choice_4");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_5 __asm__("ccm_link_shift_right_assign_forms_choice_5");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_6 __asm__("ccm_link_shift_right_assign_forms_choice_6");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_7 __asm__("ccm_link_shift_right_assign_forms_choice_7");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_8 __asm__("ccm_link_shift_right_assign_forms_choice_8");
-extern SdsInstructionRule rule_shift_right_assign_forms_choice_9 __asm__("ccm_link_shift_right_assign_forms_choice_9");
-extern SdsInstructionRule rule_shift_right_assign_supplementary_forms __asm__("ccm_link_shift_right_assign_supplementary_forms");
-extern SdsInstructionRule rule_word_multiplication_result_forms_choice_1 __asm__("ccm_link_word_multiplication_result_forms");
-extern SdsInstructionRule rule_word_multiplication_result_forms_choice_2 __asm__("ccm_link_word_multiplication_result_forms_choice_2");
-extern SdsInstructionRule *shift_left_operand_supplementary_table_2[] __asm__("ccm_link_shift_left_operand_supplementary_table");
-extern const char x_l_y_template[] __asm__("ccm_link_text_x_l_y");
-extern const char x_n_addd_y_j3_template[] __asm__("ccm_link_text_x_n_addd_y_j3");
-extern const char x_n_adds_y_j3_template[] __asm__("ccm_link_text_x_n_adds_y_j3");
-extern const char x_n_divd_y_j3_template[] __asm__("ccm_link_text_x_n_divd_y_j3");
-extern const char x_n_divs_y_j3_template[] __asm__("ccm_link_text_x_n_divs_y_j3");
-extern const char x_n_dtos_y_j2_template[] __asm__("ccm_link_text_x_n_dtos_y_j2");
-extern const char x_n_dtoul_y_j1_template[] __asm__("ccm_link_text_x_n_dtoul_y_j1");
-extern const char x_n_muld_y_j3_template[] __asm__("ccm_link_text_x_n_muld_y_j3");
-extern const char x_n_muls_y_j3_template[] __asm__("ccm_link_text_x_n_muls_y_j3");
-extern const char x_n_stod_y_j2_template[] __asm__("ccm_link_text_x_n_stod_y_j2");
-extern const char x_n_subd_y_j3_template[] __asm__("ccm_link_text_x_n_subd_y_j3");
-extern const char x_n_subs_y_j3_template[] __asm__("ccm_link_text_x_n_subs_y_j3");
-extern const char x_z_n_sltod_y_j1_template[] __asm__("ccm_link_text_x_z_n_sltod_y_j1");
-extern const char x_z_n_sltos_y_j1_template[] __asm__("ccm_link_text_x_z_n_sltos_y_j1");
-extern const char x_z_n_ultod_y_j1_template[] __asm__("ccm_link_text_x_z_n_ultod_y_j1");
-extern const char x_z_n_ultos_y_j1_template[] __asm__("ccm_link_text_x_z_n_ultos_y_j1");
+extern const char operand_2_r_l_template[];
+extern const char operand_2_r_l_template_2[];
+extern const char operand_4_r_l_template[];
+extern const char operand_4_r_l_template_2[];
+extern const char operand_8_r_l_template[];
+extern const char operand_8_r_l_template_2[];
+extern SdsInstructionRule *add_assign_operand_supplementary_table_2_2[];
+extern SdsInstructionRule *add_assign_operand_supplementary_table_3[];
+extern SdsInstructionRule *add_operand_supplementary_table_10[];
+extern SdsInstructionRule *add_operand_supplementary_table_2_2[];
+extern SdsInstructionRule *add_operand_supplementary_table_3_2[];
+extern SdsInstructionRule *add_operand_supplementary_table_4_2[];
+extern SdsInstructionRule *add_operand_supplementary_table_5_2[];
+extern SdsInstructionRule *add_operand_supplementary_table_6_2[];
+extern SdsInstructionRule *add_operand_supplementary_table_7_2[];
+extern const char and_l_0xff_d0_x_z_n_ultod_y_j_template[];
+extern const char and_l_0xff_d0_x_z_n_ultos_y_j_template[];
+extern const char and_l_0xffff_d0_x_z_n_ultod_y_template[];
+extern const char and_l_0xffff_d0_x_z_n_ultos_y_template[];
+extern const char asr_b_r_l_template[];
+extern const char bfclr_l_o_l_template[];
+extern const char bfexts_r_l_template[];
+extern const char bfextu_r_l_template[];
+extern const char bfins_r_l_o_l_template[];
+extern const char clr_b_l_template[];
+extern SdsInstructionRule *constant_operand_supplementary_table_10[];
+extern SdsInstructionRule *constant_operand_supplementary_table_2_2[];
+extern SdsInstructionRule *constant_operand_supplementary_table_3_2[];
+extern SdsInstructionRule *constant_operand_supplementary_table_4_2[];
+extern SdsInstructionRule *constant_operand_supplementary_table_5_2[];
+extern SdsInstructionRule *constant_operand_supplementary_table_6_2[];
+extern SdsInstructionRule *constant_operand_supplementary_table_7_2[];
+extern SdsInstructionRule *constant_operand_supplementary_table_8_2[];
+extern SdsInstructionRule *constant_operand_supplementary_table_9_2[];
+extern SdsInstructionRule *convert_operand_supplementary_table_2_2[];
+extern SdsInstructionRule *convert_operand_supplementary_table_3_2[];
+extern SdsInstructionRule *convert_operand_supplementary_table_4_2[];
+extern SdsInstructionRule *convert_operand_supplementary_table_5_2[];
+extern SdsInstructionRule *convert_operand_supplementary_table_6_2[];
+extern SdsInstructionRule *convert_operand_supplementary_table_7[];
+extern SdsInstructionRule *delegate_operand_supplementary_table_2_2[];
+extern SdsInstructionRule *delegate_operand_supplementary_table_3_2[];
+extern SdsInstructionRule *delegate_operand_supplementary_table_4_2[];
+extern SdsInstructionRule *delegate_operand_supplementary_table_5_2[];
+extern SdsInstructionRule *delegate_operand_supplementary_table_6_2[];
+extern SdsInstructionRule *delegate_operand_supplementary_table_7_2[];
+extern const char divs_l_r_l_template[];
+extern const char divsl_l_r_1_l_move_l_1_l_template[];
+extern const char divu_l_r_l_template[];
+extern const char divul_l_r_1_l_move_l_1_l_template[];
+extern const char eori_l_0x80000000_l_template[];
+extern const char ext_l_d0_x_z_n_sltod_y_j1_template[];
+extern const char ext_l_d0_x_z_n_sltos_y_j1_template[];
+extern const char ext_w_d0_ext_l_d0_x_z_n_sltod_template[];
+extern const char ext_w_d0_ext_l_d0_x_z_n_sltos_template[];
+extern const char extb_l_d0_x_z_n_sltod_y_j1_template[];
+extern const char extb_l_d0_x_z_n_sltos_y_j1_template[];
+extern const char extb_l_l_ext_w_r_divs_w_r_l_s_template[];
+extern const char extb_l_l_ext_w_r_divs_w_r_l_template[];
+extern const char fadd_s_r_l_template[];
+extern const char fadd_x_r_l_template[];
+extern const char fdiv_s_r_l_template[];
+extern const char fdiv_x_r_l_template[];
+extern const char fmul_s_r_l_template[];
+extern const char fmul_x_r_l_template[];
+extern const char fneg_x_l_template[];
+extern const char fsub_s_r_l_template[];
+extern const char fsub_x_r_l_template[];
+extern const char ftst_d_l_template[];
+extern const char ftst_s_l_template[];
+extern const char ftst_x_l_template[];
+extern const char l_1_l_2_l_2_template[];
+extern const char l_1_l_2_l_4_template[];
+extern const char l_1_l_2_l_8_template[];
+extern const char l_1_l_2_w_2_template[];
+extern const char l_1_l_2_w_4_template[];
+extern const char l_1_l_2_w_8_template[];
+extern const char l_r_template[];
+extern const char l_r_template_2[];
+extern const char l_w_2_template[];
+extern const char l_w_4_template[];
+extern const char move_b_r_z_1_l_1_move_b_template[];
+extern const char move_b_r_z_1_l_1_move_b_template_2[];
+extern const char move_b_r_z_1_l_1_move_b_template_3[];
+extern const char move_l_l_1_1_g_move_b_r_z_template[];
+extern const char move_l_l_1_g_move_b_r_z_1_template[];
+extern const char move_l_l_2_4_1_1_g_move_template[];
+extern const char move_l_l_2_4_1_g_move_l_template[];
+extern const char move_l_l_2_a7_move_l_d0_a7_template[];
+extern const char move_l_l_4_1_1_g_move_l_template[];
+extern const char move_l_r_1_l_move_l_r_2_l_template[];
+extern const char move_l_r_g_1_g_lea_g_pc_1_template[];
+extern const char move_l_r_l_move_l_r_x4_l_x4_template[];
+extern const char move_l_r_l_template[];
+extern const char move_l_r_z_1_l_1_move_l_template[];
+extern const char move_l_r_z_1_l_1_move_l_template_2[];
+extern const char move_l_r_z_1_l_1_move_l_template_3[];
+extern const char move_l_r_z_1_l_1_move_w_template[];
+extern const char moveq_l_0_l_move_w_r_l_template[];
+extern const char mulu_l_r_l_template[];
+extern SdsInstructionRule *operand_add_assign_or_increment_in_place_rules_2[];
+extern SdsInstructionRule *operand_add_or_decrement_in_place_rules_2[];
+extern SdsInstructionRule *operand_add_rules_2[];
+extern SdsInstructionRule *operand_alternatives_rules_2[];
+extern SdsInstructionRule *operand_constant_rules_2_2[];
+extern SdsInstructionRule *operand_constant_rules_3_2[];
+extern SdsInstructionRule *operand_constant_rules_4[];
+extern SdsInstructionRule *operand_convert_rules_10_2[];
+extern SdsInstructionRule *operand_convert_rules_11_2[];
+extern SdsInstructionRule *operand_convert_rules_12_2[];
+extern SdsInstructionRule *operand_convert_rules_13_2[];
+extern SdsInstructionRule *operand_convert_rules_14_2[];
+extern SdsInstructionRule *operand_convert_rules_15_2[];
+extern SdsInstructionRule *operand_convert_rules_16[];
+extern SdsInstructionRule *operand_convert_rules_2_2[];
+extern SdsInstructionRule *operand_convert_rules_3_2[];
+extern SdsInstructionRule *operand_convert_rules_4_2[];
+extern SdsInstructionRule *operand_convert_rules_5_2[];
+extern SdsInstructionRule *operand_convert_rules_6_2[];
+extern SdsInstructionRule *operand_convert_rules_7_2[];
+extern SdsInstructionRule *operand_convert_rules_8_2[];
+extern SdsInstructionRule *operand_convert_rules_9_2[];
+extern SdsInstructionRule *operand_delegate_rules_10_2[];
+extern SdsInstructionRule *operand_delegate_rules_11_2[];
+extern SdsInstructionRule *operand_delegate_rules_12[];
+extern SdsInstructionRule *operand_delegate_rules_2_2[];
+extern SdsInstructionRule *operand_delegate_rules_3_2[];
+extern SdsInstructionRule *operand_delegate_rules_4_2[];
+extern SdsInstructionRule *operand_delegate_rules_5_2[];
+extern SdsInstructionRule *operand_delegate_rules_6_2[];
+extern SdsInstructionRule *operand_delegate_rules_7_2[];
+extern SdsInstructionRule *operand_delegate_rules_8_2[];
+extern SdsInstructionRule *operand_delegate_rules_9_2[];
+extern SdsInstructionRule *operand_divide_rules_2[];
+extern SdsInstructionRule *operand_indirection_or_delegate_rules_2[];
+extern SdsInstructionRule *operand_indirection_rules_2_2[];
+extern SdsInstructionRule *operand_indirection_rules_3_2[];
+extern SdsInstructionRule *compiler_operand_indirection_rules_4_2[];
+extern SdsInstructionRule *operand_indirection_rules_5_2[];
+extern SdsInstructionRule *operand_indirection_rules_6[];
+extern SdsInstructionRule *operand_multiply_rules_2[];
+extern SdsInstructionRule *operand_no_value_rules_2_2[];
+extern SdsInstructionRule *operand_no_value_rules_3_2[];
+extern SdsInstructionRule *operand_no_value_rules_4[];
+extern SdsInstructionRule *operand_register_rules_2[];
+extern SdsInstructionRule *operand_subtract_rules_2[];
+extern SdsInstructionRule *operand_symbol_or_constant_rules_2[];
+extern SdsInstructionRule *operand_symbol_or_pc_relative_symbol_rules_2[];
+extern const char single_float_immediate_template[];
+extern const char ref_right_operand_size_template_3[];
+extern const char ref_right_operand_size_template_4[];
+extern const char ref_right_operand_size_template_5[];
+extern const char ref_right_operand_size_template_6[];
+extern const char ref_right_operand_size_template_7[];
+extern const char operand_template_15[];
+extern const char operand_template_16[];
+extern const char operand_template_17[];
+extern const char operand_template_18[];
+extern const char operand_template_19[];
+extern const char wide_float_immediate_template[];
+extern const char operand_template_20[];
+extern const char operand_template_21[];
+extern const char operand_template_22[];
+extern const char operand_template_23[];
+extern const char operand_template_24[];
+extern const char operand_template_25[];
+extern const char operand_template_26[];
+extern const char operand_template_27[];
+extern const char operand_template_28[];
+extern const char operand_template_29[];
+extern const char operand_template_3[];
+extern const char operand_template_30[];
+extern const char operand_template_31[];
+extern const char operand_template_32[];
+extern const char operand_template_33[];
+extern const char operand_template_34[];
+extern const char operand_template_35[];
+extern const char operand_template_36[];
+extern const char operand_template_37[];
+extern const char operand_template_38[];
+extern const char operand_template_39[];
+extern const char ref_grouped_address_indirect_template[];
+extern const char ref_immediate_left_operand_alternate_template[];
+extern const char operand_template_6[];
+extern const char operand_template_7[];
+extern const char ref_right_operand_size_template_1[];
+extern const char ref_right_operand_size_template_2[];
+extern const char r_l_template[];
+extern const char r_l_template_2[];
+extern const char r_l_template_3[];
+extern const char r_l_template_4[];
+extern SdsInstructionRule *compiler_register_operand_supplementary_table_2[];
+extern SdsInstructionRule rule_add_assign_supplementary_forms;
+extern SdsInstructionRule rule_add_assign_supplementary_forms_2;
+extern SdsInstructionRule rule_add_supplementary_forms;
+extern SdsInstructionRule rule_add_supplementary_forms_3;
+extern SdsInstructionRule rule_add_supplementary_forms_4;
+extern SdsInstructionRule rule_add_supplementary_forms_5;
+extern SdsInstructionRule rule_add_supplementary_forms_6;
+extern SdsInstructionRule rule_add_supplementary_forms_7;
+extern SdsInstructionRule rule_add_supplementary_forms_8;
+extern SdsInstructionRule rule_assign_or_convert_supplementary_forms_choice_3;
+extern SdsInstructionRule rule_assign_supplementary_forms_4_choice_1;
+extern SdsInstructionRule rule_assign_supplementary_forms_4_choice_2;
+extern SdsInstructionRule rule_assign_supplementary_forms_5_choice_1;
+extern SdsInstructionRule rule_assign_supplementary_forms_5_choice_2;
+extern SdsInstructionRule rule_assign_supplementary_forms_6_choice_1;
+extern SdsInstructionRule rule_assign_supplementary_forms_6_choice_2;
+extern SdsInstructionRule rule_assign_supplementary_forms_7_choice_1;
+extern SdsInstructionRule rule_assign_supplementary_forms_7_choice_2;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_1;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_10;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_11;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_12;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_2;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_3;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_4;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_5;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_6;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_7;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_8;
+extern SdsInstructionRule rule_bit_field_test_forms_choice_9;
+extern SdsInstructionRule rule_byte_multiplication_result_forms_choice_1;
+extern SdsInstructionRule rule_byte_multiplication_result_forms_choice_2;
+extern SdsInstructionRule rule_call_no_arguments_supplementary_forms;
+extern SdsInstructionRule rule_call_with_result_address_forms;
+extern SdsInstructionRule rule_call_with_result_address_supplementary_forms;
+extern SdsInstructionRule rule_call_without_arguments_forms;
+extern SdsInstructionRule rule_constant_supplementary_forms;
+extern SdsInstructionRule rule_constant_supplementary_forms_2;
+extern SdsInstructionRule rule_constant_supplementary_forms_3;
+extern SdsInstructionRule rule_constant_supplementary_forms_4;
+extern SdsInstructionRule rule_constant_supplementary_forms_5;
+extern SdsInstructionRule rule_constant_supplementary_forms_6_choice_2;
+extern SdsInstructionRule rule_constant_supplementary_forms_7_choice_1;
+extern SdsInstructionRule rule_convert_supplementary_forms;
+extern SdsInstructionRule rule_convert_supplementary_forms_2;
+extern SdsInstructionRule rule_convert_supplementary_forms_3;
+extern SdsInstructionRule rule_convert_supplementary_forms_5;
+extern SdsInstructionRule rule_convert_supplementary_forms_6;
+extern SdsInstructionRule rule_delegate_or_constant_supplementary_forms_choice_2;
+extern SdsInstructionRule rule_delegate_or_constant_supplementary_forms_choice_3;
+extern SdsInstructionRule rule_delegate_supplementary_forms;
+extern SdsInstructionRule rule_delegate_supplementary_forms_10_choice_1;
+extern SdsInstructionRule rule_delegate_supplementary_forms_10_choice_2;
+extern SdsInstructionRule rule_delegate_supplementary_forms_2;
+extern SdsInstructionRule rule_delegate_supplementary_forms_3;
+extern SdsInstructionRule rule_delegate_supplementary_forms_6;
+extern SdsInstructionRule rule_delegate_supplementary_forms_7_choice_7;
+extern SdsInstructionRule rule_delegate_supplementary_forms_8;
+extern SdsInstructionRule rule_delegate_supplementary_forms_9;
+extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_5;
+extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_6;
+extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_7;
+extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms_2_choice_8;
+extern SdsInstructionRule rule_displacement_plus_base_with_suppressed_index_forms;
+extern SdsInstructionRule rule_displacement_plus_suppressed_base_index_forms;
+extern SdsInstructionRule rule_indirection_supplementary_forms_2_choice_3;
+extern SdsInstructionRule rule_indirection_supplementary_forms_choice_3;
+extern SdsInstructionRule compiler_rule_register_supplementary_forms_choice_17;
+extern SdsInstructionRule rule_register_supplementary_forms_choice_18;
+extern SdsInstructionRule rule_register_supplementary_forms_choice_19;
+extern SdsInstructionRule rule_register_supplementary_forms_choice_20;
+extern SdsInstructionRule rule_register_supplementary_forms_choice_21;
+extern SdsInstructionRule rule_register_supplementary_forms_choice_22;
+extern SdsInstructionRule rule_register_supplementary_forms_choice_23;
+extern SdsInstructionRule rule_register_supplementary_forms_choice_24;
+extern SdsInstructionRule rule_shift_left_assign_forms_choice_1;
+extern SdsInstructionRule rule_shift_left_assign_forms_choice_10;
+extern SdsInstructionRule rule_shift_left_assign_forms_choice_2;
+extern SdsInstructionRule rule_shift_left_assign_forms_choice_3;
+extern SdsInstructionRule rule_shift_left_assign_forms_choice_4;
+extern SdsInstructionRule rule_shift_left_assign_forms_choice_5;
+extern SdsInstructionRule rule_shift_left_assign_forms_choice_6;
+extern SdsInstructionRule rule_shift_left_assign_forms_choice_7;
+extern SdsInstructionRule rule_shift_left_assign_forms_choice_8;
+extern SdsInstructionRule rule_shift_left_assign_forms_choice_9;
+extern SdsInstructionRule rule_shift_left_supplementary_forms;
+extern SdsInstructionRule rule_shift_left_supplementary_forms_2;
+extern SdsInstructionRule rule_shift_left_supplementary_forms_3;
+extern SdsInstructionRule rule_shift_left_supplementary_forms_4;
+extern SdsInstructionRule rule_shift_left_supplementary_forms_5;
+extern SdsInstructionRule rule_shift_left_supplementary_forms_6;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_1;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_10;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_11;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_12;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_13;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_2;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_3;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_4;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_5;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_6;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_7;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_8;
+extern SdsInstructionRule rule_shift_right_assign_forms_choice_9;
+extern SdsInstructionRule rule_shift_right_assign_supplementary_forms;
+extern SdsInstructionRule rule_word_multiplication_result_forms_choice_1;
+extern SdsInstructionRule rule_word_multiplication_result_forms_choice_2;
+extern SdsInstructionRule *shift_left_operand_supplementary_table_2[];
+extern const char x_l_y_template[];
+extern const char x_n_addd_y_j3_template[];
+extern const char x_n_adds_y_j3_template[];
+extern const char x_n_divd_y_j3_template[];
+extern const char x_n_divs_y_j3_template[];
+extern const char x_n_dtos_y_j2_template[];
+extern const char x_n_dtoul_y_j1_template[];
+extern const char x_n_muld_y_j3_template[];
+extern const char x_n_muls_y_j3_template[];
+extern const char x_n_stod_y_j2_template[];
+extern const char x_n_subd_y_j3_template[];
+extern const char x_n_subs_y_j3_template[];
+extern const char x_z_n_sltod_y_j1_template[];
+extern const char x_z_n_sltos_y_j1_template[];
+extern const char x_z_n_ultod_y_j1_template[];
+extern const char x_z_n_ultos_y_j1_template[];
 
-extern const char operand_template_10[] __asm__("ccm_link_text_fs_clneg_bl");
-extern const char operand_template_11[] __asm__("ccm_link_text_fs_clneg_blext_wl");
-extern const char operand_template_12[] __asm__("ccm_link_text_fs_clneg_blext_wl_0");
-extern const char operand_template_13[] __asm__("ccm_link_text_fb_cgmoveq_l0_lbr");
-extern const char operand_template_14[] __asm__("ccm_link_text_fs_clneg_blextb_l");
-extern const char operand_template_4[] __asm__("ccm_link_text_sclneg_bl");
-extern const char operand_template_5[] __asm__("ccm_link_text_sclneg_blext_wl");
-extern const char operand_template_8[] __asm__("ccm_link_text_sclneg_blext_wle");
-extern const char operand_template_9[] __asm__("ccm_link_text_sclneg_blextb_ll");
-extern SdsInstructionRule rule_integer_byte_condition_value_form __asm__("ccm_link_integer_byte_condition_value_form");
-extern SdsInstructionRule rule_integer_word_condition_value_form __asm__("ccm_link_integer_word_condition_value_form");
-extern SdsInstructionRule rule_integer_long_condition_value_form __asm__("ccm_link_integer_long_condition_value_form");
-extern SdsInstructionRule rule_floating_byte_condition_value_form __asm__("ccm_link_floating_byte_condition_value_form");
-extern SdsInstructionRule rule_floating_word_condition_value_form __asm__("ccm_link_floating_word_condition_value_form");
-extern SdsInstructionRule rule_floating_long_condition_value_form __asm__("ccm_link_floating_long_condition_value_form");
+extern const char operand_template_10[];
+extern const char operand_template_11[];
+extern const char operand_template_12[];
+extern const char operand_template_13[];
+extern const char operand_template_14[];
+extern const char operand_template_4[];
+extern const char operand_template_5[];
+extern const char operand_template_8[];
+extern const char operand_template_9[];
+extern SdsInstructionRule rule_integer_byte_condition_value_form;
+extern SdsInstructionRule rule_integer_word_condition_value_form;
+extern SdsInstructionRule rule_integer_long_condition_value_form;
+extern SdsInstructionRule rule_floating_byte_condition_value_form;
+extern SdsInstructionRule rule_floating_word_condition_value_form;
+extern SdsInstructionRule rule_floating_long_condition_value_form;
 
-extern SdsInstructionRule *constant_operand_supplementary_table_11_2[] __asm__("ccm_link_constant_operand_supplementary_table_11");
-extern SdsInstructionRule *delegate_operand_supplementary_table_10_2[] __asm__("ccm_link_delegate_operand_supplementary_table_10");
-extern SdsInstructionRule *delegate_operand_supplementary_table_9_2[] __asm__("ccm_link_delegate_operand_supplementary_table_9");
-extern const char fmove_d_r_l_template[] __asm__("ccm_link_text_fmove_d_r_l");
-extern const char fmove_s_r_l_template[] __asm__("ccm_link_text_fmove_s_r_l");
-extern const char fmove_s_r_l_template_2[] __asm__("ccm_link_text_fmove_s_r_l_2");
-extern const char fmove_x_r_l_template[] __asm__("ccm_link_text_fmove_x_r_l");
-extern const char fmovecr_x_0x0f_l_template[] __asm__("ccm_link_text_fmovecr_x_0x0f_l");
-extern const char fmovecr_x_0x32_l_template[] __asm__("ccm_link_text_fmovecr_x_0x32_l");
-extern SdsInstructionRule *indirection_operand_supplementary_table_3_2[] __asm__("ccm_link_indirection_operand_supplementary_table_3");
-extern SdsInstructionRule *indirection_operand_supplementary_table_4_2[] __asm__("ccm_link_indirection_operand_supplementary_table_4");
-extern const char move_l_d0_a7_move_l_l_1_d0_f_template[] __asm__("ccm_link_text_move_l_d0_a7_move_l_l_1_d0_f");
-extern const char move_l_d0_a7_move_l_l_1_d0_f_template_2[] __asm__("ccm_link_text_move_l_d0_a7_move_l_l_1_d0_f_2");
-extern const char operand_template_40[] __asm__("ccm_link_text_fmove_sla7");
-extern const char operand_template_41[] __asm__("ccm_link_text_fmove_dla7");
-extern SdsInstructionRule rule_constant_supplementary_forms_8 __asm__("ccm_link_constant_supplementary_forms_8");
-extern SdsInstructionRule rule_delegate_supplementary_forms_17_choice_1 __asm__("ccm_link_delegate_supplementary_forms_17");
-extern SdsInstructionRule rule_delegate_supplementary_forms_17_choice_2 __asm__("ccm_link_delegate_supplementary_forms_17_choice_2");
+extern SdsInstructionRule *constant_operand_supplementary_table_11_2[];
+extern SdsInstructionRule *delegate_operand_supplementary_table_10_2[];
+extern SdsInstructionRule *delegate_operand_supplementary_table_9_2[];
+extern const char fmove_d_r_l_template[];
+extern const char fmove_s_r_l_template[];
+extern const char fmove_s_r_l_template_2[];
+extern const char fmove_x_r_l_template[];
+extern const char fmovecr_x_0x0f_l_template[];
+extern const char fmovecr_x_0x32_l_template[];
+extern SdsInstructionRule *indirection_operand_supplementary_table_3_2[];
+extern SdsInstructionRule *indirection_operand_supplementary_table_4_2[];
+extern const char move_l_d0_a7_move_l_l_1_d0_f_template[];
+extern const char move_l_d0_a7_move_l_l_1_d0_f_template_2[];
+extern const char operand_template_40[];
+extern const char operand_template_41[];
+extern SdsInstructionRule rule_constant_supplementary_forms_8;
+extern SdsInstructionRule rule_delegate_supplementary_forms_17_choice_1;
+extern SdsInstructionRule rule_delegate_supplementary_forms_17_choice_2;
 
 /* Typed names for targets used by the initializers. */
-extern const char ref_target_name_68000[] __asm__("ccm_link_target_name_68000");
-extern const char ref_target_name_cpu00[] __asm__("ccm_link_target_name_cpu00");
-extern const char ref_target_name_68010[] __asm__("ccm_link_target_name_68010");
-extern const char ref_target_name_68020[] __asm__("ccm_link_target_name_68020");
-extern const char ref_target_name_68030[] __asm__("ccm_link_target_name_68030");
-extern const char ref_target_name_68040[] __asm__("ccm_link_target_name_68040");
-extern const char ref_target_name_68060[] __asm__("ccm_link_target_name_68060");
-extern const char ref_target_name_mcf5102[] __asm__("ccm_link_target_name_mcf5102");
-extern const char ref_target_name_cpu32[] __asm__("ccm_link_target_name_cpu32");
-extern const char ref_target_name_cpu32p[] __asm__("ccm_link_target_name_cpu32p");
-extern const char ref_target_name_68ec030[] __asm__("ccm_link_target_name_68ec030");
-extern const char ref_target_name_68ec040[] __asm__("ccm_link_target_name_68ec040");
-extern const char ref_target_name_68lc040[] __asm__("ccm_link_target_name_68lc040");
-extern const char ref_target_name_68ec060[] __asm__("ccm_link_target_name_68ec060");
-extern const char ref_target_name_68lc060[] __asm__("ccm_link_target_name_68lc060");
-extern const char ref_target_name_68hc000[] __asm__("ccm_link_target_name_68hc000");
-extern const char ref_target_name_68ec000[] __asm__("ccm_link_target_name_68ec000");
-extern const char ref_target_name_68008[] __asm__("ccm_link_target_name_68008");
-extern const char ref_target_name_68302[] __asm__("ccm_link_target_name_68302");
-extern const char ref_target_name_68306[] __asm__("ccm_link_target_name_68306");
-extern const char ref_target_name_68307[] __asm__("ccm_link_target_name_68307");
-extern const char ref_target_name_68322[] __asm__("ccm_link_target_name_68322");
-extern const char ref_target_name_68328[] __asm__("ccm_link_target_name_68328");
-extern const char ref_target_name_68356[] __asm__("ccm_link_target_name_68356");
-extern const char ref_target_name_scc68070[] __asm__("ccm_link_target_name_scc68070");
-extern const char ref_target_name_tmp68301[] __asm__("ccm_link_target_name_tmp68301");
-extern const char ref_target_name_tmp68303[] __asm__("ccm_link_target_name_tmp68303");
-extern const char ref_target_name_tmp68305[] __asm__("ccm_link_target_name_tmp68305");
-extern const char ref_target_name_68012[] __asm__("ccm_link_target_name_68012");
-extern const char ref_target_name_68330[] __asm__("ccm_link_target_name_68330");
-extern const char ref_target_name_68331[] __asm__("ccm_link_target_name_68331");
-extern const char ref_target_name_68332[] __asm__("ccm_link_target_name_68332");
-extern const char ref_target_name_68333[] __asm__("ccm_link_target_name_68333");
-extern const char ref_target_name_68f333[] __asm__("ccm_link_target_name_68f333");
-extern const char ref_target_name_68334[] __asm__("ccm_link_target_name_68334");
-extern const char ref_target_name_68340[] __asm__("ccm_link_target_name_68340");
-extern const char ref_target_name_68341[] __asm__("ccm_link_target_name_68341");
-extern const char ref_target_name_68349[] __asm__("ccm_link_target_name_68349");
-extern const char ref_target_name_68360[] __asm__("ccm_link_target_name_68360");
-extern const char ref_target_name_quicc[] __asm__("ccm_link_target_name_quicc");
-extern const char ref_target_name_cpu32x[] __asm__("ccm_link_target_name_cpu32x");
-extern const char ref_target_name_68ec020[] __asm__("ccm_link_target_name_68ec020");
-extern const char ref_target_name_68851[] __asm__("ccm_link_target_name_68851");
-extern const char ref_target_name_68881[] __asm__("ccm_link_target_name_68881");
-extern const char ref_target_name_68882[] __asm__("ccm_link_target_name_68882");
-extern const unsigned short ref_m68000_profile_selectors[] __asm__("ccm_link_m68000_profile_selectors");
-extern const unsigned short ref_scc68070_profile_selectors[] __asm__("ccm_link_scc68070_profile_selectors");
-extern const unsigned short ref_m68010_profile_selectors[] __asm__("ccm_link_m68010_profile_selectors");
-extern const unsigned short ref_m68020_profile_selectors[] __asm__("ccm_link_m68020_profile_selectors");
-extern const unsigned short ref_m68030_profile_selectors[] __asm__("ccm_link_m68030_profile_selectors");
-extern const unsigned short ref_m68040_profile_selectors[] __asm__("ccm_link_m68040_profile_selectors");
-extern const unsigned short ref_m68060_profile_selectors[] __asm__("ccm_link_m68060_profile_selectors");
-extern const unsigned short ref_cpu32_profile_selectors[] __asm__("ccm_link_cpu32_profile_selectors");
-extern const unsigned short ref_m68330_profile_selectors[] __asm__("ccm_link_m68330_profile_selectors");
-extern const unsigned short ref_cpu32p_profile_selectors[] __asm__("ccm_link_cpu32p_profile_selectors");
-extern const unsigned short ref_m68349_profile_selectors[] __asm__("ccm_link_m68349_profile_selectors");
-extern const unsigned short ref_m68360_profile_selectors[] __asm__("ccm_link_m68360_profile_selectors");
-extern const unsigned short ref_m68ec030_profile_selectors[] __asm__("ccm_link_m68ec030_profile_selectors");
-extern const unsigned short ref_m68ec040_profile_selectors[] __asm__("ccm_link_m68ec040_profile_selectors");
-extern const unsigned short ref_m68lc040_profile_selectors[] __asm__("ccm_link_m68lc040_profile_selectors");
-extern const unsigned short ref_m68ec060_profile_selectors[] __asm__("ccm_link_m68ec060_profile_selectors");
-extern const unsigned short ref_m68lc060_profile_selectors[] __asm__("ccm_link_m68lc060_profile_selectors");
-extern const unsigned short ref_coldfire_base_profile_selectors[] __asm__("ccm_link_coldfire_base_profile_selectors");
-extern const unsigned short ref_coldfire_profile_02_selectors[] __asm__("ccm_link_coldfire_profile_02_selectors");
-extern const unsigned short ref_coldfire_profile_11_selectors[] __asm__("ccm_link_coldfire_profile_11_selectors");
-extern const unsigned short ref_coldfire_profile_12_selectors[] __asm__("ccm_link_coldfire_profile_12_selectors");
-extern const unsigned short ref_coldfire_profile_20_selectors[] __asm__("ccm_link_coldfire_profile_20_selectors");
-extern const unsigned short ref_mmu_option_selectors[] __asm__("ccm_link_mmu_option_selectors");
-extern const unsigned short ref_fpu_option_selectors[] __asm__("ccm_link_fpu_option_selectors");
-extern const char ref_text_linearu[] __asm__("ccm_link_text_linearu");
+extern const char ref_target_name_68000[];
+extern const char ref_target_name_cpu00[];
+extern const char ref_target_name_68010[];
+extern const char ref_target_name_68020[];
+extern const char ref_target_name_68030[];
+extern const char ref_target_name_68040[];
+extern const char ref_target_name_68060[];
+extern const char ref_target_name_mcf5102[];
+extern const char ref_target_name_cpu32[];
+extern const char ref_target_name_cpu32p[];
+extern const char ref_target_name_68ec030[];
+extern const char ref_target_name_68ec040[];
+extern const char ref_target_name_68lc040[];
+extern const char ref_target_name_68ec060[];
+extern const char ref_target_name_68lc060[];
+extern const char ref_target_name_68hc000[];
+extern const char ref_target_name_68ec000[];
+extern const char ref_target_name_68008[];
+extern const char ref_target_name_68302[];
+extern const char ref_target_name_68306[];
+extern const char ref_target_name_68307[];
+extern const char ref_target_name_68322[];
+extern const char ref_target_name_68328[];
+extern const char ref_target_name_68356[];
+extern const char ref_target_name_scc68070[];
+extern const char ref_target_name_tmp68301[];
+extern const char ref_target_name_tmp68303[];
+extern const char ref_target_name_tmp68305[];
+extern const char ref_target_name_68012[];
+extern const char ref_target_name_68330[];
+extern const char ref_target_name_68331[];
+extern const char ref_target_name_68332[];
+extern const char ref_target_name_68333[];
+extern const char ref_target_name_68f333[];
+extern const char ref_target_name_68334[];
+extern const char ref_target_name_68340[];
+extern const char ref_target_name_68341[];
+extern const char ref_target_name_68349[];
+extern const char ref_target_name_68360[];
+extern const char ref_target_name_quicc[];
+extern const char ref_target_name_cpu32x[];
+extern const char ref_target_name_68ec020[];
+extern const char ref_target_name_68851[];
+extern const char ref_target_name_68881[];
+extern const char ref_target_name_68882[];
+extern const unsigned short ref_m68000_profile_selectors[];
+extern const unsigned short ref_scc68070_profile_selectors[];
+extern const unsigned short ref_m68010_profile_selectors[];
+extern const unsigned short ref_m68020_profile_selectors[];
+extern const unsigned short ref_m68030_profile_selectors[];
+extern const unsigned short ref_m68040_profile_selectors[];
+extern const unsigned short ref_m68060_profile_selectors[];
+extern const unsigned short ref_cpu32_profile_selectors[];
+extern const unsigned short ref_m68330_profile_selectors[];
+extern const unsigned short ref_cpu32p_profile_selectors[];
+extern const unsigned short ref_m68349_profile_selectors[];
+extern const unsigned short ref_m68360_profile_selectors[];
+extern const unsigned short ref_m68ec030_profile_selectors[];
+extern const unsigned short ref_m68ec040_profile_selectors[];
+extern const unsigned short ref_m68lc040_profile_selectors[];
+extern const unsigned short ref_m68ec060_profile_selectors[];
+extern const unsigned short ref_m68lc060_profile_selectors[];
+extern const unsigned short ref_coldfire_base_profile_selectors[];
+extern const unsigned short ref_coldfire_profile_02_selectors[];
+extern const unsigned short ref_coldfire_profile_11_selectors[];
+extern const unsigned short ref_coldfire_profile_12_selectors[];
+extern const unsigned short ref_coldfire_profile_20_selectors[];
+extern const unsigned short ref_mmu_option_selectors[];
+extern const unsigned short ref_fpu_option_selectors[];
+extern const char ref_text_linearu[];
 unsigned int jump_table_cost(int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen);
 void switch_linear(int case_table, unsigned int *switch_action, unsigned int *range);
-extern const char ref_text_direct[] __asm__("ccm_link_text_direct");
+extern const char ref_text_direct[];
 int range_table_cost(unsigned int *table, int operand, unsigned int *second_sum, unsigned int *first_sum, int chosen);
-extern const char ref_text_linears[] __asm__("ccm_link_text_linears");
+extern const char ref_text_linears[];
 unsigned int run_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen);
-extern const char ref_text_binary[] __asm__("ccm_link_text_binary");
+extern const char ref_text_binary[];
 unsigned int *packed_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen);
-extern const char ref_text_sdirect[] __asm__("ccm_link_text_sdirect");
+extern const char ref_text_sdirect[];
 unsigned int offset_table_cost(unsigned int *table, int operand, unsigned int *second_sum, unsigned int *first_sum, int chosen);
 int switch_sdirect(unsigned int *case_table, unsigned int *switch_action, unsigned int *range);
-extern const char ref_text_d0[] __asm__("ccm_link_text_d0");
-extern const char ref_text_d1[] __asm__("ccm_link_text_d1");
-extern const char ref_text_d2[] __asm__("ccm_link_text_d2");
-extern const char ref_text_d3[] __asm__("ccm_link_text_d3");
-extern const char ref_text_d4[] __asm__("ccm_link_text_d4");
-extern const char ref_text_d5[] __asm__("ccm_link_text_d5");
-extern const char ref_text_d6[] __asm__("ccm_link_text_d6");
-extern const char ref_text_d7[] __asm__("ccm_link_text_d7");
-extern const char ref_text_a0[] __asm__("ccm_link_text_a0");
-extern const char ref_text_a1[] __asm__("ccm_link_text_a1");
-extern const char ref_text_a2[] __asm__("ccm_link_text_a2");
-extern const char ref_text_a3[] __asm__("ccm_link_text_a3");
-extern const char ref_text_a4[] __asm__("ccm_link_text_a4");
-extern const char ref_text_a5[] __asm__("ccm_link_text_a5");
-extern const char ref_text_a6_4[] __asm__("ccm_link_text_a6_4");
-extern const char ref_text_a7_6[] __asm__("ccm_link_text_a7_6");
-extern const char ref_text_fp0[] __asm__("ccm_link_text_fp0");
-extern const char ref_text_fp1[] __asm__("ccm_link_text_fp1");
-extern const char ref_text_fp2[] __asm__("ccm_link_text_fp2");
-extern const char ref_text_fp3[] __asm__("ccm_link_text_fp3");
-extern const char ref_text_fp4[] __asm__("ccm_link_text_fp4");
-extern const char ref_text_fp5[] __asm__("ccm_link_text_fp5");
-extern const char ref_text_fp6[] __asm__("ccm_link_text_fp6");
-extern const char ref_text_fp7[] __asm__("ccm_link_text_fp7");
-extern const char ref_text_disk[] __asm__("ccm_link_text_disk");
-extern const unsigned char ref_pool_disk_option[] __asm__("ccm_link_pool_disk_option");
-extern const char ref_text_max_memory[] __asm__("ccm_link_text_max_memory");
-extern const unsigned char ref_requested_virtual_memory_limit[] __asm__("ccm_link_requested_virtual_memory_limit");
-extern const char ref_text_scale_minimum[] __asm__("ccm_link_text_scale_minimum");
-extern const unsigned char ref_minimum_pool_scale[] __asm__("ccm_link_minimum_pool_scale");
-extern const unsigned char ref_data_memory_options[] __asm__("ccm_link_memory_options");
-extern const char empty_register_spelling_text[] __asm__("ccm_link_empty_register_spelling");
-extern const char ref_text_eq[] __asm__("ccm_link_text_eq");
-extern const char ref_text_ne[] __asm__("ccm_link_text_ne");
-extern const char ref_text_lt[] __asm__("ccm_link_text_lt");
-extern const char ref_text_ge[] __asm__("ccm_link_text_ge");
-extern const char ref_text_gt[] __asm__("ccm_link_text_gt");
-extern const char ref_text_le[] __asm__("ccm_link_text_le");
-extern const char ref_text_lo[] __asm__("ccm_link_text_lo");
-extern const char ref_text_hs[] __asm__("ccm_link_text_hs");
-extern const char ref_text_hi[] __asm__("ccm_link_text_hi");
-extern const char ref_text_ls[] __asm__("ccm_link_text_ls");
-extern const char ref_text_t_0[] __asm__("ccm_link_text_t_0");
-extern const char ref_float_condition_false_suffix[] __asm__("ccm_link_float_condition_false_suffix");
-extern const char ref_text_eq_0[] __asm__("ccm_link_text_eq_0");
-extern const char ref_text_ne_0[] __asm__("ccm_link_text_ne_0");
-extern const char ref_text_gt_0[] __asm__("ccm_link_text_gt_0");
-extern const char ref_text_ngt[] __asm__("ccm_link_text_ngt");
-extern const char ref_text_ge_0[] __asm__("ccm_link_text_ge_0");
-extern const char ref_text_nge[] __asm__("ccm_link_text_nge");
-extern const char ref_text_lt_0[] __asm__("ccm_link_text_lt_0");
-extern const char ref_text_nlt[] __asm__("ccm_link_text_nlt");
-extern const char ref_text_le_0[] __asm__("ccm_link_text_le_0");
-extern const char ref_text_nle[] __asm__("ccm_link_text_nle");
-extern const char register_placeholder_text_text[] __asm__("ccm_link_register_placeholder_0");
-extern const char register_placeholder_1_text[] __asm__("ccm_link_register_placeholder_1");
-extern const char register_placeholder_2_text[] __asm__("ccm_link_register_placeholder_2");
-extern const char register_placeholder_3_text[] __asm__("ccm_link_register_placeholder_3");
-extern const char register_placeholder_4_text[] __asm__("ccm_link_register_placeholder_4");
-extern const char register_placeholder_5_text[] __asm__("ccm_link_register_placeholder_5");
-extern const char register_placeholder_6_text[] __asm__("ccm_link_register_placeholder_6");
-extern const char register_placeholder_7_text[] __asm__("ccm_link_register_placeholder_7");
-extern const char register_placeholder_8_text[] __asm__("ccm_link_register_placeholder_8");
-extern const char register_placeholder_9_text[] __asm__("ccm_link_register_placeholder_9");
-extern const char register_placeholder_10_text[] __asm__("ccm_link_register_placeholder_10");
-extern const char register_placeholder_11_text[] __asm__("ccm_link_register_placeholder_11");
-extern const char register_placeholder_12_text[] __asm__("ccm_link_register_placeholder_12");
-extern const char register_placeholder_13_text[] __asm__("ccm_link_register_placeholder_13");
-extern const char register_placeholder_14_text[] __asm__("ccm_link_register_placeholder_14");
-extern const char register_placeholder_15_text[] __asm__("ccm_link_register_placeholder_15");
-extern const char register_placeholder_16_text[] __asm__("ccm_link_register_placeholder_16");
-extern const char register_placeholder_17_text[] __asm__("ccm_link_register_placeholder_17");
-extern const char register_placeholder_18_text[] __asm__("ccm_link_register_placeholder_18");
-extern const char register_placeholder_19_text[] __asm__("ccm_link_register_placeholder_19");
-extern const char register_placeholder_20_text[] __asm__("ccm_link_register_placeholder_20");
-extern const char register_placeholder_21_text[] __asm__("ccm_link_register_placeholder_21");
-extern const char register_placeholder_22_text[] __asm__("ccm_link_register_placeholder_22");
-extern const char register_placeholder_23_text[] __asm__("ccm_link_register_placeholder_23");
-extern const char empty_base_type_spelling_text[] __asm__("ccm_link_empty_base_type_spelling");
-extern const char ref_text_void_0[] __asm__("ccm_link_text_void_0");
-extern const char ref_text_char_0[] __asm__("ccm_link_text_char_0");
-extern const char ref_text_data_short[] __asm__("ccm_link_text_data_short");
-extern const char ref_text_int_0[] __asm__("ccm_link_text_int_0");
-extern const char ref_text_long_0[] __asm__("ccm_link_text_long_0");
-extern const char ref_text_data_float[] __asm__("ccm_link_text_data_float");
-extern const char ref_text_data_double[] __asm__("ccm_link_text_data_double");
-extern const char ref_text_long_double[] __asm__("ccm_link_text_long_double");
-extern const char ref_text_code[] __asm__("ccm_link_text_code");
-extern const char ref_text_string[] __asm__("ccm_link_text_string");
-extern const char ref_text_data_0[] __asm__("ccm_link_text_data_0");
-extern const char ref_text_ram[] __asm__("ccm_link_text_ram");
-extern const char ref_text_data_const[] __asm__("ccm_link_text_data_const_4");
-extern const char ref_text_init_1[] __asm__("ccm_link_text_init_1");
-extern const char ref_text_exit_0[] __asm__("ccm_link_text_exit_0");
-extern const char ref_text_tags[] __asm__("ccm_link_text_tags");
-extern const char ref_unspecified_kind_description[] __asm__("ccm_link_unspecified_kind_description");
-extern const char ref_void_kind_description[] __asm__("ccm_link_void_kind_description");
-extern const char ref_char_kind_description[] __asm__("ccm_link_char_kind_description");
-extern const char ref_short_kind_description[] __asm__("ccm_link_short_kind_description");
-extern const char ref_int_kind_description[] __asm__("ccm_link_int_kind_description");
-extern const char ref_long_kind_description[] __asm__("ccm_link_long_kind_description");
-extern const char ref_float_kind_description[] __asm__("ccm_link_float_kind_description");
-extern const char ref_double_kind_description[] __asm__("ccm_link_double_kind_description");
-extern const char ref_long_double_kind_description[] __asm__("ccm_link_long_double_kind_description");
-extern const char ref_enum_kind_description[] __asm__("ccm_link_enum_kind_description");
-extern const char ref_struct_kind_description[] __asm__("ccm_link_struct_kind_description");
-extern const char ref_bit_field_kind_description[] __asm__("ccm_link_bit_field_kind_description");
-extern const char ref_union_kind_description[] __asm__("ccm_link_union_kind_description");
-extern const char ref_alternate_char_kind_description[] __asm__("ccm_link_alternate_char_kind_description");
-extern const char ref_long_long_kind_description[] __asm__("ccm_link_long_long_kind_description");
-extern const char ref_wide_char_kind_description[] __asm__("ccm_link_wide_char_kind_description");
-extern const char ref_text_no_error[] __asm__("ccm_link_text_no_error");
-extern const char ref_text_operation_not_permitted[] __asm__("ccm_link_text_operation_not_permitted");
-extern const char ref_text_no_such_file_or_directory[] __asm__("ccm_link_text_no_such_file_or_directory");
-extern const char ref_text_no_such_process[] __asm__("ccm_link_text_no_such_process");
-extern const char ref_text_interrupted_function_call[] __asm__("ccm_link_text_interrupted_function_call");
-extern const char ref_text_input_output_error[] __asm__("ccm_link_text_input_output_error");
-extern const char ref_text_no_such_device_or_address[] __asm__("ccm_link_text_no_such_device_or_address");
-extern const char ref_text_arg_list_too_long[] __asm__("ccm_link_text_arg_list_too_long");
-extern const char ref_text_exec_format_error[] __asm__("ccm_link_text_exec_format_error");
-extern const char ref_text_bad_file_descriptor[] __asm__("ccm_link_text_bad_file_descriptor");
-extern const char ref_text_no_child_processes[] __asm__("ccm_link_text_no_child_processes");
-extern const char ref_text_resource_temporarily_unavailable[] __asm__("ccm_link_text_resource_temporarily_unavailable");
-extern const char ref_text_not_enough_space[] __asm__("ccm_link_text_not_enough_space");
-extern const char ref_text_permission_denied[] __asm__("ccm_link_text_permission_denied");
-extern const char ref_text_bad_address[] __asm__("ccm_link_text_bad_address");
-extern const char ref_text_unknown_error[] __asm__("ccm_link_text_unknown_error");
-extern const char ref_text_resource_device[] __asm__("ccm_link_text_resource_device");
-extern const char ref_text_file_exists[] __asm__("ccm_link_text_file_exists");
-extern const char ref_text_improper_link[] __asm__("ccm_link_text_improper_link");
-extern const char ref_text_no_such_device[] __asm__("ccm_link_text_no_such_device");
-extern const char ref_text_not_a_directory[] __asm__("ccm_link_text_not_a_directory");
-extern const char ref_text_is_a_directory[] __asm__("ccm_link_text_is_a_directory");
-extern const char ref_text_invalid_argument[] __asm__("ccm_link_text_invalid_argument");
-extern const char ref_text_too_many_open_files_in_system[] __asm__("ccm_link_text_too_many_open_files_in_system");
-extern const char ref_text_too_many_open_files[] __asm__("ccm_link_text_too_many_open_files");
-extern const char ref_text_inappropriate_i_o_control_operat[] __asm__("ccm_link_text_inappropriate_i_o_control_operat");
-extern const char ref_text_file_too_large[] __asm__("ccm_link_text_file_too_large");
-extern const char ref_text_no_space_left_on_device[] __asm__("ccm_link_text_no_space_left_on_device");
-extern const char ref_text_invalid_seek[] __asm__("ccm_link_text_invalid_seek");
-extern const char ref_text_read_only_file_system[] __asm__("ccm_link_text_read_only_file_system");
-extern const char ref_text_too_many_links[] __asm__("ccm_link_text_too_many_links");
-extern const char ref_text_broken_pipe[] __asm__("ccm_link_text_broken_pipe");
-extern const char ref_text_domain_error[] __asm__("ccm_link_text_domain_error");
-extern const char ref_text_result_too_large[] __asm__("ccm_link_text_result_too_large");
-extern const char ref_text_resource_deadlock_avoided[] __asm__("ccm_link_text_resource_deadlock_avoided");
-extern const char ref_text_filename_too_long[] __asm__("ccm_link_text_filename_too_long");
-extern const char ref_text_no_locks_available[] __asm__("ccm_link_text_no_locks_available");
-extern const char ref_text_function_not_implemented[] __asm__("ccm_link_text_function_not_implemented");
-extern const char ref_text_directory_not_empty[] __asm__("ccm_link_text_directory_not_empty");
-extern const char ref_text_illegal_byte_sequence[] __asm__("ccm_link_text_illegal_byte_sequence");
-intptr_t initialize_stdio(void) __asm__("ccm_link_init_stdio_3");
-void initialize_clock(void) __asm__("ccm_link_init_clock");
-int finish_stdio(void) __asm__("ccm_link_end_stdio_3");
-intptr_t finish_console(void) __asm__("ccm_link_terminate_console_3");
-extern const char ref_pragma_spelling_srcpath[] __asm__("ccm_link_pragma_spelling_srcpath");
+extern const char ref_text_d0[];
+extern const char ref_text_d1[];
+extern const char ref_text_d2[];
+extern const char ref_text_d3[];
+extern const char ref_text_d4[];
+extern const char ref_text_d5[];
+extern const char ref_text_d6[];
+extern const char ref_text_d7[];
+extern const char ref_text_a0[];
+extern const char ref_text_a1[];
+extern const char ref_text_a2[];
+extern const char ref_text_a3[];
+extern const char ref_text_a4[];
+extern const char ref_text_a5[];
+extern const char ref_text_a6_4[];
+extern const char ref_text_a7_6[];
+extern const char ref_text_fp0[];
+extern const char ref_text_fp1[];
+extern const char ref_text_fp2[];
+extern const char ref_text_fp3[];
+extern const char ref_text_fp4[];
+extern const char ref_text_fp5[];
+extern const char ref_text_fp6[];
+extern const char ref_text_fp7[];
+extern const char ref_text_disk[];
+extern const unsigned char ref_pool_disk_option[];
+extern const char ref_text_max_memory[];
+extern const unsigned char ref_requested_virtual_memory_limit[];
+extern const char ref_text_scale_minimum[];
+extern const unsigned char ref_minimum_pool_scale[];
+extern const unsigned char ref_data_memory_options[];
+extern const char empty_register_spelling_text[];
+extern const char ref_text_eq[];
+extern const char ref_text_ne[];
+extern const char ref_text_lt[];
+extern const char ref_text_ge[];
+extern const char ref_text_gt[];
+extern const char ref_text_le[];
+extern const char ref_text_lo[];
+extern const char ref_text_hs[];
+extern const char ref_text_hi[];
+extern const char ref_text_ls[];
+extern const char ref_text_t_0[];
+extern const char ref_float_condition_false_suffix[];
+extern const char ref_text_eq_0[];
+extern const char ref_text_ne_0[];
+extern const char ref_text_gt_0[];
+extern const char ref_text_ngt[];
+extern const char ref_text_ge_0[];
+extern const char ref_text_nge[];
+extern const char ref_text_lt_0[];
+extern const char ref_text_nlt[];
+extern const char ref_text_le_0[];
+extern const char ref_text_nle[];
+extern const char register_placeholder_text_text[];
+extern const char register_placeholder_1_text[];
+extern const char register_placeholder_2_text[];
+extern const char register_placeholder_3_text[];
+extern const char register_placeholder_4_text[];
+extern const char register_placeholder_5_text[];
+extern const char register_placeholder_6_text[];
+extern const char register_placeholder_7_text[];
+extern const char register_placeholder_8_text[];
+extern const char register_placeholder_9_text[];
+extern const char register_placeholder_10_text[];
+extern const char register_placeholder_11_text[];
+extern const char register_placeholder_12_text[];
+extern const char register_placeholder_13_text[];
+extern const char register_placeholder_14_text[];
+extern const char register_placeholder_15_text[];
+extern const char register_placeholder_16_text[];
+extern const char register_placeholder_17_text[];
+extern const char register_placeholder_18_text[];
+extern const char register_placeholder_19_text[];
+extern const char register_placeholder_20_text[];
+extern const char register_placeholder_21_text[];
+extern const char register_placeholder_22_text[];
+extern const char register_placeholder_23_text[];
+extern const char empty_base_type_spelling_text[];
+extern const char ref_text_void_0[];
+extern const char ref_text_char_0[];
+extern const char ref_text_data_short[];
+extern const char ref_text_int_0[];
+extern const char ref_text_long_0[];
+extern const char ref_text_data_float[];
+extern const char ref_text_data_double[];
+extern const char ref_text_long_double[];
+extern const char ref_text_code[];
+extern const char ref_text_string[];
+extern const char ref_text_data_0[];
+extern const char ref_text_ram[];
+extern const char ref_text_data_const[];
+extern const char ref_text_init_1[];
+extern const char ref_text_exit_0[];
+extern const char ref_text_tags[];
+extern const char ref_unspecified_kind_description[];
+extern const char ref_void_kind_description[];
+extern const char ref_char_kind_description[];
+extern const char ref_short_kind_description[];
+extern const char ref_int_kind_description[];
+extern const char ref_long_kind_description[];
+extern const char ref_float_kind_description[];
+extern const char ref_double_kind_description[];
+extern const char ref_long_double_kind_description[];
+extern const char ref_enum_kind_description[];
+extern const char ref_struct_kind_description[];
+extern const char ref_bit_field_kind_description[];
+extern const char ref_union_kind_description[];
+extern const char ref_alternate_char_kind_description[];
+extern const char ref_long_long_kind_description[];
+extern const char ref_wide_char_kind_description[];
+extern const char ref_text_no_error[];
+extern const char ref_text_operation_not_permitted[];
+extern const char ref_text_no_such_file_or_directory[];
+extern const char ref_text_no_such_process[];
+extern const char ref_text_interrupted_function_call[];
+extern const char ref_text_input_output_error[];
+extern const char ref_text_no_such_device_or_address[];
+extern const char ref_text_arg_list_too_long[];
+extern const char ref_text_exec_format_error[];
+extern const char ref_text_bad_file_descriptor[];
+extern const char ref_text_no_child_processes[];
+extern const char ref_text_resource_temporarily_unavailable[];
+extern const char ref_text_not_enough_space[];
+extern const char ref_text_permission_denied[];
+extern const char ref_text_bad_address[];
+extern const char ref_text_unknown_error[];
+extern const char ref_text_resource_device[];
+extern const char ref_text_file_exists[];
+extern const char ref_text_improper_link[];
+extern const char ref_text_no_such_device[];
+extern const char ref_text_not_a_directory[];
+extern const char ref_text_is_a_directory[];
+extern const char ref_text_invalid_argument[];
+extern const char ref_text_too_many_open_files_in_system[];
+extern const char ref_text_too_many_open_files[];
+extern const char ref_text_inappropriate_i_o_control_operat[];
+extern const char ref_text_file_too_large[];
+extern const char ref_text_no_space_left_on_device[];
+extern const char ref_text_invalid_seek[];
+extern const char ref_text_read_only_file_system[];
+extern const char ref_text_too_many_links[];
+extern const char ref_text_broken_pipe[];
+extern const char ref_text_domain_error[];
+extern const char ref_text_result_too_large[];
+extern const char ref_text_resource_deadlock_avoided[];
+extern const char ref_text_filename_too_long[];
+extern const char ref_text_no_locks_available[];
+extern const char ref_text_function_not_implemented[];
+extern const char ref_text_directory_not_empty[];
+extern const char ref_text_illegal_byte_sequence[];
+intptr_t initialize_stdio(void);
+void initialize_clock(void);
+int finish_stdio(void);
+intptr_t finish_console(void);
+extern const char ref_pragma_spelling_srcpath[];
 short ref_pragma_srcpath(void) __asm__("pragma_srcpath");
-extern const char ref_pragma_spelling_srcfile[] __asm__("ccm_link_pragma_spelling_srcfile");
+extern const char ref_pragma_spelling_srcfile[];
 short ref_pragma_srcfile(void) __asm__("pragma_srcfile");
-extern const char ref_pragma_spelling_srcdiff[] __asm__("ccm_link_pragma_spelling_srcdiff");
+extern const char ref_pragma_spelling_srcdiff[];
 short ref_pragma_srcdiff(void) __asm__("pragma_srcdiff");
-extern const char ref_pragma_spelling_interrupt[] __asm__("ccm_link_pragma_spelling_interrupt");
+extern const char ref_pragma_spelling_interrupt[];
 short ref_parse_pragma_interrupt(void) __asm__("parse_pragma_interrupt");
-extern const char ref_pragma_spelling_maxalign[] __asm__("ccm_link_pragma_spelling_maxalign");
+extern const char ref_pragma_spelling_maxalign[];
 short ref_pragma_maxalign(void) __asm__("pragma_maxalign");
-extern const char ref_pragma_spelling_noreturn[] __asm__("ccm_link_pragma_spelling_noreturn");
+extern const char ref_pragma_spelling_noreturn[];
 short ref_parse_pragma_noreturn(void) __asm__("parse_pragma_noreturn");
-extern const char ref_pragma_spelling_region[] __asm__("ccm_link_pragma_spelling_region");
+extern const char ref_pragma_spelling_region[];
 short ref_pragma_region_name(void) __asm__("pragma_region_name");
-extern const char ref_pragma_spelling_function[] __asm__("ccm_link_pragma_spelling_function");
+extern const char ref_pragma_spelling_function[];
 short ref_parse_pragma_function(void) __asm__("parse_pragma_function");
-extern const char ref_pragma_spelling_stack_cleanup[] __asm__("ccm_link_pragma_spelling_stack_cleanup");
+extern const char ref_pragma_spelling_stack_cleanup[];
 short ref_parse_pragma_stack_cleanup(void) __asm__("parse_pragma_stack_cleanup");
-extern const char ref_pragma_spelling_switch[] __asm__("ccm_link_pragma_spelling_switch");
+extern const char ref_pragma_spelling_switch[];
 short ref_parse_pragma_switch(void) __asm__("parse_pragma_switch");
-extern const char ref_pragma_spelling_asm_symbols[] __asm__("ccm_link_pragma_spelling_asm_symbols");
+extern const char ref_pragma_spelling_asm_symbols[];
 short ref_parse_pragma_asm_symbols(void) __asm__("parse_pragma_asm_symbols");
-extern const char ref_pragma_spelling_minalign[] __asm__("ccm_link_pragma_spelling_minalign");
+extern const char ref_pragma_spelling_minalign[];
 short ref_pragma_minalign(void) __asm__("pragma_minalign");
-extern const char ref_keyword_auto[] __asm__("ccm_link_keyword_spelling_auto");
-extern const char ref_keyword_break[] __asm__("ccm_link_keyword_spelling_break");
-extern const char ref_keyword_case[] __asm__("ccm_link_keyword_spelling_case");
-extern const char ref_keyword_char[] __asm__("ccm_link_keyword_spelling_char");
-extern const char ref_keyword_const[] __asm__("ccm_link_keyword_spelling_const");
-extern const char ref_keyword_continue[] __asm__("ccm_link_keyword_spelling_continue");
-extern const char ref_keyword_default[] __asm__("ccm_link_keyword_spelling_default");
-extern const char ref_keyword_do[] __asm__("ccm_link_keyword_spelling_do");
-extern const char ref_keyword_double[] __asm__("ccm_link_keyword_spelling_double");
-extern const char ref_keyword_else[] __asm__("ccm_link_keyword_spelling_else");
-extern const char ref_keyword_enum[] __asm__("ccm_link_keyword_spelling_enum");
-extern const char ref_keyword_extern[] __asm__("ccm_link_keyword_spelling_extern");
-extern const char ref_keyword_float[] __asm__("ccm_link_keyword_spelling_float");
-extern const char ref_keyword_for[] __asm__("ccm_link_keyword_spelling_for");
-extern const char ref_keyword_goto[] __asm__("ccm_link_keyword_spelling_goto");
-extern const char ref_keyword_if[] __asm__("ccm_link_keyword_spelling_if");
-extern const char ref_keyword_int[] __asm__("ccm_link_keyword_spelling_int");
-extern const char ref_keyword_long[] __asm__("ccm_link_keyword_spelling_long");
-extern const char ref_keyword_register[] __asm__("ccm_link_keyword_spelling_register");
-extern const char ref_keyword_return[] __asm__("ccm_link_keyword_spelling_return");
-extern const char ref_keyword_short[] __asm__("ccm_link_keyword_spelling_short");
-extern const char ref_keyword_signed[] __asm__("ccm_link_keyword_spelling_signed");
-extern const char ref_keyword_sizeof[] __asm__("ccm_link_keyword_spelling_sizeof");
-extern const char ref_keyword_static[] __asm__("ccm_link_keyword_spelling_static");
-extern const char ref_keyword_struct[] __asm__("ccm_link_keyword_spelling_struct");
-extern const char ref_keyword_switch[] __asm__("ccm_link_keyword_spelling_switch");
-extern const char ref_keyword_typedef[] __asm__("ccm_link_keyword_spelling_typedef");
-extern const char ref_keyword_union[] __asm__("ccm_link_keyword_spelling_union");
-extern const char ref_keyword_unsigned[] __asm__("ccm_link_keyword_spelling_unsigned");
-extern const char ref_keyword_void[] __asm__("ccm_link_keyword_spelling_void");
-extern const char ref_keyword_volatile[] __asm__("ccm_link_keyword_spelling_volatile");
-extern const char ref_keyword_while[] __asm__("ccm_link_keyword_spelling_while");
-extern const char ref_keyword_asm[] __asm__("ccm_link_keyword_spelling_asm");
-extern const char ref_keyword_catch[] __asm__("ccm_link_keyword_spelling_catch");
-extern const char ref_keyword_class[] __asm__("ccm_link_keyword_spelling_class");
-extern const char ref_keyword_delete[] __asm__("ccm_link_keyword_spelling_delete");
-extern const char ref_keyword_friend[] __asm__("ccm_link_keyword_spelling_friend");
-extern const char ref_keyword_inline[] __asm__("ccm_link_keyword_spelling_inline");
-extern const char ref_keyword_new[] __asm__("ccm_link_keyword_spelling_new");
-extern const char ref_keyword_operator[] __asm__("ccm_link_keyword_spelling_operator");
-extern const char ref_keyword_private[] __asm__("ccm_link_keyword_spelling_private");
-extern const char ref_keyword_protected[] __asm__("ccm_link_keyword_spelling_protected");
-extern const char ref_keyword_public[] __asm__("ccm_link_keyword_spelling_public");
-extern const char ref_keyword_template[] __asm__("ccm_link_keyword_spelling_template");
-extern const char ref_keyword_this[] __asm__("ccm_link_keyword_spelling_this");
-extern const char ref_keyword_throw[] __asm__("ccm_link_keyword_spelling_throw");
-extern const char ref_keyword_try[] __asm__("ccm_link_keyword_spelling_try");
-extern const char ref_keyword_virtual[] __asm__("ccm_link_keyword_spelling_virtual");
-extern const unsigned char language_linkage_spellings_data[] __asm__("ccm_link_cpp_linkage_spelling");
-extern const unsigned char c_linkage_spelling_data[] __asm__("ccm_link_c_linkage_spelling");
-extern const unsigned char faddr_text[] __asm__("ccm_link_text_faddr");
-extern const unsigned char memoff_text[] __asm__("ccm_link_text_memoff");
-extern const unsigned char vbpoff_text[] __asm__("ccm_link_text_vbpoff");
-extern const unsigned char ref_register_rule_d0_override[] __asm__("ccm_link_register_rule_d0_override");
-extern const unsigned char ref_count_scratch_rule[] __asm__("ccm_link_count_scratch_rule");
-extern const unsigned char ref_index_scratch_rule[] __asm__("ccm_link_index_scratch_rule");
-extern const unsigned char register_supplementary_forms_choice_10_data[] __asm__("ccm_link_register_supplementary_forms_choice_10");
-extern const unsigned char alternate_result_register_rule_data[] __asm__("ccm_link_alternate_result_register_rule");
-extern const unsigned char ref_data_register_integers_and_pointers_operand_rules_table[] __asm__("ccm_link_register_integers_and_pointers_operand_rules_table");
-extern const unsigned char integer_register_delegate_form_data[] __asm__("ccm_link_integer_register_delegate_form");
-extern const unsigned char ref_data_register_word_or_long_integers_and_pointers_operand_rules_table[] __asm__("ccm_link_register_word_or_long_integers_and_pointers_operand_rules_table");
-extern const unsigned char ref_data_register_operand_supplementary_table[] __asm__("ccm_link_register_operand_supplementary_table");
-extern const unsigned char empty_operand_template_storage_data[] __asm__("ccm_link_empty_operand_template_storage");
-extern const unsigned char empty_long_operand_form_data[] __asm__("ccm_link_empty_long_operand_form");
-extern const unsigned char empty_long_register_operand_form_data[] __asm__("ccm_link_empty_long_register_operand_form");
-extern const unsigned char empty_single_float_operand_form_data[] __asm__("ccm_link_empty_single_float_operand_form");
-extern const unsigned char empty_single_float_alternate_operand_form_data[] __asm__("ccm_link_empty_single_float_alternate_operand_form");
-extern const unsigned char empty_wide_float_operand_form_data[] __asm__("ccm_link_empty_wide_float_operand_form");
-extern const unsigned char empty_wide_float_alternate_operand_form_data[] __asm__("ccm_link_empty_wide_float_alternate_operand_form");
-extern const unsigned char byte_constant_operand_form_data[] __asm__("ccm_link_byte_constant_operand_form");
-extern const unsigned char word_constant_operand_form_data[] __asm__("ccm_link_word_constant_operand_form");
-extern const unsigned char long_constant_operand_form_data[] __asm__("ccm_link_long_constant_operand_form");
-extern const unsigned char ref_data_address_postincrement_forms[] __asm__("ccm_link_address_postincrement_forms");
-extern const unsigned char ref_data_address_predecrement_forms[] __asm__("ccm_link_address_predecrement_forms");
-extern const unsigned char ref_data_symbol_or_constant_words_and_pointers_forms[] __asm__("ccm_link_symbol_or_constant_words_and_pointers_forms");
-extern const unsigned char symbol_or_constant_words_and_pointers_forms_choice_3_data[] __asm__("ccm_link_symbol_or_constant_words_and_pointers_forms_choice_3");
-extern const unsigned char ref_data_indirection_supplementary_forms_2_storage[] __asm__("ccm_link_indirection_supplementary_forms_2_storage");
-extern const unsigned char wide_float_indirect_register_form_data[] __asm__("ccm_link_wide_float_indirect_register_form");
-extern const unsigned char indirection_all_matchable_forms_choice_11_data[] __asm__("ccm_link_indirection_all_matchable_forms_choice_11");
-extern const unsigned char ref_data_indirection_all_matchable_forms[] __asm__("ccm_link_indirection_all_matchable_forms");
-extern const unsigned char indirection_all_matchable_forms_choice_8_data[] __asm__("ccm_link_indirection_all_matchable_forms_choice_8");
-extern const unsigned char indirection_all_matchable_forms_choice_4_data[] __asm__("ccm_link_indirection_all_matchable_forms_choice_4");
-extern const unsigned char indirection_all_matchable_forms_choice_10_data[] __asm__("ccm_link_indirection_all_matchable_forms_choice_10");
-extern const unsigned char ref_data_indirection_operand_supplementary_table[] __asm__("ccm_link_indirection_operand_supplementary_table");
-extern const unsigned char indirection_operand_supplementary_table_word_6_data[] __asm__("ccm_link_indirection_operand_supplementary_table_word_6");
-extern const unsigned char unsigned_byte_operand_delegate_form_data[] __asm__("ccm_link_unsigned_byte_operand_delegate_form");
-extern const unsigned char signed_word_operand_delegate_form_data[] __asm__("ccm_link_signed_word_operand_delegate_form");
-extern const unsigned char unsigned_word_operand_delegate_form_data[] __asm__("ccm_link_unsigned_word_operand_delegate_form");
-extern const unsigned char ref_data_indirection_operand_supplementary_table_2[] __asm__("ccm_link_indirection_operand_supplementary_table_2");
-extern const unsigned char indirection_operand_supplementary_table_2_word_6_data[] __asm__("ccm_link_indirection_operand_supplementary_table_2_word_6");
-extern const unsigned char unsigned_long_operand_delegate_form_data[] __asm__("ccm_link_unsigned_long_operand_delegate_form");
-extern const unsigned char ref_data_delegate_supplementary_forms_5_storage[] __asm__("ccm_link_delegate_supplementary_forms_5_storage");
-extern const unsigned char aggregate_alternate_indirection_delegate_form_data[] __asm__("ccm_link_aggregate_alternate_indirection_delegate_form");
-extern const unsigned char count_and_index_scratch_choices_data[] __asm__("ccm_link_count_and_index_scratch_choices");
-extern const unsigned char standalone_index_scratch_choices_data[] __asm__("ccm_link_standalone_index_scratch_choices");
-extern const unsigned char index_and_register_scratch_choices_data[] __asm__("ccm_link_index_and_register_scratch_choices");
-extern const unsigned char preferred_register_scratch_choices_data[] __asm__("ccm_link_preferred_register_scratch_choices");
-extern const char ref_a68000_0[] __asm__("ccm_link_text_data_68000");
-extern const char ref_a68008_0[] __asm__("ccm_link_text_data_68008");
-extern const char ref_a68010_0[] __asm__("ccm_link_text_data_68010");
-extern const char ref_a68012_0[] __asm__("ccm_link_text_data_68012");
-extern const char ref_a68020_0[] __asm__("ccm_link_text_data_68020");
-extern const char ref_a68030_0[] __asm__("ccm_link_text_data_68030");
-extern const char ref_a68040_0[] __asm__("ccm_link_text_data_68040");
-extern const char ref_a68060_0[] __asm__("ccm_link_text_data_68060");
-extern const char mcf5102_text[] __asm__("ccm_link_text_mcf5102");
-extern const char ref_a68302_0[] __asm__("ccm_link_text_data_68302");
-extern const char ref_a68306_0[] __asm__("ccm_link_text_data_68306");
-extern const char ref_a68307_0[] __asm__("ccm_link_text_data_68307");
-extern const char ref_a68322_0[] __asm__("ccm_link_text_data_68322");
-extern const char ref_a68328_0[] __asm__("ccm_link_text_data_68328");
-extern const char ref_a68356_0[] __asm__("ccm_link_text_data_68356");
-extern const char cpu32_text[] __asm__("ccm_link_text_cpu32");
-extern const char ref_a68330_0[] __asm__("ccm_link_text_data_68330");
-extern const char ref_a68331_0[] __asm__("ccm_link_text_data_68331");
-extern const char ref_a68332_0[] __asm__("ccm_link_text_data_68332");
-extern const char ref_a68f333_0[] __asm__("ccm_link_text_data_68_f333");
-extern const char ref_a68334_0[] __asm__("ccm_link_text_data_68334");
-extern const char ref_a68340_0[] __asm__("ccm_link_text_data_68340");
-extern const char ref_a68341_0[] __asm__("ccm_link_text_data_68341");
-extern const char cpu32_p_text[] __asm__("ccm_link_text_cpu32_p");
-extern const char ref_a68349_0[] __asm__("ccm_link_text_data_68349");
-extern const char ref_a68360_0[] __asm__("ccm_link_text_data_68360");
-extern const char ref_a68hc000_0[] __asm__("ccm_link_text_data_68_hc000");
-extern const char ref_a68ec000_0[] __asm__("ccm_link_text_data_68_ec000");
-extern const char ref_a68ec020_0[] __asm__("ccm_link_text_data_68_ec020");
-extern const char ref_a68ec030_0[] __asm__("ccm_link_text_data_68_ec030");
-extern const char ref_a68ec040_0[] __asm__("ccm_link_text_data_68_ec040");
-extern const char ref_a68lc040_0[] __asm__("ccm_link_text_data_68_lc040");
-extern const char ref_a68ec060_0[] __asm__("ccm_link_text_data_68_ec060");
-extern const char ref_a68lc060_0[] __asm__("ccm_link_text_data_68_lc060");
-extern const char scc68070_text[] __asm__("ccm_link_text_scc68070");
-extern const char tmp68301_text[] __asm__("ccm_link_text_tmp68301");
-extern const char tmp68303_text[] __asm__("ccm_link_text_tmp68303");
-extern const char tmp68305_text[] __asm__("ccm_link_text_tmp68305");
-extern const char ref_a68851_0[] __asm__("ccm_link_text_data_68851");
-extern const char ref_a68881_0[] __asm__("ccm_link_text_data_68881");
-extern const char ref_a68882_0[] __asm__("ccm_link_text_data_68882");
-extern const char ref_a6885168881[] __asm__("ccm_link_text_data_68851_68881");
-extern const char ref_a6885168882[] __asm__("ccm_link_text_data_68851_68882");
-extern const char cpu32_3_text[] __asm__("ccm_link_text_cpu32_3");
-extern const char ref_a68330_1[] __asm__("ccm_link_text_data_68330_2");
-extern const char ref_a68331_1[] __asm__("ccm_link_text_data_68331_2");
-extern const char ref_a68332_1[] __asm__("ccm_link_text_data_68332_2");
-extern const char ref_a68f333_1[] __asm__("ccm_link_text_data_68_f333_2");
-extern const char ref_a68334_1[] __asm__("ccm_link_text_data_68334_2");
-extern const char ref_a68340_1[] __asm__("ccm_link_text_data_68340_2");
-extern const char ref_a68341_1[] __asm__("ccm_link_text_data_68341_2");
-extern const char cpu32_p_2_text[] __asm__("ccm_link_text_cpu32_p_2");
-extern const char ref_a68349_1[] __asm__("ccm_link_text_data_68349_2");
-extern const char ref_a68360_1[] __asm__("ccm_link_text_data_68360_2");
-extern const char cpu32_x_text[] __asm__("ccm_link_text_cpu32_x");
-extern const char mcf5200_text[] __asm__("ccm_link_text_mcf5200");
-extern const char mcf5202_text[] __asm__("ccm_link_text_mcf5202");
-extern const char mcf5203_text[] __asm__("ccm_link_text_mcf5203");
-extern const char mcf5204_text[] __asm__("ccm_link_text_mcf5204");
-extern const char mcf5206_text[] __asm__("ccm_link_text_mcf5206");
-extern const char mcf5206_e_text[] __asm__("ccm_link_text_mcf5206_e");
-extern const char mcf5307_text[] __asm__("ccm_link_text_mcf5307");
-extern const unsigned char ref_assembler_column_width_text[] __asm__("ccm_link_assembler_column_width_text");
-extern const char size_set_unspecified[] __asm__("ccm_link_unspecified_rule_size_set");
-extern const char size_set_byte[] __asm__("ccm_link_rule_size_sets");
-extern const char size_set_byte_aligned_word[] __asm__("ccm_link_byte_rule_size_set_slot");
-extern const char size_set_three_bytes[] __asm__("ccm_link_byte_aligned_word_rule_size_set_slot");
-extern const char size_set_byte_aligned_long[] __asm__("ccm_link_three_bytes_rule_size_set_slot");
-extern const char size_set_byte_aligned_block[] __asm__("ccm_link_byte_aligned_long_rule_size_set_slot");
-extern const char size_set_large_byte_aligned_block[] __asm__("ccm_link_byte_aligned_block_rule_size_set_slot");
-extern const char size_set_word[] __asm__("ccm_link_large_byte_aligned_block_rule_size_set_slot");
-extern const char size_set_long[] __asm__("ccm_link_word_rule_size_set_slot");
-extern const char size_set_three_words[] __asm__("ccm_link_long_rule_size_set_slot");
-extern const char size_set_two_longs[] __asm__("ccm_link_three_words_rule_size_set_slot");
-extern const char size_set_five_words[] __asm__("ccm_link_two_longs_rule_size_set_slot");
-extern const char size_set_three_longs[] __asm__("ccm_link_five_words_rule_size_set_slot");
-extern const char size_set_word_aligned_block[] __asm__("ccm_link_three_longs_rule_size_set_slot");
-extern const char size_set_large_word_aligned_block[] __asm__("ccm_link_word_aligned_block_rule_size_set_slot");
-extern const char size_set_long_aligned_block[] __asm__("ccm_link_large_word_aligned_block_rule_size_set_slot");
-extern const char size_set_large_long_aligned_block[] __asm__("ccm_link_long_aligned_block_rule_size_set_slot");
-extern const char size_set_any[] __asm__("ccm_link_all_rule_sizes");
-extern const unsigned char initial_assembler_options_text_data[] __asm__("ccm_link_initial_assembler_options_text");
-extern const unsigned char align_2_text[] __asm__("ccm_link_text_align_2");
-extern const unsigned char ds_text[] __asm__("ccm_link_text_ds");
-extern const unsigned char db_text[] __asm__("ccm_link_text_db");
-extern const unsigned char dw_text[] __asm__("ccm_link_text_dw");
-extern const unsigned char dl_text[] __asm__("ccm_link_text_dl");
-extern const unsigned char export_text[] __asm__("ccm_link_text_export");
-extern const unsigned char option_2_text[] __asm__("ccm_link_text_option_2");
-extern const unsigned char region_text[] __asm__("ccm_link_text_region");
-extern const unsigned char nop_text[] __asm__("ccm_link_text_nop");
-extern const unsigned char a6_offset_form_storage_data[] __asm__("ccm_link_a6_offset_form_slot_0");
-extern const unsigned char a6_offset_form_slot_1_data[] __asm__("ccm_link_a6_offset_form_slot_1");
-extern const unsigned char a6_offset_form_slot_2_data[] __asm__("ccm_link_a6_offset_form_slot_2");
-extern const unsigned char a6_offset_form_slot_3_data[] __asm__("ccm_link_a6_offset_form_slot_3");
-extern const unsigned char ref_assembly_record_operand_separator[] __asm__("ccm_link_assembly_record_operand_separator");
-extern const unsigned char a7_offset_form_storage_data[] __asm__("ccm_link_a7_offset_form_slot_0");
-extern const unsigned char a7_offset_form_slot_1_data[] __asm__("ccm_link_a7_offset_form_slot_1");
-extern const unsigned char a7_offset_form_slot_2_data[] __asm__("ccm_link_a7_offset_form_slot_2");
-extern const unsigned char a7_offset_form_slot_3_data[] __asm__("ccm_link_a7_offset_form_slot_3");
-extern const unsigned char ref_assembly_label_operand_separator[] __asm__("ccm_link_assembly_label_operand_separator");
-extern const unsigned char ctor_2_text[] __asm__("ccm_link_text_ctor_2");
-extern const unsigned char dtor_2_text[] __asm__("ccm_link_text_dtor_2");
-extern const unsigned char copy_text[] __asm__("ccm_link_text_copy");
-extern const unsigned char asgn_text[] __asm__("ccm_link_text_asgn");
-extern const unsigned char ref_data_operand_indirection_rules_4[] __asm__("ccm_link_operand_indirection_rules_4");
-extern SdsInstructionRule float_negation_operand_rule __asm__("ccm_link_float_negation_operand_rule");
-extern const unsigned char ref_data_bit_field_conversion_rules_supplementary_forms_2_storage[] __asm__("ccm_link_bit_field_conversion_rules_supplementary_forms_2_storage");
-extern const unsigned char convert_single_constant_bit_field_form_data[] __asm__("ccm_link_convert_single_constant_bit_field_form");
-extern const unsigned char signed_operand_truncate_for_assignment_data[] __asm__("ccm_link_signed_operand_truncate_for_assignment");
-extern const unsigned char unsigned_operand_truncate_for_assignment_data[] __asm__("ccm_link_unsigned_operand_truncate_for_assignment");
-extern const unsigned char signed_operand_truncate_for_library_call_data[] __asm__("ccm_link_signed_operand_truncate_for_library_call");
-extern const unsigned char unsigned_operand_truncate_for_library_call_data[] __asm__("ccm_link_unsigned_operand_truncate_for_library_call");
-extern const unsigned char signed_byte_to_fpu_operand_form_data[] __asm__("ccm_link_signed_byte_to_fpu_operand_form");
-extern const unsigned char signed_word_to_fpu_operand_form_data[] __asm__("ccm_link_signed_word_to_fpu_operand_form");
-extern const unsigned char signed_long_to_fpu_operand_form_data[] __asm__("ccm_link_signed_long_to_fpu_operand_form");
-extern const unsigned char unsigned_byte_to_fpu_operand_form_data[] __asm__("ccm_link_unsigned_byte_to_fpu_operand_form");
-extern const unsigned char unsigned_word_to_fpu_operand_form_data[] __asm__("ccm_link_unsigned_word_to_fpu_operand_form");
-extern const unsigned char unsigned_long_to_fpu_operand_form_data[] __asm__("ccm_link_unsigned_long_to_fpu_operand_form");
-extern const unsigned char fmove_s_from_wide_rule_data[] __asm__("ccm_link_fmove_s_from_wide_rule");
-extern const unsigned char fmove_d_from_single_rule_data[] __asm__("ccm_link_fmove_d_from_single_rule");
-extern const unsigned char fpu_truncate_and_store_byte_form_data[] __asm__("ccm_link_fpu_truncate_and_store_byte_form");
-extern const unsigned char fpu_truncate_and_store_word_form_data[] __asm__("ccm_link_fpu_truncate_and_store_word_form");
-extern const unsigned char fpu_truncate_and_store_long_form_data[] __asm__("ccm_link_fpu_truncate_and_store_long_form");
-extern const unsigned char fpu_truncate_and_store_unsigned_long_form_data[] __asm__("ccm_link_fpu_truncate_and_store_unsigned_long_form");
-extern const unsigned char fpu_truncate_and_store_unsigned_operand_form_data[] __asm__("ccm_link_fpu_truncate_and_store_unsigned_operand_form");
-extern const unsigned char signed_byte_fmove_assignment_form_data[] __asm__("ccm_link_signed_byte_fmove_assignment_form");
-extern const unsigned char signed_word_fmove_assignment_form_data[] __asm__("ccm_link_signed_word_fmove_assignment_form");
-extern const unsigned char signed_long_fmove_assignment_form_data[] __asm__("ccm_link_signed_long_fmove_assignment_form");
-extern const unsigned char unsigned_byte_fmove_assignment_form_data[] __asm__("ccm_link_unsigned_byte_fmove_assignment_form");
-extern const unsigned char unsigned_word_fmove_assignment_form_data[] __asm__("ccm_link_unsigned_word_fmove_assignment_form");
-extern const unsigned char unsigned_long_fmove_assignment_form_data[] __asm__("ccm_link_unsigned_long_fmove_assignment_form");
-extern const unsigned char library_truncate_signed_float_form_data[] __asm__("ccm_link_library_truncate_signed_float_form");
-extern const unsigned char library_truncate_unsigned_float_form_data[] __asm__("ccm_link_library_truncate_unsigned_float_form");
-extern const unsigned char compiler_version_text_data[] __asm__("ccm_link_compiler_version_text");
-extern const unsigned char ref_a14_oct1998[] __asm__("ccm_link_text_data_14_oct_1998");
-extern const unsigned char this_tool_is_the_property_of_sof_text[] __asm__("ccm_link_text_this_tool_is_the_property_of_sof");
-extern const unsigned char not_be_viewed_used_or_reproduce_text[] __asm__("ccm_link_text_not_be_viewed_used_or_reproduce");
-extern const unsigned char all_rights_reserved_copyright_n_text[] __asm__("ccm_link_text_all_rights_reserved_copyright_n");
-extern const unsigned char waiver_of_rights_under_contract_o_text[] __asm__("ccm_link_text_waiver_of_rights_under_contract_o");
-extern const unsigned char ref_copyright_line_indent[] __asm__("ccm_link_copyright_line_indent");
-extern const unsigned char copyright_1982_1998_software_dev_text[] __asm__("ccm_link_text_copyright_1982_1998_software_dev");
-extern const unsigned char ref_copyright_line_end[] __asm__("ccm_link_copyright_line_end");
-extern const unsigned char diagnostic_name_storage_data[] __asm__("ccm_link_diagnostic_name_storage");
-extern const unsigned char diagnostic_name_storage_word_1_data[] __asm__("ccm_link_diagnostic_name_storage_word_1");
-extern const unsigned char ref_data_default_pool_options[] __asm__("ccm_link_default_pool_options");
+extern const char ref_keyword_auto[];
+extern const char ref_keyword_break[];
+extern const char ref_keyword_case[];
+extern const char ref_keyword_char[];
+extern const char ref_keyword_const[];
+extern const char ref_keyword_continue[];
+extern const char ref_keyword_default[];
+extern const char ref_keyword_do[];
+extern const char ref_keyword_double[];
+extern const char ref_keyword_else[];
+extern const char ref_keyword_enum[];
+extern const char ref_keyword_extern[];
+extern const char ref_keyword_float[];
+extern const char ref_keyword_for[];
+extern const char ref_keyword_goto[];
+extern const char ref_keyword_if[];
+extern const char ref_keyword_int[];
+extern const char ref_keyword_long[];
+extern const char ref_keyword_register[];
+extern const char ref_keyword_return[];
+extern const char ref_keyword_short[];
+extern const char ref_keyword_signed[];
+extern const char ref_keyword_sizeof[];
+extern const char ref_keyword_static[];
+extern const char ref_keyword_struct[];
+extern const char ref_keyword_switch[];
+extern const char ref_keyword_typedef[];
+extern const char ref_keyword_union[];
+extern const char ref_keyword_unsigned[];
+extern const char ref_keyword_void[];
+extern const char ref_keyword_volatile[];
+extern const char ref_keyword_while[];
+extern const char ref_keyword_asm[];
+extern const char ref_keyword_catch[];
+extern const char ref_keyword_class[];
+extern const char ref_keyword_delete[];
+extern const char ref_keyword_friend[];
+extern const char ref_keyword_inline[];
+extern const char ref_keyword_new[];
+extern const char ref_keyword_operator[];
+extern const char ref_keyword_private[];
+extern const char ref_keyword_protected[];
+extern const char ref_keyword_public[];
+extern const char ref_keyword_template[];
+extern const char ref_keyword_this[];
+extern const char ref_keyword_throw[];
+extern const char ref_keyword_try[];
+extern const char ref_keyword_virtual[];
+extern const unsigned char language_linkage_spellings_data[];
+extern const unsigned char c_linkage_spelling_data[];
+extern const unsigned char faddr_text[];
+extern const unsigned char memoff_text[];
+extern const unsigned char vbpoff_text[];
+extern const unsigned char integer_register_delegate_form_data[];
+extern const unsigned char empty_long_operand_form_data[];
+extern const unsigned char empty_long_register_operand_form_data[];
+extern const unsigned char empty_single_float_operand_form_data[];
+extern const unsigned char empty_single_float_alternate_operand_form_data[];
+extern const unsigned char empty_wide_float_operand_form_data[];
+extern const unsigned char empty_wide_float_alternate_operand_form_data[];
+extern const unsigned char byte_constant_operand_form_data[];
+extern const unsigned char word_constant_operand_form_data[];
+extern const unsigned char long_constant_operand_form_data[];
+extern const unsigned char ref_data_indirection_supplementary_forms_2_storage[];
+extern const unsigned char wide_float_indirect_register_form_data[];
+extern const unsigned char indirection_operand_supplementary_table_word_6_data[];
+extern const unsigned char unsigned_byte_operand_delegate_form_data[];
+extern const unsigned char signed_word_operand_delegate_form_data[];
+extern const unsigned char unsigned_word_operand_delegate_form_data[];
+extern const unsigned char indirection_operand_supplementary_table_2_word_6_data[];
+extern const unsigned char unsigned_long_operand_delegate_form_data[];
+extern const unsigned char ref_data_delegate_supplementary_forms_5_storage[];
+extern const unsigned char aggregate_alternate_indirection_delegate_form_data[];
+extern const unsigned char count_and_index_scratch_choices_data[];
+extern const unsigned char standalone_index_scratch_choices_data[];
+extern const unsigned char index_and_register_scratch_choices_data[];
+extern const unsigned char preferred_register_scratch_choices_data[];
+extern const char ref_a68000_0[];
+extern const char ref_a68008_0[];
+extern const char ref_a68010_0[];
+extern const char ref_a68012_0[];
+extern const char ref_a68020_0[];
+extern const char ref_a68030_0[];
+extern const char ref_a68040_0[];
+extern const char ref_a68060_0[];
+extern const char mcf5102_text[];
+extern const char ref_a68302_0[];
+extern const char ref_a68306_0[];
+extern const char ref_a68307_0[];
+extern const char ref_a68322_0[];
+extern const char ref_a68328_0[];
+extern const char ref_a68356_0[];
+extern const char cpu32_text[];
+extern const char ref_a68330_0[];
+extern const char ref_a68331_0[];
+extern const char ref_a68332_0[];
+extern const char ref_a68f333_0[];
+extern const char ref_a68334_0[];
+extern const char ref_a68340_0[];
+extern const char ref_a68341_0[];
+extern const char cpu32_p_text[];
+extern const char ref_a68349_0[];
+extern const char ref_a68360_0[];
+extern const char ref_a68hc000_0[];
+extern const char ref_a68ec000_0[];
+extern const char ref_a68ec020_0[];
+extern const char ref_a68ec030_0[];
+extern const char ref_a68ec040_0[];
+extern const char ref_a68lc040_0[];
+extern const char ref_a68ec060_0[];
+extern const char ref_a68lc060_0[];
+extern const char scc68070_text[];
+extern const char tmp68301_text[];
+extern const char tmp68303_text[];
+extern const char tmp68305_text[];
+extern const char ref_a68851_0[];
+extern const char ref_a68881_0[];
+extern const char ref_a68882_0[];
+extern const char ref_a6885168881[];
+extern const char ref_a6885168882[];
+extern const char cpu32_3_text[];
+extern const char ref_a68330_1[];
+extern const char ref_a68331_1[];
+extern const char ref_a68332_1[];
+extern const char ref_a68f333_1[];
+extern const char ref_a68334_1[];
+extern const char ref_a68340_1[];
+extern const char ref_a68341_1[];
+extern const char cpu32_p_2_text[];
+extern const char ref_a68349_1[];
+extern const char ref_a68360_1[];
+extern const char cpu32_x_text[];
+extern const char mcf5200_text[];
+extern const char mcf5202_text[];
+extern const char mcf5203_text[];
+extern const char mcf5204_text[];
+extern const char mcf5206_text[];
+extern const char mcf5206_e_text[];
+extern const char mcf5307_text[];
+extern const unsigned char ref_assembler_column_width_text[];
+extern const char size_set_unspecified[];
+extern const char size_set_byte[];
+extern const char size_set_byte_aligned_word[];
+extern const char size_set_three_bytes[];
+extern const char size_set_byte_aligned_long[];
+extern const char size_set_byte_aligned_block[];
+extern const char size_set_large_byte_aligned_block[];
+extern const char size_set_word[];
+extern const char size_set_long[];
+extern const char size_set_three_words[];
+extern const char size_set_two_longs[];
+extern const char size_set_five_words[];
+extern const char size_set_three_longs[];
+extern const char size_set_word_aligned_block[];
+extern const char size_set_large_word_aligned_block[];
+extern const char size_set_long_aligned_block[];
+extern const char size_set_large_long_aligned_block[];
+extern const char size_set_any[];
+extern const unsigned char initial_assembler_options_text_data[];
+extern const unsigned char align_2_text[];
+extern const unsigned char ds_text[];
+extern const unsigned char db_text[];
+extern const unsigned char dw_text[];
+extern const unsigned char dl_text[];
+extern const unsigned char export_text[];
+extern const unsigned char option_2_text[];
+extern const unsigned char region_text[];
+extern const unsigned char nop_text[];
+extern const unsigned char a6_offset_form_storage_data[];
+extern const unsigned char a6_offset_form_slot_1_data[];
+extern const unsigned char a6_offset_form_slot_2_data[];
+extern const unsigned char a6_offset_form_slot_3_data[];
+extern const unsigned char ref_assembly_record_operand_separator[];
+extern const unsigned char a7_offset_form_storage_data[];
+extern const unsigned char a7_offset_form_slot_1_data[];
+extern const unsigned char a7_offset_form_slot_2_data[];
+extern const unsigned char a7_offset_form_slot_3_data[];
+extern const unsigned char ref_assembly_label_operand_separator[];
+extern const unsigned char ctor_2_text[];
+extern const unsigned char dtor_2_text[];
+extern const unsigned char copy_text[];
+extern const unsigned char asgn_text[];
+extern SdsInstructionRule float_negation_operand_rule;
+extern const unsigned char ref_data_bit_field_conversion_rules_supplementary_forms_2_storage[];
+extern const unsigned char convert_single_constant_bit_field_form_data[];
+extern const unsigned char signed_operand_truncate_for_assignment_data[];
+extern const unsigned char unsigned_operand_truncate_for_assignment_data[];
+extern const unsigned char signed_operand_truncate_for_library_call_data[];
+extern const unsigned char unsigned_operand_truncate_for_library_call_data[];
+extern const unsigned char signed_byte_to_fpu_operand_form_data[];
+extern const unsigned char signed_word_to_fpu_operand_form_data[];
+extern const unsigned char signed_long_to_fpu_operand_form_data[];
+extern const unsigned char unsigned_byte_to_fpu_operand_form_data[];
+extern const unsigned char unsigned_word_to_fpu_operand_form_data[];
+extern const unsigned char unsigned_long_to_fpu_operand_form_data[];
+extern const unsigned char fmove_s_from_wide_rule_data[];
+extern const unsigned char fmove_d_from_single_rule_data[];
+extern const unsigned char fpu_truncate_and_store_byte_form_data[];
+extern const unsigned char fpu_truncate_and_store_word_form_data[];
+extern const unsigned char fpu_truncate_and_store_long_form_data[];
+extern const unsigned char fpu_truncate_and_store_unsigned_long_form_data[];
+extern const unsigned char fpu_truncate_and_store_unsigned_operand_form_data[];
+extern const unsigned char signed_byte_fmove_assignment_form_data[];
+extern const unsigned char signed_word_fmove_assignment_form_data[];
+extern const unsigned char signed_long_fmove_assignment_form_data[];
+extern const unsigned char unsigned_byte_fmove_assignment_form_data[];
+extern const unsigned char unsigned_word_fmove_assignment_form_data[];
+extern const unsigned char unsigned_long_fmove_assignment_form_data[];
+extern const unsigned char library_truncate_signed_float_form_data[];
+extern const unsigned char library_truncate_unsigned_float_form_data[];
+extern const unsigned char compiler_version_text_data[];
+extern const unsigned char ref_a14_oct1998[];
+extern const unsigned char this_tool_is_the_property_of_sof_text[];
+extern const unsigned char not_be_viewed_used_or_reproduce_text[];
+extern const unsigned char all_rights_reserved_copyright_n_text[];
+extern const unsigned char waiver_of_rights_under_contract_o_text[];
+extern const unsigned char ref_copyright_line_indent[];
+extern const unsigned char copyright_1982_1998_software_dev_text[];
+extern const unsigned char ref_copyright_line_end[];
+extern const unsigned char diagnostic_name_storage_data[];
+extern const unsigned char diagnostic_name_storage_word_1_data[];
+extern const unsigned char ref_data_default_pool_options[];
 extern const unsigned char ref_quit_pager_success[] __asm__("quit_pager_success");
 extern const unsigned char ref_quit_pager_failure[] __asm__("quit_pager_failure");
-extern const unsigned char enabled_option_spellings_data[] __asm__("ccm_link_switch_on_spelling");
-extern const unsigned char switch_yes_spelling_data[] __asm__("ccm_link_switch_yes_spelling");
-extern const unsigned char data_true_text[] __asm__("ccm_link_text_data_true");
-extern const unsigned char y_text[] __asm__("ccm_link_text_y");
-extern const unsigned char off_text[] __asm__("ccm_link_text_off");
-extern const unsigned char no_0_text[] __asm__("ccm_link_text_no_0");
-extern const unsigned char data_false_text[] __asm__("ccm_link_text_data_false");
-extern const unsigned char n_text[] __asm__("ccm_link_text_n");
-extern const unsigned char pager_stream_buffer_data[] __asm__("ccm_link_pager_stream_buffer");
-extern const unsigned char crt_character_classes_data[] __asm__("ccm_link_crt_character_classes");
-extern const unsigned char quick_exit_3_data[] __asm__("ccm_link_quick_exit_3");
-extern const unsigned char null_text[] __asm__("ccm_link_text_null");
-extern const unsigned char a_null_0_text[] __asm__("ccm_link_a_null_0");
-extern const unsigned char r6002_floating_point_not_loade_text[] __asm__("ccm_link_text_r6002_floating_point_not_loade");
-extern const unsigned char r6008_not_enough_space_for_arg_text[] __asm__("ccm_link_text_r6008_not_enough_space_for_arg");
-extern const unsigned char r6009_not_enough_space_for_env_text[] __asm__("ccm_link_text_r6009_not_enough_space_for_env");
-extern const unsigned char abnormal_program_termination_text[] __asm__("ccm_link_text_abnormal_program_termination");
-extern const unsigned char r6016_not_enough_space_for_thr_text[] __asm__("ccm_link_text_r6016_not_enough_space_for_thr");
-extern const unsigned char r6017_unexpected_multithread_l_text[] __asm__("ccm_link_text_r6017_unexpected_multithread_l");
-extern const unsigned char r6018_unexpected_heap_error_text[] __asm__("ccm_link_text_r6018_unexpected_heap_error");
-extern const unsigned char r6019_unable_to_open_console_d_text[] __asm__("ccm_link_text_r6019_unable_to_open_console_d");
-extern const unsigned char r6024_not_enough_space_for_on_text[] __asm__("ccm_link_text_r6024_not_enough_space_for_on");
-extern const unsigned char r6025_pure_virtual_function_ca_text[] __asm__("ccm_link_text_r6025_pure_virtual_function_ca");
-extern const unsigned char r6026_not_enough_space_for_std_text[] __asm__("ccm_link_text_r6026_not_enough_space_for_std");
-extern const unsigned char r6027_not_enough_space_for_low_text[] __asm__("ccm_link_text_r6027_not_enough_space_for_low");
-extern const unsigned char domain_error_2_text[] __asm__("ccm_link_text_domain_error_2");
-extern const unsigned char sing_error_text[] __asm__("ccm_link_text_sing_error");
-extern const unsigned char tloss_error_text[] __asm__("ccm_link_text_tloss_error");
-extern const unsigned char ref_runtime_error_line_end[] __asm__("ccm_link_runtime_error_line_end");
-extern const unsigned char runtime_error_text[] __asm__("ccm_link_text_runtime_error");
-extern const unsigned char ref_crt_fptrap[] __asm__("ccm_link_fptrap");
-extern const unsigned char crt_zone_names_data[] __asm__("ccm_link_crt_zone_names");
-extern const unsigned char crt_daylight_zone_name_data[] __asm__("ccm_link_crt_daylight_zone_name");
+extern const unsigned char enabled_option_spellings_data[];
+extern const unsigned char switch_yes_spelling_data[];
+extern const unsigned char data_true_text[];
+extern const unsigned char y_text[];
+extern const unsigned char off_text[];
+extern const unsigned char no_0_text[];
+extern const unsigned char data_false_text[];
+extern const unsigned char n_text[];
+extern const unsigned char pager_stream_buffer_data[];
+extern const unsigned char crt_character_classes_data[];
+_Noreturn void compiler_quick_exit(int status);
+extern const unsigned char null_text[];
+extern const unsigned char a_null_0_text[];
+extern const unsigned char r6002_floating_point_not_loade_text[];
+extern const unsigned char r6008_not_enough_space_for_arg_text[];
+extern const unsigned char r6009_not_enough_space_for_env_text[];
+extern const unsigned char abnormal_program_termination_text[];
+extern const unsigned char r6016_not_enough_space_for_thr_text[];
+extern const unsigned char r6017_unexpected_multithread_l_text[];
+extern const unsigned char r6018_unexpected_heap_error_text[];
+extern const unsigned char r6019_unable_to_open_console_d_text[];
+extern const unsigned char r6024_not_enough_space_for_on_text[];
+extern const unsigned char r6025_pure_virtual_function_ca_text[];
+extern const unsigned char r6026_not_enough_space_for_std_text[];
+extern const unsigned char r6027_not_enough_space_for_low_text[];
+extern const unsigned char domain_error_2_text[];
+extern const unsigned char sing_error_text[];
+extern const unsigned char tloss_error_text[];
+extern const unsigned char ref_runtime_error_line_end[];
+extern const unsigned char runtime_error_text[];
+_Noreturn void compiler_floating_point_trap(void);
+extern const unsigned char crt_zone_names_data[];
+extern const unsigned char crt_daylight_zone_name_data[];
 
 static CrtInitializer crt_cpp_initializers[1] CCM1Q_DATA_START(crt_cpp_initializers) = {0};
 CCM1Q_ZERO_SPAN(4);
@@ -3643,16 +3622,16 @@ static SdsInstructionRule register_supplementary_forms[] CCM1Q_DATA_AT(register_
          0, 0, 0),
 };
 static SdsInstructionRule *register_integers_and_pointers_operand_rules_2_table[] CCM1Q_DATA_AT(register_integers_and_pointers_operand_rules_2_table) = {
-    &rule_operand_register_form,
+    &compiler_rule_operand_register_form,
     0
 };
 static SdsInstructionRule *register_integers_and_pointers_operand_rules_3_table[] CCM1Q_DATA_AT(register_integers_and_pointers_operand_rules_3_table) = {
-    &rule_operand_register_form_2,
+    &compiler_rule_operand_register_form_2,
     0
 };
 static SdsInstructionRule *register_integers_and_pointers_operand_rules_table[] CCM1Q_DATA_AT(register_integers_and_pointers_operand_rules_table) = {
-    &rule_operand_register_form,
-    &rule_operand_register_form_2,
+    &compiler_rule_operand_register_form,
+    &compiler_rule_operand_register_form_2,
     &rule_operand_register_form_3,
     &rule_operand_register_form_4,
     &rule_operand_register_form_5,
@@ -3663,8 +3642,8 @@ static SdsInstructionRule *register_integers_and_pointers_operand_rules_table[] 
 };
 static uint8_t register_integers_and_pointers_operand_rules_table_alignment[4] CCM1Q_DATA_AT(register_integers_and_pointers_operand_rules_table_alignment) = {0};
 static SdsInstructionRule *register_word_or_long_integers_and_pointers_operand_rules_table[] CCM1Q_DATA_AT(register_word_or_long_integers_and_pointers_operand_rules_table) = {
-    &rule_operand_register_form_9,
-    &rule_operand_register_form_10,
+    &compiler_rule_operand_register_form_9,
+    &compiler_rule_operand_register_form_10,
     &rule_operand_register_form_11,
     &rule_operand_register_form_12,
     &rule_operand_register_form_13,
@@ -3674,10 +3653,10 @@ static SdsInstructionRule *register_word_or_long_integers_and_pointers_operand_r
     0
 };
 static uint8_t register_word_or_long_integers_and_pointers_operand_rules_table_alignment[4] CCM1Q_DATA_AT(register_word_or_long_integers_and_pointers_operand_rules_table_alignment) = {0};
-static const void * alternate_register_operand_choices CCM1Q_DATA_AT(alternate_register_operand_choices) = alternate_result_register_rule_data;
+static const void * alternate_register_operand_choices CCM1Q_DATA_AT(alternate_register_operand_choices) = &compiler_rule_register_supplementary_forms_choice_17;
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule *register_operand_supplementary_table[] CCM1Q_DATA_AT(register_operand_supplementary_table) = {
-    &rule_register_supplementary_forms_choice_17,
+    &compiler_rule_register_supplementary_forms_choice_17,
     &rule_register_supplementary_forms_choice_18,
     &rule_register_supplementary_forms_choice_19,
     &rule_register_supplementary_forms_choice_20,
@@ -3690,11 +3669,11 @@ static SdsInstructionRule *register_operand_supplementary_table[] CCM1Q_DATA_AT(
 static uint8_t register_operand_supplementary_table_padding[4] CCM1Q_DATA_AT(register_operand_supplementary_table_padding) = {0};
 static SdsInstructionRule delegate_byte_integers_forms[] CCM1Q_DATA_AT(delegate_byte_integers_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
     RULE(M68K_CLASS_SIGNED_BYTE, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
     RULE(M68K_CLASS_UNSIGNED_BYTE, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
 };
 static SdsInstructionRule *delegate_byte_integers_operand_rules_table[] CCM1Q_DATA_AT(delegate_byte_integers_operand_rules_table) = {
     &rule_delegate_byte_integers_forms_choice_1,
@@ -3710,11 +3689,11 @@ static SdsInstructionRule *delegate_unsigned_byte_operand_rules_table[] CCM1Q_DA
 };
 static SdsInstructionRule delegate_words_and_pointers_forms[] CCM1Q_DATA_AT(delegate_words_and_pointers_forms) = {
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
     RULE(M68K_CLASS_SIGNED_WORD, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
     RULE(M68K_CLASSES_UNSIGNED_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
 };
 static SdsInstructionRule *delegate_words_and_pointers_operand_rules_2_table[] CCM1Q_DATA_AT(delegate_words_and_pointers_operand_rules_2_table) = {
     &rule_delegate_words_and_pointers_forms_choice_1,
@@ -3730,11 +3709,11 @@ static SdsInstructionRule *delegate_unsigned_words_and_pointers_operand_rules_ta
 };
 static SdsInstructionRule delegate_longs_and_pointers_forms[] CCM1Q_DATA_AT(delegate_longs_and_pointers_forms) = {
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
     RULE(M68K_CLASS_SIGNED_LONG, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
     RULE(M68K_CLASSES_UNSIGNED_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
 };
 static SdsInstructionRule *delegate_longs_and_pointers_operand_rules_3_table[] CCM1Q_DATA_AT(delegate_longs_and_pointers_operand_rules_3_table) = {
     &rule_delegate_longs_and_pointers_forms_choice_1,
@@ -3831,9 +3810,9 @@ static SdsInstructionRule *delegate_unsigned_longs_and_pointers_operand_rules_2_
 };
 static SdsInstructionRule delegate_words_and_pointers_forms_2[] CCM1Q_DATA_AT(delegate_words_and_pointers_forms_2) = {
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
     RULE(M68K_CLASS_SIGNED_WORD, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
 };
 static SdsInstructionRule *delegate_words_and_pointers_operand_rules_table[] CCM1Q_DATA_AT(delegate_words_and_pointers_operand_rules_table) = {
     &rule_delegate_words_and_pointers_forms_2_choice_1,
@@ -3841,15 +3820,15 @@ static SdsInstructionRule *delegate_words_and_pointers_operand_rules_table[] CCM
 };
 static SdsInstructionRule delegate_longs_and_pointers_forms_3[] CCM1Q_DATA_AT(delegate_longs_and_pointers_forms_3) = {
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, 0, ref_left_operand_template),
 };
 static SdsInstructionRule *delegate_longs_and_pointers_operand_rules_2_table[] CCM1Q_DATA_AT(delegate_longs_and_pointers_operand_rules_2_table) = {
     &rule_delegate_longs_and_pointers_forms_3,
     0
 };
 static SdsInstructionRule *operand_register_rules[] CCM1Q_DATA_AT(operand_register_rules) = {
-    &rule_operand_register_form_9,
-    &rule_operand_register_form_10,
+    &compiler_rule_operand_register_form_9,
+    &compiler_rule_operand_register_form_10,
     0
 };
 static uint8_t operand_register_rules_alignment[4] CCM1Q_DATA_AT(operand_register_rules_alignment) = {0};
@@ -3881,9 +3860,9 @@ static SdsInstructionRule *delegate_operand_supplementary_table[] CCM1Q_DATA_AT(
 static uint8_t delegate_supplementary_forms_17_padding[4] CCM1Q_DATA_AT(delegate_supplementary_forms_17_padding) = {0};
 static SdsInstructionRule delegate_supplementary_forms_17[] CCM1Q_DATA_AT(delegate_supplementary_forms_17) = {
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_operand_supplementary_table_2, 0, ref_left_operand_template),
+         compiler_register_operand_supplementary_table_2, 0, ref_left_operand_template),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_operand_supplementary_table_2, 0, ref_left_operand_template),
+         compiler_register_operand_supplementary_table_2, 0, ref_left_operand_template),
 };
 static SdsInstructionRule *delegate_operand_supplementary_table_9[] CCM1Q_DATA_AT(delegate_operand_supplementary_table_9) = {
     &rule_delegate_supplementary_forms_17_choice_1,
@@ -3894,7 +3873,7 @@ static SdsInstructionRule *delegate_operand_supplementary_table_10[] CCM1Q_DATA_
     0
 };
 static SdsInstructionRule *result_rule_override_operand_rules_table[] CCM1Q_DATA_AT(result_rule_override_operand_rules_table) = {
-    &rule_operand_register_form_10,
+    &compiler_rule_operand_register_form_10,
     0
 };
 static SdsInstructionRule convert_or_delegate_longs_and_pointers_forms[] CCM1Q_DATA_AT(convert_or_delegate_longs_and_pointers_forms) = {
@@ -3911,29 +3890,29 @@ static SdsInstructionRule *convert_or_delegate_longs_and_pointers_operand_rules_
 static uint8_t convert_or_delegate_longs_and_pointers_operand_rules_table_alignment[4] CCM1Q_DATA_AT(convert_or_delegate_longs_and_pointers_operand_rules_table_alignment) = {0};
 static SdsInstructionRule empty_long_operand_form CCM1Q_DATA_AT(empty_long_operand_form) =
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_NO_VALUE, 0, 0,
-         0, 0, empty_template_2);
+         0, 0, compiler_empty_template_2);
 static SdsInstructionRule empty_long_register_operand_form CCM1Q_DATA_AT(empty_long_register_operand_form) =
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_NO_VALUE, 1, 0,
-         0, 0, empty_template_2);
+         0, 0, compiler_empty_template_2);
 static SdsInstructionRule empty_single_float_operand_form CCM1Q_DATA_AT(empty_single_float_operand_form) =
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_NO_VALUE, 0, 0,
-         0, 0, empty_template_2);
+         0, 0, compiler_empty_template_2);
 static SdsInstructionRule empty_single_float_alternate_operand_form CCM1Q_DATA_AT(empty_single_float_alternate_operand_form) =
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_NO_VALUE, 1, 0,
-         0, 0, empty_template_2);
+         0, 0, compiler_empty_template_2);
 static SdsInstructionRule empty_wide_float_operand_form CCM1Q_DATA_AT(empty_wide_float_operand_form) =
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_NO_VALUE, 0, 0,
-         0, 0, empty_template_2);
+         0, 0, compiler_empty_template_2);
 static SdsInstructionRule empty_wide_float_alternate_operand_form CCM1Q_DATA_AT(empty_wide_float_alternate_operand_form) =
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_NO_VALUE, 1, 0,
-         0, 0, empty_template_2);
+         0, 0, compiler_empty_template_2);
 static SdsInstructionRule no_value_word_or_long_integers_and_pointers_forms[] CCM1Q_DATA_AT(no_value_word_or_long_integers_and_pointers_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_NO_VALUE, 0, 0,
-         0, 0, empty_template_2),
+         0, 0, compiler_empty_template_2),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_NO_VALUE, 1, 0,
-         0, 0, empty_template_2),
+         0, 0, compiler_empty_template_2),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_NO_VALUE, 2, 0,
-         0, 0, empty_template_2),
+         0, 0, compiler_empty_template_2),
 };
 static const void * empty_long_alternate_operand_choices CCM1Q_DATA_AT(empty_long_alternate_operand_choices) = empty_long_operand_form_data;
 CCM1Q_ZERO_SPAN(4);
@@ -4320,21 +4299,21 @@ static SdsInstructionRule *constant_integers_and_pointers_operand_rules_29_table
 };
 static SdsInstructionRule address_postincrement_forms[] CCM1Q_DATA_AT(address_postincrement_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_DECREMENT_IN_PLACE, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_or_symbol_integers_and_pointers_operand_rules, lz_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_or_symbol_integers_and_pointers_operand_rules, lz_template),
 };
-static const void * postincrement_operand_choices CCM1Q_DATA_AT(postincrement_operand_choices) = ref_data_address_postincrement_forms;
+static const void * postincrement_operand_choices CCM1Q_DATA_AT(postincrement_operand_choices) = &compiler_rule_address_postincrement_forms;
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule addition_assign_before_postincrement_forms[] CCM1Q_DATA_AT(addition_assign_before_postincrement_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules, ref_left_operand_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules, ref_left_operand_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_2, ref_left_operand_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_2, ref_left_operand_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_3, ref_left_operand_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_3, ref_left_operand_template),
 };
 static SdsInstructionRule add_assign_supplementary_forms[] CCM1Q_DATA_AT(add_assign_supplementary_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_30, ref_left_operand_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_30, ref_left_operand_template),
 };
 static SdsInstructionRule *add_assign_word_or_long_integers_and_pointers_operand_rules_table[] CCM1Q_DATA_AT(add_assign_word_or_long_integers_and_pointers_operand_rules_table) = {
     &rule_addition_assign_before_postincrement_forms_choice_1,
@@ -4366,79 +4345,79 @@ static SdsInstructionRule add_supplementary_forms[] CCM1Q_DATA_AT(add_supplement
 };
 static SdsInstructionRule *add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_table[] CCM1Q_DATA_AT(add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_table) = {
     &rule_addition_with_postincrement_forms_choice_1,
-    &rule_address_postincrement_forms,
+    &compiler_rule_address_postincrement_forms,
     0
 };
 static uint8_t add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_table_alignment[4] CCM1Q_DATA_AT(add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_table_alignment) = {0};
 static SdsInstructionRule *add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_2_table[] CCM1Q_DATA_AT(add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_2_table) = {
     &rule_addition_with_postincrement_forms_choice_2,
-    &rule_address_postincrement_forms,
+    &compiler_rule_address_postincrement_forms,
     0
 };
 static uint8_t add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_2_table_alignment[4] CCM1Q_DATA_AT(add_or_decrement_in_place_word_or_long_integers_and_pointers_operand_rules_2_table_alignment) = {0};
 static SdsInstructionRule *operand_add_or_decrement_in_place_rules[] CCM1Q_DATA_AT(operand_add_or_decrement_in_place_rules) = {
     &rule_addition_with_postincrement_forms_choice_3,
-    &rule_address_postincrement_forms,
+    &compiler_rule_address_postincrement_forms,
     0
 };
 static uint8_t operand_add_or_decrement_in_place_rules_alignment[4] CCM1Q_DATA_AT(operand_add_or_decrement_in_place_rules_alignment) = {0};
 static SdsInstructionRule *add_operand_supplementary_table[] CCM1Q_DATA_AT(add_operand_supplementary_table) = {
     &rule_add_supplementary_forms,
-    &rule_address_postincrement_forms,
+    &compiler_rule_address_postincrement_forms,
     0
 };
 static uint8_t add_operand_supplementary_table_padding[4] CCM1Q_DATA_AT(add_operand_supplementary_table_padding) = {0};
 static SdsInstructionRule address_predecrement_forms[] CCM1Q_DATA_AT(address_predecrement_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_INCREMENT_IN_PLACE, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_or_symbol_integers_and_pointers_operand_rules, lz_0_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_or_symbol_integers_and_pointers_operand_rules, lz_0_template),
 };
-static const void * predecrement_operand_choices CCM1Q_DATA_AT(predecrement_operand_choices) = ref_data_address_predecrement_forms;
+static const void * predecrement_operand_choices CCM1Q_DATA_AT(predecrement_operand_choices) = &compiler_rule_address_predecrement_forms;
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule addition_assign_with_predecrement_forms[] CCM1Q_DATA_AT(addition_assign_with_predecrement_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_4, lz_0_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_4, lz_0_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_5, lz_0_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_5, lz_0_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_6, lz_0_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_6, lz_0_template),
 };
 static SdsInstructionRule add_assign_supplementary_forms_2[] CCM1Q_DATA_AT(add_assign_supplementary_forms_2) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_operand_supplementary_table_2_2, lz_0_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_operand_supplementary_table_2_2, lz_0_template),
 };
 static SdsInstructionRule *add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_table[] CCM1Q_DATA_AT(add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_table) = {
     &rule_addition_assign_with_predecrement_forms_choice_1,
-    &rule_address_predecrement_forms,
+    &compiler_rule_address_predecrement_forms,
     0
 };
 static uint8_t add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_table_alignment[4] CCM1Q_DATA_AT(add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_table_alignment) = {0};
 static SdsInstructionRule *add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_2_table[] CCM1Q_DATA_AT(add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_2_table) = {
     &rule_addition_assign_with_predecrement_forms_choice_2,
-    &rule_address_predecrement_forms,
+    &compiler_rule_address_predecrement_forms,
     0
 };
 static uint8_t add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_2_table_alignment[4] CCM1Q_DATA_AT(add_assign_or_increment_in_place_word_or_long_integers_and_pointers_operand_rules_2_table_alignment) = {0};
 static SdsInstructionRule *operand_add_assign_or_increment_in_place_rules[] CCM1Q_DATA_AT(operand_add_assign_or_increment_in_place_rules) = {
     &rule_addition_assign_with_predecrement_forms_choice_3,
-    &rule_address_predecrement_forms,
+    &compiler_rule_address_predecrement_forms,
     0
 };
 static uint8_t operand_add_assign_or_increment_in_place_rules_alignment[4] CCM1Q_DATA_AT(operand_add_assign_or_increment_in_place_rules_alignment) = {0};
 static SdsInstructionRule *add_assign_operand_supplementary_table_2[] CCM1Q_DATA_AT(add_assign_operand_supplementary_table_2) = {
     &rule_add_assign_supplementary_forms_2,
-    &rule_address_predecrement_forms,
+    &compiler_rule_address_predecrement_forms,
     0
 };
 static uint8_t add_assign_operand_supplementary_table_2_padding[4] CCM1Q_DATA_AT(add_assign_operand_supplementary_table_2_padding) = {0};
 static SdsInstructionRule *operand_decrement_in_place_or_increment_in_place_rules[] CCM1Q_DATA_AT(operand_decrement_in_place_or_increment_in_place_rules) = {
-    &rule_address_postincrement_forms,
-    &rule_address_predecrement_forms,
+    &compiler_rule_address_postincrement_forms,
+    &compiler_rule_address_predecrement_forms,
     0
 };
 static uint8_t operand_decrement_in_place_or_increment_in_place_rules_alignment[4] CCM1Q_DATA_AT(operand_decrement_in_place_or_increment_in_place_rules_alignment) = {0};
 static SdsInstructionRule displacement_plus_base_forms[] CCM1Q_DATA_AT(displacement_plus_base_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, operand_integers_and_pointers_operand_rules, rl_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, operand_integers_and_pointers_operand_rules, rl_template),
 };
 static SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_2_table[] CCM1Q_DATA_AT(add_word_or_long_integers_and_pointers_operand_rules_2_table) = {
     &rule_displacement_plus_base_forms,
@@ -4447,7 +4426,7 @@ static SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_
 static uint8_t add_supplementary_forms_2_padding[8] CCM1Q_DATA_AT(add_supplementary_forms_2_padding) = {0};
 static SdsInstructionRule add_supplementary_forms_2[] CCM1Q_DATA_AT(add_supplementary_forms_2) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, operand_alternatives_rules_2, r_l_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, operand_alternatives_rules_2, r_l_template),
 };
 static SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_3_table[] CCM1Q_DATA_AT(add_word_or_long_integers_and_pointers_operand_rules_3_table) = {
     &rule_operand_add_form,
@@ -4455,7 +4434,7 @@ static SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_
 };
 static SdsInstructionRule displacement_plus_register_forms[] CCM1Q_DATA_AT(displacement_plus_register_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, operand_integers_and_pointers_operand_rules_2, rl_1_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, operand_integers_and_pointers_operand_rules_2, rl_1_template),
 };
 static SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_4_table[] CCM1Q_DATA_AT(add_word_or_long_integers_and_pointers_operand_rules_4_table) = {
     &rule_displacement_plus_register_forms,
@@ -4471,7 +4450,7 @@ static SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_
 };
 static SdsInstructionRule indexed_add_displacement_rule CCM1Q_DATA_AT(indexed_add_displacement_rule) =
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_or_symbol_integers_and_pointers_operand_rules, r_l_8);
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_or_symbol_integers_and_pointers_operand_rules, r_l_8);
 static SdsInstructionRule delegate_integers_and_pointers_forms[] CCM1Q_DATA_AT(delegate_integers_and_pointers_forms) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
          convert_or_delegate_longs_and_pointers_operand_rules, 0, lw_template),
@@ -4673,9 +4652,9 @@ static SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_op
 static uint8_t add_or_delegate_word_or_long_integers_and_pointers_operand_rules_6_table_alignment[4] CCM1Q_DATA_AT(add_or_delegate_word_or_long_integers_and_pointers_operand_rules_6_table_alignment) = {0};
 static SdsInstructionRule displacement_plus_base_with_index_choice_forms[] CCM1Q_DATA_AT(displacement_plus_base_with_index_choice_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_8, rl_7_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_8, rl_7_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, 0, a0_l_0_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, 0, a0_l_0_template),
 };
 static SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_table[] CCM1Q_DATA_AT(add_or_delegate_word_or_long_integers_and_pointers_operand_rules_table) = {
     &rule_displacement_plus_base_with_index_choice_forms_choice_1,
@@ -4685,7 +4664,7 @@ static SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_op
 static uint8_t add_or_delegate_word_or_long_integers_and_pointers_operand_rules_table_alignment[4] CCM1Q_DATA_AT(add_or_delegate_word_or_long_integers_and_pointers_operand_rules_table_alignment) = {0};
 static SdsInstructionRule displacement_plus_base_with_suppressed_index_forms[] CCM1Q_DATA_AT(displacement_plus_base_with_suppressed_index_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_7, rl_8_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_7, rl_8_template),
 };
 static SdsInstructionRule *add_operand_supplementary_table_9[] CCM1Q_DATA_AT(add_operand_supplementary_table_9) = {
     &rule_displacement_plus_base_with_suppressed_index_forms,
@@ -4695,7 +4674,7 @@ static SdsInstructionRule *add_operand_supplementary_table_9[] CCM1Q_DATA_AT(add
 static uint8_t add_operand_supplementary_table_9_padding[4] CCM1Q_DATA_AT(add_operand_supplementary_table_9_padding) = {0};
 static SdsInstructionRule add_supplementary_forms_10[] CCM1Q_DATA_AT(add_supplementary_forms_10) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_9, r_l_template_4),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_9, r_l_template_4),
 };
 static SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_operand_rules_5_table[] CCM1Q_DATA_AT(add_or_delegate_word_or_long_integers_and_pointers_operand_rules_5_table) = {
     &rule_operand_add_form_4,
@@ -4705,7 +4684,7 @@ static SdsInstructionRule *add_or_delegate_word_or_long_integers_and_pointers_op
 static uint8_t add_or_delegate_word_or_long_integers_and_pointers_operand_rules_5_table_alignment[4] CCM1Q_DATA_AT(add_or_delegate_word_or_long_integers_and_pointers_operand_rules_5_table_alignment) = {0};
 static SdsInstructionRule register_pair_addition_forms[] CCM1Q_DATA_AT(register_pair_addition_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, delegate_integers_and_pointers_operand_rules, lr_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, delegate_integers_and_pointers_operand_rules, lr_template),
 };
 static SdsInstructionRule *add_word_or_long_integers_and_pointers_operand_rules_table[] CCM1Q_DATA_AT(add_word_or_long_integers_and_pointers_operand_rules_table) = {
     &rule_register_pair_addition_forms,
@@ -4715,7 +4694,7 @@ static SdsInstructionRule indexed_addition_with_fallback_forms[] CCM1Q_DATA_AT(i
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
          add_or_delegate_word_or_long_integers_and_pointers_operand_rules, delegate_integers_and_pointers_operand_rules, l1_l2_r_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2, r1_lr2_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2, r1_lr2_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
          constant_integers_and_pointers_operand_rules_8, add_word_or_long_integers_and_pointers_operand_rules, lr_0_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
@@ -4735,7 +4714,7 @@ static SdsInstructionRule word_indexed_addition_forms[] CCM1Q_DATA_AT(word_index
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
          add_or_delegate_word_or_long_integers_and_pointers_operand_rules_3, delegate_integers_and_pointers_operand_rules, l1_l2_r_0_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, add_or_delegate_word_or_long_integers_and_pointers_operand_rules_4, r1_lr2_0_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, add_or_delegate_word_or_long_integers_and_pointers_operand_rules_4, r1_lr2_0_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
          constant_integers_and_pointers_operand_rules_7, add_word_or_long_integers_and_pointers_operand_rules, lr_1_template),
 };
@@ -4753,7 +4732,7 @@ static SdsInstructionRule long_indexed_addition_forms[] CCM1Q_DATA_AT(long_index
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
          add_or_delegate_word_or_long_integers_and_pointers_operand_rules_5, delegate_integers_and_pointers_operand_rules, l1_l2_r_1_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, add_or_delegate_word_or_long_integers_and_pointers_operand_rules_6, r1_lr2_1_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, add_or_delegate_word_or_long_integers_and_pointers_operand_rules_6, r1_lr2_1_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
          constant_integers_and_pointers_operand_rules_9, add_word_or_long_integers_and_pointers_operand_rules, lr_2_template),
 };
@@ -4781,7 +4760,7 @@ static SdsInstructionRule symbol_or_constant_words_and_pointers_forms[] CCM1Q_DA
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONSTANT, 18, 0,
          0, 0, empty_template_3),
 };
-static const void * symbol_and_constant_operand_choices[2] CCM1Q_DATA_AT(symbol_and_constant_operand_choices) = { ref_data_symbol_or_constant_words_and_pointers_forms, symbol_or_constant_words_and_pointers_forms_choice_3_data };
+static const void * symbol_and_constant_operand_choices[2] CCM1Q_DATA_AT(symbol_and_constant_operand_choices) = { &compiler_rule_symbol_or_constant_words_and_pointers_forms_choice_1, &compiler_rule_symbol_or_constant_words_and_pointers_forms_choice_3 };
 CCM1Q_ZERO_SPAN(8);
 static SdsInstructionRule *symbol_or_constant_words_and_pointers_operand_rules_2_table[] CCM1Q_DATA_AT(symbol_or_constant_words_and_pointers_operand_rules_2_table) = {
     &rule_symbol_or_constant_words_and_pointers_forms_choice_2,
@@ -4796,9 +4775,9 @@ static SdsInstructionRule *operand_symbol_or_constant_rules[] CCM1Q_DATA_AT(oper
 };
 static uint8_t operand_symbol_or_constant_rules_alignment[4] CCM1Q_DATA_AT(operand_symbol_or_constant_rules_alignment) = {0};
 static SdsInstructionRule *symbol_or_constant_words_and_pointers_operand_rules_table[] CCM1Q_DATA_AT(symbol_or_constant_words_and_pointers_operand_rules_table) = {
-    &rule_symbol_or_constant_words_and_pointers_forms_choice_1,
+    &compiler_rule_symbol_or_constant_words_and_pointers_forms_choice_1,
     &rule_symbol_or_constant_words_and_pointers_forms_choice_5,
-    &rule_symbol_or_constant_words_and_pointers_forms_choice_3,
+    &compiler_rule_symbol_or_constant_words_and_pointers_forms_choice_3,
     &rule_symbol_or_constant_words_and_pointers_forms_choice_6,
     0
 };
@@ -4827,7 +4806,7 @@ static SdsInstructionRule *pc_relative_symbol_word_or_long_integers_and_pointers
 };
 static SdsInstructionRule indirection_all_matchable_forms[] CCM1Q_DATA_AT(indirection_all_matchable_forms) = {
     RULE(M68K_CLASSES_ALL_MATCHABLE, RULE_SIZE_SET_ANY, EXPR_INDIRECTION, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, 0, ref_indirect_left_operand_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, 0, ref_indirect_left_operand_template),
     RULE(M68K_CLASSES_ALL_MATCHABLE, RULE_SIZE_SET_ANY, EXPR_INDIRECTION, 0, 0,
          add_word_or_long_integers_and_pointers_operand_rules_2, 0, l0_template),
     RULE(M68K_CLASSES_ALL_MATCHABLE, RULE_SIZE_SET_ANY, EXPR_INDIRECTION, 0, 0,
@@ -4968,52 +4947,52 @@ static SdsInstructionRule *operand_indirection_rules[] CCM1Q_DATA_AT(operand_ind
     0
 };
 static SdsInstructionRule *indirection_all_matchable_operand_rules_table[] CCM1Q_DATA_AT(indirection_all_matchable_operand_rules_table) = {
-    &rule_indirection_all_matchable_forms_choice_11,
+    &compiler_rule_indirection_all_matchable_forms_choice_11,
     &rule_indirection_all_matchable_forms_choice_5,
     &rule_indirection_all_matchable_forms_choice_2,
     &rule_indirection_all_matchable_forms_choice_6,
-    &rule_indirection_all_matchable_forms_choice_1,
+    &compiler_rule_indirection_all_matchable_forms_choice_1,
     0
 };
 static SdsInstructionRule *indirection_all_matchable_operand_rules_2_table[] CCM1Q_DATA_AT(indirection_all_matchable_operand_rules_2_table) = {
-    &rule_indirection_all_matchable_forms_choice_11,
+    &compiler_rule_indirection_all_matchable_forms_choice_11,
     &rule_indirection_all_matchable_forms_choice_7,
     &rule_indirection_all_matchable_forms_choice_3,
     &rule_indirection_all_matchable_forms_choice_9,
-    &rule_indirection_all_matchable_forms_choice_1,
+    &compiler_rule_indirection_all_matchable_forms_choice_1,
     0
 };
 static const void * indirect_operand_variants[5] CCM1Q_DATA_AT(indirect_operand_variants) = {
-    indirection_all_matchable_forms_choice_11_data, indirection_all_matchable_forms_choice_8_data, indirection_all_matchable_forms_choice_4_data,
-    indirection_all_matchable_forms_choice_10_data, ref_data_indirection_all_matchable_forms,
+    &compiler_rule_indirection_all_matchable_forms_choice_11, &compiler_rule_indirection_all_matchable_forms_choice_8, &compiler_rule_indirection_all_matchable_forms_choice_4,
+    &compiler_rule_indirection_all_matchable_forms_choice_10, &compiler_rule_indirection_all_matchable_forms_choice_1,
 };
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule *indirection_all_matchable_operand_rules_3_table[] CCM1Q_DATA_AT(indirection_all_matchable_operand_rules_3_table) = {
-    &rule_indirection_all_matchable_forms_choice_11,
+    &compiler_rule_indirection_all_matchable_forms_choice_11,
     &rule_indirection_all_matchable_forms_choice_5,
     &rule_indirection_all_matchable_forms_choice_2,
     &rule_indirection_all_matchable_forms_choice_6,
-    &rule_indirection_all_matchable_forms_choice_1,
+    &compiler_rule_indirection_all_matchable_forms_choice_1,
     &rule_indirection_all_matchable_forms_choice_13,
     0
 };
 static uint8_t indirection_all_matchable_operand_rules_3_table_alignment[4] CCM1Q_DATA_AT(indirection_all_matchable_operand_rules_3_table_alignment) = {0};
 static SdsInstructionRule *operand_indirection_rules_2[] CCM1Q_DATA_AT(operand_indirection_rules_2) = {
-    &rule_indirection_all_matchable_forms_choice_11,
+    &compiler_rule_indirection_all_matchable_forms_choice_11,
     &rule_indirection_all_matchable_forms_choice_7,
     &rule_indirection_all_matchable_forms_choice_3,
     &rule_indirection_all_matchable_forms_choice_9,
-    &rule_indirection_all_matchable_forms_choice_1,
+    &compiler_rule_indirection_all_matchable_forms_choice_1,
     &rule_indirection_all_matchable_forms_choice_13,
     0
 };
 static uint8_t operand_indirection_rules_2_alignment[4] CCM1Q_DATA_AT(operand_indirection_rules_2_alignment) = {0};
 static SdsInstructionRule *operand_indirection_rules_3[] CCM1Q_DATA_AT(operand_indirection_rules_3) = {
-    &rule_indirection_all_matchable_forms_choice_11,
-    &rule_indirection_all_matchable_forms_choice_8,
-    &rule_indirection_all_matchable_forms_choice_4,
-    &rule_indirection_all_matchable_forms_choice_10,
-    &rule_indirection_all_matchable_forms_choice_1,
+    &compiler_rule_indirection_all_matchable_forms_choice_11,
+    &compiler_rule_indirection_all_matchable_forms_choice_8,
+    &compiler_rule_indirection_all_matchable_forms_choice_4,
+    &compiler_rule_indirection_all_matchable_forms_choice_10,
+    &compiler_rule_indirection_all_matchable_forms_choice_1,
     &rule_indirection_all_matchable_forms_choice_13,
     0
 };
@@ -5255,13 +5234,13 @@ static SdsInstructionRule *indirection_operand_supplementary_table[] CCM1Q_DATA_
 static uint8_t indirection_operand_supplementary_table_storage[12] CCM1Q_DATA_AT(indirection_operand_supplementary_table_storage) = {
     0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x00, 0x28, 0x00, 0x00,
 };
-static const void * indirect_operand_delegate_choices CCM1Q_DATA_AT(indirect_operand_delegate_choices) = ref_data_indirection_operand_supplementary_table;
+static const void * indirect_operand_delegate_choices CCM1Q_DATA_AT(indirect_operand_delegate_choices) = compiler_indirection_or_delegate_byte_integers_operand_rules;
 CCM1Q_ZERO_SPAN(4);
 static const void * indirect_operand_delegate_template CCM1Q_DATA_AT(indirect_operand_delegate_template) = ref_left_operand_template;
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule unsigned_byte_operand_delegate_form CCM1Q_DATA_AT(unsigned_byte_operand_delegate_form) =
     RULE(M68K_CLASS_UNSIGNED_BYTE, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         indirection_or_delegate_byte_integers_operand_rules, 0, ref_left_operand_template);
+         compiler_indirection_or_delegate_byte_integers_operand_rules, 0, ref_left_operand_template);
 static const void * signed_word_delegate_operand_choices CCM1Q_DATA_AT(signed_word_delegate_operand_choices) = indirection_operand_supplementary_table_word_6_data;
 CCM1Q_ZERO_SPAN(4);
 static const void * unsigned_byte_delegate_operand_choices CCM1Q_DATA_AT(unsigned_byte_delegate_operand_choices) = unsigned_byte_operand_delegate_form_data;
@@ -5294,13 +5273,13 @@ static SdsInstructionRule *indirection_operand_supplementary_table_2[] CCM1Q_DAT
 static uint8_t indirection_operand_supplementary_table_2_storage[12] CCM1Q_DATA_AT(indirection_operand_supplementary_table_2_storage) = {
     0x00, 0x00, 0x00, 0x00, 0x40, 0x00, 0x00, 0x00, 0x00, 0x28, 0x00, 0x00,
 };
-static const void * alternate_indirect_operand_delegate_choices CCM1Q_DATA_AT(alternate_indirect_operand_delegate_choices) = ref_data_indirection_operand_supplementary_table_2;
+static const void * alternate_indirect_operand_delegate_choices CCM1Q_DATA_AT(alternate_indirect_operand_delegate_choices) = compiler_indirection_or_delegate_longs_and_pointers_operand_rules;
 CCM1Q_ZERO_SPAN(4);
 static const void * alternate_indirect_operand_delegate_template CCM1Q_DATA_AT(alternate_indirect_operand_delegate_template) = ref_left_operand_template;
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule unsigned_long_operand_delegate_form CCM1Q_DATA_AT(unsigned_long_operand_delegate_form) =
     RULE(M68K_CLASSES_UNSIGNED_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, SDS_RULE_DELEGATE, 0, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, 0, ref_left_operand_template);
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, 0, ref_left_operand_template);
 static const void * unsigned_long_delegate_operand_choices CCM1Q_DATA_AT(unsigned_long_delegate_operand_choices) = indirection_operand_supplementary_table_2_word_6_data;
 CCM1Q_ZERO_SPAN(4);
 static const void * unsigned_long_indirect_operand_choices CCM1Q_DATA_AT(unsigned_long_indirect_operand_choices) = unsigned_long_operand_delegate_form_data;
@@ -5462,25 +5441,25 @@ static SdsInstructionRule *operand_indirection_rules_5[] CCM1Q_DATA_AT(operand_i
     0
 };
 static SdsInstructionRule **integer_temporary_slots[] CCM1Q_DATA_AT(integer_temporary_slots) = {
-    (SdsInstructionRule **)ref_data_register_integers_and_pointers_operand_rules_table,
+    compiler_register_integers_and_pointers_operand_rules,
     0,
 };
 static SdsInstructionRule **wide_integer_temporary_slots[] CCM1Q_DATA_AT(wide_integer_temporary_slots) = {
-    (SdsInstructionRule **)ref_data_register_word_or_long_integers_and_pointers_operand_rules_table,
+    compiler_register_word_or_long_integers_and_pointers_operand_rules,
     0,
 };
 static SdsInstructionRule **integer_pair_temporary_slots[] CCM1Q_DATA_AT(integer_pair_temporary_slots) = {
-    (SdsInstructionRule **)ref_data_register_integers_and_pointers_operand_rules_table, (SdsInstructionRule **)ref_data_register_word_or_long_integers_and_pointers_operand_rules_table,
+    compiler_register_integers_and_pointers_operand_rules, compiler_register_word_or_long_integers_and_pointers_operand_rules,
     0,
 };
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule **supplementary_register_temporary_slots[] CCM1Q_DATA_AT(supplementary_register_temporary_slots) = {
-    (SdsInstructionRule **)ref_data_register_operand_supplementary_table,
+    compiler_register_operand_supplementary_table_2,
     0,
 };
 static SdsInstructionRule *count_and_index_scratch_choices[] CCM1Q_DATA_AT(count_and_index_scratch_choices) = {
-    (SdsInstructionRule *)ref_count_scratch_rule, (SdsInstructionRule *)ref_index_scratch_rule,
-    (SdsInstructionRule *)register_supplementary_forms_choice_10_data,
+    &compiler_rule_operand_register_form_2, &compiler_rule_operand_register_form_9,
+    &compiler_rule_operand_register_form_10,
     0,
 };
 static SdsInstructionRule **three_count_and_index_temporary_slots[] CCM1Q_DATA_AT(three_count_and_index_temporary_slots) = {
@@ -5489,7 +5468,7 @@ static SdsInstructionRule **three_count_and_index_temporary_slots[] CCM1Q_DATA_A
     0,
 };
 static SdsInstructionRule *standalone_index_scratch_choices[] CCM1Q_DATA_AT(standalone_index_scratch_choices) = {
-    (SdsInstructionRule *)ref_index_scratch_rule,
+    &compiler_rule_operand_register_form_9,
     0,
 };
 static SdsInstructionRule **index_temporary_slots[] CCM1Q_DATA_AT(index_temporary_slots) = {
@@ -5497,7 +5476,7 @@ static SdsInstructionRule **index_temporary_slots[] CCM1Q_DATA_AT(index_temporar
     0,
 };
 static SdsInstructionRule *index_and_register_scratch_choices[] CCM1Q_DATA_AT(index_and_register_scratch_choices) = {
-    (SdsInstructionRule *)ref_index_scratch_rule, (SdsInstructionRule *)register_supplementary_forms_choice_10_data,
+    &compiler_rule_operand_register_form_9, &compiler_rule_operand_register_form_10,
     0,
 };
 CCM1Q_ZERO_SPAN(4);
@@ -5507,8 +5486,8 @@ static SdsInstructionRule **two_index_temporary_slots[] CCM1Q_DATA_AT(two_index_
 };
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule *preferred_register_scratch_choices[] CCM1Q_DATA_AT(preferred_register_scratch_choices) = {
-    (SdsInstructionRule *)ref_register_rule_d0_override, (SdsInstructionRule *)ref_count_scratch_rule,
-    (SdsInstructionRule *)ref_index_scratch_rule, (SdsInstructionRule *)register_supplementary_forms_choice_10_data,
+    &compiler_rule_operand_register_form, &compiler_rule_operand_register_form_2,
+    &compiler_rule_operand_register_form_9, &compiler_rule_operand_register_form_10,
     0,
 };
 CCM1Q_ZERO_SPAN(4);
@@ -6365,8 +6344,8 @@ static char text_rputs_s[12] CCM1Q_DATA_AT(text_rputs_s) = "rputs: %s\n";
 static char text_find_scopes_6[16] CCM1Q_DATA_AT(text_find_scopes_6) = "find_scopes - 6";
 static char text_find_scopes_unknown_action[32] CCM1Q_DATA_AT(text_find_scopes_unknown_action) = "find_scopes - unknown action";
 static SdsInstructionRule *push_operand_choices[] CCM1Q_DATA_AT(push_operand_choices) = {
-    &rule_operand_register_form_9,
-    &rule_operand_register_form_10,
+    &compiler_rule_operand_register_form_9,
+    &compiler_rule_operand_register_form_10,
     &rule_operand_register_form_11,
     &rule_operand_register_form_12,
     &rule_operand_register_form_13,
@@ -7335,13 +7314,13 @@ static char text_sub_lla7_move_la7_0[93] CCM1Q_DATA_AT(text_sub_lla7_move_la7_0)
 static uint8_t test_value_supplementary_forms_padding[3] CCM1Q_DATA_AT(test_value_supplementary_forms_padding) = {0};
 static SdsInstructionRule test_value_supplementary_forms[] CCM1Q_DATA_AT(test_value_supplementary_forms) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_TEST_VALUE, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, 0, tst_bl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, 0, tst_bl_template),
 };
 static SdsInstructionRule test_forms[] CCM1Q_DATA_AT(test_forms) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_TEST_VALUE, 2, 0,
          indirection_or_delegate_words_and_pointers_operand_rules_2, 0, tst_wl_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_TEST_VALUE, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, 0, tst_ll_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, 0, tst_ll_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_TEST_VALUE, 2, 1,
          delegate_words_and_pointers_operand_rules, 0, move_wl1_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_TEST_VALUE, 2, 1,
@@ -7369,7 +7348,7 @@ static SdsInstructionRule bit_field_test_rule_supplementary_forms[] CCM1Q_DATA_A
 };
 static SdsInstructionRule ftst_x_test_rule CCM1Q_DATA_AT(ftst_x_test_rule) =
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_TEST_VALUE, 14, 0,
-         register_operand_supplementary_table_2, 0, ftst_x_l_template);
+         compiler_register_operand_supplementary_table_2, 0, ftst_x_l_template);
 static SdsInstructionRule fpu_test_rules_supplementary_forms[] CCM1Q_DATA_AT(fpu_test_rules_supplementary_forms) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_TEST_VALUE, 14, 0,
          constant_operand_supplementary_table_8_2, 0, ftst_s_l_template),
@@ -7380,9 +7359,9 @@ static SdsInstructionRule fpu_test_rules_supplementary_forms_2[] CCM1Q_DATA_AT(f
 };
 static SdsInstructionRule test_bit_forms[] CCM1Q_DATA_AT(test_bit_forms) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_TEST_BIT, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_10, btst_rl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_10, btst_rl_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_TEST_BIT, 2, 0,
-         constant_integers_and_pointers_operand_rules_10, indirection_or_delegate_byte_integers_operand_rules, btst_lr_template),
+         constant_integers_and_pointers_operand_rules_10, compiler_indirection_or_delegate_byte_integers_operand_rules, btst_lr_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_TEST_BIT, 2, 0,
          delegate_words_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_11, btst_rl_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_TEST_BIT, 2, 0,
@@ -7440,15 +7419,15 @@ static SdsInstructionRule *test_bit_rules_table[] CCM1Q_DATA_AT(test_bit_rules_t
 static uint8_t test_bit_rules_table_alignment[4] CCM1Q_DATA_AT(test_bit_rules_table_alignment) = {0};
 static SdsInstructionRule add_assign_forms[] CCM1Q_DATA_AT(add_assign_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_19, subq_brl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_19, subq_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_20, addq_brl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_20, addq_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 0,
          delegate_byte_integers_operand_rules, operand_byte_integers_operand_rules, add_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 0,
          indirection_or_delegate_byte_integers_operand_rules_2, delegate_byte_integers_operand_rules, add_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, add_brl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, add_brl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 0,
          delegate_words_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_19, subq_wrl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
@@ -7474,13 +7453,13 @@ static SdsInstructionRule add_assign_forms[] CCM1Q_DATA_AT(add_assign_forms) = {
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
          delegate_longs_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_19, subq_lrl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_19, subq_lrl_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_19, subq_lrl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 0,
          delegate_longs_and_pointers_operand_rules_3, constant_integers_and_pointers_operand_rules_20, addq_lrl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
          delegate_longs_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_20, addq_lrl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_20, addq_lrl_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_20, addq_lrl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 0,
          delegate_longs_and_pointers_operand_rules_2, operand_integers_and_pointers_operand_rules, lea_rll_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 0,
@@ -7492,7 +7471,7 @@ static SdsInstructionRule add_assign_forms[] CCM1Q_DATA_AT(add_assign_forms) = {
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 9,
          indirection_or_delegate_longs_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_8, imoveq_lr1_zadd_l_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, add_lrl_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, add_lrl_template),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 5,
          indirection_floats_operand_rules, indirection_single_float_operand_rules, xnaddes_yj2_template),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 0, 5,
@@ -7534,29 +7513,29 @@ static uint32_t add_assign_rules_30 CCM1Q_DATA_AT(add_assign_rules_30) = 0;
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule fpu_add_rules_supplementary_forms[] CCM1Q_DATA_AT(fpu_add_rules_supplementary_forms) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, register_operand_supplementary_table_2, fadd_x_r_l_template),
+         compiler_register_operand_supplementary_table_2, compiler_register_operand_supplementary_table_2, fadd_x_r_l_template),
 };
 static SdsInstructionRule fpu_add_rules_supplementary_forms_2[] CCM1Q_DATA_AT(fpu_add_rules_supplementary_forms_2) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_7_2, fadd_s_r_l_template),
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_7_2, fadd_s_r_l_template),
 };
 static SdsInstructionRule fadd_s_add_assign_rule CCM1Q_DATA_AT(fadd_s_add_assign_rule) =
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_8_2, fadd_s_r_l_2);
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_8_2, fadd_s_r_l_2);
 static SdsInstructionRule fadd_d_add_assign_rule CCM1Q_DATA_AT(fadd_d_add_assign_rule) =
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_9_2, fadd_d_r_l);
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_9_2, fadd_d_r_l);
 static SdsInstructionRule sub_assign_forms[] CCM1Q_DATA_AT(sub_assign_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_19, addq_brl_0_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_19, addq_brl_0_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_20, subq_brl_0_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_20, subq_brl_0_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 0,
          delegate_byte_integers_operand_rules, operand_byte_integers_operand_rules, sub_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 0,
          indirection_or_delegate_byte_integers_operand_rules_2, delegate_byte_integers_operand_rules, sub_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, sub_brl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, sub_brl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 0,
          delegate_words_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_19, addq_wrl_0_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 0, 0,
@@ -7582,13 +7561,13 @@ static SdsInstructionRule sub_assign_forms[] CCM1Q_DATA_AT(sub_assign_forms) = {
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 0, 0,
          delegate_longs_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_19, addq_lrl_0_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_19, addq_lrl_0_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_19, addq_lrl_0_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 0,
          delegate_longs_and_pointers_operand_rules_3, constant_integers_and_pointers_operand_rules_20, subq_lrl_0_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 0, 0,
          delegate_longs_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_20, subq_lrl_0_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_20, subq_lrl_0_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_20, subq_lrl_0_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 0, 0,
          delegate_longs_and_pointers_operand_rules_2, operand_integers_and_pointers_operand_rules, sub_wrl_0_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 0,
@@ -7600,7 +7579,7 @@ static SdsInstructionRule sub_assign_forms[] CCM1Q_DATA_AT(sub_assign_forms) = {
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 9,
          indirection_or_delegate_longs_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_8, imoveq_lr1_zsub_l_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, sub_lrl_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, sub_lrl_template),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 0, 5,
          indirection_floats_operand_rules, indirection_single_float_operand_rules, xnsubes_yj2_template),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 0, 5,
@@ -7642,23 +7621,23 @@ static uint32_t sub_assign_rules_30 CCM1Q_DATA_AT(sub_assign_rules_30) = 0;
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule fpu_subtract_rules_supplementary_forms[] CCM1Q_DATA_AT(fpu_subtract_rules_supplementary_forms) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, register_operand_supplementary_table_2, fsub_x_r_l_template),
+         compiler_register_operand_supplementary_table_2, compiler_register_operand_supplementary_table_2, fsub_x_r_l_template),
 };
 static SdsInstructionRule fpu_subtract_rules_supplementary_forms_2[] CCM1Q_DATA_AT(fpu_subtract_rules_supplementary_forms_2) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_7_2, fsub_s_r_l_template),
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_7_2, fsub_s_r_l_template),
 };
 static SdsInstructionRule fsub_s_sub_assign_rule CCM1Q_DATA_AT(fsub_s_sub_assign_rule) =
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_8_2, fsub_s_r_l_2);
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_8_2, fsub_s_r_l_2);
 static SdsInstructionRule fsub_d_sub_assign_rule CCM1Q_DATA_AT(fsub_d_sub_assign_rule) =
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_9_2, fsub_d_r_l);
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_9_2, fsub_d_r_l);
 static SdsInstructionRule comparison_forms[] CCM1Q_DATA_AT(comparison_forms) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_21, tst_bl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_21, tst_bl_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, cmp_brl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, cmp_brl_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
          delegate_byte_integers_operand_rules_2, operand_byte_integers_operand_rules, cmp_brl_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
@@ -7672,13 +7651,13 @@ static SdsInstructionRule comparison_forms[] CCM1Q_DATA_AT(comparison_forms) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
          indirection_words_and_pointers_operand_rules, indirection_words_and_pointers_operand_rules, cmp_wrl_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_21, tst_ll_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_21, tst_ll_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 9,
          delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_8, imoveq_lr1_zcmp_l_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
          delegate_longs_and_pointers_operand_rules_2, operand_integers_and_pointers_operand_rules, cmp_wrl_0_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, cmp_lrl_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, cmp_lrl_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
          delegate_longs_and_pointers_operand_rules, operand_longs_and_pointers_operand_rules, cmp_lrl_template),
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
@@ -7714,7 +7693,7 @@ static uint32_t test_value_rules_20 CCM1Q_DATA_AT(test_value_rules_20) = 0;
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule fpu_compare_rules_supplementary_forms[] CCM1Q_DATA_AT(fpu_compare_rules_supplementary_forms) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_6_2, ftst_x_l_template),
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_6_2, ftst_x_l_template),
 };
 static SdsInstructionRule fpu_compare_rules_supplementary_forms_2[] CCM1Q_DATA_AT(fpu_compare_rules_supplementary_forms_2) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
@@ -7725,16 +7704,16 @@ static SdsInstructionRule ftst_d_test_value_rule CCM1Q_DATA_AT(ftst_d_test_value
          constant_operand_supplementary_table_9_2, constant_operand_supplementary_table_6_2, ftst_d_l_template);
 static SdsInstructionRule fcmp_x_test_value_rule CCM1Q_DATA_AT(fcmp_x_test_value_rule) =
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
-         register_operand_supplementary_table_2, register_operand_supplementary_table_2, fcmp_x_r_l);
+         compiler_register_operand_supplementary_table_2, compiler_register_operand_supplementary_table_2, fcmp_x_r_l);
 static SdsInstructionRule fcmp_s_immediate_test_value_rule CCM1Q_DATA_AT(fcmp_s_immediate_test_value_rule) =
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_7_2, fcmp_s_r_l);
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_7_2, fcmp_s_r_l);
 static SdsInstructionRule fcmp_s_test_value_rule CCM1Q_DATA_AT(fcmp_s_test_value_rule) =
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_8_2, fcmp_s_r_l_2);
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_8_2, fcmp_s_r_l_2);
 static SdsInstructionRule fcmp_d_test_value_rule CCM1Q_DATA_AT(fcmp_d_test_value_rule) =
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPARE, 0, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_9_2, fcmp_d_r_l);
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_9_2, fcmp_d_r_l);
 static SdsInstructionRule multiply_assign_supplementary_forms[] CCM1Q_DATA_AT(multiply_assign_supplementary_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_MULTIPLY_ASSIGN, 0, 0,
          delegate_byte_integers_operand_rules, delegate_byte_integers_operand_rules, mulu_wrl_template),
@@ -7768,18 +7747,18 @@ static SdsInstructionRule long_multiply_assign_rules_supplementary_forms[] CCM1Q
 };
 static SdsInstructionRule fpu_multiply_rules_supplementary_forms[] CCM1Q_DATA_AT(fpu_multiply_rules_supplementary_forms) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_MULTIPLY_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, register_operand_supplementary_table_2, fmul_x_r_l_template),
+         compiler_register_operand_supplementary_table_2, compiler_register_operand_supplementary_table_2, fmul_x_r_l_template),
 };
 static SdsInstructionRule fpu_multiply_rules_supplementary_forms_2[] CCM1Q_DATA_AT(fpu_multiply_rules_supplementary_forms_2) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_MULTIPLY_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_7_2, fmul_s_r_l_template),
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_7_2, fmul_s_r_l_template),
 };
 static SdsInstructionRule fmul_s_mul_assign_rule CCM1Q_DATA_AT(fmul_s_mul_assign_rule) =
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_MULTIPLY_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_8_2, fmul_s_r_l_2);
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_8_2, fmul_s_r_l_2);
 static SdsInstructionRule fmul_d_mul_assign_rule CCM1Q_DATA_AT(fmul_d_mul_assign_rule) =
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_MULTIPLY_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_9_2, fmul_d_r_l);
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_9_2, fmul_d_r_l);
 static SdsInstructionRule div_assign_forms[] CCM1Q_DATA_AT(div_assign_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_DIVIDE_ASSIGN, 0, 0,
          delegate_unsigned_byte_operand_rules, delegate_unsigned_byte_operand_rules, and_l0xff_land_w0_template),
@@ -7825,18 +7804,18 @@ static SdsInstructionRule long_divide_assign_rules_supplementary_forms_2[] CCM1Q
 };
 static SdsInstructionRule fpu_divide_rules_supplementary_forms[] CCM1Q_DATA_AT(fpu_divide_rules_supplementary_forms) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_DIVIDE_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, register_operand_supplementary_table_2, fdiv_x_r_l_template),
+         compiler_register_operand_supplementary_table_2, compiler_register_operand_supplementary_table_2, fdiv_x_r_l_template),
 };
 static SdsInstructionRule fpu_divide_rules_supplementary_forms_2[] CCM1Q_DATA_AT(fpu_divide_rules_supplementary_forms_2) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_DIVIDE_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_7_2, fdiv_s_r_l_template),
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_7_2, fdiv_s_r_l_template),
 };
 static SdsInstructionRule fdiv_s_div_assign_rule CCM1Q_DATA_AT(fdiv_s_div_assign_rule) =
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_DIVIDE_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_8_2, fdiv_s_r_l_2);
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_8_2, fdiv_s_r_l_2);
 static SdsInstructionRule fdiv_d_div_assign_rule CCM1Q_DATA_AT(fdiv_d_div_assign_rule) =
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_DIVIDE_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_9_2, fdiv_d_r_l);
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_9_2, fdiv_d_r_l);
 static SdsInstructionRule remainder_assign_forms[] CCM1Q_DATA_AT(remainder_assign_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_REMAINDER_ASSIGN, 0, 0,
          delegate_unsigned_byte_operand_rules, delegate_unsigned_byte_operand_rules, and_l0xff_land_w0_0_template),
@@ -7882,13 +7861,13 @@ static SdsInstructionRule signed_long_remainder_stack_rule CCM1Q_DATA_AT(signed_
          delegate_signed_long_operand_rules_3, delegate_signed_long_operand_rules_3, move_l_r_a7_divsl_l_a7_r);
 static SdsInstructionRule shift_left_assign_forms[] CCM1Q_DATA_AT(shift_left_assign_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_LEFT_ASSIGN, 2, 0,
-         delegate_byte_integers_operand_rules, register_integers_and_pointers_operand_rules, lsl_brl_template),
+         delegate_byte_integers_operand_rules, compiler_register_integers_and_pointers_operand_rules, lsl_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_LEFT_ASSIGN, 2, 0,
          delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules, add_bll_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_LEFT_ASSIGN, 2, 0,
          delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_20, lsl_brl_0_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_LEFT_ASSIGN, 2, 0,
-         delegate_words_and_pointers_operand_rules_2, register_integers_and_pointers_operand_rules, lsl_wrl_template),
+         delegate_words_and_pointers_operand_rules_2, compiler_register_integers_and_pointers_operand_rules, lsl_wrl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_LEFT_ASSIGN, 2, 0,
          delegate_words_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules, add_wll_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_LEFT_ASSIGN, 2, 0,
@@ -7896,7 +7875,7 @@ static SdsInstructionRule shift_left_assign_forms[] CCM1Q_DATA_AT(shift_left_ass
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_LEFT_ASSIGN, 2, 0,
          indirection_or_delegate_words_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules, lsl_wl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_LEFT_ASSIGN, 2, 0,
-         delegate_longs_and_pointers_operand_rules_3, register_integers_and_pointers_operand_rules, lsl_lrl_template),
+         delegate_longs_and_pointers_operand_rules_3, compiler_register_integers_and_pointers_operand_rules, lsl_lrl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_LEFT_ASSIGN, 2, 0,
          delegate_longs_and_pointers_operand_rules_3, constant_integers_and_pointers_operand_rules, add_lll_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_LEFT_ASSIGN, 2, 0,
@@ -7918,33 +7897,33 @@ static SdsInstructionRule *shift_left_assign_rules_supplementary_table[] CCM1Q_D
 static uint8_t shift_left_assign_rules_supplementary_table_padding[4] CCM1Q_DATA_AT(shift_left_assign_rules_supplementary_table_padding) = {0};
 static SdsInstructionRule shift_right_assign_supplementary_forms[] CCM1Q_DATA_AT(shift_right_assign_supplementary_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
-         delegate_signed_byte_operand_rules, register_integers_and_pointers_operand_rules, asr_b_r_l_template),
+         delegate_signed_byte_operand_rules, compiler_register_integers_and_pointers_operand_rules, asr_b_r_l_template),
 };
 static SdsInstructionRule shift_right_assign_forms[] CCM1Q_DATA_AT(shift_right_assign_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
          delegate_signed_byte_operand_rules, constant_integers_and_pointers_operand_rules_20, asr_brl_0_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
-         delegate_unsigned_byte_operand_rules, register_integers_and_pointers_operand_rules, lsr_brl_template),
+         delegate_unsigned_byte_operand_rules, compiler_register_integers_and_pointers_operand_rules, lsr_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
          delegate_unsigned_byte_operand_rules, constant_integers_and_pointers_operand_rules_20, lsr_brl_0_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
-         delegate_signed_word_operand_rules_2, register_integers_and_pointers_operand_rules, asr_wrl_template),
+         delegate_signed_word_operand_rules_2, compiler_register_integers_and_pointers_operand_rules, asr_wrl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
          delegate_signed_word_operand_rules_2, constant_integers_and_pointers_operand_rules_20, asr_wrl_0_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
          delegate_signed_word_operand_rules_4, constant_integers_and_pointers_operand_rules, asr_wl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
-         delegate_unsigned_words_and_pointers_operand_rules, register_integers_and_pointers_operand_rules, lsr_wrl_template),
+         delegate_unsigned_words_and_pointers_operand_rules, compiler_register_integers_and_pointers_operand_rules, lsr_wrl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
          delegate_unsigned_words_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_20, lsr_wrl_0_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
          delegate_unsigned_words_and_pointers_operand_rules_3, constant_integers_and_pointers_operand_rules, lsr_wl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
-         delegate_signed_long_operand_rules_3, register_integers_and_pointers_operand_rules, asr_lrl_template),
+         delegate_signed_long_operand_rules_3, compiler_register_integers_and_pointers_operand_rules, asr_lrl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
          delegate_signed_long_operand_rules_3, constant_integers_and_pointers_operand_rules_20, asr_lrl_0_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
-         delegate_unsigned_longs_and_pointers_operand_rules_3, register_integers_and_pointers_operand_rules, lsr_lrl_template),
+         delegate_unsigned_longs_and_pointers_operand_rules_3, compiler_register_integers_and_pointers_operand_rules, lsr_lrl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_RIGHT_ASSIGN, 2, 0,
          delegate_unsigned_longs_and_pointers_operand_rules_3, constant_integers_and_pointers_operand_rules_20, lsr_lrl_0_template),
 };
@@ -7968,7 +7947,7 @@ static SdsInstructionRule *shift_right_assign_rules_supplementary_table[] CCM1Q_
 static uint8_t shift_right_assign_rules_supplementary_table_padding[4] CCM1Q_DATA_AT(shift_right_assign_rules_supplementary_table_padding) = {0};
 static SdsInstructionRule and_assign_supplementary_forms[] CCM1Q_DATA_AT(and_assign_supplementary_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_AND_ASSIGN, 0, 0,
-         indirection_or_delegate_byte_integers_operand_rules, operand_constant_rules_3_2, bclr_rl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, operand_constant_rules_3_2, bclr_rl_template),
 };
 static SdsInstructionRule and_assign_forms[] CCM1Q_DATA_AT(and_assign_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_AND_ASSIGN, 2, 0,
@@ -7976,7 +7955,7 @@ static SdsInstructionRule and_assign_forms[] CCM1Q_DATA_AT(and_assign_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_AND_ASSIGN, 2, 0,
          indirection_or_delegate_byte_integers_operand_rules_2, delegate_byte_integers_operand_rules, and_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_AND_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, and_brl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, and_brl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_AND_ASSIGN, 0, 0,
          delegate_words_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_22, bclr_rl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_AND_ASSIGN, 0, 0,
@@ -8006,7 +7985,7 @@ static SdsInstructionRule and_assign_forms[] CCM1Q_DATA_AT(and_assign_forms) = {
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_AND_ASSIGN, 2, 9,
          indirection_or_delegate_longs_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_8, imoveq_lr1_zand_l_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_AND_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, and_lrl_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, and_lrl_template),
 };
 static SdsInstructionRule *and_assign_rules_table[] CCM1Q_DATA_AT(and_assign_rules_table) = {
     &rule_byte_and_assign_form,
@@ -8032,13 +8011,13 @@ static SdsInstructionRule *and_assign_rules_table[] CCM1Q_DATA_AT(and_assign_rul
 };
 static SdsInstructionRule or_assign_forms[] CCM1Q_DATA_AT(or_assign_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_OR_ASSIGN, 0, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_10, bset_rl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_10, bset_rl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_OR_ASSIGN, 2, 0,
          delegate_byte_integers_operand_rules, operand_byte_integers_operand_rules_2, or_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_OR_ASSIGN, 2, 0,
          indirection_or_delegate_byte_integers_operand_rules_2, delegate_byte_integers_operand_rules, or_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_OR_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, or_brl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, or_brl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_OR_ASSIGN, 0, 0,
          delegate_words_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_11, bset_rl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_OR_ASSIGN, 0, 0,
@@ -8068,7 +8047,7 @@ static SdsInstructionRule or_assign_forms[] CCM1Q_DATA_AT(or_assign_forms) = {
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_OR_ASSIGN, 2, 9,
          indirection_or_delegate_longs_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_8, imoveq_lr1_zor_l1_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_OR_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, or_lrl_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, or_lrl_template),
 };
 static SdsInstructionRule *or_assign_rules_table[] CCM1Q_DATA_AT(or_assign_rules_table) = {
     &rule_or_assign_forms_choice_1,
@@ -8094,11 +8073,11 @@ static SdsInstructionRule *or_assign_rules_table[] CCM1Q_DATA_AT(or_assign_rules
 };
 static SdsInstructionRule xor_assign_forms[] CCM1Q_DATA_AT(xor_assign_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_XOR_ASSIGN, 0, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_10, bchg_rl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_10, bchg_rl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_XOR_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, delegate_byte_integers_operand_rules, eor_brl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, delegate_byte_integers_operand_rules, eor_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_XOR_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, eor_brl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_byte_integers_operand_rules, eor_brl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_XOR_ASSIGN, 0, 0,
          delegate_words_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_11, bchg_rl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_XOR_ASSIGN, 0, 0,
@@ -8120,11 +8099,11 @@ static SdsInstructionRule xor_assign_forms[] CCM1Q_DATA_AT(xor_assign_forms) = {
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_XOR_ASSIGN, 0, 0,
          delegate_longs_and_pointers_operand_rules_4, constant_integers_and_pointers_operand_rules_18, bchg_r0x18_l_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_XOR_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, delegate_longs_and_pointers_operand_rules_3, eor_lrl_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, delegate_longs_and_pointers_operand_rules_3, eor_lrl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_XOR_ASSIGN, 2, 9,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_8, imoveq_lr1_zeor_l_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_8, imoveq_lr1_zeor_l_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_XOR_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, eor_lrl_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_or_delegate_longs_and_pointers_operand_rules, eor_lrl_template),
 };
 static SdsInstructionRule *xor_assign_rules_table[] CCM1Q_DATA_AT(xor_assign_rules_table) = {
     &rule_xor_assign_forms_choice_1,
@@ -8148,11 +8127,11 @@ static SdsInstructionRule *xor_assign_rules_table[] CCM1Q_DATA_AT(xor_assign_rul
 static uint8_t xor_assign_rules_table_alignment[4] CCM1Q_DATA_AT(xor_assign_rules_table_alignment) = {0};
 static SdsInstructionRule neg_in_place_forms[] CCM1Q_DATA_AT(neg_in_place_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_NEGATE_IN_PLACE, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, 0, neg_bl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, 0, neg_bl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_NEGATE_IN_PLACE, 2, 0,
          indirection_or_delegate_words_and_pointers_operand_rules_2, 0, neg_wl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_NEGATE_IN_PLACE, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, 0, neg_ll_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, 0, neg_ll_template),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_NEGATE_IN_PLACE, 0, 0,
          delegate_single_float_operand_rules, 0, eori_w0x8000_l_template),
 };
@@ -8174,15 +8153,15 @@ static SdsInstructionRule *neg_in_place_rules_table[] CCM1Q_DATA_AT(neg_in_place
 static uint8_t neg_in_place_rules_table_alignment[4] CCM1Q_DATA_AT(neg_in_place_rules_table_alignment) = {0};
 static SdsInstructionRule fpu_negate_rules_supplementary_forms[] CCM1Q_DATA_AT(fpu_negate_rules_supplementary_forms) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_NEGATE_IN_PLACE, 14, 0,
-         register_operand_supplementary_table_2, register_operand_supplementary_table_2, fneg_x_l_template),
+         compiler_register_operand_supplementary_table_2, compiler_register_operand_supplementary_table_2, fneg_x_l_template),
 };
 static SdsInstructionRule complement_in_place_forms[] CCM1Q_DATA_AT(complement_in_place_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPLEMENT_IN_PLACE, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, 0, not_bl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, 0, not_bl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPLEMENT_IN_PLACE, 2, 0,
          indirection_or_delegate_words_and_pointers_operand_rules_2, 0, not_wl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_COMPLEMENT_IN_PLACE, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, 0, not_ll_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, 0, not_ll_template),
 };
 static SdsInstructionRule *complement_in_place_rules_table[] CCM1Q_DATA_AT(complement_in_place_rules_table) = {
     &rule_complement_in_place_forms_choice_1,
@@ -8192,19 +8171,19 @@ static SdsInstructionRule *complement_in_place_rules_table[] CCM1Q_DATA_AT(compl
 };
 static SdsInstructionRule extend_in_place_forms[] CCM1Q_DATA_AT(extend_in_place_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 0, 0,
-         operand_byte_integers_operand_rules, 0, empty_template_2),
+         operand_byte_integers_operand_rules, 0, compiler_empty_template_2),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 0, 0,
-         delegate_words_and_pointers_operand_rules_2, 0, empty_template_2),
+         delegate_words_and_pointers_operand_rules_2, 0, compiler_empty_template_2),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 0, 0,
-         delegate_longs_and_pointers_operand_rules_3, 0, empty_template_2),
+         delegate_longs_and_pointers_operand_rules_3, 0, compiler_empty_template_2),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 2, 0,
          delegate_signed_byte_operand_rules, 0, ext_wl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 2, 0,
          delegate_unsigned_byte_operand_rules, 0, and_w0xff_l_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 0, 0,
-         operand_words_and_pointers_operand_rules, 0, empty_template_2),
+         operand_words_and_pointers_operand_rules, 0, compiler_empty_template_2),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 0, 0,
-         delegate_longs_and_pointers_operand_rules, 0, empty_template_2),
+         delegate_longs_and_pointers_operand_rules, 0, compiler_empty_template_2),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 2, 0,
          delegate_signed_byte_operand_rules, 0, ext_wlext_ll_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 2, 0,
@@ -8216,11 +8195,11 @@ static SdsInstructionRule extend_in_place_forms[] CCM1Q_DATA_AT(extend_in_place_
 };
 static SdsInstructionRule extend_in_place_supplementary_forms[] CCM1Q_DATA_AT(extend_in_place_supplementary_forms) = {
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 0, 0,
-         operand_longs_and_pointers_operand_rules, 0, empty_template_2),
+         operand_longs_and_pointers_operand_rules, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 0, 0,
-         indirection_or_delegate_single_float_operand_rules, 0, empty_template_2),
+         indirection_or_delegate_single_float_operand_rules, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 0, 0,
-         operand_delegate_rules_5_2, 0, empty_template_2),
+         operand_delegate_rules_5_2, 0, compiler_empty_template_2),
 };
 static SdsInstructionRule *extend_in_place_rules_table[] CCM1Q_DATA_AT(extend_in_place_rules_table) = {
     &rule_extend_in_place_forms_choice_1,
@@ -8247,33 +8226,33 @@ static SdsInstructionRule byte_extension_rule_supplementary_forms[] CCM1Q_DATA_A
 };
 static SdsInstructionRule fpu_extend_rules_supplementary_forms[] CCM1Q_DATA_AT(fpu_extend_rules_supplementary_forms) = {
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 0, 0,
-         delegate_operand_supplementary_table_9_2, 0, empty_template_2),
+         delegate_operand_supplementary_table_9_2, 0, compiler_empty_template_2),
 };
 static SdsInstructionRule fpu_extend_rules_supplementary_forms_2[] CCM1Q_DATA_AT(fpu_extend_rules_supplementary_forms_2) = {
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_EXTEND_IN_PLACE, 0, 0,
-         delegate_operand_supplementary_table_10_2, 0, empty_template_2),
+         delegate_operand_supplementary_table_10_2, 0, compiler_empty_template_2),
 };
 static SdsInstructionRule bit_field_test_forms[] CCM1Q_DATA_AT(bit_field_test_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 0, 0,
-         delegate_signed_byte_operand_rules, constant_integers_and_pointers_operand_rules_30, empty_template_2),
+         delegate_signed_byte_operand_rules, constant_integers_and_pointers_operand_rules_30, compiler_empty_template_2),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 0, 0,
-         delegate_unsigned_byte_operand_rules, constant_integers_and_pointers_operand_rules_30, empty_template_2),
+         delegate_unsigned_byte_operand_rules, constant_integers_and_pointers_operand_rules_30, compiler_empty_template_2),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 2, 0,
          delegate_signed_byte_operand_rules, constant_integers_and_pointers_operand_rules_20, btst_lr1_lbeq_sgo_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 2, 0,
          delegate_unsigned_byte_operand_rules, constant_integers_and_pointers_operand_rules_20, and_b1_r1_l_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 0, 0,
-         delegate_signed_word_operand_rules_2, constant_integers_and_pointers_operand_rules_31, empty_template_2),
+         delegate_signed_word_operand_rules_2, constant_integers_and_pointers_operand_rules_31, compiler_empty_template_2),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 0, 0,
-         delegate_unsigned_words_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_31, empty_template_2),
+         delegate_unsigned_words_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_31, compiler_empty_template_2),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 2, 0,
          delegate_signed_word_operand_rules_2, constant_integers_and_pointers_operand_rules_32, btst_lr1_lbeq_sgo_0_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 2, 0,
          delegate_unsigned_words_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_32, and_w1_r1_l_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 0, 0,
-         delegate_signed_long_operand_rules_3, constant_integers_and_pointers_operand_rules_33, empty_template_2),
+         delegate_signed_long_operand_rules_3, constant_integers_and_pointers_operand_rules_33, compiler_empty_template_2),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 0, 0,
-         delegate_unsigned_longs_and_pointers_operand_rules_3, constant_integers_and_pointers_operand_rules_33, empty_template_2),
+         delegate_unsigned_longs_and_pointers_operand_rules_3, constant_integers_and_pointers_operand_rules_33, compiler_empty_template_2),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 2, 0,
          delegate_signed_long_operand_rules_3, constant_integers_and_pointers_operand_rules_34, btst_lr1_lbeq_sgo_1_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_BIT_FIELD_TEST, 2, 0,
@@ -8693,13 +8672,13 @@ static char text_bfextu_r_l[14] CCM1Q_DATA_AT(text_bfextu_r_l) = "\tBFEXTU\t$r,$
 static uint8_t assign_supplementary_forms_padding[2] CCM1Q_DATA_AT(assign_supplementary_forms_padding) = {0};
 static SdsInstructionRule assign_supplementary_forms[] CCM1Q_DATA_AT(assign_supplementary_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_21, clr_b_l_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_21, clr_b_l_template),
 };
 static SdsInstructionRule direct_move_assignment_forms[] CCM1Q_DATA_AT(direct_move_assignment_forms) = {
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 0,
          delegate_byte_integers_operand_rules, constant_integers_and_pointers_operand_rules_8, moveq_lrl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 0,
-         indirection_or_delegate_byte_integers_operand_rules, operand_byte_integers_operand_rules, move_brl_template),
+         compiler_indirection_or_delegate_byte_integers_operand_rules, operand_byte_integers_operand_rules, move_brl_template),
     RULE(M68K_CLASSES_BYTE_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 255,
          indirection_all_matchable_operand_rules_4, delegate_byte_integers_operand_rules, move_ll2_a7_move_l_0_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 0,
@@ -8717,11 +8696,11 @@ static SdsInstructionRule direct_move_assignment_forms[] CCM1Q_DATA_AT(direct_mo
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 0,
          delegate_longs_and_pointers_operand_rules_3, constant_integers_and_pointers_operand_rules_8, moveq_lrl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_21, clr_ll_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_21, clr_ll_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 9,
-         indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_8, imoveq_lr1_zmove_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, constant_integers_and_pointers_operand_rules_8, imoveq_lr1_zmove_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 0,
-         indirection_or_delegate_longs_and_pointers_operand_rules, operand_longs_and_pointers_operand_rules, move_lrl_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, operand_longs_and_pointers_operand_rules, move_lrl_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 0,
          delegate_longs_and_pointers_operand_rules_2, constant_integers_and_pointers_operand_rules_21, sub_lll_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 0,
@@ -8743,19 +8722,19 @@ static SdsInstructionRule assign_supplementary_forms_2[] CCM1Q_DATA_AT(assign_su
 };
 static SdsInstructionRule effective_address_assignment_forms[] CCM1Q_DATA_AT(effective_address_assignment_forms) = {
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, delegate_word_or_long_integers_and_pointers_operand_rules_4, lea_rl_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, delegate_word_or_long_integers_and_pointers_operand_rules_4, lea_rl_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 8,
          indirection_or_delegate_words_and_pointers_operand_rules_2, delegate_word_or_long_integers_and_pointers_operand_rules_4, lea_r1_move_w1_l_template),
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 8,
-         indirection_or_delegate_longs_and_pointers_operand_rules, delegate_word_or_long_integers_and_pointers_operand_rules_4, lea_r1_move_l1_l_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, delegate_word_or_long_integers_and_pointers_operand_rules_4, lea_r1_move_l1_l_template),
     RULE(M68K_CLASSES_WORD_OR_LONG_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 0,
-         register_word_or_long_integers_and_pointers_operand_rules, pc_relative_symbol_word_or_long_integers_and_pointers_operand_rules_2, move_lrglglea_gp_template),
+         compiler_register_word_or_long_integers_and_pointers_operand_rules, pc_relative_symbol_word_or_long_integers_and_pointers_operand_rules_2, move_lrglglea_gp_template),
     RULE(M68K_CLASSES_WORDS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 8,
          indirection_or_delegate_words_and_pointers_operand_rules_2, pc_relative_symbol_word_or_long_integers_and_pointers_operand_rules_2, move_lrg1_glea_gp_template),
 };
 static SdsInstructionRule assign_supplementary_forms_3[] CCM1Q_DATA_AT(assign_supplementary_forms_3) = {
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 8,
-         indirection_or_delegate_longs_and_pointers_operand_rules, pc_relative_symbol_word_or_long_integers_and_pointers_operand_rules_2, move_l_r_g_1_g_lea_g_pc_1_template),
+         compiler_indirection_or_delegate_longs_and_pointers_operand_rules, pc_relative_symbol_word_or_long_integers_and_pointers_operand_rules_2, move_l_r_g_1_g_lea_g_pc_1_template),
     RULE(M68K_CLASS_AGGREGATE_OR_MEMBER_POINTER, RULE_SIZE_SET_BYTE, EXPR_ASSIGN, 0, 0,
          operand_delegate_rules_11_2, operand_delegate_rules_8_2, move_brl_template),
     RULE(M68K_CLASS_AGGREGATE_OR_MEMBER_POINTER, RULE_SIZE_SET_BYTE_ALIGNED_WORD, EXPR_ASSIGN, 0, 0,
@@ -8856,15 +8835,15 @@ static SdsInstructionRule bit_field_assignment_rules_supplementary_forms[] CCM1Q
 };
 static SdsInstructionRule bit_field_assignment_rules_supplementary_forms_2[] CCM1Q_DATA_AT(bit_field_assignment_rules_supplementary_forms_2) = {
     RULE(M68K_CLASS_SIGNED_BYTE_BIT_FIELD | M68K_CLASS_SIGNED_WORD_BIT_FIELD | M68K_CLASS_SIGNED_LONG_BIT_FIELD | M68K_CLASS_UNSIGNED_BYTE_BIT_FIELD | M68K_CLASS_UNSIGNED_WORD_BIT_FIELD | M68K_CLASS_UNSIGNED_LONG_BIT_FIELD, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 0,
-         delegate_operand_supplementary_table_7_2, register_integers_and_pointers_operand_rules, bfins_r_l_o_l_template),
+         delegate_operand_supplementary_table_7_2, compiler_register_integers_and_pointers_operand_rules, bfins_r_l_o_l_template),
 };
 static SdsInstructionRule fpu_assign_rules_supplementary_forms[] CCM1Q_DATA_AT(fpu_assign_rules_supplementary_forms) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_6_2, fmovecr_x_0x0f_l_template),
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_6_2, fmovecr_x_0x0f_l_template),
 };
 static SdsInstructionRule fpu_assign_rules_supplementary_forms_2[] CCM1Q_DATA_AT(fpu_assign_rules_supplementary_forms_2) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, constant_operand_supplementary_table_11_2, fmovecr_x_0x32_l_template),
+         compiler_register_operand_supplementary_table_2, constant_operand_supplementary_table_11_2, fmovecr_x_0x32_l_template),
 };
 static SdsInstructionRule fpu_assign_rules_supplementary_forms_3[] CCM1Q_DATA_AT(fpu_assign_rules_supplementary_forms_3) = {
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 14, 0,
@@ -8888,7 +8867,7 @@ static SdsInstructionRule fpu_assign_rules_supplementary_forms_7[] CCM1Q_DATA_AT
 };
 static SdsInstructionRule fpu_assign_rules_supplementary_forms_8[] CCM1Q_DATA_AT(fpu_assign_rules_supplementary_forms_8) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, register_operand_supplementary_table_2, fmove_x_r_l_template),
+         compiler_register_operand_supplementary_table_2, compiler_register_operand_supplementary_table_2, fmove_x_r_l_template),
 };
 static SdsInstructionRule fpu_assign_rules_supplementary_forms_9[] CCM1Q_DATA_AT(fpu_assign_rules_supplementary_forms_9) = {
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 255,
@@ -8909,7 +8888,7 @@ static SdsInstructionRule move_quick_alternate_assignment_rule CCM1Q_DATA_AT(mov
          delegate_longs_and_pointers_operand_rules_3, constant_integers_and_pointers_operand_rules_21, moveq_lrl_template);
 static SdsInstructionRule add_supplementary_forms_11[] CCM1Q_DATA_AT(add_supplementary_forms_11) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ADD, 0, 0,
-         indirection_floats_operand_rules, operand_indirection_rules_4_2, empty_template_2),
+         indirection_floats_operand_rules, compiler_operand_indirection_rules_4_2, compiler_empty_template_2),
 };
 static SdsInstructionRule *operand_add_rules[] CCM1Q_DATA_AT(operand_add_rules) = {
     &rule_operand_add_form_5,
@@ -8929,7 +8908,7 @@ static SdsInstructionRule *addition_rules_supplementary_table[] CCM1Q_DATA_AT(ad
 static uint8_t addition_rules_supplementary_table_padding[4] CCM1Q_DATA_AT(addition_rules_supplementary_table_padding) = {0};
 static SdsInstructionRule subtract_supplementary_forms[] CCM1Q_DATA_AT(subtract_supplementary_forms) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SUBTRACT, 0, 0,
-         indirection_floats_operand_rules, operand_indirection_rules_4_2, empty_template_2),
+         indirection_floats_operand_rules, compiler_operand_indirection_rules_4_2, compiler_empty_template_2),
 };
 static SdsInstructionRule *operand_subtract_rules[] CCM1Q_DATA_AT(operand_subtract_rules) = {
     &rule_operand_subtract_form,
@@ -8949,7 +8928,7 @@ static SdsInstructionRule *subtraction_rules_supplementary_table[] CCM1Q_DATA_AT
 static uint8_t subtraction_rules_supplementary_table_padding[4] CCM1Q_DATA_AT(subtraction_rules_supplementary_table_padding) = {0};
 static SdsInstructionRule multiply_supplementary_forms[] CCM1Q_DATA_AT(multiply_supplementary_forms) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_MULTIPLY, 0, 0,
-         indirection_floats_operand_rules, operand_indirection_rules_4_2, empty_template_2),
+         indirection_floats_operand_rules, compiler_operand_indirection_rules_4_2, compiler_empty_template_2),
 };
 static SdsInstructionRule *operand_multiply_rules[] CCM1Q_DATA_AT(operand_multiply_rules) = {
     &rule_operand_multiply_form,
@@ -9025,7 +9004,7 @@ static SdsInstructionRule *mul_words_rules_supplementary_table[] CCM1Q_DATA_AT(m
 static uint8_t mul_words_rules_supplementary_table_padding[4] CCM1Q_DATA_AT(mul_words_rules_supplementary_table_padding) = {0};
 static SdsInstructionRule divide_supplementary_forms[] CCM1Q_DATA_AT(divide_supplementary_forms) = {
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_DIVIDE, 0, 0,
-         indirection_floats_operand_rules, operand_indirection_rules_4_2, empty_template_2),
+         indirection_floats_operand_rules, compiler_operand_indirection_rules_4_2, compiler_empty_template_2),
 };
 static SdsInstructionRule *operand_divide_rules[] CCM1Q_DATA_AT(operand_divide_rules) = {
     &rule_operand_divide_form,
@@ -9046,8 +9025,8 @@ static SdsInstructionRule *empty_supplementary_rule_lists[9]
     CCM1Q_DATA_AT(empty_supplementary_rule_lists) = {0};
 static SdsInstructionRule float_negation_operand_rule_data CCM1Q_DATA_AT(float_negation_operand_rule_data) =
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_NEGATE, 0, 0,
-         (SdsInstructionRule **)ref_data_operand_indirection_rules_4, 0,
-         (const char *)empty_operand_template_storage_data);
+         compiler_operand_indirection_rules_4_2, 0,
+         compiler_empty_template_2);
 static SdsInstructionRule *library_float_negation_operand_choices[]
     CCM1Q_DATA_AT(library_float_negation_operand_choices) = {&float_negation_operand_rule, 0};
 static SdsInstructionRule library_negate_single_assignment_form CCM1Q_DATA_AT(library_negate_single_assignment_form) =
@@ -9088,9 +9067,9 @@ static SdsInstructionRule assign_or_convert_supplementary_forms[] CCM1Q_DATA_AT(
     RULE(M68K_CLASSES_LONGS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 0,
          delegate_longs_and_pointers_operand_rules_3, operand_convert_rules_16, moveq_l_0_l_move_w_r_l_template),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         indirection_single_float_operand_rules, 0, empty_template_2),
+         indirection_single_float_operand_rules, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         indirection_wide_float_operand_rules, 0, empty_template_2),
+         indirection_wide_float_operand_rules, 0, compiler_empty_template_2),
 };
 static SdsInstructionRule *operand_convert_rules_2[] CCM1Q_DATA_AT(operand_convert_rules_2) = {
     &rule_wide_float_convert_form,
@@ -9144,29 +9123,29 @@ static SdsInstructionRule assign_or_convert_supplementary_forms_2[] CCM1Q_DATA_A
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
          delegate_unsigned_integers_and_pointers_operand_rules, operand_convert_rules_3_2, x_n_dtoul_y_j1_template),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         operand_delegate_rules_12, 0, empty_template_2),
+         operand_delegate_rules_12, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         operand_delegate_rules_2_2, 0, empty_template_2),
+         operand_delegate_rules_2_2, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         operand_delegate_rules_3_2, 0, empty_template_2),
+         operand_delegate_rules_3_2, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         operand_delegate_rules_4_2, 0, empty_template_2),
+         operand_delegate_rules_4_2, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         delegate_signed_long_operand_rules, 0, empty_template_2),
+         delegate_signed_long_operand_rules, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         delegate_unsigned_longs_and_pointers_operand_rules, 0, empty_template_2),
+         delegate_unsigned_longs_and_pointers_operand_rules, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         operand_delegate_rules_12, 0, empty_template_2),
+         operand_delegate_rules_12, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         operand_delegate_rules_2_2, 0, empty_template_2),
+         operand_delegate_rules_2_2, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         operand_delegate_rules_3_2, 0, empty_template_2),
+         operand_delegate_rules_3_2, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         operand_delegate_rules_4_2, 0, empty_template_2),
+         operand_delegate_rules_4_2, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         delegate_signed_long_operand_rules, 0, empty_template_2),
+         delegate_signed_long_operand_rules, 0, compiler_empty_template_2),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         delegate_unsigned_longs_and_pointers_operand_rules, 0, empty_template_2),
+         delegate_unsigned_longs_and_pointers_operand_rules, 0, compiler_empty_template_2),
 };
 static SdsInstructionRule *operand_convert_rules_4[] CCM1Q_DATA_AT(operand_convert_rules_4) = {
     &rule_single_float_convert_form,
@@ -9218,31 +9197,31 @@ static SdsInstructionRule *operand_convert_rules_15[] CCM1Q_DATA_AT(operand_conv
 };
 static SdsInstructionRule assign_supplementary_forms_9[] CCM1Q_DATA_AT(assign_supplementary_forms_9) = {
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_4_2, ext_w_d0_ext_l_d0_x_z_n_sltos_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_4_2, ext_w_d0_ext_l_d0_x_z_n_sltos_template),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_5_2, and_l_0xff_d0_x_z_n_ultos_y_j_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_5_2, and_l_0xff_d0_x_z_n_ultos_y_j_template),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_6_2, ext_l_d0_x_z_n_sltos_y_j1_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_6_2, ext_l_d0_x_z_n_sltos_y_j1_template),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_7_2, and_l_0xffff_d0_x_z_n_ultos_y_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_7_2, and_l_0xffff_d0_x_z_n_ultos_y_template),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_8_2, x_z_n_sltos_y_j1_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_8_2, x_z_n_sltos_y_j1_template),
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_9_2, x_z_n_ultos_y_j1_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_9_2, x_z_n_ultos_y_j1_template),
 };
 static SdsInstructionRule assign_supplementary_forms_10[] CCM1Q_DATA_AT(assign_supplementary_forms_10) = {
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_10_2, ext_w_d0_ext_l_d0_x_z_n_sltod_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_10_2, ext_w_d0_ext_l_d0_x_z_n_sltod_template),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_11_2, and_l_0xff_d0_x_z_n_ultod_y_j_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_11_2, and_l_0xff_d0_x_z_n_ultod_y_j_template),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_12_2, ext_l_d0_x_z_n_sltod_y_j1_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_12_2, ext_l_d0_x_z_n_sltod_y_j1_template),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_13_2, and_l_0xffff_d0_x_z_n_ultod_y_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_13_2, and_l_0xffff_d0_x_z_n_ultod_y_template),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_14_2, x_z_n_sltod_y_j1_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_14_2, x_z_n_sltod_y_j1_template),
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_15_2, x_z_n_ultod_y_j1_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_15_2, x_z_n_ultod_y_j1_template),
 };
 static SdsInstructionRule *convert_expression_rules_table[] CCM1Q_DATA_AT(convert_expression_rules_table) = {
     &rule_zero_extend_byte_assignment_forms_choice_1,
@@ -9272,11 +9251,11 @@ static SdsInstructionRule *convert_expression_rules_table[] CCM1Q_DATA_AT(conver
 };
 static SdsInstructionRule signed_byte_float_conversion_rules_supplementary_forms[] CCM1Q_DATA_AT(signed_byte_float_conversion_rules_supplementary_forms) = {
     RULE(M68K_CLASS_SINGLE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_4_2, extb_l_d0_x_z_n_sltos_y_j1_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_4_2, extb_l_d0_x_z_n_sltos_y_j1_template),
 };
 static SdsInstructionRule signed_byte_float_conversion_rules_supplementary_forms_2[] CCM1Q_DATA_AT(signed_byte_float_conversion_rules_supplementary_forms_2) = {
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 0, 3,
-         operand_indirection_rules_4_2, operand_convert_rules_10_2, extb_l_d0_x_z_n_sltod_y_j1_template),
+         compiler_operand_indirection_rules_4_2, operand_convert_rules_10_2, extb_l_d0_x_z_n_sltod_y_j1_template),
 };
 static SdsInstructionRule convert_supplementary_forms_5[] CCM1Q_DATA_AT(convert_supplementary_forms_5) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
@@ -9296,11 +9275,11 @@ static SdsInstructionRule *convert_operand_supplementary_table_6[] CCM1Q_DATA_AT
 };
 static SdsInstructionRule bit_field_conversion_rules_supplementary_forms[] CCM1Q_DATA_AT(bit_field_conversion_rules_supplementary_forms) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 0,
-         register_integers_and_pointers_operand_rules, convert_operand_supplementary_table_5_2, bfexts_r_l_template),
+         compiler_register_integers_and_pointers_operand_rules, convert_operand_supplementary_table_5_2, bfexts_r_l_template),
 };
 static SdsInstructionRule bit_field_conversion_rules_supplementary_forms_2[] CCM1Q_DATA_AT(bit_field_conversion_rules_supplementary_forms_2) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 2, 0,
-         register_integers_and_pointers_operand_rules, convert_operand_supplementary_table_6_2, bfextu_r_l_template),
+         compiler_register_integers_and_pointers_operand_rules, convert_operand_supplementary_table_6_2, bfextu_r_l_template),
 };
 static SdsInstructionRule convert_wide_constant_bit_field_form CCM1Q_DATA_AT(convert_wide_constant_bit_field_form) =
     RULE(M68K_CLASS_WIDE_FLOAT, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
@@ -9320,7 +9299,7 @@ static SdsInstructionRule fmove_d_from_single_rule CCM1Q_DATA_AT(fmove_d_from_si
          delegate_operand_supplementary_table_9_2, single_constant_conversion_operand_choices_rules, fmove_d_r_l_2);
 static SdsInstructionRule signed_operand_truncate_for_assignment CCM1Q_DATA_AT(signed_operand_truncate_for_assignment) =
     RULE(M68K_CLASSES_SIGNED_INTEGERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         register_operand_supplementary_table_2, 0, ref_left_operand_template);
+         compiler_register_operand_supplementary_table_2, 0, ref_left_operand_template);
 static const void * signed_truncation_assignment_operand_choices CCM1Q_DATA_AT(signed_truncation_assignment_operand_choices) = signed_operand_truncate_for_assignment_data;
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule fpu_truncate_and_store_byte_form CCM1Q_DATA_AT(fpu_truncate_and_store_byte_form) =
@@ -9334,7 +9313,7 @@ static SdsInstructionRule fpu_truncate_and_store_long_form CCM1Q_DATA_AT(fpu_tru
          unsigned_long_delegate_operand_choices_rules, signed_truncation_assignment_operand_choices_rules, fintrz_x_r_1_fmove_l_1_l);
 static SdsInstructionRule unsigned_operand_truncate_for_assignment CCM1Q_DATA_AT(unsigned_operand_truncate_for_assignment) =
     RULE(M68K_CLASSES_UNSIGNED_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_CONVERT, 0, 0,
-         register_operand_supplementary_table_2, 0, ref_left_operand_template);
+         compiler_register_operand_supplementary_table_2, 0, ref_left_operand_template);
 static const void * unsigned_truncation_assignment_operand_choices CCM1Q_DATA_AT(unsigned_truncation_assignment_operand_choices) = unsigned_operand_truncate_for_assignment_data;
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule fpu_truncate_and_store_unsigned_long_form CCM1Q_DATA_AT(fpu_truncate_and_store_unsigned_long_form) =
@@ -9391,22 +9370,22 @@ static const void * fpu_unsigned_long_operand_choices CCM1Q_DATA_AT(fpu_unsigned
 CCM1Q_ZERO_SPAN(4);
 static SdsInstructionRule signed_byte_fmove_assignment_form CCM1Q_DATA_AT(signed_byte_fmove_assignment_form) =
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, fpu_signed_byte_operand_choices_rules, fmove_b_r_l);
+         compiler_register_operand_supplementary_table_2, fpu_signed_byte_operand_choices_rules, fmove_b_r_l);
 static SdsInstructionRule signed_word_fmove_assignment_form CCM1Q_DATA_AT(signed_word_fmove_assignment_form) =
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, fpu_signed_word_operand_choices_rules, fmove_w_r_l);
+         compiler_register_operand_supplementary_table_2, fpu_signed_word_operand_choices_rules, fmove_w_r_l);
 static SdsInstructionRule signed_long_fmove_assignment_form CCM1Q_DATA_AT(signed_long_fmove_assignment_form) =
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 14, 0,
-         register_operand_supplementary_table_2, fpu_signed_long_operand_choices_rules, fmove_l_r_l);
+         compiler_register_operand_supplementary_table_2, fpu_signed_long_operand_choices_rules, fmove_l_r_l);
 static SdsInstructionRule unsigned_byte_fmove_assignment_form CCM1Q_DATA_AT(unsigned_byte_fmove_assignment_form) =
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 14, 1,
-         register_operand_supplementary_table_2, fpu_unsigned_byte_operand_choices_rules, moveq_l_0_1_move_b_r_1_fmove);
+         compiler_register_operand_supplementary_table_2, fpu_unsigned_byte_operand_choices_rules, moveq_l_0_1_move_b_r_1_fmove);
 static SdsInstructionRule unsigned_word_fmove_assignment_form CCM1Q_DATA_AT(unsigned_word_fmove_assignment_form) =
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 14, 1,
-         register_operand_supplementary_table_2, fpu_unsigned_word_operand_choices_rules, moveq_l_0_1_move_w_r_1_fmove);
+         compiler_register_operand_supplementary_table_2, fpu_unsigned_word_operand_choices_rules, moveq_l_0_1_move_w_r_1_fmove);
 static SdsInstructionRule unsigned_long_fmove_assignment_form CCM1Q_DATA_AT(unsigned_long_fmove_assignment_form) =
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 14, 1,
-         register_operand_supplementary_table_2, fpu_unsigned_long_operand_choices_rules, move_l_r_1_bchg_l_31_1_fmove);
+         compiler_register_operand_supplementary_table_2, fpu_unsigned_long_operand_choices_rules, move_l_r_1_bchg_l_31_1_fmove);
 static const void * fpu_conversion_rules CCM1Q_DATA_AT(fpu_conversion_rules) = fmove_s_from_wide_rule_data;
 static const void * fpu_conversion_first_choice CCM1Q_DATA_AT(fpu_conversion_first_choice) = fmove_d_from_single_rule_data;
 static const void * fpu_conversion_other_choices[11] CCM1Q_DATA_AT(fpu_conversion_other_choices) = {
@@ -9994,7 +9973,7 @@ static uint8_t crt_clock_epoch[12] CCM1Q_DATA_AT(crt_clock_epoch) = {0};
 CCM1Q_ZERO_SPAN(4);
 static uint32_t startup_environment_block CCM1Q_DATA_AT(startup_environment_block) = 0;
 CCM1Q_ZERO_SPAN(4);
-static const void * crt_fatal_exit CCM1Q_DATA_AT(crt_fatal_exit) = quick_exit_3_data;
+static void (*crt_fatal_exit)(int) CCM1Q_DATA_AT(crt_fatal_exit) = compiler_quick_exit;
 static int32_t crt_error_output_mode CCM1Q_DATA_AT(crt_error_output_mode) = 0;
 static int32_t crt_application_type CCM1Q_DATA_AT(crt_application_type) = 1;
 static uint32_t crt_interrupt_handler CCM1Q_DATA_AT(crt_interrupt_handler) = 0;
@@ -10256,9 +10235,10 @@ static uint32_t ctype_locale CCM1Q_DATA_AT(ctype_locale) = 0;
 CCM1Q_ZERO_SPAN(12);
 static uint32_t locale_code_page CCM1Q_DATA_AT(locale_code_page) = 0;
 CCM1Q_ZERO_SPAN(4);
-static const void * floating_point_trap_entry CCM1Q_DATA_AT(floating_point_trap_entry) = ref_crt_fptrap;
-static const void * floating_point_trap_pair[2] CCM1Q_DATA_AT(floating_point_trap_pair) = { ref_crt_fptrap, ref_crt_fptrap };
-static const void * floating_point_trap_triple[3] CCM1Q_DATA_AT(floating_point_trap_triple) = { ref_crt_fptrap, ref_crt_fptrap, ref_crt_fptrap };
+typedef void (*CrtFloatingPointTrap)(void);
+static CrtFloatingPointTrap floating_point_trap_entry CCM1Q_DATA_AT(floating_point_trap_entry) = compiler_floating_point_trap;
+static CrtFloatingPointTrap floating_point_trap_pair[2] CCM1Q_DATA_AT(floating_point_trap_pair) = { compiler_floating_point_trap, compiler_floating_point_trap };
+static CrtFloatingPointTrap floating_point_trap_triple[3] CCM1Q_DATA_AT(floating_point_trap_triple) = { compiler_floating_point_trap, compiler_floating_point_trap, compiler_floating_point_trap };
 CCM1Q_ZERO_SPAN(8);
 static uint32_t default_commit_mode CCM1Q_DATA_AT(default_commit_mode) = 0;
 CCM1Q_ZERO_SPAN(4);

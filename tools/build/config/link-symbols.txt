@@ -16,7 +16,7 @@
 --defsym=ccm_link_make_int_constant=make_int_constant
 --defsym=ccm_link_make_logical_not=make_logical_not
 --defsym=ccm_link_make_indirection=make_indirection
---defsym=ccm_link_init_clock=ccm_link_init_clock_3
+--defsym=initialize_clock=ccm_link_init_clock_3
 --defsym=ccm_link_lib_getenv=rt_getenv
 --defsym=ccm_link_lib_fprintf=rt_fprintf
 --defsym=ccm_link_lib_memcpy=rt_memmove
@@ -47,7 +47,7 @@
 --defsym=ccm_link_runtime_get_process_id=ccm_link_imp_getcurrentprocessid
 --defsym=ccm_link_ptr_getnumberofconsoleinputevents=ccm_link_imp_getnumberofconsoleinputevents
 --defsym=ccm_link_init_console_input=rt_initconin
---defsym=ccm_link_quick_exit_3=rt_exit
+--defsym=compiler_quick_exit=rt_exit
 --defsym=ccm_link_lib_filbuf=rt_filbuf
 --defsym=ccm_link_flsbuf_3=rt_fputc
 --defsym=ccm_link_lib_getdrive=rt_getdrive
@@ -145,9 +145,9 @@
 --defsym=fixed_virtual_pool_options=ccm_link_fixed_virtual_pool_options
 --defsym=memory_option_groups=ccm_link_memory_option_groups
 --defsym=pool_disk_disabled=ccm_link_pool_disk_disabled
---defsym=pool_disk_option=ccm_link_pool_disk_option
---defsym=minimum_pool_scale=ccm_link_minimum_pool_scale
---defsym=requested_virtual_memory_limit=ccm_link_requested_virtual_memory_limit
+--defsym=pool_disk_option=ref_pool_disk_option
+--defsym=minimum_pool_scale=ref_minimum_pool_scale
+--defsym=requested_virtual_memory_limit=ref_requested_virtual_memory_limit
 --defsym=virtual_memory_limit=ccm_link_virtual_memory_limit
 --defsym=minimum_memory_selected=ccm_link_minimum_memory_selected
 --defsym=memory_number_suffix_error=ccm_link_text_characters_not_allowed_after_mn

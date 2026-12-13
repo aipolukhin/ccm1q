@@ -71,11 +71,11 @@ typedef struct {
 } CrtDescriptor;
 
 static CrtDescriptor descriptors[CRT_DESCRIPTOR_LIMIT];
-extern unsigned int descriptor_limit __asm__("ccm_link_u_number");
+extern unsigned int descriptor_limit;
 static uint32_t occupied_descriptors[CRT_DESCRIPTOR_LIMIT / CRT_DESCRIPTOR_BLOCK];
 static uint64_t full_descriptor_blocks;
-extern WinFile **windows_streams __asm__("ccm_link_windows_streams");
-extern size_t crt_stream_count __asm__("ccm_link_count");
+extern WinFile **windows_streams;
+extern size_t crt_stream_count;
 
 static void init_descriptor_input(CrtDescriptor *descriptor)
 {
@@ -110,15 +110,15 @@ static void mark_descriptor_closed(unsigned int index)
     full_descriptor_blocks &= ~(UINT64_C(1) << block);
 }
 
-extern WinFile crt_initial_streams[CRT_INITIAL_STREAMS] __asm__("ccm_link_pager_stdin");
+extern WinFile crt_initial_streams[CRT_INITIAL_STREAMS];
 #define native_stdin  (crt_initial_streams[0])
 #define native_stdout (crt_initial_streams[1])
 #define native_stderr (crt_initial_streams[2])
 int sds_main(int argc, char **argv, char **envp);
-extern int native_errno __asm__("ccm_link_lib_errno"); /* Win32 CRT errno */
-extern int native_doserrno __asm__("ccm_link_crt_doserrno"); /* Win32 error number */
-extern int native_buffer_allocations __asm__("ccm_link_native_buffer_allocations");
-extern char *native_stdio_buffers[2] __asm__("ccm_link_native_stdio_buffers");
+extern int native_errno; /* Win32 CRT errno */
+extern int native_doserrno; /* Win32 error number */
+extern int native_buffer_allocations;
+extern char *native_stdio_buffers[2];
 /* Translate the errno values whose Win32 CRT numbers differ from glibc. */
 static int msvc_errno(int host_errno)
 {
@@ -202,7 +202,7 @@ WinFile *rt_getstream(void)
  * modifiers stop parsing. They leave the flags accumulated so far intact. */
 WinFile *rt_openfile(const char *name, const char *mode, int sharing, WinFile *stream)
 {
-    extern int default_commit_mode __asm__("ccm_link_default_commit_mode");
+    extern int default_commit_mode;
     int stream_flags = default_commit_mode;
     int flags;
     switch (*mode) {
@@ -1106,10 +1106,10 @@ rt_unsigned_remainder64(unsigned long long dividend, unsigned long long divisor)
 
 /* The CRT formatting table stores a character class in the low nibble
  * and its transition in the high nibble. */
-extern const unsigned char crt_format_table[89] __asm__("ccm_link_crt_format_table");
-extern const uint16_t *native_ctype_table __asm__("ccm_link_lib_pctype");
-extern const char *crt_null_text __asm__("ccm_link_crt_null_text");
-extern const uint16_t *crt_null_wide_text __asm__("ccm_link_crt_null_wide_text");
+extern const unsigned char crt_format_table[89];
+extern const uint16_t *native_ctype_table;
+extern const char *crt_null_text;
+extern const uint16_t *crt_null_wide_text;
 
 _Noreturn void rt_fptrap(void);
 
@@ -1419,9 +1419,9 @@ int rt_sprintf(char *destination, const char *format, ...)
 int rt_getdrive(void){return 26;}
 /* The compiler creates one CRT heap at startup. The allocation retained
  * here represents its opaque handle while libc manages the allocations. */
-extern void *native_heap __asm__("ccm_link_crt_heap");
-extern int native_new_mode __asm__("ccm_link_crt_new_mode");
-extern int (*native_new_handler)(size_t) __asm__("ccm_link_crt_new_handler");
+extern void *native_heap;
+extern int native_new_mode;
+extern int (*native_new_handler)(size_t);
 
 #define CRT_MAX_ALLOCATION (UINT32_MAX - 31)
 
@@ -1964,14 +1964,14 @@ enum {
     BYTE_VALUE_COUNT = 256
 };
 
-extern unsigned char multibyte_types[BYTE_VALUE_COUNT + 1] __asm__("ccm_link_multibyte_types");
-extern uint32_t multibyte_code_page __asm__("ccm_link_multibyte_code_page");
-extern uint32_t multibyte_locale __asm__("ccm_link_multibyte_locale");
-extern struct multibyte_case_range multibyte_lowercase[2] __asm__("ccm_link_multibyte_lowercase");
-extern int multibyte_uses_system_page __asm__("ccm_link_multibyte_uses_system_page");
-extern const unsigned char multibyte_range_flags[4] __asm__("ccm_link_multibyte_range_flags");
-extern const struct msvc_code_page msvc_code_pages[5] __asm__("ccm_link_msvc_code_pages");
-extern uint32_t locale_code_page __asm__("ccm_link_locale_code_page");
+extern unsigned char multibyte_types[BYTE_VALUE_COUNT + 1];
+extern uint32_t multibyte_code_page;
+extern uint32_t multibyte_locale;
+extern struct multibyte_case_range multibyte_lowercase[2];
+extern int multibyte_uses_system_page;
+extern const unsigned char multibyte_range_flags[4];
+extern const struct msvc_code_page msvc_code_pages[5];
+extern uint32_t locale_code_page;
 
 /* GetCPInfo from the reference ANSI 1252 / OEM 437 environment. The five
  * MSVC overrides use their own records at msvc_code_pages and precede this lookup. */
@@ -2136,9 +2136,9 @@ struct ansi_case_profile {
 
 #include "ansi_case_table.h"
 
-extern uint32_t ctype_locale __asm__("ccm_link_ctype_locale");
-extern int ctype_maximum_bytes __asm__("ccm_link_lib_mb_cur_max");
-extern int case_api_mode __asm__("ccm_link_case_api_mode");
+extern uint32_t ctype_locale;
+extern int ctype_maximum_bytes;
+extern int case_api_mode;
 
 static int compare_case_range(const void *key, const void *record)
 {
@@ -3103,7 +3103,7 @@ static int compare_windows_wide(const struct windows_sort_profile *sort, uint32_
     return 2 + difference;
 }
 
-extern int crt_compare_api_mode __asm__("ccm_link_compare_api_mode");
+extern int crt_compare_api_mode;
 
 static int windows_comparison_length(const char *text, int count)
 {
@@ -4230,14 +4230,14 @@ static int open_dos_parent(char *host_path, char **leaf, unsigned int *error)
     return parent;
 }
 
-extern int crt_argc __asm__("ccm_link_argc");
-extern unsigned char **crt_argv __asm__("ccm_link_argv");
-extern const unsigned char *crt_command_line __asm__("ccm_link_crt_command_line");
-extern unsigned char *crt_program_path __asm__("ccm_link_crt_program_path");
-extern unsigned char crt_module_filename[DOS_PATH_CAPACITY] __asm__("ccm_link_command");
-extern CrtWildcardArgument *crt_wildcard_head __asm__("ccm_link_runtime_list_head");
-extern CrtWildcardArgument *crt_wildcard_tail __asm__("ccm_link_runtime_list_tail_address");
-int crt_append_wildcard_cell(int text) __asm__("ccm_link_runtime_add_cell");
+extern int crt_argc;
+extern unsigned char **crt_argv;
+extern const unsigned char *crt_command_line;
+extern unsigned char *crt_program_path;
+extern unsigned char crt_module_filename[DOS_PATH_CAPACITY];
+extern CrtWildcardArgument *crt_wildcard_head;
+extern CrtWildcardArgument *crt_wildcard_tail;
+int crt_append_wildcard_cell(int text);
 _Noreturn void rt_quick_exit(int status);
 
 enum {
@@ -4618,11 +4618,11 @@ enum {
     CRT_MESSAGE_BANNER = 255,
 };
 
-extern int crt_error_output_mode __asm__("ccm_link_crt_error_output_mode");
-extern int crt_application_type __asm__("ccm_link_crt_application_type");
-extern void (*crt_fatal_exit)(int status) __asm__("ccm_link_crt_fatal_exit");
-extern const CrtErrorMessage crt_error_messages[17] __asm__("ccm_link_crt_error_messages");
-extern void (*crt_message_banner_callback)(void) __asm__("ccm_link_crt_message_banner_callback");
+extern int crt_error_output_mode;
+extern int crt_application_type;
+extern void (*crt_fatal_exit)(int status);
+extern const CrtErrorMessage crt_error_messages[17];
+extern void (*crt_message_banner_callback)(void);
 
 static int crt_errors_use_stderr(void)
 {
@@ -4814,10 +4814,10 @@ int rt_set_crt_arguments(void)
 }
 
 /* CRT startup retains its own environment array for compiler main. */
-extern char **crt_environment __asm__("ccm_link_envp");
-extern char **crt_initial_environment __asm__("ccm_link_initial_envp");
-extern char *crt_startup_environment __asm__("ccm_link_startup_environment_block");
-extern int crt_environment_api_mode __asm__("ccm_link_environment_api_mode");
+extern char **crt_environment;
+extern char **crt_initial_environment;
+extern char *crt_startup_environment;
+extern int crt_environment_api_mode;
 
 /* Use the host process environment as the OS source. Keep
  * the CRT's ownership and packed NUL-separated block contract.
@@ -4895,7 +4895,7 @@ char **rt_copy_crt_environment(char *const *environment)
     return copy;
 }
 
-extern uint16_t **crt_wide_environment __asm__("ccm_link_wide_envp");
+extern uint16_t **crt_wide_environment;
 
 int rt_set_crt_environment_value(unsigned char *assignment, int update_process);
 
@@ -5144,8 +5144,8 @@ static int open_host_file(char *host_path, OpenRequest request, unsigned int *er
  * Make the share decision before any operation that can truncate a file. */
 int rt_sopen(const char *name, int flags, int sharing, ...)
 {
-    extern int default_open_mode __asm__("ccm_link_default_open_mode");
-    extern int creation_mask __asm__("ccm_link_creation_mask");
+    extern int default_open_mode;
+    extern int creation_mask;
 
     OpenRequest request = {0};
     switch (flags & 3) {
@@ -5551,12 +5551,12 @@ enum {
 #define CRT_EXCEPTION_TERMINATE_HANDLER ((SignalHandler)5)
 
 
-extern CrtExceptionTable native_exception_table __asm__("ccm_link_crt_exception_actions");
-extern SignalHandler native_interrupt_handler __asm__("ccm_link_crt_interrupt_handler");
-extern SignalHandler native_break_handler __asm__("ccm_link_crt_break_handler");
-extern SignalHandler native_abort_handler __asm__("ccm_link_crt_abort_handler");
-extern SignalHandler native_terminate_handler __asm__("ccm_link_crt_terminate_handler");
-extern int native_console_handler_registered __asm__("ccm_link_crt_console_registered");
+extern CrtExceptionTable native_exception_table;
+extern SignalHandler native_interrupt_handler;
+extern SignalHandler native_break_handler;
+extern SignalHandler native_abort_handler;
+extern SignalHandler native_terminate_handler;
+extern int native_console_handler_registered;
 
 enum {
     CRT_SEH_CONTINUE_EXECUTION = 0,
@@ -5578,11 +5578,11 @@ typedef struct {
 
 static _Thread_local CrtSehRegistration *volatile crt_seh_chain = CRT_SEH_END;
 
-extern const CrtSehScope startup_scope __asm__("ccm_link_startup_scope");
-extern const CrtSehScope read_probe_scope __asm__("ccm_link_read_probe_scope");
-extern volatile uintptr_t nlg_destination __asm__("ccm_link_nlg_destination");
-extern volatile uint32_t nlg_reason __asm__("ccm_link_nlg_reason");
-extern volatile uintptr_t nlg_frame __asm__("ccm_link_nlg_frame");
+extern const CrtSehScope startup_scope;
+extern const CrtSehScope read_probe_scope;
+extern volatile uintptr_t nlg_destination;
+extern volatile uint32_t nlg_reason;
+extern volatile uintptr_t nlg_frame;
 
 /* rt_nlg_notify1/rt_nlg_notify publish the debugger record after obtaining the reason. */
 void __attribute__((force_align_arg_pointer)) rt_record_nlg_event(uintptr_t destination,
@@ -6073,18 +6073,18 @@ SignalHandler rt_signal(int signal_number, SignalHandler handler)
     return old;
 }
 
-extern CrtInitializer crt_optional_initializer __asm__("ccm_link_crt_optional_initializer");
-extern CrtInitializer crt_c_initializers[3] __asm__("ccm_link_crt_c_initializers");
-extern CrtInitializer crt_cpp_initializers[1] __asm__("ccm_link_crt_cpp_initializers");
-extern CrtInitializer crt_pre_terminators[3] __asm__("ccm_link_crt_pre_terminators");
-extern CrtInitializer crt_terminators[1] __asm__("ccm_link_crt_terminators");
-extern CrtInitializer *crt_exit_callbacks __asm__("ccm_link_crt_exit_callbacks");
-extern CrtInitializer *crt_exit_callbacks_end __asm__("ccm_link_crt_exit_callbacks_end");
-extern unsigned char crt_exit_returns __asm__("ccm_link_crt_exit_returns");
-extern int crt_exit_started __asm__("ccm_link_crt_exit_started");
-extern int crt_exit_complete __asm__("ccm_link_crt_exit_complete");
-extern int native_conin __asm__("ccm_link_console_input");
-extern int native_conout __asm__("ccm_link_h_object");
+extern CrtInitializer crt_optional_initializer;
+extern CrtInitializer crt_c_initializers[3];
+extern CrtInitializer crt_cpp_initializers[1];
+extern CrtInitializer crt_pre_terminators[3];
+extern CrtInitializer crt_terminators[1];
+extern CrtInitializer *crt_exit_callbacks;
+extern CrtInitializer *crt_exit_callbacks_end;
+extern unsigned char crt_exit_returns;
+extern int crt_exit_started;
+extern int crt_exit_complete;
+extern int native_conin;
+extern int native_conout;
 
 static void import_crt_descriptor(int fd, int flags)
 {
@@ -6259,7 +6259,7 @@ long rt_atol(const char *text)
         value = value * 10u + *digits++ - '0';
     return (int32_t)(sign == '-' ? 0u - value : value);
 }
-extern int native_console_pending __asm__("ccm_link_console_pending_byte");
+extern int native_console_pending;
 /* Used by the raw keyboard path when it reads a Ctrl-C byte. */
 void rt_raise_console_interrupt(void)
 {
@@ -6309,8 +6309,8 @@ struct win_key_event {
 _Static_assert(sizeof(struct win_key_event) == 16 &&
                offsetof(struct win_key_event, controls) == 12, "Win32 KEY_EVENT_RECORD");
 
-extern const struct extended_key_map extended_key_map[12] __asm__("ccm_link_extended_key_map");
-extern const unsigned char normal_key_map[89][4][2] __asm__("ccm_link_normal_key_map");
+extern const struct extended_key_map extended_key_map[12];
+extern const unsigned char normal_key_map[89][4][2];
 
 const unsigned char *rt_get_extended_keycode(const struct win_key_event *key)
 {
@@ -6450,21 +6450,21 @@ int rt_atoi(const char *text)
 }
 
 /* CRT time32 data from the layouts used by rt_ftime and rt_gmtime32. */
-extern int32_t crt_timezone_seconds __asm__("ccm_link_crt_timezone_seconds");
-extern int crt_daylight __asm__("ccm_link_crt_daylight");
-extern int32_t crt_daylight_bias __asm__("ccm_link_crt_daylight_bias");
-extern int crt_zone_initialized __asm__("ccm_link_crt_zone_initialized");
-extern int crt_zone_from_os __asm__("ccm_link_crt_zone_from_os");
-extern int32_t crt_dst_start_year __asm__("ccm_link_crt_dst_start_year");
-extern int32_t crt_dst_start_day __asm__("ccm_link_crt_dst_start_day");
-extern int32_t crt_dst_start_ms __asm__("ccm_link_crt_dst_start_ms");
-extern int32_t crt_dst_end_year __asm__("ccm_link_crt_dst_end_year");
-extern int32_t crt_dst_end_day __asm__("ccm_link_crt_dst_end_day");
-extern int32_t crt_dst_end_ms __asm__("ccm_link_crt_dst_end_ms");
-extern const int crt_regular_month_end[13] __asm__("ccm_link_crt_regular_month_end");
-extern const int crt_leap_month_end[13] __asm__("ccm_link_crt_leap_month_end");
-extern SdsCrtTm32 crt_calendar_buffer __asm__("ccm_link_crt_calendar_buffer");
-extern SdsCrtTimeb32 crt_clock_epoch __asm__("ccm_link_crt_clock_epoch");
+extern int32_t crt_timezone_seconds;
+extern int crt_daylight;
+extern int32_t crt_daylight_bias;
+extern int crt_zone_initialized;
+extern int crt_zone_from_os;
+extern int32_t crt_dst_start_year;
+extern int32_t crt_dst_start_day;
+extern int32_t crt_dst_start_ms;
+extern int32_t crt_dst_end_year;
+extern int32_t crt_dst_end_day;
+extern int32_t crt_dst_end_ms;
+extern const int crt_regular_month_end[13];
+extern const int crt_leap_month_end[13];
+extern SdsCrtTm32 crt_calendar_buffer;
+extern SdsCrtTimeb32 crt_clock_epoch;
 
 static char crt_standard_name[64] = "PST";
 static char crt_daylight_name[64] = "PDT";
