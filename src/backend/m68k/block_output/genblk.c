@@ -14,7 +14,7 @@ extern char str_using_fp_and_notreg_inconsistent[];
 extern unsigned int register_masks[24];
 extern int frame_register;
 extern int reserved_registers;
-extern int last_statement_symbol;
+extern SdsSymbol *last_statement_symbol;
 extern char genblk_cleared_flag;
 unsigned int dump_blocks(SdsBasicBlock *);
 int ccm_new_internal_name_id(void);

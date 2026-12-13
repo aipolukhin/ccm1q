@@ -3,7 +3,7 @@
 #include "symbol_kinds.h"
 
 int set_diagnostic_position(int);
-extern int last_statement_symbol;
+extern SdsSymbol *last_statement_symbol;
 int set_statement_position(SdsSymbol *symbol)
 {
   if ( symbol->record_class < SDS_SYMBOL_FIRST_STATEMENT_RECORD || symbol->record_class > SDS_SYMBOL_LAST_STATEMENT_RECORD )
@@ -11,7 +11,7 @@ int set_statement_position(SdsSymbol *symbol)
   if ( compiler_options.emit_debug_info )
   {
     if ( !compiler_options.limit_debug_info )
-      last_statement_symbol = (int)symbol;
+      last_statement_symbol = symbol;
   }
   return set_diagnostic_position(symbol->saved_token_position);
 }

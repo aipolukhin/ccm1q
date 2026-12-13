@@ -8,6 +8,7 @@
 #include "options_file.h"
 #include "instruction_rules.h"
 #include "m68k_conditions.h"
+#include "symbol_kinds.h"
 
 int lib_printf(const char *const Format, ...);
 extern char str_crunch_en[];
@@ -71,7 +72,7 @@ void ccm_spill_all_temporaries(void);
 SdsInstructionRule **backend_alternate_preparation_rules(void);
 extern int condition_code_map[];
 void backend_materialize_expression(SdsExpression *node, int mode);
-extern int last_statement_symbol;
+extern SdsSymbol *last_statement_symbol;
 void ccm_release_tree_registers(int);
 void ccm_header_base_step(SdsTypeHeader *source_type, SdsTypeHeader *conversion_type);
 SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
@@ -169,7 +170,7 @@ int crunch(
   int third_arm_condition;
   int second_arm_condition;
   char stack_offset_text[12];
-  unsigned int function_descriptor_word;
+  SdsFunctionDescriptor *descriptor;
   char needs_hidden_result;
   SdsInstructionRule **preparation_rule_list;
   int *jump_work_pointer;
@@ -641,7 +642,7 @@ int crunch(
                 && (!ccm_is_address_register_id(operand_register_id) || !simple_address_operand((SdsExpression *)snapshot_node.high_word_or_right)) )
               {
                 node_or_type_view = (SdsTypeHeader *)snapshot_node.high_word_or_right;
-                second_operand_node = *(SdsExpression **)(snapshot_node.high_word_or_right + 28);
+                second_operand_node = (SdsExpression *)BACKEND_LEFT_WORD(node_or_type_view);
                 first_type_class = backend_type_class(&second_operand_node->type_header);
                 if ( other_opcode != EXPR_CONVERT )
                 {
@@ -800,10 +801,10 @@ int crunch(
           }
           if ( constant_fold_candidate
             && BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_CONSTANT
-            && (*(unsigned short *)(snapshot_node.value_or_left + 8) & 8) == 0
+            && (BACKEND_NODE_FLAGS(snapshot_node.value_or_left) & EXPR_STACK_OFFSET) == 0
             && (opcode == EXPR_TEST_VALUE
              || BACKEND_OPCODE_U(snapshot_node.high_word_or_right) == EXPR_CONSTANT
-             && (*(unsigned short *)(snapshot_node.high_word_or_right + 8) & 8) == 0) )
+             && (BACKEND_NODE_FLAGS(snapshot_node.high_word_or_right) & EXPR_STACK_OFFSET) == 0) )
           {
             if ( opcode == EXPR_TEST_VALUE )
             {
@@ -835,9 +836,9 @@ int crunch(
           {
             if ( (opcode == EXPR_ADD_ASSIGN || opcode == EXPR_MULTIPLY_ASSIGN || opcode == EXPR_AND_ASSIGN || opcode == EXPR_OR_ASSIGN || opcode == EXPR_XOR_ASSIGN)
               && BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_INDIRECTION
-              && (*(unsigned short *)(snapshot_node.value_or_left + 8) & 1) != 0
+              && (BACKEND_NODE_FLAGS(snapshot_node.value_or_left) & 1u) != 0
               && BACKEND_OPCODE_U(snapshot_node.high_word_or_right) == EXPR_REGISTER
-              && (register_masks[*(unsigned int *)(snapshot_node.high_word_or_right + 28)]
+              && (register_masks[BACKEND_LEFT_WORD(snapshot_node.high_word_or_right)]
                 & registers_taken) == 0 )
             {
               node->value_or_left = snapshot_node.high_word_or_right;
@@ -992,7 +993,7 @@ int crunch(
       else if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_CALL) != 0 )
       {
         if ( last_statement_symbol )
-          *(unsigned int *)(last_statement_symbol + 8) |= 0x10u;
+          last_statement_symbol->flags |= SDS_STATEMENT_CONTAINS_CALL;
         ccm_spill_all_temporaries();
         if ( opcode == EXPR_CALL_WITH_ARGUMENTS )
         {
@@ -1028,7 +1029,7 @@ int crunch(
                 saved_context.region_begin = stack_pop_region_begin;
                 saved_context.region_end = stack_pop_region_end;
                 backend_begin_saved_codegen_context();
-                second_operand_node = backend_clone_expression_form(*(ccm1q_expression_view **)(*context_operand_slot + 28), 0);
+                second_operand_node = backend_clone_expression_form((ccm1q_expression_view *)BACKEND_LEFT_WORD(*context_operand_slot), 0);
                 backend_end_saved_codegen_context();
                 pending_stack_pop_bytes = saved_context.byte_count;
                 stack_pop_region_begin = saved_context.region_begin;
@@ -1079,7 +1080,7 @@ int crunch(
           BACKEND_NODE_OPCODE(node_or_type_view) = EXPR_INDIRECTION;
           BACKEND_NODE_FLAGS(node_or_type_view) = 0;
           if ( context_opcode == EXPR_ASSIGN && context_operand_slot && BACKEND_OPCODE_U(*context_operand_slot) == EXPR_INDIRECTION )
-            operand_node = backend_clone_expression_form(*(ccm1q_expression_view **)(*context_operand_slot + 28), 0);
+            operand_node = backend_clone_expression_form((ccm1q_expression_view *)BACKEND_LEFT_WORD(*context_operand_slot), 0);
           else
             ccm_template_error(str_bad_non_register_return_value);
           node_or_type_view = &node->type_header;
@@ -1091,10 +1092,10 @@ int crunch(
           BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)result_rule_view->opcode_dependent_aux;
           tmpreg((SdsInstructionRule *)result_rule_view, 0);
         }
-        function_descriptor_word = ccm_function_descriptor(&source_type);
-        if ( !function_descriptor_word )
+        descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&source_type);
+        if ( !descriptor )
           ccm_template_error(str_crunch_no_barg);
-        if ( (*(unsigned char *)(function_descriptor_word + 4) & 2) != 0 )
+        if ( (descriptor->flags_and_parameter_count & 2u) != 0 )
         {
           if ( ccm_internal_stack_adjustment )
           {

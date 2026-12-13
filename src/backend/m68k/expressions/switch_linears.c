@@ -3,7 +3,6 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 
-int switch_range(int, unsigned int *);
 int falls_into(unsigned int *, int);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_case_0x[];
@@ -22,7 +21,7 @@ extern char cases_comment_indent[];
 extern char cases_comment_end[];
 int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
-int switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch_action, unsigned int *range)
+int switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch_action, const SdsSwitchNarrowing *range)
 {
   int result;
   int next_first;
@@ -53,7 +52,7 @@ int switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch_
   SdsTypeHeader selector_type;
   SdsSwitchCaseIterator next_cursor;
   SdsSwitchCaseIterator run_start;
-  int next_expected;
+  unsigned int next_expected;
   unsigned char compare_opcode;
   int compare_node;
   int value_shift;
@@ -62,7 +61,7 @@ int switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch_
   selector = switch_action->branch_expression;
   if ( case_table->sorted_case_count )
   {
-    value_shift = switch_range((int)switch_action, range);
+    value_shift = switch_range(switch_action, range);
     selector_type = selector->type_header;
     next_expected = 0;
     for ( cursor = *make_chunk_iterator(&start_buffer, case_table, 0);

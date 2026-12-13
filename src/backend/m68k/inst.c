@@ -581,14 +581,14 @@ consider_normalization_fallback:
         operand_opcode = (char)right_node->opcode;
         if ( (backend_opcode_class_flags[operand_opcode] & EXPR_CLASS_BINARY) != 0 )
         {
-          operand_opcode = *(char *)(right_node->high_word_or_right + 10);
+          operand_opcode = (signed char)((const SdsExpression *)right_node->high_word_or_right)->opcode;
           if ( is_direct_operand_opcode(operand_opcode) )
           {
             backend_materialize_expression((SdsExpression *)right_node->high_word_or_right, 0);
             materialized_operand = 1;
           }
         }
-        operand_opcode = *(char *)(right_node->value_or_left + 10);
+        operand_opcode = (signed char)((const SdsExpression *)right_node->value_or_left)->opcode;
         if ( !materialized_operand && is_direct_operand_opcode(operand_opcode) )
         {
           backend_materialize_expression((SdsExpression *)right_node->value_or_left, 0);

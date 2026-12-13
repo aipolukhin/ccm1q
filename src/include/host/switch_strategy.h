@@ -2,6 +2,7 @@
 #define CCM1Q_SWITCH_STRATEGY_H
 
 #include "../compiler_records.h"
+#include "switch_cost.h"
 
 enum {
   SDS_SWITCH_CASE_CHUNK_BYTES = sizeof(SdsSwitchCaseChunk)
@@ -35,9 +36,18 @@ int emit_binary_tree(const SdsSourceBranchTable *table, const SdsExpression *sel
     SdsSwitchCaseIterator low, SdsSwitchCaseIterator high, int default_label,
     unsigned int low_bound, unsigned int high_bound, int shift);
 
-int switch_binary(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, unsigned int *range);
-int switch_linears(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, unsigned int *range);
-void switch_direct(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, unsigned int *range);
+int switch_range(SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range);
+int switch_prepare(SdsSourceFlowBlock *block, unsigned int *base_out, int *bias_out,
+                   const SdsSwitchOffset *range);
+int gen_tabentry(const SdsSourceBranchTable *cases, unsigned int entry_index,
+                 const char *directive, const char *table_name);
+char *t_gsdirect(const SdsExpression *selector, unsigned int offsets_label, unsigned int values_label,
+                int case_count, int entry_width, const char **value_directive, unsigned int default_label);
+void switch_linear(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range);
+int switch_binary(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range);
+int switch_linears(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range);
+void switch_direct(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchOffset *range);
+int switch_sdirect(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchOffset *range);
 int emit_case_entry(const char *directive, const char *base, const SdsSourceFlowBlock *target, int value);
 
 enum SdsSwitchStrategyKind {
@@ -65,10 +75,10 @@ typedef union SdsSwitchCostRoutine {
 } SdsSwitchCostRoutine;
 
 typedef union SdsSwitchEmitRoutine {
-  void (*linearu)(int, unsigned int *, unsigned int *);
-  void (*direct)(SdsSourceBranchTable *, SdsSourceFlowBlock *, unsigned int *);
-  int (*with_result)(SdsSourceBranchTable *, SdsSourceFlowBlock *, unsigned int *);
-  int (*search_direct)(unsigned int *, unsigned int *, unsigned int *);
+  void (*linearu)(SdsSourceBranchTable *, SdsSourceFlowBlock *, const SdsSwitchNarrowing *);
+  void (*direct)(SdsSourceBranchTable *, SdsSourceFlowBlock *, const SdsSwitchOffset *);
+  int (*with_result)(SdsSourceBranchTable *, SdsSourceFlowBlock *, const SdsSwitchNarrowing *);
+  int (*search_direct)(SdsSourceBranchTable *, SdsSourceFlowBlock *, const SdsSwitchOffset *);
 } SdsSwitchEmitRoutine;
 
 typedef struct SdsSwitchStrategy {

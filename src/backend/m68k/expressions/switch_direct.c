@@ -1,7 +1,6 @@
 #include "compiler_abi.h"
 #include "switch_strategy.h"
 
-int switch_prepare(int, unsigned int *, unsigned int *, unsigned int *);
 int ccm_new_internal_name_id(void);
 char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span);
 int select_section(int);
@@ -15,7 +14,7 @@ int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char str_default[];
 int falls_into(unsigned int *, int);
-void switch_direct(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, unsigned int *range)
+void switch_direct(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, const SdsSwitchOffset *range)
 {
   unsigned int default_label = block->branch_target->emission_label;
   if ( !cases->sorted_case_count )
@@ -30,8 +29,8 @@ void switch_direct(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, unsig
   int needs_signed_order = signed_span < unsigned_span;
   unsigned int span = needs_signed_order ? signed_span : unsigned_span;
   unsigned int base;
-  unsigned int bias;
-  int value_shift = switch_prepare((int)block, &base, &bias, range);
+  int bias;
+  int value_shift = switch_prepare(block, &base, &bias, range);
   if ( value_shift )
     span >>= value_shift;
 

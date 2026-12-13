@@ -51,22 +51,22 @@ static void score_switch_strategy(SdsSwitchStrategy *strategy, unsigned int stra
 }
 
 static void emit_switch_strategy(SdsSwitchStrategy *strategy, unsigned int strategy_index,
-                                 int case_set, int switch_block)
+                                 SdsSourceBranchTable *cases, SdsSourceFlowBlock *block)
 {
   switch ( strategy_index )
   {
     case SWITCH_LINEARU:
-      strategy->emit.linearu(case_set, (unsigned int *)switch_block, (unsigned int *)strategy->arguments);
+      strategy->emit.linearu(cases, block, (const SdsSwitchNarrowing *)strategy->arguments);
       break;
     case SWITCH_DIRECT:
-      strategy->emit.direct((SdsSourceBranchTable *)case_set, (SdsSourceFlowBlock *)switch_block, (unsigned int *)strategy->arguments);
+      strategy->emit.direct(cases, block, (const SdsSwitchOffset *)strategy->arguments);
       break;
     case SWITCH_LINEARS:
     case SWITCH_BINARY:
-      strategy->emit.with_result((SdsSourceBranchTable *)case_set, (SdsSourceFlowBlock *)switch_block, (unsigned int *)strategy->arguments);
+      strategy->emit.with_result(cases, block, (const SdsSwitchNarrowing *)strategy->arguments);
       break;
     case SWITCH_SEARCH_DIRECT:
-      strategy->emit.search_direct((unsigned int *)case_set, (unsigned int *)switch_block, (unsigned int *)strategy->arguments);
+      strategy->emit.search_direct(cases, block, (const SdsSwitchOffset *)strategy->arguments);
       break;
   }
 }
@@ -169,7 +169,7 @@ void emit_switch(int case_set, int switch_block)
   }
   if ( compiler_options.report_switch_strategy_scores )
     lib_fprintf(asm_output, emit_switch_trace_end);
-  emit_switch_strategy(&switch_strategies[selected_index], selected_index, case_set, switch_block);
+  emit_switch_strategy(&switch_strategies[selected_index], selected_index, cases, block);
   registers_taken &= ~invalidated_mask;
   invalidate_dependency_mask(invalidated_mask);
 }

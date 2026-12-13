@@ -1,12 +1,11 @@
 #include "compiler_abi.h"
 #include "switch_strategy.h"
 
-int switch_range(int, unsigned int *);
 int falls_into(unsigned int *, int);
 int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char str_default[];
-int switch_binary(SdsSourceBranchTable *table, SdsSourceFlowBlock *switch_node, unsigned int *range_info)
+int switch_binary(SdsSourceBranchTable *table, SdsSourceFlowBlock *switch_node, const SdsSwitchNarrowing *range_info)
 {
   int result;
   SdsSwitchCaseIterator first_case;
@@ -14,7 +13,7 @@ int switch_binary(SdsSourceBranchTable *table, SdsSourceFlowBlock *switch_node, 
   int default_label;
   int range_shift;
 
-  range_shift = switch_range((int)switch_node, range_info);
+  range_shift = switch_range(switch_node, range_info);
   default_label = switch_node->branch_target->emission_label;
   if ( table->sorted_case_count )
   {

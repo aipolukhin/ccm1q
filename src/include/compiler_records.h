@@ -427,7 +427,10 @@ struct SdsExpression
   unsigned int value_or_left;
   unsigned int high_word_or_right;
   unsigned int flags_or_third;
-  SdsSourceVariableAnalysis *loaded_variable;
+  union {
+    SdsSourceVariableAnalysis *loaded_variable;
+    SdsSpillBookkeeping *spill_record;
+  };
   unsigned int saved_type_class;
 };
 

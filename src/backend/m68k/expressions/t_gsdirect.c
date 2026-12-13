@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+#include "switch_strategy.h"
 
-extern char *register_names;
+extern const char *register_names[25];
 extern char index_scratch_register;
 extern char count_scratch_register;
 extern char dc_byte_text[];
@@ -23,7 +24,8 @@ extern char str_cmp_pc_l[];
 extern char str_dbls[];
 extern char str_bne[];
 char *emit_switch_jump(unsigned int, int, int, char);
-char *t_gsdirect(int selector, unsigned int offsets_label, unsigned int values_label, int case_count, int entry_width, unsigned int *value_directive_out, unsigned int default_label)
+char *t_gsdirect(const SdsExpression *selector, unsigned int offsets_label, unsigned int values_label,
+                int case_count, int entry_width, const char **value_directive_out, unsigned int default_label)
 {
   const char *values_text;
   const char *search_text;
@@ -40,22 +42,22 @@ char *t_gsdirect(int selector, unsigned int offsets_label, unsigned int values_l
   unsigned int search_label;
   int last_index;
 
-  selector_register_name = (&register_names)[*(unsigned int *)(selector + 28)];
-  index_register_name = (&register_names)[(unsigned char)index_scratch_register];
-  count_register_name = (&register_names)[(unsigned char)count_scratch_register];
+  selector_register_name = register_names[selector->value_or_left];
+  index_register_name = register_names[(unsigned char)index_scratch_register];
+  count_register_name = register_names[(unsigned char)count_scratch_register];
   last_index = case_count - 1;
   switch ( entry_width )
   {
     case 1:
-      size_letter = 66;
+      size_letter = 'B';
       *value_directive_out = dc_byte_text;
       break;
     case 2:
-      size_letter = 87;
+      size_letter = 'W';
       *value_directive_out = dc_word_text;
       break;
     case 4:
-      size_letter = 76;
+      size_letter = 'L';
       *value_directive_out = dc_long_text;
       break;
     default:
@@ -66,19 +68,19 @@ char *t_gsdirect(int selector, unsigned int offsets_label, unsigned int values_l
   spill_temporary_register((int)&compiler_rule_operand_register_form_9);
   loop_label = ccm_new_internal_name_id();
   search_label = ccm_new_internal_name_id();
-  values_text = gensym(values_label);
+  values_text = (const char *)gensym(values_label);
   lib_fprintf(asm_output, str_move_l, values_text);
-  search_text = gensym(search_label);
+  search_text = (const char *)gensym(search_label);
   lib_fprintf(asm_output, str_empty_6, search_text, entry_width, index_register_name);
   lib_fprintf(asm_output, str_move_l_0x, last_index, count_register_name);
-  step_text = gensym(loop_label);
+  step_text = (const char *)gensym(loop_label);
   lib_fprintf(asm_output, str_addq_l, step_text, entry_width, index_register_name);
-  base_text = gensym(search_label);
-  compare_text = gensym(search_label);
+  base_text = (const char *)gensym(search_label);
+  compare_text = (const char *)gensym(search_label);
   lib_fprintf(asm_output, str_cmp_pc_l, compare_text, size_letter, base_text, index_register_name, selector_register_name);
-  loop_text = gensym(loop_label);
+  loop_text = (const char *)gensym(loop_label);
   lib_fprintf(asm_output, str_dbls, count_register_name, loop_text);
-  default_text = gensym(default_label);
+  default_text = (const char *)gensym(default_label);
   lib_fprintf(asm_output, str_bne, default_text);
-  return emit_switch_jump(offsets_label, last_index, (unsigned char)count_scratch_register, 76);
+  return emit_switch_jump(offsets_label, last_index, (unsigned char)count_scratch_register, 'L');
 }

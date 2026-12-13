@@ -74,6 +74,7 @@ enum SdsSymbolFlags {
     SDS_SYMBOL_INLINE = 0x4000,
     SDS_OBJECT_ASSIGNED_INDIRECTLY = 0x4000,
     /* The location record uses a separate flag interpretation. */
+    SDS_STATEMENT_CONTAINS_CALL = 0x10,
     SDS_SOURCE_LABEL_AWAITING_CODE = 0x2000,
     SDS_SOURCE_LABEL_MOVED = 0x80000,
     SDS_SYMBOL_FREQUENCY_CANDIDATE = 0x20000,
