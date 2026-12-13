@@ -952,11 +952,17 @@ struct SdsSourceLocationRecord
 {
   struct SdsSourceLocationRecord *next;
   unsigned int packed_location;
-  unsigned char location_metadata[12];
+  unsigned int flags;
+  unsigned int source_label;
+  unsigned char location_metadata[4];
   signed char record_class;
   unsigned char event_metadata[23];
   unsigned int event_position;
 };
+
+_Static_assert(__builtin_offsetof(SdsSourceLocationRecord, record_class) == 20
+               && __builtin_offsetof(SdsSourceLocationRecord, event_position) == 44,
+               "location record layout");
 
 struct SdsSourceBitmapDescriptor
 {

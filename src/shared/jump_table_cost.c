@@ -1,16 +1,16 @@
 #include "compiler_abi.h"
+#include "switch_cost.h"
 
-int choose_narrow_shift(int, unsigned int *, unsigned int *, unsigned char **, int, int *);
-unsigned int jump_table_cost(int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen)
+unsigned int jump_table_cost(int table, int operand, unsigned int *space, unsigned int *time, int *plan)
 {
-  unsigned int result;
-  unsigned char *row;
+  const SdsSourceBranchTable *cases = (const SdsSourceBranchTable *)table;
+  const SdsSwitchCostRow *cost;
 
-  *second_sum = 0;
-  *first_sum = 0;
-  choose_narrow_shift(operand, first_sum, second_sum, &row, 0, chosen);
-  *second_sum += *((unsigned int *)row + 9) + *(unsigned int *)(table + 20) * *((unsigned int *)row + 5);
-  result = (unsigned int)(*(unsigned int *)(table + 20) * *((unsigned int *)row + 6)) >> 1;
-  *first_sum += result;
+  *space = 0;
+  *time = 0;
+  choose_narrow_shift((SdsSourceFlowBlock *)operand, time, space, &cost, 0, (SdsSwitchNarrowing *)plan);
+  *space += cost->linear_setup_space + cases->case_count * cost->key.space;
+  unsigned int result = (cases->case_count * cost->key.time) >> 1;
+  *time += result;
   return result;
 }

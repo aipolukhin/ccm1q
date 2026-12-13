@@ -1,90 +1,50 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
+#include "symbol_kinds.h"
 
-SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
-int ccm_template_error(char *Source);
+SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int position, int list_selector);
+int ccm_template_error(char *message);
 extern char str_get_life_info[];
 extern char str_get_life_info_2[];
 extern unsigned int statement_count;
-SdsSourceBinding *get_life_info(unsigned int *life_info, int **event_list, unsigned int bitmap_position, SdsSourceScopeOwner *owner, int *start_event);
 
-SdsSourceBinding *get_life_info(
-        unsigned int *life_info,
-        int **event_list,
-        unsigned int bitmap_position,
-        SdsSourceScopeOwner *owner,
-        int *start_event)
+SdsSourceBinding *get_life_info(SdsLifeInfo *info, SdsSourceVariableAnalysis *variable,
+                                unsigned int position, SdsSourceScopeOwner *owner,
+                                SdsSourceLocationRecord *start)
 {
-  SdsSourceBinding *result;
-  int *examined_event;
-  int *following_event;
-  int *event;
+  SdsSourceLocationRecord *event = start ? start : variable->location_records;
 
-  life_info[4] = event_list;
-  life_info[3] = bitmap_position;
-  life_info[1] = 0;
-  if ( start_event )
-    event = start_event;
-  else
-    event = *event_list;
-  if ( bitmap_position < statement_count )
-  {
-    while ( event )
-    {
-      examined_event = event;
-      if ( *((unsigned char *)event + 20) != 81 || event[11] >= bitmap_position )
-        break;
-      event = (int *)*event;
+  info->variable = variable;
+  info->event_index = position;
+  info->event = 0;
+  if (position < statement_count) {
+    while (event && event->record_class == SDS_SYMBOL_OBJECT_PIECE && event->event_position < position)
+      event = event->next;
+    if (!event || event->record_class != SDS_SYMBOL_OBJECT_PIECE || event->event_position != position) {
+      info->kind = SDS_LIFE_NO_EVENT;
+      return (SdsSourceBinding *)info;
     }
-    if ( *((unsigned char *)examined_event + 20) == 81 && examined_event[11] == bitmap_position )
-    {
-      if ( (((unsigned int)examined_event[1] >> 28) & 7) != 0 )
-      {
-        if ( (((unsigned int)examined_event[1] >> 28) & 7) <= 2 )
-        {
-          *life_info = 0;
-          life_info[1] = event;
-          result = find_binding_at(owner, bitmap_position, 1);
-          life_info[2] = result;
-        }
-        else
-        {
-          return (SdsSourceBinding *)ccm_template_error(str_get_life_info);
-        }
-      }
-      else
-      {
-        *life_info = 2;
-        life_info[1] = event;
-        return (SdsSourceBinding *)event;
-      }
+
+    unsigned int location_kind = (event->packed_location >> SDS_LOCATION_KIND_SHIFT) & SDS_LOCATION_KIND_MASK;
+    if (location_kind > 2)
+      return (SdsSourceBinding *)ccm_template_error(str_get_life_info);
+    info->event = event;
+    if (location_kind) {
+      info->kind = SDS_LIFE_HAS_LOCATION;
+      info->binding = find_binding_at(owner, position, 1);
+      return info->binding;
     }
-    else
-    {
-      *life_info = 1;
-      return (SdsSourceBinding *)life_info;
-    }
+    info->kind = SDS_LIFE_LOCATION_END;
+    return (SdsSourceBinding *)event;
   }
+
+  while (event && event->next && event->next->record_class == SDS_SYMBOL_OBJECT_PIECE)
+    event = event->next;
+  if (!event || !event->next)
+    ccm_template_error(str_get_life_info_2);
+  if (event && event->event_position == statement_count - 1 && (event->flags & SDS_LOCATION_FUNCTION_END))
+    info->kind = SDS_LIFE_MARKED_FUNCTION_END;
   else
-  {
-    while ( 1 )
-    {
-      following_event = (int *)*event;
-      if ( !*event || *((unsigned char *)following_event + 20) != 81 )
-        break;
-      event = (int *)*event;
-    }
-    if ( !following_event )
-      ccm_template_error(str_get_life_info_2);
-    if ( event[11] == statement_count - 1 && (*((unsigned char *)event + 10) & 4) != 0 )
-    {
-      *life_info = 3;
-      return (SdsSourceBinding *)life_info;
-    }
-    else
-    {
-      *life_info = 4;
-      return (SdsSourceBinding *)life_info;
-    }
-  }
-  return result;
+    info->kind = SDS_LIFE_PAST_FUNCTION_END;
+  return (SdsSourceBinding *)info;
 }

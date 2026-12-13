@@ -1,94 +1,51 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "switch_cost.h"
 
-extern char shift_cost_rows;
+extern const SdsSwitchCostRow shift_cost_rows[];
 int backend_type_size_bytes(SdsTypeHeader *type_header);
-unsigned int narrow_shifted_width(unsigned int, unsigned int, int);
-int choose_narrow_shift(int operand, unsigned int *first_sum, unsigned int *second_sum, unsigned char **row, int second_record, int *chosen)
-{
-  unsigned int limit;
-  int mask_record;
-  char shifted_width;
-  char unshifted_width;
-  int owner;
-  int record_shift;
-  int chosen_shift;
+unsigned int narrow_shifted_width(unsigned int bits, unsigned int width, int shift);
 
-  owner = *(unsigned int *)(operand + 52);
-  if ( second_record )
-    mask_record = owner + 44;
-  else
-    mask_record = owner + 4;
-  *row = (unsigned char *)&shift_cost_rows
-      + 108 * (backend_type_size_bytes(*(SdsTypeHeader **)(operand + 48)) / 2);
-  if ( compiler_options.code_size_preference )
-    limit = **row;
-  else
-    limit = (*row)[1];
-  if ( *(unsigned int *)(mask_record + 16) < limit )
-  {
-    *chosen = 0;
-    chosen[1] = 0;
-    chosen[2] = 0;
-  }
-  else
-  {
-    record_shift = *(char *)(mask_record + 36);
-    unshifted_width = narrow_shifted_width(*(unsigned int *)(mask_record + 28), *(char *)(owner + 86), 0);
-    shifted_width = narrow_shifted_width(*(unsigned int *)(mask_record + 28), *(char *)(owner + 86), record_shift);
-    if ( shifted_width >= unshifted_width || *(char *)(owner + 86) <= shifted_width )
-    {
-      if ( *(char *)(owner + 86) <= unshifted_width )
-      {
-        *chosen = 0;
-        chosen[1] = 0;
-        chosen[2] = 0;
-      }
-      else
-      {
-        *chosen = 0;
-        if ( unshifted_width == 8 )
-          chosen[1] = 256;
-        else
-          chosen[1] = 0x10000;
-        if ( unshifted_width == 8 )
-          chosen[2] = 1;
-        else
-          chosen[2] = 2;
-      }
+int choose_narrow_shift(SdsSourceFlowBlock *block, unsigned int *time,
+                        unsigned int *space, const SdsSwitchCostRow **cost_row,
+                        int sorted, SdsSwitchNarrowing *narrowing)
+{
+  const SdsSourceBranchTable *cases = block->case_table;
+  const SdsSwitchCostRow *cost = &shift_cost_rows[backend_type_size_bytes(&block->branch_expression->type_header) / 2];
+  unsigned int threshold = compiler_options.code_size_preference
+                         ? cost->narrow_size_threshold : cost->narrow_time_threshold;
+  unsigned int count = sorted ? cases->sorted_case_count : cases->case_count;
+
+  *cost_row = cost;
+  *narrowing = (SdsSwitchNarrowing){0};
+  if (count >= threshold) {
+    unsigned int bits = sorted ? cases->sorted_case_bits : cases->combined_case_bits;
+    int alignment = sorted ? cases->sorted_case_alignment : cases->case_alignment;
+    int selector_width = cases->selector_width;
+    int unshifted_width = (char)narrow_shifted_width(bits, selector_width, 0);
+    int shifted_width = (char)narrow_shifted_width(bits, selector_width, alignment);
+    int width = unshifted_width;
+
+    if (shifted_width < unshifted_width && shifted_width < selector_width) {
+      width = shifted_width;
+      narrowing->shift = alignment;
     }
-    else
-    {
-      *chosen = record_shift;
-      if ( shifted_width == 8 )
-        chosen[1] = 256;
-      else
-        chosen[1] = 0x10000;
-      if ( shifted_width == 8 )
-        chosen[2] = 1;
-      else
-        chosen[2] = 2;
+    if (width < selector_width) {
+      narrowing->entry_bytes = width == 8 ? 1 : 2;
+      narrowing->limit = width == 8 ? 256 : 65536;
     }
   }
-  chosen_shift = *chosen;
-  if ( *chosen )
-  {
-    if ( chosen_shift <= 8 || chosen_shift == 16 || chosen_shift >= 24 )
-    {
-      *second_sum += *((unsigned int *)*row + 1);
-      *first_sum += *((unsigned int *)*row + 2);
-    }
-    else
-    {
-      *second_sum += *((unsigned int *)*row + 3);
-      *first_sum += *((unsigned int *)*row + 4);
-    }
+
+  if (narrowing->shift) {
+    const SdsSwitchCost *shift_cost = narrowing->shift <= 8 || narrowing->shift == 16 || narrowing->shift >= 24
+                                    ? &cost->short_shift : &cost->long_shift;
+    *space += shift_cost->space;
+    *time += shift_cost->time;
   }
-  if ( chosen[1] )
-  {
-    *second_sum += *((unsigned int *)*row + 5);
-    *first_sum += *((unsigned int *)*row + 6);
-    *row = (unsigned char *)&shift_cost_rows + 108 * chosen[2] - 108;
+  if (narrowing->limit) {
+    *space += cost->key.space;
+    *time += cost->key.time;
+    *cost_row = &shift_cost_rows[narrowing->entry_bytes - 1];
   }
-  return chosen_shift;
+  return narrowing->shift;
 }

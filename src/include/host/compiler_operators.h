@@ -90,7 +90,8 @@ enum { EXPRESSION_OPCODE_COUNT = EXPR_CONDITIONAL_EFFECTS + 1 };
 
 enum ExpressionFlags {
     EXPR_ARGUMENT_CLASS_COPY = 0x40,
-    EXPR_CLEAR_ON_REWRITE = 0x80
+    EXPR_CLEAR_ON_REWRITE = 0x80,
+    EXPR_EXPLICIT_CAST = 0x100
 };
 
 enum ExpressionClassFlags {

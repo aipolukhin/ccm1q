@@ -1,8 +1,7 @@
 #include "compiler_abi.h"
 #include "switch_strategy.h"
+#include "switch_cost.h"
 
-
-int choose_narrow_shift(int, unsigned int *, unsigned int *, unsigned char **, int, int *);
 int *power_of_two(int);
 unsigned int *packed_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen)
 {
@@ -17,17 +16,20 @@ unsigned int *packed_table_cost(unsigned int table, int operand, unsigned int *s
   int *entry_count_power;
   unsigned int *result;
   unsigned int entries;
-  unsigned char *row;
+  const SdsSwitchCostRow *cost;
   unsigned int walk_index;
   int key_shift;
   unsigned int entries_left;
   int next_target;
   int current_target;
 
+  const SdsSourceBranchTable *cases = (const SdsSourceBranchTable *)table;
+
   *second_sum = 0;
   *first_sum = 0;
-  key_shift = choose_narrow_shift(operand, first_sum, second_sum, &row, 1, chosen);
-  entries_left = *(unsigned int *)(table + 60);
+  key_shift = choose_narrow_shift((SdsSourceFlowBlock *)operand, first_sum, second_sum, &cost, 1,
+                                 (SdsSwitchNarrowing *)chosen);
+  entries_left = cases->sorted_case_count;
   entries = entries_left;
   walk_index = 0;
   if ( entries_left )
@@ -51,13 +53,13 @@ unsigned int *packed_table_cost(unsigned int table, int operand, unsigned int *s
     current = next;
     walk_index = next.case_index;
   }
-  *second_sum += *((unsigned int *)row + 17) + *((unsigned int *)row + 5) * ((3 * entries_left) >> 1);
+  *second_sum += cost->binary_setup_space + cost->key.space * ((3 * entries_left) >> 1);
   entry_count_power = power_of_two(entries_left);
-  *first_sum += *((unsigned int *)row + 6) * entry_count_power[3];
+  *first_sum += cost->key.time * entry_count_power[3];
   result = first_sum;
   if ( !*first_sum )
   {
-    result = *((unsigned int **)row + 20);
+    result = (unsigned int *)cost->binary_empty_time;
     *first_sum = (unsigned int)(void *)result;
   }
   return result;

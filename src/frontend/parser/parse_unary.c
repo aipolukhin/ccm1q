@@ -1,5 +1,5 @@
 #include "compiler_abi.h"
-#include "scanner_tokens.h"
+#include "compiler_operators.h"
 #include "options_file.h"
 
 int next_token(void);
@@ -73,7 +73,7 @@ SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
       break;
     case TOKEN_AMPERSAND:
       operand = (SdsExpression *)parse_unary(operand_flags, operand_indirection);
-      if ( (operand->flags & 0x100) != 0 )
+      if ( (operand->flags & EXPR_EXPLICIT_CAST) != 0 )
         ccm_raw_template_message(str_cannot_take_the_address_of_a_cas);
       if ( compiler_options.dialect && cxx_resolve_unary_operator(token, &operand, operand_indirection, 0) )
       {

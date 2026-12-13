@@ -1,50 +1,30 @@
 #include "compiler_abi.h"
+#include "switch_cost.h"
 
-unsigned int choose_offset_shift(int, unsigned int *, unsigned int *, unsigned int **, bool, int, int);
-int range_table_cost(unsigned int *table, int operand, unsigned int *second_sum, unsigned int *first_sum, int chosen)
+int range_table_cost(unsigned int *table, int operand, unsigned int *space, unsigned int *time, int plan)
 {
-  unsigned int smaller_span;
-  int result;
-  unsigned int *row;
-  unsigned int first_span;
-  unsigned int second_span;
-  unsigned int entries;
-  unsigned int *table_view;
-  int chosen_shift;
+  const SdsSourceBranchTable *cases = (const SdsSourceBranchTable *)table;
+  const SdsSwitchCostRow *cost;
 
-  *second_sum = 0;
-  *first_sum = 0;
-  table_view = table;
-  entries = table[15];
-  if ( entries )
-  {
-    first_span = table_view[14] - table_view[13];
-    second_span = table_view[17] - table_view[16];
-    chosen_shift = choose_offset_shift(operand, first_sum, second_sum, &row, second_span < first_span, 1, chosen);
-    first_span >>= chosen_shift;
-    second_span >>= chosen_shift;
-    smaller_span = second_span;
-    if ( second_span >= first_span )
-      smaller_span = first_span;
-    entries = smaller_span + 1;
-    if ( smaller_span + 1 < 0x4000 )
-    {
-      *first_sum += row[12];
-      result = row[11] + entries * row[13];
-      *second_sum += result;
-    }
-    else
-    {
-      *second_sum = -1;
-      *first_sum = -1;
-      return (int)first_sum;
-    }
+  *space = 0;
+  *time = 0;
+  if (!cases->sorted_case_count)
+    return (int)time;
+
+  unsigned int unsigned_span = cases->sorted_maximum - cases->sorted_minimum;
+  unsigned int signed_span = (unsigned int)cases->sorted_signed_maximum - cases->sorted_signed_minimum;
+  int shift = choose_offset_shift((SdsSourceFlowBlock *)operand, time, space, &cost,
+                                  signed_span < unsigned_span, 1, (SdsSwitchOffset *)plan);
+  unsigned_span >>= shift;
+  signed_span >>= shift;
+  unsigned int entries = (signed_span < unsigned_span ? signed_span : unsigned_span) + 1;
+  if (entries >= 0x4000) {
+    *space = -1;
+    *time = -1;
+    return (int)time;
   }
-  else
-  {
-    *second_sum = 0;
-    *first_sum = 0;
-    return (int)first_sum;
-  }
-  return result;
+  *time += cost->direct_setup.time;
+  unsigned int result = cost->direct_setup.space + entries * cost->direct_entry_space;
+  *space += result;
+  return (int)result;
 }

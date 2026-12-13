@@ -1,40 +1,28 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
+#include "symbol_kinds.h"
 
 extern unsigned int statement_count;
 SdsEventHandleRecord *get_act_handle(unsigned int event_index);
-SdsAction **set_record_event(SdsAction **record, SdsAction *event_index);
 
-SdsAction **set_record_event(
-        SdsAction **record,
-        SdsAction *event_index)
+void *set_record_event(SdsSourceLocationRecord *record, unsigned int position)
 {
-  SdsAction **result;
-  SdsAction **action_boundary;
-  int at_function_end;
+  int at_function_end = position == statement_count;
+  if (at_function_end)
+    position = statement_count - 1;
 
-  if ( event_index == (SdsAction *)statement_count )
-  {
-    at_function_end = 1;
-    event_index = (SdsAction *)(statement_count - 1);
-  }
-  else
-  {
-    at_function_end = 0;
-  }
-  record[11] = event_index;
-  action_boundary = get_act_handle((unsigned int)event_index)->action_boundary;
-  record[3] = action_boundary[4];
-  record[2] = (SdsAction *)((unsigned int)record[2] & 0xFFFFFFFB);
-  result = action_boundary;
-  if ( ((unsigned char)action_boundary[5] & 1) != 0 )
-  {
+  record->event_position = position;
+  SdsAction **action_boundary = get_act_handle(position)->action_boundary;
+  record->source_label = (unsigned int)action_boundary[4];
+  record->flags &= ~SDS_SYMBOL_SOURCE_LABEL;
+  void *result = action_boundary;
+  if ((unsigned char)action_boundary[5] & 1) {
+    record->flags |= SDS_SYMBOL_SOURCE_LABEL;
     result = record;
-    record[2] = (SdsAction *)((unsigned int)record[2] | 4);
   }
-  if ( at_function_end )
-  {
-    record[2] = (SdsAction *)((unsigned int)record[2] | 0x40000);
-    return record;
+  if (at_function_end) {
+    record->flags |= SDS_LOCATION_FUNCTION_END;
+    result = record;
   }
   return result;
 }

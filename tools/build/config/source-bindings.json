@@ -3392,7 +3392,6 @@
     "cxx_class_depth": "ccm_link_cxx_class_depth",
     "cxx_explicit_scope": "ccm_link_cxx_explicit_scope",
     "cxx_lookup_pending": "ccm_link_cxx_lookup_pending",
-    "cxx_name_context": "ccm_link_cxx_name_context",
     "cxx_pending_names": "ccm_link_cxx_pending_names",
     "cxx_pending_names_count": "ccm_link_cxx_pending_names_count",
     "cxx_scope_qualifier": "ccm_link_cxx_scope_qualifier",
