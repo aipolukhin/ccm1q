@@ -29,7 +29,7 @@ int report_syntax_error(char *Source);
 extern char str_skipping_garbage[];
 extern char identifier_text;
 SdsSymbol *cxx_member_definition(int, int, int, SdsTypeHeader *, unsigned char *);
-char cxx_operator_declaration(SdsSymbol *, int, SdsTypeHeader *);
+void cxx_operator_declaration(SdsSymbol *, int, SdsTypeHeader *);
 extern int cxx_scope_qualifier;
 extern int cxx_explicit_scope;
 extern SdsClassLookupState name_lookup_cache;

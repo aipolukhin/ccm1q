@@ -17,12 +17,12 @@ int ccm_add_fp(unsigned int *output, const unsigned int *first, const unsigned i
     output[1] = low_word;
     return (int)low_word;
   }
-  ccm_decode_fp((int)&left, (int)first);
-  ccm_decode_fp((int)&right, (int)second);
+  ccm_decode_fp(&left, first);
+  ccm_decode_fp(&right, second);
   if (right.exponent < left.exponent) {
-    copy_float_record(&saved, &left);
-    copy_float_record(&left, &right);
-    copy_float_record(&right, &saved);
+    saved = left;
+    left = right;
+    right = saved;
   }
 
   sds_shift(&left.mantissa_high, (int *)&left.mantissa_low,

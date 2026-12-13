@@ -1,0 +1,15 @@
+#ifndef CCM1Q_M68K_SELECTION_H
+#define CCM1Q_M68K_SELECTION_H
+
+#include "../compiler_records.h"
+
+/* A deferred match supplies the rule and operand to materialize. */
+extern SdsExpression *backend_pending_node;
+extern SdsInstructionRule *backend_pending_rule;
+extern SdsMatchScore backend_pending_score;
+extern SdsExpression *backend_auxiliary_node;
+extern SdsInstructionRule *backend_auxiliary_rule;
+extern SdsMatchScore backend_auxiliary_score;
+extern char *backend_auxiliary_operand_text;
+
+#endif

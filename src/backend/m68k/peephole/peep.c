@@ -32,7 +32,7 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char str_empty[4];
 char *lib_strchr(const char *Str, int Val);
 extern char shift_registers;
-int peepins(char *Source, char *Str1);
+void peepins(char *line, char *instruction);
 char *lib_fgets(char *Buffer, int MaxCount, FILE *Stream);
 int peep_flush_pending_text(void);
 int peep_finish(void);

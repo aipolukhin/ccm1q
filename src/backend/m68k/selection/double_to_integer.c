@@ -1,7 +1,6 @@
 #include "compiler_abi.h"
-#include "float_record.h"
+#include "float_arithmetic.h"
 
-int ccm_decode_fp(int, int);
 unsigned int double_to_integer(unsigned int *destination, const unsigned int *words)
 {
   unsigned int result;
@@ -9,7 +8,7 @@ unsigned int double_to_integer(unsigned int *destination, const unsigned int *wo
   unsigned int magnitude;
   int right_shift;
 
-  ccm_decode_fp((int)&unpacked, (int)words);
+  ccm_decode_fp(&unpacked, words);
   right_shift = 31 - unpacked.exponent;
   if ( right_shift >= 0 )
   {

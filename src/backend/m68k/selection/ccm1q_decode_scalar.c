@@ -1,49 +1,33 @@
-/* Decode a binary32 value into the internal floating-point record, including infinity
- * and NaN flags. */
-#include "compiler_abi.h"
+/* Unpack the exponent and high mantissa of an IEEE binary32 value. */
+#include "float_arithmetic.h"
 
-int ccm1q_decode_scalar(int record, int words)
+void ccm1q_decode_scalar(SdsFloatRecord *record, const unsigned int *source)
 {
-  int result;
+  enum { EXPONENT_BIAS = 127, SPECIAL_EXPONENT = 255 };
+  unsigned int word = *source;
+  unsigned int exponent = (word >> 23) & SPECIAL_EXPONENT;
 
-  if ( *(char *)(words + 3) >= 0 )
-    *(unsigned int *)(record + 12) &= ~1u;
-  else
-    *(unsigned int *)(record + 12) |= 1u;
-  *(unsigned short *)(record + 8) = (unsigned char)(*(unsigned int *)words >> 23);
-  *(unsigned int *)record = (*(unsigned int *)words & 0x7FFFFF) << 8;
-  *(unsigned int *)(record + 12) &= ~2u;
-  *(unsigned int *)(record + 12) &= 0xFFFFFFF3;
-  if ( *(unsigned short *)(record + 8) == 255 )
+  record->flags &= ~(SDS_FLOAT_SIGN | SDS_FLOAT_INFINITY | SDS_FLOAT_NAN_MASK);
+  record->flags |= word >> 31;
+  record->mantissa_high = (word & 0x007fffffu) << 8;
+  record->exponent = exponent;
+
+  if ( exponent == SPECIAL_EXPONENT )
   {
-    if ( *(unsigned int *)record )
-    {
-      if ( (*(unsigned char *)(record + 3) & 0x40) != 0 )
-        result = *(unsigned int *)(record + 12) & 0xFFFFFFF3 | 4;
-      else
-        result = *(unsigned int *)(record + 12) & 0xFFFFFFF3 | 8;
-      *(unsigned int *)(record + 12) = result;
-    }
+    if ( record->mantissa_high & 0x40000000u )
+      record->flags |= SDS_FLOAT_QUIET_NAN;
+    else if ( record->mantissa_high )
+      record->flags |= SDS_FLOAT_SIGNALING_NAN;
     else
-    {
-      result = *(unsigned int *)(record + 12) | 2;
-      *(unsigned int *)(record + 12) = result;
-    }
+      record->flags |= SDS_FLOAT_INFINITY;
   }
-  else if ( *(unsigned short *)(record + 8) )
+  else if ( exponent )
   {
-    *(unsigned int *)record |= 0x80000000;
-    result = *(short *)(record + 8) - 127;
-    *(unsigned short *)(record + 8) = result;
+    record->mantissa_high |= 0x80000000u;
+    record->exponent = (int)exponent - EXPONENT_BIAS;
   }
-  else
+  else if ( record->mantissa_high )
   {
-    result = record;
-    if ( *(unsigned int *)record )
-    {
-      result = record;
-      *(unsigned short *)(record + 8) = -126;
-    }
+    record->exponent = 1 - EXPONENT_BIAS;
   }
-  return result;
 }

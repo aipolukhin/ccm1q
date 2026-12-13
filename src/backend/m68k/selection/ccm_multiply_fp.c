@@ -1,7 +1,6 @@
 /* Multiply unpacked mantissas and round the encoded product. */
-#include "float_record.h"
+#include "float_arithmetic.h"
 
-int ccm_decode_fp(int record, int words);
 int ccm_multiply_mantissas(unsigned int *product_high, unsigned int *product_low,
     const unsigned int *left_high, const unsigned int *left_low,
     const unsigned int *right_high, const unsigned int *right_low);
@@ -13,8 +12,8 @@ int ccm_multiply_fp(unsigned int *destination, const unsigned int *first, const 
 {
     SdsFloatRecord left = {0};
     SdsFloatRecord right = {0};
-    ccm_decode_fp((int)&left, (int)first);
-    ccm_decode_fp((int)&right, (int)second);
+    ccm_decode_fp(&left, first);
+    ccm_decode_fp(&right, second);
 
     SdsFloatRecord product = {
         .exponent = (short)(left.exponent + right.exponent),

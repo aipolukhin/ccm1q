@@ -42,7 +42,7 @@ int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_conversion_function_cannot_have_r[];
 extern char str_constructor_destructor_cannot_be_2[];
 extern char str_operator_new_delete_cannot_be_vi[];
-char cxx_operator_declaration(SdsSymbol *, int, SdsTypeHeader *);
+void cxx_operator_declaration(SdsSymbol *, int, SdsTypeHeader *);
 void cxx_merge_function_defaults(SdsSymbol *owning_class, SdsTypeHeader *type_header);
 int listing_note_label(char *Buffer, int);
 extern char listing_open;

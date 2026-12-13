@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "memory_options.h"
 #include "options_file.h"
 #include "instruction_rules.h"
@@ -34,12 +35,10 @@ int backend_query_type_selector(SdsTypeHeader *type_header);
 int backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int flags);
 int backend_count_required_temporaries(int selector, unsigned int excluded_mask);
 extern int backend_operand_mask;
-extern int backend_pending_node_bits;
 int ccm_rule_list_accepts_register(int, SdsInstructionRule *const *, int, int);
 char *lib_strchr(const char *Str, int Val);
 SdsExpression *ccm_make_register_load(unsigned int *, unsigned int);
 int inst(SdsInstructionRule **records, SdsExpression *node, SdsInstructionRule *wanted_record, unsigned int flags);
-extern int backend_pending_rule_bits;
 int ccm1q_table_failure(char *Format, int);
 extern char str_load_0x[];
 int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
@@ -243,7 +242,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
           {
             if ( operands_matched )
               goto build_load_rule_list;
-            if ( !fallback_rule && backend_pending_node_bits && (SdsExpression *)backend_pending_node_bits != node )
+            if ( !fallback_rule && backend_pending_node && backend_pending_node != node )
               fallback_rule = load_rule;
           }
         }
@@ -290,10 +289,10 @@ build_load_rule_list:
             if ( backend_count_required_temporaries(
                    load_rule->temporary_selector_or_busy_preserve,
                    backend_operand_mask | register_masks[rule->opcode_dependent_aux]) != -1
-              && backend_pending_node_bits
+              && backend_pending_node
               && load(
-                   (SdsInstructionRule *)backend_pending_rule_bits,
-                   (SdsExpression *)backend_pending_node_bits,
+                   backend_pending_rule,
+                   backend_pending_node,
                    128) )
             {
               goto build_load_rule_list;

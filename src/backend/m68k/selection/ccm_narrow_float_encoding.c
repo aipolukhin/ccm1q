@@ -1,14 +1,13 @@
 /* Decode a two-word constant, then round it to a scalar float. */
 #include "compiler_abi.h"
-#include "float_record.h"
+#include "float_arithmetic.h"
 
-int ccm_decode_fp(int record, int words);
 unsigned int round_to_float(unsigned int *destination, SdsFloatRecord *record);
 unsigned int ccm1q_convert_scalar_to_pair(void *destination, const void *source);
 unsigned int ccm_narrow_float_encoding(unsigned int *destination, const unsigned int *words)
 {
   SdsFloatRecord unpacked = {0};
-  ccm_decode_fp((int)&unpacked, (int)words);
+  ccm_decode_fp(&unpacked, words);
   return round_to_float(destination, &unpacked);
 }
 

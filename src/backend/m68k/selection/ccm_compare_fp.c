@@ -7,8 +7,8 @@ int ccm_compare_fp(const unsigned int *first, const unsigned int *second)
   int direction;
   int left_nonzero, right_nonzero;
 
-  ccm_decode_fp((int)&left, (int)first);
-  ccm_decode_fp((int)&right, (int)second);
+  ccm_decode_fp(&left, first);
+  ccm_decode_fp(&right, second);
   if ((SDS_FLOAT_ARITHMETIC_FLAGS(left) & SDS_FLOAT_NAN_MASK)
       || (SDS_FLOAT_ARITHMETIC_FLAGS(right) & SDS_FLOAT_NAN_MASK))
     return 2;

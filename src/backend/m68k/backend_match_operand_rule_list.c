@@ -1,15 +1,11 @@
-/* Match an operand against an ordered rule list and keep the selected rule's packed
- * score. */
-#include "ccm_matcher_views.h"
+/* Match an operand against an ordered rule list and retain the best deferred match. */
+#include "ccm_backend_views.h"
+#include "m68k_selection.h"
 #include "instruction_rules.h"
 
 extern int backend_context_register_mask;
 extern int backend_blocked_register_mask;
-extern int backend_auxiliary_node_bits;
-extern int backend_pending_node_bits;
-extern int backend_pending_rule_bits;
 extern int backend_operand_mask;
-extern int backend_pending_score_bits;
 int backend_type_class(SdsTypeHeader *type_header);
 int backend_query_type_selector(SdsTypeHeader *type_header);
 char *lib_strchr(const char *Str, int type_selector);
@@ -28,9 +24,7 @@ int ccm_header_is_floating(unsigned char *);
 int chkfcon(unsigned int *, int);
 int ccm1q_table_failure(char *Format, int);
 extern char str_modes[];
-extern int backend_auxiliary_rule_bits;
 extern int backend_auxiliary_operand_mask;
-extern int backend_auxiliary_score_bits;
 char *backend_save_operand_text(char *Source);
 void backend_release_operand_text(int);
 extern SdsTypeHeader ccm_left_header;
@@ -56,10 +50,10 @@ int backend_match_operand_rule_list(
   unsigned int excluded_register_mask;
   unsigned int candidate_register_mask;
   int left_operand_mask;
-  BackendMatchState best_match;
+  SdsMatchResult best_match;
   int right_operand_mask;
   int operands_swapped;
-  BackendMatchState saved_match;
+  SdsMatchResult saved_match;
   unsigned int consider_auxiliary_operand;
   int candidate_high_score;
   SdsInstructionRule **next_rule;
@@ -80,20 +74,18 @@ int backend_match_operand_rule_list(
   consider_auxiliary_operand = flags & 2;
   if ( (flags & 2) != 0 )
   {
-    backend_auxiliary_node_bits = 0;
+    backend_auxiliary_node = 0;
     flags &= ~2u;
   }
   ccm_copy_bytes_forward(&node_snapshot, node, sizeof(node_snapshot));
-  /* Reset the candidate words before retrying the match. */
-  memset(&best_match.matched_node_address, 0, 12);
-  best_match.operand_register_mask = 0;
+  best_match = (SdsMatchResult){0};
   if ( !records )
   {
 publish_unmatched_candidate:
-    backend_pending_node_bits = best_match.matched_node_address;
-    backend_pending_rule_bits = best_match.matched_rule_address;
-    backend_operand_mask = best_match.operand_register_mask;
-    backend_pending_score_bits = best_match.packed_score;
+    backend_pending_node = best_match.deferred_node;
+    backend_pending_rule = best_match.deferred_rule;
+    backend_operand_mask = best_match.register_mask;
+    backend_pending_score = best_match.score;
     return 0;
   }
   operand_type_class = backend_type_class(&node_snapshot.type_header);
@@ -133,16 +125,16 @@ try_next_rule:
             candidate_score = candidate_opcode == EXPR_REGISTER && node_snapshot.value_or_left == (unsigned int)-1;
             if ( (unsigned int)wanted_register == rule_register )
               ++candidate_score;
-            if ( !best_match.matched_node_address
+            if ( !best_match.deferred_node
               || (new_register_available = (backend_register_masks[rule_register] & ccm_busy_register_mask) == 0,
-                  old_register_available = (backend_register_masks[((const SdsInstructionRule *)best_match.matched_rule_address)->opcode_dependent_aux] & ccm_busy_register_mask) == 0,
+                  old_register_available = (backend_register_masks[best_match.deferred_rule->opcode_dependent_aux] & ccm_busy_register_mask) == 0,
                   new_register_available > old_register_available)
-              || new_register_available == old_register_available && CCM1Q_LOW_I16(best_match.packed_score) < candidate_score )
+              || new_register_available == old_register_available && best_match.score.affinity < candidate_score )
             {
-              best_match.matched_node_address = node;
-              best_match.matched_rule_address = record;
-              best_match.operand_register_mask = candidate_register_mask;
-              best_match.packed_score = (unsigned short)candidate_score;
+              best_match.deferred_node = node;
+              best_match.deferred_rule = record;
+              best_match.register_mask = candidate_register_mask;
+              best_match.score = (SdsMatchScore){.affinity = candidate_score};
             }
           }
         }
@@ -151,12 +143,12 @@ try_next_rule:
         if ( candidate_opcode == EXPR_NO_VALUE )
           goto match_leaf_or_children;
         candidate_score = 1;
-        if ( !best_match.matched_node_address || CCM1Q_LOW_I16(best_match.packed_score) < candidate_score )
+        if ( !best_match.deferred_node || best_match.score.affinity < candidate_score )
         {
-          best_match.matched_node_address = node;
-          best_match.matched_rule_address = record;
-          best_match.operand_register_mask = 0;
-          best_match.packed_score = (unsigned short)candidate_score;
+          best_match.deferred_node = node;
+          best_match.deferred_rule = record;
+          best_match.register_mask = 0;
+          best_match.score = (SdsMatchScore){.affinity = candidate_score};
         }
       }
       if ( record->node_opcode == SDS_RULE_DELEGATE )
@@ -249,39 +241,39 @@ match_child_lists:
              flags);
     if ( !left_matched )
     {
-      if ( candidate_opcode != EXPR_DECREMENT_IN_PLACE && candidate_opcode != EXPR_INCREMENT_IN_PLACE && backend_pending_node_bits )
+      if ( candidate_opcode != EXPR_DECREMENT_IN_PLACE && candidate_opcode != EXPR_INCREMENT_IN_PLACE && backend_pending_node )
       {
-        candidate_high_score = (unsigned int)backend_pending_node_bits == node_snapshot.value_or_left
+        candidate_high_score = (unsigned int)backend_pending_node == node_snapshot.value_or_left
            && (backend_opcode_class_flags[candidate_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0
             ? 1
-            : CCM1Q_HIGH_I16(backend_pending_score_bits);
-        if ( (!candidate_high_score || (flags & 0x20) != 0 && *(unsigned char *)(backend_pending_node_bits + 10) != 14) && !best_match.matched_node_address
-          || CCM1Q_LOW_I16(best_match.packed_score) < (short)backend_pending_score_bits )
+            : backend_pending_score.destructive;
+        if ( (!candidate_high_score || (flags & 0x20) != 0 && backend_pending_node->opcode != EXPR_NO_VALUE) && !best_match.deferred_node
+          || best_match.score.affinity < backend_pending_score.affinity )
         {
           ccm_copy_bytes_forward(&saved_match, &best_match, sizeof(saved_match));
-          best_match.matched_node_address = backend_pending_node_bits;
-          best_match.matched_rule_address = backend_pending_rule_bits;
-          best_match.operand_register_mask = backend_operand_mask;
-          CCM1Q_LOW_U16(best_match.packed_score) = backend_pending_score_bits;
-          CCM1Q_HIGH_U16(best_match.packed_score) = candidate_high_score;
+          best_match.deferred_node = backend_pending_node;
+          best_match.deferred_rule = backend_pending_rule;
+          best_match.register_mask = backend_operand_mask;
+          best_match.score.affinity = backend_pending_score.affinity;
+          best_match.score.destructive = candidate_high_score;
           if ( (backend_opcode_class_flags[candidate_opcode] & EXPR_CLASS_BINARY) != 0 )
           {
             if ( backend_match_operand_rule_list(
                    record->right_rule_list,
                    (SdsExpression *)(ccm1q_u32)node_snapshot.high_word_or_right,
-                   operand_mask | best_match.operand_register_mask,
+                   operand_mask | best_match.register_mask,
                    -1,
                    flags) )
             {
-              backend_auxiliary_node_bits = 0;
-              best_match.operand_register_mask |= backend_operand_mask;
+              backend_auxiliary_node = 0;
+              best_match.register_mask |= backend_operand_mask;
             }
-            else if ( consider_auxiliary_operand && backend_pending_node_bits && (!backend_auxiliary_node_bits || (short)backend_auxiliary_score_bits < (short)backend_pending_score_bits) )
+            else if ( consider_auxiliary_operand && backend_pending_node && (!backend_auxiliary_node || backend_auxiliary_score.affinity < backend_pending_score.affinity) )
             {
-              backend_auxiliary_node_bits = backend_pending_node_bits;
-              backend_auxiliary_rule_bits = backend_pending_rule_bits;
+              backend_auxiliary_node = backend_pending_node;
+              backend_auxiliary_rule = backend_pending_rule;
               backend_auxiliary_operand_mask = backend_operand_mask;
-              backend_auxiliary_score_bits = backend_pending_score_bits;
+              backend_auxiliary_score = backend_pending_score;
             }
             else
             {
@@ -316,15 +308,15 @@ match_child_lists:
     if ( candidate_opcode != EXPR_DECREMENT_IN_PLACE && candidate_opcode != EXPR_INCREMENT_IN_PLACE )
     {
       backend_release_operand_text((int)left_buffer);
-      if ( backend_pending_node_bits )
+      if ( backend_pending_node )
       {
-        if ( !best_match.matched_node_address || CCM1Q_LOW_I16(best_match.packed_score) < (short)backend_pending_score_bits )
+        if ( !best_match.deferred_node || best_match.score.affinity < backend_pending_score.affinity )
         {
-          backend_auxiliary_node_bits = 0;
-          best_match.matched_node_address = backend_pending_node_bits;
-          best_match.matched_rule_address = backend_pending_rule_bits;
-          best_match.operand_register_mask = left_operand_mask | backend_operand_mask;
-          best_match.packed_score = backend_pending_score_bits;
+          backend_auxiliary_node = 0;
+          best_match.deferred_node = backend_pending_node;
+          best_match.deferred_rule = backend_pending_rule;
+          best_match.register_mask = left_operand_mask | backend_operand_mask;
+          best_match.score = backend_pending_score;
         }
       }
     }

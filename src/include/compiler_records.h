@@ -443,6 +443,12 @@ struct SdsInstructionRule
   unsigned int rule_extension;
 };
 
+typedef struct SdsMatchScore
+{
+  short affinity;
+  short destructive;
+} SdsMatchScore;
+
 struct SdsMatchResult
 {
   char *expansion;
@@ -451,9 +457,15 @@ struct SdsMatchResult
   SdsTypeHeader matched_type;
   SdsExpression *deferred_node;
   SdsInstructionRule *deferred_rule;
-  short affinity_score;
-  short destructive_flag;
+  SdsMatchScore score;
 };
+
+_Static_assert(sizeof(SdsMatchScore) == 4 &&
+               __builtin_offsetof(SdsMatchScore, destructive) == 2 &&
+               __builtin_offsetof(SdsMatchResult, deferred_node) == 20 &&
+               __builtin_offsetof(SdsMatchResult, deferred_rule) == 24 &&
+               __builtin_offsetof(SdsMatchResult, score) == 28 &&
+               sizeof(SdsMatchResult) == 32, "deferred operand match layout");
 
 struct SdsReuseEntry
 {

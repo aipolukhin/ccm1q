@@ -2,6 +2,7 @@
 
 
 #include "ccm_backend_views.h"
+#include "m68k_selection.h"
 #include "compiler_operators.h"
 #include "options_file.h"
 #include "instruction_rules.h"
@@ -103,9 +104,7 @@ extern char *branch_condition_names[];
 SdsInstructionRule **condition_rule_list(int type_class);
 int backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int class_size_or_flags);
 extern unsigned int ccm_busy_register_mask;
-extern int backend_pending_rule_bits;
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
-extern int backend_pending_node_bits;
 extern char str_crunch_3[];
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
 int rputs(const char *, FILE *File);
@@ -1187,10 +1186,10 @@ refresh_node_snapshot:
       ccm_busy_register_mask,
       -1,
       0);
-    if ( backend_pending_node_bits && *(unsigned char *)(backend_pending_rule_bits + 5) == 10 )
+    if ( backend_pending_node && backend_pending_rule->node_opcode == EXPR_REGISTER )
     {
-      result_rule_view = (SdsInstructionRuleView *)backend_pending_rule_bits;
-      load((SdsInstructionRule *)backend_pending_rule_bits, (SdsExpression *)backend_pending_node_bits, 64);
+      result_rule_view = (SdsInstructionRuleView *)backend_pending_rule;
+      load(backend_pending_rule, backend_pending_node, 64);
       if ( !backend_match_operand_rule_list(condition_rules, rewritten_operand, 0, -1, 0) )
         ccm_template_error(str_crunch_3);
       backend_invalidate_register_mask(backend_register_masks[result_rule_view->opcode_dependent_aux]);

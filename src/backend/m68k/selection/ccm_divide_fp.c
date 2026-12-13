@@ -6,8 +6,8 @@ int ccm_divide_fp(unsigned int *output, const unsigned int *first, const unsigne
   unsigned int remainder_high, remainder_low;
   int carry;
 
-  ccm_decode_fp((int)&numerator, (int)first);
-  ccm_decode_fp((int)&denominator, (int)second);
+  ccm_decode_fp(&numerator, first);
+  ccm_decode_fp(&denominator, second);
   SDS_FLOAT_ARITHMETIC_FLAGS(result) = (SDS_FLOAT_ARITHMETIC_FLAGS(result) & ~SDS_FLOAT_SIGN)
       | ((SDS_FLOAT_ARITHMETIC_FLAGS(numerator) ^ SDS_FLOAT_ARITHMETIC_FLAGS(denominator)) & SDS_FLOAT_SIGN);
   result.exponent = (short)((int)numerator.exponent - (int)denominator.exponent);

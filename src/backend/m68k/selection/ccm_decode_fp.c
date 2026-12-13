@@ -1,45 +1,35 @@
-/* Decode a binary64 value into the internal floating-point record. */
-#include "compiler_abi.h"
+/* Unpack the high word followed by the low word of an IEEE binary64 value. */
+#include "float_arithmetic.h"
 
-int ccm_decode_fp(int record, int words)
+void ccm_decode_fp(SdsFloatRecord *record, const unsigned int words[2])
 {
-  int result;
+  enum { EXPONENT_BIAS = 1023, SPECIAL_EXPONENT = 2047 };
+  unsigned int high = words[0];
+  unsigned int low = words[1];
+  unsigned int exponent = (high >> 20) & SPECIAL_EXPONENT;
 
-  if ( *(char *)(words + 3) >= 0 )
-    *(unsigned int *)(record + 12) &= ~1u;
-  else
-    *(unsigned int *)(record + 12) |= 1u;
-  *(unsigned short *)(record + 8) = (*(unsigned int *)words >> 20) & 0x7FF;
-  *(unsigned int *)record = (*(unsigned int *)(words + 4) >> 21) & 0x7FFF | ((*(unsigned int *)words & 0xFFFFF) << 11);
-  *(unsigned int *)(record + 4) = *(unsigned int *)(words + 4) << 11;
-  *(unsigned int *)(record + 12) &= ~2u;
-  *(unsigned int *)(record + 12) &= 0xFFFFFFF3;
-  if ( *(unsigned short *)(record + 8) == 2047 )
+  record->flags &= ~(SDS_FLOAT_SIGN | SDS_FLOAT_INFINITY | SDS_FLOAT_NAN_MASK);
+  record->flags |= high >> 31;
+  record->mantissa_high = ((high & 0x000fffffu) << 11) | (low >> 21);
+  record->mantissa_low = low << 11;
+  record->exponent = exponent;
+
+  if ( exponent == SPECIAL_EXPONENT )
   {
-    if ( *(unsigned int *)record || *(unsigned int *)(record + 4) )
-    {
-      if ( (*(unsigned char *)(record + 3) & 0x40) != 0 )
-        result = *(unsigned int *)(record + 12) & 0xFFFFFFF3 | 4;
-      else
-        result = *(unsigned int *)(record + 12) & 0xFFFFFFF3 | 8;
-      *(unsigned int *)(record + 12) = result;
-    }
+    if ( record->mantissa_high & 0x40000000u )
+      record->flags |= SDS_FLOAT_QUIET_NAN;
+    else if ( record->mantissa_high || record->mantissa_low )
+      record->flags |= SDS_FLOAT_SIGNALING_NAN;
     else
-    {
-      result = *(unsigned int *)(record + 12) | 2;
-      *(unsigned int *)(record + 12) = result;
-    }
+      record->flags |= SDS_FLOAT_INFINITY;
   }
-  else if ( *(unsigned short *)(record + 8) )
+  else if ( exponent )
   {
-    *(unsigned int *)record |= 0x80000000;
-    result = *(short *)(record + 8) - 1023;
-    *(unsigned short *)(record + 8) = result;
+    record->mantissa_high |= 0x80000000u;
+    record->exponent = (int)exponent - EXPONENT_BIAS;
   }
-  else if ( *(unsigned int *)record || (result = record, *(unsigned int *)(record + 4)) )
+  else if ( record->mantissa_high || record->mantissa_low )
   {
-    result = record;
-    *(unsigned short *)(record + 8) = -1022;
+    record->exponent = 1 - EXPONENT_BIAS;
   }
-  return result;
 }
