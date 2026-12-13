@@ -1,74 +1,74 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "options_file.h"
+#include "symbol_lookup.h"
+#include "symbol_kinds.h"
 
-SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
-int copy_words8(unsigned int *, unsigned int *);
+int types_assignable(unsigned int *target, unsigned int *source, int mode);
 char cxx_report_overload_mismatch(SdsTypeHeader *, SdsTypeHeader *);
-int report_error_with_text(char *Format, int);
+int report_error_with_text(char *format, int);
 extern char str_type_mismatch_on[];
 extern char identifier_text;
-int report_format_0x12(char *Format, int);
-int isfcncd(SdsTypeHeader *type_header);
-unsigned int types_assignable(SdsTypeHeader *, SdsTypeHeader *, bool);
+int report_format_0x12(char *format, int);
+int isfcncd(SdsTypeHeader *);
 extern char str_inconsistent_linkage_for[];
 int cxx_linkage_differs(SdsSymbol *);
 extern char current_storage_class;
-extern int scope_stack_top;
-unsigned int fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *);
-int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern SdsScopeEntry *scope_stack_top;
+SdsTypeHeader *fcnargtyp(SdsTypeHeader *, SdsTypeHeader *);
 extern char str_identifier_redefined[];
 extern char str_using_previous_type_for[];
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *name, char, int);
 int ccm_new_internal_name_id(void);
-int header_is_function(SdsTypeHeader *type_header);
-int ccm_install_internal_symbol(int, int);
-int declare_implicit_symbol(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name)
-{
-  int local_binding;
-  SdsTypeHeader previous_type;
-  int previous_local_symbol;
-  int record_address;
-  int internal_name;
-  int symbol_address;
+int header_is_function(SdsTypeHeader *);
+int ccm_install_internal_symbol(int symbol, int minimum_scope);
 
-  internal_name = 0;
-  symbol_address = (int)find_symbol_of_type(4u, type_header);
-  if ( symbol_address )
+SdsSymbol *declare_implicit_symbol(SdsTypeHeader *type_header,
+                                  int allow_local_redeclaration,
+                                  int assign_internal_name)
+{
+  SdsTypeHeader previous_type;
+  SdsSymbol *visible_symbol;
+  SdsSymbol *symbol;
+  int local_binding;
+  unsigned int internal_name = 0;
+
+  symbol = find_symbol_of_type(SDS_LOOKUP_AT_OR_ABOVE_FLOOR, type_header);
+  if ( symbol )
   {
-    record_address = symbol_address;
-    if ( !*(unsigned short *)scope_stack_top && (*(unsigned char *)(record_address + 20) == 8 || *(unsigned char *)(record_address + 20) == 16) )
+    if ( !scope_stack_top->scope_number
+      && (symbol->record_class == SDS_SYMBOL_DEFINITION
+       || symbol->record_class == SDS_SYMBOL_FUNCTION_ENTRY) )
     {
-      copy_words8(&previous_type, (unsigned int *)(record_address + 24));
-      if ( !types_assignable(type_header, &previous_type, compiler_options.dialect != 0) )
+      previous_type = symbol->type_header;
+      if ( !types_assignable((unsigned int *)type_header, (unsigned int *)&previous_type,
+                             compiler_options.dialect != 0) )
       {
         if ( compiler_options.dialect )
-        {
           cxx_report_overload_mismatch(type_header, &previous_type);
-        }
         else if ( isfcncd(type_header) || isfcncd(&previous_type) )
-        {
           report_error_with_text(str_type_mismatch_on, (int)&identifier_text);
-        }
         else
-        {
           report_format_0x12(str_type_mismatch_on, (int)&identifier_text);
-        }
       }
       if ( compiler_options.dialect )
       {
-        if ( cxx_linkage_differs((SdsSymbol *)symbol_address) )
+        if ( cxx_linkage_differs(symbol) )
           report_error_with_text(str_inconsistent_linkage_for, (int)&identifier_text);
         if ( current_storage_class != 1 )
-          *(unsigned char *)(symbol_address + 21) = current_storage_class;
+          symbol->declared_linkage = current_storage_class;
       }
-      return symbol_address;
+      return symbol;
     }
-    if ( *(unsigned char *)(record_address + 20) == 1 || *(unsigned char *)(record_address + 20) == 100 )
+
+    if ( symbol->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION
+      || symbol->record_class == SDS_SYMBOL_OVERLOAD_SET )
     {
-      if ( !*(unsigned short *)scope_stack_top )
-        *(unsigned int *)(symbol_address + 8) &= ~0x20u;
-      copy_words8(&previous_type, (unsigned int *)(record_address + 24));
-      if ( !types_assignable(type_header, &previous_type, compiler_options.dialect != 0) )
+      if ( !scope_stack_top->scope_number )
+        symbol->flags &= ~SDS_SYMBOL_LOOKUP_RESTRICTED_TO_SCOPE;
+      previous_type = symbol->type_header;
+      if ( !types_assignable((unsigned int *)type_header, (unsigned int *)&previous_type,
+                             compiler_options.dialect != 0) )
       {
         if ( compiler_options.dialect )
           cxx_report_overload_mismatch(type_header, &previous_type);
@@ -77,44 +77,43 @@ int declare_implicit_symbol(SdsTypeHeader *type_header, int allow_local_redeclar
       }
       if ( compiler_options.dialect )
       {
-        if ( cxx_linkage_differs((SdsSymbol *)symbol_address) )
+        if ( cxx_linkage_differs(symbol) )
           report_error_with_text(str_inconsistent_linkage_for, (int)&identifier_text);
         if ( current_storage_class != 1 )
-          *(unsigned char *)(symbol_address + 21) = current_storage_class;
+          symbol->declared_linkage = current_storage_class;
       }
-      if ( ccm_derivation_kind(type_header) == 2 && ccm_derivation_kind(&previous_type) == 2 )
-      {
-        type_header = (SdsTypeHeader *)fcnargtyp(&previous_type, type_header);
-      }
-      else if ( ccm_derivation_kind(type_header) != 2 )
-      {
+      if ( header_is_function(type_header) && header_is_function(&previous_type) )
+        type_header = fcnargtyp(&previous_type, type_header);
+      else if ( !header_is_function(type_header) )
         type_header = &previous_type;
-      }
     }
     else
     {
       report_error_with_text(str_identifier_redefined, (int)&identifier_text);
     }
   }
-  previous_local_symbol = symbol_address;
-  if ( *(unsigned short *)scope_stack_top )
+
+  visible_symbol = symbol;
+  if ( scope_stack_top->scope_number )
   {
-    symbol_address = (int)find_symbol_of_type(0x10u, type_header);
-    if ( symbol_address )
+    symbol = find_symbol_of_type(SDS_LOOKUP_FILE_SCOPE_ONLY, type_header);
+    if ( symbol )
     {
-      record_address = symbol_address;
-      if ( *(unsigned char *)(symbol_address + 20) == 1 || *(unsigned char *)(record_address + 20) == 8 || *(unsigned char *)(record_address + 20) == 16 )
+      if ( symbol->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION
+        || symbol->record_class == SDS_SYMBOL_DEFINITION
+        || symbol->record_class == SDS_SYMBOL_FUNCTION_ENTRY )
       {
-        copy_words8(&previous_type, (unsigned int *)(record_address + 24));
-        if ( !types_assignable(type_header, &previous_type, compiler_options.dialect != 0) )
+        previous_type = symbol->type_header;
+        if ( !types_assignable((unsigned int *)type_header, (unsigned int *)&previous_type,
+                               compiler_options.dialect != 0) )
         {
           if ( compiler_options.dialect )
             cxx_report_overload_mismatch(type_header, &previous_type);
           if ( type_header->derivation_count == 1
-            && ccm_derivation_kind(type_header) == 2
+            && header_is_function(type_header)
             && (type_header->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_INT
-            && (record_address = symbol_address, (*(unsigned char *)(symbol_address + 8) & 0x20) != 0)
-            && *(unsigned short *)scope_stack_top != *(unsigned int *)(record_address + 4) )
+            && (symbol->flags & SDS_SYMBOL_LOOKUP_RESTRICTED_TO_SCOPE)
+            && scope_stack_top->scope_number != symbol->payload )
           {
             report_format_0x12(str_using_previous_type_for, (int)&identifier_text);
             type_header = &previous_type;
@@ -124,19 +123,16 @@ int declare_implicit_symbol(SdsTypeHeader *type_header, int allow_local_redeclar
             report_format_0x12(str_type_mismatch_on, (int)&identifier_text);
           }
         }
-        if ( ccm_derivation_kind(type_header) == 2 && ccm_derivation_kind(&previous_type) == 2 )
+        if ( header_is_function(type_header) && header_is_function(&previous_type) )
         {
-          type_header = (SdsTypeHeader *)fcnargtyp(&previous_type, type_header);
-          if ( *(unsigned char *)(record_address + 20) == 1 )
-          {
-            record_address = symbol_address;
-            copy_words8((unsigned int *)(symbol_address + 24), type_header);
-          }
+          type_header = fcnargtyp(&previous_type, type_header);
+          if ( symbol->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION )
+            symbol->type_header = *type_header;
         }
       }
-      else if ( compiler_options.dialect && *(unsigned char *)(record_address + 20) == 99 )
+      else if ( compiler_options.dialect && symbol->record_class == SDS_SYMBOL_TYPEDEF )
       {
-        symbol_address = 0;
+        symbol = 0;
       }
       else
       {
@@ -144,43 +140,51 @@ int declare_implicit_symbol(SdsTypeHeader *type_header, int allow_local_redeclar
       }
     }
   }
-  local_binding = *(unsigned short *)scope_stack_top && !assign_internal_name;
-  if ( local_binding && !symbol_address )
+
+  local_binding = scope_stack_top->scope_number && !assign_internal_name;
+  if ( local_binding && !symbol )
   {
-    ccm_create_internal_symbol(&symbol_address, &identifier_text, 1, 1);
-    record_address = symbol_address;
-    copy_words8((unsigned int *)(symbol_address + 24), type_header);
-    *(unsigned int *)(record_address + 8) |= 0x20u;
-    *(unsigned short *)(record_address + 16) = 0;
-    *(unsigned int *)(record_address + 4) = *(unsigned short *)scope_stack_top;
+    ccm_create_internal_symbol((unsigned int *)&symbol, &identifier_text,
+                               SDS_SYMBOL_EXTERNAL_DECLARATION, 1);
+    symbol->type_header = *type_header;
+    symbol->flags |= SDS_SYMBOL_LOOKUP_RESTRICTED_TO_SCOPE;
+    symbol->lookup_scope = 0;
+    symbol->payload = scope_stack_top->scope_number;
     if ( compiler_options.dialect && current_storage_class && header_is_function(type_header) )
     {
       internal_name = ccm_new_internal_name_id();
-      *(unsigned int *)(record_address + 12) = internal_name;
+      symbol->generated_label = internal_name;
     }
-    ccm_install_internal_symbol(symbol_address, 1);
+    ccm_install_internal_symbol((int)symbol, 1);
   }
-  if ( local_binding && previous_local_symbol && *(unsigned char *)(previous_local_symbol + 20) == 100 && *(unsigned short *)(previous_local_symbol + 16) == *(unsigned short *)scope_stack_top )
-    return previous_local_symbol;
-  if ( !symbol_address || local_binding && (allow_local_redeclaration || find_symbol_of_type(8u, type_header)) )
+  if ( local_binding && visible_symbol
+    && visible_symbol->record_class == SDS_SYMBOL_OVERLOAD_SET
+    && visible_symbol->lookup_scope == scope_stack_top->scope_number )
+    return visible_symbol;
+
+  if ( !symbol || (local_binding
+    && (allow_local_redeclaration
+     || find_symbol_of_type(SDS_LOOKUP_STOP_AT_FILE_SCOPE, type_header))) )
   {
-    ccm_create_internal_symbol(&symbol_address, &identifier_text, !local_binding ? 1 : 100, 1);
+    ccm_create_internal_symbol((unsigned int *)&symbol, &identifier_text,
+                               local_binding ? SDS_SYMBOL_OVERLOAD_SET
+                                             : SDS_SYMBOL_EXTERNAL_DECLARATION,
+                               1);
     if ( internal_name )
-      *(unsigned int *)(symbol_address + 12) = internal_name;
+      symbol->generated_label = internal_name;
     if ( assign_internal_name )
     {
-      record_address = symbol_address;
-      *(unsigned int *)(record_address + 12) = ccm_new_internal_name_id();
-      if ( *(unsigned short *)scope_stack_top )
+      symbol->generated_label = ccm_new_internal_name_id();
+      if ( scope_stack_top->scope_number )
       {
-        *(unsigned short *)(record_address + 16) = 0;
-        ccm_install_internal_symbol(symbol_address, 1);
+        symbol->lookup_scope = 0;
+        ccm_install_internal_symbol((int)symbol, 1);
       }
     }
   }
-  record_address = symbol_address;
-  copy_words8((unsigned int *)(symbol_address + 24), type_header);
-  if ( compiler_options.dialect && !*(unsigned int *)(record_address + 12) && header_is_function(type_header) && *(unsigned char *)(record_address + 21) )
-    *(unsigned int *)(record_address + 12) = ccm_new_internal_name_id();
-  return symbol_address;
+  symbol->type_header = *type_header;
+  if ( compiler_options.dialect && !symbol->generated_label
+    && header_is_function(type_header) && symbol->declared_linkage )
+    symbol->generated_label = ccm_new_internal_name_id();
+  return symbol;
 }

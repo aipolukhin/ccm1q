@@ -1,19 +1,17 @@
 #include "compiler_abi.h"
+#include "m68k_conditions.h"
 
 void ccm_spill_all_temporaries(void);
-SdsDerivationEntry *test_condition(ccm1q_expression_view *, int *);
 void clear_and_jump(int, int, char *Source);
 int put_internal_label_line(unsigned int);
 void jump_on_condition(int condition_node, int jump_label, char *annotation)
 {
-  SdsDerivationEntry *jump_condition;
-  char condition_labels[8];
+  int jump_condition;
+  int condition_labels[2] = {jump_label, 0};
 
-  *(unsigned int *)condition_labels = jump_label;
-  *(unsigned int *)&condition_labels[4] = 0;
   ccm_spill_all_temporaries();
-  jump_condition = test_condition((ccm1q_expression_view *)condition_node, (int *)condition_labels);
-  clear_and_jump((int)jump_condition, jump_label, annotation);
-  if ( *(unsigned int *)&condition_labels[4] )
-    put_internal_label_line(*(unsigned int *)&condition_labels[4]);
+  jump_condition = test_condition((SdsExpression *)condition_node, condition_labels);
+  clear_and_jump(jump_condition, jump_label, annotation);
+  if ( condition_labels[1] )
+    put_internal_label_line(condition_labels[1]);
 }

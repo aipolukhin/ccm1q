@@ -20,10 +20,10 @@ unsigned int *allocate_block16(unsigned int *slot);
 int type_alignment(SdsTypeHeader *type_header);
 int emit_aligned_label(int section, int alignment);
 void emit_float_constant(int section, unsigned int *words, int width);
-int float_constant_label(SdsTypeHeader *constant_type, unsigned int *words);
+SdsSymbol *float_constant_label(SdsTypeHeader *constant_type, unsigned int *words);
 
 /* O(n) time for a pool of n entries and O(1) additional space. */
-int float_constant_label(SdsTypeHeader *constant_type, unsigned int *words)
+SdsSymbol *float_constant_label(SdsTypeHeader *constant_type, unsigned int *words)
 {
     enum { CONSTANT_SECTION = 4 };
     int constant_size = backend_type_size_bytes(constant_type);
@@ -32,7 +32,7 @@ int float_constant_label(SdsTypeHeader *constant_type, unsigned int *words)
     {
         int ordering = ccm_compare_fp((*link)->encoding, words);
         if (!ordering)
-            return (int)(*link)->label;
+            return (*link)->label;
         if (ordering != -1)
             break;
     }
@@ -49,5 +49,5 @@ int float_constant_label(SdsTypeHeader *constant_type, unsigned int *words)
     entry->label->flags |= 1u;
     emit_float_constant(CONSTANT_SECTION, words, constant_size);
     *link = entry;
-    return (int)entry->label;
+    return entry->label;
 }

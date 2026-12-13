@@ -1,5 +1,6 @@
 /* Qualifies a member name, looks up the matching type and inserts a declaration into the class scope when absent. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 
@@ -8,8 +9,6 @@ extern char identifier_text[256];
 char cxx_append_identifier_component(char *name_component);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
 unsigned int copy_words8(unsigned int *, const unsigned int *);
-SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
-int declare_implicit_symbol(SdsTypeHeader *type_header, int, int);
 int unlink_internal_symbol_from_hash(SdsSymbol *symbol);
 short cxx_insert_symbol_at_scope(SdsSymbol *, short);
 int ccm_install_internal_symbol(int, int);
@@ -31,7 +30,7 @@ SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsCla
   symbol = find_symbol_of_type(0, &requested_type);
   if ( !symbol )
   {
-    symbol = (SdsSymbol *)declare_implicit_symbol(&requested_type, 0, 1);
+    symbol = declare_implicit_symbol(&requested_type, 0, 1);
     cxx_set_symbol_scope_id(symbol, cxx_symbol_scope_id(scope->scopes[0]));
     if ( cxx_symbol_scope_id(symbol) )
     {

@@ -1,5 +1,6 @@
 /* Declares or finds vector_apply and pairs the element pointers, count and copy function for the call. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -25,7 +26,6 @@ unsigned int mark_parameters(SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_vector_apply[];
-SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);

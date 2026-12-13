@@ -1,5 +1,6 @@
 /* Declares or finds the vector_new or vector_delete helper and constructs its call arguments. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -29,7 +30,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_vector_delete[];
 extern char str_vector_new[];
-SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);
@@ -110,7 +110,7 @@ SdsExpression *cxx_build_vector_new_delete_call(
     mark_parameters(helper_type);
   }
   lib_strcpy(&identifier_text, is_destruction ? str_vector_delete : str_vector_new);
-  helper_symbol = find_symbol_of_type(0, helper_type);
+  helper_symbol = find_symbol_of_type(0, (const SdsTypeHeader *)helper_type);
   if ( !helper_symbol )
     helper_symbol = (SdsSymbol *)declare_implicit_with_storage(helper_type, 0, 1, 2);
   if ( symbol->record_class == SDS_SYMBOL_MEMBER )

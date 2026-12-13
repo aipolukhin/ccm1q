@@ -2,6 +2,7 @@
 /* While searching earlier declarations, a nonzero +0x15 byte on a parameter rejects that
  * candidate. The same offset is declared linkage in symbol records. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "nominal_record_fields.h"
 #include "symbol_kinds.h"
 
@@ -16,7 +17,6 @@ int lib_strcmp(const char *Str1, const char *Str2);
 extern SdsSymbol *cxx_current_class;
 SdsSymbol *cxx_find_matching_member_function(SdsSymbol *cursor, SdsTypeHeader *type_header);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
-SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *, int, int);
 char report_error_with_text(char *Format, int);
@@ -86,7 +86,7 @@ void cxx_merge_function_defaults(SdsSymbol *owning_class, SdsTypeHeader *type_he
   }
   else
   {
-    declaration = find_symbol_of_type(4u, type_header);
+    declaration = find_symbol_of_type(SDS_LOOKUP_AT_OR_ABOVE_FLOOR, type_header);
     if ( declaration && !current_storage_class )
     {
       previous_parameter = declaration;

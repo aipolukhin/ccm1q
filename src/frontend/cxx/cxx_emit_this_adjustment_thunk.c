@@ -1,5 +1,6 @@
 /* Builds the adjustment-helper call for a method symbol and compiles it as a synthesized function. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "compiler_operators.h"
@@ -8,7 +9,6 @@
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern int scope_stack_top;
-SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
 int ccm_template_error(char *Source);
 extern char str_dovfthk[];
 extern char str_this_adj[];
@@ -62,7 +62,7 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
     *(unsigned short *)scope_stack_top = cxx_symbol_scope_id(symbol_view);
     *(unsigned short *)(scope_stack_top + 2) = 0;
   }
-  target_symbol = (SdsDerivationEntry *)find_symbol_of_type(0, (unsigned int *)&symbol_view->type_header);
+  target_symbol = (SdsDerivationEntry *)find_symbol_of_type(0, &symbol_view->type_header);
   if ( !target_symbol )
     ccm_template_error(str_dovfthk);
   if ( cxx_symbol_scope_id(thunk_record) )

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 #include "options_file.h"
@@ -75,7 +76,6 @@ void *cxx_push_class_scope(void *, SdsSymbol *);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *);
 int copy_words8(unsigned int *, unsigned int *);
 int ccm_find_internal_symbol(char);
-unsigned int declare_implicit_symbol(SdsTypeHeader *type_header, int, unsigned int);
 int make_register_node(int, unsigned int *);
 int make_typed_constant(int, unsigned int *);
 extern unsigned int int_type_header[2];
@@ -489,7 +489,7 @@ lookup_qualified_identifier:
                 {
                   if ( found_symbol )
                     copy_words8(&destination, (unsigned int *)&found_symbol->type_header);
-                  found_symbol = (SdsSymbol *)declare_implicit_symbol(&destination, parse_flags & 4, 1);
+                  found_symbol = declare_implicit_symbol(&destination, parse_flags & 4, 1);
                 }
 dispatch_identifier_use:
                 symbol_record = found_symbol;
@@ -745,7 +745,7 @@ record_identifier_reference:
             destination.derivation_count = 1;
             destination.derivation_table = (SdsDerivationEntry *)implicit_function_derivations();
             destination.derivation_index = 0;
-            found_symbol = (SdsSymbol *)declare_implicit_symbol(&destination, parse_flags & 4, 0);
+            found_symbol = declare_implicit_symbol(&destination, parse_flags & 4, 0);
           }
           else
           {

@@ -1,5 +1,6 @@
 /* Declares a member or friend function, handles constructor, destructor and conversion forms, records virtual overrides, and saves an inline or synthesized body. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -50,7 +51,6 @@ char cxx_append_identifier_component(char *name_component);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *);
 char report_error_with_text(char *Format, int);
 extern char str_friend_member_function_not_d[];
-SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_global_friend_prefix[];
 char cxx_report_overload_mismatch(SdsTypeHeader *, SdsTypeHeader *);
@@ -270,7 +270,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
     }
     else
     {
-      record_cursor = find_symbol_of_type(0x10u, function_type);
+      record_cursor = find_symbol_of_type(SDS_LOOKUP_FILE_SCOPE_ONLY, function_type);
       lib_strcpy(friend_name, &identifier_text);
       lib_strcpy(&identifier_text, str_global_friend_prefix);
       cxx_append_identifier_component(friend_name);

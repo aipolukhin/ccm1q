@@ -1,5 +1,6 @@
 /* Report the identifier and reset lookup scope. A following open parenthesis adds the unknown-formal derivation before recovery. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -11,7 +12,6 @@ extern SdsClassLookupState name_lookup_cache;
 char report_error_with_text(char *format, int reported_text);
 int peek_token(void);
 int cxx_unknown_formal_derivation(void);
-int declare_implicit_symbol(SdsTypeHeader *type_header, int parse_flags, int storage);
 unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *identifier, char symbol_class, int hash_it);
 SdsSymbol *cxx_undeclared_name(int allow_implicit_declaration, unsigned char parse_flags)
 {
@@ -28,7 +28,7 @@ SdsSymbol *cxx_undeclared_name(int allow_implicit_declaration, unsigned char par
         recovery_type.derivation_table = (SdsDerivationEntry *)cxx_unknown_formal_derivation();
     }
     if (allow_implicit_declaration || recovery_type.derivation_count)
-        return (SdsSymbol *)declare_implicit_symbol(&recovery_type, parse_flags & 4, 0);
+        return declare_implicit_symbol(&recovery_type, parse_flags & 4, 0);
 
     unsigned int symbol_out;
     SdsSymbol *symbol = (SdsSymbol *)*ccm_create_internal_symbol(

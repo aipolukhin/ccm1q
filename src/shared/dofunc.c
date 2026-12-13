@@ -1,6 +1,7 @@
 /* The function descriptor at +0x08 receives bit 20 when the current function symbol receives the
  * same bit. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "memory_options.h"
 #include "frontend_scope.h"
 #include "scanner_tokens.h"
@@ -53,7 +54,6 @@ int select_section(int);
 char *backend_save_operand_text(char *Source);
 unsigned char *gensym(unsigned int);
 char *lib_strcpy(char *Destination, const char *Source);
-SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
 int types_assignable(unsigned int *, unsigned int *, int);
 int ccm_new_internal_name_id(void);
 int put_export_line(char *Buffer);
@@ -364,7 +364,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   }
   else if ( compiler_options.dialect && (current_storage_class || cxx_function_record) )
   {
-    cursor = find_symbol_of_type(4u, declarator_type);
+    cursor = find_symbol_of_type(SDS_LOOKUP_AT_OR_ABOVE_FLOOR, declarator_type);
     if ( cursor && types_assignable(declarator_type, &cursor->type_header.kind_qualifiers, 1) )
       linkage_symbol = *nominal_record_label_slot(cursor);
     if ( !linkage_symbol )
@@ -439,7 +439,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   argument_bytes = formal_area_end - (frame_link_bytes + formal_area_bias);
   advance_counter();
   ccm_restore_diagnostic_text(&identifier_text, saved_name);
-  cursor = find_symbol_of_type(4u, declarator_type);
+  cursor = find_symbol_of_type(SDS_LOOKUP_AT_OR_ABOVE_FLOOR, declarator_type);
   if ( cursor )
   {
     current_record = cursor;

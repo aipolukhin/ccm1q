@@ -1,19 +1,19 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "options_file.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 int ccm_find_internal_symbol(char);
 int header_is_function(SdsTypeHeader *type_header);
 int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *, int, int);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
-SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *requested_type)
+SdsSymbol *find_symbol_of_type(unsigned int flags, const SdsTypeHeader *requested_type)
 {
   SdsTypeHeader type_header;
   SdsSymbol *record;
 
-  copy_words8(&type_header, requested_type);
+  type_header = *requested_type;
   record = (SdsSymbol *)ccm_find_internal_symbol(flags);
-  if ( !compiler_options.dialect || (flags & 1) != 0 || !header_is_function(&type_header) || !record || !header_is_function(&record->type_header) )
+  if ( !compiler_options.dialect || (flags & SDS_LOOKUP_TAG) != 0 || !header_is_function(&type_header) || !record || !header_is_function(&record->type_header) )
     return record;
   do
   {

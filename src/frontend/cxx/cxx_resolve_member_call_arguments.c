@@ -2,6 +2,7 @@
 /* The high bit of the nominal byte at +0x07 selects a special member-call signature. The argument
  * encoder and assignability check also inspect this bit. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -23,7 +24,6 @@ SdsSymbol *cxx_choose_overload_candidate(int *candidate_count, int supplied_argu
 char cxx_report_qualified_call_error(SdsSymbol *, char *, SdsTypeHeader *);
 extern char str_call_to_function_is_ambiguo[];
 int copy_words8(unsigned int *, unsigned int *);
-SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
 int ccm_template_error(char *Source);
 extern char str_cxxcall_local[];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -214,7 +214,7 @@ search_overload_group:
     if ( flags == 4 )
     {
       copy_words8(&destination, &symbol->type_header.kind_qualifiers);
-      symbol = find_symbol_of_type(0x10u, &destination);
+      symbol = find_symbol_of_type(SDS_LOOKUP_FILE_SCOPE_ONLY, &destination);
       if ( !symbol )
         ccm_template_error(str_cxxcall_local);
     }

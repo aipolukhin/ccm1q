@@ -1,5 +1,6 @@
 /* Scans a function body, records the inline candidate and restores the enclosing function and parser state. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "options_file.h"
 #include "nominal_record_fields.h"
@@ -31,7 +32,6 @@ SdsTokenReplay *initialize_token_replay(SdsTokenReplay *stream);
 int next_token(void);
 extern SdsTokenReplay *token_replay_list;
 extern char position_saved;
-SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
 int types_assignable(unsigned int *, unsigned int *, int);
 int ccm_new_internal_name_id(void);
 extern char current_storage_class;
@@ -191,7 +191,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
   }
   if ( current_storage_class || cxx_function_record )
   {
-    cursor = find_symbol_of_type(4u, definition_type);
+    cursor = find_symbol_of_type(SDS_LOOKUP_AT_OR_ABOVE_FLOOR, definition_type);
     if ( cursor && types_assignable(definition_type, &cursor->type_header.kind_qualifiers, 1) )
       function_label = *nominal_record_label_slot(cursor);
     if ( !function_label )
@@ -243,7 +243,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
   requested_count = allocation_size - (frame_link_bytes + formal_area_bias);
   advance_counter();
   ccm_restore_diagnostic_text(&identifier_text, saved_function_name);
-  cursor = find_symbol_of_type(4u, definition_type);
+  cursor = find_symbol_of_type(SDS_LOOKUP_AT_OR_ABOVE_FLOOR, definition_type);
   if ( cursor )
   {
     symbol = cursor;

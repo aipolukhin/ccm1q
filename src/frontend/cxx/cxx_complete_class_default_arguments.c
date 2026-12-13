@@ -1,5 +1,6 @@
 /* Completes nested class defaults and friend declarations, replaying saved argument tokens and recomputing parameter layout where needed. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
@@ -27,7 +28,6 @@ extern char str_member_layout_context[4];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 void cxx_merge_function_defaults(SdsSymbol *owning_class, SdsTypeHeader *type_header);
-int declare_implicit_symbol(SdsTypeHeader *type_header, int, int);
 int cxx_copy_lookup_state(void *destination, const void *source);
 char *cxx_rebuild_qualified_scope(SdsClassLookupState *);
 int header_is_function(SdsTypeHeader *type_header);

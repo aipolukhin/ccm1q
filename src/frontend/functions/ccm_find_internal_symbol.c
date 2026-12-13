@@ -1,6 +1,8 @@
 /* Look up the current identifier in its hash bucket and lexical scope. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "cxx_parse_state.h"
+#include "symbol_kinds.h"
 
 extern char identifier_text;
 extern ccm1q_symbol_view *identifier_buckets[256];
@@ -10,11 +12,6 @@ int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern unsigned short symbol_length_limit;
 int ccm_find_internal_symbol(char lookup_flags)
 {
-    enum {
-        LOOKUP_TAG = 1, STOP_BELOW_LOOKUP_FLOOR = 4,
-        STOP_AT_FILE_SCOPE = 8, FILE_SCOPE_ONLY = 16,
-        RECORD_STRUCT = 't', RECORD_UNION = 'v', RECORD_ENUM = 'x',
-    };
     if (!identifier_text)
         return 0;
 
@@ -22,11 +19,11 @@ int ccm_find_internal_symbol(char lookup_flags)
          record; record = record->hash_next)
     {
         unsigned short scope = record->scope_id;
-        if ((scope_stack_top->lookup_floor > scope && (lookup_flags & STOP_BELOW_LOOKUP_FLOOR))
-            || ((lookup_flags & STOP_AT_FILE_SCOPE) && !scope))
+        if ((scope_stack_top->lookup_floor > scope && (lookup_flags & SDS_LOOKUP_AT_OR_ABOVE_FLOOR))
+            || ((lookup_flags & SDS_LOOKUP_STOP_AT_FILE_SCOPE) && !scope))
             return 0;
 
-        if (lookup_flags & FILE_SCOPE_ONLY)
+        if (lookup_flags & SDS_LOOKUP_FILE_SCOPE_ONLY)
         {
             if (scope)
                 continue;
@@ -43,8 +40,8 @@ int ccm_find_internal_symbol(char lookup_flags)
         if (!lib_strncmp(record->name, &identifier_text, symbol_length_limit))
         {
             int record_class = record->record_class;
-            int is_tag = record_class == RECORD_STRUCT || record_class == RECORD_UNION || record_class == RECORD_ENUM;
-            if (!!(lookup_flags & LOOKUP_TAG) == is_tag)
+            int is_tag = record_class == SDS_SYMBOL_STRUCT_TAG || record_class == SDS_SYMBOL_UNION_TAG || record_class == SDS_SYMBOL_ENUM_TAG;
+            if (!!(lookup_flags & SDS_LOOKUP_TAG) == is_tag)
                 return (int)record;
         }
     }
