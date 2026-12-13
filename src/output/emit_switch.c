@@ -75,7 +75,9 @@ static void emit_switch_strategy(SdsSwitchStrategy *strategy, unsigned int strat
 void emit_switch(int case_set, int switch_block)
 {
   SdsTypeHeader type_header;
-  SdsExpression *selector = *(SdsExpression **)(switch_block + 48);
+  SdsSourceBranchTable *cases = (SdsSourceBranchTable *)case_set;
+  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)switch_block;
+  SdsExpression *selector = block->branch_expression;
   unsigned int invalidated_mask;
   unsigned int smallest_index = 0;
   unsigned int fastest_index = 0;
@@ -84,31 +86,31 @@ void emit_switch(int case_set, int switch_block)
 
   copy_words8((unsigned int *)&type_header, (unsigned int *)&selector->type_header);
   codexp(switch_rules(backend_type_class(&type_header)), &selector->type_header);
-  SdsSymbol *selector_symbol = *(SdsSymbol **)case_set;
+  SdsSymbol *selector_symbol = cases->selector_symbol;
   copy_words8((unsigned int *)&selector_symbol->type_header, (unsigned int *)&type_header);
   if ( compiler_options.emit_debug_info && !compiler_options.limit_debug_info )
   {
     select_section(0);
-    selector_symbol = *(SdsSymbol **)case_set;
+    selector_symbol = cases->selector_symbol;
     put_stmt_label_line(*nominal_record_label_slot(selector_symbol));
   }
   if ( compiler_options.skip_expression_codegen )
     return;
 
-  selector = *(SdsExpression **)(switch_block + 48);
+  selector = block->branch_expression;
   invalidated_mask = register_masks[selector->value_or_left];
   registers_taken |= invalidated_mask;
   build_case_table(switch_block, case_set);
-  *(unsigned char *)(case_set + 40) = trailing_zeros(*(unsigned int *)(case_set + 32));
-  *(unsigned char *)(case_set + 80) = trailing_zeros(*(unsigned int *)(case_set + 72));
-  *(unsigned char *)(case_set + 81) = trailing_zeros(*(unsigned int *)(case_set + 76));
+  cases->case_alignment = trailing_zeros(cases->combined_case_bits);
+  cases->sorted_case_alignment = trailing_zeros(cases->sorted_case_bits);
+  cases->sorted_delta_alignment = trailing_zeros(cases->sorted_delta_bits);
   if ( ++poll_break_counter )
     poll_break();
 
   for ( unsigned int i = 0; i < SWITCH_STRATEGY_COUNT; ++i )
   {
     SdsSwitchStrategy *strategy = &switch_strategies[i];
-    if ( ((*(unsigned char *)(case_set + 84) & 1) && !(strategy->flags & SWITCH_SUPPORTS_FREQUENCY_ORDER))
+    if ( ((cases->mode & 1) && !(strategy->flags & SWITCH_SUPPORTS_FREQUENCY_ORDER))
       || (compiler_options.disable_direct_switch_tables && (strategy->flags & SWITCH_USES_DIRECT_TABLE)) )
     {
       strategy->space = (unsigned int)-1;
@@ -152,10 +154,10 @@ void emit_switch(int case_set, int switch_block)
   selected_index = compiler_options.code_size_preference ? smallest_index : best_score_index;
   if ( compiler_options.report_switch_strategy_scores )
     lib_fprintf(asm_output, ccm1q_ref_text_s_9, switch_strategies[selected_index].name);
-  if ( *(unsigned char *)(case_set + 85) )
+  if ( cases->forced_strategy )
   {
     unsigned int automatic_index = selected_index;
-    selected_index = *(char *)(case_set + 85) - 1;
+    selected_index = cases->forced_strategy - 1;
     if ( compiler_options.report_switch_strategy_scores )
       lib_fprintf(asm_output, str_forced_to, switch_strategies[selected_index].name);
     if ( switch_strategies[selected_index].score == (unsigned int)-1 )

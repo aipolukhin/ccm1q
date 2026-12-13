@@ -1,17 +1,6 @@
 #ifndef CCM1Q_SWITCH_STRATEGY_H
 #define CCM1Q_SWITCH_STRATEGY_H
 
-typedef struct SdsSwitchCase {
-  int value;
-  int target;
-} SdsSwitchCase;
-
-typedef struct SdsSwitchCaseChunk {
-  struct SdsSwitchCaseChunk *next;
-  unsigned int count;
-  SdsSwitchCase entries[];
-} SdsSwitchCaseChunk;
-
 typedef struct SdsSwitchCaseIterator {
   unsigned int case_index;
   SdsSwitchCaseChunk *chunk;
@@ -20,7 +9,6 @@ typedef struct SdsSwitchCaseIterator {
 } SdsSwitchCaseIterator;
 
 _Static_assert(sizeof(SdsSwitchCaseIterator) == 16, "switch case iterator size");
-_Static_assert(__builtin_offsetof(SdsSwitchCaseChunk, entries) == 8, "switch case chunk header size");
 
 SdsSwitchCaseIterator *make_chunk_iterator(SdsSwitchCaseIterator *result,
     unsigned int table, unsigned int case_index);

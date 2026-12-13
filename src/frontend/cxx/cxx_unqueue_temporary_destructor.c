@@ -1,4 +1,4 @@
-/* Removes a temporary from the expression cleanup list and clears the companion flag. Its only caller overwrites EAX. */
+/* Remove a temporary from the expression cleanup list and clear the companion flag. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 

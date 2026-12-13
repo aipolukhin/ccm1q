@@ -8012,21 +8012,6 @@
     "diagnostic_message": "ccm_link_diagnostic_message",
     "lib_sprintf": "ccm_link_lib_sprintf"
   },
-  "ccm_add_fp": {
-    "decode": "ccm_decode_fp",
-    "encode": "ccm_encode_fp",
-    "shift": "sds_shift"
-  },
-  "ccm_compare_fp": {
-    "decode": "ccm_decode_fp",
-    "encode": "ccm_encode_fp",
-    "shift": "sds_shift"
-  },
-  "ccm_divide_fp": {
-    "decode": "ccm_decode_fp",
-    "encode": "ccm_encode_fp",
-    "shift": "sds_shift"
-  },
   "report_warning_with_value": {
     "diagnostic_message": "ccm_link_diagnostic_message",
     "lib_sprintf": "ccm_link_lib_sprintf"

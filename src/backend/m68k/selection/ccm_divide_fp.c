@@ -1,21 +1,28 @@
-/* Decode the operands, divide their internal representations and encode the result. */
-#include "record16.h"
+#include "float_arithmetic.h"
 
-int ccm_divide_fp(U32 *,const U32 *,const U32 *);
-int ccm_divide_fp(U32 *out,const U32 *a,const U32 *b)
+int ccm_divide_fp(unsigned int *output, const unsigned int *first, const unsigned int *second)
 {
- Record16 numerator,denominator,result;
- U32 remainder_hi,remainder_lo; int carry;
- decode(&numerator,a);decode(&denominator,b);
- result.flags=(result.flags&~1u)|((numerator.flags^denominator.flags)&1u);
- result.exponent=(I16)((int)numerator.exponent-(int)denominator.exponent);
- result.flags&=~2u;result.flags&=~12u;
- result.lo=0;result.hi=0;
- remainder_hi=numerator.hi;remainder_lo=numerator.lo;
- carry=shift(&remainder_hi,&remainder_lo,1,0);
- shift(&result.hi,&result.lo,1,carry);
- result.exponent=(I16)(result.exponent+1);
- divide64(&remainder_hi,&remainder_lo,&result.hi,&result.lo,&denominator.hi,&denominator.lo);
- result.exponent=(I16)(result.exponent-1);
- return encode(out,&result);
+  SdsFloatRecord numerator, denominator, result;
+  unsigned int remainder_high, remainder_low;
+  int carry;
+
+  ccm_decode_fp((int)&numerator, (int)first);
+  ccm_decode_fp((int)&denominator, (int)second);
+  SDS_FLOAT_ARITHMETIC_FLAGS(result) = (SDS_FLOAT_ARITHMETIC_FLAGS(result) & ~SDS_FLOAT_SIGN)
+      | ((SDS_FLOAT_ARITHMETIC_FLAGS(numerator) ^ SDS_FLOAT_ARITHMETIC_FLAGS(denominator)) & SDS_FLOAT_SIGN);
+  result.exponent = (short)((int)numerator.exponent - (int)denominator.exponent);
+  SDS_FLOAT_ARITHMETIC_FLAGS(result) &= ~SDS_FLOAT_INFINITY;
+  SDS_FLOAT_ARITHMETIC_FLAGS(result) &= ~SDS_FLOAT_NAN_MASK;
+  result.mantissa_low = 0;
+  result.mantissa_high = 0;
+
+  remainder_high = numerator.mantissa_high;
+  remainder_low = numerator.mantissa_low;
+  carry = sds_shift(&remainder_high, (int *)&remainder_low, 1, 0);
+  sds_shift(&result.mantissa_high, (int *)&result.mantissa_low, 1, carry);
+  result.exponent = (short)(result.exponent + 1);
+  divide64(&remainder_high, (int *)&remainder_low, (int)&result.mantissa_high,
+           (int *)&result.mantissa_low, &denominator.mantissa_high, &denominator.mantissa_low);
+  result.exponent = (short)(result.exponent - 1);
+  return ccm_encode_fp(output, &result);
 }

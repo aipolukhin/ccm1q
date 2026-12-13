@@ -21,7 +21,7 @@ typedef struct SdsSourceBinding SdsSourceBinding;
 typedef struct SdsSourceBitmapDescriptor SdsSourceBitmapDescriptor;
 typedef struct SdsSourceBitmapPayload SdsSourceBitmapPayload;
 typedef struct SdsSourceBranchTable SdsSourceBranchTable;
-typedef struct SdsSourceBranchTargetChunk SdsSourceBranchTargetChunk;
+typedef struct SdsSwitchCaseChunk SdsSwitchCaseChunk;
 typedef struct SdsSourceFlowBlock SdsSourceFlowBlock;
 typedef struct SdsSourceLocationRecord SdsSourceLocationRecord;
 typedef struct SdsSourceNeighborChunk SdsSourceNeighborChunk;
@@ -76,7 +76,7 @@ struct SdsSourceRewriteUse;
 struct SdsSourceOwnerIndexChunk;
 struct SdsSourceRelatedRecord;
 struct SdsSourceNeighborChunk;
-struct SdsSourceBranchTargetChunk;
+struct SdsSwitchCaseChunk;
 struct SdsSourceBranchTable;
 
 struct _SCOPETABLE_ENTRY
@@ -827,7 +827,8 @@ struct SdsSourceFlowBlock
   unsigned char branch_kind;
   unsigned char branch_kind_padding[3];
   struct SdsSourceFlowBlock *branch_target;
-  unsigned char branch_target_storage[8];
+  void *deferred_branch_labels;
+  SdsExpression *branch_expression;
   SdsSourceBranchTable *case_table;
   unsigned int block_number;
   unsigned int dominator_index;
@@ -853,10 +854,40 @@ struct SdsSourceFlowBlock
   unsigned int weight_or_dominator_rank;
 };
 
+_Static_assert(__builtin_offsetof(SdsSourceFlowBlock, branch_expression) == 48
+               && __builtin_offsetof(SdsSourceFlowBlock, case_table) == 52,
+               "flow block branch fields");
+
 struct SdsSourceBranchTable
 {
-  unsigned int case_metadata;
-  SdsSourceBranchTargetChunk *targets;
+  SdsSymbol *selector_symbol;
+  SdsSwitchCaseChunk *targets;
+  SdsSwitchCaseChunk *last_target_chunk;
+  unsigned int minimum;
+  unsigned int maximum;
+  unsigned int case_count;
+  int signed_minimum;
+  int signed_maximum;
+  unsigned int combined_case_bits;
+  unsigned int reserved_case_word;
+  unsigned char case_alignment;
+  unsigned char case_alignment_padding[3];
+  SdsSwitchCaseChunk *sorted_targets;
+  SdsSwitchCaseChunk *sorted_tail;
+  unsigned int sorted_minimum;
+  unsigned int sorted_maximum;
+  unsigned int sorted_case_count;
+  int sorted_signed_minimum;
+  int sorted_signed_maximum;
+  unsigned int sorted_case_bits;
+  unsigned int sorted_delta_bits;
+  unsigned char sorted_case_alignment;
+  unsigned char sorted_delta_alignment;
+  unsigned char switch_alignment_padding[2];
+  unsigned char mode;
+  signed char forced_strategy;
+  signed char selector_width;
+  signed char case_width;
 };
 
 enum { SDS_NEIGHBORS_PER_CHUNK = 5 };
@@ -873,13 +904,30 @@ _Static_assert(sizeof(SdsSourceNeighborChunk) == 28
                && __builtin_offsetof(SdsSourceNeighborChunk, neighbors) == 8,
                "flow neighbor chunk layout");
 
-struct SdsSourceBranchTargetChunk
+typedef struct SdsSwitchCase
 {
-  struct SdsSourceBranchTargetChunk *next;
-  int count;
-  unsigned int entry_metadata;
-  struct SdsSourceFlowBlock *first_target;
+  int value;
+  union {
+    int target;
+    SdsSourceFlowBlock *target_block;
+  };
+} SdsSwitchCase;
+
+struct SdsSwitchCaseChunk
+{
+  SdsSwitchCaseChunk *next;
+  unsigned int count;
+  SdsSwitchCase entries[];
 };
+
+enum { SDS_SWITCH_CASES_PER_CHUNK = 15 };
+
+_Static_assert(sizeof(SdsSwitchCase) == 8
+               && __builtin_offsetof(SdsSwitchCaseChunk, entries) == 8,
+               "switch case chunk layout");
+_Static_assert(__builtin_offsetof(SdsSourceBranchTable, sorted_targets) == 44
+               && __builtin_offsetof(SdsSourceBranchTable, mode) == 84
+               && sizeof(SdsSourceBranchTable) == 88, "switch table layout");
 
 struct SdsSpillBookkeeping
 {

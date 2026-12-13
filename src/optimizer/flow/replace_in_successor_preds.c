@@ -7,7 +7,7 @@ void replace_in_successor_preds(int *old_predecessor, int *new_predecessor)
   SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)new_predecessor;
   int case_count;
   int case_index;
-  SdsSourceBranchTargetChunk *case_chunk;
+  SdsSwitchCaseChunk *case_chunk;
 
   switch ( block->branch_kind )
   {
@@ -30,7 +30,7 @@ void replace_in_successor_preds(int *old_predecessor, int *new_predecessor)
       {
         case_count = case_chunk->count;
         for ( case_index = 0; case_count > case_index; ++case_index )
-          rpl_pred((int)(&case_chunk->first_target)[2 * case_index], old_predecessor, new_predecessor);
+          rpl_pred((int)case_chunk->entries[case_index].target_block, old_predecessor, new_predecessor);
       }
       break;
     default:

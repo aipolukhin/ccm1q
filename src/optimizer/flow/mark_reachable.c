@@ -8,7 +8,7 @@ void mark_reachable(unsigned int *block_address)
   SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
   unsigned int case_index;
   SdsSourceBranchTable *branch_table;
-  SdsSourceBranchTargetChunk *case_chunk;
+  SdsSwitchCaseChunk *case_chunk;
 
   if ( block_address && (block->flags & 0x200) == 0 )
   {
@@ -34,7 +34,7 @@ void mark_reachable(unsigned int *block_address)
         for ( case_chunk = branch_table->targets; case_chunk; case_chunk = case_chunk->next )
         {
           for ( case_index = 0; (unsigned int)case_chunk->count > case_index; ++case_index )
-            mark_reachable((unsigned int *)(&case_chunk->first_target)[2 * case_index]);
+            mark_reachable((unsigned int *)case_chunk->entries[case_index].target_block);
         }
         break;
       default:

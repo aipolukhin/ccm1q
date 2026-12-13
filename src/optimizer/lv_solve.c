@@ -19,7 +19,7 @@ int lv_solve(void)
   int target_count;
   int target_index;
   SdsBitmapChunk *out_set;
-  SdsSourceBranchTargetChunk *chunk;
+  SdsSwitchCaseChunk *chunk;
   SdsSourceFlowBlock *swept_block;
   SdsBitmapChunk *previous_in;
   SdsSourceFlowBlock *prepared;
@@ -89,7 +89,7 @@ int lv_solve(void)
               for ( target_index = 0; target_count > target_index; ++target_index )
                 bv_or(
                   out_set,
-                  *(const SdsBitmapChunk **)(*((unsigned int *)&chunk->first_target + 2 * target_index) + 116));
+                  chunk->entries[target_index].target_block->live_in);
             }
             swept_block = swept;
             break;

@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "frontend_scope.h"
 #include "ir_action_codes.h"
+#include "compiler_operators.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 
@@ -153,7 +154,7 @@ void cxx_return_with_cleanup(SdsExpression **, int);
 SdsExpression *make_address_node(SdsTypeHeader *source);
 extern char str_switch_expression_must_have_inte[];
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
-int *allocate_switch_table(int *);
+SdsSourceBranchTable **allocate_switch_table(SdsSourceBranchTable **);
 int reset_current_mode(void);
 int take_pending_mode_flag(void);
 unsigned int *bb_esw(int, SdsExpression *);
@@ -226,20 +227,18 @@ unsigned int statement(int parse_flags)
   int case_sign_mask;
   SdsExpression *node;
   char case_duplicate;
-  int *case_chunk_scan;
-  int *case_chunk;
+  SdsSwitchCaseChunk *case_chunk;
   unsigned int case_index;
-  int case_switch_table;
-  int *case_scan;
-  unsigned int *folded_chunk;
+  SdsSourceBranchTable *case_switch_table;
+  SdsSwitchCaseChunk *case_scan;
   unsigned int fold_index;
-  unsigned int *fold_chunk;
+  SdsSwitchCaseChunk *fold_chunk;
   SdsTypeHeader switch_value_type;
   int bit_width;
   int saved_default_seen;
   unsigned char saved_switch_state[24];
-  int switch_table_record;
-  int switch_record;
+  SdsSourceBranchTable *switch_table_record;
+  SdsSourceBranchTable *switch_record;
   unsigned int *for_init_label;
   unsigned int *for_init_tail;
   unsigned int for_break_label;
@@ -427,21 +426,21 @@ parse_declaration_or_expression:
           if ( (statement_flags & 4) != 0 )
           {
             case_node = condition;
-            if ( CCM1Q_LOW_U8(condition[1].derivation_index) == 8 && ccm_header_is_integer(case_node) )
+            if ( ((SdsExpression *)condition)->opcode == EXPR_CONSTANT && ccm_header_is_integer(case_node) )
             {
-              case_switch_table = switch_table;
+              case_switch_table = (SdsSourceBranchTable *)switch_table;
               condition = (SdsTypeHeader *)backend_convert_expression_type((SdsExpression *)condition, &switch_case_type);
-              case_value = (int)condition[3].derivation_table;
-              if ( *(char *)(case_switch_table + 87) > *(char *)(case_switch_table + 86)
+              case_value = ((SdsExpression *)condition)->value_or_left;
+              if ( case_switch_table->case_width > case_switch_table->selector_width
                 && !(switch_case_unsigned
-                   ? fits_unsigned(case_value, *(char *)(case_switch_table + 86))
-                   : fits_signed(case_value, *(char *)(case_switch_table + 86))) )
+                   ? fits_unsigned(case_value, case_switch_table->selector_width)
+                   : fits_signed(case_value, case_switch_table->selector_width)) )
               {
                 if ( (statement_flags & 0x200) == 0 )
                 {
-                  node = *(SdsExpression **)(switch_block + 48);
+                  node = ((SdsSourceFlowBlock *)switch_block)->branch_expression;
                   switch_value = (int)backend_convert_expression_type(node, &switch_case_type);
-                  *(unsigned int *)(switch_block + 48) = switch_value;
+                  ((SdsSourceFlowBlock *)switch_block)->branch_expression = (SdsExpression *)switch_value;
                 }
                 if ( warning_enabled(compiler_options.additional_warning_level, unreachable_case_warning, warning_argument_1, warning_argument_2) )
                   report_warning_with_values(unreachable_case_warning, case_value, case_value);
@@ -449,18 +448,17 @@ parse_declaration_or_expression:
               copy_words8(&target_type, &switch_case_type);
               target_type.kind_qualifiers |= CCM1Q_TYPE_UNSIGNED;
               condition = (SdsTypeHeader *)backend_convert_expression_type((SdsExpression *)condition, &target_type);
-              case_value = (int)condition[3].derivation_table;
-              case_chunk = *(int **)(case_switch_table + 8);
-              case_scan = *(int **)(case_switch_table + 4);
+              case_value = ((SdsExpression *)condition)->value_or_left;
+              case_chunk = case_switch_table->last_target_chunk;
+              case_scan = case_switch_table->targets;
               case_duplicate = 0;
               while ( !case_duplicate && case_scan )
               {
-                case_chunk_scan = case_scan;
-                for ( case_index = 0; case_chunk_scan[1] > case_index && case_chunk_scan[2 * case_index + 2] != case_value; ++case_index )
+                for ( case_index = 0; case_scan->count > case_index && case_scan->entries[case_index].value != case_value; ++case_index )
                   ;
-                if ( case_chunk_scan[1] > case_index )
+                if ( case_scan->count > case_index )
                   case_duplicate = 1;
-                case_scan = (int *)*case_scan;
+                case_scan = case_scan->next;
               }
               if ( case_duplicate )
               {
@@ -470,54 +468,52 @@ parse_declaration_or_expression:
               {
                 if ( (statement_flags & 0x200) == 0 )
                   bb_beg();
-                if ( !case_chunk || case_chunk[1] == 15 )
+                if ( !case_chunk || case_chunk->count == SDS_SWITCH_CASES_PER_CHUNK )
                 {
                   allocate_block128((int *)&case_scan);
-                  case_chunk_scan = case_scan;
-                  *case_scan = 0;
-                  case_chunk_scan[1] = 0;
-                  case_switch_table = switch_table;
+                    case_scan->next = 0;
+                  case_scan->count = 0;
+                  case_switch_table = (SdsSourceBranchTable *)switch_table;
                   if ( case_chunk )
                   {
-                    *(unsigned int *)(case_switch_table + 8) = case_scan;
-                    *case_chunk = (int)case_scan;
+                    case_switch_table->last_target_chunk = case_scan;
+                    case_chunk->next = case_scan;
                   }
                   else
                   {
-                    *(unsigned int *)(case_switch_table + 8) = case_scan;
-                    *(unsigned int *)(case_switch_table + 4) = *(unsigned int *)(case_switch_table + 8);
+                    case_switch_table->last_target_chunk = case_scan;
+                    case_switch_table->targets = case_switch_table->last_target_chunk;
                   }
                   case_chunk = case_scan;
                 }
-                case_chunk_scan = case_chunk;
-                case_chunk[2 * case_chunk[1] + 3] = current_block;
-                case_chunk_scan[2 * case_chunk_scan[1]++ + 2] = case_value;
-                case_switch_table = switch_table;
-                *(unsigned int *)(switch_table + 32) |= case_value;
-                case_count_before = *(unsigned int *)(case_switch_table + 20);
-                *(unsigned int *)(case_switch_table + 20) = case_count_before + 1;
+                case_chunk->entries[case_chunk->count].target = current_block;
+                case_chunk->entries[case_chunk->count++].value = case_value;
+                case_switch_table = (SdsSourceBranchTable *)switch_table;
+                case_switch_table->combined_case_bits |= case_value;
+                case_count_before = case_switch_table->case_count;
+                case_switch_table->case_count = case_count_before + 1;
                 if ( case_count_before )
                 {
-                  if ( *(unsigned int *)(case_switch_table + 12) > (unsigned int)case_value )
-                    *(unsigned int *)(case_switch_table + 12) = case_value;
-                  if ( *(unsigned int *)(case_switch_table + 16) < (unsigned int)case_value )
-                    *(unsigned int *)(case_switch_table + 16) = case_value;
-                  case_width_mask = low_bit_masks[*(char *)(case_switch_table + 87)];
-                  case_sign_mask = sign_bit_masks[*(char *)(case_switch_table + 87)];
+                  if ( case_switch_table->minimum > (unsigned int)case_value )
+                    case_switch_table->minimum = case_value;
+                  if ( case_switch_table->maximum < (unsigned int)case_value )
+                    case_switch_table->maximum = case_value;
+                  case_width_mask = low_bit_masks[case_switch_table->case_width];
+                  case_sign_mask = sign_bit_masks[case_switch_table->case_width];
                   case_value_extended = case_value & case_width_mask;
                   if ( (case_value & case_width_mask & case_sign_mask) != 0 )
                     case_value_extended |= ~case_width_mask;
-                  if ( (signed int)*(unsigned int *)(case_switch_table + 24) > (signed int)case_value_extended )
-                    *(unsigned int *)(case_switch_table + 24) = case_value_extended;
-                  if ( (signed int)*(unsigned int *)(case_switch_table + 28) < (signed int)case_value_extended )
-                    *(unsigned int *)(case_switch_table + 28) = case_value_extended;
+                  if ( case_switch_table->signed_minimum > case_value_extended )
+                    case_switch_table->signed_minimum = case_value_extended;
+                  if ( case_switch_table->signed_maximum < case_value_extended )
+                    case_switch_table->signed_maximum = case_value_extended;
                 }
                 else
                 {
-                  *(unsigned int *)(case_switch_table + 16) = case_value;
-                  *(unsigned int *)(case_switch_table + 12) = *(unsigned int *)(case_switch_table + 16);
-                  *(unsigned int *)(case_switch_table + 28) = case_value;
-                  *(unsigned int *)(case_switch_table + 24) = *(unsigned int *)(case_switch_table + 28);
+                  case_switch_table->maximum = case_value;
+                  case_switch_table->minimum = case_switch_table->maximum;
+                  case_switch_table->signed_maximum = case_value;
+                  case_switch_table->signed_minimum = case_switch_table->signed_maximum;
                 }
                 if ( (statement_flags & 0x200) == 0 )
                 {
@@ -1170,16 +1166,16 @@ consume_statement_semicolon:
           break_scope_depth = block_nesting_depth;
         }
         allocate_switch_table(&switch_table_record);
-        switch_table = switch_table_record;
+        switch_table = (int)switch_table_record;
         switch_record = switch_table_record;
         if ( (switch_flags & 0x200) == 0 )
-          *(unsigned int *)switch_record = new_label_symbol(43);
-        *(unsigned int *)(switch_record + 4) = 0;
-        *(unsigned int *)(switch_record + 8) = 0;
-        *(unsigned int *)(switch_record + 32) = 0;
-        *(unsigned int *)(switch_record + 20) = 0;
-        *(unsigned char *)(switch_record + 84) = reset_current_mode();
-        *(unsigned char *)(switch_record + 85) = take_pending_mode_flag();
+          switch_record->selector_symbol = (SdsSymbol *)new_label_symbol(43);
+        switch_record->targets = 0;
+        switch_record->last_target_chunk = 0;
+        switch_record->combined_case_bits = 0;
+        switch_record->case_count = 0;
+        switch_record->mode = reset_current_mode();
+        switch_record->forced_strategy = take_pending_mode_flag();
         if ( (switch_flags & 0x200) != 0 )
         {
           switch_value = (int)condition;
@@ -1187,8 +1183,8 @@ consume_statement_semicolon:
         }
         else
         {
-          bb_esw(switch_table_record, (SdsExpression *)condition);
-          switch_value = *(unsigned int *)(current_block + 48);
+          bb_esw((int)switch_table_record, (SdsExpression *)condition);
+          switch_value = (int)((SdsSourceFlowBlock *)current_block)->branch_expression;
           switch_block = current_block;
           bb_beg();
         }
@@ -1196,9 +1192,9 @@ consume_statement_semicolon:
         switch_case_type.derivation_count = 0;
         switch_case_unsigned = target_type.kind_qualifiers & CCM1Q_TYPE_UNSIGNED;
         switch_type_bytes = backend_type_size_bytes(&target_type);
-        *(unsigned char *)(switch_table_record + 86) = 8 * switch_type_bytes;
+        switch_table_record->selector_width = 8 * switch_type_bytes;
         case_type_bytes = backend_type_size_bytes(&switch_case_type);
-        *(unsigned char *)(switch_table_record + 87) = 8 * case_type_bytes;
+        switch_table_record->case_width = 8 * case_type_bytes;
         if ( !compiler_options.dialect || peek_token() == TOKEN_LEFT_BRACE )
         {
           body_flags = statement(switch_flags & 0x208 | 0x146);
@@ -1227,22 +1223,21 @@ consume_statement_semicolon:
         switch_record = switch_table_record;
         copy_words8(&switch_value_type, (unsigned int *)switch_value);
         bit_width = 8 * backend_type_size_bytes(&switch_value_type);
-        if ( *(char *)(switch_record + 86) == bit_width && *(char *)(switch_record + 87) > bit_width )
+        if ( switch_record->selector_width == bit_width && switch_record->case_width > bit_width )
         {
-          for ( fold_chunk = *(unsigned int **)(switch_record + 4); fold_chunk; fold_chunk = (unsigned int *)*fold_chunk )
+          for ( fold_chunk = switch_record->targets; fold_chunk; fold_chunk = fold_chunk->next )
           {
-            folded_chunk = fold_chunk;
-            for ( fold_index = 0; folded_chunk[1] > fold_index; ++fold_index )
-              folded_chunk[2 * fold_index + 2] = fold_to_width(folded_chunk[2 * fold_index + 2], bit_width, 0);
+            for ( fold_index = 0; fold_chunk->count > fold_index; ++fold_index )
+              fold_chunk->entries[fold_index].value = fold_to_width(fold_chunk->entries[fold_index].value, bit_width, 0);
           }
           switch_record = switch_table_record;
-          *(unsigned char *)(switch_table_record + 87) = bit_width;
-          folded_case_bits = fold_to_width(*(unsigned int *)(switch_record + 32), bit_width, 0);
-          *(unsigned int *)(switch_record + 32) = folded_case_bits;
-          folded_case_minimum = fold_to_width(*(unsigned int *)(switch_record + 12), bit_width, 0);
-          *(unsigned int *)(switch_record + 12) = folded_case_minimum;
-          folded_case_maximum = fold_to_width(*(unsigned int *)(switch_record + 16), bit_width, 0);
-          *(unsigned int *)(switch_record + 16) = folded_case_maximum;
+          switch_table_record->case_width = bit_width;
+          folded_case_bits = fold_to_width(switch_record->combined_case_bits, bit_width, 0);
+          switch_record->combined_case_bits = folded_case_bits;
+          folded_case_minimum = fold_to_width(switch_record->minimum, bit_width, 0);
+          switch_record->minimum = folded_case_minimum;
+          folded_case_maximum = fold_to_width(switch_record->maximum, bit_width, 0);
+          switch_record->maximum = folded_case_maximum;
         }
         if ( (switch_flags & 0x200) == 0 )
         {

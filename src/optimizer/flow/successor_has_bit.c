@@ -9,7 +9,7 @@ int successor_has_bit(int block_address, unsigned int membership_index)
   SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
   int target_count;
   int target_index;
-  SdsSourceBranchTargetChunk *target_chunk;
+  SdsSwitchCaseChunk *target_chunk;
   int has_live_successor;
   SdsSourceFlowBlock *next_block;
   SdsSourceFlowBlock *target_block;
@@ -50,7 +50,7 @@ int successor_has_bit(int block_address, unsigned int membership_index)
         target_count = target_chunk->count;
         for ( target_index = 0; !has_live_successor && target_count > target_index; ++target_index )
         {
-          case_block = *(&target_chunk->first_target + 2 * target_index);
+          case_block = target_chunk->entries[target_index].target_block;
           has_live_successor = !list_contains((unsigned int *)ccm1q_ref_membership, (int)case_block) && bv_test((unsigned int *)case_block->live_in, membership_index);
         }
       }

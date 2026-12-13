@@ -6,7 +6,7 @@ void flow_order_dfs(struct SdsSourceFlowBlock *block)
 {
   int case_count;
   int case_index;
-  SdsSourceBranchTargetChunk *case_chunk;
+  SdsSwitchCaseChunk *case_chunk;
 
   if ( block && (block->flags & 0x100) == 0 )
   {
@@ -32,7 +32,7 @@ void flow_order_dfs(struct SdsSourceFlowBlock *block)
         {
           case_count = case_chunk->count;
           for ( case_index = 0; case_count > case_index; ++case_index )
-            flow_order_dfs(*(&case_chunk->first_target + 2 * case_index));
+            flow_order_dfs(case_chunk->entries[case_index].target_block);
         }
         break;
       default:

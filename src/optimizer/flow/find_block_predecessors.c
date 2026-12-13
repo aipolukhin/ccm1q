@@ -7,7 +7,7 @@ unsigned int *find_block_predecessors(unsigned int *first_block)
 {
   int case_count;
   int case_index;
-  SdsSourceBranchTargetChunk *case_chunk;
+  SdsSwitchCaseChunk *case_chunk;
   SdsSourceNeighborChunk *following_chunk;
   SdsSourceNeighborChunk *old_chunk;
   SdsSourceFlowBlock *block_to_clear;
@@ -45,7 +45,7 @@ unsigned int *find_block_predecessors(unsigned int *first_block)
         {
           case_count = case_chunk->count;
           for ( case_index = 0; case_count > case_index; ++case_index )
-            add_predecessor((int)(&case_chunk->first_target)[2 * case_index], (int)predecessor);
+            add_predecessor((int)case_chunk->entries[case_index].target_block, (int)predecessor);
         }
         break;
       default:

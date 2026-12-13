@@ -11884,14 +11884,14 @@
       "link_key": "ccm_add_fp",
       "file": "backend/m68k/selection/ccm_add_fp.c",
       "include_profile": [
-        "record16"
+        "host"
       ]
     },
     {
       "link_key": "ccm_compare_fp",
       "file": "backend/m68k/selection/ccm_compare_fp.c",
       "include_profile": [
-        "record16"
+        "host"
       ]
     },
     {
@@ -11903,7 +11903,7 @@
       "link_key": "ccm_divide_fp",
       "file": "backend/m68k/selection/ccm_divide_fp.c",
       "include_profile": [
-        "record16"
+        "host"
       ]
     },
     {
