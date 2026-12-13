@@ -1,24 +1,25 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int header_is_pointer(SdsTypeHeader *type_header);
-extern int header_is_bit_field(unsigned char *);
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
+
+int ccm_header_is_integer(SdsTypeHeader *type_header);
+int header_is_pointer(SdsTypeHeader *type_header);
+int header_is_bit_field(unsigned char *);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
-extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern int low_bit_masks[34];
-extern int make_typed_constant(int, unsigned int *);
-extern SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *type_header, SdsTypeHeader *);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int make_int_constant(int);
+int make_typed_constant(int, unsigned int *);
+SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *type_header, SdsTypeHeader *);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+int make_int_constant(int);
 extern SdsTypeHeader shift_count_type;
-extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-extern SdsExpression *make_shift_expression(int, SdsTypeHeader *type_header, SdsTypeHeader *);
-extern int crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
-extern SdsExpression *make_assignment(int, unsigned char *, SdsExpression *node);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+SdsExpression *make_shift_expression(int, SdsTypeHeader *type_header, SdsTypeHeader *);
+int crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
+SdsExpression *make_assignment(int, unsigned char *, SdsExpression *node);
+int copy_words8(unsigned int *, unsigned int *);
+void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 int assign_bit_field(int assign_node)
 {
   int kind_code;

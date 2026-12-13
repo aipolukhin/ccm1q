@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
-extern int invalidate_reuse_of(int);
-extern int copy_words8(unsigned int *, unsigned int *);
+
+int invalidate_reuse_of(int);
+int copy_words8(unsigned int *, unsigned int *);
 extern SdsReuseEntry *reuse_entries;
-extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
-extern SdsExpression *backend_copy_expression_node(const void *);
-extern int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
-extern SdsExpression *make_register_node(unsigned int, unsigned int *);
-extern int ccm_same_expression(int, int);
-extern int vfree(char *, unsigned int);
+void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+SdsExpression *backend_copy_expression_node(const void *);
+int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
+SdsExpression *make_register_node(unsigned int, unsigned int *);
+int ccm_same_expression(int, int);
+int vfree(char *, unsigned int);
 extern void *node_pool;
 int invalidate_reuse_through(int invalid_through)
 {

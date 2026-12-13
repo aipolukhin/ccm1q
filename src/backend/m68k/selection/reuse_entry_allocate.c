@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+
 extern SdsReuseEntry *reuse_free_entries;
-extern SdsReuseEntry **allocate_block20(SdsReuseEntry **output);
+SdsReuseEntry **allocate_block20(SdsReuseEntry **output);
 SdsReuseEntry *reuse_entry_allocate(void)
 {
   SdsReuseEntry *entry;

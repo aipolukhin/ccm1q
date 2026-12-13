@@ -1,6 +1,7 @@
 /* Divide the internal two-word significands and write the quotient words. */
 #include "compiler_abi.h"
-extern int sds_shift_left(int, int *, int, int);
+
+int sds_shift_left(int, int *, int, int);
 void divide64(unsigned int *remainder_high, int *remainder_low, int quotient_high, int *quotient_low, unsigned int *divisor_high, unsigned int *divisor_low)
 {
   int quotient_carry;

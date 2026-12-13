@@ -3,6 +3,7 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
+
 extern SdsSymbol *cxx_current_class;
 extern int home_frames_off;
 extern int statement_kinds_seen;
@@ -11,25 +12,25 @@ extern SdsTypeHeader void_type_header;
 extern char str_ivbp[];
 extern char str_vbst[];
 extern char str_vbas[];
-extern SdsSymbol *cxx_this_symbol(void);
-extern SdsExpression *make_variable_node(int symbol_entry);
-extern SdsExpression *make_indirection(SdsExpression *operand);
-extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int lib_strcmp(const char *left, const char *right);
-extern SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
-extern int cxx_build_subobject_destructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int destructor_flags, int cleanup_flags, int call_existing_destructor);
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
-extern void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
-extern SdsExpression *make_int_constant(unsigned int value);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *make_bitwise_expression(int operation, SdsTypeHeader *left, SdsTypeHeader *right);
-extern SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern int cxx_type_needs_destruction(SdsTypeHeader *type_header);
-extern SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor);
-extern void add_or_note_expression(int statement_tree);
+SdsSymbol *cxx_this_symbol(void);
+SdsExpression *make_variable_node(int symbol_entry);
+SdsExpression *make_indirection(SdsExpression *operand);
+SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int lib_strcmp(const char *left, const char *right);
+SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
+int cxx_build_subobject_destructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int destructor_flags, int cleanup_flags, int call_existing_destructor);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
+SdsExpression *make_int_constant(unsigned int value);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *make_bitwise_expression(int operation, SdsTypeHeader *left, SdsTypeHeader *right);
+SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+int header_is_function(SdsTypeHeader *type_header);
+int cxx_type_needs_destruction(SdsTypeHeader *type_header);
+SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor);
+void add_or_note_expression(int statement_tree);
 void cxx_finish_destructor_body(void);
 
 static SdsExpression *reverse_destruction_sequence(SdsNameListBlock *head);

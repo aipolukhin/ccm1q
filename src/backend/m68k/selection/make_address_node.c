@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
+
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 SdsExpression *make_address_node(SdsTypeHeader *source)
 {
   SdsTypeHeader destination;

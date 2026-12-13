@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+
 extern int tail_match_groups;
-extern unsigned int *allocate_tail_merge_group(unsigned int *);
+unsigned int *allocate_tail_merge_group(unsigned int *);
 unsigned int *tail_match_group(int block)
 {
   unsigned int *before;

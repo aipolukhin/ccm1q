@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern int nominal_record_unflagged(void);
+
+int nominal_record_unflagged(void);
 extern SdsSymbol *cxx_current_class;
-extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *, char)
-;
-extern int ccm_find_internal_symbol(char);
+SdsSymbol *cxx_find_nested_tag(SdsSymbol *, char);
+int ccm_find_internal_symbol(char);
 int cxx_tag_conflicts_with_typedef(void)
 {
   const SdsSymbol *record;

@@ -1,7 +1,8 @@
 /* Convert each value branch of conditional opcodes 96 and 97 in order, or convert the leaf for assignment. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsExpression *convert_for_assignment(SdsTypeHeader *target, SdsExpression *value, int argument_index);
+
+SdsExpression *convert_for_assignment(SdsTypeHeader *target, SdsExpression *value, int argument_index);
 SdsExpression *cxx_convert_reference_return(SdsTypeHeader *target, SdsExpression *value, int argument_index);
 
 /* O(number of visited conditional nodes plus conversions) time, O(tree depth) stack. */

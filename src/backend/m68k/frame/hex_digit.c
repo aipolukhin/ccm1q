@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char uppercase_hex_digits[];
 int hex_digit(char number)
 {

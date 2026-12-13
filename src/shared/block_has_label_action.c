@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
+
 int block_has_label_action(int block_address)
 {
   SdsBasicBlock *block = (SdsBasicBlock *)block_address;

@@ -1,6 +1,7 @@
 /* Allocate 1016 bytes from the assignment pool and return the output slot. */
 #include "compiler_abi.h"
-extern unsigned int bufd_ptrs(void *, int);
+
+unsigned int bufd_ptrs(void *, int);
 extern void *assignment_pool;
 unsigned int *allocate_definition_index_chunk(unsigned int *allocation_out)
 {

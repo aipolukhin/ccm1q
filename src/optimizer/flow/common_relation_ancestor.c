@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
+
+int block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
 extern SdsSourceFlowBlock *dominator_root_head;
 SdsSourceFlowBlock *common_relation_ancestor(SdsSourceFlowBlock *first, SdsSourceFlowBlock *second);
 

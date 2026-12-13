@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern void spill_record_close(SdsSpillBookkeeping *record);
+
+void spill_record_close(SdsSpillBookkeeping *record);
 extern SdsSpillBookkeeping *spill_open_records;
 void close_call_spills(int tree)
 {

@@ -2,7 +2,7 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 
-extern char report_fatal_error(char *Source);
+char report_fatal_error(char *Source);
 extern char str_blocks_nested_too_deep[];
 extern SdsScopeEntry *scope_stack_top;
 extern SdsScopeEntry scope_stack_limit;

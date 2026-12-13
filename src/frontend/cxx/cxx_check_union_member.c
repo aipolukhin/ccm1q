@@ -1,11 +1,12 @@
 /* Diagnose class operations that a union member would need. */
 #include "compiler_abi.h"
-extern char *backend_save_operand_text(char *);
-extern void ccm_restore_diagnostic_text(char *, char *);
-extern int cxx_class_has_constructor(const SdsTypeHeader *);
-extern int cxx_type_needs_destruction(SdsTypeHeader *);
-extern int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *);
-extern char report_error_with_text(const char *, int);
+
+char *backend_save_operand_text(char *);
+void ccm_restore_diagnostic_text(char *, char *);
+int cxx_class_has_constructor(const SdsTypeHeader *);
+int cxx_type_needs_destruction(SdsTypeHeader *);
+int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *);
+char report_error_with_text(const char *, int);
 extern char identifier_text;
 extern SdsSymbol *cxx_user_assignment_operator;
 static const char str_union_member_constructor[] =

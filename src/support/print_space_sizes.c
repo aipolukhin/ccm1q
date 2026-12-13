@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_virtual_space_real_size_in_bytes[];
 extern char str_empty_2[];
 extern char str_v_tokens[];
@@ -35,7 +36,7 @@ extern char str_v_objrefs[];
 extern void *ccm1q_ref_object_reference_pool;
 extern char str_v_tmrg[];
 extern void *ccm1q_ref_tail_merge_pool;
-extern void free_virtual_space(unsigned short *Block);
+void free_virtual_space(unsigned short *Block);
 extern char keep_output_flag;
 void print_space_sizes()
 {

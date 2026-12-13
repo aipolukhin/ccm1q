@@ -2,9 +2,10 @@
  * the records added since that snapshot, in their original list order. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern char ccm_template_error(const char *);
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
-extern void prepend_symbol_list_blocks(SdsNameListBlock **, SdsNameListBlock *);
+
+char ccm_template_error(const char *);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
+void prepend_symbol_list_blocks(SdsNameListBlock **, SdsNameListBlock *);
 SdsNameListBlock *split_symbol_list_at_snapshot(SdsNameListBlock **, SdsNameListBlock *, short);
 
 /* O(b + k) time and O(k) new slots for b detached blocks and k copied records. */

@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int *allocate_derivation_table(unsigned int *, int);
-extern unsigned int set_derivation_at(int, unsigned int, unsigned int, int);
+
+unsigned int *allocate_derivation_table(unsigned int *, int);
+unsigned int set_derivation_at(int, unsigned int, unsigned int, int);
 int make_tagged_type(int type_address, int tag_address)
 {
   int record_class;

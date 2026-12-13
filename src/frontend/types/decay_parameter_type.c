@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+
+int copy_words8(unsigned int *, unsigned int *);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int decay_parameter_type(int symbol)
 {
   int result;

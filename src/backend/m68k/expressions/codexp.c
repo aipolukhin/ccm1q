@@ -1,20 +1,21 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
+
 extern unsigned int ccm_busy_register_mask;
 extern SdsTypeHeader *codegen_expression_root;
-extern int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
-extern int load(SdsInstructionRule *rule, SdsExpression *node, int);
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
-extern ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
-extern SdsExpression *make_indirection(SdsExpression *);
-extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-extern SdsDerivationEntry *condition_code(SdsTypeHeader *, int *);
-extern void ccm_release_tree_registers(int);
-extern int ccm_template_error(char *Source);
+int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
+int load(SdsInstructionRule *rule, SdsExpression *node, int);
+int backend_type_class(SdsTypeHeader *type_header);
+SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
+int copy_words8(unsigned int *, unsigned int *);
+int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
+ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
+SdsExpression *make_indirection(SdsExpression *);
+SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+SdsDerivationEntry *condition_code(SdsTypeHeader *, int *);
+void ccm_release_tree_registers(int);
+int ccm_template_error(char *Source);
 extern char str_codexp[];
 void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
 {

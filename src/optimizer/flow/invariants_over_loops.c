@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int loop_invariants(int);
+
+int loop_invariants(int);
 void invariants_over_loops(int loop_record)
 {
   if ( loop_record )

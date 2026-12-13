@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_0x_3[];
 extern char str_case_0x[];

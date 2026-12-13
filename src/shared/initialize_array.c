@@ -1,35 +1,36 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_initary[];
-extern unsigned int base_type_is_array(SdsTypeHeader *);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-extern unsigned int copy_type_derivations(SdsTypeHeader *type_header, unsigned int *, unsigned int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int accept_left_brace(void);
-extern unsigned int emit_string_data(int, int, int, unsigned int);
+unsigned int base_type_is_array(SdsTypeHeader *);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+unsigned int copy_type_derivations(SdsTypeHeader *type_header, unsigned int *, unsigned int);
+int copy_words8(unsigned int *, unsigned int *);
+int accept_left_brace(void);
+unsigned int emit_string_data(int, int, int, unsigned int);
 extern int initializer_space_kind;
-extern int set_derivation(int, int, int, int);
-extern unsigned int add_data_pad(int, unsigned int);
-extern int ccm_raw_template_message(char *Source);
+int set_derivation(int, int, int, int);
+unsigned int add_data_pad(int, unsigned int);
+int ccm_raw_template_message(char *Source);
 extern char str_string_too_large_for_array[];
-extern int report_message_0x12(char *Source);
+int report_message_0x12(char *Source);
 extern char str_array_initializer_truncated[];
-extern int unget_token();
+int unget_token();
 extern char str_unknown_lower_dimension_of_array[];
-extern int layout_initializer_type(SdsTypeHeader *type_header);
-extern int peek_token();
-extern unsigned int expect_token(int);
+int layout_initializer_type(SdsTypeHeader *type_header);
+int peek_token();
+unsigned int expect_token(int);
 extern char str_missing_around_array_initiali[];
-extern void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int remaining_bytes);
-extern int cxx_is_constructed_aggregate(SdsTypeHeader *);
-extern unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
-extern int next_token();
-extern int type_base_code(unsigned char *);
-extern unsigned int close_initializer_braces(int);
+void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int remaining_bytes);
+int cxx_is_constructed_aggregate(SdsTypeHeader *);
+unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
+int next_token();
+int type_base_code(unsigned char *);
+unsigned int close_initializer_braces(int);
 int initialize_array(SdsTypeHeader *array_type)
 {
   unsigned int bound;

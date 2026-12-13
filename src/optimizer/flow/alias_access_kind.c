@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int backend_type_class(SdsTypeHeader *type_header);
+
+int backend_type_class(SdsTypeHeader *type_header);
 char alias_access_kind(int object_address, SdsTypeHeader *type_header)
 {
   int type_class;

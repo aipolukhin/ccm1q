@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-extern char ccm_template_error(char *message);
+char ccm_template_error(char *message);
 void out_align(int alignment)
 {
     (void)alignment;

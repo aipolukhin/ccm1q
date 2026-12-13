@@ -6,6 +6,7 @@
  */
 #include "ccm_matcher_views.h"
 #include "instruction_rules.h"
+
 extern int backend_context_register_mask;
 extern int backend_blocked_register_mask;
 extern int backend_auxiliary_node_bits;
@@ -13,29 +14,29 @@ extern int backend_pending_node_bits;
 extern int backend_pending_rule_bits;
 extern int backend_operand_mask;
 extern int backend_pending_score_bits;
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern int backend_query_type_selector(SdsTypeHeader *type_header);
-extern char *lib_strchr(const char *Str, int type_selector);
+int backend_type_class(SdsTypeHeader *type_header);
+int backend_query_type_selector(SdsTypeHeader *type_header);
+char *lib_strchr(const char *Str, int type_selector);
 extern unsigned int backend_register_masks[24];
 extern unsigned int ccm_busy_register_mask;
-extern int ccm_count_tree_nodes(SdsExpression *node);
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int header_is_pointer(SdsTypeHeader *type_header);
-extern int ccm_frame_offset_fit_allowed(int);
-extern int chkcon(int, int, SdsTypeHeader *);
-extern unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpression *node, unsigned int excluded_mask, char *left_buffer, char *right_buffer);
+int ccm_count_tree_nodes(SdsExpression *node);
+int ccm_header_is_integer(SdsTypeHeader *type_header);
+int header_is_pointer(SdsTypeHeader *type_header);
+int ccm_frame_offset_fit_allowed(int);
+int chkcon(int, int, SdsTypeHeader *);
+unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpression *node, unsigned int excluded_mask, char *left_buffer, char *right_buffer);
 extern char *backend_operand_text;
 extern char ccm_output_storage;
 extern unsigned int backend_operand_header_words[2];
-extern int ccm_header_is_floating(unsigned char *);
-extern int chkfcon(unsigned int *, int);
-extern int ccm1q_table_failure(char *Format, int);
+int ccm_header_is_floating(unsigned char *);
+int chkfcon(unsigned int *, int);
+int ccm1q_table_failure(char *Format, int);
 extern char str_modes[];
 extern int backend_auxiliary_rule_bits;
 extern int backend_auxiliary_operand_mask;
 extern int backend_auxiliary_score_bits;
-extern char *backend_save_operand_text(char *Source);
-extern void backend_release_operand_text(int);
+char *backend_save_operand_text(char *Source);
+void backend_release_operand_text(int);
 extern SdsTypeHeader ccm_left_header;
 extern SdsTypeHeader ccm_right_header;
 int backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int flags);

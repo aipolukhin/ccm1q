@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char object_mode_stack[64];
 extern int object_mode_depth;
 extern char object_mode;

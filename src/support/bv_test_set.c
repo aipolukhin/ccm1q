@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-extern char ccm_template_error(char *message);
+char ccm_template_error(char *message);
 extern unsigned int bit_masks[32];
 extern char invalid_bitmap_index[];
 int bv_test_set(SdsBitmapChunk *bitmap, unsigned int bit_index)

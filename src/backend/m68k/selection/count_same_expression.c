@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern int first_same_expression;
 extern int same_expression_count;
-extern int ccm_same_expression(int, int);
+int ccm_same_expression(int, int);
 extern int same_expression_target;
 void count_same_expression(SdsExpression *node)
 {

@@ -1,6 +1,7 @@
 /* Follows the right operand of a comma or the left operand of a flagged unary node to the first indirection, then returns its operand. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *expression)
 {
   const int opcode = (signed char)expression->opcode;

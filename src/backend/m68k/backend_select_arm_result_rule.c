@@ -1,6 +1,7 @@
 /* Select the result rule for a conditional arm. The index case can use a separate
  * scratch rule. */
 #include "compiler_abi.h"
+
 extern char alternate_result_register_rule;
 extern char float_rules_flag;
 extern char index_scratch_rule;

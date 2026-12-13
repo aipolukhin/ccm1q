@@ -1,7 +1,7 @@
 /* Allocate through the compiler CRT and record its allocation error. */
 #include "compiler_abi.h"
 
-extern void *lib_malloc(size_t size);
+void *lib_malloc(size_t size);
 extern int lib_errno;
 void *checked_malloc(size_t size)
 {

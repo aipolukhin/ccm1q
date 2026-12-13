@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int derivation_entry_count(SdsTypeHeader *type_header)
 {
   int is_aggregate;

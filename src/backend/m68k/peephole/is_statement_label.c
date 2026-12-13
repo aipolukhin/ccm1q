@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int is_statement_label(unsigned char *text, int length)
 {
   int position;

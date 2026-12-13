@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
-extern char *lib_strchr(const char *Str, int Val);
-extern char *lib_strncpy(char *Destination, const char *Source, size_t Count);
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+char *lib_strchr(const char *Str, int Val);
+char *lib_strncpy(char *Destination, const char *Source, size_t Count);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char register_substitution_suffix_buffer[256];
 extern char *register_names;
 extern int register_shift_map[24];
-extern size_t lib_strlen(const char *Str);
+size_t lib_strlen(const char *Str);
 extern char register_count;
 char *peep_subst_registers(char *line)
 {

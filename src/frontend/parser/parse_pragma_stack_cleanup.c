@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern short expect_pragma_open();
-extern short ccm_scan_token(unsigned int *, int);
-extern unsigned int push_back_token(unsigned int *);
-extern unsigned int set_stack_pop_drop_limit(unsigned int);
-extern unsigned int token_decimal_value(int, unsigned int);
-extern int ccm_raw_template_message(char *Source);
+
+short expect_pragma_open();
+short ccm_scan_token(unsigned int *, int);
+unsigned int push_back_token(unsigned int *);
+unsigned int set_stack_pop_drop_limit(unsigned int);
+unsigned int token_decimal_value(int, unsigned int);
+int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_argument[];
-extern short expect_pragma_close();
+short expect_pragma_close();
 short parse_pragma_stack_cleanup()
 {
   short token_code;

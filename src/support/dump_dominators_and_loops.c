@@ -2,9 +2,10 @@
 /* The dominator table prints the +0x48 word next to the weighted count. The print site
  * establishes its width and placement. */
 #include "compiler_abi.h"
-extern int lib_fprintf(FILE *, const char *, ...);
+
+int lib_fprintf(FILE *, const char *, ...);
 struct SdsDumpLoop;
-extern void dump_natural_loop_tree(FILE *, const struct SdsDumpLoop *);
+void dump_natural_loop_tree(FILE *, const struct SdsDumpLoop *);
 extern const struct SdsDumpLoop *loop_roots;
 extern FILE debug_output_file;
 void dump_dominators_and_loops(const SdsSourceFlowBlock *);

@@ -1,18 +1,19 @@
 /* Parses and converts a default argument under the default-expression diagnostic state and stores its node and scope marker. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
+
 extern int symbol_use_limit_active;
 extern char *symbol_use_limit_message;
 extern char str_illegal_use_of_auto_or_parameter[];
 extern short symbol_use_limit_position;
 extern SdsSymbol *internal_symbol_tail;
-extern SdsExpression *parse_nested(int, int);
+SdsExpression *parse_nested(int, int);
 extern int diagnostic_function_symbol;
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
-extern SdsExpression *make_indirection(SdsExpression *);
-extern int derivation_has_kind8(SdsTypeHeader *type_header);
-extern void *cxx_store_default_argument(SdsSymbol *, SdsSymbol *, SdsNameListBlock **, SdsNameListBlock **, int, int);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
+SdsExpression *make_indirection(SdsExpression *);
+int derivation_has_kind8(SdsTypeHeader *type_header);
+void *cxx_store_default_argument(SdsSymbol *, SdsSymbol *, SdsNameListBlock **, SdsNameListBlock **, int, int);
 extern SdsNameListBlock *cxx_default_argument_fragments;
 extern SdsNameListBlock *cxx_default_argument_scope_markers;
 extern int default_argument_count;

@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern int allocation_size;
 extern int registers_taken;
-extern int set_ian_asn(int, int, int);
+int set_ian_asn(int, int, int);
 extern unsigned int scratch_registers_used;
 long long record_statement_allocation(long long context_pair, void *source_context, unsigned int previous_committed_mask)
 {

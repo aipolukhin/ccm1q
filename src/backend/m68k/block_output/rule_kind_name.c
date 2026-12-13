@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char assign_operator_text[];
 extern char add_assign_operator_text[];
 extern char subtract_assign_operator_text[];
@@ -26,7 +27,7 @@ extern char less_operator_text[];
 extern char greater_operator_text[];
 extern char less_equal_operator_text[];
 extern char greater_equal_operator_text[];
-extern int hex_byte_text(char *Buffer, int);
+int hex_byte_text(char *Buffer, int);
 extern char rule_kind_hex_buffer[24];
 char *rule_kind_name(int rule_kind)
 {

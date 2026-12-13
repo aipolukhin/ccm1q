@@ -1,9 +1,10 @@
 /* Copies an implicit object expression after checking it is safe to evaluate again. */
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int has_side_effects(int);
-extern SdsExpression *copy_expression_tree(unsigned int *);
-extern char ccm_template_error(char *message) __attribute__((noreturn));
+
+int has_side_effects(int);
+SdsExpression *copy_expression_tree(unsigned int *);
+char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_cpythis[];
 SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression)
 {

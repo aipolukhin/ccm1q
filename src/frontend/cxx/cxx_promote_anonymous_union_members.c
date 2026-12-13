@@ -4,31 +4,32 @@
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *);
-extern char ccm_raw_template_message(const char *);
-extern char report_error_with_text(const char *, int);
-extern char ccm_template_error(const char *);
-extern int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
-extern int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-extern int nonzero_object_size_candidate(SdsTypeHeader *);
-extern int type_alignment(SdsTypeHeader *);
-extern int header_is_function(SdsTypeHeader *);
-extern char *lib_strcpy(char *, const char *);
-extern int nominal_record_unflagged(void);
-extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *, char);
-extern void cxx_declare_nested_type(SdsTypeHeader *, int);
-extern int ccm_find_internal_symbol(char);
-extern short cxx_insert_symbol_at_scope(SdsSymbol *, short);
-extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
-extern SdsAction *add_local_decl(unsigned int);
-extern int ccm_new_internal_name_id(void);
-extern unsigned char *gensym(unsigned int);
-extern SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
-extern SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
-extern int set_derivation_at(int, int, int, int);
-extern SdsNameListBlock *split_symbol_list_at_snapshot(SdsNameListBlock **, SdsNameListBlock *, short);
-extern void prepend_symbol_list_blocks(SdsNameListBlock **, SdsNameListBlock *);
+
+unsigned int ccm_function_descriptor(SdsTypeHeader *);
+char ccm_raw_template_message(const char *);
+char report_error_with_text(const char *, int);
+char ccm_template_error(const char *);
+int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
+int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
+int nonzero_object_size_candidate(SdsTypeHeader *);
+int type_alignment(SdsTypeHeader *);
+int header_is_function(SdsTypeHeader *);
+char *lib_strcpy(char *, const char *);
+int nominal_record_unflagged(void);
+SdsSymbol *cxx_find_nested_tag(SdsSymbol *, char);
+void cxx_declare_nested_type(SdsTypeHeader *, int);
+int ccm_find_internal_symbol(char);
+short cxx_insert_symbol_at_scope(SdsSymbol *, short);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
+SdsAction *add_local_decl(unsigned int);
+int ccm_new_internal_name_id(void);
+unsigned char *gensym(unsigned int);
+SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
+SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
+int set_derivation_at(int, int, int, int);
+SdsNameListBlock *split_symbol_list_at_snapshot(SdsNameListBlock **, SdsNameListBlock *, short);
+void prepend_symbol_list_blocks(SdsNameListBlock **, SdsNameListBlock *);
 extern SdsClassLookupState cxx_active_lookup;
 extern SdsSymbol *cxx_current_class;
 extern SdsSymbol *internal_symbol_tail;

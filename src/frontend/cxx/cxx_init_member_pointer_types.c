@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern SdsDerivationEntry *cxx_default_function_derivation_table(void);
-extern SdsDerivationEntry *cxx_make_member_pointer_record(
+
+SdsDerivationEntry *cxx_default_function_derivation_table(void);
+SdsDerivationEntry *cxx_make_member_pointer_record(
     SdsTypeHeader *const *, const char *const *, int);
 extern SdsTypeHeader *sizeof_result_type;
 extern SdsTypeHeader cxx_member_function_pointer_address_type;
@@ -9,8 +10,8 @@ extern SdsTypeHeader cxx_member_function_pointer_virtual_base_type;
 extern SdsTypeHeader cxx_member_data_pointer_offset_type;
 extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 extern const char *cxx_member_pointer_field_names[];
-extern void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-extern unsigned int mark_parameters(SdsTypeHeader *);
+void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
+unsigned int mark_parameters(SdsTypeHeader *);
 unsigned int cxx_init_member_pointer_types(void)
 {
   SdsTypeHeader function_pointer = {1, 2, -4, cxx_default_function_derivation_table()};

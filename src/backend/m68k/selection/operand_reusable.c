@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int find_register_node(int, int);
-extern int expression_has_indirection(int);
+
+int find_register_node(int, int);
+int expression_has_indirection(int);
 int operand_reusable(int expression)
 {
   int left_operand;

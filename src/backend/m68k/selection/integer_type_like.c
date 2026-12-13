@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern SdsTypeHeader *integer_type_of_size(int object_size, int signed_requested);
+
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+SdsTypeHeader *integer_type_of_size(int object_size, int signed_requested);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested)
 {
   int object_size;

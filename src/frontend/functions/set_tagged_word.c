@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int set_tagged_word(int event_address, char location_kind, int location_value)
 {
   int result;

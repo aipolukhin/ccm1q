@@ -1,7 +1,8 @@
 /* Read one cell of the variant uses table. */
 #include "compiler_abi.h"
-extern int dump_object_in_scope(const SdsSourceScopeOwner *, unsigned int);
-extern int chkalias(int, int);
+
+int dump_object_in_scope(const SdsSourceScopeOwner *, unsigned int);
+int chkalias(int, int);
 unsigned char count_variant_uses(const SdsEventHandleRecord *event, const SdsSourceScopeOwner *owner)
 {
     if (!dump_object_in_scope(owner, event->scope_event_index))

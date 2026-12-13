@@ -1,9 +1,10 @@
 /* Unwraps all array derivations and tests the resulting element type for construction. */
 #include "compiler_abi.h"
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int cxx_is_constructed_aggregate(SdsTypeHeader *type);
+
+int ccm_derivation_kind(SdsTypeHeader *type_header);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int cxx_is_constructed_aggregate(SdsTypeHeader *type);
 int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header)
 {
   SdsTypeHeader source;

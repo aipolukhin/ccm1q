@@ -1,19 +1,20 @@
 #include "compiler_abi.h"
-extern int switch_prepare(int, unsigned int *, unsigned int *, unsigned int *);
-extern int ccm_new_internal_name_id();
-extern char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span);
-extern int select_section(int);
-extern int put_internal_label_line(unsigned int);
-extern unsigned char *gensym(unsigned int);
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+int switch_prepare(int, unsigned int *, unsigned int *, unsigned int *);
+int ccm_new_internal_name_id();
+char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span);
+int select_section(int);
+int put_internal_label_line(unsigned int);
+unsigned char *gensym(unsigned int);
+char *lib_strcpy(char *Destination, const char *Source);
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
-extern int emit_default_entry(const char *, const char *, unsigned int);
-extern int emit_case_entry(const char *, const char *, int, int);
-extern void emit_jump_to_label(int, unsigned int, char *Source);
+int emit_default_entry(const char *, const char *, unsigned int);
+int emit_case_entry(const char *, const char *, int, int);
+void emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char str_default[];
-extern int falls_into(unsigned int *, int);
+int falls_into(unsigned int *, int);
 void switch_direct(int case_table, int switch_action, unsigned int *range)
 {
   const char *label_text;

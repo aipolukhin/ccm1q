@@ -1,15 +1,16 @@
 #include "compiler_abi.h"
+
 extern char *program_path;
 extern size_t program_base_offset;
-extern int environment_value(char *VarName);
+int environment_value(char *VarName);
 extern char str_path_variable[];
-extern int find_executable(char *Source, int, char *, int);
+int find_executable(char *Source, int, char *, int);
 extern char found_program_path;
-extern int is_absolute_path(char *Str);
-extern int basename_offset(char *Str);
-extern char *lib_getcwd(char *DstBuf, int SizeInBytes);
-extern int stem_end_offset(char *);
-extern char *path_basename(char *Str);
+int is_absolute_path(char *Str);
+int basename_offset(char *Str);
+char *lib_getcwd(char *DstBuf, int SizeInBytes);
+int stem_end_offset(char *);
+char *path_basename(char *Str);
 char *set_program_path(char *program_name)
 {
   int search_paths;

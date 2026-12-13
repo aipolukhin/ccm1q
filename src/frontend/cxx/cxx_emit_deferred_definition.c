@@ -3,6 +3,7 @@
 #include "options_file.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
+
 extern char suppress_info;
 extern char saved_info_suppression;
 extern int cxx_active_thunk_kind;
@@ -18,16 +19,16 @@ extern SdsClassLookupState cxx_class_depth;
 extern short *scope_stack_top;
 extern SdsSymbol *cxx_current_class;
 extern SdsSymbol *cxx_function_record;
-extern char report_warning_with_text(char *format, int argument);
-extern int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
-extern int compound_statement(int parse_flags);
-extern int cxx_emit_virtual_cast_thunk(int parse_flags);
-extern char *lib_strchr(const char *text, int character);
-extern int cxx_reinsert_deferred_parameters(SdsSymbol *function_record);
-extern char *cxx_rebuild_qualified_scope(SdsClassLookupState *scope);
-extern SdsSymbol *cxx_find_deferred_member_definition(SdsSymbol *owner, SdsSymbol *function_record);
-extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
-extern char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)(int));
+char report_warning_with_text(char *format, int argument);
+int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
+int compound_statement(int parse_flags);
+int cxx_emit_virtual_cast_thunk(int parse_flags);
+char *lib_strchr(const char *text, int character);
+int cxx_reinsert_deferred_parameters(SdsSymbol *function_record);
+char *cxx_rebuild_qualified_scope(SdsClassLookupState *scope);
+SdsSymbol *cxx_find_deferred_member_definition(SdsSymbol *owner, SdsSymbol *function_record);
+unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)(int));
 char cxx_emit_deferred_definition(SdsSymbol *function_record)
 {
     if (compiler_options.warn_on_deferred_inline) {

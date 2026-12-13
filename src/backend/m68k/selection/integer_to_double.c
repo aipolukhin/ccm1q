@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "float_record.h"
-extern int ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record);
+
+int ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record);
 int integer_to_double(unsigned int *destination, int integer, int signed_value)
 {
   /* sets the four flag bits read by ccm1q_encode_pair. */

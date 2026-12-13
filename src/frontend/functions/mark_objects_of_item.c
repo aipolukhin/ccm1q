@@ -3,8 +3,8 @@
 #include "subexpression_analysis.h"
 #include "ir_action_codes.h"
 
-extern int mark_objects_aliasing(int alias_class);
-extern int mark_objects_using(const void *source_owner);
+int mark_objects_aliasing(int alias_class);
+int mark_objects_using(const void *source_owner);
 
 int *mark_objects_of_item(const SdsSourceStatement *item)
 {

@@ -4,18 +4,19 @@
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern int next_token(void);
-extern char *copy_token_name(void);
-extern int cxx_copy_lookup_state(void *, const void *);
-extern SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
-extern char cxx_report_ambiguous_lookup(int, int, int);
-extern char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *,
+
+int next_token(void);
+char *copy_token_name(void);
+int cxx_copy_lookup_state(void *, const void *);
+SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
+char cxx_report_ambiguous_lookup(int, int, int);
+char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *,
                                           SdsTypeHeader *, int, SdsTypeHeader *, int);
-extern void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-extern int types_assignable(unsigned int *, unsigned int *, int);
-extern int expect_token(int);
-extern int unget_token(void);
-extern char ccm_raw_template_message(char *);
+void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
+int types_assignable(unsigned int *, unsigned int *, int);
+int expect_token(int);
+int unget_token(void);
+char ccm_raw_template_message(char *);
 extern SdsClassLookupState cxx_active_lookup;
 extern int cxx_simple_cast_token_count;
 extern const unsigned char cxx_simple_cast_tokens[];

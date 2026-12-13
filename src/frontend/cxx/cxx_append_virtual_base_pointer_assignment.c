@@ -1,17 +1,18 @@
 /* Builds and appends the virtual base pointer assignment at the computed subobject offset. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern unsigned int cxx_copy_stable_object_expression(int);
-extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern SdsExpression *make_indirection(SdsExpression *);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *cxx_find_virtual_base_member(SdsSymbol *descriptor, SdsSymbol *base_type);
-extern char ccm_template_error(char *message) __attribute__((noreturn));
+
+int copy_words8(unsigned int *, unsigned int *);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+unsigned int cxx_copy_stable_object_expression(int);
+ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *make_indirection(SdsExpression *);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsSymbol *cxx_find_virtual_base_member(SdsSymbol *descriptor, SdsSymbol *base_type);
+char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_vbp_set[];
-extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-extern void append_expression_sequence(SdsExpression **, SdsExpression *);
+SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+void append_expression_sequence(SdsExpression **, SdsExpression *);
 void cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chain, int object_expression, SdsSymbol *descriptor, unsigned int *virtual_base_type_header, unsigned int byte_offset)
 {
   SdsExpression *base_offset_object;

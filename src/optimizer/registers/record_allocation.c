@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_allocating[];
-extern int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_reg[];
 extern char *register_names;
 extern char str_offset[];
-extern int append_allocation(int);
+int append_allocation(int);
 int record_allocation(int binding, char binding_class, int binding_value)
 {
   int result;

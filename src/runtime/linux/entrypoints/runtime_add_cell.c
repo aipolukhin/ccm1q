@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern void *runtime_malloc(size_t Size);
+
+void *runtime_malloc(size_t Size);
 extern int runtime_list_tail_address;
 extern void *runtime_list_head;
 int runtime_add_cell(int value)

@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern void reuse_entries_clear(int);
-extern int select_section(int);
-extern int put_internal_label_line(unsigned int);
-extern int new_valued_label_symbol(int, int);
+
+void reuse_entries_clear(int);
+int select_section(int);
+int put_internal_label_line(unsigned int);
+int new_valued_label_symbol(int, int);
 int emit_label_symbol(unsigned int label, int symbol_class)
 {
   reuse_entries_clear(0);

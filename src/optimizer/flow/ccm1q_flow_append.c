@@ -1,5 +1,6 @@
 /* Append a block to the source-flow list and assign its ordinal. */
 #include "ccm1q_types.h"
+
 typedef struct ccm1q_flow_link_prefix {
     ccm1q_u8 flow_record_prefix[64];
     struct ccm1q_flow_link_prefix *previous;

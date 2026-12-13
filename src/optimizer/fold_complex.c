@@ -1,20 +1,21 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern SdsExpression *backend_copy_expression_node(const void *);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int ccm_same_expression(int, int);
-extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
-extern int push_diagnostic_position(int);
-extern int item_tree(int);
-extern int eval_en(int);
-extern int pop_diagnostic_position();
-extern int lib_printf(const char *const Format, ...);
+
+SdsExpression *backend_copy_expression_node(const void *);
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+int ccm_same_expression(int, int);
+void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+int push_diagnostic_position(int);
+int item_tree(int);
+int eval_en(int);
+int pop_diagnostic_position();
+int lib_printf(const char *const Format, ...);
 extern char str_fold_complex_constant_en[];
-extern int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char fold_complex_input_trace_end[];
-extern int *mark_label_flag2(int, int);
+int *mark_label_flag2(int, int);
 extern char str_fold_complex_en[];
 extern char str_into_folden[];
 extern char fold_complex_result_trace_end[];

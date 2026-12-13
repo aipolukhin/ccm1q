@@ -1,5 +1,6 @@
 /* Copy a type header while advancing one step toward the base type. */
 #include "compiler_abi.h"
+
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination)
 {
   destination->kind_qualifiers = source->kind_qualifiers;

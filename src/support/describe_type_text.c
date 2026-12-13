@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+
 extern char str_union[];
 extern char str_class_struct[];
 extern char str_struct[];

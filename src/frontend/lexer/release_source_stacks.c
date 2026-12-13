@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
+
 extern int include_stack;
-extern void lib_free(void *Block);
+void lib_free(void *Block);
 extern int listing_stack;
-extern int close_stream_slot(FILE **);
+int close_stream_slot(FILE **);
 extern FILE *source_listing_stream;
 extern char source_listing_open;
-extern void clear_source_name_hook();
+void clear_source_name_hook();
 void release_source_stacks(int reserved)
 {
   void *listing_cell;

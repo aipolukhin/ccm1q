@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
+
 SdsSymbol *next_base_class_record(SdsSymbol *record)
 {
   struct SdsSymbol *next_record;

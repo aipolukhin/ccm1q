@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int make_indirection(unsigned char *);
+
+int make_indirection(unsigned char *);
 int apply_pending_indirection(unsigned char *node, unsigned char *pending)
 {
   if ( !*pending )

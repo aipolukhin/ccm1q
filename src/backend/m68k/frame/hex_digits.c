@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+
 extern unsigned char hex_digits_end[3];
-extern unsigned int hex_digit(unsigned int);
+unsigned int hex_digit(unsigned int);
 extern char hex_overflow;
 char *hex_digits(unsigned int number, int digits)
 {

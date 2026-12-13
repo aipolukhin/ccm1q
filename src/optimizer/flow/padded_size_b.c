@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+
 unsigned int padded_size_b(int logical_count)
 {
   int padding_percent;

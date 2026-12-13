@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern SdsSpillBookkeeping *spill_closed_records;
 extern SdsSpillBookkeeping *spill_open_records;
-extern SdsSpillBookkeeping *spill_list_unlink(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
+SdsSpillBookkeeping *spill_list_unlink(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
 int absorb_open_spills(int current_offset, int offset_limit)
 {
   SdsSpillBookkeeping *closed_spill;

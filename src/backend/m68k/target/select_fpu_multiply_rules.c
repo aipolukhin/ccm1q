@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char *mul_assign_rules_4;
 extern char fmul_x_mul_assign_rule;
 extern char *mul_assign_rules_5;

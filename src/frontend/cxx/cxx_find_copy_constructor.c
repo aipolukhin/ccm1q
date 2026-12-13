@@ -1,9 +1,10 @@
 /* Searches constructor overloads for the class copy construction signature. */
 #include "compiler_abi.h"
-extern SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
-extern int cxx_matches_copy_signature(SdsSymbol *member, SdsSymbol *descriptor, int requested_formal_count);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
+
+SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
+SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
+int cxx_matches_copy_signature(SdsSymbol *member, SdsSymbol *descriptor, int requested_formal_count);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor)
 {
   SdsSymbol *member;

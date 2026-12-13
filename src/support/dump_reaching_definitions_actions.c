@@ -1,7 +1,8 @@
 /* Print reaching definitions for each 32-bit group of the block and action sets. */
 #include "compiler_abi.h"
-extern int lib_printf(const char *, ...);
-extern unsigned int bitmap_group_word(const SdsBitmapChunk *, unsigned int);
+
+int lib_printf(const char *, ...);
+unsigned int bitmap_group_word(const SdsBitmapChunk *, unsigned int);
 extern unsigned int definition_set_bits;
 unsigned int dump_reaching_definitions_actions(const SdsSourceFlowBlock *first_block)
 {

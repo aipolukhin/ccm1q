@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int sign_bit_masks[34];
 int fits_signed(int number, int width)
 {

@@ -1,12 +1,13 @@
 /* Looks up an identifier outside the innermost class and adds a resolved symbol if its name is absent from the pending list. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern int cxx_copy_lookup_state(void *, const void *);
+
+int cxx_copy_lookup_state(void *, const void *);
 extern SdsClassLookupState cxx_class_depth;
-extern SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
-extern int ccm_find_internal_symbol(char);
-extern SdsSymbol *find_identifier_in_record_list(const void *);
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
+SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
+int ccm_find_internal_symbol(char);
+SdsSymbol *find_identifier_in_record_list(const void *);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
 void *cxx_record_pending_name(SdsNameListBlock **pending)
 {
   SdsClassLookupState search;

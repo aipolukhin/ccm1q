@@ -2,14 +2,15 @@
  * true without walking the parameters. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int lib_strcmp(const char *Str1, const char *Str2);
+
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+int lib_strcmp(const char *Str1, const char *Str2);
 extern char ccm1q_ref_text_this_12[];
 extern char ccm1q_ref_text_this_13[];
-extern int copy_words8(unsigned int *, unsigned int *);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
-extern int types_assignable(unsigned int *, unsigned int *, int);
+int copy_words8(unsigned int *, unsigned int *);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int ccm_derivation_kind(SdsTypeHeader *type_header);
+int types_assignable(unsigned int *, unsigned int *, int);
 extern char ccm1q_ref_text_this_14[];
 int parameters_assignable(SdsSymbol *target_cursor, SdsSymbol *source_cursor, int mode)
 {

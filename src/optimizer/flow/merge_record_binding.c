@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
-extern int bv_is_and_null(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-extern int bv_test(unsigned int *, unsigned int);
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+
+int bv_is_and_null(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
+int bv_test(unsigned int *, unsigned int);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
-extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern SdsSourceBinding *new_binding_at(SdsSourceScopeOwner *owner, unsigned int raw_context, int list_selector);
+void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+SdsSourceBinding *new_binding_at(SdsSourceScopeOwner *owner, unsigned int raw_context, int list_selector);
 extern unsigned int statement_count;
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 SdsSourceBinding *merge_record_binding(SdsSourceScopeOwner *owner, unsigned int statement_index, const SdsBitmapChunk *incoming_owner_mask);
 
 SdsSourceBinding *merge_record_binding(

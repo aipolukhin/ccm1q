@@ -1,7 +1,7 @@
 /* Count the encoded type and the optional encoded name record. */
 #include "compiler_abi.h"
 
-extern int encoded_word_count(const SdsObjectRecordHeader *header, const unsigned int *words);
+int encoded_word_count(const SdsObjectRecordHeader *header, const unsigned int *words);
 int encoded_record_words(const SdsObjectRecordHeader *header,
                                 const unsigned int *words);
 

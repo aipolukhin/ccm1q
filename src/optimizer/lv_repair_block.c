@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_lv_repair_block_seq[];
-extern void bv_clear(SdsBitmapChunk *destination);
-extern int ccm_template_error(char *Source);
+void bv_clear(SdsBitmapChunk *destination);
+int ccm_template_error(char *Source);
 extern char str_lv_repair_block[];
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int membership_set_bits;
-extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern int free_bitmap(SdsBitmapChunk *bitmap);
+void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+int free_bitmap(SdsBitmapChunk *bitmap);
 int lv_repair_block(int block_address)
 {
   int result;

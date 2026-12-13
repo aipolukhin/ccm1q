@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern unsigned int shift_count_type_class;
 extern unsigned int char_type_class;
-extern int chkalias(int, int);
+int chkalias(int, int);
 int alias_class_merge(int first_class, int second_class)
 {
   if ( !first_class )

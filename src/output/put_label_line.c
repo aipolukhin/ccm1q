@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern int put_label(char *Buffer);
-extern int lib_flsbuf(int Ch, FILE *File);
+
+int put_label(char *Buffer);
+int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
-extern int check_output_stream(int);
+int check_output_stream(int);
 int put_label_line(char *name)
 {
   put_label(name);

@@ -1,12 +1,13 @@
 /* Note an interruption, unwind console modes, then call the
  * previous break hook. The installed poll callback discards EAX. */
 #include "compiler_abi.h"
+
 typedef void (*ConsoleBreakHook)(int);
 extern ConsoleBreakHook previous_console_hook;
 extern char console_hook_active;
 extern char console_interrupted;
-extern void pop_console_input_state(void);
-extern _Noreturn void lib_exit(int);
+void pop_console_input_state(void);
+_Noreturn void lib_exit(int);
 void handle_console_break(int signal_number)
 {
     int was_active = console_hook_active;

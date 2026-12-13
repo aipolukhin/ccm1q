@@ -1,23 +1,24 @@
 #include "compiler_abi.h"
 #include "switch_strategy.h"
 #include "compiler_operators.h"
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+char *lib_strcpy(char *Destination, const char *Source);
 extern char str_default[];
-extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
+int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_case_0x[];
-extern int emit_jump_to_label(int, unsigned int, char *Source);
+int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
-extern SdsExpression *backend_copy_expression_node(const void *);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
-extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+SdsExpression *backend_copy_expression_node(const void *);
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 extern unsigned int int_type_header[2];
-extern int emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern int backend_lower_condition_selector(int condition_code, signed char type_class, int *auxiliary_output);
-extern int ccm_new_internal_name_id();
+int emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
+int backend_type_class(SdsTypeHeader *type_header);
+int backend_lower_condition_selector(int condition_code, signed char type_class, int *auxiliary_output);
+int ccm_new_internal_name_id();
 extern char str_0x_0x[];
-extern int put_internal_label_line(unsigned int);
+int put_internal_label_line(unsigned int);
 extern char str_cases_0x_to_0x[];
 
 int emit_binary_tree(

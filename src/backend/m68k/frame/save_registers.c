@@ -1,20 +1,21 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+char *lib_strcpy(char *Destination, const char *Source);
 extern char str_fmovem_x[];
-extern char *lib_strrchr(const char *Str, int Ch);
-extern char *lib_strchr(const char *Str, int Val);
-extern int format_register_list(char *Destination, int, int, int);
-extern char *lib_strcat(char *Destination, const char *Source);
+char *lib_strrchr(const char *Str, int Ch);
+char *lib_strchr(const char *Str, int Val);
+int format_register_list(char *Destination, int, int, int);
+char *lib_strcat(char *Destination, const char *Source);
 extern char str_a7[];
-extern int lib_fputs(const char *Buffer, FILE *Stream);
+int lib_fputs(const char *Buffer, FILE *Stream);
 extern FILE *asm_output;
 extern char str_movem_l[];
 extern char str_a7_3[];
 extern char str_fmovem_x_3[];
 extern char str_a7_5[];
-extern int select_section(int);
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+int select_section(int);
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_empty_4[];
 extern char *export_directive;
 extern char ccm1q_ref_text_r_1[];
@@ -22,7 +23,7 @@ extern int current_function_symbol;
 extern char str_4[];
 extern char *ds_b_directive;
 extern char str_move_w_d0[];
-extern int check_output_stream(int);
+int check_output_stream(int);
 int save_registers(int mask)
 {
   char *list_end;

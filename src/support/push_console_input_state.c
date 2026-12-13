@@ -1,9 +1,10 @@
 /* Save input behavior and optionally install the console break
  * hook. Both callers discard the return register. */
 #include "compiler_abi.h"
+
 typedef void (*ConsoleBreakHook)(int);
-extern ConsoleBreakHook install_poll_hook(ConsoleBreakHook);
-extern void handle_console_break(int);
+ConsoleBreakHook install_poll_hook(ConsoleBreakHook);
+void handle_console_break(int);
 extern ConsoleBreakHook previous_console_hook;
 extern int console_state_depth;
 extern char console_read_can_fail;

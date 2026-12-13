@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern unsigned int item_tree(int);
-extern int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
-extern int header_is_pointer(SdsTypeHeader *type_header);
-extern int is_foldable_leaf(int);
+
+unsigned int item_tree(int);
+int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
+int header_is_pointer(SdsTypeHeader *type_header);
+int is_foldable_leaf(int);
 int foldable_constant_definition(int definition_item, int definition_reference)
 {
   int assignment_node;

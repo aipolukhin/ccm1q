@@ -2,8 +2,9 @@
  * available class register. */
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int class_register_free(unsigned char *);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+
+int class_register_free(unsigned char *);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 extern char has_inline_asm;
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
 

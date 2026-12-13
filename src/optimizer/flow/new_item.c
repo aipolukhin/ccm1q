@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int allocate_item(unsigned int **);
+
+unsigned int allocate_item(unsigned int **);
 extern int diagnostic_position;
 unsigned int *new_item(int owner_block, int owner_action)
 {

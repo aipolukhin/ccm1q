@@ -2,24 +2,25 @@
 #include "compiler_abi.h"
 #include "ir_data_actions.h"
 #include "nominal_record_fields.h"
+
 extern SdsTypeHeader *sizeof_result_type;
 extern SdsTypeHeader cxx_member_function_pointer_adjusted_type;
 extern SdsTypeHeader cxx_member_function_pointer_virtual_base_type;
 extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
-extern SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_header);
-extern SdsExpression *backend_copy_expression_node(const void *source);
-extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
-extern int ccm_new_internal_name_id(void);
-extern int new_valued_label_symbol(int label_value, int symbol_class);
-extern unsigned char *gensym(unsigned int label);
-extern int type_alignment(SdsTypeHeader *type_header);
-extern SdsExpression *make_symbol_value(SdsDerivationEntry *entry, SdsTypeHeader *type_header, int flags);
-extern void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+int header_is_function(SdsTypeHeader *type_header);
+int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
+SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_header);
+SdsExpression *backend_copy_expression_node(const void *source);
+unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+int ccm_new_internal_name_id(void);
+int new_valued_label_symbol(int label_value, int symbol_class);
+unsigned char *gensym(unsigned int label);
+int type_alignment(SdsTypeHeader *type_header);
+SdsExpression *make_symbol_value(SdsDerivationEntry *entry, SdsTypeHeader *type_header, int flags);
+void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset);
 SdsExpression *cxx_member_pointer_argument(SdsExpression *expression, SdsTypeHeader *argument_type)
 {
     SdsSymbol *owner = (SdsSymbol *)struct_descriptor(argument_type);

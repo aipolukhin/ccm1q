@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int action_event_index(int);
+
+unsigned int action_event_index(int);
 int assign_indexed_action_indexes(void *first_block)
 {
   int result;

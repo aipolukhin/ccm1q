@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int *free_objdef(int owner, int record_index);
+
+int *free_objdef(int owner, int record_index);
 extern SdsSourceRewriteUse *rewrite_use_free_list;
 SdsSourceRewriteUse *free_rewrite_use(SdsSourceRewriteUse *use)
 {

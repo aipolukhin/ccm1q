@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int enum_kind_code(SdsTypeHeader *type_header);
-extern unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
+
+int ccm_header_is_integer(SdsTypeHeader *type_header);
+int enum_kind_code(SdsTypeHeader *type_header);
+unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 int integer_kind_code(SdsTypeHeader *type_header)
 {
   int result;

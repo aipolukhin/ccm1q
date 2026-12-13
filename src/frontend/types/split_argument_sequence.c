@@ -1,21 +1,22 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsAction *add_svstk_push(int, int);
-extern void reset_expression_rewrite_state(int);
-extern int bbl_split(int, int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *make_logical_not(SdsExpression *);
-extern int bbl_ebcc(int, ccm1q_expression_view *, unsigned int *);
-extern int bbl_beg(int);
-extern SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
-extern int bbl_aexp(int, SdsExpression *);
-extern int ccm1q_record_existing(int);
-extern void set_jump_target(int, int);
-extern int split_calls_in_tree(int *, int, int);
-extern SdsAction *bb_iexp_an(int, int, int);
-extern SdsAction *add_svstk_pop(int, int);
-extern int header_is_void(unsigned char *);
-extern int has_side_effects(int);
+
+SdsAction *add_svstk_push(int, int);
+void reset_expression_rewrite_state(int);
+int bbl_split(int, int);
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *make_logical_not(SdsExpression *);
+int bbl_ebcc(int, ccm1q_expression_view *, unsigned int *);
+int bbl_beg(int);
+SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
+int bbl_aexp(int, SdsExpression *);
+int ccm1q_record_existing(int);
+void set_jump_target(int, int);
+int split_calls_in_tree(int *, int, int);
+SdsAction *bb_iexp_an(int, int, int);
+SdsAction *add_svstk_pop(int, int);
+int header_is_void(unsigned char *);
+int has_side_effects(int);
 int split_argument_sequence(int block, int split_item, int argument, int in_sequence)
 {
   SdsExpression *negated_test;

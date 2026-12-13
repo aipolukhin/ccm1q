@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int extend_in_place_rules_14;
 extern char fpu_extend_in_place_double_rule;
 extern int extend_in_place_rules_15;

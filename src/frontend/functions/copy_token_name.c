@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
-extern char *lib_strncpy(char *Destination, const char *Source, size_t Count);
+
+char *lib_strncpy(char *Destination, const char *Source, size_t Count);
 extern char identifier_text;
 extern int replayed_token_list;
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern int scanned_token;
-extern size_t lib_strlen(const char *Str);
-extern char *lib_strncat(char *Destination, const char *Source, size_t Count);
-extern char *lib_strcat(char *Destination, const char *Source);
+size_t lib_strlen(const char *Str);
+char *lib_strncat(char *Destination, const char *Source, size_t Count);
+char *lib_strcat(char *Destination, const char *Source);
 char *copy_token_name()
 {
   char *result;

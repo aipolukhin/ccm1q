@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+
 extern SdsDerivationEntry *cxx_default_function_derivations;
-extern unsigned int *implicit_function_derivations(void);
+unsigned int *implicit_function_derivations(void);
 SdsDerivationEntry *cxx_default_function_derivation_table(void)
 {
   if (!cxx_default_function_derivations)

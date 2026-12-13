@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 void set_expression_use(SdsExpression *expression_or_null, void *source_use)
 {
   if ( expression_or_null )

@@ -2,9 +2,9 @@
 #include "compiler_abi.h"
 #include "float_record.h"
 
-extern int ccm_decode_fp(int record, int words);
-extern unsigned int round_to_float(unsigned int *destination, SdsFloatRecord *record);
-extern unsigned int ccm1q_convert_scalar_to_pair(void *destination, const void *source);
+int ccm_decode_fp(int record, int words);
+unsigned int round_to_float(unsigned int *destination, SdsFloatRecord *record);
+unsigned int ccm1q_convert_scalar_to_pair(void *destination, const void *source);
 unsigned int ccm_narrow_float_encoding(unsigned int *destination, const unsigned int *words)
 {
   SdsFloatRecord unpacked = {0};

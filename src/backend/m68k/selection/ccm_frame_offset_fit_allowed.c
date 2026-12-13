@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char frame_pointer_mode;
 int ccm_frame_offset_fit_allowed(int operand_mode)
 {

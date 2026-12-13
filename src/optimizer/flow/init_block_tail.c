@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
-extern int save_action_context(int, unsigned int *);
-extern int restore_action_context(int, unsigned int *);
-extern SdsAction **alloc_action(SdsAction **output);
-extern unsigned int *new_item(int, int);
+
+int save_action_context(int, unsigned int *);
+int restore_action_context(int, unsigned int *);
+SdsAction **alloc_action(SdsAction **output);
+unsigned int *new_item(int, int);
 SdsAction *init_block_tail(int block)
 {
   unsigned int *tail_item;

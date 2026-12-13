@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int types_assignable(unsigned int *, unsigned int *, int);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern int ccm_template_error(char *Source);
+
+int copy_words8(unsigned int *, unsigned int *);
+int ccm_header_is_integer(SdsTypeHeader *type_header);
+int types_assignable(unsigned int *, unsigned int *, int);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+int ccm_template_error(char *Source);
 extern char str_uncastenum[];
-extern SdsExpression *copy_expression_tree(unsigned int *);
+SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *convert_argument_to_formal(unsigned int *formal, int argument_value)
 {
   SdsExpression *retyped;

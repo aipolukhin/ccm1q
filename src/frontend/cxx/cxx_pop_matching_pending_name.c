@@ -1,7 +1,8 @@
 /* Removes the final pending member name when it has the same spelling as the current identifier. Its only caller overwrites EAX. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern int lib_strcmp(const char *first, const char *second);
+
+int lib_strcmp(const char *first, const char *second);
 extern char identifier_text[256];
 void cxx_pop_matching_pending_name(SdsNameListBlock *pending_names)
 {

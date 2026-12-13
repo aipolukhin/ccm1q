@@ -1,10 +1,11 @@
 /* Describe one lifetime binding, its allocation, and its object expression. */
 #include "compiler_abi.h"
-extern int lib_printf(const char *, ...);
-extern int lib_sprintf(char *, const char *, ...);
-extern int print_hex_word(FILE *, int);
-extern int dump_expression_node(int);
-extern const char *print_lifetime_flag(const char *, const char *);
+
+int lib_printf(const char *, ...);
+int lib_sprintf(char *, const char *, ...);
+int print_hex_word(FILE *, int);
+int dump_expression_node(int);
+const char *print_lifetime_flag(const char *, const char *);
 extern FILE debug_output_file;
 extern const char *register_names[];
 int dump_lifetime_binding(const SdsSourceBinding *);

@@ -1,21 +1,22 @@
 #include "compiler_abi.h"
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *descriptor);
+
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
+int copy_words8(unsigned int *, unsigned int *);
+SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *descriptor);
 extern char identifier_text;
-extern int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-extern SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-extern int cxx_standard_conversion_rank(SdsTypeHeader *, SdsTypeHeader *, SdsExpression *);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int derivation_has_kind8(SdsTypeHeader *type_header);
-extern int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
-extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
-extern SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
-extern SdsExpression *make_variable_node(int);
-extern SdsExpression *cxx_build_constructor_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int, int);
-extern SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);
+int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
+SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
+int cxx_standard_conversion_rank(SdsTypeHeader *, SdsTypeHeader *, SdsExpression *);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int derivation_has_kind8(SdsTypeHeader *type_header);
+int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
+int is_struct_or_union_type(const SdsTypeHeader *source_type);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
+SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
+SdsExpression *make_variable_node(int);
+SdsExpression *cxx_build_constructor_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int, int);
+SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot, int build_copy, unsigned int *ambiguous_out)
 {
   SdsTypeDescriptor *class_descriptor_seen;

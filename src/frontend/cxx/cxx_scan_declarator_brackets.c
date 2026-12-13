@@ -1,8 +1,9 @@
 /* Distinguishes an empty bracket pair, an accepted bracketed form and a delimiter or expression that invalidates the declarator lookahead. */
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern int next_token();
-extern int cxx_read_type_start(int *token_in_out);
+
+int next_token();
+int cxx_read_type_start(int *token_in_out);
 int cxx_scan_declarator_brackets(void)
 {
   int token_in_out;

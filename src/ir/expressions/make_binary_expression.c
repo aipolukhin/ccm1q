@@ -3,16 +3,16 @@
 #include "ccm1q_types.h"
 #include "compiler_operators.h"
 /* A node begins with its type header. */
-extern ccm1q_expression_view *make_comma_expression(ccm1q_i32, ccm1q_expression_view *, ccm1q_expression_view *);
-extern ccm1q_expression_view *make_bitwise_expression(ccm1q_i32, ccm1q_type_header_view *, ccm1q_type_header_view *);
-extern ccm1q_expression_view *make_shift_expression(ccm1q_i32, ccm1q_type_header_view *, ccm1q_type_header_view *);
-extern ccm1q_expression_view *make_addition_expression(ccm1q_expression_view *, ccm1q_expression_view *);
-extern ccm1q_expression_view *make_multiplication_expression(ccm1q_expression_view *, ccm1q_expression_view *);
-extern ccm1q_expression_view *make_comparison_expression(ccm1q_i32, ccm1q_expression_view *, ccm1q_expression_view *);
-extern ccm1q_expression_view *make_division_expression(ccm1q_expression_view *, ccm1q_expression_view *, ccm1q_i32);
-extern ccm1q_expression_view *make_remainder_expression(ccm1q_type_header_view *, ccm1q_type_header_view *);
-extern ccm1q_expression_view *make_subtraction_expression(ccm1q_expression_view *, ccm1q_expression_view *);
-extern ccm1q_expression_view *ccm1q_constructor_diagnostic(char *);
+ccm1q_expression_view *make_comma_expression(ccm1q_i32, ccm1q_expression_view *, ccm1q_expression_view *);
+ccm1q_expression_view *make_bitwise_expression(ccm1q_i32, ccm1q_type_header_view *, ccm1q_type_header_view *);
+ccm1q_expression_view *make_shift_expression(ccm1q_i32, ccm1q_type_header_view *, ccm1q_type_header_view *);
+ccm1q_expression_view *make_addition_expression(ccm1q_expression_view *, ccm1q_expression_view *);
+ccm1q_expression_view *make_multiplication_expression(ccm1q_expression_view *, ccm1q_expression_view *);
+ccm1q_expression_view *make_comparison_expression(ccm1q_i32, ccm1q_expression_view *, ccm1q_expression_view *);
+ccm1q_expression_view *make_division_expression(ccm1q_expression_view *, ccm1q_expression_view *, ccm1q_i32);
+ccm1q_expression_view *make_remainder_expression(ccm1q_type_header_view *, ccm1q_type_header_view *);
+ccm1q_expression_view *make_subtraction_expression(ccm1q_expression_view *, ccm1q_expression_view *);
+ccm1q_expression_view *ccm1q_constructor_diagnostic(char *);
 extern char s_bother[];
 ccm1q_expression_view *make_binary_expression(ccm1q_i32, ccm1q_expression_view *, ccm1q_expression_view *);
 ccm1q_expression_view *make_binary_expression(ccm1q_i32 opcode, ccm1q_expression_view *first, ccm1q_expression_view *second)

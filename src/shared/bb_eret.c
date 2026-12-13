@@ -1,21 +1,22 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *copy_expression_tree(unsigned int *);
-extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-extern SdsAction *add_statement_expression(int);
+
+SdsExpression *make_temporary(SdsTypeHeader *type_header);
+SdsExpression *copy_expression_tree(unsigned int *);
+SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+SdsAction *add_statement_expression(int);
 extern int current_block;
-extern int return_third(int, int, int);
-extern SdsAction *append_expression(int, int);
-extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern int eval_en(ccm1q_expression_view *destination);
-extern int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
-extern int hoist_comma_effects(int *, int, int);
-extern int ccm_template_error(char *Source);
+int return_third(int, int, int);
+SdsAction *append_expression(int, int);
+SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+int eval_en(ccm1q_expression_view *destination);
+int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
+int hoist_comma_effects(int *, int, int);
+int ccm_template_error(char *Source);
 extern char str_bb_eret_unexpected_side[];
-extern int bb_ebcc(ccm1q_expression_view *);
-extern int bb_beg();
-extern void set_jump_target(int, int);
+int bb_ebcc(ccm1q_expression_view *);
+int bb_beg();
+void set_jump_target(int, int);
 int bb_eret(SdsExpression *return_value)
 {
   SdsExpression *temporary_copy;

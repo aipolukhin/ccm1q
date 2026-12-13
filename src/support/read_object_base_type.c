@@ -1,7 +1,7 @@
 /* Aggregate base kinds 9 through 12 carry a reference word. */
 #include "compiler_abi.h"
 
-extern int encoded_word_count(const SdsObjectRecordHeader *header, const unsigned int *words);
+int encoded_word_count(const SdsObjectRecordHeader *header, const unsigned int *words);
 int read_object_base_type(const SdsObjectRecordHeader *header, const unsigned int *words, unsigned int *base_word);
 
 int read_object_base_type(const SdsObjectRecordHeader *header,

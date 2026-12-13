@@ -1,15 +1,16 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern unsigned int number_blocks(unsigned int *);
+
+unsigned int number_blocks(unsigned int *);
 extern int unreachable_last_line;
 extern int unreachable_first_line;
-extern unsigned int opt_fold(unsigned int *, int, int);
-extern int bb_aire(int, int);
-extern unsigned int no_code_after(int *);
-extern int block_ends_in_jump(int);
-extern int warn_unreachable_code(void);
-extern unsigned int opt_tail(unsigned int *);
-extern unsigned int *rebuild_items(unsigned int *);
+unsigned int opt_fold(unsigned int *, int, int);
+int bb_aire(int, int);
+unsigned int no_code_after(int *);
+int block_ends_in_jump(int);
+int warn_unreachable_code(void);
+unsigned int opt_tail(unsigned int *);
+unsigned int *rebuild_items(unsigned int *);
 int fold_branches(unsigned int *first_block, int fold_mode, int tail_pass)
 {
   int *next_action;

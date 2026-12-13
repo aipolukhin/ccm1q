@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern unsigned int *allocate_mode_stack_cell(unsigned int *);
+
+unsigned int *allocate_mode_stack_cell(unsigned int *);
 extern int mode_stack_top;
 int init_mode_stack()
 {

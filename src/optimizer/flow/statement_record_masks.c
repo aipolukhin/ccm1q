@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
-extern void bv_clear(SdsBitmapChunk *destination);
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+
+void bv_clear(SdsBitmapChunk *destination);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 unsigned int statement_record_masks(SdsSourceStatement *statement, SdsBitmapChunk *accumulated_mask, SdsBitmapChunk *block_mask);
 
 unsigned int statement_record_masks(

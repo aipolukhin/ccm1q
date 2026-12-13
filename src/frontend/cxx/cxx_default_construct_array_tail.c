@@ -2,6 +2,7 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
+
 extern SdsSymbol *initializer_symbol;
 extern SdsNameListBlock *initializer_pending_count;
 extern SdsNameListBlock *cxx_static_constructor_list;
@@ -9,29 +10,29 @@ extern unsigned int initializer_space_kind;
 extern unsigned int initializer_offset;
 extern int initializer_not_file_scope;
 extern int initializer_has_code;
-extern int base_type_is_array(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type);
-extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern SdsExpression *make_variable_node(int symbol_entry);
-extern int make_address_of(unsigned char *expression);
-extern void redirect_static_initializer_actions(int action_kind);
-extern SdsAction *add_data_pad(unsigned int space, unsigned int size);
-extern int make_symbol_value(int symbol, int reference_type, int reference_offset);
-extern SdsExpression *make_address_of_function(int value);
-extern SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-extern char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-extern unsigned int *allocate_derivation_table(unsigned int *table_slot, int slots);
-extern int set_derivation(int header, int entry, int kind, int payload);
-extern int set_derivation_at(int header, int entry, int kind, int payload);
-extern int cxx_default_construct_array(int destination_object, SdsTypeHeader *array_type, int construction_mode);
-extern void add_or_note_expression(int statement_tree);
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+int base_type_is_array(SdsTypeHeader *type_header);
+SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type);
+unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+SdsExpression *make_variable_node(int symbol_entry);
+int make_address_of(unsigned char *expression);
+void redirect_static_initializer_actions(int action_kind);
+SdsAction *add_data_pad(unsigned int space, unsigned int size);
+int make_symbol_value(int symbol, int reference_type, int reference_offset);
+SdsExpression *make_address_of_function(int value);
+SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
+char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
+unsigned int *allocate_derivation_table(unsigned int *table_slot, int slots);
+int set_derivation(int header, int entry, int kind, int payload);
+int set_derivation_at(int header, int entry, int kind, int payload);
+int cxx_default_construct_array(int destination_object, SdsTypeHeader *array_type, int construction_mode);
+void add_or_note_expression(int statement_tree);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int remaining_bytes)
 {
     unsigned int offset = initializer_offset;

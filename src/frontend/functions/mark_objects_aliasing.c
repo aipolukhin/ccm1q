@@ -3,9 +3,8 @@
 #include "subexpression_analysis.h"
 
 extern SdsSubexpression *subexpression_head;
-extern int mark_objects_aliasing(int alias_class);
 
-extern int chkalias(int first, int second);
+int chkalias(int first, int second);
 
 int mark_objects_aliasing(int alias_class)
 {

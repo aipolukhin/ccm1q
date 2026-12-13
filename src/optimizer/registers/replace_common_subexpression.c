@@ -5,19 +5,18 @@
 #include "compiler_operators.h"
 
 extern SdsSubexpression *subexpression_tail;
-extern int replace_common_subexpression(void);
 
-extern int lib_printf(const char *const format, ...);
+int lib_printf(const char *const format, ...);
 extern char str_replacing_common_subexpression[];
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *copy_expression_tree(SdsExpression *expression);
-extern SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *make_node(unsigned char opcode, unsigned int left, unsigned int right, SdsTypeHeader *type);
-extern SdsAction *bb_iexp_an(int block, int anchor_action, int expression);
-extern int item_tree(int item_address);
-extern int refind_item_objects(void *item, SdsExpression *expression);
-extern int *rebuild_block_items(void *block);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsExpression *make_temporary(SdsTypeHeader *type_header);
+SdsExpression *copy_expression_tree(SdsExpression *expression);
+SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *make_node(unsigned char opcode, unsigned int left, unsigned int right, SdsTypeHeader *type);
+SdsAction *bb_iexp_an(int block, int anchor_action, int expression);
+int item_tree(int item_address);
+int refind_item_objects(void *item, SdsExpression *expression);
+int *rebuild_block_items(void *block);
 
 int replace_common_subexpression(void)
 {

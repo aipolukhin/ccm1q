@@ -1,23 +1,24 @@
 /* Build integer remainder, with a mask for eligible power-of-two divisors. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsExpression *decay_operand(SdsExpression *source);
-extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int ccm_raw_template_message(char *Source);
+
+SdsExpression *decay_operand(SdsExpression *source);
+int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+int ccm_raw_template_message(char *Source);
 extern char str_cannot_divide_by_zero[];
-extern SdsExpression *make_int_constant(unsigned int);
-extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-extern void normalize_constant(SdsExpression *node);
-extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
-extern SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
-extern int *power_of_two(int);
-extern int report_error_with_text(char *Format, int);
+SdsExpression *make_int_constant(unsigned int);
+SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+void normalize_constant(SdsExpression *node);
+SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
+int *power_of_two(int);
+int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_mod[];
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+int ccm_header_is_integer(SdsTypeHeader *type_header);
 SdsExpression *make_remainder_expression(SdsExpression *dividend_operand, SdsExpression *divisor_operand)
 {
   SdsExpression *zero_constant;

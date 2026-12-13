@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int float_constants_8;
 extern int float_constants_4;
 int clear_float_constants()

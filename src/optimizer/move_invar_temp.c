@@ -2,30 +2,31 @@
  * invariant. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int item_tree(int);
-extern int copy_words8(unsigned int *, unsigned int *);
+
+int item_tree(int);
+int copy_words8(unsigned int *, unsigned int *);
 extern char temporaries_closed;
-extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
-extern int ccm_template_error(char *Source);
+SdsExpression *make_temporary(SdsTypeHeader *type_header);
+int ccm_template_error(char *Source);
 extern char str_move_invar_temp[];
-extern SdsExpression *copy_expression_tree(unsigned int *);
-extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-extern void reset_expression_rewrite_state(int);
-extern SdsAction *bb_iexp_an(int, int, int);
-extern unsigned int *rebuild_items(unsigned int *);
-extern int refind_item_objects(void *, SdsExpression *);
+SdsExpression *copy_expression_tree(unsigned int *);
+SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+void reset_expression_rewrite_state(int);
+SdsAction *bb_iexp_an(int, int, int);
+unsigned int *rebuild_items(unsigned int *);
+int refind_item_objects(void *, SdsExpression *);
 extern char str_move_invar_temp_bad_def_chunk[];
 extern char str_move_invar_temp_bad_vndx[];
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 extern char str_move_invar_temp_no_def[];
 extern unsigned int membership_set_bits;
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void bv_clear(SdsBitmapChunk *destination);
-extern int lv_repair_block(int);
-extern int rd_repair_block(int);
-extern int move_invariant(unsigned int *, unsigned int *);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_clear(SdsBitmapChunk *destination);
+int lv_repair_block(int);
+int rd_repair_block(int);
+int move_invariant(unsigned int *, unsigned int *);
 int move_invar_temp(unsigned int *preheader, unsigned int *invariant_item)
 {
   SdsExpression *temporary_lvalue;

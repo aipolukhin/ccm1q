@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int add_type_base_word(int header, int words, short bits, int base_word)
 {
   int low_words;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int return_memory_without_value(int return_block)
 {
   *(unsigned char *)(return_block + 36) = 6;

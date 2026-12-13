@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+
 extern char negate_operator_text[];
 extern char complement_operator_text[];
 extern char logical_not_operator_text[];
@@ -10,7 +11,7 @@ extern char str_ecast[];
 extern char negate_in_place_operator_text[];
 extern char complement_in_place_operator_text[];
 extern char str_ecasteq[];
-extern char *hex_byte_text(char *buffer, int byte_value);
+char *hex_byte_text(char *buffer, int byte_value);
 extern char operator_hex_buffer[24];
 char *operator_name(int operator_opcode, int node_flags, int operator_variant)
 {

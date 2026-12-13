@@ -1,6 +1,7 @@
 /* Replaces matching symbol leaves using the opcode shape table to visit children. Only the mutation is observable through the original return chain. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+
 void cxx_remap_inline_parameter_nodes(SdsExpression *node, SdsSymbol *const *old_parameters, SdsSymbol *const *new_parameters, int count)
 {
   if ( !node )

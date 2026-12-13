@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+
 void ccm_walk_tree_preorder(SdsExpression *node, void (*callback)(SdsExpression *))
 {
   int opcode;

@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_ins_action2_end_of_list[];
 extern char str_ins_action2_unknown_action_3[];
 extern char str_ins_action2_unknown_action[];

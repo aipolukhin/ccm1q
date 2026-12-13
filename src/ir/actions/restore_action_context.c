@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_restore_action_context[];
 extern int last_action_kind;
 extern int last_listing_line_number;

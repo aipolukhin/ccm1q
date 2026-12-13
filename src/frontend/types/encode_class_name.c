@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern size_t lib_strlen(const char *Str);
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+size_t lib_strlen(const char *Str);
+char *lib_strcpy(char *Destination, const char *Source);
 int encode_class_name(int symbol, int name_buffer, int position, int buffer_size)
 {
   unsigned int enclosing;

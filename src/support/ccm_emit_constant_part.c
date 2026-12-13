@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
 
 extern char *template_output_cursor;
-extern char *format_number(char *destination, unsigned int number, int is_signed);
-extern size_t lib_strlen(const char *);
+char *format_number(char *destination, unsigned int number, int is_signed);
+size_t lib_strlen(const char *);
 char *ccm_emit_constant_part(int number_bits)
 {
   *template_output_cursor++ = '{';

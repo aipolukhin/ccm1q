@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
+
 extern FILE *asm_output;
 extern FILE *final_output;
 extern char ccm1q_output_pending;
-extern int flush_stream(FILE *Stream);
+int flush_stream(FILE *Stream);
 extern FILE *ccm1q_active_stream;
-extern int lib_fseek(FILE *Stream, int Offset, int Origin);
-extern int peep(FILE *File);
-extern int stream_close_checked(FILE *Stream);
+int lib_fseek(FILE *Stream, int Offset, int Origin);
+int peep(FILE *File);
+int stream_close_checked(FILE *Stream);
 extern char keep_output_flag;
-extern char *ccm1q_make_output_name(const char *);
+char *ccm1q_make_output_name(const char *);
 extern char source_temporary_tag[];
-extern int lib_unlink(const char *filename);
+int lib_unlink(const char *filename);
 int run_code_peepholer()
 {
   int result;

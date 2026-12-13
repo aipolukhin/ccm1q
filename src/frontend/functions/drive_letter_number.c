@@ -1,8 +1,8 @@
 /* Convert a DOS drive prefix to a one-based drive number. */
 #include "compiler_abi.h"
 
-extern int ascii_lower(int character);
-extern char *lib_strchr(const char *text, int character);
+int ascii_lower(int character);
+char *lib_strchr(const char *text, int character);
 extern char drive_letters[];
 int drive_letter_number(char *path, int require_bare_drive)
 {

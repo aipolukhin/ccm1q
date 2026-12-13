@@ -1,16 +1,17 @@
 /* For a bare program name, try the executable beside this
  * program. Preserve the supplied name when the companion is unavailable. */
 #include "compiler_abi.h"
+
 extern char *program_path;
 extern size_t program_base_offset;
-extern int basename_offset(char *);
-extern char *lib_strchr(const char *, int);
-extern size_t lib_strlen(const char *);
-extern char *lib_strcpy(char *, const char *);
-extern char *lib_strcat(char *, const char *);
+int basename_offset(char *);
+char *lib_strchr(const char *, int);
+size_t lib_strlen(const char *);
+char *lib_strcpy(char *, const char *);
+char *lib_strcat(char *, const char *);
 extern const char executable_suffix[];
-extern char *join_drive_path(char *, size_t, char *);
-extern int lib_access(const char *, int);
+char *join_drive_path(char *, size_t, char *);
+int lib_access(const char *, int);
 char *find_program_companion(char *name)
 {
     if (!program_path || basename_offset(name))

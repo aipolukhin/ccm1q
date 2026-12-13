@@ -2,15 +2,16 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
+
 extern int return_in_memory;
-extern int header_is_pointer(SdsTypeHeader *type_header);
+int header_is_pointer(SdsTypeHeader *type_header);
 extern SdsTypeHeader return_type;
-extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int derivation_kind_at(SdsTypeHeader *type_header, int index);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern int derivation_has_kind16(SdsTypeHeader *type_header);
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+int is_struct_or_union_type(const SdsTypeHeader *source_type);
+int derivation_has_kind16(SdsTypeHeader *type_header);
 
 int cxx_inline_parameter_flags(void)
 {

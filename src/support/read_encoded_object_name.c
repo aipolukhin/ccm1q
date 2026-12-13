@@ -2,7 +2,7 @@
  * are stored most significant first, and omitted tail words represent zeros. */
 #include "compiler_abi.h"
 
-extern int encoded_word_count(const SdsObjectRecordHeader *header, const unsigned int *words);
+int encoded_word_count(const SdsObjectRecordHeader *header, const unsigned int *words);
 int read_encoded_object_name(const SdsObjectRecordHeader *header, const unsigned int *words, unsigned char *name);
 
 int read_encoded_object_name(const SdsObjectRecordHeader *header,

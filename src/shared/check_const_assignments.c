@@ -1,14 +1,15 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern int poll_break();
+
+int poll_break();
 extern int poll_break_counter;
-extern int ccm_raw_template_message(char *Source);
+int ccm_raw_template_message(char *Source);
 extern char str_assigning_to_a_variable_declared[];
-extern int report_message_0x12(char *Source);
+int report_message_0x12(char *Source);
 extern int const_assignment_allowed;
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern unsigned int find_flagged_symbol(unsigned int, int *, int);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+unsigned int find_flagged_symbol(unsigned int, int *, int);
 int check_const_assignments(int tree)
 {
   int found;

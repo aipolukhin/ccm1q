@@ -1,9 +1,10 @@
 /* Search direct bases in declaration order, descending into each base after comparing its name to the current identifier. */
 #include "compiler_abi.h"
+
 extern char identifier_text[];
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int lib_strcmp(const char *left, const char *right);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int lib_strcmp(const char *left, const char *right);
 SdsSymbol *cxx_find_named_base_for_initializer(SdsSymbol *class_record)
 {
     /* Inspect each direct base's name before descending into that base. */

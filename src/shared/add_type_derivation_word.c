@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int member_pointer_index;
 int add_type_derivation_word(int header, int words, int kind, int derivation_word)
 {

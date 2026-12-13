@@ -1,24 +1,25 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
+
 extern int requested_stack_pop_bytes;
 extern int pending_stack_pop_bytes;
-extern int select_section(int);
+int select_section(int);
 extern int stack_pop_region_begin;
-extern int begin_drop_region();
+int begin_drop_region();
 extern int stack_pop_drop_limit;
-extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
-extern SdsExpression *backend_copy_expression_node(const void *);
+SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+SdsExpression *backend_copy_expression_node(const void *);
 extern SdsExpression stack_pointer_node;
-extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 extern SdsTypeHeader *codegen_expression_root;
 extern char crunching_stack_pop;
-extern int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
-extern void ccm_release_tree_registers(int);
+int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
+void ccm_release_tree_registers(int);
 extern int stack_pop_region_end;
-extern int end_drop_region();
+int end_drop_region();
 extern int emitted_stack_pop_bytes;
-extern void backend_begin_saved_codegen_context();
+void backend_begin_saved_codegen_context();
 void emit_stack_pop(int pop_bytes)
 {
   SdsExpression *stack_pointer_copy;

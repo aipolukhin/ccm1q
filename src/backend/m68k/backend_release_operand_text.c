@@ -1,6 +1,7 @@
 /* Release saved operand text according to the ownership byte immediately before it. */
 #include "compiler_abi.h"
-extern void lib_free(void *Block);
+
+void lib_free(void *Block);
 void backend_release_operand_text(int text_address)
 {
   unsigned char *stored_text = (unsigned char *)text_address - 1;

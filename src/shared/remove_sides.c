@@ -1,39 +1,40 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_remove_sides[];
-extern int dump_expression_node(int);
-extern SdsExpression *make_comma_expression(int, unsigned char *, unsigned char *);
-extern int eval_en(int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
-extern SdsExpression *backend_copy_expression_node(const void *);
-extern int header_is_void(unsigned char *);
-extern int has_side_effects(int);
-extern int make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *copy_expression_tree(unsigned int *);
-extern SdsExpression *make_assignment(int, unsigned char *, SdsExpression *node);
-extern int header_is_scalar(SdsTypeHeader *type_header);
-extern int derivation_has_kind8(SdsTypeHeader *type_header);
-extern int ccm_template_error(char *Source);
+int dump_expression_node(int);
+SdsExpression *make_comma_expression(int, unsigned char *, unsigned char *);
+int eval_en(int);
+int copy_words8(unsigned int *, unsigned int *);
+void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+SdsExpression *backend_copy_expression_node(const void *);
+int header_is_void(unsigned char *);
+int has_side_effects(int);
+int make_temporary(SdsTypeHeader *type_header);
+SdsExpression *copy_expression_tree(unsigned int *);
+SdsExpression *make_assignment(int, unsigned char *, SdsExpression *node);
+int header_is_scalar(SdsTypeHeader *type_header);
+int derivation_has_kind8(SdsTypeHeader *type_header);
+int ccm_template_error(char *Source);
 extern char str_remove_sides_ecalli_agg[];
 extern char str_remove_sides_ecalli_other[];
-extern int type_base_code_scalar(unsigned char *);
+int type_base_code_scalar(unsigned char *);
 extern char str_remove_sides_unknown_op[];
 extern char str_remove_sides_unexpected_side[];
-extern int make_logical_not(unsigned char *);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int type_fits_register(SdsTypeHeader *type_header);
-extern int is_simple_address(int);
-extern int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
-extern SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-extern int header_is_bit_field(unsigned char *);
-extern int is_foldable_leaf(int);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
-extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+int make_logical_not(unsigned char *);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+int type_fits_register(SdsTypeHeader *type_header);
+int is_simple_address(int);
+int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
+SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
+int header_is_bit_field(unsigned char *);
+int is_foldable_leaf(int);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int backend_type_class(SdsTypeHeader *type_header);
+SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
+SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int parent_opcode, int assigned_slot)
 {
   int result_type_class;

@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned char *gensym(unsigned int);
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+
+unsigned char *gensym(unsigned int);
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_empty_22[];
 extern char str_default[];

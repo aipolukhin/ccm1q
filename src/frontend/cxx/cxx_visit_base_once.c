@@ -1,6 +1,7 @@
 /* Tests the 64-entry base class visitation array. Returns a one-based index for a visited class and appends an unseen class. */
 #include "compiler_abi.h"
-extern char ccm_template_error(char *);
+
+char ccm_template_error(char *);
 extern char str_maxbases[];
 int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count)
 {

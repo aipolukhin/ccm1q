@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern void set_jump_target(int, int);
+
+void set_jump_target(int, int);
 unsigned int *patch_jumps(unsigned int *pending_jumps, int target_block)
 {
   unsigned int *result;

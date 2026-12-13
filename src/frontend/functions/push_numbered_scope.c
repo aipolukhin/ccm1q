@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int push_scope_same(short);
+
+int push_scope_same(short);
 extern short scope_number;
 int push_numbered_scope()
 {

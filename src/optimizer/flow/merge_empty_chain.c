@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
-extern int poll_break();
+
+int poll_break();
 extern int poll_break_counter;
-extern int is_empty_jump_block(int);
-extern int is_empty_fall_block(int);
-extern int add_predecessors(int, int);
-extern void move_labels(int, int, int, int);
-extern void set_jump_target(int, int);
+int is_empty_jump_block(int);
+int is_empty_fall_block(int);
+int add_predecessors(int, int);
+void move_labels(int, int, int, int);
+void set_jump_target(int, int);
 int merge_empty_chain(int start_block)
 {
   int walk;

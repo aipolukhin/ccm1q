@@ -1,9 +1,10 @@
 /* Write the default notices, optional notices in their original
  * order, and the release line before calling the extension hook. */
 #include "compiler_abi.h"
-extern const char *write_paged_message_list(const char *const *, const char *, const char *);
-extern int write_pager_format(const char *, const char *, const char *);
-extern int write_single_pager_format(const char *, const char *);
+
+const char *write_paged_message_list(const char *const *, const char *, const char *);
+int write_pager_format(const char *, const char *, const char *);
+int write_single_pager_format(const char *, const char *);
 extern const char *const release_notices[];
 extern const char *release_notice_first;
 extern const char *release_notice_second;

@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern int cost_order_unlink(unsigned int *);
-extern unsigned int *ccm1q_cost_prepend(unsigned int *, int);
+
+int cost_order_unlink(unsigned int *);
+unsigned int *ccm1q_cost_prepend(unsigned int *, int);
 SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding)
 {
   SdsSourceBinding *previous_in_cost_order;

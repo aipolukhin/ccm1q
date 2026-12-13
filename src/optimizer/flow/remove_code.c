@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
-extern unsigned int *unlink_action(int, int *);
-extern int clear_use_list(int);
-extern int ccm_template_error(char *Source);
+
+unsigned int *unlink_action(int, int *);
+int clear_use_list(int);
+int ccm_template_error(char *Source);
 extern char str_unknown_action_2[];
-extern int bbc_hascode(int);
+int bbc_hascode(int);
 int remove_code(int block, int action)
 {
   int record;

@@ -1,15 +1,16 @@
 /* Renders class names with enclosing qualifiers into alternating 256-byte buffers so consecutive results can be consumed together. */
 #include "compiler_abi.h"
+
 extern char *cxx_active_class_name_buffer;
 extern char cxx_name_buffer_a[256];
 extern char cxx_name_buffer_b[256];
-extern void *cxx_push_class_scope(void *, SdsSymbol *);
-extern size_t lib_strlen(const char *Str);
-extern char *lib_strncat(char *Destination, const char *Source, size_t Count);
+void *cxx_push_class_scope(void *, SdsSymbol *);
+size_t lib_strlen(const char *Str);
+char *lib_strncat(char *Destination, const char *Source, size_t Count);
 extern char identifier_text;
-extern char ccm_raw_template_message(char *Source);
+char ccm_raw_template_message(char *Source);
 extern char str_qualified_name_exceeds_255_chara_3[];
-extern char *lib_strcat(char *Destination, const char *Source);
+char *lib_strcat(char *Destination, const char *Source);
 extern char str_class_scope_separator[];
 char *cxx_class_name_text(SdsSymbol *class_record)
 {

@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int header_is_function(SdsTypeHeader *type_header);
+
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int header_is_function(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record)
 {
   SdsSymbol *member_scan;

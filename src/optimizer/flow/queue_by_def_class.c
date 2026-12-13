@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int uses_def_class(int, unsigned int);
-extern int append_block_list(unsigned int *, int);
+
+unsigned int uses_def_class(int, unsigned int);
+int append_block_list(unsigned int *, int);
 extern int loop_definitions_worklist;
 extern int ccm1q_ref_list;
 int queue_by_def_class(int def_record)

@@ -3,14 +3,15 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
+
 extern SdsSymbol *initializer_symbol;
 extern int initializer_offset;
 extern int cxx_explicit_scope;
-extern int ccm_header_is_integer(SdsTypeHeader *);
-extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int types_assignable(unsigned int *, unsigned int *, int);
-extern SdsAction *find_last_block_action_of_kind(int);
+int ccm_header_is_integer(SdsTypeHeader *);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
+int copy_words8(unsigned int *, unsigned int *);
+int types_assignable(unsigned int *, unsigned int *, int);
+SdsAction *find_last_block_action_of_kind(int);
 
 int cxx_record_const_value(SdsTypeHeader *type, unsigned int value)
 {

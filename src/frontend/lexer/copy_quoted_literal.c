@@ -2,11 +2,11 @@
 #include "compiler_abi.h"
 #include "scanner_token_source.h"
 
-extern void out_align(int alignment);
-extern void out_char(int character);
-extern int source_getc(void);
-extern int src_push(int character);
-extern char ccm_raw_template_message(char *message);
+void out_align(int alignment);
+void out_char(int character);
+int source_getc(void);
+int src_push(int character);
+char ccm_raw_template_message(char *message);
 extern unsigned char suppress_quoted_newline_diagnostic;
 extern char str_illegal_newline_in_character_or_s[];
 extern char str_empty_character_literal_2[];

@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+
 extern char wanted_opcode;
 extern int opcode_present;
-extern void ccm_walk_tree_preorder(SdsExpression *node, void (*callback)(SdsExpression *));
-extern void opcode_present_callback(SdsExpression *);
+void ccm_walk_tree_preorder(SdsExpression *node, void (*callback)(SdsExpression *));
+void opcode_present_callback(SdsExpression *);
 int tree_has_either_opcode(SdsExpression *node, char first_opcode, char second_opcode)
 {
   wanted_opcode = first_opcode;

@@ -1,9 +1,10 @@
 /* Finds the matching copy operation with a const-qualified source parameter. */
 #include "compiler_abi.h"
-extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
-extern SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-extern int cxx_matches_copy_signature(SdsSymbol *member, SdsSymbol *descriptor, int requested_formal_count);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
+
+SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
+SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
+int cxx_matches_copy_signature(SdsSymbol *member, SdsSymbol *descriptor, int requested_formal_count);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 SdsSymbol *cxx_find_const_copy_overload(SdsSymbol *member, SdsSymbol *descriptor, int assignment_operation);
 
 SdsSymbol *cxx_find_const_copy_overload(

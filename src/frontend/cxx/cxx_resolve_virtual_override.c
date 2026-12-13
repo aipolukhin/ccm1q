@@ -1,12 +1,13 @@
 /* Finds the requested method across base paths and identifies ambiguous overrides. */
 #include "compiler_abi.h"
-extern SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
-extern char ccm_template_error(char *Source);
+
+SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
+char ccm_template_error(char *Source);
 extern char str_vlookup[];
-extern int cxx_class_base_relationship(int target_class, SdsSymbol *base_scan);
+int cxx_class_base_relationship(int target_class, SdsSymbol *base_scan);
 extern int cxx_conflicting_base_path;
 int cxx_resolve_virtual_override(SdsSymbol *lookup_class, SdsSymbol **matching_method, SdsSymbol **matching_base, SdsTypeHeader *requested_type, SdsSymbol **visited_bases, int visited_count);
 

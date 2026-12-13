@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern void ccm_spill_all_temporaries();
-extern SdsDerivationEntry *test_condition(ccm1q_expression_view *, int *);
-extern void clear_and_jump(int, int, char *Source);
-extern int put_internal_label_line(unsigned int);
+
+void ccm_spill_all_temporaries();
+SdsDerivationEntry *test_condition(ccm1q_expression_view *, int *);
+void clear_and_jump(int, int, char *Source);
+int put_internal_label_line(unsigned int);
 void jump_on_condition(int condition_node, int jump_label, char *annotation)
 {
   SdsDerivationEntry *jump_condition;

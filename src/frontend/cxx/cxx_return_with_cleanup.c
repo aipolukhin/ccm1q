@@ -1,28 +1,29 @@
 /* Prepares a reference or object return value, preserves it across temporary destruction, and emits the cleanups for scopes being left. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern char ccm_raw_template_message(char *);
+
+char ccm_raw_template_message(char *);
 extern char str_returning_reference_to_temporary[];
-extern char report_message_0x12(char *);
+char report_message_0x12(char *);
 extern char str_returning_reference_to_auto[];
-extern int derivation_has_kind8(SdsTypeHeader *);
+int derivation_has_kind8(SdsTypeHeader *);
 extern SdsTypeHeader return_type;
-extern int cxx_passes_class_copy(const SdsTypeHeader *);
-extern void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-extern int make_temporary(SdsTypeHeader *);
+int cxx_passes_class_copy(const SdsTypeHeader *);
+void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
+int make_temporary(SdsTypeHeader *);
 extern int home_frames_off;
-extern SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
-extern unsigned short *copy_expression_tree(unsigned int *);
+SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
+unsigned short *copy_expression_tree(unsigned int *);
 extern SdsExpression *return_location;
-extern SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
-extern int make_comma_expression(int, unsigned char *, unsigned char *);
-extern SdsAction *add_statement_expression(int);
-extern int make_indirection(unsigned char *);
+SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
+int make_comma_expression(int, unsigned char *, unsigned char *);
+SdsAction *add_statement_expression(int);
+int make_indirection(unsigned char *);
 extern int return_in_memory;
-extern SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
-extern void add_or_note_expression(int);
+SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
+void add_or_note_expression(int);
 extern int cxx_temporaries_pending;
-extern void cxx_emit_scope_destructors(int);
+void cxx_emit_scope_destructors(int);
 void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
 {
   if ( derivation_has_kind8(&return_type) )

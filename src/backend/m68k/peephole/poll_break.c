@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+
 extern int poll_break_counter;
-extern int console_key_hit(void);
+int console_key_hit(void);
 extern int poll_hook_pending;
 extern void (*poll_hook)(int);
 extern int poll_hook_argument;

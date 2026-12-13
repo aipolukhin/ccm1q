@@ -1,37 +1,38 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
-extern int next_token(void);
-extern unsigned int parse_unary_value(int);
-extern unsigned int make_unary_plus(SdsExpression *node);
-extern int cxx_resolve_unary_operator(int, SdsExpression **, unsigned char *, int);
-extern unsigned int make_negate(SdsExpression *node);
-extern int ccm_raw_template_message(char *Source);
+
+int next_token(void);
+unsigned int parse_unary_value(int);
+unsigned int make_unary_plus(SdsExpression *node);
+int cxx_resolve_unary_operator(int, SdsExpression **, unsigned char *, int);
+unsigned int make_negate(SdsExpression *node);
+int ccm_raw_template_message(char *Source);
 extern char str_cannot_take_the_address_of_a_cas[];
-extern unsigned int make_address_of(SdsExpression *);
-extern unsigned int make_address_of_function(SdsExpression *);
-extern int make_indirection(unsigned char *);
-extern int make_logical_not(unsigned char *);
-extern unsigned int make_increment(SdsExpression *, unsigned int, unsigned int);
-extern unsigned int make_complement(SdsExpression *node);
-extern SdsExpression *cxx_parse_new_expression(int global_scope);
+unsigned int make_address_of(SdsExpression *);
+unsigned int make_address_of_function(SdsExpression *);
+int make_indirection(unsigned char *);
+int make_logical_not(unsigned char *);
+unsigned int make_increment(SdsExpression *, unsigned int, unsigned int);
+unsigned int make_complement(SdsExpression *node);
+SdsExpression *cxx_parse_new_expression(int global_scope);
 extern char str_type_definition_not_allowed_in_t[];
-extern unsigned int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned int);
+unsigned int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned int);
 extern char str_storage_class_invalid_in_type_na[];
-extern unsigned int parse_declared_type(SdsTypeHeader *, SdsTypeHeader *, int);
-extern unsigned int parse_expression(int);
+unsigned int parse_declared_type(SdsTypeHeader *, SdsTypeHeader *, int);
+unsigned int parse_expression(int);
 extern int identifier_pending;
-extern int copy_words8(unsigned int *, unsigned int *);
-extern unsigned int expect_token(int);
-extern int unget_token(void);
-extern int sizeof_units(SdsTypeHeader *type_header);
+int copy_words8(unsigned int *, unsigned int *);
+unsigned int expect_token(int);
+int unget_token(void);
+int sizeof_units(SdsTypeHeader *type_header);
 extern char str_sizeof_has_value_zero[];
 extern short char_type_width;
-extern int make_typed_constant(int, unsigned int *);
+int make_typed_constant(int, unsigned int *);
 extern SdsTypeHeader *sizeof_result_type;
-extern void normalize_constant(SdsExpression *node);
-extern SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_scope, int array_delete);
-extern SdsTypeHeader *parse_postfix_expression(int, unsigned char *, int);
+void normalize_constant(SdsExpression *node);
+SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_scope, int array_delete);
+SdsTypeHeader *parse_postfix_expression(int, unsigned char *, int);
 SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
 {
   SdsExpression *result;

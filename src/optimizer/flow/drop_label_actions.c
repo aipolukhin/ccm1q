@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int *unlink_action(int, int *);
+
+unsigned int *unlink_action(int, int *);
 int drop_label_actions(int block)
 {
   int result;

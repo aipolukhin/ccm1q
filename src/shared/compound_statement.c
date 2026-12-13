@@ -1,33 +1,34 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
+
 extern int local_frame_bytes;
 extern int block_nesting_depth;
 extern short scope_initializer_counts[64];
 extern short scope_frame_bytes[64];
-extern int cxx_queue_parameter_destructors(void);
-extern int expect_token(int);
-extern SdsAction *add_scope_begin();
-extern unsigned int place_new_label(int);
+int cxx_queue_parameter_destructors(void);
+int expect_token(int);
+SdsAction *add_scope_begin();
+unsigned int place_new_label(int);
 extern int current_block;
-extern int bb_beg();
-extern int declaration_statement(int, int);
-extern void cxx_begin_constructor_body(void);
+int bb_beg();
+int declaration_statement(int, int);
+void cxx_begin_constructor_body(void);
 extern int cxx_function_record;
-extern void cxx_begin_destructor_body(void);
-extern int peek_token();
-extern unsigned int statement(int);
-extern int ccm_raw_template_message(char *Source);
+void cxx_begin_destructor_body(void);
+int peek_token();
+unsigned int statement(int);
+int ccm_raw_template_message(char *Source);
 extern char str_no_closing_brace_before_end_of_s[];
-extern void cxx_emit_scope_destructors(int);
-extern SdsAction *add_scope_end();
-extern int new_label_symbol(int);
-extern SdsAction *add_label_action(unsigned int *, unsigned int);
-extern int is_empty_jump_block(int);
-extern int is_empty_void_return_block(int);
-extern int falls_into(unsigned int *, int);
-extern int block_is_empty(int);
-extern int block_has_label_action(int);
+void cxx_emit_scope_destructors(int);
+SdsAction *add_scope_end();
+int new_label_symbol(int);
+SdsAction *add_label_action(unsigned int *, unsigned int);
+int is_empty_jump_block(int);
+int is_empty_void_return_block(int);
+int falls_into(unsigned int *, int);
+int block_is_empty(int);
+int block_has_label_action(int);
 int compound_statement(int parse_flags)
 {
   unsigned int end_label;

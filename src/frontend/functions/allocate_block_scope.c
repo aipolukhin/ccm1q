@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int bufd_ptrs(void *, int);
+
+unsigned int bufd_ptrs(void *, int);
 extern void *ccm1q_ref_block_part_pool;
 unsigned int *allocate_block_scope(unsigned int *output_slot)
 {

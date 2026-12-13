@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern SdsAction **alloc_action(SdsAction **output);
-extern int insert_action_before_tail(unsigned int *, int, unsigned short);
+
+SdsAction **alloc_action(SdsAction **output);
+int insert_action_before_tail(unsigned int *, int, unsigned short);
 SdsAction *add_label_action(unsigned int *block, unsigned int label_symbol)
 {
   SdsAction *label_action;

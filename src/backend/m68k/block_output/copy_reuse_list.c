@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_copytlist[];
-extern SdsReuseEntry *reuse_entry_allocate(void);
-extern SdsReuseEntry *reuse_list_push(SdsReuseEntry **head, SdsReuseEntry *entry);
+SdsReuseEntry *reuse_entry_allocate(void);
+SdsReuseEntry *reuse_list_push(SdsReuseEntry **head, SdsReuseEntry *entry);
 SdsReuseEntry *copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list)
 {
   SdsReuseEntry *copy_entry;

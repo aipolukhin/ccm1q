@@ -1,18 +1,19 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+
 extern SdsSourceFlowBlock *ccm1q_flow_tail;
-extern void bv_clear(SdsBitmapChunk *destination);
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+void bv_clear(SdsBitmapChunk *destination);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 extern int (*reaching_definitions_block_filter)(unsigned int);
-extern unsigned int ccm1q_ref_dump_reaching_definitions_sweep(SdsSourceFlowBlock *, int);
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+unsigned int ccm1q_ref_dump_reaching_definitions_sweep(SdsSourceFlowBlock *, int);
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 extern unsigned int alias_definition_index_limit;
-extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-extern int free_bitmap(SdsBitmapChunk *bitmap);
+void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
+int free_bitmap(SdsBitmapChunk *bitmap);
 unsigned int rd_solve()
 {
   int neighbor_index;

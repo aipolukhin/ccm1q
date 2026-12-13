@@ -1,7 +1,6 @@
 /* Copy both words of a type header and return the second word. */
 #include "ccm1q_storage.h"
-ccm1q_u32 copy_words8(ccm1q_u32 *destination, const ccm1q_u32 *source)
-;
+
 ccm1q_u32 copy_words8(ccm1q_u32 *destination, const ccm1q_u32 *source)
 {
     ccm1q_u32 first;

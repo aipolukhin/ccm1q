@@ -1,5 +1,6 @@
 /* Test for an integer base kind with no remaining derivations. */
 #include "compiler_abi.h"
+
 extern char integer_kinds[];
 int ccm_header_is_integer(SdsTypeHeader *type_header)
 {

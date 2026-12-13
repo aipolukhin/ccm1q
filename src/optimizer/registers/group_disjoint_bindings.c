@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
 extern SdsSourceBinding *ccm1q_cost_head;
-extern int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-extern SdsSourceBinding *new_group_binding();
-extern struct SdsSourceBinding *ccm1q_cost_prepend(struct SdsSourceBinding *, struct SdsSourceBinding *);
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern int bv_is_and_null(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-extern SdsSourceBinding *cost_order_raise(SdsSourceBinding *binding);
-extern SdsSourceBinding *cost_order_unlink(SdsSourceBinding **);
-extern SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding);
+int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
+SdsSourceBinding *new_group_binding();
+struct SdsSourceBinding *ccm1q_cost_prepend(struct SdsSourceBinding *, struct SdsSourceBinding *);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+int bv_is_and_null(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
+SdsSourceBinding *cost_order_raise(SdsSourceBinding *binding);
+SdsSourceBinding *cost_order_unlink(SdsSourceBinding **);
+SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding);
 SdsSourceBinding *group_disjoint_bindings()
 {
   SdsSourceBinding *result;

@@ -2,6 +2,7 @@
 #include "target_profile.h"
 #include "instruction_rules.h"
 #include "options_file.h"
+
 extern char *align_directive_text;
 extern char str_align[];
 extern char *ds_b_directive;
@@ -20,16 +21,16 @@ extern char *region_directive;
 extern char str_section[];
 extern char *assembler_options_text;
 extern char assembler_options_buffer[52];
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char str_noaligndc[];
-extern char *lib_strcat(char *Destination, const char *Source);
+char *lib_strcat(char *Destination, const char *Source);
 extern char str_small[];
 extern short data_pointer_width;
 extern short function_pointer_width;
 extern char str_optbrl[];
-extern char *target_name_text(unsigned short);
+char *target_name_text(unsigned short);
 extern short target_magic;
-extern int report_format_0x12(char *Format, int);
+int report_format_0x12(char *Format, int);
 extern char str_code_for_a_function_must_fit_i[];
 extern char *a6_offset_forms;
 extern char a6_form_text_0;
@@ -72,12 +73,12 @@ extern int frame_link_bytes;
 extern char type_alignment_by_size[16];
 extern short int_type_width;
 extern char auto_load_flags;
-extern void select_indexed_address_rules();
-extern void select_arithmetic_and_condition_rules();
-extern void select_assignment_and_conversion_rules();
+void select_indexed_address_rules();
+void select_arithmetic_and_condition_rules();
+void select_assignment_and_conversion_rules();
 extern char float_rules_flag;
-extern int select_fpu_rule_tables();
-extern int select_fpu_assign_tables();
+int select_fpu_rule_tables();
+int select_fpu_assign_tables();
 extern char literal_fold_mode;
 extern int ccm_fragment_x;
 extern char call_fragment_x_text[];
@@ -92,8 +93,8 @@ extern short far_call_mode;
 extern int ccm_fragment_z;
 extern char size_suffix_w_text[];
 extern char size_suffix_l_text[];
-extern void disable_pcrel_value_rules();
-extern void disable_pcrel_indirect_rules();
+void disable_pcrel_value_rules();
+void disable_pcrel_indirect_rules();
 extern char narrow_8_allowed;
 extern SdsInstructionRule *register_rules[REGISTER_RULE_LIST_CAPACITY];
 extern SdsInstructionRule register_rule_d7;
@@ -124,7 +125,7 @@ extern char *result_rule_override;
 extern char register_rule_d0_override;
 extern int multiply_method_a;
 extern int multiply_method_b;
-extern int init_register_class_masks();
+int init_register_class_masks();
 int init_target_description()
 {
   char *target_name;

@@ -4,48 +4,49 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
+
 extern SdsClassLookupState cxx_class_depth;
 extern SdsSymbol *cxx_current_class;
-extern SdsSymbol *cxx_next_nested_class(SdsSymbol *parent_class, SdsSymbol *nested_cursor);
+SdsSymbol *cxx_next_nested_class(SdsSymbol *parent_class, SdsSymbol *nested_cursor);
 extern SdsNameListBlock *cxx_class_scopes[16];
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 extern int cxx_saved_member_positions[16];
 extern SdsTokenReplay *token_replay_list;
 extern SdsTokenReplay cxx_saved_member_replay;
 extern char position_saved;
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text[256];
-extern size_t lib_strlen(const char *);
-extern void *lib_memcpy(void *, const void *, size_t);
-extern int cxx_copy_lookup_state(void *destination, const void *source);
-extern char *cxx_rebuild_qualified_scope(SdsClassLookupState *scope);
-extern char cxx_append_identifier_component(char *name_component);
-extern char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
+size_t lib_strlen(const char *);
+void *lib_memcpy(void *, const void *, size_t);
+int cxx_copy_lookup_state(void *destination, const void *source);
+char *cxx_rebuild_qualified_scope(SdsClassLookupState *scope);
+char cxx_append_identifier_component(char *name_component);
+char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
 extern SdsSymbol *cxx_function_record;
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern void cxx_scan_function_for_inline(SdsTypeHeader *, int, int);
-extern short queue_cxx_static_initializer(SdsSymbol *symbol);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+void cxx_scan_function_for_inline(SdsTypeHeader *, int, int);
+short queue_cxx_static_initializer(SdsSymbol *symbol);
 extern SdsSymbol *cxx_inline_method_static_record;
 extern int scope_stack_top;
 extern int internal_symbol_tail;
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern int copy_operation_synthesis_state;
-extern SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *, int, int);
+SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *, int, int);
 extern char anonymous_inline_class_name[];
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern SdsExpression *make_variable_node(int);
-extern SdsExpression *make_indirection(SdsExpression *);
-extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern void *cxx_store_default_argument(SdsSymbol *expression_record, SdsSymbol *declaration, SdsNameListBlock **expression_blocks, SdsNameListBlock **scope_blocks, int argument_index, int existing_count);
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+SdsExpression *make_variable_node(int);
+SdsExpression *make_indirection(SdsExpression *);
+SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+void *cxx_store_default_argument(SdsSymbol *expression_record, SdsSymbol *declaration, SdsNameListBlock **expression_blocks, SdsNameListBlock **scope_blocks, int argument_index, int existing_count);
 extern SdsNameListBlock *cxx_inline_fragments;
 extern SdsNameListBlock *cxx_inline_scope_markers;
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_inline_owner_records;
-extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
-extern int ccm_install_internal_symbol(int, int);
-extern int ccm_new_internal_name_id();
+int *ccm_create_internal_symbol(int *, char *Source, char, int);
+int ccm_install_internal_symbol(int, int);
+int ccm_new_internal_name_id();
 extern int cxx_saved_inline_count;
-extern int header_is_function(SdsTypeHeader *type_header);
+int header_is_function(SdsTypeHeader *type_header);
 void cxx_emit_class_inline_bodies(SdsSymbol *parent_class)
 {
   SdsExpression *first_expression;

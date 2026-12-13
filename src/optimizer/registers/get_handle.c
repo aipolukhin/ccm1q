@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_get_handle[];
 SdsEventHandleRecord *get_handle(SdsEventHandleChunk **table, unsigned int event_index)
 {

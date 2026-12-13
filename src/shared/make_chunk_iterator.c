@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "switch_strategy.h"
 
-extern int ccm_template_error(char *message);
+int ccm_template_error(char *message);
 extern char str_chmake[];
 
 SdsSwitchCaseIterator *make_chunk_iterator(SdsSwitchCaseIterator *result,

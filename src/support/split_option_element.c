@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
-extern char *lib_strchr(const char *, int);
+
+char *lib_strchr(const char *, int);
 char *split_option_element(const SdsMultiOptionGroup *group, char *text)
 {
   char *separator;

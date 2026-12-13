@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
+
 extern unsigned int definition_set_bits;
-extern unsigned int padded_size_a(unsigned int logical_count);
+unsigned int padded_size_a(unsigned int logical_count);
 extern unsigned int definition_count;
 extern SdsSourceScopeOwner *scope_owner_list;
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern unsigned int rd_block_masks(SdsSourceFlowBlock *block, SdsBitmapChunk *accumulated_mask, SdsBitmapChunk *work_mask);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+unsigned int rd_block_masks(SdsSourceFlowBlock *block, SdsBitmapChunk *accumulated_mask, SdsBitmapChunk *work_mask);
 unsigned int rd_local_sets(SdsSourceFlowBlock *first_block)
 {
   unsigned int result;

@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int find_obj_an(int, int);
+
+int find_obj_an(int, int);
 int find_block_objects(int objects_block)
 {
   int result;

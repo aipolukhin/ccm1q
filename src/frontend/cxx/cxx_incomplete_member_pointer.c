@@ -2,6 +2,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
+
 extern SdsClassLookupState cxx_class_depth;
 extern char cxx_incomplete_member_hint_pending;
 extern char str_specified_tmptr_single_but_tmp[];
@@ -9,11 +10,11 @@ extern char str_specified_tmptr_single_but_tmp_8[];
 extern char str_specified_tmptr_multiple_but_t[];
 extern char str_pointer_to_member_of_incomplete_c[];
 extern char str_try_using_tmptr_single_or_tmpt[];
-extern int nominal_record_unflagged(void);
-extern int cxx_has_virtual_base(SdsSymbol *class_or_base);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern char report_error_with_text(char *format, int reported_text);
-extern int ccm_pragma_warning(char *message);
+int nominal_record_unflagged(void);
+int cxx_has_virtual_base(SdsSymbol *class_or_base);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+char report_error_with_text(char *format, int reported_text);
+int ccm_pragma_warning(char *message);
 void cxx_incomplete_member_pointer(SdsSymbol *owner)
 {
     int definition_open = 0;

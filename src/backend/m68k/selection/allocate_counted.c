@@ -1,20 +1,21 @@
 #include "compiler_abi.h"
+
 extern int lib_errno;
 extern int virtual_memory_limit;
 extern int allocated_bytes;
-extern void *lib_realloc(void *reserve_probe, size_t new_size);
-extern void *checked_malloc(size_t new_size);
+void *lib_realloc(void *reserve_probe, size_t new_size);
+void *checked_malloc(size_t new_size);
 extern size_t allocation_reserve_size;
-extern void lib_free(void *reserve_probe);
-extern int lib_heapmin();
-extern int lib_sprintf(char *const limit_message, const char *const Format, ...);
+void lib_free(void *reserve_probe);
+int lib_heapmin();
+int lib_sprintf(char *const limit_message, const char *const Format, ...);
 extern char str_not_enough_memory_for_specified[];
 extern char diagnostic_message;
 extern char str_empty_32[];
-extern char *lib_strchr(const char *Str, int Val);
+char *lib_strchr(const char *Str, int Val);
 extern char pool_allocation_limit_context;
 extern char allocate_counted_trace_end[];
-extern char report_virtual_memory_failure(void);
+char report_virtual_memory_failure(void);
 void *allocate_counted(const char *pool_tag, const char *allocation_tag, void *old_block, unsigned int old_size, size_t new_size)
 {
   char *prefix_end;

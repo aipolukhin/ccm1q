@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 
 extern SdsReuseEntry *reuse_entries;
-extern SdsExpression *trkreg(int tracked_register, SdsExpression *expression, int duplicate, char memory_class, SdsExpression *dependency_mask);
+SdsExpression *trkreg(int tracked_register, SdsExpression *expression, int duplicate, char memory_class, SdsExpression *dependency_mask);
 SdsReuseEntry *copy_register_reuse_entries(int destination_register, int source_register)
 {
   for (SdsReuseEntry *entry = reuse_entries; entry; entry = entry->next)

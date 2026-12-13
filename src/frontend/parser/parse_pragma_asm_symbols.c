@@ -1,15 +1,16 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "scanner_tokens.h"
-extern short expect_pragma_open();
-extern short ccm_scan_token(unsigned int *, int);
-extern unsigned int push_back_token(unsigned int *);
-extern int set_asm_symbol_delimiters(char *Str);
+
+short expect_pragma_open();
+short ccm_scan_token(unsigned int *, int);
+unsigned int push_back_token(unsigned int *);
+int set_asm_symbol_delimiters(char *Str);
 extern char empty_pragma_text[4];
-extern int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
-extern int ccm_raw_template_message(char *Source);
+int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
+int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_argument[];
-extern short expect_pragma_close();
+short expect_pragma_close();
 short parse_pragma_asm_symbols()
 {
   short token_code;

@@ -1,9 +1,10 @@
 /* Choose the address, this-adjusted, or virtual-base representation from flags 2 and 4 and return its descriptor size. */
 #include "compiler_abi.h"
+
 extern SdsTypeHeader cxx_member_function_pointer_address_type;
 extern SdsTypeHeader cxx_member_function_pointer_adjusted_type;
 extern SdsTypeHeader cxx_member_function_pointer_virtual_base_type;
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int member_function_pointer_bytes(const SdsTypeDescriptor *descriptor)
 {
     SdsTypeHeader *representation = &cxx_member_function_pointer_address_type;

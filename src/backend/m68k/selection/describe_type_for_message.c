@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern char type_text_buffer;
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
-extern char *lib_strcat(char *Destination, const char *Source);
+int ccm_derivation_kind(SdsTypeHeader *type_header);
+char *lib_strcat(char *Destination, const char *Source);
 extern char str_const_2[];
 extern char str_volatile_2[];
 extern char str_pointer[];

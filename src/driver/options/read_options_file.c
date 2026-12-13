@@ -7,11 +7,11 @@
 #include "driver_streams.h"
 #include "options_file.h"
 
-extern int read_fully(char *buffer, size_t size, size_t count, CompilerStream *stream);
-extern void *malloc_or_fatal(size_t size);
-extern int parse_target_spec(int option, char *text);
-extern int trgt_init(unsigned short magic, int target_index);
-extern void disable_pool_disk(void);
+int read_fully(char *buffer, size_t size, size_t count, CompilerStream *stream);
+void *malloc_or_fatal(size_t size);
+int parse_target_spec(int option, char *text);
+int trgt_init(unsigned short magic, int target_index);
+void disable_pool_disk(void);
 _Noreturn void rt_quick_exit(int status);
 
 extern CompilerStream *options_stream;

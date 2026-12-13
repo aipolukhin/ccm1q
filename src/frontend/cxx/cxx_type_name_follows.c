@@ -3,11 +3,11 @@
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 
-extern int peek_token(void);
-extern int next_token(void);
-extern char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *saved);
-extern void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *saved);
-extern int cxx_read_type_start(int *token_in_out);
+int peek_token(void);
+int next_token(void);
+char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *saved);
+void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *saved);
+int cxx_read_type_start(int *token_in_out);
 int cxx_type_name_follows(void)
 {
     /* The original table at cxx_cast_start_tokens puts starts requiring name and

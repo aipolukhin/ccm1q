@@ -1,7 +1,8 @@
 /* Print each loop, then its children and siblings in tree order. */
 #include "compiler_abi.h"
-extern int lib_fprintf(FILE *, const char *, ...);
-extern int print_loop_block(FILE *, const SdsSourceFlowBlock *, char);
+
+int lib_fprintf(FILE *, const char *, ...);
+int print_loop_block(FILE *, const SdsSourceFlowBlock *, char);
 
 typedef struct SdsDumpLoopChunk {
     const struct SdsDumpLoopChunk *next;

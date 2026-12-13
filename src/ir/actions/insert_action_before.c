@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int insert_action_before(int block, int before_action, unsigned int *action, unsigned short block_flags)
 {
   *action = before_action;

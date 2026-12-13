@@ -1,11 +1,12 @@
 /* Moves the replay cursor back one token and restores the associated diagnostic position and saved file names where required. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern char ccm_template_error(char *);
+
+char ccm_template_error(char *);
 extern char str_ungetstok[];
 extern char presumed_name_known;
 extern int diagnostic_position;
-extern char *lib_strcpy(char *, const char *);
+char *lib_strcpy(char *, const char *);
 extern char presumed_file_name[];
 extern char replay_saved_presumed_file[1032];
 extern char source_file_name[1032];

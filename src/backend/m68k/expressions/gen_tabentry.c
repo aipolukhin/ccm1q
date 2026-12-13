@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_gen_tabentry[];
-extern unsigned char *gensym(unsigned int);
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+unsigned char *gensym(unsigned int);
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_empty_24[];
 extern char str_case_0x[];

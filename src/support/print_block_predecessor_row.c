@@ -1,6 +1,7 @@
 /* Print one block's predecessors, wrapping after ten entries. */
 #include "compiler_abi.h"
-extern int lib_fprintf(FILE *, const char *, ...);
+
+int lib_fprintf(FILE *, const char *, ...);
 int print_block_predecessor_row(const SdsSourceFlowBlock *, FILE *);
 
 int print_block_predecessor_row(const SdsSourceFlowBlock *block, FILE *stream)

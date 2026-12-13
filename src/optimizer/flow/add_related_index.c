@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int *allocate_related_index_chunk(unsigned int *);
+
+unsigned int *allocate_related_index_chunk(unsigned int *);
 SdsSourceOwnerIndexChunk *add_related_index(SdsSourceUseRecord *source_use, unsigned int related_index);
 
 SdsSourceOwnerIndexChunk *add_related_index(

@@ -1,8 +1,9 @@
 /* Searches the primary nonvirtual base chain for an existing virtual slot. */
 #include "compiler_abi.h"
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int cxx_find_virtual_slot(SdsSymbol *, char *Str2, SdsTypeHeader *first_type);
+
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int cxx_find_virtual_slot(SdsSymbol *, char *Str2, SdsTypeHeader *first_type);
 extern char identifier_text;
 int cxx_get_inherited_virtual_slot(SdsSymbol *class_record, SdsTypeHeader *requested_type)
 {

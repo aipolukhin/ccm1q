@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+
 extern int current_block;
 extern SdsBasicBlock *unit_block;
-extern int genblk(SdsBasicBlock *first_block);
-extern int init_generation(struct SdsBasicBlock *);
+int genblk(SdsBasicBlock *first_block);
+int init_generation(struct SdsBasicBlock *);
 int flush_unit_block()
 {
   if ( (SdsBasicBlock *)current_block != unit_block )

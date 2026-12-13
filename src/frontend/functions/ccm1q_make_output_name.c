@@ -1,13 +1,13 @@
 /* Build a temporary path from the three-character prefix and process digits. */
 #include "compiler_abi.h"
 
-extern char *set_temporary_prefix(void);
+char *set_temporary_prefix(void);
 extern char temporary_prefix_ready;
-extern int lib_sprintf(char *destination, const char *format, ...);
+int lib_sprintf(char *destination, const char *format, ...);
 extern char temporary_basename[16];
 extern char temporary_name_format[];
 extern char temporary_process_digits[8];
-extern char *join_path(char *directory, char *path);
+char *join_path(char *directory, char *path);
 extern char *temporary_directory;
 char *ccm1q_make_output_name(const char *prefix)
 {

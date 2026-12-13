@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern SdsSourceBinding **allocate_binding(SdsSourceBinding **output);
-extern unsigned int lifetime_ordinal(SdsSourceBinding *binding);
+
+SdsSourceBinding **allocate_binding(SdsSourceBinding **output);
+unsigned int lifetime_ordinal(SdsSourceBinding *binding);
 SdsSourceBinding *new_owner_binding(SdsSourceScopeOwner *owner)
 {
   unsigned int ordinal;

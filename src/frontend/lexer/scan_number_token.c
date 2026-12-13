@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
 #include "scanner_text.h"
 #include "scanner_tokens.h"
-extern int source_getc();
+
+int source_getc();
 extern char identifier_extra_char;
 extern int lib_mb_cur_max;
 extern char *lib_pctype;
-extern int lib_isctype(int C, int Type);
-extern int src_push(int);
+int lib_isctype(int C, int Type);
+int src_push(int);
 short scan_number_token(int unused, char first_char)
 {
   int class_bits;

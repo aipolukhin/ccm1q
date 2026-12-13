@@ -1,14 +1,15 @@
 /* Emits the queued static initialization expressions and marks the function as containing a call when needed. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern SdsAction *add_scope_begin();
-extern unsigned int place_new_label(int);
+
+SdsAction *add_scope_begin();
+unsigned int place_new_label(int);
 extern SdsNameListBlock *cxx_static_constructor_list;
-extern void cxx_rebind_initializer_symbols(SdsExpression *);
+void cxx_rebind_initializer_symbols(SdsExpression *);
 extern int function_call_count;
-extern int cxx_tree_has_function_call(SdsExpression *);
-extern SdsAction *add_statement_expression(int);
-extern SdsAction *add_scope_end();
+int cxx_tree_has_function_call(SdsExpression *);
+SdsAction *add_statement_expression(int);
+SdsAction *add_scope_end();
 int cxx_emit_module_initializers(int mode)
 {
   (void)mode;

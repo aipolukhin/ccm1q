@@ -48,10 +48,8 @@ enum {
   SWITCH_USES_DIRECT_TABLE = 2,
 };
 
-/* Five relocated 0x30-byte rows beginning at switch_strategies.
- * Callback results are discarded here. Keep the individual C signatures
- * and use the argument words starting at 0x1c for both calls.
- */
+/* Each strategy supplies a cost estimate and an emitter. The dispatcher
+ * uses the strategy's argument values and discards the callback results. */
 typedef union SdsSwitchCostRoutine {
   unsigned int (*linearu)(int, int, unsigned int *, unsigned int *, int *);
   int (*direct)(unsigned int *, int, unsigned int *, unsigned int *, int);

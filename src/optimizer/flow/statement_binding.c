@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
-extern int bv_test(unsigned int *, unsigned int);
-extern SdsSourceBinding *new_binding_at(SdsSourceScopeOwner *owner, unsigned int raw_context, int list_selector);
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+
+int bv_test(unsigned int *, unsigned int);
+SdsSourceBinding *new_binding_at(SdsSourceScopeOwner *owner, unsigned int raw_context, int list_selector);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 SdsSourceBinding *statement_binding(SdsSourceScopeOwner *owner, unsigned int statement_index)
 {
   struct SdsSourceBinding *binding;

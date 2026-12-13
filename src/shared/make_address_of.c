@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern unsigned char *decay_operand(unsigned char *);
-extern int ccm_raw_template_message(char *Source);
+
+unsigned char *decay_operand(unsigned char *);
+int ccm_raw_template_message(char *Source);
 extern char str_need_pointer_operand_for_o[];
-extern int make_int_constant(int);
-extern int header_is_pointer(SdsTypeHeader *type_header);
+int make_int_constant(int);
+int header_is_pointer(SdsTypeHeader *type_header);
 extern char str_cannot_take_address_of_register[];
-extern int cxx_note_addressed_symbol(SdsExpression *, int);
+int cxx_note_addressed_symbol(SdsExpression *, int);
 int make_address_of(unsigned char *operand)
 {
   SdsTypeHeader *address_operand;

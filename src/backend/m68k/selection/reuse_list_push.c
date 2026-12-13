@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_adding_r_rdmem_used[];
 extern char *register_names;
-extern void dump_assembly_expression(const SdsExpression *);
-extern int flush_stream(FILE *Stream);
+void dump_assembly_expression(const SdsExpression *);
+int flush_stream(FILE *Stream);
 SdsReuseEntry *reuse_list_push(SdsReuseEntry **head, SdsReuseEntry *entry)
 {
   if ( compiler_options.trace_register_value_reuse )

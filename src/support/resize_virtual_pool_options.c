@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
+
 extern SdsVirtualPoolOptions *virtual_pool_options;
 extern SdsVirtualPoolOptions fixed_virtual_pool_options[];
 void resize_virtual_pool_options(int exponent)

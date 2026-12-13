@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern int new_block();
-extern int ccm_template_error(char *Source);
+
+int new_block();
+int ccm_template_error(char *Source);
 extern char str_bb_beg[];
 extern int current_block;
 int bb_beg()

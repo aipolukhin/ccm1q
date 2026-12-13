@@ -4,13 +4,13 @@
 
 extern SdsSubexpression *subexpression_head;
 extern SdsSubexpression *subexpression_tail;
-extern SdsSubexpression **allocate_subexpression(SdsSubexpression **slot);
-extern int promote_costly_objects(void);
-extern int replace_common_subexpression(void);
-extern int scan_block_subexpressions(const SdsSourceFlowBlock *block);
-extern int vfree(char *, unsigned int);
+SdsSubexpression **allocate_subexpression(SdsSubexpression **slot);
+int promote_costly_objects(void);
+int replace_common_subexpression(void);
+int scan_block_subexpressions(const SdsSourceFlowBlock *block);
+int vfree(char *, unsigned int);
 extern void *ccm1q_ref_tail_merge_pool;
-extern unsigned int dump_blocks(const SdsBasicBlock *block);
+unsigned int dump_blocks(const SdsBasicBlock *block);
 int local_subexpressions(SdsBasicBlock *first_block)
 {
   int result;

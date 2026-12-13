@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_cpytrklist[];
-extern SdsReuseEntry *copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list);
+SdsReuseEntry *copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list);
 extern SdsReuseEntry *reuse_entries;
-extern int *allocate_block8(int *);
+int *allocate_block8(int *);
 SdsReuseSnapshot *save_reuse_list()
 {
   int saved_reference_count;

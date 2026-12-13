@@ -1,7 +1,8 @@
 /* Links a saved token at the end of the replay list and returns the appended token. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern char ccm_template_error(char *);
+
+char ccm_template_error(char *);
 extern char str_addstok[];
 SdsSavedToken *append_saved_token(SdsSavedToken *token, SdsTokenReplay *stream)
 {

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int *rebuild_block_items(unsigned int *block)
 {
   int *result;

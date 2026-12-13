@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern SdsAction **alloc_action(SdsAction **output);
-extern int insert_action_before(int, int, unsigned int *, unsigned short);
+
+SdsAction **alloc_action(SdsAction **output);
+int insert_action_before(int, int, unsigned int *, unsigned short);
 SdsAction *add_svstk_push(int block, int before_action)
 {
   SdsAction *output;

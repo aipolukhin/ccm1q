@@ -1,13 +1,14 @@
 /* Builds the derivation for the synthesized construction or destruction callback. */
 #include "compiler_abi.h"
-extern SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
-extern int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
+
+SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
+int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
 extern SdsTypeHeader cxx_void_pointer_type;
 extern char vector_allocation_formal_object_name[4];
 extern SdsTypeHeader int_type_header;
 extern char vector_allocation_formal_count_name[4];
-extern void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
-extern unsigned int *allocate_derivation_table(unsigned int *table_out, int entry_count);
+void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
+unsigned int *allocate_derivation_table(unsigned int *table_out, int entry_count);
 SdsDerivationEntry *cxx_make_vector_new_delete_formals(int is_destruction)
 {
   int argument_bytes;

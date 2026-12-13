@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
+
 extern short ccm_type_widths[];
-extern int report_format_0x12(char *Format, int);
+int report_format_0x12(char *Format, int);
 extern char str_variable_being_compared_to_ou[];
 extern char str_signed[];
-extern int fits_signed(int, int);
+int fits_signed(int, int);
 extern char str_unsigned_6[];
-extern int fits_unsigned(int, int);
+int fits_unsigned(int, int);
 char narrow_comparison_type(unsigned char *kind_byte, int constant, int constant_unsigned, char other_kind)
 {
   char result_code;

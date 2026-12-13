@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char float_rules_flag;
 int register_class_conversion(int first_type_class, int second_type_class, int ignored_register_id)
 {

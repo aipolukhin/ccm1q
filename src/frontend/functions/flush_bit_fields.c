@@ -3,11 +3,11 @@
 
 extern short short_type_width;
 extern short char_type_width;
-extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header,
+int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header,
                                            int allocation_mode, void **diagnostic_context);
 extern short ccm_type_widths[];
-extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-extern int set_derivation(int header, int entry, int kind, int payload);
+unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+int set_derivation(int header, int entry, int kind, int payload);
 void flush_bit_fields(SdsSymbol **first_member, int *byte_count,
                                signed char *used_bits, int allocation_mode);
 

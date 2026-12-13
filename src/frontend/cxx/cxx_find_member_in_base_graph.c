@@ -1,10 +1,11 @@
 /* Searches the class and its bases, recording the member, base path, effective access and virtual owner. Returns -1 for no match, 0 for a unique match and 1 for ambiguity. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern int cxx_class_base_relationship(int, SdsSymbol *);
+
+SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+int cxx_class_base_relationship(int, SdsSymbol *);
 extern int cxx_conflicting_base_path;
 struct CxxLookupPath
 {
@@ -68,7 +69,6 @@ static int find_member_in_base_graph(
   SdsSymbol *selected_base;
   struct CxxLookupPath scope_path = {parent_path, scope_class, is_virtual_edge};
   int child_status;
-   
 
 
   int selected_access = initial_access;

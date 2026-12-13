@@ -1,6 +1,7 @@
 /* Print a loop block index and its e and t membership markers. */
 #include "compiler_abi.h"
-extern int lib_fprintf(FILE *, const char *, ...);
+
+int lib_fprintf(FILE *, const char *, ...);
 int print_loop_block(FILE *, const SdsSourceFlowBlock *, char);
 
 int print_loop_block(FILE *stream, const SdsSourceFlowBlock *block, char flags)

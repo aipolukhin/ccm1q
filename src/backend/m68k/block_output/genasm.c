@@ -1,25 +1,26 @@
 /* The assembly format that reaches this access treats the first word of source-analysis payload
  * +0x0c as a gensym ID. Zero elides the name. */
 #include "compiler_abi.h"
+
 extern char *a6_offset_forms;
 extern char *a7_offset_forms;
 extern char frame_pointer_mode;
-extern unsigned int genasm_put_raw(char *, unsigned char *, unsigned char *, char);
-extern void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
+unsigned int genasm_put_raw(char *, unsigned char *, unsigned char *, char);
+void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
 extern char asm_base_label_prefix[];
-extern unsigned char *gensym(unsigned int);
-extern char *format_number(char *Destination, unsigned int, int);
+unsigned char *gensym(unsigned int);
+char *format_number(char *Destination, unsigned int, int);
 extern char asm_negative_offset_sign[];
 extern int ccm_adjusted_negative_constant;
-extern char *ccm_register_text(unsigned char);
-extern int ccm_template_error(char *Source);
+char *ccm_register_text(unsigned char);
+int ccm_template_error(char *Source);
 extern char str_genasm_bad_symbol[];
 extern char str_genasm_bad_type[];
-extern int lib_flsbuf(int Ch, FILE *File);
+int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
-extern int lib_fputs(const char *Buffer, FILE *Stream);
+int lib_fputs(const char *Buffer, FILE *Stream);
 extern char asm_marker_line_end[];
-extern int check_output_stream(int);
+int check_output_stream(int);
 int genasm(int *pieces, unsigned int event_index)
 {
   char *register_name;

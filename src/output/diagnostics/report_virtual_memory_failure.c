@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+
 extern char diagnostic_message;
 extern char str_out_of_memory_compile_again_wit[];
-extern char report_fatal_error(char *);
-extern char report_diagnostic(unsigned int);
+char report_fatal_error(char *);
+char report_diagnostic(unsigned int);
 char report_virtual_memory_failure(void)
 {
   if (diagnostic_message == '-')

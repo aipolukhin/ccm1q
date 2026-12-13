@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int copy_token_text(int token, unsigned char *out_text, int capacity)
 {
   unsigned int *cell;

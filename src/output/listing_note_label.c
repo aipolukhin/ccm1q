@@ -1,19 +1,20 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+
 extern char position_saved;
 extern char saved_name_known;
 extern char presumed_name_known;
 extern int token_position;
 extern char listing_line_cache[];
-extern unsigned short *format_listing_line_number(unsigned short, char *);
+unsigned short *format_listing_line_number(unsigned short, char *);
 extern FILE *listing_stream;
-extern int lib_fputs(const char *, FILE *);
-extern int lib_fputc(int, FILE *);
+int lib_fputs(const char *, FILE *);
+int lib_fputc(int, FILE *);
 extern char saved_source_file_name[];
 extern char saved_presumed_name[];
 extern char source_file_name[];
 extern char presumed_file_name[];
-extern int check_output_stream(int);
+int check_output_stream(int);
 int listing_note_label(char *identifier, int is_definition)
 {
   int listing_status = compiler_options.list_symbol_definitions_only;

@@ -1,15 +1,16 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int type_base_code(unsigned char *);
+
+int type_base_code(unsigned char *);
 extern int cxx_constructor_initializer;
 extern int initializer_offset;
-extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
-extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-extern unsigned int initialize_array(SdsTypeHeader *source);
-extern void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized);
-extern void initialize_struct(SdsTypeHeader *);
-extern int cxx_is_constructed_aggregate(SdsTypeHeader *);
-extern void initialize_scalar(SdsTypeHeader *);
+int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
+unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+unsigned int initialize_array(SdsTypeHeader *source);
+void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized);
+void initialize_struct(SdsTypeHeader *);
+int cxx_is_constructed_aggregate(SdsTypeHeader *);
+void initialize_scalar(SdsTypeHeader *);
 int layout_initializer_type(SdsTypeHeader *type_header)
 {
   int byte_count;

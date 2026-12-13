@@ -1,8 +1,9 @@
 /* Prepends the record to its name hash bucket and assigns the 16-bit class scope number. */
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
+
 extern SdsSymbol *identifier_buckets[256];
-extern int identifier_hash(const char *identifier);
+int identifier_hash(const char *identifier);
 short cxx_insert_symbol_at_scope(SdsSymbol *symbol, short insertion_scope)
 {
   SdsSymbol **bucket;

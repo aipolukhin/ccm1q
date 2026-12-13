@@ -2,19 +2,20 @@
 #include "compiler_abi.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *parameter_type);
-extern short push_numbered_scope();
-extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
+
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *parameter_type);
+short push_numbered_scope();
+int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_thunk_this_parameter[];
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_dtor[];
 extern char str_thunk_that_parameter[];
-extern int *allocate_derivation_table(int *, short);
-extern int set_derivation(int, int, int, int);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int set_derivation_at(int, int, int, int);
-extern int cxx_encode_formal_byte_count(int);
+int *allocate_derivation_table(int *, short);
+int set_derivation(int, int, int, int);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int set_derivation_at(int, int, int, int);
+int cxx_encode_formal_byte_count(int);
 SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size)
 {
   unsigned int class_referent;

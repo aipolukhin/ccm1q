@@ -1,8 +1,8 @@
 /* Shift a nonzero mantissa word until its high bit is set. */
 #include "compiler_abi.h"
 
-extern int leading_zero_count(int word);
-extern int shift_word_left(unsigned int *word, int shift_count, unsigned int fill_bits);
+int leading_zero_count(int word);
+int shift_word_left(unsigned int *word, int shift_count, unsigned int fill_bits);
 int normalize32(unsigned int *mantissa)
 {
     if (!*mantissa || (*mantissa & 0x80000000u))

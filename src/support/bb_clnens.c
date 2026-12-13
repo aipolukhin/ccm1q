@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 
-extern void reset_expression_rewrite_state(int expression);
-extern char ccm_template_error(char *message);
+void reset_expression_rewrite_state(int expression);
+char ccm_template_error(char *message);
 extern char unknown_action[];
 void bb_clnens(SdsAction *first_action)
 {

@@ -1,6 +1,7 @@
 /* Allocate 8 bytes from the block part pool and return the output slot. */
 #include "compiler_abi.h"
-extern unsigned int bufd_ptrs(void *, int);
+
+unsigned int bufd_ptrs(void *, int);
 extern void *block_part_pool;
 unsigned int *allocate_block8(unsigned int *allocation_out)
 {

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int opcode_present;
 extern char wanted_opcode;
 void opcode_present_callback(SdsExpression *node)

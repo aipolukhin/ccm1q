@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
-extern unsigned int ccm_adjust_constant_bits(int, int);
-extern unsigned int constant_fits_width(int, int);
-extern unsigned int fits_signed(int, int);
-extern unsigned int fits_unsigned(int, int);
-extern int is_single_bit_in(int constant_word, int selector, int type_header_address);
-extern int ccm1q_table_failure(char *Format, int);
+
+unsigned int ccm_adjust_constant_bits(int, int);
+unsigned int constant_fits_width(int, int);
+unsigned int fits_signed(int, int);
+unsigned int fits_unsigned(int, int);
+int is_single_bit_in(int constant_word, int selector, int type_header_address);
+int ccm1q_table_failure(char *Format, int);
 extern char str_chkcon[];
 int chkcon(int constant_word, int selector, int type_header_address)
 {

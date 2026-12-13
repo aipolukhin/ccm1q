@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+
 extern char *option_true_spellings[];
 extern char *option_false_spellings[];
-extern int compare_folded(unsigned char *, char *);
-extern char report_fatal_with_two_values(char *, int, int);
+int compare_folded(unsigned char *, char *);
+char report_fatal_with_two_values(char *, int, int);
 extern char str_requires_a_boolean_val[];
 int read_option_boolean(char *value, int letter, const char *name)
 {

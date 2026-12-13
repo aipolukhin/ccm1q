@@ -1,16 +1,17 @@
- 
+
 
 #include "compiler_abi.h"
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void bv_and(unsigned int *, int *);
-extern int bv_next_set(unsigned int *, int);
-extern int free_bitmap(SdsBitmapChunk *bitmap);
-extern SdsSourceRelatedRecord *get_def_handle(unsigned int event_index);
-extern int ccm_template_error(char *Source);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_and(unsigned int *, int *);
+int bv_next_set(unsigned int *, int);
+int free_bitmap(SdsBitmapChunk *bitmap);
+SdsSourceRelatedRecord *get_def_handle(unsigned int event_index);
+int ccm_template_error(char *Source);
 extern char str_scan_defs[];
-extern int list_contains(unsigned int *, int);
+int list_contains(unsigned int *, int);
 extern int ccm1q_ref_membership;
 extern char str_scan_defs_2[];
 int scan_defs(int item, int owner)

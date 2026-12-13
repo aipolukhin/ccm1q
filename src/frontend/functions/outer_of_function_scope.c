@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int function_block_scope;
 int outer_of_function_scope(int scope)
 {

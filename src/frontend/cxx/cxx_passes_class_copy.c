@@ -1,16 +1,17 @@
 /* Checks for copy construction, virtual structure or a nontrivial base or member after unwrapping array element types. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-extern int ccm_derivation_kind(SdsTypeHeader *);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
-extern SdsSymbol *cxx_find_copy_constructor(SdsSymbol *);
-extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *);
-extern SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *);
-extern SdsSymbol *next_base_class_record(SdsSymbol *);
-extern SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
-extern int is_struct_or_union_type(const SdsTypeHeader *);
+
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
+int ccm_derivation_kind(SdsTypeHeader *);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
+SdsSymbol *cxx_find_copy_constructor(SdsSymbol *);
+SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *);
+SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *);
+SdsSymbol *next_base_class_record(SdsSymbol *);
+SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
+int is_struct_or_union_type(const SdsTypeHeader *);
 int cxx_passes_class_copy(const SdsTypeHeader *source_type)
 {
   SdsTypeHeader element_type;

@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
-extern int condition_code(SdsTypeHeader *condition, int jump_pair);
-extern int set_statement_position(int);
-extern unsigned int emit_pending_label(unsigned int, unsigned int, int);
-extern void emit_jump_to_label(int, unsigned int, char *Source);
-extern int put_internal_label_line(unsigned int);
+
+int condition_code(SdsTypeHeader *condition, int jump_pair);
+int set_statement_position(int);
+unsigned int emit_pending_label(unsigned int, unsigned int, int);
+void emit_jump_to_label(int, unsigned int, char *Source);
+int put_internal_label_line(unsigned int);
 void emit_folded_exit(int statement, SdsTypeHeader *condition, unsigned int target_label, char *branch_comment)
 {
   unsigned int jump_pair[2] = { target_label, 0 };

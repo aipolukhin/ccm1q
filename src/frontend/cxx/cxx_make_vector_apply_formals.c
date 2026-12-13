@@ -1,12 +1,13 @@
 /* Builds the derivation of the vector apply callback with two object parameters. */
 #include "compiler_abi.h"
-extern SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
-extern int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
+
+SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
+int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
 extern SdsTypeHeader cxx_void_pointer_type;
 extern char vector_apply_formal_destination_name[4];
 extern char vector_apply_formal_source_name[4];
-extern void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
-extern unsigned int *allocate_derivation_table(unsigned int *table_out, int entry_count);
+void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
+unsigned int *allocate_derivation_table(unsigned int *table_out, int entry_count);
 SdsDerivationEntry *cxx_make_vector_apply_formals(void)
 {
   int bytes_with_destination;

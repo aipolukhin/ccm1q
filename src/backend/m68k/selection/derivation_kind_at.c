@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+
+int ccm_derivation_kind(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int depth)
 {
   SdsDerivationEntry *derivation_table;

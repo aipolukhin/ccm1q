@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern int lib_ftell(FILE *Stream);
+
+int lib_ftell(FILE *Stream);
 extern FILE *asm_output;
-extern int lib_fseek(FILE *Stream, int Offset, int Origin);
-extern int lib_fputs(const char *Buffer, FILE *Stream);
+int lib_fseek(FILE *Stream, int Offset, int Origin);
+int lib_fputs(const char *Buffer, FILE *Stream);
 extern char keep_drop_region_marker[3];
 extern char keep_nested_drop_region_marker[3];
 int keep_drop_region(int before_position, int after_position)

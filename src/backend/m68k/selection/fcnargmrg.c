@@ -1,15 +1,16 @@
 /* The argument merge clears bit 1 in the descriptor flags at +0x08 when processing case 4. */
 #include "compiler_abi.h"
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int ccm_template_error(char *Source);
+
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int ccm_template_error(char *Source);
 extern char str_fcnargmrg_no_barg1[];
 extern char str_fcnargmrg_no_barg2[];
-extern unsigned int descriptor_class_code(unsigned int);
-extern void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
+unsigned int descriptor_class_code(unsigned int);
+void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
 extern char identifier_text;
 extern char str_fcnargmrg_xxxcbp[];
-extern unsigned int parameter_bytes(SdsFunctionDescriptor *);
-extern int report_error_with_text(char *Format, int);
+unsigned int parameter_bytes(SdsFunctionDescriptor *);
+int report_error_with_text(char *Format, int);
 extern char differing_function_argument_size_warning;
 extern char str_fcnargmrg_bad_category[];
 void fcnargmrg(SdsTypeHeader *first_header, SdsTypeHeader *second_header)

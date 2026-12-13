@@ -1,11 +1,12 @@
 /* Print source object flags, storage or frequency class, and expression. */
 #include "compiler_abi.h"
-extern int lib_fprintf(FILE *, const char *, ...);
-extern int lib_fflush(FILE *);
-extern const char *print_object_dump_flag(FILE *, int, const char *, const char *);
-extern const char *format_source_object_name(const SdsSourceScopeOwner *, char *);
-extern char ccm_template_error(const char *);
-extern int dump_expression_node(int);
+
+int lib_fprintf(FILE *, const char *, ...);
+int lib_fflush(FILE *);
+const char *print_object_dump_flag(FILE *, int, const char *, const char *);
+const char *format_source_object_name(const SdsSourceScopeOwner *, char *);
+char ccm_template_error(const char *);
+int dump_expression_node(int);
 extern FILE debug_output_file;
 extern SdsSourceScopeOwner *scope_owner_list;
 int dump_source_objects(void)

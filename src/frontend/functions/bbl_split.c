@@ -1,14 +1,15 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_bbl_split_bn[];
-extern int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_an[];
 extern char bbl_split_trace_end[];
-extern int bbl_beg(int);
-extern int *rebuild_block_items(unsigned int *original_block);
-extern int bbc_hascode(int original_block);
+int bbl_beg(int);
+int *rebuild_block_items(unsigned int *original_block);
+int bbc_hascode(int original_block);
 int bbl_split(int original_block, int first_moved_action)
 {
   unsigned int *last_kept_action;

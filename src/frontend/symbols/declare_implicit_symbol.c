@@ -1,26 +1,27 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern char cxx_report_overload_mismatch(SdsTypeHeader *, SdsTypeHeader *);
-extern int report_error_with_text(char *Format, int);
+
+SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
+int copy_words8(unsigned int *, unsigned int *);
+char cxx_report_overload_mismatch(SdsTypeHeader *, SdsTypeHeader *);
+int report_error_with_text(char *Format, int);
 extern char str_type_mismatch_on[];
 extern char identifier_text;
-extern int report_format_0x12(char *Format, int);
-extern int isfcncd(SdsTypeHeader *type_header);
-extern unsigned int types_assignable(SdsTypeHeader *, SdsTypeHeader *, bool);
+int report_format_0x12(char *Format, int);
+int isfcncd(SdsTypeHeader *type_header);
+unsigned int types_assignable(SdsTypeHeader *, SdsTypeHeader *, bool);
 extern char str_inconsistent_linkage_for[];
-extern int cxx_linkage_differs(SdsSymbol *);
+int cxx_linkage_differs(SdsSymbol *);
 extern char current_storage_class;
 extern int scope_stack_top;
-extern unsigned int fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *);
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+unsigned int fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *);
+int ccm_derivation_kind(SdsTypeHeader *type_header);
 extern char str_identifier_redefined[];
 extern char str_using_previous_type_for[];
-extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
-extern int ccm_new_internal_name_id();
-extern int header_is_function(SdsTypeHeader *type_header);
-extern int ccm_install_internal_symbol(int, int);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
+int ccm_new_internal_name_id();
+int header_is_function(SdsTypeHeader *type_header);
+int ccm_install_internal_symbol(int, int);
 int declare_implicit_symbol(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name)
 {
   int local_binding;

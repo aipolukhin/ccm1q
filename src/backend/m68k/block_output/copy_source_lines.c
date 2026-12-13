@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
-extern int lib_filbuf(FILE *File);
+
+int lib_filbuf(FILE *File);
 extern FILE *source_listing_stream;
 extern int listing_last_line;
-extern int lib_flsbuf(int Ch, FILE *File);
+int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
-extern int check_output_stream(int);
+int check_output_stream(int);
 void copy_source_lines(unsigned int wanted_line)
 {
   int at_line_start;

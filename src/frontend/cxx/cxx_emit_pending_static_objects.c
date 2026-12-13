@@ -3,22 +3,23 @@
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
+
 extern SdsNameListBlock *cxx_virtual_cast_thunk_groups;
 extern int cxx_virtual_cast_group_count;
 extern int cxx_active_thunk_kind;
 extern SdsSymbol *cxx_active_thunk_original_method;
 extern char identifier_text[256];
-extern char *lib_strcpy(char *destination, const char *source);
-extern unsigned char *ccm_symbol_text(int symbol);
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int type_alignment(SdsTypeHeader *type_header);
-extern SdsAction *add_data_int(unsigned int space, unsigned int value, unsigned int width);
-extern char cxx_emit_deferred_definition(SdsSymbol *function_record);
-extern int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
-extern SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size);
-extern char cxx_compile_synthesized_function(int create_temporary_definition, int mark_definition, SdsSymbol *function_record, SdsDerivationEntry *formal_derivation, int (*emit_body)(int));
-extern int cxx_emit_virtual_cast_thunk(int parse_flags);
-extern int header_is_function(SdsTypeHeader *type_header);
+char *lib_strcpy(char *destination, const char *source);
+unsigned char *ccm_symbol_text(int symbol);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+int type_alignment(SdsTypeHeader *type_header);
+SdsAction *add_data_int(unsigned int space, unsigned int value, unsigned int width);
+char cxx_emit_deferred_definition(SdsSymbol *function_record);
+int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
+SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size);
+char cxx_compile_synthesized_function(int create_temporary_definition, int mark_definition, SdsSymbol *function_record, SdsDerivationEntry *formal_derivation, int (*emit_body)(int));
+int cxx_emit_virtual_cast_thunk(int parse_flags);
+int header_is_function(SdsTypeHeader *type_header);
 SdsNameListBlock *cxx_emit_pending_static_objects(SdsNameListBlock **head);
 
 static SdsVirtualCastThunkGroup *queued_thunk_group(SdsSymbol *record);

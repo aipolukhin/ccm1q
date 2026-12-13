@@ -2,20 +2,21 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int *new_scoped_symbol(int *, char *Source, char);
+
+int copy_words8(unsigned int *, unsigned int *);
+int *new_scoped_symbol(int *, char *Source, char);
 extern char reference_wrapper_tag_name[4];
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int make_tagged_type(int, int);
-extern short push_new_scope();
-extern int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
-extern void advance_scope_stack();
-extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+int make_tagged_type(int, int);
+short push_new_scope();
+int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
+void advance_scope_stack();
+int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char reference_wrapper_end_name[4];
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *make_indirection(SdsExpression *);
-extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *make_indirection(SdsExpression *);
+SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsExpression *cxx_build_reference_member_copy(unsigned int *member_type, SdsExpression *destination_object, SdsExpression *source_object)
 {
   int record_bytes;

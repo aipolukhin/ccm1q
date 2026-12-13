@@ -4,38 +4,39 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern short push_numbered_scope();
-extern SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
-extern int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
+
+short push_numbered_scope();
+SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
+int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
 extern SdsTypeHeader cxx_void_pointer_type;
 extern char vector_apply_destination_argument_name[4];
 extern char vector_apply_source_argument_name[4];
 extern SdsTypeHeader *sizeof_result_type;
 extern char vector_apply_element_size_name[4];
 extern char vector_apply_extent_name[4];
-extern SdsDerivationEntry *cxx_make_vector_apply_formals(void);
+SdsDerivationEntry *cxx_make_vector_apply_formals(void);
 extern char vector_apply_function_argument_name[4];
-extern void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
-extern int *allocate_derivation_table(int *, short);
-extern int set_derivation_at(int, int, int, int);
-extern int copy_words8(unsigned int *, unsigned int *);
+void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
+int *allocate_derivation_table(int *, short);
+int set_derivation_at(int, int, int, int);
+int copy_words8(unsigned int *, unsigned int *);
 extern SdsTypeHeader vector_apply_type;
-extern unsigned int mark_parameters(SdsTypeHeader *type_header);
-extern char *lib_strcpy(char *Destination, const char *Source);
+unsigned int mark_parameters(SdsTypeHeader *type_header);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_vector_apply[];
-extern SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
-extern int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
-extern void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
-extern SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);
-extern short queue_cxx_static_initializer(SdsSymbol *symbol);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
-extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *decay_operand(SdsExpression *source);
+SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
+int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
+void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
+SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);
+short queue_cxx_static_initializer(SdsSymbol *symbol);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+SdsExpression *decay_operand(SdsExpression *source);
 extern SdsSymbol *diagnostic_function_symbol;
-extern SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
+SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 SdsExpression *cxx_build_vector_apply_call(SdsExpression *node, SdsExpression *counterpart, signed int element_size, int array_bytes, SdsSymbol *symbol, SdsSymbol *class_record);
 
 SdsExpression *cxx_build_vector_apply_call(

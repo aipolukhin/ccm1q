@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
+
 extern char diagnostic_context_buffer;
-extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
+int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_function_name_context[];
 extern int diagnostic_function_symbol;
 extern char str_no_function_name[4];
-extern char *lib_strchr(const char *Str, int Val);
+char *lib_strchr(const char *Str, int Val);
 extern char str_argument[];
 char *diagnostic_context_text(int argument_index)
 {

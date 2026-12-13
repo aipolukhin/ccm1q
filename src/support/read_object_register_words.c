@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-extern int read_object_trailing_words(const SdsObjectRecordHeader *header, const unsigned int *words, unsigned int *trailing, int count);
+int read_object_trailing_words(const SdsObjectRecordHeader *header, const unsigned int *words, unsigned int *trailing, int count);
 unsigned int read_object_register_words(const SdsObjectRecordHeader *header, const unsigned int *words, unsigned int *frame_word, unsigned int *registers_word);
 
 unsigned int read_object_register_words(const SdsObjectRecordHeader *header,

@@ -1,6 +1,7 @@
 /* Validate the member and object types, adjust for class inheritance, and build the field lvalue or method expression and object argument. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+
 extern char str_member_pointer_must_follow_op[];
 extern char str_member_pointer_must_follow_o[];
 extern char str_class_object_must_precede_ope[];
@@ -12,41 +13,41 @@ extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 extern SdsTypeHeader *sizeof_result_type;
 extern int cxx_call_object;
 
-extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
-extern char ccm_raw_template_message(char *message);
-extern SdsExpression *make_int_constant(unsigned int value);
-extern int derivation_has_kind16(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *cxx_member_address(SdsExpression *expression);
-extern int header_is_pointer(SdsTypeHeader *type_header);
-extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
-extern char *cxx_class_name_text(SdsSymbol *class_record);
-extern char report_error_with_two_texts(char *format, int first, int second);
-extern char cxx_report_ambiguous_lookup(int lookup_class, int path, int base_class);
-extern int cxx_base_is_inaccessible(SdsSymbol *derived_class, SdsSymbol *base, int diagnose);
-extern SdsExpression *cxx_build_base_object_argument(SdsExpression *object_address, SdsSymbol *derived_class, SdsSymbol *base_record);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *copy_expression_tree(SdsExpression *expression);
-extern int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
-extern SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern SdsExpression *make_indirection(SdsExpression *address);
-extern SdsExpression *cxx_copy_stable_object_expression(SdsExpression *object_expression);
-extern SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_header);
-extern SdsExpression *backend_copy_expression_node(const void *source);
-extern SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
-extern SdsExpression *make_conditional(SdsExpression *test, SdsExpression *true_value, SdsExpression *false_value);
-extern SdsExpression *make_symbol_value(SdsSymbol *symbol, SdsTypeHeader *type_header, int flags);
-extern SdsExpression **node_allocate(SdsExpression **output);
-extern int make_tagged_type(int type_header, int class_record);
-extern SdsExpression *make_assignment(int opcode, SdsExpression *left, SdsExpression *right);
-extern SdsExpression *make_comma_expression(int opcode, SdsExpression *first, SdsExpression *second);
+unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+char ccm_raw_template_message(char *message);
+SdsExpression *make_int_constant(unsigned int value);
+int derivation_has_kind16(SdsTypeHeader *type_header);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsExpression *cxx_member_address(SdsExpression *expression);
+int header_is_pointer(SdsTypeHeader *type_header);
+int derivation_kind_at(SdsTypeHeader *type_header, int index);
+SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
+char *cxx_class_name_text(SdsSymbol *class_record);
+char report_error_with_two_texts(char *format, int first, int second);
+char cxx_report_ambiguous_lookup(int lookup_class, int path, int base_class);
+int cxx_base_is_inaccessible(SdsSymbol *derived_class, SdsSymbol *base, int diagnose);
+SdsExpression *cxx_build_base_object_argument(SdsExpression *object_address, SdsSymbol *derived_class, SdsSymbol *base_record);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *make_temporary(SdsTypeHeader *type_header);
+SdsExpression *copy_expression_tree(SdsExpression *expression);
+int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
+SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
+int header_is_function(SdsTypeHeader *type_header);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *make_indirection(SdsExpression *address);
+SdsExpression *cxx_copy_stable_object_expression(SdsExpression *object_expression);
+SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_header);
+SdsExpression *backend_copy_expression_node(const void *source);
+SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
+SdsExpression *make_conditional(SdsExpression *test, SdsExpression *true_value, SdsExpression *false_value);
+SdsExpression *make_symbol_value(SdsSymbol *symbol, SdsTypeHeader *type_header, int flags);
+SdsExpression **node_allocate(SdsExpression **output);
+int make_tagged_type(int type_header, int class_record);
+SdsExpression *make_assignment(int opcode, SdsExpression *left, SdsExpression *right);
+SdsExpression *make_comma_expression(int opcode, SdsExpression *first, SdsExpression *second);
 
 SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_pointer, int through_pointer)
 {

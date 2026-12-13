@@ -1,8 +1,9 @@
 /* Scans nominal records for class i, advancing across nested declaration and formal-parameter groups. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsSymbol *cxx_next_friend_class_record(SdsSymbol *record_scan)
 {
 next_record:

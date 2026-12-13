@@ -1,27 +1,28 @@
 /* Recognize a type name followed by parentheses, then build a scalar conversion or a class temporary through the original initialization helpers. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
+
 extern const int cxx_simple_cast_token_count;
 extern const signed char cxx_simple_cast_tokens[];
 extern const unsigned char cxx_simple_cast_type_kinds[];
 extern char str_too_many_arguments_for_simple_ty[];
-extern int next_token(void);
-extern int unget_token(void);
-extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
-extern int make_tagged_type(int type_header, int descriptor);
-extern SdsExpression *parse_expression(int parser_flags);
-extern SdsExpression *decay_operand(SdsExpression *operand);
-extern int expect_token(int token);
-extern int cxx_argument_tree_count(const SdsExpression *arguments);
-extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type);
-extern SdsExpression *make_variable_node(int symbol_entry);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
-extern SdsExpression *make_int_constant(unsigned int value);
-extern SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *temporary, SdsExpression *initialization);
-extern char ccm_raw_template_message(char *message);
+int next_token(void);
+int unget_token(void);
+unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+int make_tagged_type(int type_header, int descriptor);
+SdsExpression *parse_expression(int parser_flags);
+SdsExpression *decay_operand(SdsExpression *operand);
+int expect_token(int token);
+int cxx_argument_tree_count(const SdsExpression *arguments);
+int is_struct_or_union_type(const SdsTypeHeader *source_type);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type);
+SdsExpression *make_variable_node(int symbol_entry);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
+SdsExpression *make_int_constant(unsigned int value);
+SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *temporary, SdsExpression *initialization);
+char ccm_raw_template_message(char *message);
 int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_name, int parser_flags)
 {
     enum { TOKEN_OPEN_PAREN = 13, TOKEN_CLOSE_PAREN = 14, TOKEN_IDENTIFIER = 57 };

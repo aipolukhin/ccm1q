@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int saved_diagnostic_position;
 extern int diagnostic_position_alternate;
 extern int diagnostic_position;

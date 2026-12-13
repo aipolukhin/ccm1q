@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int single_use_reference(unsigned int *item)
 {
   int *reference;

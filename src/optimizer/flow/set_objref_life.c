@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-extern int ccm_template_error(char *Source);
+
+SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
+int ccm_template_error(char *Source);
 extern char str_set_objref_life[];
 SdsSourceBinding *set_objref_life(void *context, void *owner_identity, SdsSourceBinding *selected_binding);
 

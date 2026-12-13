@@ -6,8 +6,7 @@ extern SdsSubexpression *subexpression_head;
 extern int subexpression_low_cost;
 extern int subexpression_high_cost;
 extern int subexpression_cost_threshold;
-extern int promote_costly_objects(void);
-extern void subtract_tree_counts(SdsExpression *tree, int decrement);
+void subtract_tree_counts(SdsExpression *tree, int decrement);
 
 int promote_costly_objects(void)
 {

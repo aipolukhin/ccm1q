@@ -1,21 +1,22 @@
 /* Ranks an argument against a parameter type, including promotions, qualifying changes, matching function overloads and accessible base conversions. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern int derivation_has_kind8(SdsTypeHeader *);
-extern void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-extern int header_is_function(SdsTypeHeader *);
-extern int base_type_is_array(unsigned char *);
-extern int types_assignable(unsigned int *, unsigned int *, int);
-extern int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-extern int type_base_code(SdsTypeHeader *);
-extern int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
-extern int ccm_derivation_kind(SdsTypeHeader *);
-extern int cxx_integral_promotion_code(SdsTypeHeader *);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);
-extern int header_is_void(unsigned char *);
-extern int backend_type_size_bytes(SdsTypeHeader *);
+
+void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+int derivation_has_kind8(SdsTypeHeader *);
+void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
+int header_is_function(SdsTypeHeader *);
+int base_type_is_array(unsigned char *);
+int types_assignable(unsigned int *, unsigned int *, int);
+int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
+int type_base_code(SdsTypeHeader *);
+int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
+int ccm_derivation_kind(SdsTypeHeader *);
+int cxx_integral_promotion_code(SdsTypeHeader *);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);
+int header_is_void(unsigned char *);
+int backend_type_size_bytes(SdsTypeHeader *);
 int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *parameter_type, SdsExpression *argument)
 {
   enum { NO_CONVERSION = 0, EXACT_MATCH = 1, QUALIFICATION_MATCH = 2, PROMOTION = 3, OTHER_CONVERSION = 4 };

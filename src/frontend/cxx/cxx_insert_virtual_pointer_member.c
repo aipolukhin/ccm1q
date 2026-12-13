@@ -1,16 +1,17 @@
 /* Inserts the hidden virtual table or virtual base pointer member and allocates its offset. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
+
 extern int internal_symbol_tail;
 extern int allocation_size;
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int header_is_function(SdsTypeHeader *type_header);
+int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_vptr[];
 extern char str_ivbp[];
-extern int make_tagged_type(int, int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern unsigned int cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
+int make_tagged_type(int, int);
+int copy_words8(unsigned int *, unsigned int *);
+unsigned int cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
 SdsSymbol *cxx_insert_virtual_pointer_member(SdsSymbol *insertion_point, SdsSymbol *base_type, int *pointer_bytes)
 {
   int member_area_start;

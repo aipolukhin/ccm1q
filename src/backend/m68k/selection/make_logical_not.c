@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned char *decay_operand(unsigned char *);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern void cxx_lower_member_pointer_condition(SdsExpression **);
-extern int derivation_has_kind16(int);
-extern unsigned int make_unary_node(char, unsigned char *, void *);
+
+unsigned char *decay_operand(unsigned char *);
+int copy_words8(unsigned int *, unsigned int *);
+void cxx_lower_member_pointer_condition(SdsExpression **);
+int derivation_has_kind16(int);
+unsigned int make_unary_node(char, unsigned char *, void *);
 extern unsigned int int_type_header[2];
-extern unsigned int constant_is_nonzero(unsigned char *);
-extern int ccm_raw_template_message(char *Source);
+unsigned int constant_is_nonzero(unsigned char *);
+int ccm_raw_template_message(char *Source);
 extern char str_cannot_test_non_scalar_type[];
-extern int make_int_constant(int);
-extern unsigned int header_is_scalar(unsigned char *);
+int make_int_constant(int);
+unsigned int header_is_scalar(unsigned char *);
 int make_logical_not(unsigned char *operand)
 {
   int constant_nonzero;

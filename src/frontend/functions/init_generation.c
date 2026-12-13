@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
-extern unsigned int reset_analysis_state();
+
+unsigned int reset_analysis_state();
 extern SdsBasicBlock *unit_block;
-extern SdsAction *init_block_tail(int);
+SdsAction *init_block_tail(int);
 extern int current_block;
-extern int vfree(char *, unsigned int);
+int vfree(char *, unsigned int);
 extern void *ccm1q_ref_block_part_pool;
 extern void *ccm1q_ref_action_part_pool;
 extern void *ccm1q_ref_pool;
@@ -14,14 +15,14 @@ extern void *ccm1q_ref_loop_pool;
 extern void *ccm1q_ref_member_pool;
 extern void *ccm_owner_pool;
 extern void *ccm1q_ref_object_reference_pool;
-extern void __stdcall reset_state(void);
-extern int reset_pred_chunk_free_list(void);
+void __stdcall reset_state(void);
+int reset_pred_chunk_free_list(void);
 extern int ccm1q_index_chunks;
-extern int ccm_template_error(char *Source);
+int ccm_template_error(char *Source);
 extern char str_initgen[];
-extern int new_block();
-extern void reset_listing_action_state();
-extern int reuse_entries_clear(int);
+int new_block();
+void reset_listing_action_state();
+int reuse_entries_clear(int);
 extern char shift_registers;
 int init_generation(struct SdsBasicBlock *resume_block)
 {

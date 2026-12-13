@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 void mark_tree_bit(int parent_block, unsigned int bit_index)
 {
   int child_block;

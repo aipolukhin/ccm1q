@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_is_mem_exit[];
 extern char str_is_mem_exit_2[];
 int is_mem_exit(int block)

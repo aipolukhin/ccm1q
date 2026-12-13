@@ -1,14 +1,15 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern int refind_item_objects(void *, SdsExpression *);
-extern int *note_asm_operands(void *, int *);
-extern int ccm_template_error(char *Source);
+
+int refind_item_objects(void *, SdsExpression *);
+int *note_asm_operands(void *, int *);
+int ccm_template_error(char *Source);
 extern char str_find_obj_an[];
-extern int clear_use_list(int);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int clear_use_list(int);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern void note_variable_use(void *current_context, void *source_record);
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+void note_variable_use(void *current_context, void *source_record);
 extern unsigned int alias_definition_index_limit;
 extern unsigned int definition_count;
 extern char str_find_obj_an_bad_action[];

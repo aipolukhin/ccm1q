@@ -1,7 +1,8 @@
 /* Unlinks a named internal symbol from its identifier hash bucket. The hash chain is stored at offset 0x20. */
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
-extern int identifier_hash(const char *identifier);
+
+int identifier_hash(const char *identifier);
 extern SdsSymbol *identifier_buckets[256];
 int unlink_internal_symbol_from_hash(SdsSymbol *symbol)
 {

@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
-extern int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
-extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
-extern SdsExpression *make_variable_node(int);
-extern SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
-extern SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);
-extern int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
-extern char *cxx_class_name_text(SdsSymbol *);
-extern unsigned int diagnostic_context_text(int);
-extern char report_error_with_two_texts(char *Format, int, int);
+
+int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
+int is_struct_or_union_type(const SdsTypeHeader *source_type);
+int copy_words8(unsigned int *, unsigned int *);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
+SdsExpression *make_variable_node(int);
+SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
+SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);
+int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
+char *cxx_class_name_text(SdsSymbol *);
+unsigned int diagnostic_context_text(int);
+char report_error_with_two_texts(char *Format, int, int);
 extern char str_constructor_conversion_ambigui[];
 int convert_struct_value(SdsTypeHeader *type_header, const SdsTypeHeader **value_slot, int context)
 {

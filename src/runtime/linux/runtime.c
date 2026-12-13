@@ -114,8 +114,8 @@ extern WinFile crt_initial_streams[CRT_INITIAL_STREAMS] __asm__("ccm_link_pager_
 #define native_stdin  (crt_initial_streams[0])
 #define native_stdout (crt_initial_streams[1])
 #define native_stderr (crt_initial_streams[2])
-extern int sds_main(int argc, char **argv, char **envp);
-extern int native_errno __asm__("ccm_link_lib_errno");   /* (the MSVC runtime's errno, DAT_lib_errno) */
+int sds_main(int argc, char **argv, char **envp);
+extern int native_errno __asm__("ccm_link_lib_errno"); /* Win32 CRT errno */
 extern int native_doserrno __asm__("ccm_link_crt_doserrno"); /* Win32 error number */
 extern int native_buffer_allocations __asm__("ccm_link_native_buffer_allocations");
 extern char *native_stdio_buffers[2] __asm__("ccm_link_native_stdio_buffers");
@@ -135,10 +135,10 @@ static int msvc_errno(int host_errno)
 #ifdef CCM1Q_TRACE
 static const WinFile *traced_assembly_stream;
 static size_t traced_assembly_bytes;
-extern int ccm_trace_enabled(void);
-extern void ccm_trace_set_asm_stream(const void *);
-extern void ccm_trace_asm_char(const void *, int);
-extern void ccm_trace_asm_close(const void *);
+int ccm_trace_enabled(void);
+void ccm_trace_set_asm_stream(const void *);
+void ccm_trace_asm_char(const void *, int);
+void ccm_trace_asm_close(const void *);
 
 /* The compiler passes its assembly output after choosing the file or stdout. */
 void ccm_trace_register_assembly(const void *stream)
@@ -866,7 +866,7 @@ char *rt_fgets(char *buffer, int capacity, WinFile *stream)
     buffer[length] = 0;
     return buffer;
 }
- 
+
 int rt_ungetc(int c, WinFile *stream)
 {
     if (c == EOF)
@@ -1781,7 +1781,7 @@ char *rt_fullpath(char *buffer, const char *name, size_t size)
 
 int rt_strcmp(const char *a, const char *b)
 {
-     
+
     const int comparison = strcmp(a, b);
     return (comparison > 0) - (comparison < 0);
 }
@@ -1795,8 +1795,6 @@ char *rt_strncpy(char *a,const char *b,size_t n){return strncpy(a,b,n);}
 char *rt_strncat(char *a,const char *b,size_t n){return strncat(a,b,n);}
 
 /* MSVC _pctype is biased so [-1] is the EOF entry. */
-
- 
 
 
 static const uint16_t ansi_1252_ctype1[256] = {
@@ -1907,7 +1905,6 @@ static const uint16_t ansi_1252_ctype3[256] = {
 int rt_crt_get_string_type_a(unsigned int info_type, const char *text, int length,
                              uint16_t *types, unsigned int code_page, uint32_t locale)
 {
-     
 
 
     (void)code_page;
@@ -2192,8 +2189,6 @@ static int map_ansi_case(const struct ansi_case_profile *profile, int upper,
     }
     return (int)written;
 }
-
- 
 
 
 int rt_crt_lcmap_string_a(uint32_t locale, uint32_t flags, const char *text, int count,
@@ -2481,7 +2476,7 @@ size_t rt_wcstombs(char *destination, const uint16_t *source, size_t maximum)
         size_t room = ctype_maximum_bytes <= (int)sizeof(encoded) ?
             (size_t)ctype_maximum_bytes : sizeof(encoded);
         result = windows_encode_units(locale_code_page, 0, source++, 1, encoded, room);
-         
+
 
         if (result.status != WINDOWS_ENCODE_OK || result.substituted || result.bytes > 2) {
             native_errno = CRT_ENCODING_ERROR;
@@ -3365,7 +3360,7 @@ unsigned char *rt_mbsdec(const unsigned char *start, const unsigned char *positi
     if (!multibyte_code_page)
         return (unsigned char *)previous;
     if (is_multibyte_lead(*previous)) {
-         
+
         return (unsigned char *)((uintptr_t)position - 2);
     }
 
@@ -4123,7 +4118,7 @@ int rt_free_osfhnd(unsigned int descriptor)
     return 0;
 }
 
- 
+
 int rt_close(int descriptor)
 {
     if (!valid_descriptor(descriptor))
@@ -4246,7 +4241,7 @@ extern unsigned char *crt_program_path __asm__("ccm_link_crt_program_path");
 extern unsigned char crt_module_filename[DOS_PATH_CAPACITY] __asm__("ccm_link_command");
 extern CrtWildcardArgument *crt_wildcard_head __asm__("ccm_link_runtime_list_head");
 extern CrtWildcardArgument *crt_wildcard_tail __asm__("ccm_link_runtime_list_tail_address");
-extern int crt_append_wildcard_cell(int text) __asm__("ccm_link_runtime_add_cell");
+int crt_append_wildcard_cell(int text) __asm__("ccm_link_runtime_add_cell");
 _Noreturn void rt_quick_exit(int status);
 
 enum {
@@ -5467,7 +5462,7 @@ int rt_stat(const char *name, struct win_stat32 *result)
 }
 
 /* The GNU headers can redirect strtoul to C23, which accepts 0b. */
-extern __typeof(strtoul) libc_strtoul_legacy __asm__("strtoul");
+__typeof(strtoul) libc_strtoul_legacy __asm__("strtoul");
 
 /* O(input prefix length) time and O(1) space. MSVC parses a 32-bit unsigned
  * magnitude before it checks the signed limit and applies the minus sign. */
@@ -5772,7 +5767,6 @@ CrtSehRegistration *__attribute__((stdcall)) rt_seh_longjmp_unwind(const CrtJump
     return rt_local_unwind(jump->registration, jump->level);
 }
 
- 
 
 int __attribute__((force_align_arg_pointer)) rt_save_jump_seh(CrtJumpBuffer *jump, unsigned int extras, ...)
 {
@@ -5806,7 +5800,6 @@ int __attribute__((force_align_arg_pointer)) rt_save_jump_seh(CrtJumpBuffer *jum
     return 0;
 }
 
- 
 
 void __attribute__((force_align_arg_pointer)) rt_prepare_longjmp(const CrtJumpBuffer *jump)
 {

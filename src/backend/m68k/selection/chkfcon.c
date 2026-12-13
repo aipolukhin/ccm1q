@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
-extern unsigned int nonzero(unsigned int *);
-extern unsigned int ccm_narrow_float_encoding(unsigned int *destination, const unsigned int *words);
-extern unsigned int ccm1q_convert_scalar_to_pair(void *destination, const void *source);
-extern int ccm_compare_fp(const unsigned int *left, const unsigned int *right);
-extern int ccm1q_table_failure(char *Format, int);
+
+unsigned int nonzero(unsigned int *);
+unsigned int ccm_narrow_float_encoding(unsigned int *destination, const unsigned int *words);
+unsigned int ccm1q_convert_scalar_to_pair(void *destination, const void *source);
+int ccm_compare_fp(const unsigned int *left, const unsigned int *right);
+int ccm1q_table_failure(char *Format, int);
 extern char str_chkfcon[];
 int chkfcon(unsigned int *constant_words, int selector)
 {

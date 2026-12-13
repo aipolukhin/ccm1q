@@ -3,10 +3,10 @@
 #include "float_record.h"
 
 extern const int fp_rounding_direction;
-extern int normalize32(unsigned int *mantissa);
-extern unsigned int ccm1q_encode_scalar(unsigned int *destination, const SdsFloatRecord *record);
-extern int shift_word_right(unsigned int *word, int shift_count, int fill_top);
-extern int add32_carry(unsigned int *sum, const unsigned int *addend);
+int normalize32(unsigned int *mantissa);
+unsigned int ccm1q_encode_scalar(unsigned int *destination, const SdsFloatRecord *record);
+int shift_word_right(unsigned int *word, int shift_count, int fill_top);
+int add32_carry(unsigned int *sum, const unsigned int *addend);
 unsigned int round_to_float(unsigned int *destination, SdsFloatRecord *record)
 {
     enum { MIN_EXPONENT = -126, MAX_EXPONENT = 127, DISCARDED_BITS = 0xff, LOW_KEPT_BIT = 0x100 };

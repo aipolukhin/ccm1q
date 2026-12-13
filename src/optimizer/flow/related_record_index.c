@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern void *current_use_context;
-extern SdsSourceRelatedRecord **allocate_related_record(SdsSourceRelatedRecord **output);
-extern unsigned int definition_index(SdsSourceRelatedRecord *record);
+SdsSourceRelatedRecord **allocate_related_record(SdsSourceRelatedRecord **output);
+unsigned int definition_index(SdsSourceRelatedRecord *record);
 unsigned int related_record_index(SdsSourceScopeOwner *owner)
 {
   unsigned int context_identity;

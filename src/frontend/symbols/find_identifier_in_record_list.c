@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern int lib_strcmp(const char *, const char *);
+
+int lib_strcmp(const char *, const char *);
 extern char identifier_text;
 SdsSymbol *find_identifier_in_record_list(const void *);
 

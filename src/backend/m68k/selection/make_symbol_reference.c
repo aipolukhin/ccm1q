@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int header_is_function(SdsTypeHeader *type_header);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern unsigned int make_symbol_node(int, SdsTypeHeader *source);
-extern SdsExpression *backend_copy_expression_node(const void *);
+
+int header_is_function(SdsTypeHeader *type_header);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+unsigned int make_symbol_node(int, SdsTypeHeader *source);
+SdsExpression *backend_copy_expression_node(const void *);
 extern SdsExpression second_frame_base_node;
-extern SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
+SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 extern char second_frame_used;
 extern SdsExpression base_register_node;
 extern char third_frame_used;

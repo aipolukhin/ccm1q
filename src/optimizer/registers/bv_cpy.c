@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_bv_cpy_svect[];
 extern char str_bv_cpy_count[];
 extern char str_bv_cpy_dvect[];

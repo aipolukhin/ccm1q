@@ -2,10 +2,10 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
 
-extern void *allocate_counted_new(const char *pool_tag, const char *allocation_tag, size_t byte_count);
+void *allocate_counted_new(const char *pool_tag, const char *allocation_tag, size_t byte_count);
 extern char str_n_sets_buf_descrs[];
 extern char str_n_sets_bufs[];
-extern void release_counted_block(int unused, void *block, int block_size);
+void release_counted_block(int unused, void *block, int block_size);
 extern char str_n_sets_buf_descrs_3[];
 char **allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index);
 

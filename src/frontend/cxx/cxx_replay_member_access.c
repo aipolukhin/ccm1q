@@ -1,7 +1,8 @@
 /* Replays deferred access when the saved symbol matches the input. Uses the resolved member, clears the replay flag and consumes the pending member. */
 #include "compiler_abi.h"
+
 extern int cxx_replaying_access_check;
-extern char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *source, int);
+char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *source, int);
 extern int cxx_deferred_qualified_lookup;
 extern int cxx_deferred_declaring_class;
 extern int cxx_deferred_base_path;

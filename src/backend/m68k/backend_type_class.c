@@ -1,14 +1,15 @@
 /* Determine the backend class from the base kind, storage size, signedness and pointer
  * derivations. */
 #include "compiler_abi.h"
-extern int type_base_code(unsigned char *);
-extern int ccm1q_table_failure(char *Format, int);
+
+int type_base_code(unsigned char *);
+int ccm1q_table_failure(char *Format, int);
 extern char str_tcode[];
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern int derivation_has_kind16(SdsTypeHeader *type_header);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+int derivation_kind_at(SdsTypeHeader *type_header, int index);
+int derivation_has_kind16(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
-extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 int backend_type_class(SdsTypeHeader *type_header)
 {
   int base_kind;

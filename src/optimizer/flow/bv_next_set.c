@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int ccm1q_ref_bit_masks_storage[32];
 int bv_next_set(unsigned int *chunk, int start_bit)
 {

@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start)
 {
   *cursor = *start;

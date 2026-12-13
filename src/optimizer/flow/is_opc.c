@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_is_opc[];
 int is_opc(int node)
 {

@@ -12,10 +12,10 @@ extern char source_file_name[SOURCE_NAME_STORAGE];
 extern int diagnostic_position;
 extern SourcePositionHook source_position_hook;
 
-extern char *set_presumed_source(char *name);
-extern int format_current_position(unsigned int flags);
-extern void clear_source_name_hook(void);
-extern char *begin_source_file(CompilerStream *stream, char *presumed_source, int keyword_mode);
-extern int note_source_directory(char *source);
+char *set_presumed_source(char *name);
+int format_current_position(unsigned int flags);
+void clear_source_name_hook(void);
+char *begin_source_file(CompilerStream *stream, char *presumed_source, int keyword_mode);
+int note_source_directory(char *source);
 
 #endif

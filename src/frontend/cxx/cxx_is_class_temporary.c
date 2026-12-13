@@ -1,7 +1,8 @@
 /* Checks for an aggregate comma expression whose right operand dereferences a symbol with both temporary flags set. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int is_struct_or_union_type(const SdsTypeHeader *);
+
+int is_struct_or_union_type(const SdsTypeHeader *);
 int cxx_is_class_temporary(const SdsExpression *expression)
 {
   if ( !is_struct_or_union_type(&expression->type_header) || expression->opcode != EXPR_COMMA )

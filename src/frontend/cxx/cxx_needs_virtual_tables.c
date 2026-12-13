@@ -1,15 +1,16 @@
 /* Reports whether any table must be emitted and whether the primary class needs its own table. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern int cxx_base_has_virtual_table_mark(SdsSymbol *);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int lib_strcmp(const char *Str1, const char *Str2);
+
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int header_is_function(SdsTypeHeader *type_header);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+int cxx_base_has_virtual_table_mark(SdsSymbol *);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbst[];
-extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
-extern unsigned int cxx_has_virtual_base(SdsSymbol *record);
+SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
+unsigned int cxx_has_virtual_base(SdsSymbol *record);
 int cxx_needs_virtual_tables(SdsSymbol *record, int *needs_primary_table)
 {
   int base_table_offset;

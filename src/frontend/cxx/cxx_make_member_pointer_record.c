@@ -1,18 +1,18 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern int *new_scoped_symbol(int *, char *, char);
+
+int *new_scoped_symbol(int *, char *, char);
 extern char cxx_member_pointer_record_name[];
-extern short push_new_scope(void);
-extern char *lib_strcpy(char *, const char *);
+short push_new_scope(void);
+char *lib_strcpy(char *, const char *);
 extern char identifier_text;
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int)
-;
-extern int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
-extern void advance_scope_stack(void);
-extern int *ccm_create_internal_symbol(int *, char *, char, int);
+int copy_words8(unsigned int *, unsigned int *);
+int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
+int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
+void advance_scope_stack(void);
+int *ccm_create_internal_symbol(int *, char *, char, int);
 extern char cxx_member_pointer_end_name[];
-extern int *allocate_derivation_table(int *, short);
+int *allocate_derivation_table(int *, short);
 SdsDerivationEntry *cxx_make_member_pointer_record(
     SdsTypeHeader *const *, const char *const *, int);
 

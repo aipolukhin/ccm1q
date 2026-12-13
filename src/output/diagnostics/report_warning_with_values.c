@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
+
+int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char diagnostic_message;
-extern char report_diagnostic(unsigned int);
+char report_diagnostic(unsigned int);
 char report_warning_with_values(char *format, int first_value, int second_value)
 {
   lib_sprintf(&diagnostic_message, format, first_value, second_value);

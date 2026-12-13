@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header)
 {
   SdsTypeDescriptor *descriptor;

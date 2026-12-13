@@ -3,14 +3,15 @@
 #include "scanner_tokens.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
-extern char *copy_token_name();
-extern int next_token();
-extern int cxx_copy_lookup_state(void *destination, const void *source);
+
+char *copy_token_name();
+int next_token();
+int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
-extern int ccm_find_internal_symbol(char);
+int ccm_find_internal_symbol(char);
 extern int scope_stack_top;
-extern SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
-extern void *cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *saved);
+SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
+void *cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *saved);
 int cxx_is_parenthesized_declarator_name(SdsDeclaratorLookahead *saved)
 {
   int status_out;

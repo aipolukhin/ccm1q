@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned char *decay_operand(unsigned char *);
-extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
-extern unsigned int negate_fp(unsigned int *, unsigned int *);
-extern int ccm_header_is_floating(unsigned char *);
-extern void normalize_constant(SdsExpression *node);
-extern int report_error_with_text(char *Format, int);
+
+unsigned char *decay_operand(unsigned char *);
+int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
+unsigned int negate_fp(unsigned int *, unsigned int *);
+int ccm_header_is_floating(unsigned char *);
+void normalize_constant(SdsExpression *node);
+int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_negate[];
-extern int make_int_constant(int);
+int make_int_constant(int);
 SdsExpression *make_negate(SdsExpression *operand)
 {
   SdsTypeHeader promoted_type;

@@ -1,6 +1,7 @@
 /* Allocate 12 bytes from the tail merge pool and return the output slot. */
 #include "compiler_abi.h"
-extern unsigned int bufd_ptrs(void *, int);
+
+unsigned int bufd_ptrs(void *, int);
 extern void *tail_merge_pool;
 unsigned int *allocate_tail_merge_group(unsigned int *allocation_out)
 {

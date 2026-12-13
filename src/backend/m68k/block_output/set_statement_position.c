@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int set_diagnostic_position(int);
+
+int set_diagnostic_position(int);
 extern int last_statement_symbol;
 int set_statement_position(int symbol)
 {

@@ -1,20 +1,21 @@
 /* Select a copy from a compatible single class-valued argument or build the selected constructor call. */
 #include "compiler_abi.h"
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern int cxx_argument_tree_count(const SdsExpression *arguments);
-extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
-extern int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
-extern int is_struct_or_union_type(const SdsTypeHeader *type_header);
-extern SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
-extern int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot, int build_copy, unsigned int *ambiguous_out);
-extern int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **node_slot);
-extern int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
-extern unsigned int *allocate_derivation_table(unsigned int *table_slot, int slots);
-extern int set_derivation(int header, int entry, int kind, int payload);
-extern int set_derivation_at(int header, int entry, int kind, int payload);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
-extern SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpression *source_expression);
+
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+int cxx_argument_tree_count(const SdsExpression *arguments);
+unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
+int is_struct_or_union_type(const SdsTypeHeader *type_header);
+SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
+int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot, int build_copy, unsigned int *ambiguous_out);
+int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **node_slot);
+int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
+unsigned int *allocate_derivation_table(unsigned int *table_slot, int slots);
+int set_derivation(int header, int entry, int kind, int payload);
+int set_derivation_at(int header, int entry, int kind, int payload);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
+SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpression *source_expression);
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access)
 {
     SdsSymbol *owner = (SdsSymbol *)struct_descriptor(object_type);

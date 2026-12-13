@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int bv_test(unsigned int *, unsigned int);
+
+int bv_test(unsigned int *, unsigned int);
 SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
 
 SdsSourceBinding *find_binding_at(

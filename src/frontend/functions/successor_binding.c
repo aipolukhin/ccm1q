@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
-extern unsigned int binding_or_lookup(unsigned int, SdsSourceScopeOwner *owner, unsigned int);
+
+SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
+unsigned int binding_or_lookup(unsigned int, SdsSourceScopeOwner *owner, unsigned int);
 SdsSourceBinding *successor_binding(unsigned int *block, int edge, SdsSourceScopeOwner *owner)
 {
   int branch_binding;

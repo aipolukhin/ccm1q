@@ -1,12 +1,13 @@
 /* Extract the member name from the qualified definition spelling and match its type in the class member list. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
+
 extern char cxx_deferred_destructor_name[];
-extern char *lib_strcpy(char *destination, const char *source);
-extern int lib_strcmp(const char *left, const char *right);
-extern size_t lib_strlen(const char *text);
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
+char *lib_strcpy(char *destination, const char *source);
+int lib_strcmp(const char *left, const char *right);
+size_t lib_strlen(const char *text);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
 SdsSymbol *cxx_find_deferred_member_definition(SdsSymbol *owner, SdsSymbol *function_record)
 {
     char spelling[256];

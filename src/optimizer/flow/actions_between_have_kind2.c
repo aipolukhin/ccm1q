@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
+
 int actions_between_have_kind2(int start_handle_address, int end_handle_address)
 {
   const SdsEventHandleRecord *start_handle = (const SdsEventHandleRecord *)start_handle_address;

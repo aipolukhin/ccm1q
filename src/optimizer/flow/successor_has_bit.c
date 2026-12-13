@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern int bv_test(unsigned int *, unsigned int);
-extern int list_contains(unsigned int *, int);
+
+int bv_test(unsigned int *, unsigned int);
+int list_contains(unsigned int *, int);
 extern int ccm1q_ref_membership;
 int successor_has_bit(int block_address, unsigned int membership_index)
 {

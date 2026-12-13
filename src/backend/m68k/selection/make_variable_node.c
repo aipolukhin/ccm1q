@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsExpression **node_allocate(SdsExpression **output);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+
+SdsExpression **node_allocate(SdsExpression **output);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_variable_node(int symbol_entry)
 {
   SdsExpression *variable_node;

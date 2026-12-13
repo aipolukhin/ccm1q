@@ -1,10 +1,11 @@
 /* Finds the virtual slot of the matching function name and signature in one class. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern int lib_strcmp(const char *Str1, const char *Str2);
-extern int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
+
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int header_is_function(SdsTypeHeader *type_header);
+int lib_strcmp(const char *Str1, const char *Str2);
+int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
 int cxx_find_virtual_slot(SdsSymbol *class_record, char *member_name, SdsTypeHeader *requested_type)
 {
   SdsSymbol *member;

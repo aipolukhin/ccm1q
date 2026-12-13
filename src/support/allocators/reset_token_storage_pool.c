@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern int vfree(char *, unsigned int);
+
+int vfree(char *, unsigned int);
 extern void *token_storage_pool;
-extern unsigned int bufd_ptrs(void *, int);
+unsigned int bufd_ptrs(void *, int);
 int reset_token_storage_pool()
 {
   vfree((char *)token_storage_pool, 0);

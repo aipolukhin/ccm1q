@@ -2,36 +2,37 @@
 #include "scanner_tokens.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
+
 extern int allocation_size;
-extern int ccm_raw_template_message(char *Source);
+int ccm_raw_template_message(char *Source);
 extern char str_invalid_enum_list[];
-extern int peek_token();
-extern int make_tagged_type(int, int);
-extern char *copy_token_name();
-extern char *backend_save_operand_text(char *Source);
+int peek_token();
+int make_tagged_type(int, int);
+char *copy_token_name();
+char *backend_save_operand_text(char *Source);
 extern char identifier_text;
-extern SdsExpression *parse_nested(int, int);
-extern SdsExpression *decay_operand(SdsExpression *source);
+SdsExpression *parse_nested(int, int);
+SdsExpression *decay_operand(SdsExpression *source);
 extern char str_invalid_enum_value[];
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
-extern void ccm_restore_diagnostic_text(char *Destination, char *Source);
+int ccm_header_is_integer(SdsTypeHeader *type_header);
+void ccm_restore_diagnostic_text(char *Destination, char *Source);
 extern char str_enum_values_overflowed[];
-extern int fits_signed(int, int);
-extern int unget_token();
-extern int next_token();
+int fits_signed(int, int);
+int unget_token();
+int next_token();
 extern short int_type_width;
-extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
+SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
-extern int ccm_find_internal_symbol(char);
-extern int report_error_with_text(char *Format, int);
+int ccm_find_internal_symbol(char);
+int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
-extern int listing_note_label(char *Buffer, int);
+int listing_note_label(char *Buffer, int);
 extern char listing_open;
-extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
+int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern int member_access_current;
-extern int *new_scoped_symbol(int *, char *Source, char);
-extern int nominal_record_unflagged();
-extern int copy_words8(unsigned int *, unsigned int *);
+int *new_scoped_symbol(int *, char *Source, char);
+int nominal_record_unflagged();
+int copy_words8(unsigned int *, unsigned int *);
 extern char str_missing_enum_member_after_comma[];
 int parse_enum_body(int tag_record)
 {

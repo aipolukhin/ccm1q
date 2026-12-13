@@ -2,25 +2,26 @@
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
-extern int copy_words8(unsigned int *, unsigned int *);
+
+int copy_words8(unsigned int *, unsigned int *);
 extern int initializer_aggregate;
 extern int statement_kinds_seen;
-extern unsigned char *gensym(unsigned int);
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int type_alignment(SdsTypeHeader *type_header);
+unsigned char *gensym(unsigned int);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+int type_alignment(SdsTypeHeader *type_header);
 extern int home_frames_off;
-extern SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *);
+SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *);
 extern int initializer_pending_count;
 extern int ccm1q_ref_symbol_out;
-extern SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *);
+SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *);
 extern int initializer_symbol;
-extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern void add_or_note_expression(int);
-extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *make_int_constant(unsigned int);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *make_logical_not(SdsExpression *);
-extern SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
+SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+void add_or_note_expression(int);
+SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+SdsExpression *make_int_constant(unsigned int);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *make_logical_not(SdsExpression *);
+SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 void finish_initializer()
 {
   unsigned int alignment;

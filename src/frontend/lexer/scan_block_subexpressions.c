@@ -3,12 +3,12 @@
 #include "subexpression_analysis.h"
 
 extern SdsSourceStatement *subexpression_item;
-extern int scan_exp(SdsExpression *expression);
+int scan_exp(SdsExpression *expression);
 
-extern int item_tree(int item_address);
-extern int contains_conditional(SdsExpression *expression);
-extern int single_use_reference(const SdsSourceStatement *item);
-extern int *mark_objects_of_item(const SdsSourceStatement *item);
+int item_tree(int item_address);
+int contains_conditional(SdsExpression *expression);
+int single_use_reference(const SdsSourceStatement *item);
+int *mark_objects_of_item(const SdsSourceStatement *item);
 int scan_block_subexpressions(const SdsSourceFlowBlock *block)
 {
   for (SdsSourceStatement *item = block->first_statement; item; item = item->next)

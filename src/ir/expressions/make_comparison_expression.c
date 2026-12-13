@@ -3,38 +3,39 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern unsigned char *decay_operand(unsigned char *);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern int integer_kind_code(SdsTypeHeader *type_header);
-extern char narrow_comparison_type(unsigned char *, int, int, char);
+
+unsigned char *decay_operand(unsigned char *);
+int copy_words8(unsigned int *, unsigned int *);
+int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+int integer_kind_code(SdsTypeHeader *type_header);
+char narrow_comparison_type(unsigned char *, int, int, char);
 extern short char_type_width;
 extern short short_type_width;
 extern short ccm_type_widths[];
-extern int make_logical_not(unsigned char *);
-extern int header_is_bit_field(unsigned char *);
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int report_format_0x12(char *Format, int);
+int make_logical_not(unsigned char *);
+int header_is_bit_field(unsigned char *);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+int report_format_0x12(char *Format, int);
 extern char str_variable_being_compared_to_ou[];
 extern char str_unsigned_4[];
 extern unsigned int int_type_header[2];
-extern SdsExpression *make_comma_expression(int, unsigned char *, unsigned char *);
-extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-extern int ccm_compare_fp(int, int);
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int nonzero(unsigned int *);
-extern SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
-extern SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-extern int report_message_0x12(char *Source);
+SdsExpression *make_comma_expression(int, unsigned char *, unsigned char *);
+SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+int ccm_compare_fp(int, int);
+int ccm_header_is_integer(SdsTypeHeader *type_header);
+int nonzero(unsigned int *);
+SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
+SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
+int report_message_0x12(char *Source);
 extern char str_comparing_pointer_to_integer[];
-extern int ccm_raw_template_message(char *Source);
+int ccm_raw_template_message(char *Source);
 extern char str_invalid_types_for_compare[];
-extern int make_int_constant(int);
-extern int header_is_pointer(SdsTypeHeader *type_header);
+int make_int_constant(int);
+int header_is_pointer(SdsTypeHeader *type_header);
 extern char str_comparing_different_pointer_type[];
-extern int types_assignable(unsigned int *, unsigned int *, int);
-extern int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExpression **left, SdsTypeHeader *right_type, SdsExpression **right);
+int types_assignable(unsigned int *, unsigned int *, int);
+int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExpression **left, SdsTypeHeader *right_type, SdsExpression **right);
 SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *left_operand, SdsExpression *right_operand)
 {
   int right_constant_is_zero;

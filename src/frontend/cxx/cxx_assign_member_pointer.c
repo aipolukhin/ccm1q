@@ -1,25 +1,26 @@
 /* Stabilize operand addresses and assign the code pointer, member displacement, and virtual-base displacement where present. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+
 extern SdsTypeHeader *sizeof_result_type;
 extern SdsTypeHeader cxx_member_function_pointer_virtual_base_type;
 extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
-extern SdsExpression *cxx_member_address(SdsExpression *expression);
-extern SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsExpression *make_symbol_node(SdsDerivationEntry *entry, SdsTypeHeader *type_header);
-extern SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_header);
-extern SdsExpression *cxx_copy_stable_object_expression(SdsExpression *expression);
-extern SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern SdsExpression *make_indirection(SdsExpression *expression);
-extern SdsExpression *make_assignment(int operation, SdsExpression *left, SdsExpression *right);
-extern SdsExpression *make_comma_expression(int operation, SdsExpression *left, SdsExpression *right);
-extern void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+int header_is_function(SdsTypeHeader *type_header);
+int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
+SdsExpression *cxx_member_address(SdsExpression *expression);
+SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsExpression *make_symbol_node(SdsDerivationEntry *entry, SdsTypeHeader *type_header);
+SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_header);
+SdsExpression *cxx_copy_stable_object_expression(SdsExpression *expression);
+SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *make_indirection(SdsExpression *expression);
+SdsExpression *make_assignment(int operation, SdsExpression *left, SdsExpression *right);
+SdsExpression *make_comma_expression(int operation, SdsExpression *left, SdsExpression *right);
+void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 SdsExpression *cxx_assign_member_pointer(SdsExpression *target, SdsExpression *value, SdsTypeHeader *target_type);
 
 static SdsExpression *member_pointer_field(SdsExpression *address, unsigned int offset, SdsTypeHeader *type_header);

@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
-extern int lib_ftell(FILE *Stream);
+
+int lib_ftell(FILE *Stream);
 extern FILE *asm_output;
-extern int lib_fputs(const char *Buffer, FILE *Stream);
+int lib_fputs(const char *Buffer, FILE *Stream);
 extern char begin_drop_region_marker[4];
-extern int lib_fputc(int Character, FILE *Stream);
+int lib_fputc(int Character, FILE *Stream);
 extern char drop_region_open;
 int begin_drop_region()
 {

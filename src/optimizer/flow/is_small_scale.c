@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int is_small_scale(int step)
 {
   int result;

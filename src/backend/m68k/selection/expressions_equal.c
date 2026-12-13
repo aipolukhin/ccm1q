@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int types_compatible(unsigned char *, unsigned char *);
-extern int same_type_class(unsigned char *left_address, unsigned char *right_address);
+
+int types_compatible(unsigned char *, unsigned char *);
+int same_type_class(unsigned char *left_address, unsigned char *right_address);
 extern int compare_saw_volatile;
-extern unsigned int ispvol(unsigned int);
-extern int ccm_compare_fp(int, int);
-extern int ccm_header_is_floating(unsigned char *);
+unsigned int ispvol(unsigned int);
+int ccm_compare_fp(int, int);
+int ccm_header_is_floating(unsigned char *);
 int expressions_equal(int left_address, int right_address, int comparison_mode)
 {
   int right_operands_equal;

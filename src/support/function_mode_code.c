@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int compare_folded(char *, int);
+
+unsigned int compare_folded(char *, int);
 extern char str_called[];
 extern char str_calling[];
 int function_mode_code(int name)

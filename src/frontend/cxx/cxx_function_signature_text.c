@@ -1,5 +1,6 @@
 /* Returns the operator spelling or the signature suffix following the saved member marker. */
 #include "compiler_abi.h"
+
 extern char str_operator[];
 char *cxx_function_signature_text(SdsSymbol *function_record)
 {

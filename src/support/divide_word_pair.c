@@ -2,7 +2,7 @@
  * quotient bit at a time. The divisor is read after each pair of shifts. */
 #include "compiler_abi.h"
 
-extern int shift_word_left(unsigned int *word, int count, unsigned int fill);
+int shift_word_left(unsigned int *word, int count, unsigned int fill);
 void divide_word_pair(unsigned int *remainder, unsigned int *quotient, const unsigned int *divisor)
 {
     for (int bit = 0; bit < 32; ++bit) {

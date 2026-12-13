@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+
 extern int liveness_sweep_header;
-extern int list_contains(unsigned int *, int);
+int list_contains(unsigned int *, int);
 extern int liveness_sweep_block_list;
 int block_in_liveness_sweep(int block)
 {

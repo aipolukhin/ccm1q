@@ -3,22 +3,22 @@
 
 #include "flow_lists.h"
 
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
 extern SdsSourceScopeOwner *scope_owner_list;
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern int bv_count_bits(unsigned int *);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+int bv_count_bits(unsigned int *);
 extern SdsSourceFlowBlock *ccm1q_flow_tail;
-extern unsigned int set_ian_asn_by_kind(int, int, int);
-extern SdsSourceBinding *slide_life_window(SdsLifeWindow *window, int **events, unsigned int bitmap_position, SdsSourceScopeOwner *owner);
-extern int print_live_bit(const SdsSourceVariableAnalysis *, unsigned int, const char *);
+unsigned int set_ian_asn_by_kind(int, int, int);
+SdsSourceBinding *slide_life_window(SdsLifeWindow *window, int **events, unsigned int bitmap_position, SdsSourceScopeOwner *owner);
+int print_live_bit(const SdsSourceVariableAnalysis *, unsigned int, const char *);
 extern char str_ldl_1_lbl[];
-extern unsigned int *remove_life(unsigned int *, unsigned int *);
+unsigned int *remove_life(unsigned int *, unsigned int *);
 extern char str_ldl_3_lll[];
 extern char str_ldl_2_llb[];
-extern SdsAction **set_record_event(SdsAction **, SdsAction *event_index);
+SdsAction **set_record_event(SdsAction **, SdsAction *event_index);
 extern char str_ldb_2_lld[];
 extern char str_ldb_1_lbd[];
 extern char str_lde_2_lld[];
@@ -29,21 +29,21 @@ extern char str_bbb_1_bld[];
 extern char str_bbe_1_bld[];
 extern char str_bdl_1_blb[];
 extern char str_bdl_2_bll[];
-extern int set_tagged_word(int, char, int);
+int set_tagged_word(int, char, int);
 extern char str_bdb_1_bld[];
-extern int add_sclife(int, int, int, unsigned int event_index, int);
+int add_sclife(int, int, int, unsigned int event_index, int);
 extern char str_bde_1_bld[];
 extern char str_dbl_1_dlb[];
 extern char str_dbl_2_dll[];
 extern char str_dbb_1_dld[];
 extern char str_dbe_1_dld[];
-extern int ccm_template_error(char *Source);
+int ccm_template_error(char *Source);
 extern char str_extend_lives[];
-extern int bv_test(unsigned int *, unsigned int);
-extern SdsSourceBinding *common_binding_of_sources(int, int, SdsSourceScopeOwner *owner);
-extern int home_fits_entry(int, int, int, unsigned int *, int *);
-extern SdsSourceBinding *successor_binding(int *, int, SdsSourceScopeOwner *owner);
-extern int lib_printf(const char *const Format, ...);
+int bv_test(unsigned int *, unsigned int);
+SdsSourceBinding *common_binding_of_sources(int, int, SdsSourceScopeOwner *owner);
+int home_fits_entry(int, int, int, unsigned int *, int *);
+SdsSourceBinding *successor_binding(int *, int, SdsSourceScopeOwner *owner);
+int lib_printf(const char *const Format, ...);
 extern char str_variants_passes_cha[];
 int extend_lives()
 {

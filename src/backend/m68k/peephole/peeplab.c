@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "peephole_state.h"
+
 extern PeepholeStage peephole_after_word_move;
 extern PeepholeStage peephole_after_move_and_increment;
 extern PeepholeStage peephole_after_test_of_move_destination;
@@ -11,13 +12,13 @@ extern PeepholeStage peephole_after_increment_of_move_destination;
 extern PeepholeStage peephole_after_move_to_address_register;
 extern PeepholeStage peephole_after_move_from_address_register;
 extern PeepholeStage peephole_after_long_register_move;
-extern int ccm_template_error(char *Source);
+int ccm_template_error(char *Source);
 extern char str_peeplab_bad_state[];
 extern enum PeepholeState peephole_state;
-extern unsigned int peep_abort_window(bool);
+unsigned int peep_abort_window(bool);
 extern char str_peeplab[];
-extern char *lib_strncpy(char *Destination, const char *Source, size_t Count);
-extern int is_statement_label(unsigned char *, int);
+char *lib_strncpy(char *Destination, const char *Source, size_t Count);
+int is_statement_label(unsigned char *, int);
 int peeplab(char *label_text, size_t length)
 {
   PeepholeStage *stage;

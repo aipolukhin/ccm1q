@@ -7,7 +7,7 @@ extern SdsTokenReplay *replayed_token_list;
 extern const SdsTokenTextFragment *char_constant_next_cell;
 extern SdsScannedTokenText *scanned_token;
 extern char char_constant_quote;
-extern void reset_string_char_state(void);
+void reset_string_char_state(void);
 void begin_char_constant(void)
 {
     if (replayed_token_list)

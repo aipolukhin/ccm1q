@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern unsigned int item_tree(int);
-extern int has_side_effects(int);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+
+unsigned int item_tree(int);
+int has_side_effects(int);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int *sole_definition_reference(int definition_item)
 {
   int assignment_node;

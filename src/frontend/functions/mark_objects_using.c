@@ -3,8 +3,6 @@
 #include "subexpression_analysis.h"
 
 extern SdsSubexpression *subexpression_head;
-extern int mark_objects_using(const void *source_owner);
-
 int mark_objects_using(const void *source_owner)
 {
   for (SdsSubexpression *candidate = subexpression_head; candidate; candidate = candidate->next)

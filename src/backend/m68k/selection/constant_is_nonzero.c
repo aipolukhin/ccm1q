@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int header_is_scalar(SdsTypeHeader *type_header);
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int nonzero(unsigned int *);
-extern int header_is_pointer(SdsTypeHeader *type_header);
+
+int header_is_scalar(SdsTypeHeader *type_header);
+int ccm_header_is_integer(SdsTypeHeader *type_header);
+int nonzero(unsigned int *);
+int header_is_pointer(SdsTypeHeader *type_header);
 extern short long_type_width;
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern unsigned int fold_pointer_constant(unsigned int *constant_word, int source_type_class, int target_size);
+int backend_type_class(SdsTypeHeader *type_header);
+unsigned int fold_pointer_constant(unsigned int *constant_word, int source_type_class, int target_size);
 int constant_is_nonzero(int node_address)
 {
   int pointer_class;

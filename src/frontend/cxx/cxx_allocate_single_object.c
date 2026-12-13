@@ -1,11 +1,12 @@
 /* Builds the allocation call for a single class object unless the placement-argument lookup claims it. */
 #include "compiler_abi.h"
-extern unsigned int cxx_probe_class_operator_new(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+
+unsigned int cxx_probe_class_operator_new(SdsTypeHeader *type_header);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader *sizeof_result_type;
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
-extern unsigned int cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+unsigned int cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
 int cxx_allocate_single_object(SdsTypeHeader *type_header)
 {
   unsigned int object_bytes;

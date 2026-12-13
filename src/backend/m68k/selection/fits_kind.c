@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern int fits_unsigned(int, int);
-extern int fits_signed(int, int);
-extern int constant_fits_width(int, int);
+
+int fits_unsigned(int, int);
+int fits_signed(int, int);
+int constant_fits_width(int, int);
 int fits_kind(int number, int width, int kind)
 {
   if ( !kind )

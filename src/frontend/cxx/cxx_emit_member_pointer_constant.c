@@ -1,21 +1,22 @@
 /* Emit the function address and displacement fields, including record padding, according to the owner class and the pointer representation. */
 #include "compiler_abi.h"
 #include "ir_data_actions.h"
+
 extern SdsTypeHeader cxx_member_function_pointer_virtual_base_type;
 extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 extern char member_pointer_address_prefix[];
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern char *lib_strcpy(char *destination, const char *source);
-extern char *lib_strcat(char *destination, const char *source);
-extern unsigned char *ccm_symbol_text(int symbol);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern SdsAction *add_data_pad(unsigned int space, unsigned int width);
-extern SdsAction *add_data_int(unsigned int space, unsigned int value, unsigned int width);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int header_is_function(SdsTypeHeader *type_header);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+char *lib_strcpy(char *destination, const char *source);
+char *lib_strcat(char *destination, const char *source);
+unsigned char *ccm_symbol_text(int symbol);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+int backend_type_class(SdsTypeHeader *type_header);
+SdsAction *add_data_pad(unsigned int space, unsigned int width);
+SdsAction *add_data_int(unsigned int space, unsigned int value, unsigned int width);
 void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset)
 {
     SdsTypeDescriptor *owner = struct_descriptor(pointer_type);

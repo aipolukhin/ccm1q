@@ -1,14 +1,15 @@
 /* Reverses the saved class lists, completes default arguments and inline methods, and restores the surrounding lookup state. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
+
 extern int cxx_saved_member_positions[16];
 extern SdsNameListBlock *cxx_class_scopes[16];
-extern SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
+SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 extern SdsSymbol *cxx_function_record;
-extern int cxx_copy_lookup_state(void *, const void *);
+int cxx_copy_lookup_state(void *, const void *);
 extern SdsClassLookupState cxx_class_depth;
-extern void cxx_complete_class_default_arguments(SdsSymbol *);
-extern void cxx_emit_class_inline_bodies(SdsSymbol *);
+void cxx_complete_class_default_arguments(SdsSymbol *);
+void cxx_emit_class_inline_bodies(SdsSymbol *);
 extern SdsSymbol *cxx_current_class;
 SdsSymbol *cxx_complete_class_members(SdsSymbol *class_record)
 {

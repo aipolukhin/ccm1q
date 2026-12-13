@@ -1,25 +1,26 @@
 /* Spells pointer, reference, array and function derivations in the conversion operator encoding. */
 #include "compiler_abi.h"
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
-extern void cxx_prepend_conversion_indirection(char *, const char *, const char *, char);
+
+int ccm_derivation_kind(SdsTypeHeader *type_header);
+void cxx_prepend_conversion_indirection(char *, const char *, const char *, char);
 extern char str_cxx_conversion_pointer_owner_empty[];
 extern char str_cxx_conversion_pointer[];
 extern char str_cxx_conversion_reference_owner_empty[];
 extern char str_cxx_conversion_reference[];
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern char *cxx_class_name_text(SdsSymbol *class_record);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+char *cxx_class_name_text(SdsSymbol *class_record);
 extern char str_cxx_conversion_member_pointer[];
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char str_cxx_conversion_array_group_open[];
-extern void cxx_append_conversion_spelling(char *, const char *);
+void cxx_append_conversion_spelling(char *, const char *);
 extern char str_cxx_conversion_array_group_close[];
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern char str_cxx_conversion_function_group_open[];
 extern char str_cxx_conversion_function_group_close[];
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern void cxx_spell_conversion_formals(char *Destination, SdsSymbol *cursor);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+void cxx_spell_conversion_formals(char *Destination, SdsSymbol *cursor);
 extern char str_cxx_conversion_member_prefix_separator[];
 void cxx_spell_conversion_declarator(char *spelling, SdsTypeHeader *type_header)
 {

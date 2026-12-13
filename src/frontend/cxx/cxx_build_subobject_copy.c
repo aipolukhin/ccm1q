@@ -1,26 +1,27 @@
 /* Computes corresponding subobject addresses for a copy and dispatches to the scalar or vector copy builder. */
 #include "compiler_abi.h"
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
-extern int ccm_template_error(char *Source);
+
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
+int ccm_template_error(char *Source);
 extern char str_cpysub[];
-extern int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
-extern int lib_strcmp(const char *Str1, const char *Str2);
+int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
+int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbas[];
 extern char str_cpysub_2[];
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern unsigned int cxx_copy_stable_object_expression(int);
-extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern SdsExpression *make_indirection(SdsExpression *);
-extern SdsExpression *cxx_member_address(SdsExpression *);
-extern SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, int assignment_operation);
-extern SdsExpression *cxx_call_or_synthesize_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, unsigned int copy_flags, int assignment_operation, int access_checked);
-extern int base_type_is_array(SdsTypeHeader *);
+int copy_words8(unsigned int *, unsigned int *);
+SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+unsigned int cxx_copy_stable_object_expression(int);
+ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *make_indirection(SdsExpression *);
+SdsExpression *cxx_member_address(SdsExpression *);
+SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, int assignment_operation);
+SdsExpression *cxx_call_or_synthesize_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, unsigned int copy_flags, int assignment_operation, int access_checked);
+int base_type_is_array(SdsTypeHeader *);
 int cxx_build_subobject_copy(SdsTypeHeader *source, SdsExpression *first, SdsSymbol *subobject_record, SdsSymbol *base_record, int copy_flags, int assignment_operation);
 
 int cxx_build_subobject_copy(

@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
 extern SdsSourceScopeOwner *scope_owner_list;
-extern SdsSourceBinding *binding_at_or_new(SdsSourceScopeOwner *owner, unsigned int raw_context, int list_selector);
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern int bv_test(unsigned int *, unsigned int);
-extern SdsSourceFlowBlock *order_dominator_tree(int);
-extern SdsSourceFlowBlock *find_loops(SdsSourceFlowBlock *);
-extern int dump_variant_lifetimes(const SdsSourceFlowBlock *);
-extern int dump_invariant_lifetimes(const SdsSourceFlowBlock *);
+SdsSourceBinding *binding_at_or_new(SdsSourceScopeOwner *owner, unsigned int raw_context, int list_selector);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+int bv_test(unsigned int *, unsigned int);
+SdsSourceFlowBlock *order_dominator_tree(int);
+SdsSourceFlowBlock *find_loops(SdsSourceFlowBlock *);
+int dump_variant_lifetimes(const SdsSourceFlowBlock *);
+int dump_invariant_lifetimes(const SdsSourceFlowBlock *);
 int refresh_loop_analysis(void *source_context)
 {
   SdsSourceBinding *exit_binding;

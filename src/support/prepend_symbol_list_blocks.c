@@ -1,6 +1,7 @@
 /* Prepend a chain of symbol blocks without changing its order. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
+
 void prepend_symbol_list_blocks(SdsNameListBlock **head, SdsNameListBlock *prefix);
 
 /* O(b) time for b prefix blocks, O(1) auxiliary space. */

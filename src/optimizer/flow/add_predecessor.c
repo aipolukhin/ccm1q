@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int new_pred_chunk(void);
+
+int new_pred_chunk(void);
 void add_predecessor(int successor_block, int predecessor_block)
 {
   int new_chunk;

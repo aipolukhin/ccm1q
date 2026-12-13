@@ -1,15 +1,15 @@
 /* Insert the expanded address fragment after each percent marker. */
 #include "compiler_abi.h"
 
-extern char ccm_template_error(char *message);
+char ccm_template_error(char *message);
 extern char str_per_adjust_1[];
-extern char *format_number(char *destination, unsigned int number, int is_signed);
+char *format_number(char *destination, unsigned int number, int is_signed);
 extern int stack_alignment;
-extern size_t lib_strlen(const char *text);
+size_t lib_strlen(const char *text);
 extern char str_per_adjust_2[];
 extern char str_per_adjust_2_3[];
-extern char *lib_strncpy(char *destination, const char *source, size_t count);
-extern void *rt_memmove(void *destination, const void *source, size_t count);
+char *lib_strncpy(char *destination, const char *source, size_t count);
+void *rt_memmove(void *destination, const void *source, size_t count);
 void ccm_edit_address_fragment(char *source, int source_length, char *operand,
                                       unsigned int *operand_end_address, unsigned int limit_address);
 

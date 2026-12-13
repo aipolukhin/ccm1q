@@ -1,11 +1,12 @@
 /* Removes a temporary from the expression cleanup list and clears the companion flag. Its only caller overwrites EAX. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern int cxx_type_needs_destruction(SdsTypeHeader *);
+
+int cxx_type_needs_destruction(SdsTypeHeader *);
 extern SdsNameListBlock *cxx_expression_destructor_records;
-extern SdsSymbol *cxx_find_temporary_companion(const SdsSymbol *);
+SdsSymbol *cxx_find_temporary_companion(const SdsSymbol *);
 extern int cxx_temporaries_pending;
-extern char ccm_template_error(char *);
+char ccm_template_error(char *);
 extern char str_uncltmp[];
 void cxx_unqueue_temporary_destructor(SdsSymbol *temporary)
 {

@@ -1,11 +1,12 @@
 /* Appends a component to the active identifier while reporting truncation at 255 characters. Only the low byte of EAX is typed as a result. */
 #include "compiler_abi.h"
-extern size_t lib_strlen(const char *Str);
+
+size_t lib_strlen(const char *Str);
 extern char identifier_text;
-extern char *lib_strncat(char *Destination, const char *Source, size_t Count);
-extern char ccm_raw_template_message(char *Source);
+char *lib_strncat(char *Destination, const char *Source, size_t Count);
+char ccm_raw_template_message(char *Source);
 extern char str_qualified_name_exceeds_255_chara[];
-extern char *lib_strcat(char *Destination, const char *Source);
+char *lib_strcat(char *Destination, const char *Source);
 char cxx_append_identifier_component(char *name_component)
 {
   size_t component_length;

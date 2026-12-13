@@ -1,23 +1,24 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsAction *append_expression(int, int);
+
+SdsAction *append_expression(int, int);
 extern int current_block;
-extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern int ccm_template_error(char *Source);
+SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+int ccm_template_error(char *Source);
 extern char str_bb_ebcc_unexpected_side[];
-extern int bb_beg();
-extern int ccm1q_record_existing(int);
-extern void set_jump_target(int, int);
-extern int eval_en(ccm1q_expression_view *destination);
-extern int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
-extern int hoist_comma_effects(int *, int, int);
+int bb_beg();
+int ccm1q_record_existing(int);
+void set_jump_target(int, int);
+int eval_en(ccm1q_expression_view *destination);
+int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
+int hoist_comma_effects(int *, int, int);
 extern char str_bb_ebcc[];
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *copy_expression_tree(unsigned int *);
-extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-extern int return_third(int, int, int);
-extern int constant_condition(int, unsigned char *);
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *make_temporary(SdsTypeHeader *type_header);
+SdsExpression *copy_expression_tree(unsigned int *);
+SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+int return_third(int, int, int);
+int constant_condition(int, unsigned char *);
 int bb_ebcc(ccm1q_expression_view *condition)
 {
   SdsExpression *temporary_copy;

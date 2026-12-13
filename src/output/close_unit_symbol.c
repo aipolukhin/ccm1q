@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+
 extern int unit_symbol;
-extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 extern char labels_used;
-extern int lib_strcmp(const char *Str1, const char *Str2);
+int lib_strcmp(const char *Str1, const char *Str2);
 extern char source_file_name[1032];
 extern char str_system[];
 void close_unit_symbol()

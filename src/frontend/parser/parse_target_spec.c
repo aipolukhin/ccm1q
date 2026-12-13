@@ -1,15 +1,16 @@
 #include "compiler_abi.h"
-extern int compare_folded_n(unsigned char *, char *, int);
+
+int compare_folded_n(unsigned char *, char *, int);
 extern char ccm1q_ref_text_m32r[];
-extern int find_target_entry(char *);
+int find_target_entry(char *);
 extern char target_entry_family_bytes[];
 extern char target_entry_option_bytes[];
 extern short target_entry_magic_words[];
-extern int trgt_init(unsigned short, int n);
-extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
+int trgt_init(unsigned short, int n);
+int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char target_name_buffer;
 extern char str_option_3[];
-extern int report_fatal_with_two_texts(char *Format, int, int);
+int report_fatal_with_two_texts(char *Format, int, int);
 extern char str_unknown_target[];
 int parse_target_spec(int option, char *text)
 {

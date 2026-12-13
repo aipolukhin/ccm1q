@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
 #include "scanner_text.h"
-extern int source_getc();
-extern int ccm_raw_template_message(char *Source);
+
+int source_getc();
+int ccm_raw_template_message(char *Source);
 extern char str_illegal_newline_in_character_or_s[];
 extern char suppress_quoted_newline_diagnostic;
-extern int src_push(int);
+int src_push(int);
 extern char str_empty_character_literal[];
 int scan_quoted_literal(int unused, int quote, int wide)
 {

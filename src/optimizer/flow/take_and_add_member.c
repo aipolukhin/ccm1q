@@ -2,7 +2,7 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-extern int add_member_marked(int loop_address, int block_address, char member_flags);
+int add_member_marked(int loop_address, int block_address, char member_flags);
 int take_and_add_member(int loop_address, int block_address, char member_flags,
                                unsigned int *head_membership);
 

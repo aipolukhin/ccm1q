@@ -1,17 +1,18 @@
 /* Checks an aggregate, its bases and its members for assignment that needs a synthesized class copy operation. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int ccm_derivation_kind(SdsTypeHeader *type_header);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern SdsSymbol *cxx_user_assignment_operator;
-extern SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
-extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
-extern SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
+SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
+SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
+SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int is_struct_or_union_type(const SdsTypeHeader *source_type);
 int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *declared_type)
 {
   SdsTypeHeader type_header;

@@ -4,21 +4,22 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern char report_message_0x12(char *);
+
+char report_message_0x12(char *);
 extern char str_inappropriate_use_of_address_of_t[];
-extern int cxx_is_class_temporary(const SdsExpression *);
+int cxx_is_class_temporary(const SdsExpression *);
 extern int current_block_scope;
-extern SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
-extern int derivation_has_kind16(SdsTypeHeader *);
-extern char ccm_raw_template_message(char *);
+SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
+int derivation_has_kind16(SdsTypeHeader *);
+char ccm_raw_template_message(char *);
 extern char str_cannot_call_or_take_address_of[];
-extern int lib_strcmp(const char *, const char *);
+int lib_strcmp(const char *, const char *);
 extern char str_main_symbol[];
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
 extern SdsNameListBlock *cxx_static_initializers;
-extern char ccm_template_error(char *);
+char ccm_template_error(char *);
 extern char str_cxaddr[];
-extern int header_is_function(SdsTypeHeader *);
+int header_is_function(SdsTypeHeader *);
 int cxx_note_addressed_symbol(SdsExpression *expression, int unwrap_indirection)
 {
   if ( unwrap_indirection )

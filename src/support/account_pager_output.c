@@ -1,11 +1,12 @@
 /* Poll for interruption and account for diagnostic lines.
  * A null text resets the page length. Output is written by the caller. */
 #include "compiler_abi.h"
-extern int poll_break(void);
-extern char *lib_strchr(const char *, int);
-extern int lib_fileno(FILE *);
-extern int lib_isatty(int);
-extern int prompt_for_page(int *);
+
+int poll_break(void);
+char *lib_strchr(const char *, int);
+int lib_fileno(FILE *);
+int lib_isatty(int);
+int prompt_for_page(int *);
 extern FILE pager_stdin;
 extern FILE pager_stdout;
 extern FILE pager_stderr;

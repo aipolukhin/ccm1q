@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern int *ccm_create_internal_symbol(int *, char *, char, int);
-extern void ccm_set_descriptor_count(SdsFunctionDescriptor *, int, const char *, int)
-;
+
+int *ccm_create_internal_symbol(int *, char *, char, int);
+void ccm_set_descriptor_count(SdsFunctionDescriptor *, int, const char *, int);
 extern char cxx_descriptor_size_context[];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *, int);
 

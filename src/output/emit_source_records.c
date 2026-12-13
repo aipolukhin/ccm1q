@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int toobj(int, unsigned int);
+
+unsigned int toobj(int, unsigned int);
 extern int internal_symbol_head;
 int emit_source_records()
 {

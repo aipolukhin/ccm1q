@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int allocate_asm_text_record(int *);
+
+unsigned int allocate_asm_text_record(int *);
 int append_asm_text_char(int text_record, char character)
 {
   char kind;

@@ -2,17 +2,18 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
-extern int cxx_copy_lookup_state(void *destination, const void *source);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
+int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState name_lookup_cache;
-extern char cxx_append_identifier_component(char *name_component);
+char cxx_append_identifier_component(char *name_component);
 extern char identifier_text_second[];
-extern char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
-extern char report_error_with_text(char *Format, int);
+char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
+char report_error_with_text(char *Format, int);
 char cxx_report_qualified_call_error(SdsSymbol *callee_record, char *message_format, SdsTypeHeader *object_type)
 {
   SdsTypeDescriptor *receiver_class;

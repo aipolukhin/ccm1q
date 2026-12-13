@@ -1,17 +1,18 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern unsigned char *decay_operand(unsigned char *);
-extern int ccm_header_base_step(int, int);
-extern unsigned int make_unary_node(char, unsigned char *, unsigned char *);
-extern int ccm_raw_template_message(char *Source);
+
+unsigned char *decay_operand(unsigned char *);
+int ccm_header_base_step(int, int);
+unsigned int make_unary_node(char, unsigned char *, unsigned char *);
+int ccm_raw_template_message(char *Source);
 extern char str_cannot_access_zero_sized_object[];
-extern int make_int_constant(int);
-extern int ccm_derivation_kind(int);
-extern unsigned int is_struct_or_union_type(unsigned char *);
-extern int sizeof_units(unsigned char *);
+int make_int_constant(int);
+int ccm_derivation_kind(int);
+unsigned int is_struct_or_union_type(unsigned char *);
+int sizeof_units(unsigned char *);
 extern char str_need_pointer_operand_for_o_3[];
-extern int header_is_pointer(int);
+int header_is_pointer(int);
 int make_indirection(unsigned char *operand)
 {
   unsigned char pointee_type[8];

@@ -2,15 +2,16 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
+
 extern int statement_kinds_seen;
-extern char ccm_raw_template_message(char *Source);
+char ccm_raw_template_message(char *Source);
 extern char str_invalid_static_initializer_2[];
 extern char second_frame_used;
 extern char third_frame_used;
 extern int second_frame_register;
 extern int third_frame_register;
-extern SdsAction *find_last_block_action_of_kind(int action_kind);
-extern int ccm_template_error(char *Source);
+SdsAction *find_last_block_action_of_kind(int action_kind);
+int ccm_template_error(char *Source);
 extern char str_bb_chgreg_type[];
 extern int initializer_space_kind;
 extern char str_bb_chgreg[];

@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern int lib_flsbuf(int Ch, FILE *File);
+
+int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
-extern int lib_fputs(const char *Buffer, FILE *Stream);
-extern int check_output_stream(int);
+int lib_fputs(const char *Buffer, FILE *Stream);
+int check_output_stream(int);
 int put_label(char *name)
 {
   if ( --asm_output->_cnt < 0 )

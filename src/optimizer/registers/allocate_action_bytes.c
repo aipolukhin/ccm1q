@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int bufd_ptrs(void *, int);
+
+unsigned int bufd_ptrs(void *, int);
 extern void *ccm1q_ref_action_part_pool;
 unsigned int *allocate_action_bytes(unsigned int *result_slot, int byte_count)
 {

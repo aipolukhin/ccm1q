@@ -1,21 +1,22 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+
+int ccm_derivation_kind(SdsTypeHeader *type_header);
 extern int function_alignment;
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern char type_alignment_by_size[16];
 extern short function_pointer_width;
 extern short data_pointer_width;
-extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
+int derivation_kind_at(SdsTypeHeader *type_header, int index);
 extern short ccm_type_widths[];
-extern int enum_kind_code(SdsTypeHeader *type_header);
-extern unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int header_is_function(SdsTypeHeader *type_header);
+int enum_kind_code(SdsTypeHeader *type_header);
+unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
+SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+int copy_words8(unsigned int *, unsigned int *);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int header_is_function(SdsTypeHeader *type_header);
 extern int alignment_ceiling;
 extern int alignment_floor;
 int type_alignment(SdsTypeHeader *type_header)

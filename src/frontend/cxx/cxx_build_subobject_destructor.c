@@ -1,21 +1,22 @@
 /* Resolves the subobject offset and selects the scalar or vector destructor expression. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
-extern int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
-extern int ccm_template_error(char *Source);
+
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
+int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
+int ccm_template_error(char *Source);
 extern char str_dtsubo[];
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern SdsExpression *cxx_copy_stable_object_expression(unsigned int *);
-extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
-extern SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
-extern unsigned int cxx_build_vector_destructor(SdsExpression *, SdsTypeHeader *type_header, unsigned int);
-extern unsigned int cxx_call_or_synthesize_destructor(SdsExpression *, SdsTypeHeader *type_header, int, int, int);
-extern int base_type_is_array(SdsTypeHeader *);
+int copy_words8(unsigned int *, unsigned int *);
+SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+SdsExpression *cxx_copy_stable_object_expression(unsigned int *);
+ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
+unsigned int cxx_build_vector_destructor(SdsExpression *, SdsTypeHeader *type_header, unsigned int);
+unsigned int cxx_call_or_synthesize_destructor(SdsExpression *, SdsTypeHeader *type_header, int, int, int);
+int base_type_is_array(SdsTypeHeader *);
 int cxx_build_subobject_destructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int destructor_flags, int cleanup_flags, int call_existing_destructor);
 
 int cxx_build_subobject_destructor(

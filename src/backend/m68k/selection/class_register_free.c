@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+
 extern int allocation_size;
 extern int registers_taken;
-extern int backend_type_class(unsigned char *);
-extern int allocate_rule_register(char, int, char *Source);
+int backend_type_class(unsigned char *);
+int allocate_rule_register(char, int, char *Source);
 int class_register_free(unsigned char *type_header)
 {
   char type_class;

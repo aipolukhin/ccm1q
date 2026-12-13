@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int leaf_operand_class(SdsExpression *node, void **payload_output);
+
+int leaf_operand_class(SdsExpression *node, void **payload_output);
 extern int unary_primary_cost_increment;
 extern int unary_secondary_cost_increment;
-extern int is_opc(int);
+int is_opc(int);
 extern unsigned int operand_cost_by_class[42];
 int operand_cost(SdsExpression *node, void **payload_output, SdsCostPair *cost_output)
 {

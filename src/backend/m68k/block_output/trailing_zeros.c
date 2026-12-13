@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int trailing_zeros(unsigned int zero_word)
 {
   int zeros;

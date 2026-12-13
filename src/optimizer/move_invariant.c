@@ -1,18 +1,19 @@
 /* The hoisted action inherits word +0x08 from the source item's block. This path copies it
  * without interpreting it. */
 #include "compiler_abi.h"
-extern int item_tree(int);
-extern void reset_expression_rewrite_state(int);
-extern SdsAction *bb_iexp_an(int, int, int);
-extern unsigned int *rebuild_items(unsigned int *);
-extern int ccm_template_error(char *Source);
+
+int item_tree(int);
+void reset_expression_rewrite_state(int);
+SdsAction *bb_iexp_an(int, int, int);
+unsigned int *rebuild_items(unsigned int *);
+int ccm_template_error(char *Source);
 extern char str_move_invariant_bad_def_chunk[];
 extern char str_move_invariant_bad_def[];
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 extern unsigned int membership_set_bits;
-extern int lv_repair_block(int);
-extern int rd_repair_block(int);
+int lv_repair_block(int);
+int rd_repair_block(int);
 int move_invariant(unsigned int *preheader, unsigned int *invariant_item)
 {
   SdsAction *new_action;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int mark_items_one(int block)
 {
   int result;

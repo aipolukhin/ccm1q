@@ -2,21 +2,22 @@
  * the flags permit. */
 #include "ccm1q_types.h"
 #include "compiler_operators.h"
-extern ccm1q_u32 ccm_expression_identity(ccm1q_expression_view *);
-extern ccm1q_scope_owner_view *ccm_identity_bucket(ccm1q_u32);
-extern int ccm_same_expression(ccm1q_expression_view *,ccm1q_expression_view *);
-extern ccm1q_scope_owner_view **ccm_allocate_owner(ccm1q_scope_owner_view **);
-extern ccm1q_u32 ccm_assign_owner_ordinal(ccm1q_scope_owner_view *);
-extern int ccm_release_pool_bytes(void *,void *);
-extern ccm1q_u32 ccm_assign_owner_membership(ccm1q_scope_owner_view *);
-extern int ccm_owner_error(char *);
-extern ccm1q_u32 ccm_header_grouping_key(ccm1q_type_header_view *);
-extern int ccm_copy_header_words(void *,const void *);
-extern void ccm_header_base_step(ccm1q_type_header_view *,ccm1q_type_header_view *);
-extern int ccm_header_class(ccm1q_type_header_view *);
-extern int ccm_source_lookup(void *,int,int);
-extern ccm1q_expression_view *ccm_copy_expression(ccm1q_expression_view *);
-extern ccm1q_u32 ccm_insert_identity_owner(ccm1q_scope_owner_view *,ccm1q_u32);
+
+ccm1q_u32 ccm_expression_identity(ccm1q_expression_view *);
+ccm1q_scope_owner_view *ccm_identity_bucket(ccm1q_u32);
+int ccm_same_expression(ccm1q_expression_view *,ccm1q_expression_view *);
+ccm1q_scope_owner_view **ccm_allocate_owner(ccm1q_scope_owner_view **);
+ccm1q_u32 ccm_assign_owner_ordinal(ccm1q_scope_owner_view *);
+int ccm_release_pool_bytes(void *,void *);
+ccm1q_u32 ccm_assign_owner_membership(ccm1q_scope_owner_view *);
+int ccm_owner_error(char *);
+ccm1q_u32 ccm_header_grouping_key(ccm1q_type_header_view *);
+int ccm_copy_header_words(void *,const void *);
+void ccm_header_base_step(ccm1q_type_header_view *,ccm1q_type_header_view *);
+int ccm_header_class(ccm1q_type_header_view *);
+int ccm_source_lookup(void *,int,int);
+ccm1q_expression_view *ccm_copy_expression(ccm1q_expression_view *);
+ccm1q_u32 ccm_insert_identity_owner(ccm1q_scope_owner_view *,ccm1q_u32);
 extern void *ccm_owner_pool;
 extern char ccm_missing_owner_source[];
 extern char ccm_bad_owner_expression[];

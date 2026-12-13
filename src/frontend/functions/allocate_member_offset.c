@@ -1,21 +1,22 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int type_alignment(SdsTypeHeader *type_header);
+
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+int type_alignment(SdsTypeHeader *type_header);
 extern short data_pointer_width;
-extern int nominal_record_unflagged();
-extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int cxx_type_has_outermost_scope(void *descriptor, void *reference_record);
+int nominal_record_unflagged();
+int is_struct_or_union_type(const SdsTypeHeader *source_type);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int cxx_type_has_outermost_scope(void *descriptor, void *reference_record);
 extern int cxx_class_depth;
-extern int argument_promotion_code(SdsTypeHeader *type_header);
-extern int type_base_code(unsigned char *);
+int argument_promotion_code(SdsTypeHeader *type_header);
+int type_base_code(unsigned char *);
 extern short ccm_type_widths[];
-extern int low_part_offset(SdsTypeHeader *source_type, SdsTypeHeader *target_type);
-extern int enum_kind_code(SdsTypeHeader *type_header);
+int low_part_offset(SdsTypeHeader *source_type, SdsTypeHeader *target_type);
+int enum_kind_code(SdsTypeHeader *type_header);
 extern int stack_alignment;
-extern SdsAction *add_param_decl(unsigned int, int);
-extern SdsAction *add_home_arg(int offset, const char *home_name);
+SdsAction *add_param_decl(unsigned int, int);
+SdsAction *add_home_arg(int offset, const char *home_name);
 extern FILE *asm_output;
 extern char home_frames_wanted;
 extern int home_frames_off;

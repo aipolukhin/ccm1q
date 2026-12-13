@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern char ccm_template_error(char *Source);
+
+char ccm_template_error(char *Source);
 extern char str_src_push[];
 extern int source_position_depth;
 extern int source_position_stack[2];

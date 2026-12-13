@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern void (*poll_hook)(int);
-extern void record_break_signal(int);
-extern _crt_signal_t lib_signal(int Signal, _crt_signal_t Function);
+void record_break_signal(int);
+_crt_signal_t lib_signal(int Signal, _crt_signal_t Function);
 extern int signal_list;
 extern char signal_restore;
 extern int poll_hook_pending;

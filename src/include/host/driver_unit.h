@@ -11,9 +11,9 @@ typedef struct InternalSymbolHeader {
 
 _Static_assert(sizeof(InternalSymbolHeader) == 12, "internal symbol header size");
 
-extern void reset_internal_labels(void);
-extern char init_unit_modes(void);
-extern int begin_unit(char *source, int include_mode);
-extern uintptr_t compile_unit(void);
+void reset_internal_labels(void);
+char init_unit_modes(void);
+int begin_unit(char *source, int include_mode);
+uintptr_t compile_unit(void);
 
 #endif

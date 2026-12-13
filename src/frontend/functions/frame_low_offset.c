@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
+
 signed int frame_low_offset(int **symbol_record, signed int lowest_offset)
 {
   const ccm1q_symbol_view *symbol = (const ccm1q_symbol_view *)symbol_record;

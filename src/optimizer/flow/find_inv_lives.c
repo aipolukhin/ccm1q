@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
+
 extern SdsSourceScopeOwner *scope_owner_list;
-extern SdsSourceFlowBlock *push_worklist_block(SdsSourceFlowBlock *head, SdsSourceFlowBlock *block);
-extern SdsSourceFlowBlock *common_relation_ancestor(SdsSourceFlowBlock *first, SdsSourceFlowBlock *second);
-extern SdsSourceStatement *first_statement_with_use(SdsSourceFlowBlock *block, void *owner_identity);
-extern void add_acts(SdsSourceScopeOwner *owner, SdsSourceStatement *first, SdsSourceStatement *inclusive_last);
-extern int ccm_template_error(char *Source);
+SdsSourceFlowBlock *push_worklist_block(SdsSourceFlowBlock *head, SdsSourceFlowBlock *block);
+SdsSourceFlowBlock *common_relation_ancestor(SdsSourceFlowBlock *first, SdsSourceFlowBlock *second);
+SdsSourceStatement *first_statement_with_use(SdsSourceFlowBlock *block, void *owner_identity);
+void add_acts(SdsSourceScopeOwner *owner, SdsSourceStatement *first, SdsSourceStatement *inclusive_last);
+int ccm_template_error(char *Source);
 extern char str_find_inv_lives_yyy[];
 extern char str_find_inv_lives_yyy_3[];
-extern SdsSourceStatement *last_statement_with_use(SdsSourceFlowBlock *block, void *owner_identity);
+SdsSourceStatement *last_statement_with_use(SdsSourceFlowBlock *block, void *owner_identity);
 void find_inv_lives(SdsSourceFlowBlock *first_block)
 {
   SdsSourceStatement *last_used;

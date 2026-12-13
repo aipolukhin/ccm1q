@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_invexp1_en[];
-extern int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char invalidated_register_trace_end[];
-extern int dump_expression_node(int);
+int dump_expression_node(int);
 extern SdsReuseEntry *reuse_entries;
 extern char str_invexp1[];
 extern char *register_names;
-extern int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
-extern int count_expression_occurrences(SdsExpression *node, int);
+int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
+int count_expression_occurrences(SdsExpression *node, int);
 SdsReuseEntry *invalidate_reuse_of(int invalid_expression)
 {
   SdsReuseEntry *result;

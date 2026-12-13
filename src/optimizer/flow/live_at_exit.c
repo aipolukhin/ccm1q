@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
-extern int *first_live_use(unsigned int *);
-extern int ccm_template_error(char *Source);
+
+int *first_live_use(unsigned int *);
+int ccm_template_error(char *Source);
 extern char str_live_at_exit[];
 extern int ccm1q_ref_membership;
-extern int successor_has_bit(int, unsigned int);
+int successor_has_bit(int, unsigned int);
 int live_at_exit(unsigned int *live_record)
 {
   int exit_index;

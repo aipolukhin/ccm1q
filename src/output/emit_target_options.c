@@ -1,17 +1,18 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+
 extern char keep_output_flag;
 extern char suppress_warnings;
 extern char suppress_info;
-extern char *target_name_text(unsigned short);
+char *target_name_text(unsigned short);
 extern short target_magic;
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_target_flags[];
 extern char *option_directive;
 extern char str_symlength[];
 extern unsigned short symbol_length_limit;
-extern int lib_flsbuf(int Ch, FILE *File);
+int lib_flsbuf(int Ch, FILE *File);
 extern char symbol_length_set;
 extern char str_char_short_int_long[];
 extern short char_type_width;
@@ -26,7 +27,7 @@ extern short data_pointer_width;
 extern short function_pointer_width;
 extern short ccm_type_widths[];
 extern SdsTypeHeader *sizeof_result_type;
-extern int check_output_stream(int);
+int check_output_stream(int);
 int emit_target_options()
 {
   char *target_name;

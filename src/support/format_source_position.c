@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern char diagnostic_location;
-extern char *lib_strchr(const char *Str, int Val);
-extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
+char *lib_strchr(const char *Str, int Val);
+int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char ccm1q_ref_text_s_12[];
 extern char ccm1q_ref_text_s_13[];
 extern char str_line[];

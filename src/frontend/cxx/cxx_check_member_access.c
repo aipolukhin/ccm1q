@@ -1,36 +1,37 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
+
 extern int cxx_deferred_access_member;
 extern int cxx_deferred_qualified_lookup;
 extern int cxx_deferred_declaring_class;
 extern int cxx_deferred_base_path;
 extern int cxx_deferred_inherited_access;
 extern int cxx_deferred_receiver_type;
-extern SdsExpression *backend_copy_expression_node(const void *);
+SdsExpression *backend_copy_expression_node(const void *);
 extern int cxx_deferred_static_context;
 extern int cxx_replaying_access_check;
-extern int header_is_function(SdsTypeHeader *type_header);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern int cxx_has_direct_base_record(SdsSymbol *, SdsSymbol *);
-extern int cxx_indirect_base_access(int, SdsSymbol *);
-extern int cxx_has_friend_function(SdsSymbol *cursor, SdsSymbol *);
+int header_is_function(SdsTypeHeader *type_header);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+int cxx_has_direct_base_record(SdsSymbol *, SdsSymbol *);
+int cxx_indirect_base_access(int, SdsSymbol *);
+int cxx_has_friend_function(SdsSymbol *cursor, SdsSymbol *);
 extern int current_function_symbol;
-extern char report_error_with_text(char *Format, int);
+char report_error_with_text(char *Format, int);
 extern char str_is_not_accessible[];
 extern SdsSymbol *cxx_current_class;
-extern int cxx_class_base_relationship(int, SdsSymbol *);
+int cxx_class_base_relationship(int, SdsSymbol *);
 extern int cxx_function_record;
-extern int cxx_class_declares_member(SdsSymbol *, SdsSymbol *);
+int cxx_class_declares_member(SdsSymbol *, SdsSymbol *);
 extern char in_parameter_list;
-extern char *lib_strcpy(char *Destination, const char *Source);
-extern char *lib_strncat(char *Destination, const char *Source, size_t Count);
-extern char *cxx_class_name_text(SdsSymbol *);
-extern char report_warning_with_two_texts(char *Format, int, int);
+char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strncat(char *Destination, const char *Source, size_t Count);
+char *cxx_class_name_text(SdsSymbol *);
+char report_warning_with_two_texts(char *Format, int, int);
 extern char str_is_not_accessible_3[];
-extern char report_error_with_two_texts(char *Format, int, int);
-extern int cxx_has_friend_class(SdsTypeDescriptor *, SdsSymbol *);
+char report_error_with_two_texts(char *Format, int, int);
+int cxx_has_friend_class(SdsTypeDescriptor *, SdsSymbol *);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 
 char cxx_check_member_access(

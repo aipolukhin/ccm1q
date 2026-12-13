@@ -4,31 +4,32 @@
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
 #include "symbol_kinds.h"
-extern int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-extern char ccm_raw_template_message(char *Source);
+
+int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
+char ccm_raw_template_message(char *Source);
 extern char str_operator_function_cannot_have_de[];
 extern int cxx_scope_qualifier;
-extern char *backend_save_operand_text(char *Source);
+char *backend_save_operand_text(char *Source);
 extern char identifier_text[256];
-extern size_t lib_strlen(const char *Str);
-extern int lib_strcmp(const char *Str1, const char *Str2);
+size_t lib_strlen(const char *Str);
+int lib_strcmp(const char *Str1, const char *Str2);
 extern SdsSymbol *cxx_current_class;
-extern SdsSymbol *cxx_find_matching_member_function(SdsSymbol *cursor, SdsTypeHeader *type_header);
-extern void ccm_restore_diagnostic_text(char *Destination, char *Source);
-extern SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
-extern int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *, int, int);
-extern char report_error_with_text(char *Format, int);
+SdsSymbol *cxx_find_matching_member_function(SdsSymbol *cursor, SdsTypeHeader *type_header);
+void ccm_restore_diagnostic_text(char *Destination, char *Source);
+SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
+int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *, int, int);
+char report_error_with_text(char *Format, int);
 extern char str_function_already_declared_w[];
 extern char current_storage_class;
-extern SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern void *rt_memmove(void *, const void *, size_t);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern void cxx_update_inline_parameters(int, SdsSymbol *, SdsSymbol *);
-extern int set_derivation_at(int, int, int, int);
+SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
+int header_is_function(SdsTypeHeader *type_header);
+void *rt_memmove(void *, const void *, size_t);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+void cxx_update_inline_parameters(int, SdsSymbol *, SdsSymbol *);
+int set_derivation_at(int, int, int, int);
 extern const unsigned short *scope_stack_top;
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern char str_redefinition_of_default_argument[];
 extern char str_default_argument_not_at_end_of_l[];
 extern char str_hidden_this_merge[];

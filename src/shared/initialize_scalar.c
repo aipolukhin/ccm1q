@@ -2,46 +2,47 @@
 #include "options_file.h"
 #include "ir_data_actions.h"
 #include "compiler_operators.h"
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern SdsExpression **node_allocate(SdsExpression **output);
-extern int parse_initializer_element(void);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
-extern unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-extern unsigned char *decay_operand(unsigned char *);
-extern int derivation_has_kind8(SdsTypeHeader *type_header);
-extern SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
-extern int type_base_code(unsigned char *);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern int cxx_record_const_value(SdsTypeHeader *, unsigned int);
-extern unsigned int add_data_float(int, SdsDerivationEntry **, unsigned int);
+
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+SdsExpression **node_allocate(SdsExpression **output);
+int parse_initializer_element(void);
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
+unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
+unsigned char *decay_operand(unsigned char *);
+int derivation_has_kind8(SdsTypeHeader *type_header);
+SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
+int type_base_code(unsigned char *);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+int cxx_record_const_value(SdsTypeHeader *, unsigned int);
+unsigned int add_data_float(int, SdsDerivationEntry **, unsigned int);
 extern int initializer_space_kind;
-extern int derivation_has_kind16(SdsTypeHeader *type_header);
-extern SdsAction *add_data_int(unsigned int, unsigned int, unsigned int);
-extern int ccm_raw_template_message(char *Source);
+int derivation_has_kind16(SdsTypeHeader *type_header);
+SdsAction *add_data_int(unsigned int, unsigned int, unsigned int);
+int ccm_raw_template_message(char *Source);
 extern char str_invalid_type_for_initialization[];
-extern void *cxx_emit_member_pointer_initializer(SdsExpression *value, SdsTypeHeader *type_header);
-extern char *lib_strcpy(char *Destination, const char *Source);
+void *cxx_emit_member_pointer_initializer(SdsExpression *value, SdsTypeHeader *type_header);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char scalar_initializer_label_prefix[];
-extern unsigned char *ccm_symbol_text(int);
-extern char *lib_strcat(char *Destination, const char *Source);
+unsigned char *ccm_symbol_text(int);
+char *lib_strcat(char *Destination, const char *Source);
 extern char scalar_initializer_offset_sign[];
-extern char *lib_strchr(const char *Str, int Val);
-extern char *format_number(char *Destination, unsigned int, int);
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern int report_message_0x12(char *Source);
+char *lib_strchr(const char *Str, int Val);
+char *format_number(char *Destination, unsigned int, int);
+int backend_type_class(SdsTypeHeader *type_header);
+int report_message_0x12(char *Source);
 extern char str_cannot_compute_initializer_at_co[];
 extern char third_frame_used;
 extern char second_frame_used;
 extern int third_frame_register;
 extern int second_frame_register;
 extern char str_invalid_static_initializer[];
-extern int vfree(char *, unsigned int);
+int vfree(char *, unsigned int);
 extern void *node_pool;
 extern int initializer_aggregate;
-extern int check_const_assignments(int);
-extern void cxx_queue_static_initialization(SdsTypeHeader *, SdsExpression *);
-extern unsigned int add_data_pad(int, unsigned int);
+int check_const_assignments(int);
+void cxx_queue_static_initialization(SdsTypeHeader *, SdsExpression *);
+unsigned int add_data_pad(int, unsigned int);
 void initialize_scalar(SdsTypeHeader *declared_type)
 {
   const char *symbol_text;

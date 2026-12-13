@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
+
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 extern char anonymous_source_label_name[4];
 extern int token_position;
 extern char labels_used;

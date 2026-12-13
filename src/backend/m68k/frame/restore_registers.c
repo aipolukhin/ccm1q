@@ -1,18 +1,19 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_move_w_d0_2[];
 extern char ccm1q_ref_text_r_1[];
 extern int current_function_symbol;
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char str_fmovem_x_a7[];
-extern char *lib_strrchr(const char *Str, int Ch);
+char *lib_strrchr(const char *Str, int Ch);
 extern int registers_taken;
-extern char *lib_strchr(const char *Str, int Val);
-extern int format_register_list(char *Destination, int, int, int);
-extern int lib_fputs(const char *Buffer, FILE *Stream);
-extern int lib_fputc(int Character, FILE *Stream);
+char *lib_strchr(const char *Str, int Val);
+int format_register_list(char *Destination, int, int, int);
+int lib_fputs(const char *Buffer, FILE *Stream);
+int lib_fputc(int Character, FILE *Stream);
 extern char str_movem_l_a7[];
 extern char str_fmovem_x_a7_3[];
 int restore_registers(int mask)

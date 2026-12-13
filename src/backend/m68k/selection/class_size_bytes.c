@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int class_size_bytes(unsigned int type_class)
 {
   int result;

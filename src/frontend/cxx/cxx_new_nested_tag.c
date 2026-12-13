@@ -2,12 +2,13 @@
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
+
 extern const unsigned short *scope_stack_top;
 extern SdsClassLookupState cxx_class_depth;
-extern int nominal_record_unflagged(void);
-extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
+int nominal_record_unflagged(void);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char identifier_text;
-extern int ccm_install_internal_symbol(int, int);
+int ccm_install_internal_symbol(int, int);
 SdsSymbol *cxx_new_nested_tag(char record_class)
 {
   const unsigned short *scope = scope_stack_top;

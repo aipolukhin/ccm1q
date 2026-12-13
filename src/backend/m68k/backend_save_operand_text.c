@@ -1,10 +1,11 @@
 /* Save operand text in a free fixed-size slot or on the heap. The byte before the
  * string records ownership. */
 #include "compiler_abi.h"
-extern size_t lib_strlen(const char *Str);
+
+size_t lib_strlen(const char *Str);
 extern unsigned char operand_text_slots[10 * 50];
-extern int malloc_or_fatal(size_t Size);
-extern char *lib_strcpy(char *Destination, const char *Source);
+int malloc_or_fatal(size_t Size);
+char *lib_strcpy(char *Destination, const char *Source);
 char *backend_save_operand_text(char *source_text)
 {
   unsigned char *heap_record;

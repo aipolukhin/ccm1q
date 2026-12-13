@@ -1,6 +1,7 @@
 /* Report one lifetime transition and its source variable name. */
 #include "compiler_abi.h"
-extern int lib_printf(const char *, ...);
+
+int lib_printf(const char *, ...);
 int print_live_bit(const SdsSourceVariableAnalysis *, unsigned int, const char *);
 
 int print_live_bit(const SdsSourceVariableAnalysis *variable, unsigned int bit_index, const char *transition)

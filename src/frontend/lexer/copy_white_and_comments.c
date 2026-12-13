@@ -1,15 +1,15 @@
 /* Copies source spacing and comments with the original five scanner states, newline handling and nested and unterminated comment diagnostics. */
 #include "compiler_abi.h"
 
-extern void out_spaces(void);
-extern void out_char(int character);
-extern int source_getc(void);
-extern int source_char_line(void);
-extern int src_push(int character);
-extern int line_comments_allowed(void);
-extern char ccm_raw_template_message(char *message);
-extern int ccm_pragma_warning(char *message);
-extern int lib_isctype(int character, int flags);
+void out_spaces(void);
+void out_char(int character);
+int source_getc(void);
+int source_char_line(void);
+int src_push(int character);
+int line_comments_allowed(void);
+char ccm_raw_template_message(char *message);
+int ccm_pragma_warning(char *message);
+int lib_isctype(int character, int flags);
 extern int lib_mb_cur_max;
 extern const unsigned short *lib_pctype;
 extern int diagnostic_position;

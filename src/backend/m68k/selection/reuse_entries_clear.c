@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
+
 extern SdsReuseEntry *reuse_entries;
 extern SdsReuseEntry *reuse_free_entries;
 extern unsigned int register_masks[24];
 extern unsigned int scratch_registers;
-extern int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
-extern void backend_invalidate_register_mask(unsigned int invalidated_mask);
+int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
+void backend_invalidate_register_mask(unsigned int invalidated_mask);
 int reuse_entries_clear(int reset_pool)
 {
   if ( reset_pool )

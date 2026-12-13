@@ -1,11 +1,12 @@
 /* Compares formal parameter lists and optionally return types. Yields -1 for a parameter mismatch and 1 for a return-type mismatch. */
 #include "compiler_abi.h"
-extern int header_is_function(SdsTypeHeader *type_header);
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int types_assignable(unsigned int *, unsigned int *, int);
+
+int header_is_function(SdsTypeHeader *type_header);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int types_assignable(unsigned int *, unsigned int *, int);
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved)
 {
   SdsSymbol *first_formals;
@@ -25,7 +26,7 @@ int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_
     return 0;
   ccm_header_base_step(&first_return_type, &first_return_type);
   ccm_header_base_step(&second_return_type, &second_return_type);
-   
+
 
   (void)reserved;
   return !types_assignable(&first_return_type, &second_return_type, comparison_flags | 1);

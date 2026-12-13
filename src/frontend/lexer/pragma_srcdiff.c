@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern short scan_signed_decimal(unsigned int *);
+
+short scan_signed_decimal(unsigned int *);
 extern int listing_line_offset;
-extern char ccm_raw_template_message(char *Source);
+char ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_srcdiff[];
-extern short ccm_scan_token(unsigned int *, int);
+short ccm_scan_token(unsigned int *, int);
 short pragma_srcdiff()
 {
   short end_code;

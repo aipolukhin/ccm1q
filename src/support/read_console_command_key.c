@@ -1,14 +1,15 @@
 /* Turn a two-byte extended key into 256 + scan code.
  * Ctrl-C goes to the compiler's interrupt hook before another read. */
 #include "compiler_abi.h"
+
 extern char console_read_can_fail;
 extern char console_interrupted;
 extern char console_extended_key_pending;
 extern int poll_break_counter;
-extern int poll_break(void);
-extern int read_console_input_byte(void);
-extern void push_console_input_state(char, int);
-extern void rt_raise_console_interrupt(void);
+int poll_break(void);
+int read_console_input_byte(void);
+void push_console_input_state(char, int);
+void rt_raise_console_interrupt(void);
 int read_console_command_key(void)
 {
     console_interrupted = 0;

@@ -1,18 +1,19 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
-extern int *mark_label_flag2(int, int);
-extern int lib_printf(const char *const Format, ...);
+
+void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
+int *mark_label_flag2(int, int);
+int lib_printf(const char *const Format, ...);
 extern char str_fold_intermediate_en[];
-extern int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_into_folden_3[];
 extern char fold_intermediate_trace_end[];
-extern int push_diagnostic_position(int);
-extern int item_tree(int);
-extern int eval_en(ccm1q_expression_view *destination);
-extern int has_side_effects(int);
-extern int pop_diagnostic_position();
+int push_diagnostic_position(int);
+int item_tree(int);
+int eval_en(ccm1q_expression_view *destination);
+int has_side_effects(int);
+int pop_diagnostic_position();
 int fold_intermediate(int block, int fold_item, int fold_expression, ccm1q_expression_view *destination, unsigned int *changed)
 {
   int *source_item;

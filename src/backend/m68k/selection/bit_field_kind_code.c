@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+
+unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern short char_type_width;
 extern short short_type_width;
 extern short int_type_width;

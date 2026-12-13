@@ -1,18 +1,19 @@
 #include "compiler_abi.h"
+
 extern char *register_names;
 extern char index_scratch_register;
 extern char count_scratch_register;
 extern char dc_byte_text[];
 extern char dc_word_text[];
 extern char dc_long_text[];
-extern int ccm_template_error(char *Source);
+int ccm_template_error(char *Source);
 extern char str_t_gsdirect[];
-extern int spill_temporary_register(int);
+int spill_temporary_register(int);
 extern char count_scratch_rule;
 extern char index_scratch_rule;
-extern int ccm_new_internal_name_id();
-extern unsigned char *gensym(unsigned int);
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+int ccm_new_internal_name_id();
+unsigned char *gensym(unsigned int);
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_move_l[];
 extern char str_empty_6[];
@@ -21,7 +22,7 @@ extern char str_addq_l[];
 extern char str_cmp_pc_l[];
 extern char str_dbls[];
 extern char str_bne[];
-extern char *emit_switch_jump(unsigned int, int, int, char);
+char *emit_switch_jump(unsigned int, int, int, char);
 char *t_gsdirect(int selector, unsigned int offsets_label, unsigned int values_label, int case_count, int entry_width, unsigned int *value_directive_out, unsigned int default_label)
 {
   const char *values_text;

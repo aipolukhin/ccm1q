@@ -2,8 +2,9 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *);
+
+SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
+unsigned int ccm_function_descriptor(SdsTypeHeader *);
 int cxx_type_has_outermost_scope(SdsSymbol *descriptor, const SdsClassLookupState *scope)
 {
   if ( !scope->depth )

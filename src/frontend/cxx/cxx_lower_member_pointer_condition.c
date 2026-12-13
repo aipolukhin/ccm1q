@@ -1,11 +1,12 @@
 /* Clones the member-pointer operand and gives it the leading field type of its function or data member-pointer representation. The eventual callers discard EAX. */
 #include "compiler_abi.h"
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader cxx_member_function_pointer_address_type;
 extern SdsTypeHeader cxx_member_data_pointer_offset_type;
-extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern SdsExpression *backend_copy_expression_node(const void *);
-extern int copy_words8(unsigned int *, unsigned int *);
+int derivation_kind_at(SdsTypeHeader *type_header, int index);
+SdsExpression *backend_copy_expression_node(const void *);
+int copy_words8(unsigned int *, unsigned int *);
 
 void cxx_lower_member_pointer_condition(SdsExpression **operand_slot)
 {

@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern unsigned int external_declarations(int, char, unsigned int, int);
+
+unsigned int external_declarations(int, char, unsigned int, int);
 extern char current_storage_class;
 int declaration_statement(int scope_kind, int initializer_flags)
 {

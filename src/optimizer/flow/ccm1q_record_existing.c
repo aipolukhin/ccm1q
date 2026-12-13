@@ -1,5 +1,6 @@
 /* Mark the block as a jump record and clear its target or pending label list. */
 #include "compiler_abi.h"
+
 int ccm1q_record_existing(int block)
 {
   *(unsigned char *)(block + 36) = 2;

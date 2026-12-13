@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern int ccm1q_index_chunks;
 extern unsigned int statement_count;
-extern int ccm_template_error(char *Source);
+int ccm_template_error(char *Source);
 extern char str_avail_asn_no_ran[];
 extern char str_avail_asn[];
 long long avail_asn(void *selection_bitmap, int reset_event_flags)

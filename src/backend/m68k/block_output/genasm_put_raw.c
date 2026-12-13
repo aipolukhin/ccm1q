@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern int lib_flsbuf(int Ch, FILE *File);
+
+int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
-extern int lib_fputs(const char *Buffer, FILE *Stream);
+int lib_fputs(const char *Buffer, FILE *Stream);
 extern char asm_raw_marker_line_end[];
 int genasm_put_raw(char *raw_text, unsigned char *any_written, unsigned char *line_begun, char raw_mode)
 {

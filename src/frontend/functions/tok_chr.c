@@ -2,11 +2,11 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 
-extern int decode_string_char(char **cursor, char *end_flag);
+int decode_string_char(char **cursor, char *end_flag);
 extern char *token_literal_cursor;
 extern char string_escape_overflow;
 extern const SdsTokenTextFragment *token_literal_next_cell;
-extern char ccm_template_error(char *message);
+char ccm_template_error(char *message);
 extern char str_tok_chr[];
 int tok_chr(char *end_flag, char *overflow_flag)
 {

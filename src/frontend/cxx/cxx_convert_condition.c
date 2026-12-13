@@ -1,14 +1,15 @@
 /* Converts a reference, member pointer or class operand for a condition and preserves the value across temporary cleanup when requested. All callers discard EAX. */
 #include "compiler_abi.h"
-extern void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot);
-extern void cxx_lower_member_pointer_condition(SdsExpression **operand_slot);
-extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+
+void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot);
+void cxx_lower_member_pointer_condition(SdsExpression **operand_slot);
+int is_struct_or_union_type(const SdsTypeHeader *source_type);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern int cxx_operator_conversion_mask;
-extern int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
-extern int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
-extern int derivation_has_kind16(SdsTypeHeader *type_header);
-extern SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
+int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
+int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
+int derivation_has_kind16(SdsTypeHeader *type_header);
+SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
 extern int cxx_temporaries_pending;
 
 void cxx_convert_condition(SdsExpression **operand_slot, char mode)

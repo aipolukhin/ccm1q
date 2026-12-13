@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
-extern unsigned int crunch(int, unsigned int, int, int, unsigned int, unsigned int);
-extern int ccm_raw_template_message(char *Source);
+
+unsigned int crunch(int, unsigned int, int, int, unsigned int, unsigned int);
+int ccm_raw_template_message(char *Source);
 extern char str_cannot_test_non_scalar_type[];
 extern int condition_never_code;
-extern unsigned int header_is_scalar(int);
+unsigned int header_is_scalar(int);
 int test_condition(int node, int jump_pair)
 {
   if ( header_is_scalar(node) )

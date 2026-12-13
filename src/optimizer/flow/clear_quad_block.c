@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 unsigned int *clear_quad_block(unsigned int *words)
 {
   *words = 0;

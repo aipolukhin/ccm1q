@@ -1,7 +1,8 @@
 /* Adds a symbol to a 16-entry block, reusing an incomplete block or allocating a new head block. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern SdsNameListBlock **allocate_symbol_list_block(SdsNameListBlock **);
+
+SdsNameListBlock **allocate_symbol_list_block(SdsNameListBlock **);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head)
 {
   SdsNameListBlock *block = *head;

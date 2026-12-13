@@ -1,9 +1,10 @@
 /* Recognizes the indirection of a symbol named this with a matching type. */
 #include "compiler_abi.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int lib_strcmp(const char *Str1, const char *Str2);
+
+int copy_words8(unsigned int *, unsigned int *);
+int lib_strcmp(const char *Str1, const char *Str2);
 extern char ccm1q_ref_text_this[];
-extern int types_assignable(unsigned int *, unsigned int *, int);
+int types_assignable(unsigned int *, unsigned int *, int);
 int cxx_is_this_indirection(int expression)
 {
   int result;

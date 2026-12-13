@@ -44,7 +44,6 @@ enum {
 };
 
 
-
 /* Match an operand with another list at the same expression level. */
 enum { SDS_RULE_DELEGATE = 40 };
 

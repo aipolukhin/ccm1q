@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int lib_fflush(FILE *Stream);
+
+int lib_fflush(FILE *Stream);
 extern FILE debug_output_file;
 extern int (*flush_stdout_hook)(void);
 int flush_stdout()

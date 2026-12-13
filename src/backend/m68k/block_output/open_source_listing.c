@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
+
 extern FILE *source_listing_stream;
-extern int close_stream_slot(FILE **);
+int close_stream_slot(FILE **);
 extern int listing_last_line;
-extern FILE *lib_fopen(const char *FileName, const char *Mode);
+FILE *lib_fopen(const char *FileName, const char *Mode);
 extern char str_read_binary_mode[3];
-extern int stream_seek_checked(FILE *Stream, int Offset, int Origin);
+int stream_seek_checked(FILE *Stream, int Offset, int Origin);
 extern int listing_saved_position;
-extern int report_format_0x12(char *Format, int);
+int report_format_0x12(char *Format, int);
 extern char str_unable_to_read[];
 extern char source_listing_open;
 int open_source_listing(char *FileName)

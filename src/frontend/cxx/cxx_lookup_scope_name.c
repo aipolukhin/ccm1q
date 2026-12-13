@@ -2,24 +2,25 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
-extern int peek_token();
-extern int next_token();
-extern int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
-extern char cxx_report_ambiguous_lookup(int, int, int);
-extern char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *source, int);
-extern int cxx_copy_lookup_state(void *destination, const void *source);
-extern SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
-extern int ccm_find_internal_symbol(char);
-extern char report_error_with_text(char *Format, int);
+
+int peek_token();
+int next_token();
+int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
+char cxx_report_ambiguous_lookup(int, int, int);
+char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *source, int);
+int cxx_copy_lookup_state(void *destination, const void *source);
+SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
+int ccm_find_internal_symbol(char);
+char report_error_with_text(char *Format, int);
 extern char str_invalid_type_name_before[];
 extern char identifier_text;
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern void *cxx_push_class_scope(void *, SdsSymbol *);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern char ccm_raw_template_message(char *Source);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+void *cxx_push_class_scope(void *, SdsSymbol *);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+char ccm_raw_template_message(char *Source);
 extern char str_maximum_number_of_class_qualifie[];
-extern char *copy_token_name();
-extern int unget_token();
+char *copy_token_name();
+int unget_token();
 int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
 
 int cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_out, int lookup_flags, int *unqualified_token_out);

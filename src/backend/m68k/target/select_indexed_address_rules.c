@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
-extern int select_scaled_index_forms(void);
-extern int select_displacement_address_form(void);
+
+int select_scaled_index_forms(void);
+int select_displacement_address_form(void);
 short select_indexed_address_rules()
 {
   short result;

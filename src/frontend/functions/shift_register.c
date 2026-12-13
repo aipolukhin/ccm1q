@@ -2,7 +2,7 @@
 #include "compiler_abi.h"
 
 extern int register_shift_map[24];
-extern int scratch_substitute(int register_index, unsigned int busy_mask);
+int scratch_substitute(int register_index, unsigned int busy_mask);
 extern unsigned int scratch_registers_used;
 extern unsigned int register_masks[24];
 extern unsigned int registers_taken;

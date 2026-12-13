@@ -1,7 +1,8 @@
 /* Searches the base graph by base record identity and updates inherited access on the path back, with private access taking precedence. */
 #include "compiler_abi.h"
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_find_base_record_access(SdsSymbol *target_base, SdsSymbol *base_scan, unsigned int *access_out)
 {
   unsigned int base_class_address;

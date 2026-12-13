@@ -9,7 +9,7 @@ extern const SdsTargetProfileEntry target_processor_table[];
 extern const SdsTargetProfileEntry target_option_table[];
 extern const SdsTargetEntry target_table[];
 extern unsigned char target_family_filter;
-extern char ccm_template_error(char *message);
+char ccm_template_error(char *message);
 extern char str_missing_default_profile[];
 extern char str_missing_target_index[];
 extern unsigned short target_magic;

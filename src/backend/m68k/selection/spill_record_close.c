@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern int keep_drop_region(int before_position, int after_position);
-extern SdsSpillBookkeeping *spill_list_unlink(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
+
+int keep_drop_region(int before_position, int after_position);
+SdsSpillBookkeeping *spill_list_unlink(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
 extern SdsSpillBookkeeping *spill_open_records;
-extern SdsSpillBookkeeping *spill_list_push(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
+SdsSpillBookkeeping *spill_list_push(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
 extern SdsSpillBookkeeping *spill_closed_records;
 void spill_record_close(SdsSpillBookkeeping *record)
 {

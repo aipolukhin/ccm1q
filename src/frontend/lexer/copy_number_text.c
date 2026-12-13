@@ -2,14 +2,14 @@
 #include "compiler_abi.h"
 #include "scanner_token_source.h"
 
-extern void out_align(int alignment);
-extern void out_char(int character);
-extern int source_getc(void);
-extern int src_push(int character);
+void out_align(int alignment);
+void out_char(int character);
+int source_getc(void);
+int src_push(int character);
 extern unsigned char identifier_extra_char;
 extern int lib_mb_cur_max;
 extern const unsigned short *lib_pctype;
-extern int lib_isctype(int character, int flags);
+int lib_isctype(int character, int flags);
 int copy_number_text(const ccm1q_scanner_token_view *token, int first_character)
 {
     out_align(scanner_token_source_line(token));

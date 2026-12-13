@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
 #include "ir_data_actions.h"
 #include "ir_action_codes.h"
+
 extern int home_frames_off;
 extern int statement_kinds_seen;
-extern SdsAction **alloc_action(SdsAction **output);
-extern size_t lib_strlen(const char *Str);
-extern int *allocate_action_bytes(int *, short);
-extern char *lib_strcpy(char *Destination, const char *Source);
-extern int insert_action_before_tail(unsigned int *, int, unsigned short);
+SdsAction **alloc_action(SdsAction **output);
+size_t lib_strlen(const char *Str);
+int *allocate_action_bytes(int *, short);
+char *lib_strcpy(char *Destination, const char *Source);
+int insert_action_before_tail(unsigned int *, int, unsigned short);
 extern int current_block;
 
 SdsAction *add_data_label(int section, int alignment, char *label)

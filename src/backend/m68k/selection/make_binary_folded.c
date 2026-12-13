@@ -1,24 +1,25 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned int ccm_add_fp(unsigned int *, unsigned int *, SdsDerivationEntry **);
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
-extern unsigned int ccm_multiply_fp(unsigned int *, unsigned int *, SdsDerivationEntry **);
-extern void normalize_constant(SdsExpression *node);
-extern int integer_kind_code(SdsTypeHeader *type_header);
-extern int fits_kind(int, int, int);
+
+unsigned int ccm_add_fp(unsigned int *, unsigned int *, SdsDerivationEntry **);
+int ccm_header_is_integer(SdsTypeHeader *type_header);
+unsigned int ccm_multiply_fp(unsigned int *, unsigned int *, SdsDerivationEntry **);
+void normalize_constant(SdsExpression *node);
+int integer_kind_code(SdsTypeHeader *type_header);
+int fits_kind(int, int, int);
 extern short ccm_type_widths[];
 extern int low_bit_masks[34];
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern unsigned int make_complement(SdsExpression *node);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern unsigned int make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern int nonzero(unsigned int *);
-extern int ccm_header_is_floating(unsigned char *);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+int copy_words8(unsigned int *, unsigned int *);
+unsigned int make_complement(SdsExpression *node);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+unsigned int make_comma_expression(int, SdsExpression *, SdsExpression *);
+int nonzero(unsigned int *);
+int ccm_header_is_floating(unsigned char *);
 extern int add_constant_first_threshold;
 extern char keep_single_bit_constant_second;
-extern int is_single_bit_in(int, int, int);
-extern int make_node(char, int, int, int);
+int is_single_bit_in(int, int, int);
+int make_node(char, int, int, int);
 SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second)
 {
   SdsExpression *complemented_first;

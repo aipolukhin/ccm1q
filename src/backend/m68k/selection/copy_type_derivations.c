@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern int derivation_entry_count(SdsTypeHeader *type_header);
-extern unsigned int *allocate_derivation_table(unsigned int *, int);
-extern void *copy_derivations(void *, void *Src, int);
+
+int derivation_entry_count(SdsTypeHeader *type_header);
+unsigned int *allocate_derivation_table(unsigned int *, int);
+void *copy_derivations(void *, void *Src, int);
 void *copy_type_derivations(SdsTypeHeader *type_header, int destination_address, int extra_entries)
 {
   void *result;

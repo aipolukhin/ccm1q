@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
 #include "switch_strategy.h"
-extern int switch_range(int, unsigned int *);
-extern int falls_into(unsigned int *, int);
-extern int emit_jump_to_label(int, unsigned int, char *Source);
+
+int switch_range(int, unsigned int *);
+int falls_into(unsigned int *, int);
+int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char str_default[];
 int switch_binary(unsigned int switch_info, unsigned int *switch_node, unsigned int *range_info)

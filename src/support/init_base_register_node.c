@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int init_operand_record(SdsExpression *record, int register_id);
+
+int init_operand_record(SdsExpression *record, int register_id);
 extern SdsExpression base_register_node;
 int init_base_register_node(int register_id)
 {

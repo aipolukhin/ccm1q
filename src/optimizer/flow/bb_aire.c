@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern int block_ends_in_jump(int destination_block);
-extern int ccm_template_error(char *Source);
+
+int block_ends_in_jump(int destination_block);
+int ccm_template_error(char *Source);
 extern char str_bb_aire[];
-extern SdsAction *add_label_action_at_head(int destination_block, unsigned int source_block);
+SdsAction *add_label_action_at_head(int destination_block, unsigned int source_block);
 int bb_aire(int destination_block, int source_block)
 {
   int result;

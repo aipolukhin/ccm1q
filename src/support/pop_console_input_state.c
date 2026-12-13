@@ -1,8 +1,9 @@
 /* Restore the saved read mode and interrupt hook.
  * Both callers discard EAX. Slots above the third reuse the final slot. */
 #include "compiler_abi.h"
+
 typedef void (*ConsoleBreakHook)(int);
-extern ConsoleBreakHook install_poll_hook(ConsoleBreakHook);
+ConsoleBreakHook install_poll_hook(ConsoleBreakHook);
 extern ConsoleBreakHook previous_console_hook;
 extern int console_state_depth;
 extern char console_read_can_fail;

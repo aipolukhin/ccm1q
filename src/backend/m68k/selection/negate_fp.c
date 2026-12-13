@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 unsigned int negate_fp(unsigned int *negated, unsigned int *operand)
 {
   unsigned int result;

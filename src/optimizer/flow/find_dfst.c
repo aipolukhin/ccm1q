@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
+
 extern int ccm1q_flow_ordinal;
 extern SdsSourceFlowBlock *ccm1q_flow_tail;
 extern SdsSourceFlowBlock *ccm1q_flow_head;
-extern void flow_order_dfs(struct SdsSourceFlowBlock *);
-extern struct SdsSourceFlowBlock *ccm1q_flow_append(struct SdsSourceFlowBlock *);
-extern int ccm_template_error(char *Source);
+void flow_order_dfs(struct SdsSourceFlowBlock *);
+struct SdsSourceFlowBlock *ccm1q_flow_append(struct SdsSourceFlowBlock *);
+int ccm_template_error(char *Source);
 extern char str_find_dfst[];
 struct SdsSourceFlowBlock *find_dfst(struct SdsSourceFlowBlock *first_block)
 {

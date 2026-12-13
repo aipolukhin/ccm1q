@@ -1,5 +1,6 @@
 /* Decode the operands, divide their internal representations and encode the result. */
 #include "record16.h"
+
 int ccm_divide_fp(U32 *,const U32 *,const U32 *);
 int ccm_divide_fp(U32 *out,const U32 *a,const U32 *b)
 {

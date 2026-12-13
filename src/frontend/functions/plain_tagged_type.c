@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int plain_tagged_type(unsigned char *type_bytes)
 {
   int result;

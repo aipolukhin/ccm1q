@@ -1,25 +1,26 @@
 /* Converts a pointer expression, including qualifier changes, base subobjects and overloaded function addresses. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern void cxx_check_member_function_address(SdsExpression *, int, int);
-extern int derivation_kind_at(SdsTypeHeader *, int);
-extern void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-extern char *diagnostic_context_text(int);
-extern char report_error_with_text(char *, int);
+
+void cxx_check_member_function_address(SdsExpression *, int, int);
+int derivation_kind_at(SdsTypeHeader *, int);
+void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
+char *diagnostic_context_text(int);
+char report_error_with_text(char *, int);
 extern char str_incompatible_pointer_types[];
-extern int derivation_has_kind16(SdsTypeHeader *);
-extern int header_is_function(SdsTypeHeader *);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);
-extern int types_assignable(unsigned int *, unsigned int *, int);
-extern void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
+int derivation_has_kind16(SdsTypeHeader *);
+int header_is_function(SdsTypeHeader *);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);
+int types_assignable(unsigned int *, unsigned int *, int);
+void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 extern char str_incompatible_function_pointers[];
-extern int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-extern int header_is_void(unsigned char *);
-extern int backend_type_size_bytes(SdsTypeHeader *);
-extern int type_base_code(SdsTypeHeader *);
-extern int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
+int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
+int header_is_void(unsigned char *);
+int backend_type_size_bytes(SdsTypeHeader *);
+int type_base_code(SdsTypeHeader *);
+int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 SdsExpression *cxx_convert_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index)
 {
   if ( types_assignable((unsigned int *)target_type, (unsigned int *)&expression->type_header, 16) )

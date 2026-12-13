@@ -2,9 +2,10 @@
 #include "compiler_abi.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
-extern short push_numbered_scope();
-extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
-extern int *allocate_derivation_table(int *, short);
+
+short push_numbered_scope();
+int *ccm_create_internal_symbol(int *, char *Source, char, int);
+int *allocate_derivation_table(int *, short);
 extern int ccm1q_ref_derivation_table_out;
 extern int unknown_formal_derivation_initialized;
 int cxx_unknown_formal_derivation(void)

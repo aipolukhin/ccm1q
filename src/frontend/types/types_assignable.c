@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern void fcnargmrg(SdsTypeHeader *type_header, SdsTypeHeader *);
-extern unsigned int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
-extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern unsigned int unset_or_equal(SdsTypeDescriptor *, SdsTypeDescriptor *);
+
+int copy_words8(unsigned int *, unsigned int *);
+int ccm_derivation_kind(SdsTypeHeader *type_header);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+void fcnargmrg(SdsTypeHeader *type_header, SdsTypeHeader *);
+unsigned int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
+unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+unsigned int unset_or_equal(SdsTypeDescriptor *, SdsTypeDescriptor *);
 int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode)
 {
   int result;

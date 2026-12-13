@@ -1,12 +1,13 @@
 /* Accumulates the object offset for the selected base and inserts the virtual-base pointer load when required. */
 #include "compiler_abi.h"
-extern int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
-extern int ccm_template_error(char *Source);
+
+int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
+int ccm_template_error(char *Source);
 extern char str_cxxmbcl[];
-extern int copy_words8(unsigned int *, unsigned int *);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern SdsExpression *make_indirection(SdsExpression *);
+int copy_words8(unsigned int *, unsigned int *);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *make_indirection(SdsExpression *);
 
 SdsExpression *cxx_adjust_member_object(SdsExpression *object_address, unsigned int *byte_offset, SdsSymbol *derived_class, SdsSymbol *base_record);
 

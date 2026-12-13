@@ -2,7 +2,7 @@
  * Preserve the original forward copy when the arrays overlap. */
 #include "compiler_abi.h"
 
-extern int encoded_record_words(const SdsObjectRecordHeader *header, const unsigned int *words);
+int encoded_record_words(const SdsObjectRecordHeader *header, const unsigned int *words);
 int read_object_trailing_words(const SdsObjectRecordHeader *header, const unsigned int *words, unsigned int *trailing, int count);
 
 int read_object_trailing_words(const SdsObjectRecordHeader *header,

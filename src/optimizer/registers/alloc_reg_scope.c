@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
+
 extern int registers_taken;
 extern int allocation_size;
-extern long long avail_asn(void *selection_bitmap, int reset_event_flags);
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern int allocate_rule_register(char, int, char *Source);
-extern int ccm_template_error(char *Source);
+long long avail_asn(void *selection_bitmap, int reset_event_flags);
+int backend_type_class(SdsTypeHeader *type_header);
+int allocate_rule_register(char, int, char *Source);
+int ccm_template_error(char *Source);
 extern char str_alloc_reg_scope_not_auto[];
-extern int record_allocation(int, char, int);
-extern int mark_register_lives(int, int);
+int record_allocation(int, char, int);
+int mark_register_lives(int, int);
 int alloc_reg_scope(int variable)
 {
   char type_class;

@@ -1,11 +1,12 @@
 /* Builds virtual table pointer assignment expressions for the primary class and its base subobjects. */
 #include "compiler_abi.h"
-extern int cxx_needs_virtual_tables(SdsSymbol *record, int *needs_primary_table);
-extern char *cxx_class_name_text(SdsSymbol *class_record);
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+int cxx_needs_virtual_tables(SdsSymbol *record, int *needs_primary_table);
+char *cxx_class_name_text(SdsSymbol *class_record);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-extern int cxx_append_vtable_initializer(SdsSymbol *, SdsSymbol *, SdsSymbol *, SdsExpression *, SdsExpression **);
-extern SdsSymbol *cxx_build_base_vtable_initializers(SdsSymbol *, SdsSymbol *, SdsExpression *, SdsExpression **, SdsSymbol **, int *);
+int cxx_append_vtable_initializer(SdsSymbol *, SdsSymbol *, SdsSymbol *, SdsExpression *, SdsExpression **);
+SdsSymbol *cxx_build_base_vtable_initializers(SdsSymbol *, SdsSymbol *, SdsExpression *, SdsExpression **, SdsSymbol **, int *);
 SdsExpression *cxx_build_vtable_initializers(SdsSymbol *class_record, SdsExpression *object)
 {
   int needs_primary_table;

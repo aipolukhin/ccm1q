@@ -2,8 +2,9 @@
 #include "options_file.h"
 #include "driver_regions.h"
 #include "instruction_rules.h"
-extern int init_opcode_classes();
-extern int init_integer_kinds(void);
+
+int init_opcode_classes();
+int init_integer_kinds(void);
 extern char backend_normalized_opcodes[EXPRESSION_OPCODE_COUNT];
 extern short ccm_type_widths[CCM1Q_TYPE_KIND_COUNT];
 extern short char_type_width;
@@ -24,20 +25,20 @@ extern unsigned int long_type_header[2];
 extern char unsigned_int_type_header;
 extern unsigned int int_type_header[2];
 extern int size_type;
-extern SdsTypeHeader *integer_type_of_size(int object_size, int signed_requested);
+SdsTypeHeader *integer_type_of_size(int object_size, int signed_requested);
 extern char size_type_signed;
 extern char byte_order_flag;
 extern int byte_order_word;
-extern int init_target_description();
-extern int set_rule_mode(int);
+int init_target_description();
+int set_rule_mode(int);
 extern int char_kind_code;
-extern int report_fatal_error(char *Source);
+int report_fatal_error(char *Source);
 extern char str_invalid_global_register_request[];
 extern int reserved_registers;
 extern unsigned int scratch_registers;
 extern int reserved_register_mask;
 extern unsigned int shift_count_type_class;
-extern int backend_type_class(SdsTypeHeader *type_header);
+int backend_type_class(SdsTypeHeader *type_header);
 extern SdsTypeHeader shift_count_type;
 extern SdsTypeHeader signed_char_type_header;
 extern unsigned int char_type_class;

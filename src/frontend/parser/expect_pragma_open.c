@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern unsigned int ccm_scan_token(unsigned char *, int);
-extern int ccm_raw_template_message(char *Source);
+
+unsigned int ccm_scan_token(unsigned char *, int);
+int ccm_raw_template_message(char *Source);
 extern char str_missing_parenthesis[];
 short expect_pragma_open()
 {

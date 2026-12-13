@@ -11,7 +11,7 @@ extern SdsInstructionRule **index_temporary_slots[];
 extern SdsInstructionRule **wide_integer_temporary_slots[];
 extern unsigned char use_special_temporary_mode;
 extern char temporary_selector_error_text[];
-extern int ccm1q_table_failure(char *, int);
+int ccm1q_table_failure(char *, int);
 
 SdsInstructionRule ***temporary_requirements(int selector)
 {

@@ -2,15 +2,16 @@
 #include "cxx_parse_state.h"
 #include "driver_regions.h"
 #include "scanner_tokens.h"
-extern short expect_pragma_open();
-extern unsigned int ccm_scan_token(char *, int);
-extern int ccm_raw_template_message(char *Source);
-extern void __stdcall set_mode(void);
-extern short expect_pragma_close();
+
+short expect_pragma_open();
+unsigned int ccm_scan_token(char *, int);
+int ccm_raw_template_message(char *Source);
+void __stdcall set_mode(void);
+short expect_pragma_close();
 extern char str_invalid_pragma_argument[];
-extern int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
+int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
 extern char str_pragma_region_not_allowed_insi[];
-extern int flush_unit_block(void);
+int flush_unit_block(void);
 short pragma_region_name()
 {
   short open_code;

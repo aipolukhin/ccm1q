@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
+
+int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char line_number_format[];
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char line_number_zero_text[];
 unsigned short *format_listing_line_number(unsigned short line_number, char *number_cache)
 {

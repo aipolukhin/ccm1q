@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
-extern char report_fatal_with_value(char *, int);
+
+char report_fatal_with_value(char *, int);
 extern char str_no_default[];
 SdsMultiOptionEntry *find_default_option_entry(const SdsMultiOptionGroup *group)
 {

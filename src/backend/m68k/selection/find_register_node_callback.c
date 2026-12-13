@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+
 extern int found_register_node;
 extern int wanted_register_node_value;
 void find_register_node_callback(SdsExpression *node)

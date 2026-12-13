@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *cxx_find_class_destructor(SdsSymbol *);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int ccm_derivation_kind(SdsTypeHeader *type_header);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+SdsSymbol *cxx_find_class_destructor(SdsSymbol *);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int cxx_type_needs_destruction(SdsTypeHeader *input_type)
 {
   int aggregate_kind;

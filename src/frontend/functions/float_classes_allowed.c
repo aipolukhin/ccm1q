@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char float_rules_flag;
 int float_classes_allowed(int operator_opcode, int left_type_class, int right_type_class);
 

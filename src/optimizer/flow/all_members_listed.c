@@ -2,7 +2,7 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-extern int list_contains(unsigned int *membership, int block_address);
+int list_contains(unsigned int *membership, int block_address);
 int all_members_listed(unsigned int *membership, int loop_address)
 {
     const SdsLoopRecord *loop = (const SdsLoopRecord *)loop_address;

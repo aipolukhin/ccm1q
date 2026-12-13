@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern void reuse_entries_clear(int);
-extern void emit_jump_to_label(int, unsigned int, char *suffix);
+
+void reuse_entries_clear(int);
+void emit_jump_to_label(int, unsigned int, char *suffix);
 void clear_and_jump(int condition, int label_number, char *suffix)
 {
   reuse_entries_clear(0);

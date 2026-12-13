@@ -1,9 +1,10 @@
 /* Print block headers, actions, and flattened switch targets. */
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern int lib_fprintf(FILE *, const char *, ...);
-extern int print_hex_word(FILE *, int);
-extern int dump_block_action(FILE *, const SdsAction *, const SdsBasicBlock *);
+
+int lib_fprintf(FILE *, const char *, ...);
+int print_hex_word(FILE *, int);
+int dump_block_action(FILE *, const SdsAction *, const SdsBasicBlock *);
 int dump_blocks_to_stream(FILE *, const SdsBasicBlock *);
 
 /* The debug view continues past the common block prefix. */

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int is_struct_or_union_type(const SdsTypeHeader *source_type)
 {
   int result;

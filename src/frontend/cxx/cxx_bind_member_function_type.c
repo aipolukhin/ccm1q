@@ -3,14 +3,15 @@
 #include "compiler_abi.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *);
-extern int push_numbered_scope(void);
-extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
-extern int make_tagged_type(int, int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
-extern void *copy_type_derivations(SdsTypeHeader *, int, int);
-extern int set_derivation_at(int, int, int, int);
+
+unsigned int ccm_function_descriptor(SdsTypeHeader *);
+int push_numbered_scope(void);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
+int make_tagged_type(int, int);
+int copy_words8(unsigned int *, unsigned int *);
+SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
+void *copy_type_derivations(SdsTypeHeader *, int, int);
+int set_derivation_at(int, int, int, int);
 extern char implicit_this_name[];
 extern char copied_parameter_name[];
 void cxx_bind_member_function_type(SdsTypeHeader *type, SdsSymbol *owner)

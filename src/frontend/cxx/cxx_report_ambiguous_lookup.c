@@ -1,6 +1,7 @@
 /* Reports an ambiguous member or base reference. The second stack parameter is unused. */
 #include "compiler_abi.h"
-extern char report_error_with_two_texts(char *Format, int, int);
+
+char report_error_with_two_texts(char *Format, int, int);
 extern char str_base_class_reference_is[];
 extern char str_member_reference_is_amb[];
 extern char identifier_text;

@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
-extern int peek_token();
+
+int peek_token();
 extern int cxx_constructor_initializer;
 int initializer_follows()
 {

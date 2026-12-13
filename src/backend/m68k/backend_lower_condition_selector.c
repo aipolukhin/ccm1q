@@ -1,7 +1,8 @@
 /* Map the condition selector to a target predicate and report any auxiliary
  * requirement through the output slot. */
 #include "compiler_abi.h"
-extern int ccm1q_table_failure(char *Format, int);
+
+int ccm1q_table_failure(char *Format, int);
 extern char str_cmpcc[];
 extern char float_rules_flag;
 int backend_lower_condition_selector(int condition_code, signed char type_class, int *auxiliary_output)

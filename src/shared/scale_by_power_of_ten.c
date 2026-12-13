@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern int ccm_divide_fp(int, int, int);
+
+int ccm_divide_fp(int, int, int);
 extern char double_1e304;
-extern int ccm_multiply_fp(int, int, int);
+int ccm_multiply_fp(int, int, int);
 extern char powers_of_ten_base;
 extern char powers_of_ten_16_base;
 int scale_by_power_of_ten(int scaled_double, int decimal_exponent, int divide_by_power)

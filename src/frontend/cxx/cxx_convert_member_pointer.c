@@ -1,27 +1,28 @@
 /* Check assignment compatibility, inheritance representation, and overloaded method addresses before conversion. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+
 extern char str_incompatible_type_for_member_p[];
 extern char str_multiple_inheritance[];
 extern char str_single_inheritance[];
 extern char str_virtual_bases[];
 extern char str_cannot_convert_member_pointer_of[];
 extern char str_incompatible_function_pointers_2[];
-extern char *diagnostic_context_text(int argument_index);
-extern void cxx_check_member_function_address(SdsExpression *function_expression, int argument_index, int address_mode);
-extern int derivation_has_kind16(SdsTypeHeader *type_header);
-extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
-extern char report_error_with_text(char *format, int reported_text);
-extern char report_error_with_two_texts(char *format, int first_text, int second_text);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
-extern int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+char *diagnostic_context_text(int argument_index);
+void cxx_check_member_function_address(SdsExpression *function_expression, int argument_index, int address_mode);
+int derivation_has_kind16(SdsTypeHeader *type_header);
+int derivation_kind_at(SdsTypeHeader *type_header, int index);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
+char report_error_with_text(char *format, int reported_text);
+char report_error_with_two_texts(char *format, int first_text, int second_text);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
+int header_is_function(SdsTypeHeader *type_header);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
+int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index);
 
 static int cxx_member_pointer_model(unsigned int class_flags);

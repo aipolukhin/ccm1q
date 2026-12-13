@@ -8,7 +8,7 @@ extern char saved_source_file_name[1040];
 extern int diagnostic_position_alternate;
 extern char presumed_name_known;
 extern char position_saved;
-extern int format_source_position(const char *file, const char *function, int line, int column);
+int format_source_position(const char *file, const char *function, int line, int column);
 
 int format_current_position(unsigned int flags)
 {

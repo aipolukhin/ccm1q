@@ -1,9 +1,10 @@
 /* Walks base records to compute the offset path to a requested base. */
 #include "compiler_abi.h"
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int cxx_base_offset(SdsSymbol *, SdsSymbol *, int *, int *);
-extern int ccm_missing_template_diagnostic(char *Format, int);
+
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int cxx_base_offset(SdsSymbol *, SdsSymbol *, int *, int *);
+int ccm_missing_template_diagnostic(char *Format, int);
 extern char str_bcl_off_virtual_base_offset_pro[];
 int cxx_search_base_offset(SdsSymbol *most_derived_class, SdsSymbol *search_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 

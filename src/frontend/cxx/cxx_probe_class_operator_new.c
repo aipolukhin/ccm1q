@@ -1,19 +1,20 @@
 /* Finds viable class operator new overloads by their first formal parameter and counts the remaining formals. */
 #include "compiler_abi.h"
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsSymbol *cxx_operator_new_candidate;
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_operator_new_2[];
 extern int cxx_operator_new_lookup_result;
-extern int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
+int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 extern SdsTypeHeader *cxx_operator_new_base_path;
 extern int cxx_operator_new_access;
-extern SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-extern int types_assignable(unsigned int *, unsigned int *, int);
+SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
+int types_assignable(unsigned int *, unsigned int *, int);
 extern SdsTypeHeader *sizeof_result_type;
-extern int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
+int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 int cxx_probe_class_operator_new(SdsTypeHeader *type_header)
 {
   int marked_count;

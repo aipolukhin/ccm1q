@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
+
 extern char listing_open;
-extern unsigned int format_listing_line_number(unsigned int, void *);
+unsigned int format_listing_line_number(unsigned int, void *);
 extern char listing_line_cache;
 extern FILE *listing_stream;
-extern int ccm1q_open_output(char *FileName, char *Mode);
+int ccm1q_open_output(char *FileName, char *Mode);
 extern char *listing_file_name;
 extern char ccm1q_ref_text_a_0[];
 void open_listing_output()

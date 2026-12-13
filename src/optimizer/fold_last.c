@@ -1,14 +1,15 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int item_tree(int);
-extern int ccm_template_error(char *Source);
+
+int item_tree(int);
+int ccm_template_error(char *Source);
 extern char str_fold_last[];
-extern int find_single_occurrence(SdsExpression *node, int);
-extern int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
-extern int *mark_label_flag2(int, int);
-extern int lib_printf(const char *const Format, ...);
+int find_single_occurrence(SdsExpression *node, int);
+int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
+int *mark_label_flag2(int, int);
+int lib_printf(const char *const Format, ...);
 extern char str_fold_last_action[];
-extern int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char fold_last_trace_separator[];
 extern char str_into_7[];

@@ -1,7 +1,8 @@
 /* Print the predecessor list of every block in graph order. */
 #include "compiler_abi.h"
-extern int lib_fprintf(FILE *, const char *, ...);
-extern int print_block_predecessor_row(const SdsSourceFlowBlock *, FILE *);
+
+int lib_fprintf(FILE *, const char *, ...);
+int print_block_predecessor_row(const SdsSourceFlowBlock *, FILE *);
 extern FILE debug_output_file;
 int dump_block_predecessors(const SdsSourceFlowBlock *);
 

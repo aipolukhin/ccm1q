@@ -1,9 +1,10 @@
 /* Render a source object's symbol, constant, or unnamed ordinal. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned char *ccm_symbol_text(int);
-extern int lib_sprintf(char *, const char *, ...);
-extern char *constant_text(char *, SdsTypeHeader *, int);
+
+unsigned char *ccm_symbol_text(int);
+int lib_sprintf(char *, const char *, ...);
+char *constant_text(char *, SdsTypeHeader *, int);
 const char *format_source_object_name(const SdsSourceScopeOwner *, char *);
 
 const char *format_source_object_name(const SdsSourceScopeOwner *owner, char *buffer)

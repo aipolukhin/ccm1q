@@ -1,6 +1,7 @@
 /* Test both operand headers for void, testing the second operand only if the first is void. */
 #include "compiler_abi.h"
-extern int header_is_void(unsigned char *header_bytes);
+
+int header_is_void(unsigned char *header_bytes);
 int cxx_conditional_operands_are_void(SdsExpression **left, SdsExpression **right)
 {
     int left_is_void = header_is_void((unsigned char *)&(*left)->type_header);

@@ -1,15 +1,15 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
-extern int tmpreg(SdsInstructionRule *rule, int allow_busy_special);
-extern SdsExpression *backend_copy_expression_node(const void *source);
-extern void backend_materialize_expression(SdsExpression *node, int mode);
-extern SdsExpression *make_address_of_function(int expression);
-extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
-extern int make_register_node(int register_id, unsigned int *type_words);
-extern int make_node(char opcode, int left, int right, int type_header);
-extern int crunch(SdsExpression *node, SdsInstructionRule *rule, int flags, int *context, int parent_opcode, int *parent_slot);
-extern int load(SdsInstructionRule *rule, SdsExpression *node, int flags);
+int tmpreg(SdsInstructionRule *rule, int allow_busy_special);
+SdsExpression *backend_copy_expression_node(const void *source);
+void backend_materialize_expression(SdsExpression *node, int mode);
+SdsExpression *make_address_of_function(int expression);
+unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+int make_register_node(int register_id, unsigned int *type_words);
+int make_node(char opcode, int left, int right, int type_header);
+int crunch(SdsExpression *node, SdsInstructionRule *rule, int flags, int *context, int parent_opcode, int *parent_slot);
+int load(SdsInstructionRule *rule, SdsExpression *node, int flags);
 int store_arm_through_rule(SdsInstructionRule *rule, SdsExpression *arm)
 {
   unsigned int register_id = rule->opcode_dependent_aux;

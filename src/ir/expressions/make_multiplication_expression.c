@@ -2,23 +2,24 @@
  * operands allow it. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned int decay_operand(int);
-extern unsigned int arithmetic_conversion_code(int, int);
-extern unsigned int backend_convert_expression_type(int, unsigned char *);
-extern unsigned int multiply_by_constant(int, int);
-extern unsigned int ccm_header_is_integer(unsigned char *);
+
+unsigned int decay_operand(int);
+unsigned int arithmetic_conversion_code(int, int);
+unsigned int backend_convert_expression_type(int, unsigned char *);
+unsigned int multiply_by_constant(int, int);
+unsigned int ccm_header_is_integer(unsigned char *);
 extern char *mul_bytes_rules;
 extern char *mul_words_rules;
 extern short ccm_type_widths[];
-extern unsigned int integer_kind_code(int);
-extern unsigned int fits_kind(unsigned int, int, bool);
+unsigned int integer_kind_code(int);
+unsigned int fits_kind(unsigned int, int, bool);
 extern int integer_kind_list[5];
-extern int make_node(char, int, int, int);
-extern int make_binary_converted(int, int, int);
-extern int report_error_with_text(char *Format, int);
+int make_node(char, int, int, int);
+int make_binary_converted(int, int, int);
+int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_mul[];
-extern unsigned int make_int_constant(unsigned int);
+unsigned int make_int_constant(unsigned int);
 int make_multiplication_expression(int left_operand, int right_operand)
 {
   int converted_right_constant;

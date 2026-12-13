@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern int push_numbered_scope(void);
-extern unsigned int allocate_block_scope(unsigned int **);
+
+int push_numbered_scope(void);
+unsigned int allocate_block_scope(unsigned int **);
 extern int current_block_scope;
 extern int scope_stack_top;
 unsigned int *enter_block_scope(int number_it)

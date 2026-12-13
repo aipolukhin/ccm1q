@@ -3,7 +3,8 @@
 /* The copied expression clears +0x18 after copying the entire node, as the allocator does for a
  * new node. */
 #include "compiler_abi.h"
-extern SdsExpression **node_allocate(SdsExpression **output);
+
+SdsExpression **node_allocate(SdsExpression **output);
 SdsExpression *backend_copy_expression_node(const void *source_node)
 {
   SdsExpression *output;

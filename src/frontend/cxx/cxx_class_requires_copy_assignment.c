@@ -1,11 +1,12 @@
 /* Tests a class for a virtual base, virtual table pointer or subobject with nontrivial copy assignment. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern int cxx_has_virtual_base(SdsSymbol *class_or_base);
-extern SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *);
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+
+int cxx_has_virtual_base(SdsSymbol *class_or_base);
+SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int cxx_class_requires_copy_assignment(SdsSymbol *descriptor)
 {
   SdsSymbol *record;

@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int function_mode_code(int);
-extern int *allocate_mode_stack_cell(int *);
+
+unsigned int function_mode_code(int);
+int *allocate_mode_stack_cell(int *);
 extern int mode_stack_top;
 int push_stack_mode(int name)
 {

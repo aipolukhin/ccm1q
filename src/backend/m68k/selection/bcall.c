@@ -2,27 +2,28 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
+
 extern int diagnostic_function_symbol;
 extern char str_empty_name;
-extern int copy_words8(unsigned int *, unsigned int *);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int ccm_template_error(char *Source);
+int copy_words8(unsigned int *, unsigned int *);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int ccm_template_error(char *Source);
 extern char str_bcall_no_barg[];
-extern int report_format2_0x1b(char *Format, int, int);
+int report_format2_0x1b(char *Format, int, int);
 extern char str_without_prototype;
 extern char str_call[];
-extern unsigned int warning_enabled(unsigned int, const char *, ...);
-extern SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern unsigned int diagnostic_context_text(int);
-extern int report_format_0x12(char *Format, int);
+unsigned int warning_enabled(unsigned int, const char *, ...);
+SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+unsigned int diagnostic_context_text(int);
+int report_format_0x12(char *Format, int);
 extern char str_too_few_arguments[];
 extern char str_empty_name_3;
-extern void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int cxx_expand_inline_call(SdsExpression **, SdsExpression *, SdsTypeHeader *);
+void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int cxx_expand_inline_call(SdsExpression **, SdsExpression *, SdsTypeHeader *);
 extern int function_call_count;
-extern SdsExpression *make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
+SdsExpression *make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
 {
   int diagnostic_prefix;

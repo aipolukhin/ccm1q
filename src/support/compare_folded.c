@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int compare_folded(unsigned char *left_text, char *right_text)
 {
   int right_folded;

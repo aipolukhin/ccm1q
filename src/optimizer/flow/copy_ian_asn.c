@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern long long get_ian_asn(void *source_context);
-extern int set_ian_asn(int, int, int);
+
+long long get_ian_asn(void *source_context);
+int set_ian_asn(int, int, int);
 int copy_ian_asn(int destination, void *source_context)
 {
   long long packed_assignment; // rax

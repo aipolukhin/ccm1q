@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 unsigned int *clear_pair(unsigned int *word_pair)
 {
   *word_pair = 0;

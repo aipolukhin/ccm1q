@@ -1,7 +1,8 @@
 /* Walks friend-class records and compares their resolved class types by identity. */
 #include "compiler_abi.h"
-extern SdsSymbol *cxx_next_friend_class_record(SdsSymbol *cursor);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+
+SdsSymbol *cxx_next_friend_class_record(SdsSymbol *cursor);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_has_friend_class(SdsTypeDescriptor *friend_type, SdsSymbol *friend_scan)
 {
   while ( 1 )

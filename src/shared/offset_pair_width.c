@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int fits_unsigned(int, int);
+
+int fits_unsigned(int, int);
 int offset_pair_width(int first_value, int second_value, int base_value, int shift_count)
 {
   unsigned int first_offset;

@@ -2,37 +2,38 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
-extern void cxx_spell_operator_name(int operator_token, const SdsTypeHeader *conversion_type);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *left_type);
-extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *lookup_class, char lookup_mode);
-extern int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
-extern int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-extern int cxx_rank_operator_argument(const SdsSymbol *, SdsTypeHeader *, SdsExpression *, int formal_index);
-extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern int ccm_find_internal_symbol(char);
-extern SdsExpression *make_indirection(SdsExpression *);
-extern int unget_token();
-extern SdsExpression *parse_expression(int);
-extern SdsExpression *decay_operand(SdsExpression *source);
-extern int expect_token(int);
-extern int next_token();
-extern SdsExpression *make_int_constant(unsigned int);
-extern SdsExpression *make_address_of_function(int);
-extern SdsExpression *cxx_member_address(SdsExpression *expression);
-extern char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *cxx_resolve_member_call(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags);
-extern char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
-extern SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
+
+void cxx_spell_operator_name(int operator_token, const SdsTypeHeader *conversion_type);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *left_type);
+SdsSymbol *cxx_find_nested_tag(SdsSymbol *lookup_class, char lookup_mode);
+int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
+int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
+int cxx_rank_operator_argument(const SdsSymbol *, SdsTypeHeader *, SdsExpression *, int formal_index);
+int is_struct_or_union_type(const SdsTypeHeader *source_type);
+int ccm_find_internal_symbol(char);
+SdsExpression *make_indirection(SdsExpression *);
+int unget_token();
+SdsExpression *parse_expression(int);
+SdsExpression *decay_operand(SdsExpression *source);
+int expect_token(int);
+int next_token();
+SdsExpression *make_int_constant(unsigned int);
+SdsExpression *make_address_of_function(int);
+SdsExpression *cxx_member_address(SdsExpression *expression);
+char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+SdsExpression *cxx_resolve_member_call(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags);
+char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
+SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 extern char cxx_selected_operator_left_rank;
 extern char ccm1q_ref_selected_call_ranks_storage;
 extern char cxx_selected_operator_right_rank;
 extern char final_operator_right_rank;
 extern SdsSymbol *diagnostic_function_symbol;
-extern SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
-extern void cxx_after_call(SdsExpression **result_slot);
+SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
+void cxx_after_call(SdsExpression **result_slot);
 int cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
 
 int cxx_find_operator_overload(

@@ -1,12 +1,13 @@
 /* Close the current block with a jump, recording a deferred target if needed, then
  * begin a new block. */
 #include "compiler_abi.h"
-extern int close_with_labelled_jump(int, int);
+
+int close_with_labelled_jump(int, int);
 extern int current_block;
-extern int ccm1q_record_existing(int);
-extern void set_jump_target(int, int);
-extern int *allocate_block_part_cell(int *);
-extern int bb_beg();
+int ccm1q_record_existing(int);
+void set_jump_target(int, int);
+int *allocate_block_part_cell(int *);
+int bb_beg();
 int ccm1q_prepare_record(unsigned int *jump_pair, int label)
 {
   unsigned int *new_cell;

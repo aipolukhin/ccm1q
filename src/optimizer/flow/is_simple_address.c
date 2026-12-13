@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int ispvol(int);
+
+int ispvol(int);
 int is_simple_address(int expression)
 {
   const SdsExpression *node = (const SdsExpression *)expression;

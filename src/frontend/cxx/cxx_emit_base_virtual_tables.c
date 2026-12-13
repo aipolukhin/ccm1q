@@ -1,13 +1,14 @@
 /* Traverses base subobjects and emits their needed virtual tables while restoring the qualified table name. */
 #include "compiler_abi.h"
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern size_t lib_strlen(const char *Str);
+
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+size_t lib_strlen(const char *Str);
 extern char identifier_text[256];
-extern char *cxx_class_name_text(SdsSymbol *class_record);
-extern char cxx_append_identifier_component(char *name_component);
-extern int cxx_start_virtual_table(SdsSymbol *, SdsSymbol *, SdsSymbol *, int);
-extern int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
+char *cxx_class_name_text(SdsSymbol *class_record);
+char cxx_append_identifier_component(char *name_component);
+int cxx_start_virtual_table(SdsSymbol *, SdsSymbol *, SdsSymbol *, int);
+int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
 SdsSymbol *cxx_emit_base_virtual_tables(SdsSymbol *table_owner, SdsSymbol *base_cursor, SdsSymbol **visited, int *count, int emit_tables);
 
 SdsSymbol *cxx_emit_base_virtual_tables(

@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
+
 extern char *target_table;
-extern unsigned int compare_folded_n(char *, char *, int);
+unsigned int compare_folded_n(char *, char *, int);
 extern char ccm1q_ref_text_m32r_0[];
-extern size_t lib_strlen(const char *Str);
-extern unsigned int ascii_lower(unsigned int);
+size_t lib_strlen(const char *Str);
+unsigned int ascii_lower(unsigned int);
 extern char target_family_filter;
 int find_target_entry(char *name)
 {

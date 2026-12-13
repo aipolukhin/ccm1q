@@ -1,7 +1,8 @@
 /* Counts scanner token text and continuation bytes including the final NUL. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern size_t lib_strlen(const char *);
+
+size_t lib_strlen(const char *);
 extern const SdsScannedTokenText *scanned_token;
 size_t replay_token_text_size(void)
 {

@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned int constant_is_nonzero(int);
+
+unsigned int constant_is_nonzero(int);
 int constant_condition(int node_address, unsigned char *truth_value)
 {
   const SdsExpression *node = (const SdsExpression *)node_address;

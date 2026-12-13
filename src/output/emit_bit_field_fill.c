@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
-extern int put_data_directive(int);
-extern int lib_fputs(const char *Buffer, FILE *Stream);
+
+int put_data_directive(int);
+int lib_fputs(const char *Buffer, FILE *Stream);
 extern char ccm1q_ref_a0_3[];
 extern FILE *asm_output;
-extern int lib_flsbuf(int Ch, FILE *File);
-extern int put_number(signed int);
+int lib_flsbuf(int Ch, FILE *File);
+int put_number(signed int);
 extern char ccm1q_ref_a0_4[];
-extern int check_output_stream(int);
+int check_output_stream(int);
 int emit_bit_field_fill(signed int fill_count)
 {
   if ( fill_count )

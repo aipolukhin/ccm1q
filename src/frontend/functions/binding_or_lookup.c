@@ -1,7 +1,7 @@
 /* Use the existing binding, or find one at the block's first statement. */
 #include "compiler_abi.h"
 
-extern SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner,
+SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner,
     unsigned int bitmap_position, int list_selector);
 SdsSourceBinding *binding_or_lookup(int block_address,
     SdsSourceScopeOwner *owner, int existing_binding);

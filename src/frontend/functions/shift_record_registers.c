@@ -11,7 +11,7 @@ typedef struct SdsRegisterStorageRecord {
 _Static_assert(__builtin_offsetof(SdsRegisterStorageRecord, location_word) == 4, "register location word");
 _Static_assert(__builtin_offsetof(SdsRegisterStorageRecord, record_class) == 20, "register record class");
 
-extern int shift_register(int register_index);
+int shift_register(int register_index);
 int shift_record_registers(SdsSymbol *record);
 
 /* O(n) time for n location pieces and O(1) extra space. */

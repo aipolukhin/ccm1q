@@ -1,15 +1,16 @@
 /* Builds and checks a constructor call, adding the virtual base argument for classes that require it. */
 #include "compiler_abi.h"
-extern SdsSymbol *first_constructor_record(SdsSymbol *);
-extern char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
-extern SdsExpression *make_int_constant(unsigned int);
-extern SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
-extern int cxx_has_virtual_base(SdsSymbol *);
-extern SdsExpression *cxx_call_with_implicit_object(SdsSymbol *, SdsExpression *, SdsExpression *);
-extern int check_const_assignments(int);
-extern int effects_of(int);
-extern char *cxx_class_name_text(SdsSymbol *);
-extern char report_error_with_text(char *, int);
+
+SdsSymbol *first_constructor_record(SdsSymbol *);
+char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
+SdsExpression *make_int_constant(unsigned int);
+SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
+int cxx_has_virtual_base(SdsSymbol *);
+SdsExpression *cxx_call_with_implicit_object(SdsSymbol *, SdsExpression *, SdsExpression *);
+int check_const_assignments(int);
+int effects_of(int);
+char *cxx_class_name_text(SdsSymbol *);
+char report_error_with_text(char *, int);
 extern char str_no_constructor_defined_for_class[];
 SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access)
 {

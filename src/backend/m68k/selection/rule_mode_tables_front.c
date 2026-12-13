@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern unsigned int rule_mode_tables_a(int);
-extern unsigned int rule_mode_tables_b(int);
-extern unsigned int rule_mode_tables_c(int);
-extern unsigned int rule_mode_tables_d(int);
+
+unsigned int rule_mode_tables_a(int);
+unsigned int rule_mode_tables_b(int);
+unsigned int rule_mode_tables_c(int);
+unsigned int rule_mode_tables_d(int);
 int rule_mode_tables_front(int mode)
 {
   rule_mode_tables_a(mode);

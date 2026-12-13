@@ -3,12 +3,13 @@
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern int ccm_find_internal_symbol(char);
+
+int ccm_find_internal_symbol(char);
 extern const unsigned short *scope_stack_top;
-extern int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
+int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char identifier_text;
 extern unsigned short symbol_length_limit;
-extern SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
+SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
 SdsSymbol *cxx_find_lookahead_type(int flags, SdsClassLookupState *lookup_state)
 {
   SdsSymbol *symbol;

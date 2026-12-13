@@ -2,9 +2,7 @@
 #include "compiler_abi.h"
 #include "subexpression_analysis.h"
 
-extern SdsSubexpressionReference *push_oref_pair(SdsSubexpression *candidate, SdsSourceUseRecord *reference);
-extern SdsSubexpressionReference *copy_orefs(SdsSubexpression *candidate, const SdsSubexpressionOccurrence *occurrence);
-
+SdsSubexpressionReference *push_oref_pair(SdsSubexpression *candidate, SdsSourceUseRecord *reference);
 SdsSubexpressionReference *copy_orefs(SdsSubexpression *candidate, const SdsSubexpressionOccurrence *occurrence)
 {
   for (const SdsSubexpressionReference *pair = occurrence->candidate->references; pair; pair = pair->next)

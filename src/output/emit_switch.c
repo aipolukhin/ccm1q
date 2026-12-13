@@ -2,29 +2,30 @@
 #include "options_file.h"
 #include "nominal_record_fields.h"
 #include "switch_strategy.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern SdsInstructionRule *switch_rules(int selector_class);
-extern void codexp(SdsInstructionRule *, SdsTypeHeader *);
-extern int select_section(int);
-extern int put_stmt_label_line(unsigned int);
+
+int copy_words8(unsigned int *, unsigned int *);
+int backend_type_class(SdsTypeHeader *type_header);
+SdsInstructionRule *switch_rules(int selector_class);
+void codexp(SdsInstructionRule *, SdsTypeHeader *);
+int select_section(int);
+int put_stmt_label_line(unsigned int);
 extern unsigned int register_masks[24];
 extern int registers_taken;
-extern int build_case_table(int, int);
-extern int trailing_zeros(unsigned int);
-extern int poll_break();
+int build_case_table(int, int);
+int trailing_zeros(unsigned int);
+int poll_break();
 extern int poll_break_counter;
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_score_space_time_x[];
 extern char str_smallest_best[];
 extern char ccm1q_ref_text_s_9[];
 extern char str_forced_to[];
-extern int report_error_with_text(char *Format, int);
+int report_error_with_text(char *Format, int);
 extern char str_cannot_force_switch_to[];
 extern char str_forced_back_to[];
 extern char emit_switch_trace_end[];
-extern void invalidate_dependency_mask(unsigned int invalidated_mask);
+void invalidate_dependency_mask(unsigned int invalidated_mask);
 extern SdsSwitchStrategy switch_strategies[SWITCH_STRATEGY_COUNT];
 
 static void score_switch_strategy(SdsSwitchStrategy *strategy, unsigned int strategy_index,

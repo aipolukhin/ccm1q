@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern SdsAction *bb_aen_blk(int, int, int);
+
+SdsAction *bb_aen_blk(int, int, int);
 extern int current_block;
 SdsAction *add_statement_expression(int statement_tree)
 {

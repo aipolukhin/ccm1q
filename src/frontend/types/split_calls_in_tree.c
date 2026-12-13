@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int find_argument_sequence(int, unsigned char *);
-extern unsigned int split_argument_sequence(unsigned int, int, unsigned int, unsigned int);
+
+unsigned int find_argument_sequence(int, unsigned char *);
+unsigned int split_argument_sequence(unsigned int, int, unsigned int, unsigned int);
 int split_calls_in_tree(unsigned int *block_slot, int split_item, int tree)
 {
   int split_any;

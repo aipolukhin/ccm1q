@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
-extern int cxx_begin_full_expression(void);
-extern int next_token();
-extern int make_int_constant(int);
-extern unsigned char *parse_nested(int, int);
-extern int unget_token();
-extern int peek_token();
-extern unsigned int expect_token(int);
+
+int cxx_begin_full_expression(void);
+int next_token();
+int make_int_constant(int);
+unsigned char *parse_nested(int, int);
+int unget_token();
+int peek_token();
+unsigned int expect_token(int);
 unsigned char *parse_initializer_element()
 {
   int minimum_priority;

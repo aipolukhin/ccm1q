@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
-extern int compare_folded(unsigned char *, char *);
-extern char report_fatal_with_two_values(char *, int, int);
-extern char str_unknown_option[];
-SdsMultiOptionEntry *find_option_entry(const SdsMultiOptionGroup *group, char *name)
-;
 
+int compare_folded(unsigned char *, char *);
+char report_fatal_with_two_values(char *, int, int);
+extern char str_unknown_option[];
 SdsMultiOptionEntry *find_option_entry(const SdsMultiOptionGroup *group, char *name)
 {
   for (SdsMultiOptionEntry *entry = group->entries; entry->name; ++entry)

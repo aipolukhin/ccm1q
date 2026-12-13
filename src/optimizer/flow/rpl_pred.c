@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_rpl_pred[];
 extern char str_rpl_pred_not_found[];
 void rpl_pred(int block_address, int *old_predecessor, int *new_predecessor)

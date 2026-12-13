@@ -1,38 +1,39 @@
 /* Checks overloadable operator declarations, including member-only cases, arity rules and allocation or deallocation signatures. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern int header_is_function(SdsTypeHeader *type_header);
-extern int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-extern char ccm_raw_template_message(char *Source);
+
+int header_is_function(SdsTypeHeader *type_header);
+int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
+char ccm_raw_template_message(char *Source);
 extern char str_member_operator_function_cannot_b[];
 extern int cxx_operator_symbol;
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+int ccm_derivation_kind(SdsTypeHeader *type_header);
 extern char str_class_argument_required_for_glob[];
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsSymbol *cxx_current_class;
 extern char str_conversion_operator_must_be_memb[];
 extern char str_wrong_number_of_arguments_for_op[];
-extern char report_error_with_text(char *Format, int);
+char report_error_with_text(char *Format, int);
 extern char str_must_be_member_function[];
 extern char identifier_text;
 extern char str_invalid_return_type_for_operato[];
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char str_operator[];
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 extern char str_must_be_member_function_2[];
-extern SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-extern int type_base_code(SdsTypeHeader *type_header);
+SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
+int type_base_code(SdsTypeHeader *type_header);
 extern char str_second_argument_for_operat[];
 extern char str_return_type_for_operator_delete_m[];
 extern char str_first_argument_to_operator_delet[];
-extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
+SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 extern char str_operator_delete_cannot_be_overlo[];
 extern char str_operator_delete_can_have_at_most[];
 extern char str_second_argument_to_operator_dele[];
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+int ccm_header_is_integer(SdsTypeHeader *type_header);
 extern char str_operator_delete_takes_exactly_o[];
 extern char str_return_type_for_operator_new_mus[];
 extern char str_first_argument_to_operator_new_m[];

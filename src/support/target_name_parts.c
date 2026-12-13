@@ -3,10 +3,10 @@
 extern char *target_parts[8];
 extern char m32r_parts_prefix[];
 extern char str_trgt_strv[];
-extern char *target_name_text(unsigned short magic);
-extern int compare_folded_n(unsigned char *left, char *right, int count);
-extern char *lib_strchr(const char *text, int character);
-extern char ccm_template_error(char *message);
+char *target_name_text(unsigned short magic);
+int compare_folded_n(unsigned char *left, char *right, int count);
+char *lib_strchr(const char *text, int character);
+char ccm_template_error(char *message);
 char **target_name_parts(unsigned short magic)
 {
     char *part = target_name_text(magic);

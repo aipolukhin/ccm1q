@@ -3,6 +3,7 @@
  * of the declaring class's symbol chain. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
+
 extern SdsSymbol *cxx_current_class;
 extern SdsSymbol *friend_tag_start;
 extern SdsSymbol *internal_symbol_tail;
@@ -11,12 +12,12 @@ extern SdsClassLookupState cxx_active_lookup;
 extern int friend_tag_declared_here;
 extern char str_dfrnd[];
 extern char friend_record_name[];
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
-extern SdsSymbol *cxx_next_friend_class_record(SdsSymbol *);
-extern int ccm_template_error(char *);
-extern short cxx_insert_symbol_at_scope(SdsSymbol *, short);
-extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
-extern int copy_words8(unsigned int *, unsigned int *);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
+SdsSymbol *cxx_next_friend_class_record(SdsSymbol *);
+int ccm_template_error(char *);
+short cxx_insert_symbol_at_scope(SdsSymbol *, short);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
+int copy_words8(unsigned int *, unsigned int *);
 SdsSymbol *cxx_add_friend(SdsSymbol *friend_list, SdsTypeHeader *type)
 {
     SdsTypeDescriptor *friend_type = struct_descriptor(type);

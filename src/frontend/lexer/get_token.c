@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
 #include "scanner_keywords.h"
+
 extern int scanned_token;
 extern int spare_token;
 extern char position_saved;
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char saved_presumed_name[1026];
 extern char presumed_file_name;
 extern char saved_source_file_name[1040];
@@ -13,14 +14,14 @@ extern int diagnostic_position_alternate;
 extern int diagnostic_position;
 extern char saved_name_known;
 extern char presumed_name_known;
-extern short ccm_scan_token(unsigned int *, int);
-extern int ccm_process_pragma();
-extern int lib_strcmp(const char *Str1, const char *Str2);
+short ccm_scan_token(unsigned int *, int);
+int ccm_process_pragma();
+int lib_strcmp(const char *Str1, const char *Str2);
 extern char ccm1q_ref_text_line[];
-extern char *line_directive();
+char *line_directive();
 extern char str_pragma[];
-extern unsigned int token_message_text(int);
-extern int report_error_with_text(char *Format, int);
+unsigned int token_message_text(int);
+int report_error_with_text(char *Format, int);
 extern char str_invalid_directive[];
 short get_token()
 {

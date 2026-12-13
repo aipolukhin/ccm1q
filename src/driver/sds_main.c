@@ -5,11 +5,11 @@
 #include "driver_options.h"
 #include "driver_regions.h"
 
-extern int init_diagnostics(char *program_name);
-extern int close_all_handles(void);
-extern unsigned char *clear_operand_text_slots(void);
-extern int init_digit_values(void);
-extern int init_register_placeholders(void);
+int init_diagnostics(char *program_name);
+int close_all_handles(void);
+unsigned char *clear_operand_text_slots(void);
+int init_digit_values(void);
+int init_register_placeholders(void);
 extern char default_program_name[];
 extern char usage_message[];
 extern const char *report_program_name;

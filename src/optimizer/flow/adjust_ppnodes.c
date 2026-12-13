@@ -3,14 +3,14 @@
 #include "options_file.h"
 #include "address_increments.h"
 
-extern int lib_printf(const char *const format, ...);
+int lib_printf(const char *const format, ...);
 extern char str_adjust_ppnodes_begin[];
-extern SdsPendingAddressIncrement *reset_counter_once(int reset);
-extern SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-extern int item_tree(int item);
-extern int find_single_occurrence(SdsExpression *node, int expression);
+SdsPendingAddressIncrement *reset_counter_once(int reset);
+SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
+int item_tree(int item);
+int find_single_occurrence(SdsExpression *node, int expression);
 extern char str_adjusting_old[];
-extern int print_hex_word(FILE *stream, int word);
+int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char str_to_new[];
 extern char adjust_ppnodes_trace_end[];

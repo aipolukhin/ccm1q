@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
+
+int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char ccm1q_ref_text_s_14[];
 extern char *lib_sys_errlist[44];
 extern int lib_errno;

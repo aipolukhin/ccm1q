@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
-extern SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
+
+SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
 extern void *current_use_context;
-extern void set_expression_use(SdsExpression *expression_or_null, void *source_use);
-extern unsigned int related_record_index(SdsSourceScopeOwner *owner);
-extern SdsSourceOwnerIndexChunk *add_related_index(SdsSourceUseRecord *source_use, unsigned int related_index);
+void set_expression_use(SdsExpression *expression_or_null, void *source_use);
+unsigned int related_record_index(SdsSourceScopeOwner *owner);
+SdsSourceOwnerIndexChunk *add_related_index(SdsSourceUseRecord *source_use, unsigned int related_index);
 void note_use_related_both(SdsExpression *expression_or_null, SdsSourceScopeOwner *owner_identity, int mode)
 {
   unsigned int definition_index;

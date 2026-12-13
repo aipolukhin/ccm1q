@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern size_t lib_strlen(const char *Str);
-extern int ccm_template_error(char *Source);
+
+size_t lib_strlen(const char *Str);
+int ccm_template_error(char *Source);
 extern char str_bb_aopen[];
-extern char *lib_strcpy(char *Destination, const char *Source);
-extern SdsAction **alloc_action(SdsAction **output);
-extern unsigned int allocate_action_bytes(unsigned int *, signed int);
-extern int insert_action_before_tail(unsigned int *, int, unsigned short);
+char *lib_strcpy(char *Destination, const char *Source);
+SdsAction **alloc_action(SdsAction **output);
+unsigned int allocate_action_bytes(unsigned int *, signed int);
+int insert_action_before_tail(unsigned int *, int, unsigned short);
 extern int current_block;
 SdsAction *bb_aopen(char *text)
 {

@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_ispvol_not_ptr[];
-extern int header_is_pointer(SdsTypeHeader *type_header);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+int header_is_pointer(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int ispvol(int type_header_address)
 {
   SdsTypeHeader *type_header = (SdsTypeHeader *)type_header_address;

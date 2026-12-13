@@ -1,6 +1,7 @@
 /* Describe an indexed source record and its loop-invariance state. */
 #include "compiler_abi.h"
-extern int lib_fprintf(FILE *, const char *, ...);
+
+int lib_fprintf(FILE *, const char *, ...);
 
 /* This view uses the source record fields at +0, +0x18 and +0x48. */
 typedef struct SdsDumpSourceRecord {

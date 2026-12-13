@@ -2,11 +2,12 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern SdsSymbol *set_reverse_compiler_list_entry(SdsNameListBlock *, int, int, SdsSymbol *);
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+
+SdsSymbol *set_reverse_compiler_list_entry(SdsNameListBlock *, int, int, SdsSymbol *);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern SdsSymbol *internal_symbol_tail;
-extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 void *cxx_store_default_argument(SdsSymbol *expression_record, SdsSymbol *declaration, SdsNameListBlock **expression_blocks, SdsNameListBlock **scope_blocks, int argument_index, int existing_count);
 
 void *cxx_store_default_argument(

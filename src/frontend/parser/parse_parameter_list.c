@@ -2,46 +2,47 @@
 #include "scanner_tokens.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
+
 extern char in_parameter_list;
-extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
-extern int stack_top_mode();
+int *ccm_create_internal_symbol(int *, char *Source, char, int);
+int stack_top_mode();
 extern char str_this[];
-extern int make_tagged_type(int, int);
-extern int copy_words8(unsigned int *, unsigned int *);
+int make_tagged_type(int, int);
+int copy_words8(unsigned int *, unsigned int *);
 extern char str_dtor[];
 extern char str_ctor[];
 extern int cxx_lookup_pending;
-extern int lib_strcmp(const char *Str1, const char *Str2);
+int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
-extern unsigned int cxx_has_virtual_base(SdsSymbol *record);
-extern int ccm_raw_template_message(char *Source);
+unsigned int cxx_has_virtual_base(SdsSymbol *record);
+int ccm_raw_template_message(char *Source);
 extern char str_type_definition_not_allowed_in_t[];
-extern int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
-extern int next_token();
-extern int parse_parameter_type(unsigned int *, int, int);
-extern int peek_token();
-extern int adjust_parameter_type(SdsTypeHeader *type_header);
+int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
+int next_token();
+int parse_parameter_type(unsigned int *, int, int);
+int peek_token();
+int adjust_parameter_type(SdsTypeHeader *type_header);
 extern char str_invalid_class_for_parameter[];
-extern int class_register_free(SdsTypeHeader *type_header);
-extern int ccm_find_internal_symbol(char);
-extern int report_error_with_text(char *Format, int);
+int class_register_free(SdsTypeHeader *type_header);
+int ccm_find_internal_symbol(char);
+int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
 extern char str_identifier_cannot_have_q[];
 extern int cxx_explicit_scope;
-extern int listing_note_label(char *Buffer, int);
+int listing_note_label(char *Buffer, int);
 extern char listing_open;
 extern int default_argument_count;
-extern void cxx_defer_default_argument(void);
-extern int cxx_parse_default_argument(SdsSymbol *, int);
-extern int nominal_record_unflagged();
-extern int unget_token();
+void cxx_defer_default_argument(void);
+int cxx_parse_default_argument(SdsSymbol *, int);
+int nominal_record_unflagged();
+int unget_token();
 extern char str_missing_type_on_prototype_parame[];
-extern int header_is_void(unsigned char *);
+int header_is_void(unsigned char *);
 extern int identifier_pending;
-extern char *copy_token_name();
+char *copy_token_name();
 extern char str_missing_parameter_after_comma[];
-extern void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
-extern unsigned int parameter_bytes(SdsFunctionDescriptor *);
+void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
+unsigned int parameter_bytes(SdsFunctionDescriptor *);
 SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol *member_class)
 {
   int argument_count;

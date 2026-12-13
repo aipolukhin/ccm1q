@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char *test_rules_6;
 extern char ftst_s_test_rule;
 extern char *test_rules_7;

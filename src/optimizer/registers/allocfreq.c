@@ -1,17 +1,18 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+
 extern SdsSourceBinding *ccm1q_cost_head;
-extern int poll_break();
+int poll_break();
 extern int poll_break_counter;
-extern int ccm_template_error(char *Source);
+int ccm_template_error(char *Source);
 extern char str_allocfreq_null_sn[];
-extern int alloc_param(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
+int alloc_param(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
 extern char str_allocfreq_savings_0[];
-extern int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
-extern int cost_threshold(int signed_kind, int signed_marker);
-extern SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding);
-extern int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char *already_placed);
-extern int alloc_locvar(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
+int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
+int cost_threshold(int signed_kind, int signed_marker);
+SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding);
+int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char *already_placed);
+int alloc_locvar(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
 int allocfreq(unsigned int ignored_argument, signed char already_placed)
 {
   int result;

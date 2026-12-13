@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int spill_open_tail;
 extern SdsSpillBookkeeping *spill_open_records;
 extern int spill_closed_tail;

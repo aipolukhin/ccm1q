@@ -1,14 +1,15 @@
 #include "compiler_abi.h"
+
 extern void *current_use_context;
-extern int clear_use_list(int);
-extern SdsSourceScopeOwner *variable_owner(signed char flags, unsigned int *source_record);
-extern char alias_access_kind(int, SdsTypeHeader *type_header);
-extern void set_owner_access(int, char, unsigned int *, SdsExpression *expression, unsigned int *);
+int clear_use_list(int);
+SdsSourceScopeOwner *variable_owner(signed char flags, unsigned int *source_record);
+char alias_access_kind(int, SdsTypeHeader *type_header);
+void set_owner_access(int, char, unsigned int *, SdsExpression *expression, unsigned int *);
 extern unsigned int operand_cost_by_class[42];
-extern void note_use_routing(SdsExpression *expression_or_null, void *owner_identity, int);
-extern void note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode);
-extern void note_use_multiplicity(SdsExpression *expression_or_null, void *owner_identity, int);
-extern int ccm_template_error(char *Source);
+void note_use_routing(SdsExpression *expression_or_null, void *owner_identity, int);
+void note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode);
+void note_use_multiplicity(SdsExpression *expression_or_null, void *owner_identity, int);
+int ccm_template_error(char *Source);
 extern char str_bad_asmt_type[];
 int *note_asm_operands(void *asm_context, int *operand_list)
 {

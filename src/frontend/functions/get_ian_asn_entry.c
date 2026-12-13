@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+
 extern int ccm1q_index_chunks;
-extern int ccm_template_error(char *Source);
+int ccm_template_error(char *Source);
 extern char str_get_ian_asn_3[];
 long long get_ian_asn_entry(int assignment_context)
 {

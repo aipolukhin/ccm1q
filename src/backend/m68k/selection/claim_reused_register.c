@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int tmpreg(SdsInstructionRule *record, int allow_busy_special);
+
+int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 extern int registers_taken;
 extern unsigned int register_masks[24];
-extern void ccm_release_tree_registers(int);
+void ccm_release_tree_registers(int);
 int claim_reused_register(int claimed_node, short claimed_register, int keep_registers)
 {
   SdsInstructionRuleView register_rule;

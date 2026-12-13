@@ -1,7 +1,8 @@
 /* Print the prefix and, once assigned, a record's offset and registers. */
 #include "compiler_abi.h"
-extern int lib_fprintf(FILE *, const char *, ...);
-extern long long get_ian_asn(void *);
+
+int lib_fprintf(FILE *, const char *, ...);
+long long get_ian_asn(void *);
 extern const void *ccm1q_index_chunks;
 int print_record_allocation(FILE *, const char *, void *);
 

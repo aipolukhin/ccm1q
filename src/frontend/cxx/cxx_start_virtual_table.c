@@ -1,8 +1,9 @@
 /* Seeds base-class visitation state and starts a table entry traversal. */
 #include "compiler_abi.h"
-extern int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern int cxx_emit_virtual_table_entries(SdsSymbol *, SdsSymbol *, SdsSymbol *, SdsSymbol **, int *, int);
+
+int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+int cxx_emit_virtual_table_entries(SdsSymbol *, SdsSymbol *, SdsSymbol *, SdsSymbol **, int *, int);
 int cxx_start_virtual_table(SdsSymbol *record, SdsSymbol *table_class, SdsSymbol *base, int emit_tables);
 
 int cxx_start_virtual_table(

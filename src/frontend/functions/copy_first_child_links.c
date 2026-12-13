@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 void copy_first_child_links(unsigned int *node)
 {
   while ( node )

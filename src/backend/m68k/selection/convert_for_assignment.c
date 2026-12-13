@@ -1,45 +1,46 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
-extern int derivation_has_kind8(SdsTypeHeader *type_header);
-extern unsigned char *decay_operand(unsigned char *);
-extern SdsExpression *cxx_convert_pointer(SdsTypeHeader *, SdsExpression *, int);
-extern unsigned int diagnostic_context_text(int);
-extern int report_format_0x12(char *Format, int);
+
+SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
+int derivation_has_kind8(SdsTypeHeader *type_header);
+unsigned char *decay_operand(unsigned char *);
+SdsExpression *cxx_convert_pointer(SdsTypeHeader *, SdsExpression *, int);
+unsigned int diagnostic_context_text(int);
+int report_format_0x12(char *Format, int);
 extern char str_different_pointer_types[];
-extern unsigned int types_assignable(SdsTypeHeader *, SdsTypeHeader *, unsigned int);
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int header_is_pointer(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern char *cxx_class_name_text(SdsSymbol *);
-extern int report_error_with_two_texts(char *Format, int, int);
+unsigned int types_assignable(SdsTypeHeader *, SdsTypeHeader *, unsigned int);
+int ccm_header_is_integer(SdsTypeHeader *type_header);
+int header_is_pointer(SdsTypeHeader *type_header);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+char *cxx_class_name_text(SdsSymbol *);
+int report_error_with_two_texts(char *Format, int, int);
 extern char str_no_conversion_to_defined[];
-extern unsigned int describe_type_text(SdsTypeHeader *);
+unsigned int describe_type_text(SdsTypeHeader *);
 extern char str_invalid[];
-extern int type_base_code(unsigned char *);
-extern int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
-extern unsigned int convert_struct_value(SdsTypeHeader *type_header, SdsExpression **, int);
-extern SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index);
-extern int report_error_with_text(char *Format, int);
+int type_base_code(unsigned char *);
+int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
+unsigned int convert_struct_value(SdsTypeHeader *type_header, SdsExpression **, int);
+SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index);
+int report_error_with_text(char *Format, int);
 extern char str_incompatible_type_3[];
-extern int derivation_has_kind16(SdsTypeHeader *type_header);
-extern unsigned int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
+int derivation_has_kind16(SdsTypeHeader *type_header);
+unsigned int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
 extern char str_incompatible_type[];
-extern unsigned int describe_type_for_message(SdsTypeHeader *type_header);
-extern int report_warning_with_two_texts(char *Format, int, int);
+unsigned int describe_type_for_message(SdsTypeHeader *type_header);
+int report_warning_with_two_texts(char *Format, int, int);
 extern char str_casting_to[];
-extern int report_format2_0x1b(char *Format, int, int);
+int report_format2_0x1b(char *Format, int, int);
 extern char implicit_cast_warning;
-extern unsigned int warning_enabled(unsigned int, const char *, ...);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+unsigned int warning_enabled(unsigned int, const char *, ...);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 extern char str_no_conversion_to_enumeration_t[];
-extern int argument_promotion_code(SdsTypeHeader *type_header);
-extern int integer_kind_code(SdsTypeHeader *type_header);
-extern int report_warning_with_text(char *Format, int);
+int argument_promotion_code(SdsTypeHeader *type_header);
+int integer_kind_code(SdsTypeHeader *type_header);
+int report_warning_with_text(char *Format, int);
 extern char truncation_warning;
-extern int constant_fits_width(int, int);
+int constant_fits_width(int, int);
 extern short ccm_type_widths[];
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int argument_index)
 {

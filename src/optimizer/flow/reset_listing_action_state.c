@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int last_action_kind;
 extern int last_listing_line_number;
 void reset_listing_action_state()

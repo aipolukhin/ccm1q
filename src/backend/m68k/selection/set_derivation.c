@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int set_derivation(int header, int entry, int kind, int payload)
 {
   unsigned int *entry_words;

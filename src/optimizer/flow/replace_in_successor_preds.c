@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern void rpl_pred(int, int *, int *);
+
+void rpl_pred(int, int *, int *);
 void replace_in_successor_preds(int *old_predecessor, int *new_predecessor)
 {
   SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)new_predecessor;

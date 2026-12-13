@@ -1,9 +1,10 @@
 /* Tests whether assignment or construction of a class type accepts a const source. */
 #include "compiler_abi.h"
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
-extern SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
-extern SdsSymbol *cxx_find_const_copy_overload(SdsSymbol *member, SdsSymbol *descriptor, int);
+
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
+SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
+SdsSymbol *cxx_find_const_copy_overload(SdsSymbol *member, SdsSymbol *descriptor, int);
 int cxx_type_can_copy_const(SdsTypeHeader *type_header, int assignment_operation)
 {
   SdsSymbol *copy_method;

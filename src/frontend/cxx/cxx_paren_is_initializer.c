@@ -2,15 +2,16 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
-extern char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *);
-extern int next_token();
-extern char *copy_token_name();
-extern int peek_token();
-extern void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *);
-extern int cxx_is_noninitializer_prefix(int);
-extern int cxx_read_type_start(int *);
-extern void *cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *);
-extern int cxx_copy_lookup_state(void *destination, const void *source);
+
+char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *);
+int next_token();
+char *copy_token_name();
+int peek_token();
+void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *);
+int cxx_is_noninitializer_prefix(int);
+int cxx_read_type_start(int *);
+void *cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *);
+int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 extern SdsClassLookupState name_lookup_cache;
 extern int cxx_explicit_scope;

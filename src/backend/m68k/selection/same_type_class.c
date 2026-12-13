@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+
+int backend_type_class(SdsTypeHeader *type_header);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second)
 {
   int result;

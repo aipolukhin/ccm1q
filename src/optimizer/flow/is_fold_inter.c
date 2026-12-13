@@ -1,14 +1,15 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_is_fold_inter[];
-extern int dump_expression_node(int);
-extern int is_flagged_variable_indirection(int);
-extern int assigns_memory_result(int);
-extern int bv_test(unsigned int *, unsigned int);
-extern int find_single_occurrence(SdsExpression *node, int);
-extern int chkalias(int, int);
-extern int actions_between_have_kind2(int, int);
+int dump_expression_node(int);
+int is_flagged_variable_indirection(int);
+int assigns_memory_result(int);
+int bv_test(unsigned int *, unsigned int);
+int find_single_occurrence(SdsExpression *node, int);
+int chkalias(int, int);
+int actions_between_have_kind2(int, int);
 int is_fold_inter(int fold_block, int definition_item, int assignment_node, int *fold_target)
 {
   unsigned int *plain_reference;

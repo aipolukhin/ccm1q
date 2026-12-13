@@ -1,15 +1,16 @@
 /* Allocate and link an internal symbol, then hash its name when requested. */
 #include "compiler_abi.h"
-extern size_t lib_strlen(const char *Str);
-extern unsigned int bufd_ptrs(void *, int);
+
+size_t lib_strlen(const char *Str);
+unsigned int bufd_ptrs(void *, int);
 extern void *symbol_pool;
 extern int internal_symbol_tail;
 extern int internal_symbol_head;
 extern int scope_stack_top;
 extern char current_storage_class;
-extern int identifier_hash(const char *identifier);
+int identifier_hash(const char *identifier);
 extern int identifier_buckets[256];
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *name, char symbol_class, int hash_it)
 {
   int allocated_address;

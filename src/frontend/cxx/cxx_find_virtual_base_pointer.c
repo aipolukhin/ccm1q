@@ -1,9 +1,10 @@
 /* Looks for the compiler-created virtual base pointer by the pointed-to record type. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int lib_strcmp(const char *Str1, const char *Str2);
+
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_ivbp[];
 SdsSymbol *cxx_find_virtual_base_pointer(SdsSymbol *class_record, SdsSymbol *base_type)
 {

@@ -1,7 +1,8 @@
 /* Compares the declaration linkage byte with the current linkage, with the original exception for function declarations carrying flag 0x40. */
 #include "compiler_abi.h"
+
 extern signed char current_storage_class;
-extern int header_is_function(SdsTypeHeader *type_header);
+int header_is_function(SdsTypeHeader *type_header);
 int cxx_linkage_differs(SdsSymbol *symbol)
 {
   const signed char declared_linkage = symbol->declared_linkage;

@@ -4,11 +4,12 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
+
 extern SdsTypeHeader vector_delete_type;
 extern SdsTypeHeader vector_new_type;
-extern short push_numbered_scope();
-extern SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
-extern int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
+short push_numbered_scope();
+SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
+int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
 extern SdsTypeHeader cxx_void_pointer_type;
 extern char vector_allocation_object_argument_name[4];
 extern SdsTypeHeader *sizeof_result_type;
@@ -16,31 +17,31 @@ extern char vector_allocation_element_size_name[4];
 extern char vector_allocation_extent_name[4];
 extern SdsTypeHeader int_type_header;
 extern char vector_allocation_count_argument_name[4];
-extern SdsDerivationEntry *cxx_make_vector_new_delete_formals(int is_destruction);
+SdsDerivationEntry *cxx_make_vector_new_delete_formals(int is_destruction);
 extern char vector_allocation_function_argument_name[4];
-extern void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
-extern int *allocate_derivation_table(int *, short);
-extern int set_derivation(int, int, int, int);
-extern int set_derivation_at(int, int, int, int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern unsigned int mark_parameters(SdsTypeHeader *type_header);
-extern char *lib_strcpy(char *Destination, const char *Source);
+void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
+int *allocate_derivation_table(int *, short);
+int set_derivation(int, int, int, int);
+int set_derivation_at(int, int, int, int);
+int copy_words8(unsigned int *, unsigned int *);
+unsigned int mark_parameters(SdsTypeHeader *type_header);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_vector_delete[];
 extern char str_vector_new[];
-extern SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
-extern int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
-extern void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
-extern SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);
-extern short queue_cxx_static_initializer(SdsSymbol *symbol);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
-extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern SdsExpression *make_int_constant(unsigned int);
-extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *decay_operand(SdsExpression *source);
+SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
+int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
+void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
+SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);
+short queue_cxx_static_initializer(SdsSymbol *symbol);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+SdsExpression *make_int_constant(unsigned int);
+SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+SdsExpression *decay_operand(SdsExpression *source);
 extern SdsSymbol *diagnostic_function_symbol;
-extern SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
+SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 SdsExpression *cxx_build_vector_new_delete_call(int is_destruction, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *object_argument, unsigned int helper_flags);
 
 SdsExpression *cxx_build_vector_new_delete_call(

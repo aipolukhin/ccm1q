@@ -1,25 +1,26 @@
 #include "compiler_abi.h"
-extern int switch_prepare(int, unsigned int *, unsigned int *, unsigned int *);
-extern int fits_unsigned(int, int);
+
+int switch_prepare(int, unsigned int *, unsigned int *, unsigned int *);
+int fits_unsigned(int, int);
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
-extern int ccm_new_internal_name_id();
-extern unsigned int t_gsdirect(unsigned int, unsigned int, unsigned int, unsigned int, int, int *, int);
-extern int select_section(int);
-extern int put_internal_label_line(unsigned int);
-extern unsigned char *gensym(unsigned int);
-extern char *lib_strcpy(char *Destination, const char *Source);
-extern unsigned int gen_tabentry(unsigned int *, unsigned int, int, char *);
-extern unsigned int emit_value_table_entry(int, unsigned int, unsigned int);
-extern int lib_fputs(const char *Buffer, FILE *Stream);
+int ccm_new_internal_name_id();
+unsigned int t_gsdirect(unsigned int, unsigned int, unsigned int, unsigned int, int, int *, int);
+int select_section(int);
+int put_internal_label_line(unsigned int);
+unsigned char *gensym(unsigned int);
+char *lib_strcpy(char *Destination, const char *Source);
+unsigned int gen_tabentry(unsigned int *, unsigned int, int, char *);
+unsigned int emit_value_table_entry(int, unsigned int, unsigned int);
+int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *align_directive_text;
 extern FILE *asm_output;
-extern int lib_flsbuf(int Ch, FILE *File);
+int lib_flsbuf(int Ch, FILE *File);
 extern char switch_alignment_flush_digits[];
 extern int function_alignment;
 extern char switch_alignment_digits[];
-extern int falls_into(unsigned int *, int);
-extern int emit_jump_to_label(int, unsigned int, char *Source);
+int falls_into(unsigned int *, int);
+int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char str_default[];
 int switch_sdirect(unsigned int *case_table, unsigned int *switch_action, unsigned int *range)

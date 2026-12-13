@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern char name_list_kept;
 extern int name_list_head;
-extern int lib_strcmp(const char *Str1, const char *Str2);
+int lib_strcmp(const char *Str1, const char *Str2);
 int name_in_list(char *Str2)
 {
   int i;

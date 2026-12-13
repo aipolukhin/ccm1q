@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
-extern int integer_class_of_size(int object_size);
+
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
+int integer_class_of_size(int object_size);
 int enum_kind_code(SdsTypeHeader *type_header)
 {
   SdsTypeDescriptor *enum_descriptor;

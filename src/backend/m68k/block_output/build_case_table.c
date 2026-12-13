@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
-extern const void **copy_block_list(unsigned int *, int, int);
-extern int *allocate_block128(int *);
-extern int poll_break();
+
+const void **copy_block_list(unsigned int *, int, int);
+int *allocate_block128(int *);
+int poll_break();
 extern int poll_break_counter;
-extern void lib_qsort(void *Base, size_t NumOfElements, size_t SizeOfElements, _CoreCrtNonSecureSearchSortCompareFunction CompareFunction);
-extern int compare_case_values(unsigned int *, unsigned int *);
-extern int vfree(char *, unsigned int);
+void lib_qsort(void *Base, size_t NumOfElements, size_t SizeOfElements, _CoreCrtNonSecureSearchSortCompareFunction CompareFunction);
+int compare_case_values(unsigned int *, unsigned int *);
+int vfree(char *, unsigned int);
 extern void *ccm1q_ref_block_part_pool;
 int build_case_table(int switch_record, int case_set)
 {

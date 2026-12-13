@@ -1,6 +1,7 @@
 /* Allocate eight bytes per derivation entry in the type-part pool. */
 #include "compiler_abi.h"
-extern unsigned int bufd_ptrs(void *, int);
+
+unsigned int bufd_ptrs(void *, int);
 extern void *type_part_pool;
 unsigned int *allocate_derivation_table(unsigned int *derivation_table_out, int entry_count)
 {

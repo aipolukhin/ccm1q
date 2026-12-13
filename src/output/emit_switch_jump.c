@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
 #include "options_file.h"
+
 extern char *register_names;
 extern short function_pointer_width;
-extern int ccm_raw_template_message(char *Source);
+int ccm_raw_template_message(char *Source);
 extern char str_switch_range_too_large_for_force[];
-extern int fits_signed(int, int);
-extern unsigned char *gensym(unsigned int);
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+int fits_signed(int, int);
+unsigned char *gensym(unsigned int);
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_move_pc_3[];
 extern char str_add[];

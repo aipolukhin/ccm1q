@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
-extern unsigned int first_live_use(int);
-extern int ccm_template_error(char *Source);
+
+unsigned int first_live_use(int);
+int ccm_template_error(char *Source);
 extern char str_is_only_def[];
-extern int list_contains(unsigned int *, int);
+int list_contains(unsigned int *, int);
 extern int ccm1q_ref_membership;
 extern char str_is_only_def_2[];
-extern unsigned int bit_exclusive(int, unsigned int bit_index, unsigned int);
+unsigned int bit_exclusive(int, unsigned int bit_index, unsigned int);
 int is_only_def(int item)
 {
   int definition_use;

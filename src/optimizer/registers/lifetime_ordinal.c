@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_too_many_lifetimes[];
 extern int ccm1q_ref_lifetime_ordinal_count_storage;
-extern int append_index_entry(unsigned int *, int);
+int append_index_entry(unsigned int *, int);
 extern unsigned int ccm1q_ref_lifetime_handle_chunks[2];
 unsigned int lifetime_ordinal(SdsSourceBinding *binding)
 {

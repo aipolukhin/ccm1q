@@ -7,10 +7,10 @@ struct TargetDoubleWords { uint32_t high; uint32_t low; };
 #define BINARY64_BITS(value) __builtin_bit_cast(uint64_t, (double)(value))
 #define CCM1Q_TARGET_DOUBLE(value) { (uint32_t)(BINARY64_BITS(value) >> 32), (uint32_t)BINARY64_BITS(value) }
 
-extern int startup_scope_filter(CrtSehFrame *) __asm__("ccm_link_startup_exception_filter");
-extern void startup_scope_handler(CrtSehFrame *) __asm__("ccm_link_startup_exception_handler");
-extern int probe_scope_filter(CrtSehFrame *) __asm__("ccm_link_probe_access_filter");
-extern void probe_scope_handler(CrtSehFrame *) __asm__("ccm_link_probe_access_handler");
+int startup_scope_filter(CrtSehFrame *) __asm__("ccm_link_startup_exception_filter");
+void startup_scope_handler(CrtSehFrame *) __asm__("ccm_link_startup_exception_handler");
+int probe_scope_filter(CrtSehFrame *) __asm__("ccm_link_probe_access_filter");
+void probe_scope_handler(CrtSehFrame *) __asm__("ccm_link_probe_access_handler");
 
 static const char text_bad_options_file[24] CCM1Q_DATA_START(text_bad_options_file) = "bad options file";
 static const char text_invalid_s_directive[24] CCM1Q_DATA_AT(text_invalid_s_directive) = "invalid #%s directive";

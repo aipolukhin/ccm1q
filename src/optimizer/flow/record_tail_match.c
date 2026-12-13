@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern unsigned int tail_match_group(unsigned int);
-extern unsigned int *allocate_tail_match(unsigned int *);
-extern unsigned int insert_tail_match(int, void *);
+
+unsigned int tail_match_group(unsigned int);
+unsigned int *allocate_tail_match(unsigned int *);
+unsigned int insert_tail_match(int, void *);
 int record_tail_match(unsigned int *extent)
 {
   int group;

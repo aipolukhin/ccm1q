@@ -2,15 +2,16 @@
 #include "compiler_abi.h"
 #include "driver_regions.h"
 #include "ir_action_codes.h"
-extern int lib_fprintf(FILE *, const char *, ...);
-extern int print_hex_word(FILE *, int);
-extern const char *print_dump_flag(FILE *, int, const char *, const char *);
+
+int lib_fprintf(FILE *, const char *, ...);
+int print_hex_word(FILE *, int);
+const char *print_dump_flag(FILE *, int, const char *, const char *);
 struct SdsDumpSourceRecord;
-extern int print_action_source_record(FILE *, const struct SdsDumpSourceRecord *);
-extern int print_record_allocation(FILE *, const char *, void *);
-extern int dump_expression_node(int);
-extern char *format_dump_symbol_class(char *, char);
-extern char ccm_template_error(const char *);
+int print_action_source_record(FILE *, const struct SdsDumpSourceRecord *);
+int print_record_allocation(FILE *, const char *, void *);
+int dump_expression_node(int);
+char *format_dump_symbol_class(char *, char);
+char ccm_template_error(const char *);
 int dump_block_action(FILE *, const SdsAction *, const SdsBasicBlock *);
 
 int dump_block_action(FILE *stream, const SdsAction *action,

@@ -1,26 +1,27 @@
 /* Qualify the delete operand and select plain operator delete, a deleting destructor or array destruction. */
 #include "compiler_abi.h"
+
 extern int cxx_suppress_lifetime_inlining;
 extern char str_operand_for_delete_must_be_poi[];
 extern char str_array_must_be_deleted_using_s[];
 extern char str_pointer_to_const_cannot_be_delet[];
 extern char str_cxxdelx[];
-extern int header_is_pointer(SdsTypeHeader *type_header);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int base_type_is_array(SdsTypeHeader *type_header);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern char ccm_raw_template_message(char *message);
-extern char ccm_template_error(char *message) __attribute__((noreturn));
-extern SdsExpression *make_int_constant(unsigned int value);
-extern int cxx_type_needs_destruction(SdsTypeHeader *type_header);
-extern int is_struct_or_union_type(const SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor);
-extern SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags);
-extern SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address);
+int header_is_pointer(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int base_type_is_array(SdsTypeHeader *type_header);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+char ccm_raw_template_message(char *message);
+char ccm_template_error(char *message) __attribute__((noreturn));
+SdsExpression *make_int_constant(unsigned int value);
+int cxx_type_needs_destruction(SdsTypeHeader *type_header);
+int is_struct_or_union_type(const SdsTypeHeader *type_header);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor);
+SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags);
+SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address);
 SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_scope, int array_delete)
 {
     if (!header_is_pointer(&operand->type_header)) {

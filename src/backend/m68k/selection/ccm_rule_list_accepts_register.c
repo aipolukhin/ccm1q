@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "instruction_rules.h"
-extern char *lib_strchr(const char *text, int character);
+
+char *lib_strchr(const char *text, int character);
 int ccm_rule_list_accepts_register(int register_id, SdsInstructionRule *const *rule_list, int type_class_mask, int type_selector)
 {
   const SdsInstructionRule *rule;

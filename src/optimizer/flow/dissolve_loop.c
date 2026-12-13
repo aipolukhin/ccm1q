@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int *take_and_add_member(int, int, char, unsigned int *);
-extern void decrement_tree_counts(unsigned int *);
+
+unsigned int *take_and_add_member(int, int, char, unsigned int *);
+void decrement_tree_counts(unsigned int *);
 extern int last_natural_loop;
 extern int ccm1q_ref_loop_roots;
 int dissolve_loop(int parent_record, int loop_record)

@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern char source_listing_open;
 extern int listing_line_offset;
-extern SdsAction *add_listing_line(unsigned int);
+SdsAction *add_listing_line(unsigned int);
 extern int listing_last_line;
 extern FILE *asm_output;
 SdsAction *listing_source_line(unsigned int source_line)

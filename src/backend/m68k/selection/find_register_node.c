@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+
 extern int found_register_node;
 extern int wanted_register_node_value;
-extern unsigned int ccm_walk_tree_preorder(int, int (*)(int));
-extern int find_register_node_callback(int);
+unsigned int ccm_walk_tree_preorder(int, int (*)(int));
+int find_register_node_callback(int);
 int find_register_node(int tree, int wanted_register)
 {
   found_register_node = 0;

@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_ptokpush[];
 extern int token_pushed_back;
 extern char pushed_back_token;

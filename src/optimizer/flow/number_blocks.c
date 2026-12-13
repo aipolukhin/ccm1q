@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern void mark_reachable(unsigned int *);
+
+void mark_reachable(unsigned int *);
 unsigned int *number_blocks(unsigned int *first_block)
 {
   unsigned int *result;

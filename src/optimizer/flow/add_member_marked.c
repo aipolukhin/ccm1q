@@ -1,7 +1,7 @@
 /* Mark the block and append it to the loop's member chunks. */
 #include "compiler_abi.h"
 
-extern unsigned int *add_member(int loop_address, int block_address, char member_flags);
+unsigned int *add_member(int loop_address, int block_address, char member_flags);
 int add_member_marked(int loop_address, int block_address, char member_flags)
 {
     SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;

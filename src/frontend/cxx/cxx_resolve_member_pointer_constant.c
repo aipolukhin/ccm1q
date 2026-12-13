@@ -1,22 +1,23 @@
 /* Resolve the named member and compute its fixed and virtual offsets. Choose the qualified method or virtual-call thunk for a function member. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
+
 extern char identifier_text;
 extern char str_mptrcon_1[];
 extern char str_mptrcon[];
 extern SdsSymbol *cxx_current_class;
-extern char *lib_strcpy(char *destination, const char *source);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern int cxx_find_member_in_class(SdsSymbol *owner, SdsSymbol **member, SdsTypeHeader **path, int *access, char lookup_mode);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern void ccm_template_error(char *message) __attribute__((noreturn));
-extern SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
-extern char cxx_report_ambiguous_lookup(int lookup_class, int path, int base_class);
-extern int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base, int *fixed_offset, int *virtual_offset);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method);
-extern void *cxx_push_class_scope(void *lookup, SdsSymbol *owner);
-extern SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member, SdsClassLookupState *scope);
+char *lib_strcpy(char *destination, const char *source);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+int cxx_find_member_in_class(SdsSymbol *owner, SdsSymbol **member, SdsTypeHeader **path, int *access, char lookup_mode);
+int header_is_function(SdsTypeHeader *type_header);
+void ccm_template_error(char *message) __attribute__((noreturn));
+SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
+char cxx_report_ambiguous_lookup(int lookup_class, int path, int base_class);
+int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base, int *fixed_offset, int *virtual_offset);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method);
+void *cxx_push_class_scope(void *lookup, SdsSymbol *owner);
+SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member, SdsClassLookupState *scope);
 SdsSymbol *cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSymbol *expected_owner, int *member_offset, int *virtual_offset)
 {
     SdsSymbol *member = (SdsSymbol *)expression->value_or_left;

@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
+
 extern SdsReuseEntry *reuse_entries;
 extern unsigned int register_masks[24];
 extern unsigned int ccm_busy_register_mask;
-extern int ccm_same_expression(int, int);
+int ccm_same_expression(int, int);
 extern int compare_saw_volatile;
-extern unsigned int tree_uses_register_mask(int, unsigned int);
+unsigned int tree_uses_register_mask(int, unsigned int);
 extern SdsTypeHeader *codegen_expression_root;
 int reuse_register_matches(int node, int wanted_register)
 {

@@ -1,6 +1,7 @@
 /* Allocate a new block and charge it to the shared allocation count. */
 #include "compiler_abi.h"
-extern void *allocate_counted(const char *pool_tag, const char *allocation_tag,
+
+void *allocate_counted(const char *pool_tag, const char *allocation_tag,
                                        void *old_block, unsigned int old_size, size_t new_size);
 void *allocate_counted_new(const char *pool_tag, const char *allocation_tag,
                                   size_t byte_count);

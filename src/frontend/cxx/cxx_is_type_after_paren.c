@@ -2,10 +2,11 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
-extern char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *);
-extern int next_token(void);
-extern int cxx_read_type_start(int *);
-extern void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *);
+
+char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *);
+int next_token(void);
+int cxx_read_type_start(int *);
+void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *);
 int cxx_is_type_after_paren(void)
 {
   SdsDeclaratorLookahead saved;
@@ -28,7 +29,7 @@ int cxx_is_type_after_paren(void)
             token = next_token();
             if ( token == TOKEN_END_OF_FILE )
               break;
-             
+
             if ( token == TOKEN_RIGHT_PAREN && !--depth )
               break;
             if ( token == TOKEN_LEFT_PAREN )

@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern void reset_expression_rewrite_state(int);
-extern int lib_printf(const char *const Format, ...);
+
+void reset_expression_rewrite_state(int);
+int lib_printf(const char *const Format, ...);
 extern char str_bbl_aexp_bn[];
-extern int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_en_3[];
 extern char bbl_aexp_trace_end[];
-extern int dump_expression_node(int);
+int dump_expression_node(int);
 extern int current_block;
-extern SdsAction *bb_aen_blk(int, SdsExpression *, int);
-extern int ccm_template_error(char *Source);
+SdsAction *bb_aen_blk(int, SdsExpression *, int);
+int ccm_template_error(char *Source);
 extern char str_bbl_aexp[];
 int bbl_aexp(int target_block, SdsExpression *statement_tree)
 {

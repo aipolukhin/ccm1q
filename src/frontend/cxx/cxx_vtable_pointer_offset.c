@@ -1,9 +1,10 @@
 /* Resolves the offset of the virtual table pointer through the primary base chain. */
 #include "compiler_abi.h"
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
-extern char ccm_template_error(char *);
+
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
+char ccm_template_error(char *);
 extern char str_vtpoff[];
 int cxx_vtable_pointer_offset(SdsSymbol *record)
 {

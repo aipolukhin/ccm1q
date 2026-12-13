@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
-extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
+
+int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_vfree_not_a_virtual_in_sp[];
 extern char diagnostic_message;
 extern char str_empty_36[];
-extern char *lib_strchr(const char *Str, int Val);
+char *lib_strchr(const char *Str, int Val);
 extern char pool_release_context;
 extern char vfree_trace_end[];
-extern char report_virtual_memory_failure(void);
+char report_virtual_memory_failure(void);
 int vfree(char *space, unsigned int address)
 {
   char *tag_end;

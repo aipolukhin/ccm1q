@@ -1,6 +1,6 @@
 #include "scanner_keywords.h"
 
-extern int lib_strcmp(const char *first, const char *second);
+int lib_strcmp(const char *first, const char *second);
 
 short find_hashed_name(const char *spelling)
 {

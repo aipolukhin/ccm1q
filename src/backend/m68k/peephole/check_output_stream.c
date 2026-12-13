@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int report_stream_failure(void);
+
+int report_stream_failure(void);
 int check_output_stream(int stream)
 {
   int result;

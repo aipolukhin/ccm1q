@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+
 extern char member_storage_class;
-extern int parse_declared_type(unsigned int *, int, int);
+int parse_declared_type(unsigned int *, int, int);
 int parse_parameter_type(unsigned int *specifier_type, int declared_type, int declarator_flags)
 {
   int result;

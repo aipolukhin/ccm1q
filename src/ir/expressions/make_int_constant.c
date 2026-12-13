@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsExpression **node_allocate(SdsExpression **output);
+
+SdsExpression **node_allocate(SdsExpression **output);
 int make_int_constant(int value)
 {
   SdsExpression *allocated;

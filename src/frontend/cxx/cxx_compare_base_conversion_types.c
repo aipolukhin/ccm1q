@@ -1,12 +1,13 @@
 /* Compares the relative class base distances for two argument conversion types. */
 #include "compiler_abi.h"
-extern int derivation_has_kind16(SdsTypeHeader *type_header);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int header_is_pointer(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern int cxx_base_class_distance(SdsSymbol *, const SdsSymbol *);
-extern int class_object_or_reference(SdsTypeHeader *type_header, int);
+
+int derivation_has_kind16(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int copy_words8(unsigned int *, unsigned int *);
+int header_is_pointer(SdsTypeHeader *type_header);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+int cxx_base_class_distance(SdsSymbol *, const SdsSymbol *);
+int class_object_or_reference(SdsTypeHeader *type_header, int);
 int cxx_compare_base_conversion_types(SdsTypeHeader *type_header, SdsTypeHeader *source, SdsTypeHeader *best_conversion_type, int rank_from_source);
 
 int cxx_compare_base_conversion_types(

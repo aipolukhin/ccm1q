@@ -1,6 +1,7 @@
 /* Choose the result rule for the type class and report whether it requires a
  * nonregister path. */
 #include "compiler_abi.h"
+
 extern char alternate_result_register_rule;
 extern char float_rules_flag;
 extern char register_rule_d0_override;

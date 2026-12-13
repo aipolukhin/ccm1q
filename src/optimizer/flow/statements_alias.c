@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int chkalias(int, int);
+
+int chkalias(int, int);
 int statements_alias(int first_item, int second_item)
 {
   int second_alias_class;

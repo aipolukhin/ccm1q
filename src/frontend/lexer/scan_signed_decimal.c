@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern unsigned int ccm_scan_token(unsigned char *, int);
-extern unsigned int token_decimal_value(unsigned char *, int);
+
+unsigned int ccm_scan_token(unsigned char *, int);
+unsigned int token_decimal_value(unsigned char *, int);
 short scan_signed_decimal(unsigned int *value_word)
 {
   short result;

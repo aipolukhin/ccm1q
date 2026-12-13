@@ -1,8 +1,9 @@
 /* Scans pointer, qualification and suffix tokens to distinguish a declarator from an expression. */
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern int next_token();
-extern int cxx_scan_declarator_brackets(void);
+
+int next_token();
+int cxx_scan_declarator_brackets(void);
 int cxx_scan_declarator_tokens(int open_parentheses)
 {
   int result;

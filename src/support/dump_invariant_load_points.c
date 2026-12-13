@@ -1,8 +1,9 @@
 /* Print each source object's invariant load point and name. */
 #include "compiler_abi.h"
-extern int lib_printf(const char *, ...);
-extern const char *format_source_object_name(const SdsSourceScopeOwner *, char *);
-extern const char *format_load_point_index(unsigned int, char *);
+
+int lib_printf(const char *, ...);
+const char *format_source_object_name(const SdsSourceScopeOwner *, char *);
+const char *format_load_point_index(unsigned int, char *);
 extern SdsSourceScopeOwner *scope_owner_list;
 int dump_invariant_load_points(void)
 {

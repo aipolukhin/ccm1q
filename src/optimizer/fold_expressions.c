@@ -1,21 +1,22 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern int bbc_hascode(int);
-extern unsigned int lv_repair_block(int *);
-extern unsigned int sole_definition_reference(unsigned int *);
-extern unsigned int item_tree(int);
-extern unsigned int fold_constants(unsigned int *, int, int, unsigned int *);
-extern unsigned int find_fold_use(unsigned int *, int, int *, int);
-extern unsigned int fold_exp(int *, unsigned int *, int);
-extern unsigned int fold_last(int *, unsigned int *, int);
-extern int copy_ian_asn(int, void *source_context);
-extern unsigned int refresh_moved_objects(int *, unsigned int *, int);
-extern unsigned int foldable_constant_definition(unsigned int *, int);
-extern unsigned int fold_intermediate(int *, unsigned int *, int, int, unsigned int *);
-extern unsigned int can_fold_complex(int *, unsigned int *, int, int *);
-extern unsigned int fold_complex(int *, unsigned int *, int, int, unsigned int *);
-extern unsigned int is_fold_inter(int *, unsigned int *, int, int *);
+
+int bbc_hascode(int);
+unsigned int lv_repair_block(int *);
+unsigned int sole_definition_reference(unsigned int *);
+unsigned int item_tree(int);
+unsigned int fold_constants(unsigned int *, int, int, unsigned int *);
+unsigned int find_fold_use(unsigned int *, int, int *, int);
+unsigned int fold_exp(int *, unsigned int *, int);
+unsigned int fold_last(int *, unsigned int *, int);
+int copy_ian_asn(int, void *source_context);
+unsigned int refresh_moved_objects(int *, unsigned int *, int);
+unsigned int foldable_constant_definition(unsigned int *, int);
+unsigned int fold_intermediate(int *, unsigned int *, int, int, unsigned int *);
+unsigned int can_fold_complex(int *, unsigned int *, int, int *);
+unsigned int fold_complex(int *, unsigned int *, int, int, unsigned int *);
+unsigned int is_fold_inter(int *, unsigned int *, int, int *);
 int fold_expressions(int *block_list, int fold_mode, unsigned int *changed_word, int allow_uses)
 {
   int definition_tree;

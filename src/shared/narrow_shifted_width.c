@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+
 extern char narrow_8_allowed;
-extern int fits_unsigned(int, int);
+int fits_unsigned(int, int);
 extern char allow_narrow_unsigned_shift_mode;
 int narrow_shifted_width(unsigned int number, int width, int shift_count)
 {

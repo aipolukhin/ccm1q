@@ -1,24 +1,25 @@
 #include "compiler_abi.h"
-extern unsigned int find_conversion_operator(int, int, int *, unsigned char *, int *);
-extern char *cxx_class_name_text(SdsSymbol *);
-extern char report_error_with_text(char *Format, int);
+
+unsigned int find_conversion_operator(int, int, int *, unsigned char *, int *);
+char *cxx_class_name_text(SdsSymbol *);
+char report_error_with_text(char *Format, int);
 extern char str_ambiguous_conversions_from_class[];
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-extern int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
-extern char cxx_report_ambiguous_lookup(int, int, int);
-extern int ccm_template_error(char *Source);
+int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
+char cxx_report_ambiguous_lookup(int, int, int);
+int ccm_template_error(char *Source);
 extern char str_docnvop[];
-extern SdsExpression *make_indirection(SdsExpression *);
-extern SdsExpression *make_address_of_function(int);
-extern SdsExpression *cxx_member_address(SdsExpression *);
-extern char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
+SdsExpression *make_indirection(SdsExpression *);
+SdsExpression *make_address_of_function(int);
+SdsExpression *cxx_member_address(SdsExpression *);
+char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
 extern int diagnostic_function_symbol;
-extern SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
-extern void cxx_after_call(SdsExpression **);
+SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
+void cxx_after_call(SdsExpression **);
 int convert_by_conversion_operator(int class_record, int rank_callback, SdsExpression **node_slot, unsigned char *reference_flag)
 {
   int class_name;

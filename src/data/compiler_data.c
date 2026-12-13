@@ -1420,20 +1420,20 @@ extern const unsigned short ref_coldfire_profile_20_selectors[] __asm__("ccm_lin
 extern const unsigned short ref_mmu_option_selectors[] __asm__("ccm_link_mmu_option_selectors");
 extern const unsigned short ref_fpu_option_selectors[] __asm__("ccm_link_fpu_option_selectors");
 extern const char ref_text_linearu[] __asm__("ccm_link_text_linearu");
-extern __typeof__(*(((SdsSwitchStrategy *)0)->cost.linearu)) callback_jump_table_cost_cost_linearu __asm__("jump_table_cost");
-extern __typeof__(*(((SdsSwitchStrategy *)0)->emit.linearu)) callback_switch_linear_emit_linearu __asm__("switch_linear");
+unsigned int jump_table_cost(int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen);
+void switch_linear(int case_table, unsigned int *switch_action, unsigned int *range);
 extern const char ref_text_direct[] __asm__("ccm_link_text_direct");
-extern __typeof__(*(((SdsSwitchStrategy *)0)->cost.direct)) callback_range_table_cost_cost_direct __asm__("range_table_cost");
-extern __typeof__(*(((SdsSwitchStrategy *)0)->emit.direct)) callback_switch_direct_emit_direct __asm__("switch_direct");
+int range_table_cost(unsigned int *table, int operand, unsigned int *second_sum, unsigned int *first_sum, int chosen);
+void switch_direct(int case_table, int switch_action, unsigned int *range);
 extern const char ref_text_linears[] __asm__("ccm_link_text_linears");
-extern __typeof__(*(((SdsSwitchStrategy *)0)->cost.linears)) callback_run_table_cost_cost_linears __asm__("run_table_cost");
-extern __typeof__(*(((SdsSwitchStrategy *)0)->emit.with_result)) callback_switch_linears_emit_with_result __asm__("switch_linears");
+unsigned int run_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen);
+int switch_linears(unsigned int case_table, unsigned int *switch_action, unsigned int *range);
 extern const char ref_text_binary[] __asm__("ccm_link_text_binary");
-extern __typeof__(*(((SdsSwitchStrategy *)0)->cost.binary)) callback_packed_table_cost_cost_binary __asm__("packed_table_cost");
-extern __typeof__(*(((SdsSwitchStrategy *)0)->emit.with_result)) callback_switch_binary_emit_with_result __asm__("switch_binary");
+unsigned int *packed_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen);
+int switch_binary(unsigned int switch_info, unsigned int *switch_action, unsigned int *range);
 extern const char ref_text_sdirect[] __asm__("ccm_link_text_sdirect");
-extern __typeof__(*(((SdsSwitchStrategy *)0)->cost.search_direct)) callback_offset_table_cost_cost_search_direct __asm__("offset_table_cost");
-extern __typeof__(*(((SdsSwitchStrategy *)0)->emit.search_direct)) callback_switch_sdirect_emit_search_direct __asm__("switch_sdirect");
+unsigned int offset_table_cost(unsigned int *table, int operand, unsigned int *second_sum, unsigned int *first_sum, int chosen);
+int switch_sdirect(unsigned int *case_table, unsigned int *switch_action, unsigned int *range);
 extern const char ref_text_d0[] __asm__("ccm_link_text_d0");
 extern const char ref_text_d1[] __asm__("ccm_link_text_d1");
 extern const char ref_text_d2[] __asm__("ccm_link_text_d2");
@@ -1585,34 +1585,34 @@ extern const char ref_text_no_locks_available[] __asm__("ccm_link_text_no_locks_
 extern const char ref_text_function_not_implemented[] __asm__("ccm_link_text_function_not_implemented");
 extern const char ref_text_directory_not_empty[] __asm__("ccm_link_text_directory_not_empty");
 extern const char ref_text_illegal_byte_sequence[] __asm__("ccm_link_text_illegal_byte_sequence");
-extern intptr_t initialize_stdio(void) __asm__("ccm_link_init_stdio_3");
-extern void initialize_clock(void) __asm__("ccm_link_init_clock");
-extern int finish_stdio(void) __asm__("ccm_link_end_stdio_3");
-extern intptr_t finish_console(void) __asm__("ccm_link_terminate_console_3");
+intptr_t initialize_stdio(void) __asm__("ccm_link_init_stdio_3");
+void initialize_clock(void) __asm__("ccm_link_init_clock");
+int finish_stdio(void) __asm__("ccm_link_end_stdio_3");
+intptr_t finish_console(void) __asm__("ccm_link_terminate_console_3");
 extern const char ref_pragma_spelling_srcpath[] __asm__("ccm_link_pragma_spelling_srcpath");
-extern short ref_pragma_srcpath(void) __asm__("pragma_srcpath");
+short ref_pragma_srcpath(void) __asm__("pragma_srcpath");
 extern const char ref_pragma_spelling_srcfile[] __asm__("ccm_link_pragma_spelling_srcfile");
-extern short ref_pragma_srcfile(void) __asm__("pragma_srcfile");
+short ref_pragma_srcfile(void) __asm__("pragma_srcfile");
 extern const char ref_pragma_spelling_srcdiff[] __asm__("ccm_link_pragma_spelling_srcdiff");
-extern short ref_pragma_srcdiff(void) __asm__("pragma_srcdiff");
+short ref_pragma_srcdiff(void) __asm__("pragma_srcdiff");
 extern const char ref_pragma_spelling_interrupt[] __asm__("ccm_link_pragma_spelling_interrupt");
-extern short ref_parse_pragma_interrupt(void) __asm__("parse_pragma_interrupt");
+short ref_parse_pragma_interrupt(void) __asm__("parse_pragma_interrupt");
 extern const char ref_pragma_spelling_maxalign[] __asm__("ccm_link_pragma_spelling_maxalign");
-extern short ref_pragma_maxalign(void) __asm__("pragma_maxalign");
+short ref_pragma_maxalign(void) __asm__("pragma_maxalign");
 extern const char ref_pragma_spelling_noreturn[] __asm__("ccm_link_pragma_spelling_noreturn");
-extern short ref_parse_pragma_noreturn(void) __asm__("parse_pragma_noreturn");
+short ref_parse_pragma_noreturn(void) __asm__("parse_pragma_noreturn");
 extern const char ref_pragma_spelling_region[] __asm__("ccm_link_pragma_spelling_region");
-extern short ref_pragma_region_name(void) __asm__("pragma_region_name");
+short ref_pragma_region_name(void) __asm__("pragma_region_name");
 extern const char ref_pragma_spelling_function[] __asm__("ccm_link_pragma_spelling_function");
-extern short ref_parse_pragma_function(void) __asm__("parse_pragma_function");
+short ref_parse_pragma_function(void) __asm__("parse_pragma_function");
 extern const char ref_pragma_spelling_stack_cleanup[] __asm__("ccm_link_pragma_spelling_stack_cleanup");
-extern short ref_parse_pragma_stack_cleanup(void) __asm__("parse_pragma_stack_cleanup");
+short ref_parse_pragma_stack_cleanup(void) __asm__("parse_pragma_stack_cleanup");
 extern const char ref_pragma_spelling_switch[] __asm__("ccm_link_pragma_spelling_switch");
-extern short ref_parse_pragma_switch(void) __asm__("parse_pragma_switch");
+short ref_parse_pragma_switch(void) __asm__("parse_pragma_switch");
 extern const char ref_pragma_spelling_asm_symbols[] __asm__("ccm_link_pragma_spelling_asm_symbols");
-extern short ref_parse_pragma_asm_symbols(void) __asm__("parse_pragma_asm_symbols");
+short ref_parse_pragma_asm_symbols(void) __asm__("parse_pragma_asm_symbols");
 extern const char ref_pragma_spelling_minalign[] __asm__("ccm_link_pragma_spelling_minalign");
-extern short ref_pragma_minalign(void) __asm__("pragma_minalign");
+short ref_pragma_minalign(void) __asm__("pragma_minalign");
 extern const char ref_keyword_auto[] __asm__("ccm_link_keyword_spelling_auto");
 extern const char ref_keyword_break[] __asm__("ccm_link_keyword_spelling_break");
 extern const char ref_keyword_case[] __asm__("ccm_link_keyword_spelling_case");
@@ -6740,24 +6740,24 @@ static char text_s_s_s_s_8[20] CCM1Q_DATA_AT(text_s_s_s_s_8) = "\t%s\t_%s-_%s%s\
 /* Strategies in the order used to score and emit a switch statement. */
 static SdsSwitchStrategy switch_strategies[5] CCM1Q_DATA_AT(switch_strategies) = {
     { .name = ref_text_linearu,
-      .cost = { .linearu = callback_jump_table_cost_cost_linearu },
-      .emit = { .linearu = callback_switch_linear_emit_linearu },
+      .cost = { .linearu = jump_table_cost },
+      .emit = { .linearu = switch_linear },
       .flags = SWITCH_SUPPORTS_FREQUENCY_ORDER },
     { .name = ref_text_direct,
-      .cost = { .direct = callback_range_table_cost_cost_direct },
-      .emit = { .direct = callback_switch_direct_emit_direct },
+      .cost = { .direct = range_table_cost },
+      .emit = { .direct = switch_direct },
       .flags = SWITCH_SUPPORTS_FREQUENCY_ORDER | SWITCH_USES_DIRECT_TABLE },
     { .name = ref_text_linears,
-      .cost = { .linears = callback_run_table_cost_cost_linears },
-      .emit = { .with_result = callback_switch_linears_emit_with_result },
+      .cost = { .linears = run_table_cost },
+      .emit = { .with_result = switch_linears },
       .flags = 0 },
     { .name = ref_text_binary,
-      .cost = { .binary = callback_packed_table_cost_cost_binary },
-      .emit = { .with_result = callback_switch_binary_emit_with_result },
+      .cost = { .binary = packed_table_cost },
+      .emit = { .with_result = switch_binary },
       .flags = 0 },
     { .name = ref_text_sdirect,
-      .cost = { .search_direct = callback_offset_table_cost_cost_search_direct },
-      .emit = { .search_direct = callback_switch_sdirect_emit_search_direct },
+      .cost = { .search_direct = offset_table_cost },
+      .emit = { .search_direct = switch_sdirect },
       .flags = SWITCH_USES_DIRECT_TABLE },
 };
 static char text_data_default[16] CCM1Q_DATA_AT(text_data_default) = "\t; default";

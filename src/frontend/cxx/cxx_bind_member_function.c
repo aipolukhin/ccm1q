@@ -1,10 +1,11 @@
 /* Prepend the owner derivation, materialize an inline source derivation when present, and copy the remaining table entries. */
 #include "compiler_abi.h"
-extern int derivation_entry_count(SdsTypeHeader *type_header);
-extern unsigned int *allocate_derivation_table(unsigned int *destination, int count);
-extern int set_derivation_at(int header, int entry, int kind, int payload);
-extern int set_derivation(int header, int entry, int kind, int payload);
-extern void *copy_derivations(void *destination, const void *source, int entry_count);
+
+int derivation_entry_count(SdsTypeHeader *type_header);
+unsigned int *allocate_derivation_table(unsigned int *destination, int count);
+int set_derivation_at(int header, int entry, int kind, int payload);
+int set_derivation(int header, int entry, int kind, int payload);
+void *copy_derivations(void *destination, const void *source, int entry_count);
 int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner)
 {
     const int entries_to_copy = derivation_entry_count(source_type);

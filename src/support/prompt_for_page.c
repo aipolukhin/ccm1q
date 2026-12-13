@@ -1,18 +1,19 @@
 /* Read a MORE directive. Negative counts set the new default
  * page length. A zero continue count uses the existing default. */
 #include "compiler_abi.h"
+
 extern FILE pager_stdin;
 extern FILE pager_stdout;
-extern int lib_fileno(FILE *);
-extern int lib_isatty(int);
-extern void push_console_input_state(char, int);
-extern void pop_console_input_state(void);
-extern int flush_stderr(void);
-extern int flush_stdout(void);
-extern int write_pager_string(const char *);
-extern int write_pager_byte(int);
-extern int read_console_command_key(void);
-extern int lib_atoi(const char *);
+int lib_fileno(FILE *);
+int lib_isatty(int);
+void push_console_input_state(char, int);
+void pop_console_input_state(void);
+int flush_stderr(void);
+int flush_stdout(void);
+int write_pager_string(const char *);
+int write_pager_byte(int);
+int read_console_command_key(void);
+int lib_atoi(const char *);
 extern const char pager_prompt[];
 extern const char pager_clear_prompt[];
 extern const char pager_help[];

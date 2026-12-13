@@ -1,9 +1,10 @@
 /* Copies the derivation table and toggles the pointer and reference kind bits in the leading derivation. */
 #include "compiler_abi.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern void *copy_type_derivations(SdsTypeHeader *type_header, int, int);
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
-extern int set_derivation(int, int, int, int);
+
+int copy_words8(unsigned int *, unsigned int *);
+void *copy_type_derivations(SdsTypeHeader *type_header, int, int);
+int ccm_derivation_kind(SdsTypeHeader *type_header);
+int set_derivation(int, int, int, int);
 int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_type)
 {
   int derivation_kind;

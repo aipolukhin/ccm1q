@@ -1,27 +1,28 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int bv_test(unsigned int *, unsigned int);
-extern int item_tree(int);
+
+int bv_test(unsigned int *, unsigned int);
+int item_tree(int);
 extern int stack_pointer_register;
-extern SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-extern int block_tests_symbol(int block, int tested_owner, int definition, int caller_comparison_word);
-extern int bv_test_with_word_index(unsigned int *vector, unsigned int bit, int *chunk_word_index);
-extern int actions_between_have_kind2(int, int);
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
+int block_tests_symbol(int block, int tested_owner, int definition, int caller_comparison_word);
+int bv_test_with_word_index(unsigned int *vector, unsigned int bit, int *chunk_word_index);
+int actions_between_have_kind2(int, int);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int membership_set_bits;
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern int lib_printf(const char *const Format, ...);
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+int lib_printf(const char *const Format, ...);
 extern char str_rejecting_fold_exp_due_to_no_lv_i[];
-extern int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_fold_use_newline[];
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void bv_and(unsigned int *, int *);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_and(unsigned int *, int *);
 extern char str_rejecting_fold_exp_due_to_variab[];
 extern char str_mismatch_at_var_index_v1_v[];
-extern int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-extern int chkalias(int, int);
-extern int free_bitmap(SdsBitmapChunk *bitmap);
+int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
+int chkalias(int, int);
+int free_bitmap(SdsBitmapChunk *bitmap);
 int find_fold_use(unsigned int *definition_item, int *definition_use, SdsSourceRewriteUse **use_out, int live_test)
 {
   char fold_kind_again;
@@ -79,7 +80,7 @@ int find_fold_use(unsigned int *definition_item, int *definition_use, SdsSourceR
           return 0;
         if ( fold_use->use_count == 1 )
         {
-           
+
 
           int caller_comparison_word = (int)fold_use;
           if ( fold_item[13] && !bv_test_with_word_index((unsigned int *)fold_item[13], membership, &caller_comparison_word) )

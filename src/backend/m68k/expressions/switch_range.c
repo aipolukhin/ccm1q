@@ -1,24 +1,25 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int enum_kind_code(SdsTypeHeader *type_header);
-extern SdsExpression *copy_expression_tree(unsigned int *);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern unsigned int t_gror(SdsTypeHeader *type_header, unsigned int);
-extern int integer_class_of_size(int object_size);
-extern SdsExpression *backend_copy_expression_node(const void *);
-extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
-extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+
+int enum_kind_code(SdsTypeHeader *type_header);
+SdsExpression *copy_expression_tree(unsigned int *);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
+int copy_words8(unsigned int *, unsigned int *);
+unsigned int t_gror(SdsTypeHeader *type_header, unsigned int);
+int integer_class_of_size(int object_size);
+SdsExpression *backend_copy_expression_node(const void *);
+SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 extern unsigned int int_type_header[2];
-extern void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
+void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char str_default[];
 extern unsigned int register_masks[24];
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern SdsInstructionRule *switch_rules(int selector_class);
-extern void codexp(SdsInstructionRule *, SdsTypeHeader *);
+int backend_type_class(SdsTypeHeader *type_header);
+SdsInstructionRule *switch_rules(int selector_class);
+void codexp(SdsInstructionRule *, SdsTypeHeader *);
 extern int registers_taken;
-extern void invalidate_dependency_mask(unsigned int invalidated_mask);
+void invalidate_dependency_mask(unsigned int invalidated_mask);
 int switch_range(int switch_action, unsigned int *range)
 {
   SdsExpression *tree_copy;

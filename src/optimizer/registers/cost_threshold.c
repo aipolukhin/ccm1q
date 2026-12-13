@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
+
+int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
 extern char cost_threshold_table;
 int cost_threshold(int signed_kind, int signed_marker)
 {

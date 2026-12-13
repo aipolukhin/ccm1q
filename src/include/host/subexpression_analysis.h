@@ -45,7 +45,6 @@ _Static_assert(sizeof(SdsSubexpression) == 36 &&
                __builtin_offsetof(SdsSubexpressionReference, reference) == 4,
                "SDS local subexpression record layouts");
 
- 
 
 static inline int ccm_subexpression_profitable(unsigned int count, unsigned int weight,
                                                int threshold, int low_cost, int high_cost)

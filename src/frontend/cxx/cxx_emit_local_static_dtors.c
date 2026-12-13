@@ -1,28 +1,29 @@
 /* Walk pending local static objects in original order and queue a destructor expression conditional on each initialization guard. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
+
 extern SdsNameListBlock *cxx_static_destructor_list;
 extern SdsNameListBlock *cxx_local_static_dtors;
 extern SdsTypeHeader void_type_header;
-extern SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
-extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
-extern int make_symbol_value(int symbol, int reference_type, int reference_offset);
-extern SdsExpression *make_address_of_function(int value);
-extern int base_type_is_array(SdsTypeHeader *type_header);
-extern int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
-extern SdsExpression *make_int_constant(unsigned int value);
-extern SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
-extern SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
-extern int check_const_assignments(int tree);
-extern int effects_of(int effects_expression);
-extern SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
+unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
+int make_symbol_value(int symbol, int reference_type, int reference_offset);
+SdsExpression *make_address_of_function(int value);
+int base_type_is_array(SdsTypeHeader *type_header);
+int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
+SdsExpression *make_int_constant(unsigned int value);
+SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
+SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
+int check_const_assignments(int tree);
+int effects_of(int effects_expression);
+SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 void cxx_emit_local_static_dtors(void)
 {
     SdsNameListBlock *block = reverse_symbol_list_blocks(cxx_local_static_dtors);

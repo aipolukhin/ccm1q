@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
+
+unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
 extern short int_type_width;
 int integer_promotion_code(SdsTypeHeader *type_header, int raw_base_code)

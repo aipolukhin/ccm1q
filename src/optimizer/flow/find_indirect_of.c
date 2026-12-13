@@ -2,8 +2,8 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
-extern int backend_type_class(SdsTypeHeader *type);
-extern int class_size_bytes(unsigned int type_class);
+int backend_type_class(SdsTypeHeader *type);
+int class_size_bytes(unsigned int type_class);
 int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner,
                              SdsExpression **result, int byte_width);
 

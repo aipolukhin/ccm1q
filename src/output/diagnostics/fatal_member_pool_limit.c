@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-extern char report_fatal_error(char *message);
+char report_fatal_error(char *message);
 void fatal_member_pool_limit(void)
 {
     report_fatal_error("too many members");

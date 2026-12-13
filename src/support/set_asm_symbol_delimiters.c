@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
+
 extern char default_asm_symbol_delimiters[];
 extern char asm_symbol_close;
 extern char asm_symbol_open;
 extern char asm_symbol_escape;
-extern size_t lib_strlen(const char *Str);
+size_t lib_strlen(const char *Str);
 int set_asm_symbol_delimiters(char *text)
 {
   int result;

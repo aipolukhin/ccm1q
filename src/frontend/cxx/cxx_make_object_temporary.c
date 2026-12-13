@@ -2,14 +2,15 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern int mkinter(const SdsTypeHeader *source_header);
-extern int cxx_type_needs_destruction(SdsTypeHeader *);
-extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+
+int mkinter(const SdsTypeHeader *source_header);
+int cxx_type_needs_destruction(SdsTypeHeader *);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
 extern SdsTypeHeader shift_count_type;
 extern int current_block_scope;
 extern int cxx_nested_expression_depth;
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
 extern SdsNameListBlock *cxx_expression_destructor_records;
 extern int cxx_temporaries_pending;
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type)

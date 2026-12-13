@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int put_stderr_char(int Character);
+
+int put_stderr_char(int Character);
 int put_stderr_string(char *text)
 {
   int result;

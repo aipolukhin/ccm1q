@@ -2,15 +2,15 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
-extern int header_is_bit_field(const SdsTypeHeader *type);
-extern int header_is_pointer(SdsTypeHeader *type);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int header_is_scalar(SdsTypeHeader *type);
-extern int ccm_header_is_floating(const SdsTypeHeader *type);
-extern int ccm_header_is_integer(SdsTypeHeader *type);
-extern int is_small_scale(int step);
-extern int backend_type_class(SdsTypeHeader *type);
-extern int class_size_bytes(unsigned int type_class);
+int header_is_bit_field(const SdsTypeHeader *type);
+int header_is_pointer(SdsTypeHeader *type);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int header_is_scalar(SdsTypeHeader *type);
+int ccm_header_is_floating(const SdsTypeHeader *type);
+int ccm_header_is_integer(SdsTypeHeader *type);
+int is_small_scale(int step);
+int backend_type_class(SdsTypeHeader *type);
+int class_size_bytes(unsigned int type_class);
 SdsSourceScopeOwner *indexed_address_scale(SdsExpression *expression, bool *nonnegative, int *step_out)
 {
   if (!expression || expression->opcode != EXPR_ADD_ASSIGN || header_is_bit_field(&expression->type_header))

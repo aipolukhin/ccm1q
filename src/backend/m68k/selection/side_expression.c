@@ -1,21 +1,22 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int lib_fputs(const char *Buffer, FILE *Stream);
+
+int lib_fputs(const char *Buffer, FILE *Stream);
 extern char str_0x00[];
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char expression_type_comment_prefix[];
-extern int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *Stream, int);
 extern char str_s[];
 extern char ccm1q_ref_text_side[];
 extern char expression_type_comment_separator[];
 extern char str_side_expression[];
-extern unsigned int hex_text_slot_b(int);
-extern int dump_type_line(int, int, FILE *Stream, int);
+unsigned int hex_text_slot_b(int);
+int dump_type_line(int, int, FILE *Stream, int);
 extern char conditional_type_dump_then[];
 extern char conditional_type_dump_else[];
-extern unsigned int hex_text_slot_c(unsigned int);
-extern int lib_flsbuf(int Ch, FILE *File);
-extern char *hex_byte_text(char *Buffer, int);
+unsigned int hex_text_slot_c(unsigned int);
+int lib_flsbuf(int Ch, FILE *File);
+char *hex_byte_text(char *Buffer, int);
 FILE *side_expression(int dumped_node, int indent, FILE *stream)
 {
   int opcode_text_slot;

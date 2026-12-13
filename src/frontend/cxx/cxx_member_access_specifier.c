@@ -1,10 +1,11 @@
 /* Consumes consecutive access specifiers, applies the public, protected or private flag, and diagnoses a missing colon. */
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern int peek_token();
-extern int next_token();
-extern int unget_token();
-extern char ccm_raw_template_message(char *Source);
+
+int peek_token();
+int next_token();
+int unget_token();
+char ccm_raw_template_message(char *Source);
 extern char str_missing_colon_after_access_spec[];
 int cxx_member_access_specifier(int *current_access)
 {

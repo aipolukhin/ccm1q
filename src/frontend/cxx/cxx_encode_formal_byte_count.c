@@ -1,6 +1,7 @@
 /* Encodes the formal parameter byte count with the descriptor tag bits. */
 #include "compiler_abi.h"
 #include "options_file.h"
+
 int cxx_encode_formal_byte_count(int byte_count)
 {
   if ( compiler_options.encode_formal_argument_sizes )

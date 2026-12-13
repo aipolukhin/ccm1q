@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern int next_token();
-extern int unget_token();
-extern int report_error_with_value(char *Format, int);
+
+int next_token();
+int unget_token();
+int report_error_with_value(char *Format, int);
 extern char str_missing[];
 int expect_token(int expected)
 {

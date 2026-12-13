@@ -1,7 +1,8 @@
 /* Looks up a synthesized constructor, destructor or copy thunk by kind in its class group. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
+
+int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 extern SdsNameListBlock *cxx_virtual_cast_thunk_groups;
 extern int cxx_virtual_cast_group_count;
 SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *class_record, int thunk_kind)

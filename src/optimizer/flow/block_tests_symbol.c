@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
- 
 
 
-
-extern unsigned int item_tree(int);
+unsigned int item_tree(int);
 int block_tests_symbol(int block, int tested_owner, int definition, int caller_comparison_word)
 {
   int assignment_source_owner;

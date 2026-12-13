@@ -3,33 +3,34 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern char ccm_template_error(char *message) __attribute__((noreturn));
+
+SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_vtp_set[];
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern size_t lib_strlen(const char *Str);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int header_is_function(SdsTypeHeader *type_header);
+size_t lib_strlen(const char *Str);
 extern char identifier_text[256];
-extern char cxx_append_identifier_component(char *name_component);
+char cxx_append_identifier_component(char *name_component);
 extern char str_vtbl[];
-extern SdsDerivationEntry *cxx_default_function_derivation_table();
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+SdsDerivationEntry *cxx_default_function_derivation_table();
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_deferred_definitions;
-extern SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
-extern int symbol_list_contains(const SdsSymbol *, SdsNameListBlock *const *);
-extern SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up_in_class_scope, const SdsTypeHeader *table_type);
-extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *make_address_of_function(int);
-extern int cxx_vtable_pointer_offset(SdsSymbol *record);
-extern SdsExpression *cxx_copy_stable_object_expression(unsigned int *);
-extern SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern SdsExpression *make_indirection(SdsExpression *);
-extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
+int symbol_list_contains(const SdsSymbol *, SdsNameListBlock *const *);
+SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up_in_class_scope, const SdsTypeHeader *table_type);
+SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+SdsExpression *make_address_of_function(int);
+int cxx_vtable_pointer_offset(SdsSymbol *record);
+SdsExpression *cxx_copy_stable_object_expression(unsigned int *);
+SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *make_indirection(SdsExpression *);
+SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int cxx_append_vtable_initializer(SdsSymbol *table_owner, SdsSymbol *class_record, SdsSymbol *base_subobject, SdsExpression *object_expression, SdsExpression **assignments);
 
 int cxx_append_vtable_initializer(

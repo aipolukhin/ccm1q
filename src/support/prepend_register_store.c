@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
-extern SdsExpression *backend_copy_expression_node(const void *source);
-extern int ccm_make_register_store(int destination, int register_id);
+SdsExpression *backend_copy_expression_node(const void *source);
+int ccm_make_register_store(int destination, int register_id);
 SdsExpression *prepend_register_store(SdsExpression *node, SdsExpression *destination, unsigned int register_id)
 {
   SdsExpression *original_expression = backend_copy_expression_node(node);

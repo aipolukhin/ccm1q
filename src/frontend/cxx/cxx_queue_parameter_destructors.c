@@ -2,30 +2,31 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
+
 extern SdsNameListBlock *cxx_parameter_destructors;
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern SdsExpression *make_variable_node(int);
-extern SdsExpression *make_address_of(SdsExpression *);
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
-extern char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-extern SdsExpression *make_int_constant(unsigned int);
-extern SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
-extern SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
-extern int check_const_assignments(int);
-extern SdsExpression *effects_of(int);
-extern SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+SdsExpression *make_variable_node(int);
+SdsExpression *make_address_of(SdsExpression *);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
+char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
+SdsExpression *make_int_constant(unsigned int);
+SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
+SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
+int check_const_assignments(int);
+SdsExpression *effects_of(int);
+SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader void_type_header;
-extern SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
-extern int cxx_type_needs_destruction(SdsTypeHeader *input_type);
+SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 extern int cxx_parameter_destructor_count;
 extern int local_frame_bytes;
 int cxx_queue_parameter_destructors(void)

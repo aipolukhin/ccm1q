@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int last_action_kind;
 extern int diagnostic_position;
 int insert_action_before_tail(unsigned int *block, int action, unsigned short block_flags)

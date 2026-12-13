@@ -1,6 +1,7 @@
 /* Render a lifetime binding index, leaving -1 blank. */
 #include "compiler_abi.h"
-extern int lib_sprintf(char *, const char *, ...);
+
+int lib_sprintf(char *, const char *, ...);
 char *format_lifetime_binding_index(int, char *);
 
 char *format_lifetime_binding_index(int index, char *buffer)

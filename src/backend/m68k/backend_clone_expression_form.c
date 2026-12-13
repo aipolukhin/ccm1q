@@ -2,20 +2,21 @@
  * subject to tracking mode. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-extern SdsExpression *backend_copy_expression_node(const void *);
-extern int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
+
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+SdsExpression *backend_copy_expression_node(const void *);
+int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 extern int clone_dependency_mask;
 extern unsigned int register_masks[24];
-extern SdsExpression *trkenr_value(int);
+SdsExpression *trkenr_value(int);
 extern int registers_taken;
-extern void ccm_walk_temporary_register_nodes(int, void (*)(int, int), int);
-extern void backend_materialize_expression(SdsExpression *node, int mode);
-extern int backend_type_class(SdsTypeHeader *type_header);
+void ccm_walk_temporary_register_nodes(int, void (*)(int, int), int);
+void backend_materialize_expression(SdsExpression *node, int mode);
+int backend_type_class(SdsTypeHeader *type_header);
 extern char clone_memory_class;
-extern unsigned int alias_class_merge(int, int);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+unsigned int alias_class_merge(int, int);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tracking_mode)
 {
   SdsExpression *scale_copy;

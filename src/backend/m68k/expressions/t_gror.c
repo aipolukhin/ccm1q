@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern int class_size_bytes(unsigned int type_class);
+
+int backend_type_class(SdsTypeHeader *type_header);
+int class_size_bytes(unsigned int type_class);
 extern char *register_names;
-extern int ccm_template_error(char *Source);
+int ccm_template_error(char *Source);
 extern char str_t_gror_1[];
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_ror_b[];
 extern char str_ro_w[];

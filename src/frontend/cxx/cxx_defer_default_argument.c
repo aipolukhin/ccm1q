@@ -2,14 +2,15 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "scanner_tokens.h"
+
 extern SdsTokenReplay *token_replay_list;
 extern SdsTokenReplay *token_recording_stream;
 extern SdsTokenReplay cxx_deferred_argument_stream;
-extern SdsTokenReplay *initialize_token_replay(SdsTokenReplay *stream);
-extern int next_token(void);
-extern int unget_token(void);
+SdsTokenReplay *initialize_token_replay(SdsTokenReplay *stream);
+int next_token(void);
+int unget_token(void);
 extern int default_argument_count;
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_default_argument_fragments;
 extern SdsNameListBlock *cxx_default_argument_scope_markers;
 extern int home_frames_off;

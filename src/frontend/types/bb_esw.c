@@ -1,20 +1,21 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned short *copy_expression_tree(unsigned int *);
-extern SdsAction *append_expression(int, int);
+
+unsigned short *copy_expression_tree(unsigned int *);
+SdsAction *append_expression(int, int);
 extern int current_block;
-extern int is_simple_address(int);
-extern unsigned int make_comma_expression(int, int, int);
-extern int ccm_template_error(char *Source);
+int is_simple_address(int);
+unsigned int make_comma_expression(int, int, int);
+int ccm_template_error(char *Source);
 extern char str_bb_esw_unexpected_side[];
-extern unsigned int bb_esw_conditional(int, SdsExpression *, int);
-extern unsigned int eval_en(SdsExpression *);
-extern int remove_sides(SdsTypeHeader *, unsigned int *, int, int);
-extern unsigned int hoist_comma_effects(int *, SdsExpression *, int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern unsigned int make_temporary(SdsTypeHeader *type_header);
-extern unsigned int make_assignment(int, unsigned short *, SdsExpression *node);
-extern int return_third(int, int, int);
+unsigned int bb_esw_conditional(int, SdsExpression *, int);
+unsigned int eval_en(SdsExpression *);
+int remove_sides(SdsTypeHeader *, unsigned int *, int, int);
+unsigned int hoist_comma_effects(int *, SdsExpression *, int);
+int copy_words8(unsigned int *, unsigned int *);
+unsigned int make_temporary(SdsTypeHeader *type_header);
+unsigned int make_assignment(int, unsigned short *, SdsExpression *node);
+int return_third(int, int, int);
 unsigned int *bb_esw(int switch_record, SdsExpression *selector)
 {
   unsigned int *exit_result;

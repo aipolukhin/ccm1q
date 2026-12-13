@@ -2,19 +2,20 @@
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern char ccm_template_error(char *message) __attribute__((noreturn));
+
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_mkvcthk[];
-extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
+int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char *const cxx_virtual_cast_thunk_name_table[5];
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern int ccm_new_internal_name_id();
-extern int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+int ccm_new_internal_name_id();
+int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 extern SdsNameListBlock *cxx_virtual_cast_thunk_groups;
 extern int cxx_virtual_cast_group_count;
-extern int *allocate_derivation_table(int *, short);
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+int *allocate_derivation_table(int *, short);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_static_objects;
 extern SdsNameListBlock *cxx_static_initializers;
 extern char str_mkvcthk_2[];

@@ -1,12 +1,13 @@
 /* Finds the class context for a member function declarator, taking it from the last derivation or the current class lookup scope. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
+
 extern int name_lookup_cache[];
 extern char identifier_text;
-extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
-extern int lib_strcmp(const char *Str1, const char *Str2);
-extern int nominal_record_unflagged(void);
+SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
+int lib_strcmp(const char *Str1, const char *Str2);
+int nominal_record_unflagged(void);
 extern int cxx_explicit_scope;
 extern char member_storage_class;
 extern int cxx_scope_qualifier;

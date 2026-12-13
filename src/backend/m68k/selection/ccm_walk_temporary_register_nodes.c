@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+
 extern unsigned int register_masks[24];
 extern int registers_taken;
 void ccm_walk_temporary_register_nodes(int expression, void (*visit_register)(int, int), int assignment_destination)

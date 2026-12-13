@@ -2,6 +2,7 @@
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
+
 extern SdsNameListBlock *cxx_virtual_call_symbols;
 extern SdsNameListBlock *cxx_virtual_call_classes;
 extern int cxx_virtual_call_thunk_count;
@@ -9,16 +10,16 @@ extern char identifier_text;
 extern char str_vfcall[];
 extern char virtual_call_class_separator[];
 extern char virtual_call_method_separator[];
-extern int get_compiler_list_entry(const SdsNameListBlock *head, int index, int count, int forward);
-extern char *backend_save_operand_text(char *text);
-extern char *lib_strcpy(char *destination, const char *source);
-extern char *lib_strcat(char *destination, const char *source);
-extern size_t lib_strlen(const char *text);
-extern unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *identifier, char symbol_class, int hash_it);
-extern int ccm_new_internal_name_id(void);
-extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
-extern int symbol_list_contains(const SdsSymbol *record, SdsNameListBlock *const *head);
-extern void ccm_restore_diagnostic_text(char *destination, char *source);
+int get_compiler_list_entry(const SdsNameListBlock *head, int index, int count, int forward);
+char *backend_save_operand_text(char *text);
+char *lib_strcpy(char *destination, const char *source);
+char *lib_strcat(char *destination, const char *source);
+size_t lib_strlen(const char *text);
+unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *identifier, char symbol_class, int hash_it);
+int ccm_new_internal_name_id(void);
+SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+int symbol_list_contains(const SdsSymbol *record, SdsNameListBlock *const *head);
+void ccm_restore_diagnostic_text(char *destination, char *source);
 SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method)
 {
     /* Byte 0x12 of a virtual method stores a one-based thunk index. */

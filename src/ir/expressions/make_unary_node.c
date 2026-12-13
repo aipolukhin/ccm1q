@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern SdsExpression **node_allocate(SdsExpression **output);
-extern int copy_words8(unsigned int *, unsigned int *);
+
+SdsExpression **node_allocate(SdsExpression **output);
+int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_unary_node(unsigned char opcode, unsigned int operand_word, unsigned int *result_type)
 {
   SdsExpression *output;

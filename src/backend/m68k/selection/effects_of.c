@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int only_effects(int, int *);
+
+unsigned int only_effects(int, int *);
 int effects_of(int effects_expression)
 {
   int pending;

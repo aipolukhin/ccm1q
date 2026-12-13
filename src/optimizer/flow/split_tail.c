@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
-extern int new_block();
-extern void replace_in_successor_preds(int *, int *);
-extern void add_predecessor(int, int);
-extern int bbc_hascode(int);
+
+int new_block();
+void replace_in_successor_preds(int *, int *);
+void add_predecessor(int, int);
+int bbc_hascode(int);
 int split_tail(int block, int merge_action)
 {
   unsigned int *before_merge;

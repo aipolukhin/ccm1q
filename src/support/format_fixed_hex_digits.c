@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 
 extern char hex_format_buffer[17];
-extern int hex_digit(char number);
+int hex_digit(char number);
 char *format_fixed_hex_digits(unsigned int value, unsigned int digit_count)
 {
     char *digit = hex_format_buffer + sizeof(hex_format_buffer) - 1;

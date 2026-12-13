@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int allocate_index_chunk(int *);
+
+unsigned int allocate_index_chunk(int *);
 int append_index_entry(unsigned int *list, int entry_value)
 {
   int result;

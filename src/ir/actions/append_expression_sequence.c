@@ -1,7 +1,8 @@
 /* Appends a non-null expression to a possibly empty sequence using a comma node. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int make_comma_expression(int, unsigned char *, unsigned char *);
+
+int make_comma_expression(int, unsigned char *, unsigned char *);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression)
 {
   if ( !expression )

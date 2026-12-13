@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+char *lib_strcpy(char *Destination, const char *Source);
 extern char *register_names;
 int format_register_list(char *list_at, int mask, int first_register, int last_register)
 {

@@ -2,11 +2,12 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand);
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+
+SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 extern char second_frame_used;
-extern int derivation_has_kind16(SdsTypeHeader *type_header);
+int derivation_has_kind16(SdsTypeHeader *type_header);
 void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot)
 {
   SdsExpression *indirection = *operand_slot;

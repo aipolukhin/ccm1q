@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "float_record.h"
-extern int ccm_decode_fp(int, int);
+
+int ccm_decode_fp(int, int);
 unsigned int double_to_integer(unsigned int *destination, const unsigned int *words)
 {
   unsigned int result;

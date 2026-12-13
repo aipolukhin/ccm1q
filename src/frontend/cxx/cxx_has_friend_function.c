@@ -1,16 +1,17 @@
 /* Saves the current token spelling, searches friend function declarations by qualified name, and restores the spelling. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern char *backend_save_operand_text(char *Source);
+
+char *backend_save_operand_text(char *Source);
 extern char identifier_text;
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char str_scope_prefix[];
-extern char cxx_append_identifier_component(char *Source);
+char cxx_append_identifier_component(char *Source);
 extern SdsSymbol *cxx_current_class;
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern int lib_strcmp(const char *Str1, const char *Str2);
-extern void ccm_restore_diagnostic_text(char *Destination, char *Source);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int header_is_function(SdsTypeHeader *type_header);
+int lib_strcmp(const char *Str1, const char *Str2);
+void ccm_restore_diagnostic_text(char *Destination, char *Source);
 int cxx_has_friend_function(SdsSymbol *record_scan, SdsSymbol *granting_class)
 {
   int found_friend;

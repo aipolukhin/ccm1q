@@ -1,30 +1,31 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int lib_fputs(const char *Buffer, FILE *Stream);
+
+int lib_fputs(const char *Buffer, FILE *Stream);
 extern char expression_open_parenthesis[];
-extern char *rule_kind_name(int);
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+char *rule_kind_name(int);
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char ccm1q_ref_text_s_0[];
 extern char expression_close_parenthesis[];
 extern char conditional_open_parenthesis[];
 extern char conditional_then_separator[];
 extern char conditional_else_separator[];
 extern char conditional_close_parenthesis[];
-extern unsigned int operator_name(unsigned int, unsigned int, unsigned int);
+unsigned int operator_name(unsigned int, unsigned int, unsigned int);
 extern char ccm1q_ref_text_s_1[];
 extern char str_enone[];
 extern char str_econd[];
 extern char *branch_condition_names;
-extern int lib_flsbuf(int Ch, FILE *File);
-extern char *constant_text(char *Buffer, SdsTypeHeader *type_header, int);
+int lib_flsbuf(int Ch, FILE *File);
+char *constant_text(char *Buffer, SdsTypeHeader *type_header, int);
 extern char ccm1q_ref_text_s_2[];
 extern char str_ereg_unchosen[];
-extern char *ccm_register_text(unsigned char);
+char *ccm_register_text(unsigned char);
 extern char ccm1q_ref_text_pc[];
-extern unsigned char *ccm_symbol_text(int);
+unsigned char *ccm_symbol_text(int);
 extern char ccm1q_ref_text_ld_0[];
 extern char ccm1q_ref_text_estk[];
-extern int hex_byte_text(char *Buffer, int);
+int hex_byte_text(char *Buffer, int);
 void print_expression_tree(FILE *Stream, int node)
 {
   char *rule_text;

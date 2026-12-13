@@ -2,7 +2,6 @@
 #include "compiler_abi.h"
 #include "subexpression_analysis.h"
 
-extern void subtract_tree_counts(SdsExpression *tree, int decrement);
 
 extern char backend_opcode_class_flags[98];
 

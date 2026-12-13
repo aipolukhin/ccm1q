@@ -1,10 +1,9 @@
 /* Parse at the requested precedence, then apply any pending indirection. */
 #include "ccm1q_types.h"
 
-extern ccm1q_expression_view *parse_operator(
+ccm1q_expression_view *parse_operator(
     int minimum_priority, int parse_flags, ccm1q_u8 *pending_indirection);
-extern ccm1q_expression_view *make_indirection(ccm1q_expression_view *node)
-;
+ccm1q_expression_view *make_indirection(ccm1q_expression_view *node);
 ccm1q_expression_view *parse_nested(int minimum_priority, int parse_flags)
 {
     /* parse_operator supplies the flag in the first byte of this slot. */

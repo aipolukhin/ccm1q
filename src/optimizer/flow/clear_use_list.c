@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern SdsSourceRewriteUse *free_rewrite_use(SdsSourceRewriteUse *use);
+
+SdsSourceRewriteUse *free_rewrite_use(SdsSourceRewriteUse *use);
 int clear_use_list(int context_address)
 {
   SdsSourceRewriteUse **use_head = (SdsSourceRewriteUse **)(context_address + 28);

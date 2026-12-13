@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char *btst_bit_test_rule_slot;
 extern char btst_bit_test_rule;
 void rule_mode_tables_a(int mode)

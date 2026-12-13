@@ -1,9 +1,10 @@
 /* Marks actual arguments that need temporaries when an inline body uses their formals. The single external caller discards EAX. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int poll_break(void);
+
+int poll_break(void);
 extern int poll_break_counter;
-extern int find_flagged_symbol(int, int, int);
+int find_flagged_symbol(int, int, int);
 void cxx_mark_inline_arguments(const SdsExpression *expression, SdsSymbol *const *formals, int *needs_temporary, int argument_count)
 {
   if ( (unsigned int)++poll_break_counter >= 10 )

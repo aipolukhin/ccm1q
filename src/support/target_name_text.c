@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
+
 extern const SdsTargetEntry target_table[];
 extern char target_family_filter;
 extern const unsigned short target_family_masks[TARGET_FAMILY_COUNT];
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char target_name_buffer;
-extern char *lib_strcat(char *Destination, const char *Source);
+char *lib_strcat(char *Destination, const char *Source);
 extern char target_name_path_separator[];
-extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
+int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_0x_unknown_target_magic[];
 char *target_name_text(unsigned short magic)
 {

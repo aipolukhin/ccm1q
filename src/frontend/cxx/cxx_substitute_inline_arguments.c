@@ -1,11 +1,12 @@
 /* Rebinds symbol leaves or substitutes a fresh argument tree for reads of an inline formal, preserving the original type and expression flags. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int poll_break(void);
+
+int poll_break(void);
 extern int poll_break_counter;
-extern int find_flagged_symbol(int, int, int);
-extern unsigned short *copy_expression_tree(unsigned int *);
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+int find_flagged_symbol(int, int, int);
+unsigned short *copy_expression_tree(unsigned int *);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
 SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSymbol *const *formals, SdsExpression *const *arguments, int argument_count, int *replaced)
 {
   if ( (unsigned int)++poll_break_counter >= 10 )

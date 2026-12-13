@@ -1,6 +1,7 @@
 /* Invalidate tracked scratch registers across a call. */
 #include "compiler_abi.h"
-extern void backend_invalidate_register_mask(unsigned int mask);
+
+void backend_invalidate_register_mask(unsigned int mask);
 extern unsigned int scratch_registers;
 int ccm_note_call_clobbers(void)
 {

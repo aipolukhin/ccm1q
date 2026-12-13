@@ -4,8 +4,8 @@
 #include "driver_source.h"
 
 extern char source_name_too_long[];
-extern size_t lib_strlen(const char *text);
-extern char *lib_strcpy(char *destination, const char *source);
+size_t lib_strlen(const char *text);
+char *lib_strcpy(char *destination, const char *source);
 
 char *set_presumed_source(char *name)
 {

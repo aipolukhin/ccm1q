@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int test_and_mark_binding(int binding)
 {
   int bit_before;

@@ -1,19 +1,20 @@
 #include "compiler_abi.h"
-extern int cost_threshold(int signed_kind, int signed_marker);
-extern int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
+
+int cost_threshold(int signed_kind, int signed_marker);
+int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
 extern SdsCostPair ccm1q_ref_coefficients;
 extern int registers_taken;
 extern int allocation_size;
-extern long long avail_asn(void *selection_bitmap, int reset_event_flags);
-extern int allocate_rule_register(char, int, char *Source);
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern void consume_parent_cost(SdsSourceBinding *binding, int consumed_first, int consumed_second);
-extern int record_allocation(int, char, int);
-extern int backend_clone_expression_form(int, int);
-extern int ccm_make_register_load(int, int);
-extern SdsAction *bb_acexp(unsigned int event_index, SdsExpression *expression, unsigned int sequence);
+long long avail_asn(void *selection_bitmap, int reset_event_flags);
+int allocate_rule_register(char, int, char *Source);
+int backend_type_class(SdsTypeHeader *type_header);
+void consume_parent_cost(SdsSourceBinding *binding, int consumed_first, int consumed_second);
+int record_allocation(int, char, int);
+int backend_clone_expression_form(int, int);
+int ccm_make_register_load(int, int);
+SdsAction *bb_acexp(unsigned int event_index, SdsExpression *expression, unsigned int sequence);
 extern unsigned int ccm1q_ref_sequence;
-extern int mark_register_lives(int, int);
+int mark_register_lives(int, int);
 int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char *already_placed)
 {
   int register_choice;

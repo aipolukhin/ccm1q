@@ -1,7 +1,8 @@
 /* Print each source object's definition records in list order. */
 #include "compiler_abi.h"
-extern int lib_fprintf(FILE *, const char *, ...);
-extern int lib_fflush(FILE *);
+
+int lib_fprintf(FILE *, const char *, ...);
+int lib_fflush(FILE *);
 extern FILE debug_output_file;
 extern SdsSourceScopeOwner *scope_owner_list;
 int dump_definition_records(void)

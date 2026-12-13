@@ -1,18 +1,19 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_rputs[];
 /* The forward and reverse passes share these two original 0x400-byte halves. */
 extern char rputs_workspace[0x800];
 extern char rputs_pending[0x400];
-extern char *lib_strcpy(char *Destination, const char *Source);
-extern char *lib_strchr(const char *Str, int Val);
-extern int ccm_copy_backward(char *destination, const char *source);
-extern char *ccm_find_char_backward(char *, char);
-extern int select_section(int);
-extern int lib_flsbuf(int Ch, FILE *File);
-extern int check_output_stream(int);
-extern int flush_stream(FILE *Stream);
+char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strchr(const char *Str, int Val);
+int ccm_copy_backward(char *destination, const char *source);
+char *ccm_find_char_backward(char *, char);
+int select_section(int);
+int lib_flsbuf(int Ch, FILE *File);
+int check_output_stream(int);
+int flush_stream(FILE *Stream);
 int rputs(const char *rputs_text, FILE *stream)
 {
   int result;

@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
 
-extern SdsAction **alloc_action(SdsAction **);
-extern unsigned int *allocate_action_bytes(unsigned int *result_slot, int byte_count);
-extern int insert_action_before_tail(unsigned int *block, int action, unsigned short flags);
-extern size_t lib_strlen(const char *);
-extern char *lib_strcpy(char *destination, const char *source);
+SdsAction **alloc_action(SdsAction **);
+unsigned int *allocate_action_bytes(unsigned int *result_slot, int byte_count);
+int insert_action_before_tail(unsigned int *block, int action, unsigned short flags);
+size_t lib_strlen(const char *);
+char *lib_strcpy(char *destination, const char *source);
 extern SdsBasicBlock *current_block;
 
 SdsAction *add_home_frame(int frame_offset, const char *home_name)

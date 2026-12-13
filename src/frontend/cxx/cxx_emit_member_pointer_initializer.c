@@ -1,12 +1,13 @@
 /* Decode a constant member pointer and emit its data for the current initializer space. */
 #include "compiler_abi.h"
+
 extern int initializer_space_kind;
 extern char str_mptrinit[];
-extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
-extern char ccm_template_error(char *message) __attribute__((noreturn));
-extern void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset);
+unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
+char ccm_template_error(char *message) __attribute__((noreturn));
+void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset);
 void *cxx_emit_member_pointer_initializer(SdsExpression *value, SdsTypeHeader *type_header)
 {
     SdsTypeHeader saved_type;

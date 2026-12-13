@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+
 extern int (*liveness_block_filter)(unsigned int);
-extern int lv_solve();
-extern unsigned int live_out_backward(SdsSourceFlowBlock *block);
-extern unsigned int ccm1q_ref_dump_live_variables_actions(SdsSourceFlowBlock *);
+int lv_solve();
+unsigned int live_out_backward(SdsSourceFlowBlock *block);
+unsigned int ccm1q_ref_dump_live_variables_actions(SdsSourceFlowBlock *);
 int lv_propagate(SdsSourceFlowBlock *first_block)
 {
   int result;

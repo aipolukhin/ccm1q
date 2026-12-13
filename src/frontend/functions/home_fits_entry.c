@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern long long get_ian_asn_entry(int);
+
+long long get_ian_asn_entry(int);
 extern unsigned int register_masks[24];
-extern int sizeof_units(SdsTypeHeader *type_header);
+int sizeof_units(SdsTypeHeader *type_header);
 int home_fits_entry(int symbol, int home, int record, unsigned int *kind_out, int *place_out)
 {
   long long entry;

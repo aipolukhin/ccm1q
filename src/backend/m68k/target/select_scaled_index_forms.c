@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char *ccm1q_ref_delegate_integers_and_pointers_operand_rules_table;
 extern char ccm1q_ref_scaled_index_forms_supplementary_forms;
 extern char *scaled_index_identity_rule_slot;

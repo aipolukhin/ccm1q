@@ -1,37 +1,38 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int report_warning_with_text(char *Format, int);
+
+int report_warning_with_text(char *Format, int);
 extern char ccm1q_ref_text_ran_out_of_loop_re[];
 extern int current_function_symbol;
 extern unsigned int block_set_bits;
 extern int block_ordinal_count;
 extern unsigned int definition_set_bits;
 extern unsigned int definition_count;
-extern unsigned int *clear_pair(unsigned int *);
+unsigned int *clear_pair(unsigned int *);
 extern int ccm1q_ref_list;
 extern int loop_definitions_worklist;
 extern int invariant_queue;
 extern int temporary_invariant_queue;
 extern int ccm1q_ref_membership;
-extern int mark_items_one(int);
-extern int requeue_def_class_one(int);
-extern int queue_by_def_class(int);
-extern int is_only_def(int);
-extern int relation_covers(SdsSourceFlowBlock *first);
-extern int item_tree(int);
-extern int expression_has_division_or_remainder(SdsExpression *);
-extern int live_at_exit(unsigned int *);
-extern int unlink_block_list(unsigned int *, int);
-extern int append_block_list(unsigned int *, int);
-extern int uses_covered(int);
-extern int is_simple_address(int);
-extern int add_preheader(int *, int *);
+int mark_items_one(int);
+int requeue_def_class_one(int);
+int queue_by_def_class(int);
+int is_only_def(int);
+int relation_covers(SdsSourceFlowBlock *first);
+int item_tree(int);
+int expression_has_division_or_remainder(SdsExpression *);
+int live_at_exit(unsigned int *);
+int unlink_block_list(unsigned int *, int);
+int append_block_list(unsigned int *, int);
+int uses_covered(int);
+int is_simple_address(int);
+int add_preheader(int *, int *);
 extern int invariant_analysis_first_block;
-extern int move_invariant(unsigned int *, unsigned int *);
-extern int move_invar_temp(unsigned int *, unsigned int *);
-extern int lv_solve_loop(int, int);
-extern int rd_solve_loop(int, int);
-extern unsigned int dump_blocks(int);
+int move_invariant(unsigned int *, unsigned int *);
+int move_invar_temp(unsigned int *, unsigned int *);
+int lv_solve_loop(int, int);
+int rd_solve_loop(int, int);
+unsigned int dump_blocks(int);
 int loop_invariants(int loop_record)
 {
   int result;

@@ -2,20 +2,21 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern char *diagnostic_context_text(int);
-extern char report_error_with_text(char *, int);
+
+char *diagnostic_context_text(int);
+char report_error_with_text(char *, int);
 extern char str_cannot_use_static_member_funct[];
 extern char str_cannot_take_address_of_destruc[];
 extern char str_cannot_use_nonstatic_member_fu[];
-extern int derivation_has_kind16(SdsTypeHeader *);
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern char ccm_template_error(char *);
+int derivation_has_kind16(SdsTypeHeader *);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+char ccm_template_error(char *);
 extern char str_cxxfptr[];
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *);
-extern void *cxx_push_class_scope(void *, SdsSymbol *);
-extern SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *, SdsClassLookupState *);
-extern void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-extern short queue_cxx_static_initializer(SdsSymbol *);
+unsigned int ccm_function_descriptor(SdsTypeHeader *);
+void *cxx_push_class_scope(void *, SdsSymbol *);
+SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *, SdsClassLookupState *);
+void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
+short queue_cxx_static_initializer(SdsSymbol *);
 void cxx_check_member_function_address(SdsExpression *function_expression, int argument_index, int address_mode)
 {
   SdsTypeHeader *function_type = &function_expression->type_header;

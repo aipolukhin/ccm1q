@@ -1,11 +1,12 @@
 /* Checks whether tables need emission and starts the primary table and a separate traversal of base subobjects. */
 #include "compiler_abi.h"
-extern int cxx_start_virtual_table(SdsSymbol *, SdsSymbol *, SdsSymbol *, int);
-extern char *cxx_class_name_text(SdsSymbol *class_record);
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+int cxx_start_virtual_table(SdsSymbol *, SdsSymbol *, SdsSymbol *, int);
+char *cxx_class_name_text(SdsSymbol *class_record);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-extern SdsSymbol *cxx_emit_base_virtual_tables(SdsSymbol *, SdsSymbol *, SdsSymbol **, int *, int);
-extern int cxx_needs_virtual_tables(SdsSymbol *, int *);
+SdsSymbol *cxx_emit_base_virtual_tables(SdsSymbol *, SdsSymbol *, SdsSymbol **, int *, int);
+int cxx_needs_virtual_tables(SdsSymbol *, int *);
 void cxx_finalize_virtual_tables(SdsSymbol *class_record, int emit_tables)
 {
   int needs_primary_table;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char *assign_rules;
 extern char byte_clear_alternate_assignment_rule;
 extern char ccm1q_ref_assign_supplementary_forms;

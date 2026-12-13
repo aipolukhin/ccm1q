@@ -1,8 +1,9 @@
 /* Locates the compiler-created virtual table pointer member in a class. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int lib_strcmp(const char *Str1, const char *Str2);
+
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vptr[];
 SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor)
 {

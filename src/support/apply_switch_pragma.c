@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
 #include "switch_strategy.h"
+
 extern char unit_mode;
-extern unsigned int compare_folded(unsigned char *, char *);
+unsigned int compare_folded(unsigned char *, char *);
 extern char str_next_scope[];
 extern char str_all_scope[];
-extern int compare_folded_n(unsigned char *, char *, int);
+int compare_folded_n(unsigned char *, char *, int);
 extern char str_force[];
 extern char str_nofreq[];
 extern char str_freq_setting[];

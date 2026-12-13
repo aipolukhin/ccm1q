@@ -1,28 +1,29 @@
 /* Build subtraction. A difference between pointers is expressed in elements. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned char *decay_operand(unsigned char *);
-extern SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern void normalize_constant(SdsExpression *node);
-extern SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
+
+unsigned char *decay_operand(unsigned char *);
+SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+void normalize_constant(SdsExpression *node);
+SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader *pointer_difference_type;
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int make_typed_constant(int, unsigned int *);
-extern int make_division_expression(SdsExpression *node, SdsExpression *, int);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int ccm_raw_template_message(char *Source);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+int make_typed_constant(int, unsigned int *);
+int make_division_expression(SdsExpression *node, SdsExpression *, int);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+int ccm_raw_template_message(char *Source);
 extern char str_cannot_subtract_pointers_to_diff[];
-extern int make_int_constant(int);
-extern unsigned int types_assignable(SdsExpression *, SdsTypeHeader *, unsigned int);
-extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern unsigned int make_negate(SdsExpression *node);
-extern SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
-extern int report_error_with_text(char *Format, int);
+int make_int_constant(int);
+unsigned int types_assignable(SdsExpression *, SdsTypeHeader *, unsigned int);
+int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+unsigned int make_negate(SdsExpression *node);
+SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
+int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_sub[];
-extern int header_is_pointer(SdsTypeHeader *type_header);
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+int header_is_pointer(SdsTypeHeader *type_header);
+int ccm_header_is_integer(SdsTypeHeader *type_header);
 SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *second)
 {
   int element_size;

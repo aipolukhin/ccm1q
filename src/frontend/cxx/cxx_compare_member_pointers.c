@@ -1,22 +1,23 @@
 /* Normalize compatible pointer operands and lower member-pointer comparisons before generic comparison construction. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+
 extern SdsTypeHeader void_type_header;
 extern char str_invalid_pointer_comparison[];
 extern char str_invalid_member_pointer_compariso[];
-extern int derivation_has_kind16(SdsTypeHeader *type_header);
-extern int ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int header_is_pointer(SdsTypeHeader *type_header);
-extern int type_base_code(SdsTypeHeader *type_header);
-extern int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
-extern int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern char ccm_raw_template_message(char *message);
-extern SdsExpression *make_int_constant(unsigned int value);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
-extern SdsExpression *cxx_build_member_pointer_comparison(int comparison, SdsExpression *left, SdsExpression *right);
+int derivation_has_kind16(SdsTypeHeader *type_header);
+int ccm_header_is_integer(SdsTypeHeader *type_header);
+int header_is_pointer(SdsTypeHeader *type_header);
+int type_base_code(SdsTypeHeader *type_header);
+int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
+int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+char ccm_raw_template_message(char *message);
+SdsExpression *make_int_constant(unsigned int value);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+SdsExpression *cxx_build_member_pointer_comparison(int comparison, SdsExpression *left, SdsExpression *right);
 int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExpression **left, SdsTypeHeader *right_type, SdsExpression **right);
 
 static void convert_comparison_operand(SdsExpression **operand, SdsTypeHeader *type, SdsTypeHeader *target_type);

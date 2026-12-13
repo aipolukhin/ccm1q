@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+
 extern char name_list_kept;
-extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
+int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern int name_list_head;
 int add_name_to_list(char *name)
 {

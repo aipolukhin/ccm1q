@@ -1,15 +1,16 @@
 #include "compiler_abi.h"
+
 extern int ccm1q_ref_source_position_stack_storage[];
 extern int ccm1q_ref_source_position_depth_storage;
 extern int ccm1q_ref_current_character_line_storage;
 extern int ccm1q_ref_current_source_line_storage;
-extern int lib_filbuf(FILE *File);
+int lib_filbuf(FILE *File);
 extern FILE *physical_source_stream;
 extern int source_at_line_start;
-extern int lib_ungetc(int Character, FILE *Stream);
-extern int ccm_pragma_warning(char *Source);
+int lib_ungetc(int Character, FILE *Stream);
+int ccm_pragma_warning(char *Source);
 extern char ccm1q_ref_text_missing_newline[];
-extern int src_push(int);
+int src_push(int);
 int source_getc()
 {
   int character;

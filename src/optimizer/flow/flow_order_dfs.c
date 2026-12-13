@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern struct SdsSourceFlowBlock *ccm1q_flow_append(struct SdsSourceFlowBlock *);
+
+struct SdsSourceFlowBlock *ccm1q_flow_append(struct SdsSourceFlowBlock *);
 void flow_order_dfs(struct SdsSourceFlowBlock *block)
 {
   int case_count;

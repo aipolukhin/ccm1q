@@ -2,10 +2,10 @@
 
 #include "driver_regions.h"
 
-extern char *lib_strchr(const char *text, int character);
-extern int lib_strcmp(const char *left, const char *right);
-extern int lib_strncmp(const char *left, const char *right, size_t count);
-extern char *duplicate_string(char *text);
+char *lib_strchr(const char *text, int character);
+int lib_strcmp(const char *left, const char *right);
+int lib_strncmp(const char *left, const char *right, size_t count);
+char *duplicate_string(char *text);
 extern char invalid_region_name[];
 
 char *set_region_name(int option, char *text)

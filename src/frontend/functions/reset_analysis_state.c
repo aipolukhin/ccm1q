@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int vfree(char *, unsigned int);
+
+int vfree(char *, unsigned int);
 extern void *ccm1q_ref_pool;
-extern unsigned int clear_word_pair(void *);
+unsigned int clear_word_pair(void *);
 extern unsigned int ccm1q_ref_block_handle_chunks[2];
 extern int block_ordinal_count;
 extern unsigned int block_set_bits;

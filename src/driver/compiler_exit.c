@@ -3,10 +3,10 @@
 
 enum { IGNORE_BREAK_SIGNALS = 1 };
 
-extern int finish_output(void);
-extern int close_listing_output(void);
-extern void release_source_stacks(int reserved);
-extern void print_space_sizes(void);
+int finish_output(void);
+int close_listing_output(void);
+void release_source_stacks(int reserved);
+void print_space_sizes(void);
 extern CompilerStream *primary_source_stream;
 extern CompilerStream *options_stream;
 _Noreturn void rt_exit(int status);

@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern int next_token();
-extern int unget_token();
+
+int next_token();
+int unget_token();
 int accept_left_brace()
 {
   if ( next_token() == TOKEN_LEFT_BRACE )

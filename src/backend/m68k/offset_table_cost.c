@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int choose_offset_shift(int, unsigned int *, unsigned int *, unsigned int **, bool, unsigned int, int);
-extern int fits_unsigned(int, int);
+
+unsigned int choose_offset_shift(int, unsigned int *, unsigned int *, unsigned int **, bool, unsigned int, int);
+int fits_unsigned(int, int);
 extern char shift_cost_rows;
 extern int function_alignment;
 unsigned int offset_table_cost(unsigned int *table, int operand, unsigned int *second_sum, unsigned int *first_sum, int chosen)

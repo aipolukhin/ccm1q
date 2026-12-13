@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int ccm_find_internal_symbol(char);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *, int, int);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
+
+int copy_words8(unsigned int *, unsigned int *);
+int ccm_find_internal_symbol(char);
+int header_is_function(SdsTypeHeader *type_header);
+int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *, int, int);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
 SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *requested_type)
 {
   SdsTypeHeader type_header;

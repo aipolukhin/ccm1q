@@ -1,7 +1,7 @@
 /* Store the length and packed bytes of an optional object name. */
 #include "compiler_abi.h"
 
-extern int encoded_word_count(const SdsObjectRecordHeader *header,
+int encoded_word_count(const SdsObjectRecordHeader *header,
                                         const unsigned int *words);
 int add_encoded_name_words(SdsObjectRecordHeader *header, unsigned int *words,
                                     const unsigned char *name, int length);

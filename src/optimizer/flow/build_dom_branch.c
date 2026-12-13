@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern unsigned int attach_dom_block(SdsSourceFlowBlock *first, SdsSourceFlowBlock *second);
-extern int ccm_template_error(char *Source);
+
+unsigned int attach_dom_block(SdsSourceFlowBlock *first, SdsSourceFlowBlock *second);
+int ccm_template_error(char *Source);
 extern char str_build_dom_branch[];
 int build_dom_branch(SdsSourceFlowBlock *block)
 {

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern unsigned int register_masks[24];
 extern int registers_taken;
 int ccm_is_temporary_register_node(int node)

@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern SdsSourceScopeOwner *ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
+
+SdsSourceScopeOwner *ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
 void set_owner_access(int access_owner, char access_kind, unsigned int *access_pair, SdsExpression *expression, int inner_pair)
 {
   int pair_high;

@@ -1,23 +1,24 @@
 /* Finds and checks the class operator new, or uses the global allocation function. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_operator_new_2[];
-extern char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
-extern char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
+char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
-extern void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
-extern SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
+void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
+SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
 extern SdsSymbol *diagnostic_function_symbol;
-extern SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
-extern int ccm_find_internal_symbol(char);
-extern int ccm_template_error(char *Source);
+SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
+int ccm_find_internal_symbol(char);
+int ccm_template_error(char *Source);
 extern char str_newcall[];
-extern int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
+int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record)
 {
   int member_in_class;

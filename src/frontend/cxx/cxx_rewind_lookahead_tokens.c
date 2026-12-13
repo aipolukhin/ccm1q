@@ -1,6 +1,7 @@
 /* Restarts replay at the saved cursor while retaining the recorder and speculative symbol state. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
+
 extern SdsTokenReplay *token_replay_list;
 extern char position_saved;
 extern SdsTokenReplay *token_recording_stream;

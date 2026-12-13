@@ -3,11 +3,10 @@
 #include "subexpression_analysis.h"
 #include "compiler_operators.h"
 
-extern void add_orefs(SdsSubexpression *candidate, SdsExpression *expression);
-extern SdsSubexpressionReference *push_oref_pair(SdsSubexpression *candidate, SdsSourceUseRecord *reference);
-extern SdsSubexpressionReference *copy_orefs(SdsSubexpression *candidate, const SdsSubexpressionOccurrence *occurrence);
+SdsSubexpressionReference *push_oref_pair(SdsSubexpression *candidate, SdsSourceUseRecord *reference);
+SdsSubexpressionReference *copy_orefs(SdsSubexpression *candidate, const SdsSubexpressionOccurrence *occurrence);
 
-extern char ccm_template_error(char *message);
+char ccm_template_error(char *message);
 extern char str_add_orefs[];
 
 void add_orefs(SdsSubexpression *candidate, SdsExpression *expression)

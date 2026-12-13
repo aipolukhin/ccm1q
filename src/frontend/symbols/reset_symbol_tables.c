@@ -1,20 +1,21 @@
 #include "compiler_abi.h"
+
 extern char object_mode;
 extern int saved_register_bytes;
 extern int object_mode_depth;
 extern int scope_stack_base;
-extern int reset_scope_stack(void);
+int reset_scope_stack(void);
 extern int internal_symbol_head;
 extern int internal_symbol_tail;
 extern int identifier_buckets[256];
-extern int vfree(char *, unsigned int);
+int vfree(char *, unsigned int);
 extern void *symbol_pool;
-extern unsigned int bufd_ptrs(void *, int);
+unsigned int bufd_ptrs(void *, int);
 extern void *node_pool;
-extern SdsExpression **node_allocate(SdsExpression **output);
+SdsExpression **node_allocate(SdsExpression **output);
 extern void *ccm1q_ref_type_part_pool;
-extern unsigned int *allocate_derivation_table(unsigned int *, int);
-extern int clear_derivation_cache();
+unsigned int *allocate_derivation_table(unsigned int *, int);
+int clear_derivation_cache();
 int reset_symbol_tables()
 {
   int i;

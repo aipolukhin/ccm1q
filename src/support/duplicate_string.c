@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern size_t lib_strlen(const char *Str);
-extern int malloc_or_fatal(size_t Size);
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+size_t lib_strlen(const char *Str);
+int malloc_or_fatal(size_t Size);
+char *lib_strcpy(char *Destination, const char *Source);
 char *duplicate_string(char *text)
 {
   size_t length;

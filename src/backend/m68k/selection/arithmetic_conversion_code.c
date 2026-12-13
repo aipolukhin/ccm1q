@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern int header_is_arithmetic(SdsTypeHeader *type_header);
-extern int type_base_code(unsigned char *);
-extern int integer_promotion_code(SdsTypeHeader *type_header, int first_base_kind);
+
+int header_is_arithmetic(SdsTypeHeader *type_header);
+int type_base_code(unsigned char *);
+int integer_promotion_code(SdsTypeHeader *type_header, int first_base_kind);
 extern short int_type_width;
 extern short long_type_width;
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type)

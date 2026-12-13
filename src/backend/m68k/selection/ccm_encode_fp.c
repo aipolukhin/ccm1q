@@ -4,10 +4,10 @@
 
 extern const int fp_rounding_direction;
 extern const int fp_rounding_precision;
-extern int normalize64(int high_part, int *low_part);
-extern unsigned int ccm1q_encode_pair(unsigned int *destination, const SdsFloatRecord *record);
-extern int sds_shift(unsigned int *high_part, int *low_part, int shift_count, int fill);
-extern int add64(unsigned int *high_part, unsigned int *low_part,
+int normalize64(int high_part, int *low_part);
+unsigned int ccm1q_encode_pair(unsigned int *destination, const SdsFloatRecord *record);
+int sds_shift(unsigned int *high_part, int *low_part, int shift_count, int fill);
+int add64(unsigned int *high_part, unsigned int *low_part,
                           unsigned int *addend_high, unsigned int *addend_low);
 int ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record)
 {

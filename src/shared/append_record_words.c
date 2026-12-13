@@ -1,7 +1,7 @@
 /* Append trailing object words after the encoded type and optional name. */
 #include "compiler_abi.h"
 
-extern int encoded_record_words(const SdsObjectRecordHeader *header,
+int encoded_record_words(const SdsObjectRecordHeader *header,
                                          const unsigned int *words);
 int append_record_words(SdsObjectRecordHeader *header, unsigned int *words,
                                 const unsigned int *extra_words, int extra_count);

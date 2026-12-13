@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern unsigned int expect_token(int);
-extern unsigned int parse_expression(int);
-extern int check_const_assignments(int);
+
+unsigned int expect_token(int);
+unsigned int parse_expression(int);
+int check_const_assignments(int);
 int parse_parenthesized_condition(int parse_flags)
 {
   int condition;

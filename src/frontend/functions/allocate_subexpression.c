@@ -2,9 +2,8 @@
 #include "compiler_abi.h"
 #include "subexpression_analysis.h"
 
-extern SdsSubexpression **allocate_subexpression(SdsSubexpression **slot);
 
-extern unsigned int bufd_ptrs(void *pool, int bytes);
+unsigned int bufd_ptrs(void *pool, int bytes);
 extern void *ccm1q_ref_tail_merge_pool;
 
 SdsSubexpression **allocate_subexpression(SdsSubexpression **slot)

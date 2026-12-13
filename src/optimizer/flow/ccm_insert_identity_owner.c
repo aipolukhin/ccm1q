@@ -1,6 +1,7 @@
 /* Link an owner at the front of the hash bucket for its expression identity. */
 #include "compiler_abi.h"
 #include "flow_lists.h"
+
 int ccm_insert_identity_owner(int owner_record, unsigned int identity_key)
 {
   SdsSourceScopeOwner *owner = (SdsSourceScopeOwner *)owner_record;

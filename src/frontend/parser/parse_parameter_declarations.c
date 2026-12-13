@@ -1,25 +1,26 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
-extern int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
-extern int ccm_raw_template_message(char *Source);
+
+int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
+int ccm_raw_template_message(char *Source);
 extern char str_type_definition_not_allowed_in_t[];
-extern int parse_declared_type(unsigned int *, int, int);
-extern int adjust_parameter_type(SdsTypeHeader *type_header);
+int parse_declared_type(unsigned int *, int, int);
+int adjust_parameter_type(SdsTypeHeader *type_header);
 extern char str_invalid_class_for_parameter[];
-extern int class_register_free(unsigned char *);
-extern int ccm_find_internal_symbol(char);
-extern int listing_note_label(char *Buffer, int);
+int class_register_free(unsigned char *);
+int ccm_find_internal_symbol(char);
+int listing_note_label(char *Buffer, int);
 extern char identifier_text;
 extern char listing_open;
-extern int report_error_with_text(char *Format, int);
+int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
-extern int copy_words8(unsigned int *, unsigned int *);
+int copy_words8(unsigned int *, unsigned int *);
 extern char str_parameter_omitted[];
-extern int next_token();
-extern int unget_token();
-extern int peek_token();
-extern int expect_token(int);
+int next_token();
+int unget_token();
+int peek_token();
+int expect_token(int);
 int parse_parameter_declarations()
 {
   int result;

@@ -2,9 +2,7 @@
 #include "compiler_abi.h"
 #include "subexpression_analysis.h"
 
-extern SdsSubexpressionReference **allocate_subexpression_reference(SdsSubexpressionReference **slot);
-extern SdsSubexpressionReference *push_oref_pair(SdsSubexpression *candidate, SdsSourceUseRecord *reference);
-
+SdsSubexpressionReference **allocate_subexpression_reference(SdsSubexpressionReference **slot);
 SdsSubexpressionReference *push_oref_pair(SdsSubexpression *candidate, SdsSourceUseRecord *reference)
 {
   SdsSubexpressionReference *pair;

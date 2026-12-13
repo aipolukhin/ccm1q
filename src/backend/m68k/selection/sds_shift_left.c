@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int sds_shift_left(int high_word, int *low_part, int shift_count, int fill)
 {
   int sign_bit;

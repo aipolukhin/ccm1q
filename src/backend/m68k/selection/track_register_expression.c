@@ -1,18 +1,19 @@
 #include "compiler_abi.h"
-extern int reads_volatile(int);
-extern int header_is_bit_field(unsigned char *);
-extern int sizeof_units(unsigned char *);
+
+int reads_volatile(int);
+int header_is_bit_field(unsigned char *);
+int sizeof_units(unsigned char *);
 extern SdsReuseEntry *reuse_entries;
-extern int trkreg(int, int, int, char, int);
+int trkreg(int, int, int, char, int);
 extern unsigned int register_masks[24];
 extern int registers_taken;
 extern unsigned int ccm_internal_stack_adjustment;
-extern int copy_words8(unsigned int *, unsigned int *);
-extern void *backend_copy_expression_node(const void *);
-extern unsigned int make_pointer_type(unsigned int *, unsigned int *);
-extern int backend_type_class(unsigned char *);
-extern int alias_class_merge(int, int);
-extern int types_compatible(unsigned char *, unsigned char *);
+int copy_words8(unsigned int *, unsigned int *);
+void *backend_copy_expression_node(const void *);
+unsigned int make_pointer_type(unsigned int *, unsigned int *);
+int backend_type_class(unsigned char *);
+int alias_class_merge(int, int);
+int types_compatible(unsigned char *, unsigned char *);
 unsigned int track_register_expression(int tracked_register, int tracked_expression)
 {
   unsigned int result;

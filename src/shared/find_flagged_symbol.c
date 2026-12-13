@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int find_flagged_symbol(int node, int symbol_out, int flags_mask)
 {
   int inner_symbol;

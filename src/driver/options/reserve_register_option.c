@@ -4,11 +4,11 @@
 #include "driver_options.h"
 #include "driver_registers.h"
 
-extern char *lib_strchr(const char *text, int character);
-extern size_t lib_strlen(const char *text);
-extern int compare_folded_n(unsigned char *left, char *right, int count);
-extern int init_base_register_node(int register_index);
-extern int init_const_base_register_node(int register_index);
+char *lib_strchr(const char *text, int character);
+size_t lib_strlen(const char *text);
+int compare_folded_n(unsigned char *left, char *right, int count);
+int init_base_register_node(int register_index);
+int init_const_base_register_node(int register_index);
 
 extern const char *target_register_names[];
 extern unsigned int target_register_masks[TARGET_REGISTER_COUNT];

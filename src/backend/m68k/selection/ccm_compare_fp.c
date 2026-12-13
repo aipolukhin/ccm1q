@@ -1,5 +1,6 @@
 /* Compare encoded floating values and return 2 for an unordered comparison. */
 #include "record16.h"
+
 int ccm_compare_fp(const U32 *,const U32 *);
 int ccm_compare_fp(const U32 *a,const U32 *b)
 {

@@ -4,39 +4,40 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
+
 extern SdsSymbol *diagnostic_function_symbol;
-extern int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
+int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern SdsNameListBlock *cxx_inline_fragments;
 extern int cxx_saved_inline_count;
 extern SdsNameListBlock *cxx_inline_scope_markers;
 extern SdsSymbol *current_function_symbol;
-extern int cxx_count_function_parameters(int *, const SdsTypeHeader *, unsigned int);
-extern char ccm_template_error(char *) __attribute__((noreturn));
+int cxx_count_function_parameters(int *, const SdsTypeHeader *, unsigned int);
+char ccm_template_error(char *) __attribute__((noreturn));
 extern char str_cxxinlf[];
 extern char str_cxxinlf_2[];
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *);
-extern SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
-extern int header_is_arithmetic(SdsTypeHeader *);
-extern int has_side_effects(int);
-extern void cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *, int);
-extern int make_temporary(SdsTypeHeader *);
-extern unsigned short *copy_expression_tree(unsigned int *);
-extern SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
-extern int make_comma_expression(int, unsigned char *, unsigned char *);
-extern int cxx_copy_saved_argument_parameters(SdsSymbol *);
-extern SdsExpression *cxx_copy_saved_argument_tree(unsigned int *, SdsSymbol *, SdsSymbol **);
-extern SdsExpression *cxx_substitute_inline_arguments(SdsExpression *, SdsSymbol *const *, SdsExpression *const *, int, int *);
-extern SdsExpression *make_int_constant(unsigned int);
+unsigned int ccm_function_descriptor(SdsTypeHeader *);
+SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
+SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
+int header_is_arithmetic(SdsTypeHeader *);
+int has_side_effects(int);
+void cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *, int);
+int make_temporary(SdsTypeHeader *);
+unsigned short *copy_expression_tree(unsigned int *);
+SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
+int make_comma_expression(int, unsigned char *, unsigned char *);
+int cxx_copy_saved_argument_parameters(SdsSymbol *);
+SdsExpression *cxx_copy_saved_argument_tree(unsigned int *, SdsSymbol *, SdsSymbol **);
+SdsExpression *cxx_substitute_inline_arguments(SdsExpression *, SdsSymbol *const *, SdsExpression *const *, int, int *);
+SdsExpression *make_int_constant(unsigned int);
 extern SdsTypeHeader void_type_header;
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern int derivation_has_kind8(SdsTypeHeader *);
-extern int header_is_void(unsigned char *);
-extern SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
-extern int cxx_argument_tree_count(const SdsExpression *);
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+int derivation_has_kind8(SdsTypeHeader *);
+int header_is_void(unsigned char *);
+SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
+int cxx_argument_tree_count(const SdsExpression *);
 extern int cxx_suppress_lifetime_inlining;
-extern short queue_cxx_static_initializer(SdsSymbol *);
-extern char report_warning_with_text(char *, int);
+short queue_cxx_static_initializer(SdsSymbol *);
+char report_warning_with_text(char *, int);
 extern char str_inline_used_before_definition[];
 int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree, SdsTypeHeader *result_type)
 {

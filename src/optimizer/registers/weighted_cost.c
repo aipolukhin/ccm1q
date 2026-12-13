@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+
 int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients)
 {
   int second;

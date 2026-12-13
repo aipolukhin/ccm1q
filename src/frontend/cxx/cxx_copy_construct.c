@@ -1,26 +1,27 @@
 /* Transfers an existing class temporary when possible, otherwise constructs or copies the object into the destination. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-extern SdsExpression *make_int_constant(unsigned int);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
-extern int cxx_is_class_temporary(const SdsExpression *);
-extern void cxx_unqueue_temporary_destructor(SdsSymbol *);
-extern SdsExpression *cxx_replace_symbol_in_expression(SdsExpression *, const SdsSymbol *, SdsExpression *, int *);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
-extern SdsSymbol *cxx_find_copy_constructor(SdsSymbol *);
-extern int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-extern SdsSymbol *cxx_find_const_copy_overload(SdsSymbol *, SdsSymbol *, int);
-extern SdsExpression *cxx_build_constructor_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int, int);
-extern char *cxx_class_name_text(SdsSymbol *);
-extern char report_error_with_text(char *, int);
+
+void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
+SdsExpression *make_int_constant(unsigned int);
+SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
+int cxx_is_class_temporary(const SdsExpression *);
+void cxx_unqueue_temporary_destructor(SdsSymbol *);
+SdsExpression *cxx_replace_symbol_in_expression(SdsExpression *, const SdsSymbol *, SdsExpression *, int *);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
+SdsSymbol *cxx_find_copy_constructor(SdsSymbol *);
+int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
+SdsSymbol *cxx_find_const_copy_overload(SdsSymbol *, SdsSymbol *, int);
+SdsExpression *cxx_build_constructor_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int, int);
+char *cxx_class_name_text(SdsSymbol *);
+char report_error_with_text(char *, int);
 extern char str_no_copy_constructors_for_ac[];
-extern int cxx_passes_class_copy(const SdsTypeHeader *);
-extern int cxx_copy_stable_object_expression(int);
-extern SdsExpression *make_indirection(SdsExpression *);
-extern SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
-extern int make_comma_expression(int, unsigned char *, unsigned char *);
-extern SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *, SdsExpression *, SdsExpression *, int, int);
+int cxx_passes_class_copy(const SdsTypeHeader *);
+int cxx_copy_stable_object_expression(int);
+SdsExpression *make_indirection(SdsExpression *);
+SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
+int make_comma_expression(int, unsigned char *, unsigned char *);
+SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *, SdsExpression *, SdsExpression *, int, int);
 SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpression *source_expression)
 {
   SdsTypeHeader *source_type = &source_expression->type_header;

@@ -1,27 +1,28 @@
 /* Bind a typedef to a named tag or install a descriptor for an anonymous tag. */
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int nominal_record_unflagged();
-extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
+
+int nominal_record_unflagged();
+SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
-extern int ccm_find_internal_symbol(char);
-extern int report_error_with_text(char *Format, int);
+int ccm_find_internal_symbol(char);
+int report_error_with_text(char *Format, int);
 extern char str_type_already_defined[];
 extern char identifier_text;
-extern unsigned int plain_tagged_type(SdsTypeHeader *);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
-extern int *new_scoped_symbol(int *, char *Source, char);
-extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
-extern int lib_strcmp(const char *Str1, const char *Str2);
+unsigned int plain_tagged_type(SdsTypeHeader *);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
+int *new_scoped_symbol(int *, char *Source, char);
+unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+int lib_strcmp(const char *Str1, const char *Str2);
 extern int active_tag_slot_address;
-extern char ccm_template_error(char *Source);
+char ccm_template_error(char *Source);
 extern char str_tag_not_found_for_typd[];
-extern char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char anonymous_typedef_tag_prefix[];
-extern char *lib_strcat(char *Destination, const char *Source);
-extern unsigned int replace_descriptor(int, int, int);
-extern unsigned int set_derivation_at(int, unsigned int, unsigned int, int);
+char *lib_strcat(char *Destination, const char *Source);
+unsigned int replace_descriptor(int, int, int);
+unsigned int set_derivation_at(int, unsigned int, unsigned int, int);
 extern int internal_symbol_tail;
 int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
 {

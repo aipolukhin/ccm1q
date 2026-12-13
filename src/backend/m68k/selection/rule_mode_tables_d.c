@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char *toggle_word_bits_0_to_7_rule_slot;
 extern char xor_assign_byte_rule;
 extern char toggle_word_bits_0_to_7_rule;

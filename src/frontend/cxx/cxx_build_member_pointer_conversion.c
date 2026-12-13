@@ -1,31 +1,32 @@
 /* Updates the stored fields of a member pointer and builds the null-preserving or virtual-base conversion sequence. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsTypeHeader cxx_member_function_pointer_virtual_base_type;
-extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
+SdsExpression *make_temporary(SdsTypeHeader *type_header);
 extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
-extern int header_is_function(SdsTypeHeader *type_header);
-extern SdsExpression *copy_expression_tree(unsigned int *);
-extern SdsExpression *make_address_of_function(int);
-extern SdsExpression *cxx_member_address(SdsExpression *expression);
-extern SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
-extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern SdsExpression *make_indirection(SdsExpression *);
-extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+int header_is_function(SdsTypeHeader *type_header);
+SdsExpression *copy_expression_tree(unsigned int *);
+SdsExpression *make_address_of_function(int);
+SdsExpression *cxx_member_address(SdsExpression *expression);
+SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
+ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *make_indirection(SdsExpression *);
+SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 extern SdsTypeHeader *sizeof_result_type;
-extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
-extern ccm1q_expression_view *make_addition_expression(ccm1q_expression_view *first, ccm1q_expression_view *second);
-extern void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
-extern SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
-extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *, SdsSymbol *, SdsSymbol *, SdsTypeHeader *);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *backend_copy_expression_node(const void *);
+SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+ccm1q_expression_view *make_addition_expression(ccm1q_expression_view *first, ccm1q_expression_view *second);
+void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
+SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
+SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *, SdsSymbol *, SdsSymbol *, SdsTypeHeader *);
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *backend_copy_expression_node(const void *);
 SdsExpression *cxx_build_member_pointer_conversion(SdsExpression *operand, SdsSymbol *source_class, SdsSymbol *target_class, unsigned int first_adjustment, unsigned int second_adjustment, int conversion_mode);
 
 SdsExpression *cxx_build_member_pointer_conversion(

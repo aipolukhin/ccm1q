@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int poll_break(void);
+
+int poll_break(void);
 extern int poll_break_counter;
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int header_is_pointer(int);
-extern unsigned int ispvol(unsigned int *);
-extern int ccm_qualifier_test(unsigned char *, int, int);
+int copy_words8(unsigned int *, unsigned int *);
+int header_is_pointer(int);
+unsigned int ispvol(unsigned int *);
+int ccm_qualifier_test(unsigned char *, int, int);
 int reads_volatile(int tree)
 {
   unsigned int pointed_type[2];

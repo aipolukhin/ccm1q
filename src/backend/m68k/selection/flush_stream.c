@@ -1,7 +1,8 @@
 /* C runtime: fflush and its error hook */
 #include "compiler_abi.h"
-extern int lib_fflush(FILE *Stream);
-extern int report_stream_failure(void);
+
+int lib_fflush(FILE *Stream);
+int report_stream_failure(void);
 int flush_stream(FILE *Stream)
 {
   int result;

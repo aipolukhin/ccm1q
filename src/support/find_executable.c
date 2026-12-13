@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
-extern char *lib_strcpy(char *Destination, const char *Source);
-extern char *lib_strcat(char *Destination, const char *Source);
+
+char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcat(char *Destination, const char *Source);
 extern char ccm1q_ref_text_exe_0[];
-extern char *lib_strchr(const char *Str, int Val);
-extern size_t lib_strlen(const char *Str);
-extern int find_on_path(int AccessMode, char *Source, int, char *Destination, int);
+char *lib_strchr(const char *Str, int Val);
+size_t lib_strlen(const char *Str);
+int find_on_path(int AccessMode, char *Source, int, char *Destination, int);
 int find_executable(char *name, int paths, char *found_path, int path_size)
 {
   char name_with_extension[1028];

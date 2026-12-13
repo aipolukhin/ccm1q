@@ -1,9 +1,10 @@
 /* Return an existing owner ordinal or append the owner to the ordinal table. Return -1
  * at the limit. */
 #include "compiler_abi.h"
+
 extern int owner_ordinal_count;
 extern int owner_ordinal_limit;
-extern int append_index_entry(unsigned int *, int);
+int append_index_entry(unsigned int *, int);
 extern unsigned int owner_ordinal_table[2];
 extern SdsSourceScopeOwner *scope_owner_list;
 int ccm_assign_owner_ordinal(SdsSourceScopeOwner *owner)

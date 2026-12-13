@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
-extern int isfcncd(SdsTypeHeader *type_header);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+
+int copy_words8(unsigned int *, unsigned int *);
+int ccm_derivation_kind(SdsTypeHeader *type_header);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
+int isfcncd(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern char return_convention_mismatch_warning;
 extern char differing_function_argument_size_warning;
-extern void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
+void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
 extern char complete_source_argument_context[4];
 extern char complete_target_argument_context[4];
 extern char incomplete_function_argument_size_warning;

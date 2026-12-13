@@ -1,18 +1,19 @@
 #include "compiler_abi.h"
 #include "source_listing.h"
-extern _Noreturn void rt_quick_exit(int status);
-extern int close_stream_slot(FILE **);
+
+_Noreturn void rt_quick_exit(int status);
+int close_stream_slot(FILE **);
 extern FILE *source_listing_stream;
 extern int listing_stack;
 extern int listing_saved_position;
 extern int listing_last_line;
-extern void lib_free(void *Block);
+void lib_free(void *Block);
 void pop_source_listing()
 {
   CcmListingFrame *frame;
 
   close_stream_slot(&source_listing_stream);
-   
+
 
   if ( !listing_stack )
     rt_quick_exit(5);

@@ -3,31 +3,32 @@
 #include "cxx_parse_state.h"
 #include "source_listing.h"
 #include "scanner_tokens.h"
-extern unsigned int ccm_scan_token(unsigned char *, int);
-extern unsigned int token_decimal_value(unsigned char *, int);
-extern unsigned int scan_signed_decimal(unsigned char *);
-extern unsigned int listing_source_line(int);
+
+unsigned int ccm_scan_token(unsigned char *, int);
+unsigned int token_decimal_value(unsigned char *, int);
+unsigned int scan_signed_decimal(unsigned char *);
+unsigned int listing_source_line(int);
 extern int diagnostic_position;
-extern SdsAction *add_listing_suspend();
+SdsAction *add_listing_suspend();
 extern char home_frames_wanted;
 extern char source_listing_open;
 extern char presumed_name_known;
-extern int malloc_or_fatal(size_t Size);
+int malloc_or_fatal(size_t Size);
 extern int include_stack;
 extern int unit_symbol;
 extern char labels_used;
 extern int presumed_name_depth;
-extern SdsAction *add_listing_resume();
-extern int close_unit_symbol(void);
-extern void lib_free(void *Block);
+SdsAction *add_listing_resume();
+int close_unit_symbol(void);
+void lib_free(void *Block);
 extern char source_file_name;
-extern int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
-extern int join_path(char *Str, char *Source);
+int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
+int join_path(char *Str, char *Source);
 extern char srcpath_directory;
-extern int is_absolute_path(char *Str);
-extern SdsAction *bb_aopen(char *Source);
-extern int begin_unit(char *Source, int);
-extern int ccm_raw_template_message(char *Source);
+int is_absolute_path(char *Str);
+SdsAction *bb_aopen(char *Source);
+int begin_unit(char *Source, int);
+int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_srcfile[];
 short pragma_srcfile()
 {
@@ -60,7 +61,7 @@ short pragma_srcfile()
             add_listing_suspend();
           }
           include_entry = (CcmIncludeEntry *)malloc_or_fatal(sizeof(*include_entry));
-           
+
           include_entry->previous = include_stack;
           include_entry->unit_symbol = unit_symbol;
           include_entry->labels_used = labels_used;
@@ -77,7 +78,7 @@ short pragma_srcfile()
           presumed_name_known = !depth_edge && presumed_name_depth != 1;
           if ( home_frames_wanted && source_listing_open && (compiler_options.force_listing_source_updates || !presumed_name_known) )
           {
-             
+
             listing_source_line(-1);
             add_listing_resume();
           }

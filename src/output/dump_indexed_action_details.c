@@ -1,7 +1,8 @@
 /* Print each type-code or object-use record of an indexed action. */
 #include "compiler_abi.h"
-extern int lib_printf(const char *, ...);
-extern int print_hex_word(FILE *, int);
+
+int lib_printf(const char *, ...);
+int print_hex_word(FILE *, int);
 extern FILE debug_output_file;
 void dump_indexed_action_details(const SdsSourceStatement *);
 

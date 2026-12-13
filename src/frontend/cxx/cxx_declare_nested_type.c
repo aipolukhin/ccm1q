@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
+
 extern SdsSymbol *cxx_current_class;
 extern void *cxx_pending_names;
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
-extern char *lib_strcpy(char *, const char *);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
+char *lib_strcpy(char *, const char *);
 extern char identifier_text;
-extern SdsSymbol *find_identifier_in_record_list(const void *);
-extern char report_error_with_text(char *, int);
+SdsSymbol *find_identifier_in_record_list(const void *);
+char report_error_with_text(char *, int);
 extern char str_redefined_after_use_in_clas[];
 void cxx_declare_nested_type(SdsTypeHeader *, int);
 

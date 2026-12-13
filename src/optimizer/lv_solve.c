@@ -1,18 +1,19 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
+
 extern SdsSourceFlowBlock *ccm1q_flow_tail;
-extern void bv_clear(SdsBitmapChunk *destination);
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+void bv_clear(SdsBitmapChunk *destination);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int membership_set_bits;
 extern int (*liveness_block_filter)(unsigned int);
-extern unsigned int ccm1q_ref_dump_live_variables_sweep(SdsSourceFlowBlock *, int);
+unsigned int ccm1q_ref_dump_live_variables_sweep(SdsSourceFlowBlock *, int);
 extern SdsSourceFlowBlock *ccm1q_flow_head;
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-extern int free_bitmap(SdsBitmapChunk *bitmap);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
+int free_bitmap(SdsBitmapChunk *bitmap);
 int lv_solve()
 {
   int target_count;

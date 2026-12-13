@@ -1,9 +1,10 @@
 /* Counts real and marked formal parameters, optionally skips the hidden this parameter and encodes variadic lists as -(count + 1). */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int lib_strcmp(const char *Str1, const char *Str2);
+
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_hidden_this_parameter[];
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags)
 {

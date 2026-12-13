@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+
 extern unsigned int register_masks[24];
 extern int ccm1q_index_chunks;
-extern int add_location_life(int, int, int, int);
+int add_location_life(int, int, int, int);
 int mark_register_lives(int variable, int register_index)
 {
   int result;

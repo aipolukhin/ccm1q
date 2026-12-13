@@ -2,25 +2,26 @@
 #include "compiler_abi.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_cast_mptr[];
-extern int ccm_find_internal_symbol(char);
-extern short push_numbered_scope();
-extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
+int ccm_find_internal_symbol(char);
+short push_numbered_scope();
+int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char member_pointer_destination_argument_name[4];
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
+int copy_words8(unsigned int *, unsigned int *);
+int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char member_pointer_source_argument_name[4];
 extern char member_pointer_adjustment_argument_name[4];
-extern int cxx_encode_formal_byte_count(int byte_count);
-extern int *allocate_derivation_table(int *, short);
-extern int set_derivation_at(int, int, int, int);
+int cxx_encode_formal_byte_count(int byte_count);
+int *allocate_derivation_table(int *, short);
+int set_derivation_at(int, int, int, int);
 extern SdsTypeHeader member_pointer_helper_function_type;
-extern int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
-extern char ccm_raw_template_message(char *Source);
+int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
+char ccm_raw_template_message(char *Source);
 extern char str_member_pointer_conversion_not_im[];
-extern SdsExpression *make_int_constant(unsigned int);
+SdsExpression *make_int_constant(unsigned int);
 SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *temporary, SdsSymbol *source_class, SdsSymbol *target_class, SdsTypeHeader *storage_type)
 {
 

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int block_count_expected(SdsBasicBlock *block)
 {
   if ( (block->flags & 0x20) != 0 )

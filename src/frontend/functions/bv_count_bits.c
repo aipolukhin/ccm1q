@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int bv_count_bits(unsigned int *chunk)
 {
   int bits_left;

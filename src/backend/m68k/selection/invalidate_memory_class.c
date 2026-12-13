@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_invmem_tc[];
 extern SdsReuseEntry *reuse_entries;
-extern int dump_expression_node(int);
+int dump_expression_node(int);
 extern char str_tcode_track_en_type_trktc[];
-extern int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
-extern int chkalias(int, int);
+int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
+int chkalias(int, int);
 int invalidate_memory_class(int write_type_class)
 {
   int result;

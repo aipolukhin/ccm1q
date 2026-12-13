@@ -3,50 +3,51 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_starting_opt_freq[];
-extern unsigned int dump_blocks(void *);
+unsigned int dump_blocks(void *);
 extern SdsSourceBinding *ccm1q_cost_head;
 extern int allocation_list_head;
 extern int allocation_list_tail;
-extern int make_lifetimes(SdsSourceFlowBlock *first_block);
-extern SdsSourceBinding *cost_order_raise(SdsSourceBinding *binding);
-extern int dump_binding_allocations(void);
-extern SdsSourceBinding *group_disjoint_bindings();
+int make_lifetimes(SdsSourceFlowBlock *first_block);
+SdsSourceBinding *cost_order_raise(SdsSourceBinding *binding);
+int dump_binding_allocations(void);
+SdsSourceBinding *group_disjoint_bindings();
 extern int current_block;
 extern char shift_registers;
-extern int allocfreq(unsigned int ignored_argument, signed char already_placed);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int allocfreq(unsigned int ignored_argument, signed char already_placed);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern SdsSourceScopeOwner *sym_to_objn(unsigned char *);
-extern int record_allocation(int, char, int);
-extern int alloc_reg_scope(int);
-extern int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+SdsSourceScopeOwner *sym_to_objn(unsigned char *);
+int record_allocation(int, char, int);
+int alloc_reg_scope(int);
+int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
 extern char has_inline_asm;
-extern int ccm_template_error(char *Source);
+int ccm_template_error(char *Source);
 extern char str_opt_freq_no_obj_ndx[];
-extern long long avail_asn(void *selection_bitmap, int reset_event_flags);
-extern int mark_frame_lives(int, int);
+long long avail_asn(void *selection_bitmap, int reset_event_flags);
+int mark_frame_lives(int, int);
 extern int current_function_symbol;
-extern int poll_break();
+int poll_break();
 extern int poll_break_counter;
 extern char str_opt_freq_bad_locvar[];
-extern int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
+int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
 extern int registers_taken;
 extern int allocation_size;
-extern int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
-extern int alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSourceBinding *binding);
+int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
+int alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSourceBinding *binding);
 extern char str_bad_objn_address[];
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern int free_bitmap(SdsBitmapChunk *bitmap);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+int free_bitmap(SdsBitmapChunk *bitmap);
 extern int owner_ordinal_count;
-extern int *repl_actions(int *);
-extern SdsEventHandleRecord *get_act_handle(unsigned int event_index);
-extern long long get_ian_asn(void *source_context);
+int *repl_actions(int *);
+SdsEventHandleRecord *get_act_handle(unsigned int event_index);
+long long get_ian_asn(void *source_context);
 extern char str_ending_opt_freq[];
 void opt_freq(void *phase_graph)
 {

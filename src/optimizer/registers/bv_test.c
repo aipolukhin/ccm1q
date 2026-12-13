@@ -1,10 +1,9 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_bv_test[];
 extern int ccm1q_ref_bit_masks_storage[32];
 int bv_test(unsigned int *vector, unsigned int bit);
-
- 
 
 
 int bv_test_with_word_index(unsigned int *vector, unsigned int bit, int *chunk_word_index)

@@ -1,10 +1,11 @@
 /* The definition table holds related source records.
  * A nonzero free marker at +0x14 excludes the record from lookup. */
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_get_def_handle[];
 extern unsigned int definition_count;
-extern SdsEventHandleRecord *get_handle(SdsEventHandleChunk **table, unsigned int event_index);
+SdsEventHandleRecord *get_handle(SdsEventHandleChunk **table, unsigned int event_index);
 extern SdsEventHandleChunk *definition_handle_table;
 SdsSourceRelatedRecord *get_def_handle(unsigned int event_index)
 {

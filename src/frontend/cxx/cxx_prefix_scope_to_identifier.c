@@ -1,9 +1,10 @@
 /* Prepends class scope names and separators to the current identifier text. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern char *lib_strcpy(char *, const char *);
+
+char *lib_strcpy(char *, const char *);
 extern char identifier_text;
-extern char cxx_append_identifier_component(char *);
+char cxx_append_identifier_component(char *);
 extern char str_qualified_friend_separator[];
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope)
 {

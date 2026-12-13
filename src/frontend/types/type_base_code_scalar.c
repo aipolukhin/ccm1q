@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int type_base_code(unsigned char *);
+
+int type_base_code(unsigned char *);
 int type_base_code_scalar(unsigned char *type_header)
 {
   int base_kind;

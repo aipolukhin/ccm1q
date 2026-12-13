@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
-extern int bb_ebcc(int);
-extern int bb_beg();
-extern SdsExpression *copy_expression_tree(unsigned int *);
-extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-extern SdsAction *add_statement_expression(int);
-extern int ccm1q_record_existing(int);
+
+int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *make_temporary(SdsTypeHeader *type_header);
+int bb_ebcc(int);
+int bb_beg();
+SdsExpression *copy_expression_tree(unsigned int *);
+SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+SdsAction *add_statement_expression(int);
+int ccm1q_record_existing(int);
 extern int current_block;
-extern void set_jump_target(int jump_block, int target_block);
-extern unsigned int *bb_esw(int, SdsExpression *);
+void set_jump_target(int jump_block, int target_block);
+unsigned int *bb_esw(int, SdsExpression *);
 unsigned int *bb_esw_conditional(int switch_record, unsigned int *conditional, int split_effects)
 {
   SdsExpression *temporary_copy_first;

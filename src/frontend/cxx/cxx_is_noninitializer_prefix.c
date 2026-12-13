@@ -1,5 +1,6 @@
 /* Tests a token against the original 14-entry table of tokens indicating a declaration during parenthesis lookahead. */
 #include "compiler_abi.h"
+
 extern char cxx_noninitializer_prefix_tokens[14];
 int cxx_is_noninitializer_prefix(int token)
 {

@@ -1,19 +1,20 @@
 #include "compiler_abi.h"
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 extern SdsSourceScopeOwner *scope_owner_list;
-extern int bv_test(unsigned int *, unsigned int);
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern SdsSourceRewriteUse *bind_use_life(unsigned int *context_handle, SdsSourceScopeOwner *owner_identity);
-extern int bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern SdsSourceBinding *merge_record_binding(SdsSourceScopeOwner *owner, unsigned int statement_index, const SdsBitmapChunk *incoming_owner_mask);
-extern SdsSourceBinding *set_objref_life(void *context, void *owner_identity, SdsSourceBinding *selected_binding);
-extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern int ccm_template_error(char *Source);
+int bv_test(unsigned int *, unsigned int);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+SdsSourceRewriteUse *bind_use_life(unsigned int *context_handle, SdsSourceScopeOwner *owner_identity);
+int bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+SdsSourceBinding *merge_record_binding(SdsSourceScopeOwner *owner, unsigned int statement_index, const SdsBitmapChunk *incoming_owner_mask);
+SdsSourceBinding *set_objref_life(void *context, void *owner_identity, SdsSourceBinding *selected_binding);
+void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+int ccm_template_error(char *Source);
 extern char str_find_vars_addflag[];
-extern SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern SdsSourceBinding *statement_binding(SdsSourceScopeOwner *owner, unsigned int statement_index);
+SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+SdsSourceBinding *statement_binding(SdsSourceScopeOwner *owner, unsigned int statement_index);
 void find_vars(SdsSourceFlowBlock *first_block)
 {
   SdsSourceBinding *own_binding;

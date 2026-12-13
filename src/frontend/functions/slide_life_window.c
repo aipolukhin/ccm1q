@@ -2,7 +2,7 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-extern SdsSourceBinding *get_life_info(unsigned int *life_info, int **event_list,
+SdsSourceBinding *get_life_info(unsigned int *life_info, int **event_list,
     unsigned int bitmap_position, SdsSourceScopeOwner *owner, int *start_event);
 SdsSourceBinding *slide_life_window(SdsLifeWindow *window, int **event_list,
     unsigned int bitmap_position, SdsSourceScopeOwner *owner);

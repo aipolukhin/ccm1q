@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested)

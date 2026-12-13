@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+
+int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 int argument_promotion_code(SdsTypeHeader *type_header)
 {
   int arithmetic_kind;

@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int lib_strcmp(const char *Str1, const char *Str2);
-extern int cxx_visit_base_once(SdsSymbol *, SdsSymbol **, int *);
+
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+int header_is_function(SdsTypeHeader *type_header);
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int lib_strcmp(const char *Str1, const char *Str2);
+int cxx_visit_base_once(SdsSymbol *, SdsSymbol **, int *);
 SdsSymbol *find_conversion_operator(SdsSymbol *class_record, int (*rank_callback)(SdsSymbol *), unsigned int *ambiguous_out, int access_class, int access_flags);
 
 SdsSymbol *find_conversion_operator(

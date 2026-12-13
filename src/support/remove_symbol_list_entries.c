@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 
-extern char ccm_template_error(char *message);
+char ccm_template_error(char *message);
 extern char str_rmvid[];
 unsigned int remove_symbol_list_entries(int remaining, SdsNameListBlock **head)
 {

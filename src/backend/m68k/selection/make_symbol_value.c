@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int make_symbol_reference(int, int, int);
-extern unsigned int make_indirection(int);
+
+unsigned int make_symbol_reference(int, int, int);
+unsigned int make_indirection(int);
 int make_symbol_value(int symbol, int reference_type, int reference_offset)
 {
   int reference;

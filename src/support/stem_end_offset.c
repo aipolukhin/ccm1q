@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
-extern char *path_basename(char *Str);
-extern char *lib_strrchr(const char *Str, int Ch);
-extern char *lib_strchr(const char *Str, int Val);
+
+char *path_basename(char *Str);
+char *lib_strrchr(const char *Str, int Ch);
+char *lib_strchr(const char *Str, int Val);
 int stem_end_offset(char *path)
 {
   const char *base_name;

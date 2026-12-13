@@ -3,22 +3,23 @@
  * node variants use this word for context. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int copy_words8(unsigned int *, unsigned int *);
+
+int copy_words8(unsigned int *, unsigned int *);
 extern int allocation_size;
-extern int allocate_frame_slot(unsigned char *, char *Source);
-extern int frame_off(int, int);
-extern int make_indirection(unsigned char *);
-extern void copy_words48(void *, const void *);
-extern SdsSpillBookkeeping *new_closed_spill(int stack_offset, int stack_delta);
-extern SdsSpillBookkeeping *new_open_spill();
-extern SdsExpression *backend_copy_expression_node(const void *);
-extern int make_node(char, int, int, int);
-extern int select_section(int);
-extern int begin_drop_region();
-extern int crunch(int, int, int, int *, int, int *);
-extern int end_drop_region();
-extern int spill_record_set(SdsSpillBookkeeping *record, int before_position, int after_position, int stack_offset, int stack_delta);
-extern unsigned int ccm_release_register(int);
+int allocate_frame_slot(unsigned char *, char *Source);
+int frame_off(int, int);
+int make_indirection(unsigned char *);
+void copy_words48(void *, const void *);
+SdsSpillBookkeeping *new_closed_spill(int stack_offset, int stack_delta);
+SdsSpillBookkeeping *new_open_spill();
+SdsExpression *backend_copy_expression_node(const void *);
+int make_node(char, int, int, int);
+int select_section(int);
+int begin_drop_region();
+int crunch(int, int, int, int *, int, int *);
+int end_drop_region();
+int spill_record_set(SdsSpillBookkeeping *record, int before_position, int after_position, int stack_offset, int stack_delta);
+unsigned int ccm_release_register(int);
 extern unsigned int register_masks[24];
 extern int registers_taken;
 void backend_materialize_expression(SdsExpression *node, int mode)

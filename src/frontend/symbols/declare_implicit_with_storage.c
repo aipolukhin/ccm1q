@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+
 extern char current_storage_class;
-extern int declare_implicit_symbol(SdsTypeHeader *, int, int);
+int declare_implicit_symbol(SdsTypeHeader *, int, int);
 int declare_implicit_with_storage(SdsTypeHeader *, int, int, char);
 
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration,

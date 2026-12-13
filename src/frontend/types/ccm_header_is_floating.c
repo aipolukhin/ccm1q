@@ -1,5 +1,6 @@
 /* Test for an underived float, double or long double. */
 #include "compiler_abi.h"
+
 int ccm_header_is_floating(unsigned char *header_bytes)
 {
   int kind;

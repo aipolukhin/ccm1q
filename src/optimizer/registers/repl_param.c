@@ -1,19 +1,20 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_repl_param[];
 extern int frame_link_bytes;
 extern char frame_pointer_mode;
-extern void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
+void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
 extern char str_repl_param_2[];
-extern int make_register_node(int, unsigned int *);
-extern int frame_off(int, int);
-extern int make_indirection(unsigned char *);
-extern unsigned int make_assignment(int, int, SdsExpression *node);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int argument_promotion_code(SdsTypeHeader *type_header);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+int make_register_node(int, unsigned int *);
+int frame_off(int, int);
+int make_indirection(unsigned char *);
+unsigned int make_assignment(int, int, SdsExpression *node);
+int copy_words8(unsigned int *, unsigned int *);
+int argument_promotion_code(SdsTypeHeader *type_header);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 void repl_param(SdsAction *parameter_context)
 {
   unsigned char *parameter_address;

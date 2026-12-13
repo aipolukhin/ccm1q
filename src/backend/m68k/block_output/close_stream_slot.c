@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int stream_close_checked(FILE *Stream);
+
+int stream_close_checked(FILE *Stream);
 int close_stream_slot(FILE **slot)
 {
     FILE *stream = *slot;

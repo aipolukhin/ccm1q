@@ -1,14 +1,15 @@
 #include "compiler_abi.h"
-extern int block_ordinal(int);
+
+int block_ordinal(int);
 extern unsigned int block_set_bits;
-extern unsigned int padded_size_b(int);
+unsigned int padded_size_b(int);
 extern int block_ordinal_count;
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
-extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void bv_and(unsigned int *, int *);
-extern int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-extern int free_bitmap(SdsBitmapChunk *bitmap);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void bv_and(unsigned int *, int *);
+int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
+int free_bitmap(SdsBitmapChunk *bitmap);
 int find_dominators(unsigned int *first_block)
 {
   int predecessor_index;

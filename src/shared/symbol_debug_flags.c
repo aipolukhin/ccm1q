@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_strcmp(const char *Str1, const char *Str2);
+
+int lib_strcmp(const char *Str1, const char *Str2);
 extern char ccm1q_ref_text_main_4[];
 int symbol_debug_flags(int symbol, int kind, int check_name)
 {

@@ -1,7 +1,8 @@
 /* Follows base records and reports 0 for no match, 1 for a matching direct-base edge or 2 when that edge is virtual. */
 #include "compiler_abi.h"
-extern SdsSymbol *next_base_class_record(SdsSymbol *record);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+
+SdsSymbol *next_base_class_record(SdsSymbol *record);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_class_base_relationship(int target_class, SdsSymbol *base_scan)
 {
   int relationship;

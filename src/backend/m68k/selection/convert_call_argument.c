@@ -2,39 +2,40 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern unsigned int diagnostic_context_text(int);
-extern int report_format_0x12(char *Format, int);
+
+int copy_words8(unsigned int *, unsigned int *);
+SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+unsigned int diagnostic_context_text(int);
+int report_format_0x12(char *Format, int);
 extern char str_too_many_arguments[];
-extern void cxx_check_member_function_address(SdsExpression *, int, int);
-extern int header_is_pointer(SdsTypeHeader *type_header);
-extern int derivation_has_kind16(SdsTypeHeader *type_header);
-extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
-extern int make_int_constant(int);
-extern int argument_promotion_code(SdsTypeHeader *type_header);
-extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int ccm_raw_template_message(char *Source);
+void cxx_check_member_function_address(SdsExpression *, int, int);
+int header_is_pointer(SdsTypeHeader *type_header);
+int derivation_has_kind16(SdsTypeHeader *type_header);
+int derivation_kind_at(SdsTypeHeader *type_header, int index);
+SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
+int make_int_constant(int);
+int argument_promotion_code(SdsTypeHeader *type_header);
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+int ccm_raw_template_message(char *Source);
 extern char str_argument_cannot_be_void[];
-extern int header_is_void(unsigned char *);
-extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
-extern unsigned int clear_qualifiers(SdsTypeHeader *type_header, int, int);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+int header_is_void(unsigned char *);
+int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
+unsigned int clear_qualifiers(SdsTypeHeader *type_header, int, int);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsTypeHeader signed_char_type_header;
-extern unsigned int make_temporary(SdsTypeHeader *type_header);
-extern unsigned short *copy_expression_tree(unsigned int *);
-extern SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
-extern int make_typed_constant(int, unsigned int *);
+unsigned int make_temporary(SdsTypeHeader *type_header);
+unsigned short *copy_expression_tree(unsigned int *);
+SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
+int make_typed_constant(int, unsigned int *);
 extern unsigned int long_type_header[2];
-extern SdsExpression *backend_copy_expression_node(const void *);
+SdsExpression *backend_copy_expression_node(const void *);
 extern SdsExpression stack_pointer_node;
-extern unsigned int make_assignment(int, unsigned int *, SdsExpression *node);
-extern unsigned int make_comma_expression(int, int, SdsExpression *);
-extern SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
-extern SdsExpression *cxx_member_pointer_argument(SdsExpression *expression, SdsTypeHeader *argument_type);
-extern int cxx_passes_class_copy(const SdsTypeHeader *source_type);
+unsigned int make_assignment(int, unsigned int *, SdsExpression *node);
+unsigned int make_comma_expression(int, int, SdsExpression *);
+SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
+SdsExpression *cxx_member_pointer_argument(SdsExpression *expression, SdsTypeHeader *argument_type);
+int cxx_passes_class_copy(const SdsTypeHeader *source_type);
 SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
 
 SdsExpression *convert_call_argument(

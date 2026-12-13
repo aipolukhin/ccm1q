@@ -9,8 +9,8 @@ extern const char *string_escape_start;
 extern char allow_doubled_quote;
 extern char char_constant_quote;
 extern int decode_unicode_escape_mode;
-extern int hex_digit_value(int character);
-extern int octal_digit_value(int character);
+int hex_digit_value(int character);
+int octal_digit_value(int character);
 int decode_string_char(char **cursor, char *end_flag);
 
 /* O(n) time for the n consumed bytes and O(1) extra space. */

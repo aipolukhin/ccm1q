@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int register_mask_cost(int mask, int pair_flag)
 {
   int i;

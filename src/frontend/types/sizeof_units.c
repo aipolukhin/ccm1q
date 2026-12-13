@@ -1,13 +1,14 @@
 #include "compiler_abi.h"
-extern int ccm_derivation_kind(SdsTypeHeader *type_header);
-extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+
+int ccm_derivation_kind(SdsTypeHeader *type_header);
+unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern short function_pointer_width;
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern int member_function_pointer_bytes(const SdsTypeDescriptor *function_member_owner);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+int member_function_pointer_bytes(const SdsTypeDescriptor *function_member_owner);
 extern short data_pointer_width;
-extern int member_pointer_bytes(SdsTypeDescriptor *function_member_owner);
-extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
+int member_pointer_bytes(SdsTypeDescriptor *function_member_owner);
+int derivation_kind_at(SdsTypeHeader *type_header, int index);
+SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
 int sizeof_units(SdsTypeHeader *type_header)
 {

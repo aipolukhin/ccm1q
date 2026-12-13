@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int ccm1q_record_existing(int jump_block);
-extern unsigned int allocate_block_part_cell(int);
+
+int ccm1q_record_existing(int jump_block);
+unsigned int allocate_block_part_cell(int);
 int close_with_labelled_jump(int jump_block, int label_symbol)
 {
   int result;

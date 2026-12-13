@@ -6,8 +6,8 @@ extern char console_read_can_fail;
 extern char console_interrupted;
 extern int console_retry_ticks;
 extern int crt_errno;
-extern int read_console_command_key(void);
-extern int sample_console_ticks(void);
+int read_console_command_key(void);
+int sample_console_ticks(void);
 int read_console_key_with_retry_deadline(void)
 {
     enum { CRT_EINTR = 4 };

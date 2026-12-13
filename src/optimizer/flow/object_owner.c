@@ -1,18 +1,19 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern char alias_access_kind(int, SdsTypeHeader *type_header);
-extern int base_type_is_array(unsigned char *);
-extern SdsSourceScopeOwner *ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
-extern void set_owner_access(int, char, unsigned int *, SdsExpression *expression, unsigned int *);
+
+char alias_access_kind(int, SdsTypeHeader *type_header);
+int base_type_is_array(unsigned char *);
+SdsSourceScopeOwner *ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
+void set_owner_access(int, char, unsigned int *, SdsExpression *expression, unsigned int *);
 extern unsigned int operand_cost_by_class[42];
-extern int is_variable_address(int, unsigned int *);
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern int class_size_bytes(unsigned int type_class);
-extern int leaf_operand_class(SdsExpression *node, void **payload_output);
-extern int is_opc(int);
-extern int operand_cost(SdsExpression *node, void **payload_output, SdsCostPair *cost_output);
-extern int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
+int is_variable_address(int, unsigned int *);
+int backend_type_class(SdsTypeHeader *type_header);
+int class_size_bytes(unsigned int type_class);
+int leaf_operand_class(SdsExpression *node, void **payload_output);
+int is_opc(int);
+int operand_cost(SdsExpression *node, void **payload_output, SdsCostPair *cost_output);
+int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
 extern int unary_primary_cost_increment;
 extern int unary_secondary_cost_increment;
 unsigned int object_owner(SdsExpression *node)

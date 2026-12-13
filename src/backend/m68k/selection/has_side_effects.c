@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int ispvol(int);
-extern int ccm1q_table_failure(char *Format, int);
+
+int ispvol(int);
+int ccm1q_table_failure(char *Format, int);
 extern char str_has_effects[];
 int has_side_effects(int tree)
 {

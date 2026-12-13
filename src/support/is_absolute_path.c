@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern char *lib_strrchr(const char *Str, int Ch);
+
+char *lib_strrchr(const char *Str, int Ch);
 int is_absolute_path(char *path)
 {
   char *colon;

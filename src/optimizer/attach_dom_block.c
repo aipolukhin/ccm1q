@@ -2,9 +2,10 @@
  * dominates it, or add it as a new root, then visit its successors. */
 #include "compiler_abi.h"
 #include "dominator_links.h"
-extern int block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
+
+int block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
 extern int dominator_root_tail;
-extern int build_dom_branch(SdsSourceFlowBlock *branch_root);
+int build_dom_branch(SdsSourceFlowBlock *branch_root);
 SdsSourceFlowBlock *attach_dom_block(SdsSourceFlowBlock *first, SdsSourceFlowBlock *second);
 
 SdsSourceFlowBlock *attach_dom_block(

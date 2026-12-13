@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int copy_token_text(int, unsigned char *, int);
+
+int copy_token_text(int, unsigned char *, int);
 extern unsigned char token_message_buffer[64];
 unsigned char *token_message_text(int token)
 {

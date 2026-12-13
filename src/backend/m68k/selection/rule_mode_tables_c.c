@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 extern char *ccm1q_ref_or_assign_rules_table;
 extern char or_assign_byte_alternate_rule;
 extern char ccm1q_ref_or_assign_forms;

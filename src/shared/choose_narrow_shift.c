@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+
 extern char shift_cost_rows;
-extern int backend_type_size_bytes(SdsTypeHeader *type_header);
-extern unsigned int narrow_shifted_width(unsigned int, unsigned int, int);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+unsigned int narrow_shifted_width(unsigned int, unsigned int, int);
 int choose_narrow_shift(int operand, unsigned int *first_sum, unsigned int *second_sum, unsigned char **row, int second_record, int *chosen)
 {
   unsigned int limit;

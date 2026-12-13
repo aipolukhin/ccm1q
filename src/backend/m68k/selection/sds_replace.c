@@ -1,6 +1,7 @@
 #include "output_bindings.h"
 #include "options_file.h"
 #include "compiler_operators.h"
+
 char *ccm_expand_template(char *,int,int);
 
 /* Only the observed nine temporary-use bytes are initialized; all strings,

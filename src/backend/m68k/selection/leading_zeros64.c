@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int leading_zero_count(int);
+
+int leading_zero_count(int);
 int leading_zeros64(int high_word, int low_word)
 {
   if ( high_word )

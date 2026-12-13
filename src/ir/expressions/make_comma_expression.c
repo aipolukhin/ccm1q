@@ -1,10 +1,11 @@
 /* Build the comma expression and preserve pending effects from both operands. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned char *decay_operand(unsigned char *);
-extern int effects_of(int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int make_node(char, int, int, int);
+
+unsigned char *decay_operand(unsigned char *);
+int effects_of(int);
+int copy_words8(unsigned int *, unsigned int *);
+int make_node(char, int, int, int);
 int make_comma_expression(int comma_opcode, unsigned char *left_operand, unsigned char *right_operand)
 {
   int comma_node;

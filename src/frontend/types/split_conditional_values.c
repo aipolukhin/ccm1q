@@ -1,23 +1,24 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int bbl_split(int, int);
-extern int bbl_aexp(int, int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int header_is_void(unsigned char *);
-extern SdsExpression *make_logical_not(SdsExpression *);
-extern int bbl_ebcc(int, int, unsigned int *);
-extern int bbl_beg(int);
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *make_address_node(SdsTypeHeader *source);
-extern SdsExpression *copy_expression_tree(unsigned int *);
-extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern int ccm1q_record_existing(int);
-extern void set_jump_target(int, int);
-extern SdsExpression *make_indirection(SdsExpression *);
+
+int bbl_split(int, int);
+int bbl_aexp(int, int);
+int copy_words8(unsigned int *, unsigned int *);
+int header_is_void(unsigned char *);
+SdsExpression *make_logical_not(SdsExpression *);
+int bbl_ebcc(int, int, unsigned int *);
+int bbl_beg(int);
+int backend_type_class(SdsTypeHeader *type_header);
+SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsExpression *make_temporary(SdsTypeHeader *type_header);
+SdsExpression *make_address_node(SdsTypeHeader *source);
+SdsExpression *copy_expression_tree(unsigned int *);
+SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+int ccm1q_record_existing(int);
+void set_jump_target(int, int);
+SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *split_conditional_values(int *block_slot, int split_item, int tree_node, int parent_opcode, unsigned int *changed_flags)
 {
   SdsExpression *negated_test;

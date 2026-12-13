@@ -1,15 +1,16 @@
 #include "compiler_abi.h"
-extern int backend_type_class(SdsTypeHeader *type_header);
-extern unsigned int hex_text_slot_a(SdsDerivationEntry *);
-extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
+
+int backend_type_class(SdsTypeHeader *type_header);
+unsigned int hex_text_slot_a(SdsDerivationEntry *);
+int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char type_dump_comment_prefix[];
-extern int print_hex_word(FILE *Stream, int);
-extern char *lib_strcpy(char *Destination, const char *Source);
-extern char *lib_strcat(char *Destination, const char *Source);
+int print_hex_word(FILE *Stream, int);
+char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strcat(char *Destination, const char *Source);
 extern char type_dump_open_parenthesis[];
 extern char type_dump_close_parenthesis[];
 extern char ccm1q_ref_text_c_0[];
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 extern char ccm1q_ref_text_v_0[];
 extern char str_s_3[];
 extern char type_dump_separator[];

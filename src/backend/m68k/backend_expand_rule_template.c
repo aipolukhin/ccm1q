@@ -1,17 +1,18 @@
 /* Expand a matched backend rule and reserve its temporary registers. */
 #include "ccm1q_types.h"
 #include "instruction_rules.h"
+
 extern ccm1q_u8 ccm_special_temporary_selected;
 extern ccm1q_u8 ccm_special_temporary_mode;
-extern ccm1q_instruction_rule_view ***ccm_temporary_lists(int);
-extern int ccm_copy_header_words(void *,const void *);
-extern ccm1q_expression_view *ccm_make_slot_expression(ccm1q_u32,ccm1q_type_header_view *);
-extern int ccm_slot_type_matches(int register_id, ccm1q_expression_view *slot_expression);
-extern int ccm_reserve_temporary(ccm1q_instruction_rule_view *,int);
-extern int ccm_template_error(char *);
+ccm1q_instruction_rule_view ***ccm_temporary_lists(int);
+int ccm_copy_header_words(void *,const void *);
+ccm1q_expression_view *ccm_make_slot_expression(ccm1q_u32,ccm1q_type_header_view *);
+int ccm_slot_type_matches(int register_id, ccm1q_expression_view *slot_expression);
+int ccm_reserve_temporary(ccm1q_instruction_rule_view *,int);
+int ccm_template_error(char *);
 extern char ccm_temporary_error_text[];
-extern int ccm_choose_temporaries(ccm1q_instruction_rule_view ***,ccm1q_u32,ccm1q_instruction_rule_view **,int);
-extern void ccm_invalidate_registers(ccm1q_u32);
+int ccm_choose_temporaries(ccm1q_instruction_rule_view ***,ccm1q_u32,ccm1q_instruction_rule_view **,int);
+void ccm_invalidate_registers(ccm1q_u32);
 extern ccm1q_u32 ccm_register_masks[24];
 extern ccm1q_instruction_rule_view *ccm_current_rule;
 extern ccm1q_expression_view *ccm_current_node;
@@ -23,8 +24,8 @@ extern ccm1q_u32 rule_output_scratch[3];
 extern int ccm_internal_name_ids[];
 extern int ccm_temporary_count;
 extern ccm1q_instruction_rule_view **ccm_selected_temporaries;
-extern char *ccm_expand_template(char *,int,int);
-extern int ccm_bind_special_temporary(ccm1q_u32,ccm1q_type_header_view *);
+char *ccm_expand_template(char *,int,int);
+int ccm_bind_special_temporary(ccm1q_u32,ccm1q_type_header_view *);
 extern ccm1q_u32 ccm_busy_register_mask;
 ccm1q_u32 ccm_expand_rule(ccm1q_instruction_rule_view *,ccm1q_expression_view *,ccm1q_u32,char *,char *);
 

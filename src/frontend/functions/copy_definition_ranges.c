@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 unsigned int *copy_definition_ranges(unsigned int *first_block)
 {
   unsigned int *next_block;

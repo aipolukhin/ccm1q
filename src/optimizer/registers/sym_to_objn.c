@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
-extern SdsExpression *make_variable_node(int);
-extern int ccm_expression_identity(int);
-extern int ccm_identity_bucket(unsigned int);
-extern int ccm_same_expression(int, int);
+
+SdsExpression *make_variable_node(int);
+int ccm_expression_identity(int);
+int ccm_identity_bucket(unsigned int);
+int ccm_same_expression(int, int);
 extern SdsSourceScopeOwner *scope_owner_list;
-extern int ccm_template_error(char *Source);
+int ccm_template_error(char *Source);
 extern char str_sym_to_objn[];
 SdsSourceScopeOwner *sym_to_objn(int symbol)
 {

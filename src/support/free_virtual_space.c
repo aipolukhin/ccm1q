@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern void release_counted_block(int, void *Block, int);
+
+void release_counted_block(int, void *Block, int);
 extern char str_buffers[];
 extern char str_buf_descrs[];
 extern char str_buf_descr_ptrs[];

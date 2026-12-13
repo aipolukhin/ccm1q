@@ -3,37 +3,38 @@
 #include "frontend_scope.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern SdsAction *add_scope_begin();
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+SdsAction *add_scope_begin();
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_vfcall[];
-extern int ccm_find_internal_symbol(char);
-extern short push_numbered_scope();
-extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
+int ccm_find_internal_symbol(char);
+short push_numbered_scope();
+int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_virtual_call_helper_parameter[4];
-extern SdsDerivationEntry *cxx_default_function_derivation_table();
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
-extern int *allocate_derivation_table(int *, short);
-extern unsigned int mark_parameters(SdsTypeHeader *type_header);
-extern int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
+SdsDerivationEntry *cxx_default_function_derivation_table();
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
+int *allocate_derivation_table(int *, short);
+unsigned int mark_parameters(SdsTypeHeader *type_header);
+int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 extern int cxx_virtual_call_thunk_member;
-extern int cxx_vtable_pointer_offset(SdsSymbol *);
+int cxx_vtable_pointer_offset(SdsSymbol *);
 extern int cxx_virtual_call_thunk_class;
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
-extern SdsSymbol *cxx_this_symbol(void);
-extern SdsExpression *make_variable_node(int);
-extern SdsExpression *make_indirection(SdsExpression *);
-extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int, SdsTypeHeader *);
-extern ccm1q_expression_view *make_addition_expression(ccm1q_expression_view *first, ccm1q_expression_view *second);
-extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
-extern int parameter_bytes(SdsSymbol *);
-extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
-extern SdsAction *add_statement_expression(int);
-extern SdsAction *add_scope_end();
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+SdsSymbol *cxx_this_symbol(void);
+SdsExpression *make_variable_node(int);
+SdsExpression *make_indirection(SdsExpression *);
+ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int, SdsTypeHeader *);
+ccm1q_expression_view *make_addition_expression(ccm1q_expression_view *first, ccm1q_expression_view *second);
+unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
+int parameter_bytes(SdsSymbol *);
+SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+SdsExpression *make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
+SdsAction *add_statement_expression(int);
+SdsAction *add_scope_end();
 int cxx_emit_virtual_call_thunk(int mode)
 {
   (void)mode;

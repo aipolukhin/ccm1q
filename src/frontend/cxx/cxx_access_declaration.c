@@ -2,6 +2,7 @@
  * class. Preserve the original base lookup and member diagnostics. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
+
 extern int identifier_pending;
 extern SdsClassLookupState name_lookup_cache;
 extern SdsClassLookupState cxx_access_scope_names;
@@ -10,17 +11,17 @@ extern char str_illegal_access[];
 extern char str_overloaded_varying_access[];
 extern char str_not_base_member[];
 extern char str_not_a_base_class_of[];
-extern SdsSymbol *cxx_resolve_accessible_base_path(int, SdsSymbol *, int *, int *);
-extern int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
-extern char cxx_report_ambiguous_lookup(int, int, int);
-extern char ccm_raw_template_message(char *);
-extern char report_error_with_text(char *, int);
-extern char report_error_with_two_texts(char *, int, int);
-extern char *cxx_class_name_text(SdsSymbol *);
-extern int header_is_function(SdsTypeHeader *);
-extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);
-extern int make_tagged_type(int, int);
-extern int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
+SdsSymbol *cxx_resolve_accessible_base_path(int, SdsSymbol *, int *, int *);
+int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
+char cxx_report_ambiguous_lookup(int, int, int);
+char ccm_raw_template_message(char *);
+char report_error_with_text(char *, int);
+char report_error_with_two_texts(char *, int, int);
+char *cxx_class_name_text(SdsSymbol *);
+int header_is_function(SdsTypeHeader *);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);
+int make_tagged_type(int, int);
+int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
 
 void cxx_access_declaration(SdsSymbol *derived_class, int requested_access)
 {

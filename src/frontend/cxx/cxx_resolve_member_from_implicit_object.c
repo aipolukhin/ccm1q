@@ -1,33 +1,34 @@
 /* Resolves a member reference in the current class context and builds the implicit object operand or records the method call state. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern char *lib_strcpy(char *Destination, const char *Source);
+
+char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern char ccm_template_error(char *message) __attribute__((noreturn));
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_mptrthis[];
-extern int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
-extern char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
+int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
+char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 extern SdsSymbol *cxx_current_class;
-extern SdsExpression *make_variable_node(int);
-extern SdsExpression *make_indirection(SdsExpression *);
+SdsExpression *make_variable_node(int);
+SdsExpression *make_indirection(SdsExpression *);
 extern int cxx_call_object_flags;
 extern int cxx_call_object;
-extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
-extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern SdsTypeHeader *add_type_qualifier(SdsTypeHeader *type_header, char, int);
-extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern int header_is_function(SdsTypeHeader *type_header);
-extern char report_error_with_text(char *Format, int);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
+int copy_words8(unsigned int *, unsigned int *);
+SdsTypeHeader *add_type_qualifier(SdsTypeHeader *type_header, char, int);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+int header_is_function(SdsTypeHeader *type_header);
+char report_error_with_text(char *Format, int);
 extern char str_no_object_for_member[];
-extern SdsExpression *make_int_constant(unsigned int);
+SdsExpression *make_int_constant(unsigned int);
 extern SdsClassLookupState cxx_class_depth;
-extern SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
-extern SdsSymbol *cxx_this_symbol(void);
+SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
+SdsSymbol *cxx_this_symbol(void);
 SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
 {
   SdsExpression *this_reference;

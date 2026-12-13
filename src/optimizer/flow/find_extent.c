@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_find_extent_bn1_exit[];
 extern char str_find_extent_bn2_exit[];
-extern unsigned int an_merge(int);
-extern int ccm_same_expression(int, int);
-extern int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
-extern unsigned int an_exp(unsigned int);
+unsigned int an_merge(int);
+int ccm_same_expression(int, int);
+int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
+unsigned int an_exp(unsigned int);
 extern int tail_match_svstk;
 void *find_extent(void *extent_out, int first_block, int second_block)
 {

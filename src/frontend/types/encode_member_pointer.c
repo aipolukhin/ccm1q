@@ -1,6 +1,7 @@
 /* Append the member-pointer representation to the bounded name buffer. */
 #include "compiler_abi.h"
 #include "options_file.h"
+
 int encode_member_pointer(const SdsTypeDescriptor *descriptor, unsigned char *encoding, int offset, int capacity)
 {
   if ( !compiler_options.encode_member_pointer_representation )

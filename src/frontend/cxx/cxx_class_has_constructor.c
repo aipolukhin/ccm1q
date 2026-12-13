@@ -1,15 +1,16 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-extern int ccm_derivation_kind(SdsTypeHeader *);
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
-extern SdsSymbol *first_constructor_record(SdsSymbol *);
-extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *);
-extern SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *);
-extern SdsSymbol *next_base_class_record(SdsSymbol *);
-extern SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
-extern int is_struct_or_union_type(const SdsTypeHeader *);
+
+unsigned int copy_words8(unsigned int *, const unsigned int *);
+void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
+int ccm_derivation_kind(SdsTypeHeader *);
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
+SdsSymbol *first_constructor_record(SdsSymbol *);
+SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *);
+SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *);
+SdsSymbol *next_base_class_record(SdsSymbol *);
+SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
+int is_struct_or_union_type(const SdsTypeHeader *);
 int cxx_class_has_constructor(const SdsTypeHeader *source_type)
 {
   SdsTypeHeader element_type;

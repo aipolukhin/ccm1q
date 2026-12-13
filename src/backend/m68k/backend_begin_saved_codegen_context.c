@@ -1,5 +1,6 @@
 /* Clear the pending stack-pop byte count and emission range. */
 #include "compiler_abi.h"
+
 extern int pending_stack_pop_bytes;
 extern int stack_pop_region_begin;
 extern int stack_pop_region_end;

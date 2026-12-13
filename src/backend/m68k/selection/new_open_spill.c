@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern SdsSpillBookkeeping **allocate_spill_record(SdsSpillBookkeeping **output);
-extern SdsSpillBookkeeping *spill_list_push(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
+
+SdsSpillBookkeeping **allocate_spill_record(SdsSpillBookkeeping **output);
+SdsSpillBookkeeping *spill_list_push(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
 extern SdsSpillBookkeeping *spill_open_records;
 SdsSpillBookkeeping *new_open_spill()
 {

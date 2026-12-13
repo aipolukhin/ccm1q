@@ -1,9 +1,9 @@
 /* Read whole elements until the request is satisfied or EOF is set. */
 #include "compiler_abi.h"
 
-extern size_t lib_fread(void *buffer, size_t element_size, size_t element_count,
+size_t lib_fread(void *buffer, size_t element_size, size_t element_count,
                                FILE *stream);
-extern int check_output_stream(int stream_address);
+int check_output_stream(int stream_address);
 int read_fully(char *buffer, size_t element_size, size_t element_count, FILE *stream)
 {
     enum { CRT_STREAM_EOF = 0x10 };

@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
-extern int select_section(int);
-extern unsigned char *gensym(unsigned int);
-extern char *lib_strcpy(char *Destination, const char *Source);
-extern char *lib_strncat(char *Destination, const char *Source, size_t Count);
-extern void emit_branch(int, char *);
+
+int select_section(int);
+unsigned char *gensym(unsigned int);
+char *lib_strcpy(char *Destination, const char *Source);
+char *lib_strncat(char *Destination, const char *Source, size_t Count);
+void emit_branch(int, char *);
 void emit_jump_to_label(int condition, unsigned int label_number, char *suffix)
 {
   const char *digits;

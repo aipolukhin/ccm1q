@@ -1,8 +1,9 @@
 /* Finds a unique base of the source aggregate and checks access to that base. */
 #include "compiler_abi.h"
-extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
-extern SdsSymbol *cxx_resolve_accessible_base_path(int, SdsSymbol *, int *, int *);
-extern int cxx_base_is_inaccessible(SdsSymbol *, SdsSymbol *, int);
+
+SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
+SdsSymbol *cxx_resolve_accessible_base_path(int, SdsSymbol *, int *, int *);
+int cxx_base_is_inaccessible(SdsSymbol *, SdsSymbol *, int);
 int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type)
 {
   SdsSymbol *derived_class = (SdsSymbol *)struct_descriptor(derived_type);

@@ -1,14 +1,15 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
-extern int has_side_effects(int expression_address);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern unsigned int statements_alias(int, unsigned int);
-extern int actions_between_have_kind2(int start_handle_address, int end_handle_address);
-extern int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
-extern int count_flagged_nodes(SdsExpression *node, short);
-extern int ccm_same_expression(int, int);
-extern int count_expression_occurrences(int, int);
+
+int has_side_effects(int expression_address);
+int copy_words8(unsigned int *, unsigned int *);
+unsigned int statements_alias(int, unsigned int);
+int actions_between_have_kind2(int start_handle_address, int end_handle_address);
+int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
+int count_flagged_nodes(SdsExpression *node, short);
+int ccm_same_expression(int, int);
+int count_expression_occurrences(int, int);
 int can_fold_complex(int exit_block_address, int definition_handle, int assignment_address, SdsTypeHeader **operand_out)
 {
   const SdsBasicBlock *exit_block = (const SdsBasicBlock *)exit_block_address;

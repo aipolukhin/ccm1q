@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_remove_life[];
 int remove_life(unsigned int *list, unsigned int *life)
 {

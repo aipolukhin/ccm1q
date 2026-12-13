@@ -1,12 +1,13 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_inveflag_eflag_0x[];
 extern SdsReuseEntry *reuse_entries;
 extern char str_inveflag[];
 extern char *register_names;
-extern int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
-extern int count_flagged_nodes(SdsExpression *node, short node_flags);
+int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
+int count_flagged_nodes(SdsExpression *node, short node_flags);
 SdsReuseEntry *invalidate_flagged_expressions(short node_flags)
 {
   SdsReuseEntry *result;

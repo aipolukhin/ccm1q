@@ -1,13 +1,14 @@
 /* Ranks an operator argument using standard conversion, a class conversion function or a converting constructor. */
 #include "compiler_abi.h"
-extern SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-extern int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *parameter_type, SdsExpression *argument);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
-extern int type_base_code(SdsTypeHeader *type_header);
-extern void ccm_header_base_step(SdsTypeHeader *parameter_type, SdsTypeHeader *destination);
-extern int derivation_has_kind8(SdsTypeHeader *type_header);
-extern int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
+
+SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
+int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *parameter_type, SdsExpression *argument);
+int copy_words8(unsigned int *, unsigned int *);
+int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
+int type_base_code(SdsTypeHeader *type_header);
+void ccm_header_base_step(SdsTypeHeader *parameter_type, SdsTypeHeader *destination);
+int derivation_has_kind8(SdsTypeHeader *type_header);
+int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
 int cxx_rank_operator_argument(const SdsSymbol *overload, SdsTypeHeader *argument_type, SdsExpression *argument, int formal_index);
 
 int cxx_rank_operator_argument(

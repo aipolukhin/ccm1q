@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern void *backend_copy_expression_node(const void *);
+
+void *backend_copy_expression_node(const void *);
 unsigned short *copy_expression_tree(unsigned int *expression)
 {
   const SdsExpression *original = (const SdsExpression *)expression;

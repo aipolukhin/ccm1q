@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int allocate_definition_index_chunk(int);
+
+unsigned int allocate_definition_index_chunk(int);
 extern int ccm1q_index_chunks;
 int init_index_chunks(unsigned int entry_count, int flags_word, int minimum_word)
 {

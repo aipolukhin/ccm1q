@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int scan_defs(int, int);
+
+unsigned int scan_defs(int, int);
 int uses_def_class(int statement_record, int *use_list)
 {
   int scan_value;

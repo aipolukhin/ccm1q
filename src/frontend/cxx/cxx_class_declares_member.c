@@ -1,7 +1,8 @@
 /* Matches a member by record identity within the initial member group of a class. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int cxx_class_declares_member(SdsSymbol *candidate_member, SdsSymbol *declaring_class)
 {
   SdsSymbol *member_scan;

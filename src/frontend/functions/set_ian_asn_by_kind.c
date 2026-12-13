@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int set_ian_asn(int, int, int);
+
+int set_ian_asn(int, int, int);
 extern unsigned int register_masks[24];
 int set_ian_asn_by_kind(int statement_address, int location_kind, int location_index)
 {

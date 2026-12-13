@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "peephole_state.h"
+
 extern enum PeepholeState peephole_state;
 extern PeepholeStage peephole_after_word_move;
 extern PeepholeStage peephole_after_move_and_increment;
@@ -12,12 +13,12 @@ extern PeepholeStage peephole_after_increment_of_move_destination;
 extern PeepholeStage peephole_after_move_to_address_register;
 extern PeepholeStage peephole_after_move_from_address_register;
 extern PeepholeStage peephole_after_long_register_move;
-extern int ccm_template_error(char *Source);
+int ccm_template_error(char *Source);
 extern char str_peepcmtc_bad_state[];
-extern int peep_abort_window(int);
-extern char *lib_strcat(char *Destination, const char *Source);
-extern size_t lib_strlen(const char *Str);
-extern int lib_fputc(int Character, FILE *Stream);
+int peep_abort_window(int);
+char *lib_strcat(char *Destination, const char *Source);
+size_t lib_strlen(const char *Str);
+int lib_fputc(int Character, FILE *Stream);
 extern FILE *asm_output;
 char *peepcmtc(char character)
 {

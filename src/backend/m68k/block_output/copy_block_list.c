@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int *allocate_block128(unsigned int *);
+
+unsigned int *allocate_block128(unsigned int *);
 const void **copy_block_list(unsigned int *list, int source, int copy_flag)
 {
   const void **result;

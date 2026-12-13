@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int enqueue_owner_bindings();
-extern int ccm_template_error(char *Source);
+
+int enqueue_owner_bindings();
+int ccm_template_error(char *Source);
 extern char str_make_lifetimes[];
 extern char str_make_lifetimes_inv[];
 int make_lifetimes(SdsSourceFlowBlock *first_block)

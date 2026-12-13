@@ -1,14 +1,15 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "scanner_tokens.h"
-extern unsigned int ccm_scan_token(unsigned char *, int);
-extern unsigned int token_decimal_value(unsigned char *, int);
-extern int ccm_raw_template_message(char *Source);
+
+unsigned int ccm_scan_token(unsigned char *, int);
+unsigned int token_decimal_value(unsigned char *, int);
+int ccm_raw_template_message(char *Source);
 extern char str_filename_too_long[];
-extern int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
+int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
 extern char str_invalid_line_directive[];
-extern int set_source_line(int);
-extern char *lib_strcpy(char *Destination, const char *Source);
+int set_source_line(int);
+char *lib_strcpy(char *Destination, const char *Source);
 extern char source_file_name[1032];
 extern char presumed_file_name;
 extern char presumed_name_known;

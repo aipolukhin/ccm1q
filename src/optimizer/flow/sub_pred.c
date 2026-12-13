@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int ccm_template_error(char *Source);
+
+int ccm_template_error(char *Source);
 extern char str_sub_pred[];
 extern char str_sub_pred_not_found[];
 void sub_pred(int block_address, int predecessor_address)

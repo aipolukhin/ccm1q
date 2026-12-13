@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int poll_break();
+
+int poll_break();
 extern int poll_break_counter;
-extern void set_jump_target(int, int);
-extern int bbc_hascode(int);
-extern int opt_recur(int, int, int);
+void set_jump_target(int, int);
+int bbc_hascode(int);
+int opt_recur(int, int, int);
 int *remove_tail_recursion(int *block_list, int exit_target)
 {
   int *result;

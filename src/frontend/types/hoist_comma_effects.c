@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsAction *bb_aen_blk(int, int, int);
-extern int copy_words8(unsigned int *, unsigned int *);
-extern int header_is_void(unsigned char *);
+
+SdsAction *bb_aen_blk(int, int, int);
+int copy_words8(unsigned int *, unsigned int *);
+int header_is_void(unsigned char *);
 int hoist_comma_effects(int *block_slot, int tree, int parent_opcode)
 {
   unsigned int cast_type[2];

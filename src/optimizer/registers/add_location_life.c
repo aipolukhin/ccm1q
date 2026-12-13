@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int add_sclife(int, int, int, int, unsigned int);
-extern unsigned int add_lifetime_label(int, unsigned int, int, int, int);
+
+unsigned int add_sclife(int, int, int, int, unsigned int);
+unsigned int add_lifetime_label(int, unsigned int, int, int, int);
 int add_location_life(int variable, int home_class, int home_value, int event)
 {
   int result;

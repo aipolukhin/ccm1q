@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+
 int is_flagged_variable_indirection(int node_address)
 {
   int address_expression;

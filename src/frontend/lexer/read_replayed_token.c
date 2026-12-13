@@ -1,8 +1,9 @@
 /* Advances to the next saved token, applies embedded file-name markers, and restores token text and diagnostic position. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern size_t lib_strlen(const char *);
-extern char *lib_strcpy(char *, const char *);
+
+size_t lib_strlen(const char *);
+char *lib_strcpy(char *, const char *);
 extern char replay_saved_presumed_file[1032];
 extern char presumed_file_name[];
 extern char replay_saved_source_file[1028];

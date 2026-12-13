@@ -2,11 +2,12 @@
  * expression in it. */
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int lib_printf(const char *const Format, ...);
+
+int lib_printf(const char *const Format, ...);
 extern char str_trkass[];
-extern void backend_invalidate_register_mask(unsigned int invalidated_mask);
+void backend_invalidate_register_mask(unsigned int invalidated_mask);
 extern unsigned int register_masks[24];
-extern unsigned int track_register_expression(int, int);
+unsigned int track_register_expression(int, int);
 unsigned int ccm_bind_special_temporary(int special_register, int bound_expression)
 {
   if ( compiler_options.trace_instruction_selection )

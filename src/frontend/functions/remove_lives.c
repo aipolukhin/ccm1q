@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
+
 extern SdsSourceScopeOwner *scope_owner_list;
-extern SdsEventHandleRecord *get_act_handle(unsigned int event_index);
-extern int home_unused_by_sources(int, int, SdsSourceScopeOwner *owner, int, int);
-extern SdsSourceBinding *common_binding_of_sources(int, int, SdsSourceScopeOwner *owner);
-extern unsigned int *remove_life(unsigned int *, unsigned int *);
-extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+SdsEventHandleRecord *get_act_handle(unsigned int event_index);
+int home_unused_by_sources(int, int, SdsSourceScopeOwner *owner, int, int);
+SdsSourceBinding *common_binding_of_sources(int, int, SdsSourceScopeOwner *owner);
+unsigned int *remove_life(unsigned int *, unsigned int *);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
-extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern int ccm_template_error(char *Source);
+void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+int ccm_template_error(char *Source);
 extern char str_remove_lives[];
-extern int bv_is_sub_null(unsigned int *, unsigned int *);
-extern int free_bitmap(SdsBitmapChunk *bitmap);
+int bv_is_sub_null(unsigned int *, unsigned int *);
+int free_bitmap(SdsBitmapChunk *bitmap);
 SdsSourceScopeOwner *remove_lives()
 {
   SdsSourceScopeOwner *result;

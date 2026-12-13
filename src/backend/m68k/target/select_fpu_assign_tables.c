@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
-extern short select_fpu_assign_rules();
-extern unsigned int *copy_fpu_conversion_rules();
+
+short select_fpu_assign_rules();
+unsigned int *copy_fpu_conversion_rules();
 unsigned int *select_fpu_assign_tables()
 {
   select_fpu_assign_rules();

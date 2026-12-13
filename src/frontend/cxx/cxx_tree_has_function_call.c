@@ -1,6 +1,7 @@
 /* Checks for a function call using the opcode flags and visits only the operand slots allowed for each node. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+
 int cxx_tree_has_function_call(SdsExpression *expression)
 {
   int node_opcode;

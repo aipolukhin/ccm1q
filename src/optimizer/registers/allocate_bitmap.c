@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int bufd_ptrs(void *, int);
+
+unsigned int bufd_ptrs(void *, int);
 extern void *bitmap_pool;
 unsigned int *allocate_bitmap(unsigned int *result_slot, int words)
 {
