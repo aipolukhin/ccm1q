@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
@@ -10,13 +11,12 @@ int cxx_parse_base_classes(SdsSymbol *, int);
 int ccm_raw_template_message(char *Source);
 extern char str_base_class_illegal_for_union[];
 extern char str_maximum_class_nesting_level_exce[];
-extern int cxx_class_depth;
+extern SdsClassLookupState cxx_class_depth;
 extern SdsNameListBlock *cxx_class_scopes[16];
 extern SdsSymbol *cxx_current_class;
 extern int cxx_class_flags;
 extern int cxx_pending_names;
 extern int cxx_pending_names_count;
-extern int cxx_class_stack[16];
 int cxx_member_access_specifier(int *);
 extern int member_access_current;
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
@@ -25,16 +25,15 @@ extern char str_access_declaration_must_be_follo[];
 int next_token(void);
 extern int identifier_pending;
 extern int cxx_explicit_scope;
-extern int name_lookup_cache[];
+extern SdsClassLookupState name_lookup_cache;
 extern int cxx_access_scope_found;
 extern int cxx_access_scope_kind;
-extern int cxx_access_scope_names[17];
+extern SdsClassLookupState cxx_access_scope_names;
 int peek_token(void);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
 extern int cxx_access_symbol;
 extern int cxx_access_class;
 extern int cxx_access_flags;
-int cxx_copy_lookup_state(void *, const void *);
 void cxx_pop_matching_pending_name(SdsNameListBlock *);
 int cxx_is_type_after_paren(void);
 extern char str_invalid_storage_class_for_member[];
@@ -79,7 +78,7 @@ extern char str_member_has_same_name_as_class[];
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 int typedef_tag_type(unsigned int *, SdsTypeHeader *type_header);
 extern char str_static_members_not_allowed_for_l[];
-extern int scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
 int type_base_code(unsigned char *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -175,12 +174,12 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
       cxx_base_flags = 0;
       cxx_base_classes = 0;
     }
-    if ( (short)cxx_class_depth == 16 )
+    if ( cxx_class_depth.depth == CXX_CLASS_SCOPE_LIMIT )
     {
       ccm_raw_template_message(str_maximum_class_nesting_level_exce);
-      CCM1Q_LOW_U16(cxx_class_depth) = 15;
+      cxx_class_depth.depth = CXX_CLASS_SCOPE_LIMIT - 1;
     }
-    else if ( (unsigned short)cxx_class_depth )
+    else if ( cxx_class_depth.depth )
     {
       struct_record->flags |= 0x2000u;
     }
@@ -195,8 +194,8 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
     cxx_current_class = struct_record;
     cxx_pending_names = 0;
     cxx_pending_names_count = 1;
-    cxx_class_stack[(short)cxx_class_depth] = (int)struct_record;
-    CCM1Q_LOW_U16(cxx_class_depth) = cxx_class_depth + 1;
+    cxx_class_depth.scopes[cxx_class_depth.depth] = (SdsSymbol *)struct_record;
+    ++cxx_class_depth.depth;
     if ( private_by_default )
       member_access_flags = 2048;
     cxx_member_access_specifier(&member_access_flags);
@@ -220,8 +219,8 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
       && base_list
       && !(unsigned char)member_storage
       && !(unsigned char)inline_flag
-      && (!destination.kind_qualifiers && identifier_pending && cxx_explicit_scope && CCM1Q_LOW_U16(name_lookup_cache[0])
-       || destination.kind_qualifiers && cxx_access_scope_found && cxx_access_scope_kind && CCM1Q_LOW_U16(cxx_access_scope_names[0]) && peek_token() == TOKEN_SEMICOLON) )
+      && (!destination.kind_qualifiers && identifier_pending && cxx_explicit_scope && name_lookup_cache.depth
+       || destination.kind_qualifiers && cxx_access_scope_found && cxx_access_scope_kind && cxx_access_scope_names.depth && peek_token() == TOKEN_SEMICOLON) )
     {
       cxx_access_declaration(struct_record, member_access_flags);
       if ( next_token() != TOKEN_SEMICOLON )
@@ -230,7 +229,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
     }
     untyped_declarator = 0;
     if ( compiler_options.dialect && cxx_access_scope_found && cxx_access_scope_kind )
-      cxx_check_member_access((SdsSymbol *)cxx_access_symbol, 1, (SdsSymbol *)cxx_access_scope_names[CCM1Q_LOW_I16(cxx_access_scope_names[0])], (SdsTypeHeader *)cxx_access_class, cxx_access_flags, 0, 0);
+      cxx_check_member_access((SdsSymbol *)cxx_access_symbol, 1, cxx_access_scope_names.scopes[cxx_access_scope_names.depth - 1], (SdsTypeHeader *)cxx_access_class, cxx_access_flags, 0, 0);
     if ( compiler_options.dialect
       && cxx_access_scope_found
       && !cxx_access_scope_kind
@@ -240,7 +239,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
     {
       identifier_pending = 1;
       cxx_explicit_scope = 0;
-      cxx_copy_lookup_state((void *)(name_lookup_cache), (const void *)(&cxx_class_depth));
+      cxx_copy_lookup_state(&name_lookup_cache, &cxx_class_depth);
       untyped_declarator = 1;
       destination.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
       destination.derivation_count = 0;
@@ -375,7 +374,7 @@ finish_member_type:
         {
           if ( !lib_strcmp(struct_record->name, &identifier_text) )
             report_error_with_text(str_member_has_same_name_as_class, (int)&identifier_text);
-          if ( *(unsigned short *)(scope_stack_top + 2) )
+          if ( scope_stack_top->lookup_floor )
             ccm_raw_template_message(str_static_members_not_allowed_for_l);
           member_symbol = add_member_symbol(struct_record, &member_type, member_access_flags);
           *(unsigned int *)(member_symbol + 8) |= 0x2000000u;
@@ -522,14 +521,14 @@ read_member_access_specifier:
       cxx_complete_virtual_class_layout(struct_record);
     cxx_check_class_initialization(struct_record, 1);
     cxx_current_class = saved_class_record;
-    CCM1Q_LOW_U16(cxx_class_depth) = cxx_class_depth - 1;
+    --cxx_class_depth.depth;
     cxx_class_flags = saved_class_flags;
     cxx_base_classes = saved_base_classes;
     cxx_base_flags = saved_base_flags;
     cxx_class_pending_names = cxx_pending_names;
     cxx_pending_names = saved_pending_names;
-    result = (short)cxx_class_depth;
-    if ( !(unsigned short)cxx_class_depth )
+    result = cxx_class_depth.depth;
+    if ( !cxx_class_depth.depth )
       cxx_pending_names_count = 0;
   }
   if ( !allocation_size )

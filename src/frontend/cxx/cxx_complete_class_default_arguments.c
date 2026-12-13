@@ -28,7 +28,6 @@ extern char str_member_layout_context[4];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 void cxx_merge_function_defaults(SdsSymbol *owning_class, SdsTypeHeader *type_header);
-int cxx_copy_lookup_state(void *destination, const void *source);
 char *cxx_rebuild_qualified_scope(SdsClassLookupState *);
 int header_is_function(SdsTypeHeader *type_header);
 void cxx_complete_class_default_arguments(SdsSymbol *class_record)

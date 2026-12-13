@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "symbol_lookup.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -32,7 +33,6 @@ int header_is_function(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern int cxx_call_object;
 int make_indirection(unsigned char *);
-int cxx_copy_lookup_state(void *, const void *);
 extern int cxx_call_object_flags;
 extern int cxx_explicit_scope;
 unsigned int parse_expression(int);
@@ -72,7 +72,6 @@ unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-void *cxx_push_class_scope(void *, SdsSymbol *);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *);
 int copy_words8(unsigned int *, unsigned int *);
 int ccm_find_internal_symbol(char);
@@ -81,7 +80,7 @@ int make_typed_constant(int, unsigned int *);
 extern unsigned int int_type_header[2];
 void normalize_constant(SdsExpression *node);
 unsigned int make_variable_node(int);
-extern int cxx_class_depth;
+extern SdsClassLookupState cxx_class_depth;
 SdsSymbol *cxx_this_symbol(void);
 SdsExpression *cxx_static_member_value(SdsSymbol *member);
 int ccm_template_diagnostic(char *Format, int);
@@ -113,7 +112,7 @@ extern char str_not_followed_by_identifier[];
 int implicit_function_derivations(void);
 extern char str_undeclared_symbol[];
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
-extern const SdsScopeEntry *scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 int ccm_install_internal_symbol(int, int);
 extern int current_block_scope;
 int peek_token(void);
@@ -538,7 +537,7 @@ build_typed_constant:
                       goto finish_primary_expression;
                     }
                     if ( !cxx_explicit_scope
-                      && (short)cxx_class_depth == name_lookup_cache.depth
+                      && cxx_class_depth.depth == name_lookup_cache.depth
                       && (cxx_descriptor = (SdsTypeHeader *)cxx_this_symbol()) != 0 )
                     {
                       ccm_header_base_step(&((SdsSymbol *)cxx_descriptor)->type_header, &destination);

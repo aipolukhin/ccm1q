@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 
-extern int scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 void advance_scope_stack(void)
 {
-  scope_stack_top += 4;
+  ++scope_stack_top;
 }

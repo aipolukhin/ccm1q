@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "frontend_scope.h"
 #include "ir_action_codes.h"
 #include "compiler_operators.h"
@@ -166,7 +167,7 @@ unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_re
 SdsExpression *ccm1q_prepare_node_record(unsigned int *, ccm1q_expression_view *C);
 extern char str_while[];
 int parse_asm_statement(char, int);
-extern int name_lookup_cache[];
+extern SdsClassLookupState name_lookup_cache;
 extern char str_statement_expected_use_for_n[];
 unsigned int statement(int parse_flags)
 {
@@ -1394,7 +1395,7 @@ consume_statement_semicolon:
         if ( token == TOKEN_IDENTIFIER )
         {
           copy_token_name();
-          CCM1Q_LOW_U16(name_lookup_cache[0]) = -1;
+          name_lookup_cache.depth = -1;
           goto read_label_colon;
         }
         if ( token != TOKEN_RIGHT_BRACE )

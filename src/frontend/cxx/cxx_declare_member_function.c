@@ -1,5 +1,6 @@
 /* Declares a member or friend function, handles constructor, destructor and conversion forms, records virtual overrides, and saves an inline or synthesized body. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "symbol_lookup.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
@@ -20,7 +21,6 @@ extern char str_constructor_cannot_be_virtual[];
 extern char str_constructor_has_argument_of_its_o[];
 int plain_tagged_type(unsigned char *);
 extern int cxx_lookup_pending;
-int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 extern char str_tag_name_mismatch_for_destructor[];
 extern char str_conversion_function_cannot_have_a[];
@@ -34,7 +34,6 @@ int set_derivation(int, int, int, int);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern int cxx_operator_symbol;
-SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
 int report_format_0x12(char *Format, int);
 extern char str_function_hides_type_name[];
 extern int cxx_scope_qualifier;
@@ -87,7 +86,7 @@ char *copy_token_name(void);
 void *cxx_record_pending_name(SdsNameListBlock **pending);
 extern SdsNameListBlock *cxx_pending_names;
 extern char str_member_function_for_local_class_m[];
-extern const unsigned short *scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 SdsSavedToken *record_scanned_token(SdsTokenReplay *stream, int code);
 int cxx_declare_member_function(char specifier_code, char mark_special_member, SdsTypeHeader *function_type, int declaration_kind, int access_bits, char read_inline_tokens)
 {
@@ -428,7 +427,7 @@ finish_member_record:
     }
     else
     {
-      if ( scope_stack_top[1] && specifier_code != 115 )
+      if ( scope_stack_top->lookup_floor && specifier_code != 115 )
         ccm_raw_template_message(str_member_function_for_local_class_m);
       return 0;
     }

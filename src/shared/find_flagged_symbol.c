@@ -1,46 +1,44 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
+#include "symbol_operands.h"
 
-int find_flagged_symbol(int node, int symbol_out, int flags_mask)
+enum SdsSymbolOperand find_flagged_symbol(const SdsExpression *node, SdsSymbol **symbol_out,
+                                          unsigned int flags_mask)
 {
-  int inner_symbol;
-  int node_view;
+  const SdsExpression *variable;
 
-  node_view = node;
-  if ( *(unsigned char *)(node + 10) == 19 )
+  if ( node->opcode == EXPR_INDIRECTION )
   {
-    if ( find_flagged_symbol(*(unsigned int *)(node_view + 28), &inner_symbol, flags_mask) == 1 )
+    SdsSymbol *underlying_symbol;
+    if ( find_flagged_symbol((const SdsExpression *)node->value_or_left,
+                            &underlying_symbol, flags_mask) == SDS_DIRECT_SYMBOL_OPERAND )
     {
-      *(unsigned int *)symbol_out = inner_symbol;
-      return 2;
+      *symbol_out = underlying_symbol;
+      return SDS_INDIRECT_SYMBOL_OPERAND;
     }
+    return SDS_NO_SYMBOL_OPERAND;
+  }
+
+  if ( node->opcode == EXPR_VARIABLE )
+  {
+    variable = node;
+  }
+  else if ( node->opcode == EXPR_ADD )
+  {
+    const SdsExpression *left = (const SdsExpression *)node->value_or_left;
+    const SdsExpression *right = (const SdsExpression *)node->high_word_or_right;
+    if ( left->opcode == EXPR_CONSTANT && right->opcode == EXPR_VARIABLE )
+      variable = right;
+    else if ( right->opcode == EXPR_CONSTANT && left->opcode == EXPR_VARIABLE )
+      variable = left;
     else
-    {
-      return 0;
-    }
+      return SDS_NO_SYMBOL_OPERAND;
   }
   else
   {
-    if ( *(unsigned char *)(node_view + 10) == 9 )
-    {
-      *(unsigned int *)symbol_out = *(unsigned int *)(node_view + 28);
-    }
-    else if ( *(unsigned char *)(node_view + 10) == 72
-           && *(unsigned char *)(*(unsigned int *)(node_view + 28) + 10) == 8
-           && *(unsigned char *)(*(unsigned int *)(node_view + 32) + 10) == 9 )
-    {
-      *(unsigned int *)symbol_out = *(unsigned int *)(*(unsigned int *)(node + 32) + 28);
-    }
-    else
-    {
-      node_view = node;
-      if ( *(unsigned char *)(node + 10) != 72
-        || *(unsigned char *)(*(unsigned int *)(node_view + 32) + 10) != 8
-        || *(unsigned char *)(*(unsigned int *)(node_view + 28) + 10) != 9 )
-      {
-        return 0;
-      }
-      *(unsigned int *)symbol_out = *(unsigned int *)(*(unsigned int *)(node + 28) + 28);
-    }
-    return (*(unsigned int *)(*(unsigned int *)symbol_out + 8) & flags_mask) != 0;
+    return SDS_NO_SYMBOL_OPERAND;
   }
+
+  *symbol_out = (SdsSymbol *)variable->value_or_left;
+  return (*symbol_out)->flags & flags_mask ? SDS_DIRECT_SYMBOL_OPERAND : SDS_NO_SYMBOL_OPERAND;
 }

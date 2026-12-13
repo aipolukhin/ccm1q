@@ -3,6 +3,7 @@
 #include "data_layout.h"
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+#include "cxx_parse_state.h"
 #include "driver_lifecycle.h"
 #include "driver_options.h"
 #include "driver_regions.h"
@@ -10631,7 +10632,7 @@ static uint32_t identifier_pending CCM1Q_DATA_AT(identifier_pending) = 0;
 static uint32_t cxx_declaration_seen CCM1Q_DATA_AT(cxx_declaration_seen) = 0;
 static uint32_t cxx_class_flags CCM1Q_DATA_AT(cxx_class_flags) = 0;
 CCM1Q_ZERO_SPAN(4);
-static uint8_t cxx_access_scope_names[68] CCM1Q_DATA_AT(cxx_access_scope_names) = {0};
+static SdsClassLookupState cxx_access_scope_names CCM1Q_DATA_AT(cxx_access_scope_names) = {0};
 static uint32_t specifiers_declared_tag CCM1Q_DATA_AT(specifiers_declared_tag) = 0;
 static int32_t cxx_access_scope_kind CCM1Q_DATA_AT(cxx_access_scope_kind) = 0;
 static uint32_t cxx_access_symbol CCM1Q_DATA_AT(cxx_access_symbol) = 0;
@@ -10676,10 +10677,10 @@ static uint32_t tail_merged_flag CCM1Q_DATA_AT(tail_merged_flag) = 0;
 static uint32_t internal_symbol_tail CCM1Q_DATA_AT(internal_symbol_tail) = 0;
 static SdsSymbol * identifier_buckets[256] CCM1Q_DATA_AT(identifier_buckets) = {0};
 static uint32_t register_mask_flagged CCM1Q_DATA_AT(register_mask_flagged) = 0;
-static uint32_t scope_stack_top CCM1Q_DATA_AT(scope_stack_top) = 0;
+static SdsScopeEntry *scope_stack_top CCM1Q_DATA_AT(scope_stack_top) = 0;
 static uint32_t internal_symbol_head CCM1Q_DATA_AT(internal_symbol_head) = 0;
 static uint32_t cxx_class_pending_names CCM1Q_DATA_AT(cxx_class_pending_names) = 0;
-static uint8_t cxx_class_depth[68] CCM1Q_DATA_AT(cxx_class_depth) = {0};
+static SdsClassLookupState cxx_class_depth CCM1Q_DATA_AT(cxx_class_depth) = {0};
 static uint32_t cxx_current_class CCM1Q_DATA_AT(cxx_current_class) = 0;
 static uint32_t cxx_base_classes CCM1Q_DATA_AT(cxx_base_classes) = 0;
 static uint32_t member_access_current CCM1Q_DATA_AT(member_access_current) = 0;
@@ -10828,7 +10829,7 @@ static uint32_t variable_dimension CCM1Q_DATA_AT(variable_dimension) = 0;
 static uint32_t cxx_scope_qualifier CCM1Q_DATA_AT(cxx_scope_qualifier) = 0;
 static uint8_t cxx_operator_type[8] CCM1Q_DATA_AT(cxx_operator_type) = {0};
 CCM1Q_ZERO_SPAN(8);
-static uint8_t name_lookup_cache[68] CCM1Q_DATA_AT(name_lookup_cache) = {0};
+static SdsClassLookupState name_lookup_cache CCM1Q_DATA_AT(name_lookup_cache) = {0};
 static uint32_t cxx_lookup_pending CCM1Q_DATA_AT(cxx_lookup_pending) = 0;
 static int32_t cxx_operator_symbol CCM1Q_DATA_AT(cxx_operator_symbol) = 0;
 static int32_t cxx_explicit_scope CCM1Q_DATA_AT(cxx_explicit_scope) = 0;

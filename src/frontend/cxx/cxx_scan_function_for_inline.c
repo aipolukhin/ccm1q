@@ -97,7 +97,7 @@ extern int symbol_use_limit_active;
 extern short symbol_use_limit_position;
 extern char *symbol_use_limit_message;
 extern char str_illegal_reference_to_auto_variab[];
-extern int scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 extern int statement_kinds_seen;
 int cxx_inline_parameter_flags(void);
 extern SdsSymbol *single_expression_record;
@@ -344,7 +344,7 @@ finish_function_declaration:
     queue_cxx_static_initializer(cursor);
   local_declaration_head = (SdsSymbol *)internal_symbol_tail;
   allocation_size = 0;
-  if ( *(unsigned short *)scope_stack_top )
+  if ( scope_stack_top->scope_number )
   {
     symbol_use_limit_active = 1;
     symbol_use_limit_position = definition_descriptor->parameter_scope_id;

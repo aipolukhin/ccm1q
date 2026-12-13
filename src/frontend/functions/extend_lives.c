@@ -30,7 +30,6 @@ extern char str_bdl_1_blb[];
 extern char str_bdl_2_bll[];
 int set_tagged_word(int, char, int);
 extern char str_bdb_1_bld[];
-int add_sclife(int, int, int, unsigned int event_index, int);
 extern char str_bde_1_bld[];
 extern char str_dbl_1_dlb[];
 extern char str_dbl_2_dll[];
@@ -223,8 +222,8 @@ move_lifetime_end_and_insert_home:
                       window.next.event = window.current.event;
                       window.current.kind = SDS_LIFE_HAS_LOCATION;
                       window.current.binding = chosen_binding;
-                      window.current.event = (SdsSourceLocationRecord *)add_sclife(
-                                                             (int)variable,
+                      window.current.event = add_sclife(
+                                                             variable,
                                                              home_kind,
                                                              home_place,
                                                              bit_index,
@@ -257,8 +256,8 @@ update_home_until_block_exit:
 insert_home_at_current_event:
                         window.current.kind = SDS_LIFE_HAS_LOCATION;
                         window.current.binding = chosen_binding;
-                        window.current.event = (SdsSourceLocationRecord *)add_sclife(
-                                                               (int)variable,
+                        window.current.event = add_sclife(
+                                                               variable,
                                                                home_kind,
                                                                home_place,
                                                                bit_index,
@@ -271,16 +270,16 @@ insert_home_at_current_event:
 insert_home_and_lifetime_end:
                       window.current.kind = SDS_LIFE_HAS_LOCATION;
                       window.current.binding = chosen_binding;
-                      window.current.event = (SdsSourceLocationRecord *)add_sclife(
-                                                             (int)variable,
+                      window.current.event = add_sclife(
+                                                             variable,
                                                              home_kind,
                                                              home_place,
                                                              bit_index,
                                                              1);
                       window.next.kind = SDS_LIFE_LOCATION_END;
                       window.next.binding = chosen_binding;
-                      window.next.event = (SdsSourceLocationRecord *)add_sclife(
-                                                             (int)variable,
+                      window.next.event = add_sclife(
+                                                             variable,
                                                              0,
                                                              0,
                                                              bit_index + 1,
@@ -292,8 +291,8 @@ insert_home_and_lifetime_end:
 insert_home_until_block_exit:
                       window.current.kind = SDS_LIFE_HAS_LOCATION;
                       window.current.binding = chosen_binding;
-                      window.current.event = (SdsSourceLocationRecord *)add_sclife(
-                                                             (int)variable,
+                      window.current.event = add_sclife(
+                                                             variable,
                                                              home_kind,
                                                              home_place,
                                                              bit_index,

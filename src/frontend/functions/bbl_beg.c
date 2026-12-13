@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "ir_action_codes.h"
 
 int lib_printf(const char *const Format, ...);
 extern char str_bbl_beg_bn[];
@@ -23,6 +24,6 @@ int bbl_beg(int predecessor_block)
   current_block = predecessor_block;
   result = bb_beg();
   current_block = saved_current_block;
-  *(unsigned int *)(result + 4) |= 8u;
+  ((SdsSourceFlowBlock *)result)->flags |= SDS_BLOCK_ENDED;
   return result;
 }

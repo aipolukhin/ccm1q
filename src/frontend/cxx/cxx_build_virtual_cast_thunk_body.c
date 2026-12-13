@@ -1,5 +1,6 @@
 /* Builds a synthesized body for construction, destruction, copy construction or assignment. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "nominal_record_fields.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -8,7 +9,7 @@ SdsExpression *make_variable_node(int);
 SdsExpression *make_indirection(SdsExpression *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-extern int scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 SdsExpression *make_int_constant(unsigned int);
 unsigned int cxx_has_virtual_base(SdsSymbol *record);
 SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, int);
@@ -44,9 +45,9 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int
   class_descriptor = struct_descriptor(&destination);
   if ( cxx_symbol_scope_id(class_descriptor) )
   {
-    scope_stack_top -= 4;
-    *(unsigned short *)scope_stack_top = cxx_symbol_scope_id(class_descriptor);
-    *(unsigned short *)(scope_stack_top + 2) = 0;
+    --scope_stack_top;
+    scope_stack_top->scope_number = cxx_symbol_scope_id(class_descriptor);
+    scope_stack_top->lookup_floor = 0;
   }
   switch ( thunk_kind )
   {
@@ -59,7 +60,7 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int
         goto build_method_call;
       }
       if ( cxx_symbol_scope_id(class_descriptor) )
-        scope_stack_top += 4;
+        ++scope_stack_top;
       return cxx_synthesize_default_constructor((SdsSymbol *)class_descriptor, object_expression, 0);
     case 2:
       generated_body = cxx_synthesize_destructor((SdsSymbol *)class_descriptor, object_expression, 2, 0, 0);
@@ -94,7 +95,7 @@ build_method_call:
       ccm_template_error(str_dovcthk);
 finish_thunk_body:
       if ( cxx_symbol_scope_id(class_descriptor) )
-        scope_stack_top += 4;
+        ++scope_stack_top;
       return generated_body;
   }
 }

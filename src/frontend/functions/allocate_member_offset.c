@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "options_file.h"
 
 int backend_type_size_bytes(SdsTypeHeader *type_header);
@@ -8,7 +9,7 @@ int nominal_record_unflagged(void);
 int is_struct_or_union_type(const SdsTypeHeader *source_type);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_type_has_outermost_scope(void *descriptor, void *reference_record);
-extern int cxx_class_depth;
+extern SdsClassLookupState cxx_class_depth;
 int argument_promotion_code(SdsTypeHeader *type_header);
 int type_base_code(unsigned char *);
 extern short ccm_type_widths[];

@@ -1,12 +1,11 @@
 /* Resolves qualified and unqualified typedef or tag names, records the class search state and checks access when applicable. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
-int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
-int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
 int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 extern char identifier_text;
@@ -16,10 +15,9 @@ extern int cxx_access_flags;
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 int nominal_record_unflagged(void);
 int ccm_find_internal_symbol(char);
-extern const unsigned short *scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern unsigned short symbol_length_limit;
-SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
 SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_global_scope, int *qualification_out)
 {
   int resolved_access;
@@ -98,7 +96,7 @@ SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_gl
     else if ( scope_search->depth )
     {
       symbol = 0;
-      if ( scope_stack_top[1] )
+      if ( scope_stack_top->lookup_floor )
       {
         symbol = (SdsSymbol *)ccm_find_internal_symbol(8);
         if ( symbol )
@@ -155,7 +153,7 @@ SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_gl
       {
         symbol = 0;
         scope_search->depth = 0;
-        if ( scope_stack_top[1] && !lookup_flags )
+        if ( scope_stack_top->lookup_floor && !lookup_flags )
           symbol = (SdsSymbol *)ccm_find_internal_symbol(9);
       }
     }

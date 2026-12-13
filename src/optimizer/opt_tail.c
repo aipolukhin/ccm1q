@@ -18,7 +18,7 @@ void *find_extent(void *, int, int);
 int record_tail_match(unsigned int *);
 extern char str_opt_tail_pre_merging[];
 extern int tail_merged_flag;
-int split_tail(int, int);
+SdsSourceFlowBlock *split_tail(SdsSourceFlowBlock *, SdsAction *);
 extern char str_opt_tail_new_branch_point[];
 extern char tail_split_branch_arrow[];
 extern char tail_split_branch_separator[];
@@ -139,7 +139,7 @@ int opt_tail(unsigned int *first_block)
           match_record = match;
           if ( match[1] != split_count )
           {
-            branch_point = split_tail(match_record[5], match_record[6]);
+            branch_point = (int)split_tail((SdsSourceFlowBlock *)(match_record[5]), (SdsAction *)(match_record[6]));
             split_count = match_record[1];
             if ( compiler_options.dump_function_passes )
             {

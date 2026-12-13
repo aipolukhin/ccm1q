@@ -32,8 +32,6 @@ SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int header_is_function(SdsTypeHeader *type_header);
 int base_type_is_array(SdsTypeHeader *type_header);
-int cxx_copy_lookup_state(void *destination, const void *source);
-int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
 int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 int ccm_find_internal_symbol(char lookup_flags);

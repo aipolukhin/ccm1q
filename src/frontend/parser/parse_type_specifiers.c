@@ -23,10 +23,9 @@ extern int cxx_pending_names;
 extern int cxx_pending_names_count;
 extern int cxx_explicit_scope;
 extern int cxx_access_scope_kind;
-int cxx_copy_lookup_state(void *, const void *);
-extern int name_lookup_cache[];
-extern int cxx_access_scope_names[17];
-extern int cxx_class_depth[];
+extern SdsClassLookupState name_lookup_cache;
+extern SdsClassLookupState cxx_access_scope_names;
+extern SdsClassLookupState cxx_class_depth;
 extern char str_invalid_type_combination[];
 extern int char_kind_code;
 extern int cxx_access_scope_found;
@@ -83,7 +82,7 @@ int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_cla
   int symbol_tail_before;
   int volatile_keyword;
   int struct_alignment;
-  unsigned short saved_class_lookup[34];
+  SdsClassLookupState saved_class_lookup;
   int token_value;
   int defines_type;
   SdsSymbol *cursor;
@@ -162,9 +161,9 @@ resolve_typedef_name:
         {
           cxx_explicit_scope = cxx_access_scope_kind;
           if ( cxx_access_scope_kind )
-            cxx_copy_lookup_state((void *)(name_lookup_cache), (const void *)(cxx_access_scope_names));
+            cxx_copy_lookup_state(&name_lookup_cache, &cxx_access_scope_names);
           else
-            cxx_copy_lookup_state((void *)(name_lookup_cache), (const void *)(cxx_class_depth));
+            cxx_copy_lookup_state(&name_lookup_cache, &cxx_class_depth);
         }
 complete_declared_type:
         if ( base_keyword != TOKEN_KEYWORD_STRUCT )
@@ -527,15 +526,15 @@ start_tagged_type:
         }
         else
         {
-          saved_class_lookup[0] = 0;
+          saved_class_lookup.depth = 0;
           if ( !nominal_record_unflagged() && cxx_current_class )
           {
-            cxx_copy_lookup_state((void *)(saved_class_lookup), (const void *)(cxx_class_depth));
-            CCM1Q_LOW_U16(cxx_class_depth[0]) = 0;
+            cxx_copy_lookup_state(&saved_class_lookup, &cxx_class_depth);
+            cxx_class_depth.depth = 0;
           }
           parse_member_declarations(6 - (aggregate_keyword == TOKEN_KEYWORD_STRUCT), (SdsSymbol *)tag_symbol, symbol_tail_before, class_keyword, token_value == TOKEN_COLON);
-          if ( saved_class_lookup[0] )
-            cxx_copy_lookup_state((void *)(cxx_class_depth), (const void *)(saved_class_lookup));
+          if ( saved_class_lookup.depth )
+            cxx_copy_lookup_state(&cxx_class_depth, &saved_class_lookup);
         }
         advance_scope_stack();
         defines_type = 1;

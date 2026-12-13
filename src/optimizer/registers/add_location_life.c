@@ -1,18 +1,20 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
+#include "symbol_kinds.h"
 
-unsigned int add_sclife(int, int, int, int, unsigned int);
 unsigned int add_lifetime_label(int, unsigned int, int, int, int);
 int add_location_life(int variable, int home_class, int home_value, int event)
 {
-  int result;
+  SdsSourceVariableAnalysis *binding = (SdsSourceVariableAnalysis *)variable;
+  SdsSourceLocationRecord *record;
 
-  result = add_sclife(variable, home_class, home_value, event, 0);
-  if ( result )
+  record = add_sclife(binding, home_class, home_value, event, 0);
+  if ( record )
   {
-    if ( (*(unsigned char *)(variable + 8) & 8) != 0 )
-      *(unsigned int *)(result + 8) |= 8u;
+    if ( (binding->flags & SDS_SYMBOL_SUPPRESS_OUTPUT) != 0 )
+      record->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
     else
-      return add_lifetime_label(result, *(unsigned int *)(result + 44), home_class, home_value, variable);
+      return add_lifetime_label((int)record, record->event_position, home_class, home_value, variable);
   }
-  return result;
+  return (int)record;
 }

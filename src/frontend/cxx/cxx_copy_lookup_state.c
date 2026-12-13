@@ -1,19 +1,16 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 
-int cxx_copy_lookup_state(void *, const void *);
-
-/* O(n) time and O(1) space. The two bytes after the count stay untouched. */
-int cxx_copy_lookup_state(void *destination, const void *source)
+/* O(n) time and O(1) space. Copy active entries back to front and leave
+ * the destination's reserved word and inactive entries in place. */
+int cxx_copy_lookup_state(SdsClassLookupState *destination, const SdsClassLookupState *source)
 {
-  int count = *(const short *)source;
-  *(short *)destination = (short)count;
-  unsigned int *destination_entries = (unsigned int *)((char *)destination + 4);
-  const unsigned int *source_entries = (const unsigned int *)((const char *)source + 4);
-
-  for (int remaining = count; remaining > 0;)
+  int count = source->depth;
+  destination->depth = count;
+  for ( int remaining = count; remaining > 0; )
   {
     --remaining;
-    destination_entries[remaining] = source_entries[remaining];
+    destination->scopes[remaining] = source->scopes[remaining];
   }
   return count < 0 ? count : 0;
 }

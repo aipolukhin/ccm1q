@@ -1,16 +1,15 @@
 /* Checks for a parenthesized identifier without a visible ordinary symbol and restores the saved lookahead position on failure. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "scanner_tokens.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 
 char *copy_token_name(void);
 int next_token(void);
-int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 int ccm_find_internal_symbol(char);
-extern int scope_stack_top;
-SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
+extern SdsScopeEntry *scope_stack_top;
 void *cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *saved);
 int cxx_is_parenthesized_declarator_name(SdsDeclaratorLookahead *saved)
 {
@@ -32,7 +31,7 @@ int cxx_is_parenthesized_declarator_name(SdsDeclaratorLookahead *saved)
         if ( lookup_scope.depth )
         {
           visible_symbol = 0;
-          if ( *(unsigned short *)(scope_stack_top + 2) )
+          if ( scope_stack_top->lookup_floor )
           {
             visible_symbol = (SdsSymbol *)ccm_find_internal_symbol(8);
             if ( visible_symbol )

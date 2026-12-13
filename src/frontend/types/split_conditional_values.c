@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
-int bbl_split(int, int);
+SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *, SdsAction *);
 int bbl_aexp(int, int);
 int copy_words8(unsigned int *, unsigned int *);
 int header_is_void(unsigned char *);
@@ -73,7 +73,7 @@ SdsExpression *split_conditional_values(int *block_slot, int split_item, int tre
   if ( tree_opcode == EXPR_COMMA )
   {
     *changed_flags |= 1u;
-    comma_tail_block = bbl_split(*block_slot, split_item);
+    comma_tail_block = (int)bbl_split((SdsSourceFlowBlock *)(*block_slot), (SdsAction *)(split_item));
     bbl_aexp(*block_slot, *(unsigned int *)(tree_node + 28));
     *block_slot = comma_tail_block;
     copy_words8(comma_type, (unsigned int *)tree_node);
@@ -107,7 +107,7 @@ SdsExpression *split_conditional_values(int *block_slot, int split_item, int tre
   else
   {
     *changed_flags |= 1u;
-    continuation_block = bbl_split(*block_slot, split_item);
+    continuation_block = (int)bbl_split((SdsSourceFlowBlock *)(*block_slot), (SdsAction *)(split_item));
     conditional_node = tree_node;
     negated_test = make_logical_not(*(SdsExpression **)(tree_node + 28));
     test_branch_block = bbl_ebcc(*block_slot, (int)negated_test, &test_false_block);

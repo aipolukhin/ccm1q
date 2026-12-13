@@ -3,7 +3,6 @@
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 
-int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 SdsSymbol *cxx_find_lookahead_type(int flags, SdsClassLookupState *lookup_state);
 char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *saved);

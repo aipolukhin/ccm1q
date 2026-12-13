@@ -1,5 +1,6 @@
 /* Restore the saved parser stream and member scope, then compile a deferred definition or synthesize the thunk fallback. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "options_file.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -16,7 +17,7 @@ extern char position_saved;
 extern char identifier_text[256];
 extern char cxx_deferred_definition_message[];
 extern SdsClassLookupState cxx_class_depth;
-extern short *scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 extern SdsSymbol *cxx_current_class;
 extern SdsSymbol *cxx_function_record;
 char report_warning_with_text(char *format, int argument);
@@ -64,9 +65,9 @@ char cxx_emit_deferred_definition(SdsSymbol *function_record)
         cxx_current_class = 0;
         cxx_function_record = 0;
     } else {
-        scope_stack_top -= 2;
-        scope_stack_top[0] = (short)cxx_symbol_scope_id(function_record);
-        scope_stack_top[1] = 0;
+        --scope_stack_top;
+        scope_stack_top->scope_number = (short)cxx_symbol_scope_id(function_record);
+        scope_stack_top->lookup_floor = 0;
         cxx_reinsert_deferred_parameters(function_record);
         cxx_rebuild_qualified_scope(&cxx_class_depth);
         cxx_current_class = cxx_class_depth.scopes[cxx_class_depth.depth - 1];
@@ -77,7 +78,7 @@ char cxx_emit_deferred_definition(SdsSymbol *function_record)
     copy_words8((unsigned int *)&function_type, (const unsigned int *)&function_record->type_header);
     dofunc(&function_type, 89, emit_body);
     if (qualified)
-        scope_stack_top += 2;
+        ++scope_stack_top;
     token_replay_list = 0;
     position_saved = saved_position_flag;
     return saved_position_flag;

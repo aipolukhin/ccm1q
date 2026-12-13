@@ -1,8 +1,9 @@
 /* Finds the class context for a member function declarator, taking it from the last derivation or the current class lookup scope. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
-extern int name_lookup_cache[];
+extern SdsClassLookupState name_lookup_cache;
 extern char identifier_text;
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
@@ -24,10 +25,10 @@ SdsSymbol *cxx_member_function_scope(const SdsDerivationEntry *derivations, int 
       return 0;
   }
 
-  const short depth = CCM1Q_LOW_I16(name_lookup_cache[0]);
+  const short depth = name_lookup_cache.depth;
   if ( !depth )
     return 0;
-  SdsSymbol *class_scope = (SdsSymbol *)name_lookup_cache[depth];
+  SdsSymbol *class_scope = (SdsSymbol *)name_lookup_cache.scopes[depth - 1];
   if ( !identifier_text )
     return class_scope;
 

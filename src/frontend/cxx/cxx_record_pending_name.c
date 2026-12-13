@@ -2,9 +2,7 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 
-int cxx_copy_lookup_state(void *, const void *);
 extern SdsClassLookupState cxx_class_depth;
-SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
 int ccm_find_internal_symbol(char);
 SdsSymbol *find_identifier_in_record_list(const void *);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);

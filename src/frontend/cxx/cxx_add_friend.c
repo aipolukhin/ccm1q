@@ -2,12 +2,13 @@
  * A friend declared here also moves the newly introduced tag records out
  * of the declaring class's symbol chain. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "cxx_parse_state.h"
 
 extern SdsSymbol *cxx_current_class;
 extern SdsSymbol *friend_tag_start;
 extern SdsSymbol *internal_symbol_tail;
-extern unsigned short *scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 extern SdsClassLookupState cxx_active_lookup;
 extern int friend_tag_declared_here;
 extern char str_dfrnd[];
@@ -40,7 +41,7 @@ SdsSymbol *cxx_add_friend(SdsSymbol *friend_list, SdsTypeHeader *type)
         friend_list->next = cxx_current_class;
         if (cxx_active_lookup.depth == 1) {
             cxx_insert_symbol_at_scope(friend_tag_start, 0);
-            __builtin_memcpy(&friend_tag_start->lookup_scope, scope_stack_top + 2, sizeof(unsigned short));
+            friend_tag_start->lookup_scope = scope_stack_top[1].scope_number;
         }
     }
 

@@ -106,7 +106,7 @@ int report_format2_0x1b(char *Format, int, int);
 extern char str_without_prototype;
 extern char str_definition_2[];
 int warning_enabled(int, char *, ...);
-extern int cxx_class_depth[];
+extern SdsClassLookupState cxx_class_depth;
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char prototype_exempt_name[];
 char cxx_report_overload_mismatch(SdsTypeHeader *, SdsTypeHeader *);
@@ -474,7 +474,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
           ccm_set_descriptor_count(function_descriptor, previous_argument_count, &identifier_text, 1);
         }
         if ( warning_enabled(compiler_options.additional_warning_level, &str_without_prototype)
-          && (!compiler_options.dialect || !CCM1Q_LOW_U16(cxx_class_depth[0]))
+          && (!compiler_options.dialect || !cxx_class_depth.depth)
           && (previous_descriptor->flags_and_parameter_count & 1) == 0
           && lib_strcmp(&identifier_text, prototype_exempt_name) )
         {
@@ -522,7 +522,7 @@ report_function_redefinition:
   }
   else if ( storage_class != 66
          && storage_class != 89
-         && (!compiler_options.dialect || !CCM1Q_LOW_U16(cxx_class_depth[0]))
+         && (!compiler_options.dialect || !cxx_class_depth.depth)
          && warning_enabled(compiler_options.additional_warning_level, &str_without_prototype)
          && lib_strcmp(&identifier_text, prototype_exempt_name_2) )
   {

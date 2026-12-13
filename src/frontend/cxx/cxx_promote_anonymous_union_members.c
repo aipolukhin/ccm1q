@@ -1,6 +1,7 @@
 /* Expose anonymous union members in the surrounding class or
  * scope. Outside a class the member names share one storage declaration. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -41,7 +42,7 @@ extern SdsNameListBlock *cxx_anonymous_member_paths;
 extern int cxx_anonymous_member_path_count;
 extern int allocation_size;
 extern int current_block_scope;
-extern const short *scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 extern char identifier_text;
 void cxx_promote_anonymous_union_members(int, int, SdsTypeHeader *,
                                                 SdsNameListBlock *const *, const short *);
@@ -114,14 +115,14 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
                 cxx_declare_nested_type(&record->type_header, (record->record_class == SDS_SYMBOL_TYPEDEF) + 1);
                 if (record_class == 'b' && !(record->flags & 0x400u))
                     __builtin_memcpy(&record->payload, &object_size_or_member_offset, sizeof(unsigned int));
-                __builtin_memcpy(&record->lookup_scope, scope_stack_top, sizeof(short));
+                record->lookup_scope = scope_stack_top->scope_number;
                 break;
             }
 
             if (ccm_find_internal_symbol(lookup_mode))
                 report_error_with_text("identifier '%s' redefined", (int)&identifier_text);
             if (record_class == 'c' || (record->flags & 0x400u)) {
-                cxx_insert_symbol_at_scope(record, *scope_stack_top);
+                cxx_insert_symbol_at_scope(record, (short)scope_stack_top->scope_number);
                 break;
             }
 
@@ -178,9 +179,9 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
                 }
             }
             if (nominal_record_unflagged())
-                __builtin_memcpy(&record->lookup_scope, scope_stack_top, sizeof(short));
+                record->lookup_scope = scope_stack_top->scope_number;
             else
-                cxx_insert_symbol_at_scope(record, *scope_stack_top);
+                cxx_insert_symbol_at_scope(record, (short)scope_stack_top->scope_number);
 
             unsigned int tag_value;
             __builtin_memcpy(&tag_value, &record->payload, sizeof(tag_value));

@@ -16,7 +16,6 @@ char cxx_report_ambiguous_lookup(int lookup_class, int path, int base_class);
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base, int *fixed_offset, int *virtual_offset);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method);
-void *cxx_push_class_scope(void *lookup, SdsSymbol *owner);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member, SdsClassLookupState *scope);
 SdsSymbol *cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSymbol *expected_owner, int *member_offset, int *virtual_offset)
 {

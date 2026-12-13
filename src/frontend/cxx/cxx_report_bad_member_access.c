@@ -6,8 +6,6 @@
 
 int next_token(void);
 char *copy_token_name(void);
-int cxx_copy_lookup_state(void *, const void *);
-SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
 char cxx_report_ambiguous_lookup(int, int, int);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *,
                                           SdsTypeHeader *, int, SdsTypeHeader *, int);

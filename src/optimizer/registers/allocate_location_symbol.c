@@ -1,24 +1,26 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "memory_options.h"
+#include "symbol_kinds.h"
 
 extern SdsVirtualPool *symbol_pool;
-int *allocate_location_symbol(int *result_slot)
-{
-  int symbol;
 
-  *result_slot = bufd_ptrs(symbol_pool, 52);
-  symbol = *result_slot;
-  *(unsigned int *)symbol = 0;
-  *(unsigned int *)(symbol + 4) = 0;
-  *(unsigned short *)(symbol + 16) = 0;
-  *(unsigned int *)(symbol + 12) = 0;
-  *(unsigned short *)(symbol + 18) = 0;
-  *(unsigned char *)(symbol + 21) = 0;
-  *(unsigned char *)(symbol + 20) = 81;
-  *(unsigned int *)(symbol + 8) = 64;
-  *(unsigned char *)(symbol + 24) = 0;
-  *(unsigned char *)(symbol + 25) = 0;
-  *(unsigned int *)(symbol + 32) = 0;
-  *(unsigned char *)(symbol + 48) = 0;
-  return result_slot;
+SdsSourceLocationRecord *allocate_location_symbol(void)
+{
+  /* Location entries share the symbol pool's named allocation size. */
+  SdsSymbol *symbol = (SdsSymbol *)bufd_ptrs(symbol_pool, sizeof(*symbol));
+
+  symbol->next = 0;
+  symbol->payload = 0;
+  symbol->lookup_scope = 0;
+  symbol->generated_label = 0;
+  symbol->saved_token_position = 0;
+  symbol->declared_linkage = 0;
+  symbol->record_class = SDS_SYMBOL_OBJECT_PIECE;
+  symbol->flags = SDS_SYMBOL_HAS_TYPE_RECORD;
+  symbol->type_header.kind_qualifiers = 0;
+  symbol->type_header.derivation_count = 0;
+  symbol->hash_next = 0;
+  symbol->name[0] = 0;
+  return (SdsSourceLocationRecord *)symbol;
 }

@@ -42,7 +42,6 @@ extern char str_missing_explicit_argument_list[];
 extern char str_cannot_declare_functions_in_data[];
 extern char str_cannot_declare_one_function_insi[];
 extern SdsSymbol *cxx_current_class;
-int cxx_copy_lookup_state(void *, const void *);
 extern SdsClassLookupState cxx_class_depth;
 extern char str_extern_function_cannot_be_inl[];
 extern SdsSymbol *cxx_function_record;

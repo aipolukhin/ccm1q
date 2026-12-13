@@ -1,5 +1,6 @@
 /* Follows the primary table chain, resolves overrides, and emits direct entries, pure handlers or adjustment thunks. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "ir_data_actions.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -35,8 +36,7 @@ unsigned char *ccm_symbol_text(int);
 char *lib_strcat(char *Destination, const char *Source);
 int backend_type_class(SdsTypeHeader *type_header);
 int cxx_base_offset(SdsSymbol *, SdsSymbol *, int *, int *);
-void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
-extern int scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *, SdsClassLookupState *);
 extern char str_vt_gen2[];
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
@@ -181,13 +181,13 @@ int cxx_emit_virtual_table_entries(
           if ( cxx_symbol_scope_id(lookup_state.scopes[0]) )
           {
             scope_pushed = 1;
-            scope_stack_top -= 4;
-            *(unsigned short *)scope_stack_top = cxx_symbol_scope_id(lookup_state.scopes[0]);
-            *(unsigned short *)(scope_stack_top + 2) = 0;
+            --scope_stack_top;
+            scope_stack_top->scope_number = cxx_symbol_scope_id(lookup_state.scopes[0]);
+            scope_stack_top->lookup_floor = 0;
           }
           class_record = cxx_find_or_declare_qualified_method(override_method, &lookup_state);
           if ( scope_pushed )
-            scope_stack_top += 4;
+            ++scope_stack_top;
           if ( class_record->record_class == 8 && (CCM1Q_BYTE_1(class_record->flags) & 0x44) == 0x40 )
           {
             if ( scope_pushed )

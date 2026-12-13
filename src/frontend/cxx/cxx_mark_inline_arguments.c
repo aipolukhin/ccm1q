@@ -1,10 +1,11 @@
 /* Mark actual arguments whose inline formals require temporary storage. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+#include "symbol_kinds.h"
+#include "symbol_operands.h"
 
 int poll_break(void);
 extern int poll_break_counter;
-int find_flagged_symbol(int, int, int);
 void cxx_mark_inline_arguments(const SdsExpression *expression, SdsSymbol *const *formals, int *needs_temporary, int argument_count)
 {
   if ( (unsigned int)++poll_break_counter >= 10 )
@@ -14,10 +15,10 @@ void cxx_mark_inline_arguments(const SdsExpression *expression, SdsSymbol *const
 
   cxx_mark_inline_arguments((const SdsExpression *)expression->pending_effects, formals, needs_temporary, argument_count);
   SdsSymbol *symbol;
-  const int use = find_flagged_symbol((int)expression, (int)&symbol, 0x200);
-  if ( use == 2 && ((const SdsExpression *)expression->value_or_left)->opcode == EXPR_VARIABLE )
+  const enum SdsSymbolOperand use = find_flagged_symbol(expression, &symbol, SDS_SYMBOL_FORMAL_PARAMETER);
+  if ( use == SDS_INDIRECT_SYMBOL_OPERAND && ((const SdsExpression *)expression->value_or_left)->opcode == EXPR_VARIABLE )
     return;
-  if ( use == 1 || use == 2 )
+  if ( use == SDS_DIRECT_SYMBOL_OPERAND || use == SDS_INDIRECT_SYMBOL_OPERAND )
   {
     for ( int index = 0; index < argument_count; ++index )
     {
@@ -37,10 +38,10 @@ void cxx_mark_inline_arguments(const SdsExpression *expression, SdsSymbol *const
     /* Visit the right operand before recording uses of the destination. */
     cxx_mark_inline_arguments((const SdsExpression *)expression->high_word_or_right, formals, needs_temporary, argument_count);
     const SdsExpression *left = (const SdsExpression *)expression->value_or_left;
-    const int destination_use = find_flagged_symbol((int)left, (int)&symbol, 0x200);
-    if ( destination_use == 0 || destination_use == 1 )
+    const enum SdsSymbolOperand destination_use = find_flagged_symbol(left, &symbol, SDS_SYMBOL_FORMAL_PARAMETER);
+    if ( destination_use == SDS_NO_SYMBOL_OPERAND || destination_use == SDS_DIRECT_SYMBOL_OPERAND )
       cxx_mark_inline_arguments(left, formals, needs_temporary, argument_count);
-    else if ( destination_use == 2 )
+    else if ( destination_use == SDS_INDIRECT_SYMBOL_OPERAND )
     {
       for ( int index = 0; index < argument_count; ++index )
       {

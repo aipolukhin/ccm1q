@@ -1,48 +1,50 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 
 int ccm_template_error(char *Source);
 extern char str_bbc_hascode_unknown_action[];
-int bbc_hascode(int block)
+int bbc_hascode(int block_address)
 {
-  int *action;
+  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
+  SdsAction *action;
   int has_code;
 
   has_code = 0;
-  for ( action = *(int **)(block + 16); !has_code && action; action = (int *)*action )
+  for ( action = block->first_action; !has_code && action; action = action->next )
   {
-    switch ( *((unsigned char *)action + 21) )
+    switch ( action->kind )
     {
-      case 1:
-      case 2:
-      case 3:
-      case 4:
-      case 0x15:
+      case SDS_ACTION_EXPRESSION:
+      case SDS_ACTION_BIND_TEMPORARY:
+      case SDS_ACTION_ASSIGN_PARAMETER:
+      case SDS_ACTION_INLINE_ASSEMBLY:
+      case SDS_ACTION_CONVERT_PARAMETER:
         has_code = 1;
         break;
-      case 5:
-      case 6:
-      case 7:
-      case 8:
-      case 9:
-      case 0xA:
-      case 0xB:
-      case 0xC:
-      case 0xD:
-      case 0xE:
-      case 0xF:
-      case 0x10:
-      case 0x11:
-      case 0x12:
-      case 0x13:
-      case 0x14:
-      case 0x17:
-      case 0x18:
-      case 0x19:
-      case 0x1A:
-      case 0x1B:
-      case 0x1C:
-      case 0x1D:
-      case 0x1E:
+      case SDS_ACTION_SOURCE_LABEL:
+      case SDS_ACTION_LISTING_OPEN:
+      case SDS_ACTION_LISTING_SUSPEND:
+      case SDS_ACTION_LISTING_RESUME:
+      case SDS_ACTION_LISTING_LINES:
+      case SDS_ACTION_VARIABLE_HOME:
+      case SDS_ACTION_DATA_STRING:
+      case SDS_ACTION_DATA_INTEGER:
+      case SDS_ACTION_DATA_FLOAT:
+      case SDS_ACTION_DATA_PADDING:
+      case SDS_ACTION_DATA_ADDRESS:
+      case SDS_ACTION_DATA_LABEL:
+      case SDS_ACTION_DATA_SPACE:
+      case SDS_ACTION_DECLARE_LOCAL:
+      case SDS_ACTION_DECLARE_PARAMETER:
+      case SDS_ACTION_NO_OP:
+      case SDS_ACTION_BLOCK_TAIL:
+      case SDS_ACTION_SCOPE_BEGIN:
+      case SDS_ACTION_SCOPE_END:
+      case SDS_ACTION_SAVE_CODEGEN_CONTEXT:
+      case SDS_ACTION_RESTORE_CODEGEN_CONTEXT:
+      case SDS_ACTION_COLLAPSED_INCREMENT:
+      case SDS_ACTION_ELIDED_EXPRESSION:
+      case SDS_ACTION_FUNCTION_ENTRY:
         continue;
       default:
         ccm_template_error(str_bbc_hascode_unknown_action);
@@ -50,8 +52,8 @@ int bbc_hascode(int block)
     }
   }
   if ( has_code )
-    *(unsigned int *)(block + 4) |= 0x10u;
+    block->flags |= SDS_BLOCK_HAS_CODE;
   else
-    *(unsigned int *)(block + 4) &= ~0x10u;
+    block->flags &= ~SDS_BLOCK_HAS_CODE;
   return has_code;
 }

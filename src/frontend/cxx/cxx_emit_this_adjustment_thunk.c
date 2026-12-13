@@ -8,7 +8,7 @@
 
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-extern int scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 int ccm_template_error(char *Source);
 extern char str_dovfthk[];
 extern char str_this_adj[];
@@ -58,15 +58,15 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
   lib_strcpy(&identifier_text, thunk_record->name);
   if ( cxx_symbol_scope_id(thunk_record) )
   {
-    scope_stack_top -= 4;
-    *(unsigned short *)scope_stack_top = cxx_symbol_scope_id(symbol_view);
-    *(unsigned short *)(scope_stack_top + 2) = 0;
+    --scope_stack_top;
+    scope_stack_top->scope_number = cxx_symbol_scope_id(symbol_view);
+    scope_stack_top->lookup_floor = 0;
   }
   target_symbol = (SdsDerivationEntry *)find_symbol_of_type(0, &symbol_view->type_header);
   if ( !target_symbol )
     ccm_template_error(str_dovfthk);
   if ( cxx_symbol_scope_id(thunk_record) )
-    scope_stack_top += 4;
+    ++scope_stack_top;
   lib_strcpy(&identifier_text, str_this_adj);
   adjustment_helper = ccm_find_internal_symbol(0);
   if ( !adjustment_helper )

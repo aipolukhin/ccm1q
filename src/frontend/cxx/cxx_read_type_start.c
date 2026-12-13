@@ -4,7 +4,6 @@
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
 
-int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 int next_token(void);
 char *copy_token_name(void);

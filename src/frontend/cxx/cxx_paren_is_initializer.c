@@ -11,7 +11,6 @@ void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *);
 int cxx_is_noninitializer_prefix(int);
 int cxx_read_type_start(int *);
 void *cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *);
-int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 extern SdsClassLookupState name_lookup_cache;
 extern int cxx_explicit_scope;

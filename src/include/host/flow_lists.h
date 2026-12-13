@@ -12,6 +12,7 @@ enum SdsLifeState {
 enum {
     SDS_LOCATION_KIND_SHIFT = 28,
     SDS_LOCATION_KIND_MASK = 7,
+    SDS_LOCATION_VALUE_MASK = (1u << SDS_LOCATION_KIND_SHIFT) - 1,
     SDS_LOCATION_FUNCTION_END = 0x40000,
 };
 
@@ -35,6 +36,9 @@ SdsSourceBinding *get_life_info(SdsLifeInfo *info, SdsSourceVariableAnalysis *va
 SdsSourceBinding *slide_life_window(SdsLifeWindow *window, SdsSourceVariableAnalysis *variable,
                                     unsigned int position, SdsSourceScopeOwner *owner);
 void *set_record_event(SdsSourceLocationRecord *record, unsigned int position);
+SdsSourceLocationRecord *allocate_location_symbol(void);
+SdsSourceLocationRecord *add_sclife(SdsSourceVariableAnalysis *variable, int location_kind,
+                                  int location_bits, unsigned int event_index, int record_label);
 
 enum { SDS_LOOP_MEMBERS_PER_CHUNK = 24 };
 

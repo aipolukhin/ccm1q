@@ -1,17 +1,16 @@
 /* Resolves the current qualified or unqualified identifier as a destructor, operator or ordinary member and records any base path and access result. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 #include "scanner_tokens.h"
 
 extern int cxx_lookup_pending;
 extern int cxx_explicit_scope;
-int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 int next_token(void);
 int cxx_parse_qualified_destructor_name(int *, SdsClassLookupState *);
 extern char identifier_text[256];
-int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
 void cxx_parse_operator_name(int *, SdsTypeHeader *);
 extern int cxx_operator_symbol;
 extern SdsTypeHeader cxx_operator_type;
@@ -19,8 +18,7 @@ SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 int ccm_find_internal_symbol(char);
-extern int scope_stack_top;
-SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
+extern SdsScopeEntry *scope_stack_top;
 SdsSymbol *cxx_lookup_name(int initial_token, int force_unqualified, SdsClassLookupState *lookup_scope, SdsTypeHeader **path_out, int *access_out);
 
 SdsSymbol *cxx_lookup_name(
@@ -127,7 +125,7 @@ SdsSymbol *cxx_lookup_name(
     else if ( lookup_scope->depth )
     {
       member_out = 0;
-      if ( *(unsigned short *)(scope_stack_top + 2) )
+      if ( scope_stack_top->lookup_floor )
       {
         member_out = (SdsSymbol *)ccm_find_internal_symbol(8);
         if ( member_out )
@@ -155,7 +153,7 @@ SdsSymbol *cxx_lookup_name(
       member_out = (SdsSymbol *)ccm_find_internal_symbol(lookup_flags | 1);
     if ( member_out
       && (member_out->flags & 0x20) != 0
-      && *(unsigned short *)scope_stack_top != member_out->payload )
+      && scope_stack_top->scope_number != member_out->payload )
     {
       return 0;
     }

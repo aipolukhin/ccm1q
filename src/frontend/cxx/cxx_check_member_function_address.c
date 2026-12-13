@@ -13,7 +13,6 @@ unsigned int copy_words8(unsigned int *, const unsigned int *);
 char ccm_template_error(char *);
 extern char str_cxxfptr[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
-void *cxx_push_class_scope(void *, SdsSymbol *);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *, SdsClassLookupState *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 short queue_cxx_static_initializer(SdsSymbol *);

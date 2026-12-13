@@ -3,7 +3,7 @@
 
 SdsAction *add_svstk_push(int, int);
 void reset_expression_rewrite_state(int);
-int bbl_split(int, int);
+SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *, SdsAction *);
 int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_logical_not(SdsExpression *);
 int bbl_ebcc(int, ccm1q_expression_view *, unsigned int *);
@@ -50,7 +50,7 @@ int split_argument_sequence(int block, int split_item, int argument, int in_sequ
       if ( pushed_opcode == EXPR_CONDITIONAL || pushed_opcode == EXPR_CONDITIONAL_EFFECTS )
       {
         conditional = *(unsigned int *)(argument + 28);
-        continuation_block = bbl_split(block, split_item);
+        continuation_block = (int)bbl_split((SdsSourceFlowBlock *)(block), (SdsAction *)(split_item));
         copy_words8(push_type, (unsigned int *)argument);
         negated_test = make_logical_not(*(SdsExpression **)(conditional + 28));
         test_jump = bbl_ebcc(block, (ccm1q_expression_view *)negated_test, &false_block);

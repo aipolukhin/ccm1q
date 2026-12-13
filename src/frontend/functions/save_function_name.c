@@ -9,7 +9,6 @@ extern int cxx_explicit_scope;
 extern int cxx_lookup_pending;
 extern int cxx_scope_qualifier;
 extern int cxx_operator_symbol;
-int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState name_lookup_cache;
 unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 extern SdsTypeHeader cxx_operator_type;

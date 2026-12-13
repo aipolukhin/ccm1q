@@ -1,31 +1,31 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 
 int new_block(void);
-int ccm_template_error(char *Source);
+int ccm_template_error(char *source);
 extern char str_bb_beg[];
-extern int current_block;
+extern SdsSourceFlowBlock *current_block;
+
 int bb_beg(void)
 {
-  unsigned int *successor_block;
-
-  if ( (*(unsigned char *)(current_block + 4) & 8) != 0 )
+  if ( current_block->flags & SDS_BLOCK_ENDED )
   {
-    successor_block = (unsigned int *)new_block();
-    switch ( *(unsigned char *)(current_block + 36) )
+    SdsSourceFlowBlock *successor = (SdsSourceFlowBlock *)new_block();
+    switch ( current_block->branch_kind )
     {
-      case 0:
+      case SDS_BRANCH_NONE:
         ccm_template_error(str_bb_beg);
         break;
-      case 1:
-      case 3:
-        successor_block[1] = 2;
+      case SDS_BRANCH_FALL_THROUGH:
+      case SDS_BRANCH_CONDITIONAL:
+        successor->flags = SDS_BLOCK_NO_FALL_THROUGH_ENTRY;
         break;
       default:
         break;
     }
-    *successor_block = *(unsigned int *)current_block;
-    *(unsigned int *)current_block = successor_block;
-    current_block = (int)successor_block;
+    successor->next = current_block->next;
+    current_block->next = successor;
+    current_block = successor;
   }
-  return current_block;
+  return (int)current_block;
 }

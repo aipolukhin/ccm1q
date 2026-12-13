@@ -1,10 +1,11 @@
 /* Renders class names with enclosing qualifiers into alternating 256-byte buffers so consecutive results can be consumed together. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
+#include "symbol_kinds.h"
 
 extern char *cxx_active_class_name_buffer;
 extern char cxx_name_buffer_a[256];
 extern char cxx_name_buffer_b[256];
-void *cxx_push_class_scope(void *, SdsSymbol *);
 size_t lib_strlen(const char *Str);
 char *lib_strncat(char *Destination, const char *Source, size_t Count);
 extern char identifier_text;
@@ -16,25 +17,25 @@ char *cxx_class_name_text(SdsSymbol *class_record)
 {
   int component_index;
   size_t available;
-  short lookup_state[34];
+  SdsClassLookupState lookup_state;
   char *name_component;
 
-  if ( (class_record->flags & 0x2000) == 0 )
+  if ( (class_record->flags & SDS_CLASS_NESTED) == 0 )
     return class_record->name;
   if ( cxx_active_class_name_buffer == cxx_name_buffer_b )
     cxx_active_class_name_buffer = cxx_name_buffer_a;
   else
     cxx_active_class_name_buffer = cxx_name_buffer_b;
   *cxx_active_class_name_buffer = 0;
-  lookup_state[0] = 0;
-  cxx_push_class_scope(lookup_state, class_record);
+  lookup_state.depth = 0;
+  cxx_push_class_scope(&lookup_state, class_record);
   *cxx_active_class_name_buffer = 0;
   component_index = 0;
-  while ( lookup_state[0] > component_index )
+  while ( lookup_state.depth > component_index )
   {
     available = 255 - lib_strlen(cxx_active_class_name_buffer);
-    name_component = (char *)(*(unsigned int *)&lookup_state[2 * component_index++ + 2] + 48);
-    if ( lookup_state[0] != component_index )
+    name_component = lookup_state.scopes[component_index++]->name;
+    if ( lookup_state.depth != component_index )
       available -= 2;
     if ( lib_strlen(name_component) > available )
     {
@@ -49,7 +50,7 @@ char *cxx_class_name_text(SdsSymbol *class_record)
     {
       lib_strcat(cxx_active_class_name_buffer, name_component);
     }
-    if ( lookup_state[0] != component_index )
+    if ( lookup_state.depth != component_index )
       lib_strcat(cxx_active_class_name_buffer, str_class_scope_separator);
   }
   return cxx_active_class_name_buffer;

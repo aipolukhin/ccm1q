@@ -1,5 +1,6 @@
 /* Walks nested classes, replays recorded inline method bodies and records synthesized definitions. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -18,7 +19,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text[256];
 size_t lib_strlen(const char *);
 void *lib_memcpy(void *, const void *, size_t);
-int cxx_copy_lookup_state(void *destination, const void *source);
 char *cxx_rebuild_qualified_scope(SdsClassLookupState *scope);
 char cxx_append_identifier_component(char *name_component);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
@@ -27,7 +27,7 @@ unsigned int copy_words8(unsigned int *, const unsigned int *);
 void cxx_scan_function_for_inline(SdsTypeHeader *, int, int);
 short queue_cxx_static_initializer(SdsSymbol *symbol);
 extern SdsSymbol *cxx_inline_method_static_record;
-extern int scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 extern int internal_symbol_tail;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern int copy_operation_synthesis_state;
@@ -151,7 +151,7 @@ void cxx_emit_class_inline_bodies(SdsSymbol *parent_class)
         member_view = cursor;
         if ( (cursor->member_function_flags & 2) == 0 || member_view->name[0] == ':' )
         {
-          if ( *(unsigned short *)(scope_stack_top + 2) && (member_view->member_function_flags & 1) != 0 )
+          if ( scope_stack_top->lookup_floor && (member_view->member_function_flags & 1) != 0 )
           {
             queue_cxx_static_initializer(cxx_inline_method_static_record);
             cxx_inline_method_static_record->flags |= 2u;

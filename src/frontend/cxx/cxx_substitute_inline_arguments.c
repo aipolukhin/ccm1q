@@ -1,10 +1,11 @@
 /* Replace inline formal reads with rebound symbols or copies of the arguments. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+#include "symbol_kinds.h"
+#include "symbol_operands.h"
 
 int poll_break(void);
 extern int poll_break_counter;
-int find_flagged_symbol(int, int, int);
 unsigned short *copy_expression_tree(unsigned int *);
 unsigned int copy_words8(unsigned int *, const unsigned int *);
 SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSymbol *const *formals, SdsExpression *const *arguments, int argument_count, int *replaced)
@@ -20,8 +21,8 @@ SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSym
   if ( child_replaced )
     expression->pending_effects = (unsigned int)child;
   SdsSymbol *symbol;
-  const int use = find_flagged_symbol((int)expression, (int)&symbol, 0x200);
-  if ( use == 1 && expression->opcode == EXPR_VARIABLE )
+  const enum SdsSymbolOperand use = find_flagged_symbol(expression, &symbol, SDS_SYMBOL_FORMAL_PARAMETER);
+  if ( use == SDS_DIRECT_SYMBOL_OPERAND && expression->opcode == EXPR_VARIABLE )
   {
     for ( int index = 0; index < argument_count; ++index )
     {
@@ -30,12 +31,12 @@ SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSym
         const SdsExpression *address = (const SdsExpression *)arguments[index]->value_or_left;
         SdsSymbol *argument_symbol = (SdsSymbol *)address->value_or_left;
         expression->value_or_left = (unsigned int)argument_symbol;
-        argument_symbol->flags |= 0x400;
+        argument_symbol->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
         break;
       }
     }
   }
-  else if ( use == 2 && ((const SdsExpression *)expression->value_or_left)->opcode == EXPR_VARIABLE )
+  else if ( use == SDS_INDIRECT_SYMBOL_OPERAND && ((const SdsExpression *)expression->value_or_left)->opcode == EXPR_VARIABLE )
   {
     for ( int index = 0; index < argument_count; ++index )
     {

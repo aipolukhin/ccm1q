@@ -1,118 +1,66 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
+#include "symbol_kinds.h"
 
-int ccm_template_error(char *Source);
+int ccm_template_error(char *source);
 extern char str_add_sclife_end[];
 extern unsigned int statement_count;
 extern char str_add_sclife[];
-int *allocate_location_symbol(int *);
-SdsEventHandleRecord *get_act_handle(unsigned int event_index);
 extern char str_add_sclife_al_ll[];
-int add_sclife(int variable, int location_kind, int location_bits, unsigned int event_index, int action_flag)
-{
-  int result;
-  SdsAction **action_boundary;
-  int record_state;
-  int given_state;
-  int new_record;
-  int record;
-  unsigned int *link;
-  int current;
-  char at_end;
 
-  if ( statement_count == event_index )
+SdsSourceLocationRecord *add_sclife(SdsSourceVariableAnalysis *variable, int location_kind,
+                                  int location_bits, unsigned int event_index, int record_label)
+{
+  unsigned int requested_event = event_index;
+  int at_function_end = event_index == statement_count;
+  if ( at_function_end )
   {
     if ( location_kind )
       ccm_template_error(str_add_sclife_end);
     event_index = statement_count - 1;
-    at_end = 1;
   }
-  else
+
+  if ( variable->storage_class != SDS_SYMBOL_SPLIT_OBJECT )
   {
-    at_end = 0;
-  }
-  current = variable;
-  if ( *(unsigned char *)(variable + 20) != 102 )
-  {
-    if ( *(unsigned char *)(current + 20) != 96 )
+    if ( variable->storage_class != SDS_SYMBOL_FRAME_OBJECT )
       ccm_template_error(str_add_sclife);
-    current = variable;
-    *(unsigned char *)(variable + 20) = 102;
-    *(unsigned int *)(current + 4) = 0;
+    variable->storage_class = SDS_SYMBOL_SPLIT_OBJECT;
+    variable->storage_value = 0;
   }
-  link = (unsigned int *)variable;
-  for ( record = *(unsigned int *)variable; ; record = *(unsigned int *)current )
+
+  unsigned int location = (location_bits & SDS_LOCATION_VALUE_MASK)
+                        | (((unsigned int)location_kind & SDS_LOCATION_KIND_MASK) << SDS_LOCATION_KIND_SHIFT);
+  SdsSourceLocationRecord **link = (SdsSourceLocationRecord **)&variable->location_records;
+  while ( *link )
   {
-    if ( !record || (current = record, *(unsigned char *)(record + 20) != 81) || *(unsigned int *)(current + 44) > event_index )
+    SdsSourceLocationRecord *record = *link;
+    if ( record->record_class != SDS_SYMBOL_OBJECT_PIECE || record->event_position > event_index )
+      break;
+    if ( record->event_position == event_index )
     {
-      allocate_location_symbol(&new_record);
-      current = new_record;
-      *(unsigned int *)(new_record + 4) = location_bits & 0xFFFFFFF | ((location_kind & 7) << 28);
-      *(unsigned int *)current = record;
-      *(unsigned int *)(current + 44) = event_index;
-      if ( at_end )
-        *(unsigned int *)(current + 8) |= 0x40000u;
-      if ( action_flag )
-      {
-        action_boundary = get_act_handle(event_index)->action_boundary;
-        *(unsigned int *)(current + 12) = action_boundary[4];
-        *(unsigned int *)(current + 8) &= ~4u;
-        if ( ((unsigned char)action_boundary[5] & 1) != 0 )
-          *(unsigned int *)(current + 8) |= 4u;
-      }
-      *link = new_record;
-      ++*(unsigned int *)(variable + 4);
-      return new_record;
+      int has_location = (record->packed_location >> SDS_LOCATION_KIND_SHIFT) & SDS_LOCATION_KIND_MASK;
+      if ( has_location && location_kind )
+        ccm_template_error(str_add_sclife_al_ll);
+      if ( !location_kind && (has_location || !(record->flags & SDS_LOCATION_FUNCTION_END)) )
+        return 0;
+
+      record->packed_location = location;
+      if ( at_function_end )
+        record->flags |= SDS_LOCATION_FUNCTION_END;
+      return record;
     }
-    if ( *(unsigned int *)(current + 44) == event_index )
-      break;
-    link = (unsigned int *)record;
+    link = &record->next;
   }
-  if ( ((*(unsigned int *)(current + 4) >> 28) & 7) != 0 )
-  {
-    record_state = 0;
-  }
-  else if ( (*(unsigned char *)(current + 10) & 4) != 0 )
-  {
-    record_state = 2;
-  }
-  else
-  {
-    record_state = 1;
-  }
-  if ( location_kind )
-  {
-    given_state = 0;
-  }
-  else if ( (at_end & 0x40000) != 0 )
-  {
-    given_state = 2;
-  }
-  else
-  {
-    given_state = 1;
-  }
-  switch ( record_state + 4 * given_state )
-  {
-    case 1:
-    case 2:
-    case 6:
-      goto store_lifetime_location;
-    case 4:
-    case 5:
-    case 8:
-    case 9:
-    case 10:
-      result = 0;
-      break;
-    default:
-      ccm_template_error(str_add_sclife_al_ll);
-store_lifetime_location:
-      current = record;
-      *(unsigned int *)(record + 4) = location_bits & 0xFFFFFFF | ((location_kind & 7) << 28);
-      if ( at_end )
-        *(unsigned int *)(current + 8) |= 0x40000u;
-      result = record;
-      break;
-  }
-  return result;
+
+  SdsSourceLocationRecord *record = allocate_location_symbol();
+  record->packed_location = location;
+  record->next = *link;
+  record->event_position = event_index;
+  if ( at_function_end )
+    record->flags |= SDS_LOCATION_FUNCTION_END;
+  if ( record_label )
+    set_record_event(record, requested_event);
+  *link = record;
+  ++variable->storage_value;
+  return record;
 }

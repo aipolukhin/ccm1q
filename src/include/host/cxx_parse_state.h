@@ -1,9 +1,11 @@
 #ifndef CCM1Q_CXX_PARSE_STATE_H
 #define CCM1Q_CXX_PARSE_STATE_H
 
+#include "frontend_scope.h"
 #include "scanner_text.h"
 
 enum {
+    CXX_CLASS_SCOPE_LIMIT = 16,
     CXX_CALL_ARGUMENT_LIMIT = 64,
     CXX_OVERLOAD_CANDIDATE_LIMIT = 32,
     CXX_CONVERSION_RANK_BYTES = 68,
@@ -13,13 +15,8 @@ enum {
 typedef struct SdsClassLookupState {
     short depth;
     unsigned short reserved;
-    SdsSymbol *scopes[16];
+    SdsSymbol *scopes[CXX_CLASS_SCOPE_LIMIT];
 } SdsClassLookupState;
-
-typedef struct SdsScopeEntry {
-    unsigned short scope_number;
-    unsigned short lookup_floor;
-} SdsScopeEntry;
 
 typedef struct SdsFunctionNameState {
     int explicit_scope;
@@ -31,7 +28,6 @@ typedef struct SdsFunctionNameState {
     char *identifier;
 } SdsFunctionNameState;
 
-_Static_assert(sizeof(SdsScopeEntry) == 4, "SDS scope stack stride");
 _Static_assert(sizeof(SdsFunctionNameState) == 96
                && __builtin_offsetof(SdsFunctionNameState, lookup_cache) == 8
                && __builtin_offsetof(SdsFunctionNameState, operator_type) == 84
@@ -82,6 +78,14 @@ typedef struct SdsVirtualCastThunkGroup {
 } SdsVirtualCastThunkGroup;
 
 _Static_assert(sizeof(SdsClassLookupState) == 68, "class lookup state size");
+
+int cxx_copy_lookup_state(SdsClassLookupState *destination, const SdsClassLookupState *source);
+SdsClassLookupState *cxx_push_class_scope(SdsClassLookupState *lookup_state, SdsSymbol *class_record);
+SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out,
+                                   SdsClassLookupState *lookup_state, char lookup_mode);
+int cxx_lookup_scope_name(SdsClassLookupState *lookup_state, int *token_out, int lookup_flags);
+int cxx_lookup_scope_name_with_unqualified_token(SdsClassLookupState *lookup_state, int *token_out,
+                                                int lookup_flags, int *unqualified_token_out);
 _Static_assert(sizeof(SdsSavedToken) == 16, "saved token size");
 _Static_assert(sizeof(SdsTokenReplay) == 20, "token replay size");
 _Static_assert(sizeof(SdsDeclaratorLookahead) == 32, "declarator lookahead size");

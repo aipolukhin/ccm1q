@@ -10,9 +10,9 @@ void mark_reachable(unsigned int *block_address)
   SdsSourceBranchTable *branch_table;
   SdsSwitchCaseChunk *case_chunk;
 
-  if ( block_address && (block->flags & 0x200) == 0 )
+  if ( block_address && (block->flags & SDS_BLOCK_REACHABLE) == 0 )
   {
-    block->flags |= 0x200u;
+    block->flags |= SDS_BLOCK_REACHABLE;
     switch ( block->branch_kind )
     {
       case SDS_BRANCH_FALL_THROUGH:

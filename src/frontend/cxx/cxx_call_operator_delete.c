@@ -16,7 +16,6 @@ int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *functi
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
-void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
 SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);

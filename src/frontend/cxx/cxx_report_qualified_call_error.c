@@ -7,8 +7,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
-int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState name_lookup_cache;
 char cxx_append_identifier_component(char *name_component);
 extern char identifier_text_second[];

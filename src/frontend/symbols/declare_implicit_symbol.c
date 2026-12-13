@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "cxx_parse_state.h"
 #include "options_file.h"
 #include "symbol_lookup.h"

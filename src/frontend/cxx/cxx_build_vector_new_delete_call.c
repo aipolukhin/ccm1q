@@ -31,7 +31,6 @@ extern char identifier_text;
 extern char str_vector_delete[];
 extern char str_vector_new[];
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
-void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);
 short queue_cxx_static_initializer(SdsSymbol *symbol);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);

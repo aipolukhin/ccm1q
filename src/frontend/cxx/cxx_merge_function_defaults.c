@@ -2,6 +2,7 @@
 /* While searching earlier declarations, a nonzero +0x15 byte on a parameter rejects that
  * candidate. The same offset is declared linkage in symbol records. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "symbol_lookup.h"
 #include "nominal_record_fields.h"
 #include "symbol_kinds.h"
@@ -28,7 +29,7 @@ void *rt_memmove(void *, const void *, size_t);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void cxx_update_inline_parameters(int, SdsSymbol *, SdsSymbol *);
 int set_derivation_at(int, int, int, int);
-extern const unsigned short *scope_stack_top;
+extern SdsScopeEntry *scope_stack_top;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern char str_redefinition_of_default_argument[];
 extern char str_default_argument_not_at_end_of_l[];
@@ -112,7 +113,7 @@ merge_defaults:
   }
   if ( new_default_count || prior_default_count )
   {
-    if ( declaration && (owning_class || cxx_symbol_scope_id(declaration) == scope_stack_top[0]) )
+    if ( declaration && (owning_class || cxx_symbol_scope_id(declaration) == scope_stack_top->scope_number) )
     {
       if ( (declaration->flags & 0x4000) != 0 && declaration->record_class == 8 )
       {

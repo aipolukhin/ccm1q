@@ -1,5 +1,6 @@
 /* Look up the current identifier in its hash bucket and lexical scope. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"

@@ -669,6 +669,9 @@ enum SdsNominalParameterFlags {
   SDS_NOMINAL_UNCHECKED_PARAMETERS = 0x80
 };
 
+_Static_assert(__builtin_offsetof(SdsSymbol, type_header) == 24 &&
+               sizeof(SdsSymbol) == 52, "short and named symbol allocation sizes");
+
 _Static_assert(__builtin_offsetof(SdsSymbol, payload) == 0x04 &&
                __builtin_offsetof(SdsSymbol, member_function_flags) == 0x06 &&
                __builtin_offsetof(SdsSymbol, parameter_flags) == 0x07 &&

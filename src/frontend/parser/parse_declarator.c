@@ -17,9 +17,7 @@ extern int cxx_lookup_pending;
 int report_error_with_text(char *Format, int);
 extern char str_abstract_declarator_contains[];
 extern char str_not_followed_by_identifier[];
-int cxx_copy_lookup_state(void *, const void *);
-extern int cxx_class_depth[];
-int cxx_lookup_scope_name(void *, int *, int);
+extern SdsClassLookupState cxx_class_depth;
 extern char str_identifier_not_followed_by[];
 extern char str_specified_tmptr_single_but_tmp_4[];
 extern char str_specified_tmptr_single_but_tmp_6[];
@@ -27,7 +25,7 @@ extern char str_specified_tmptr_multiple_but_t[];
 void cxx_incomplete_member_pointer(SdsSymbol *owner);
 extern char str_type_declaration_nested_too_deep[];
 extern char str_in_declarator_not_followed_by_i_3[];
-extern int name_lookup_cache[];
+extern SdsClassLookupState name_lookup_cache;
 extern char str_operator_not_valid_in_this_decla[];
 void cxx_parse_operator_name(int *, SdsTypeHeader *);
 extern int cxx_operator_symbol;
@@ -69,7 +67,7 @@ void parse_declarator(int derivation_rows, unsigned int *row_count, int row_capa
   SdsSymbol *saved_class;
   int prefix_rows;
   int dimension;
-  unsigned int saved_lookup[17];
+  SdsClassLookupState saved_lookup;
   int token_value;
   SdsExpression *dimension_node;
   SdsSymbol *member_pointer_class;
@@ -131,9 +129,9 @@ parse_pointer_prefix:
         prefix_row_kind = 8;
       goto read_pointer_qualifiers;
     }
-    cxx_copy_lookup_state((void *)(saved_lookup), (const void *)(cxx_class_depth));
+    cxx_copy_lookup_state(&saved_lookup, &cxx_class_depth);
     copy_token_name();
-    cxx_explicit_scope = cxx_lookup_scope_name(saved_lookup, &token_or_qualifier, 0);
+    cxx_explicit_scope = cxx_lookup_scope_name(&saved_lookup, &token_or_qualifier, 0);
     if ( !cxx_explicit_scope || token_or_qualifier != TOKEN_SCOPE )
     {
       if ( (declarator_flags & 8) != 0 )
@@ -165,7 +163,7 @@ read_pointer_qualifiers:
       *(unsigned int *)(derivation_rows + 8 * (row_capacity - prefix_rows)) = prefix_row_kind;
       if ( (prefix_row_kind & 0x10) != 0 )
       {
-        member_pointer_class = (SdsSymbol *)saved_lookup[CCM1Q_LOW_I16(saved_lookup[0])];
+        member_pointer_class = saved_lookup.scopes[saved_lookup.depth - 1];
         *(unsigned int *)(derivation_rows + 8 * (row_capacity - prefix_rows) + 4) = (unsigned int)member_pointer_class;
         if ( member_pointer_class->payload )
         {
@@ -228,12 +226,12 @@ read_pointer_qualifiers:
         ccm_raw_template_message(str_not_followed_by_identifier);
       }
     }
-    cxx_copy_lookup_state((void *)(name_lookup_cache), (const void *)(saved_lookup));
+    cxx_copy_lookup_state(&name_lookup_cache, &saved_lookup);
 parse_direct_declarator:
     if ( (declarator_flags & 8) == 0 )
     {
       if ( compiler_options.dialect && token_value == TOKEN_IDENTIFIER )
-        cxx_copy_lookup_state((void *)(name_lookup_cache), (const void *)(saved_lookup));
+        cxx_copy_lookup_state(&name_lookup_cache, &saved_lookup);
       else
         identifier_text = 0;
       if ( token_value != TOKEN_LEFT_PAREN )
@@ -245,16 +243,16 @@ parse_direct_declarator:
             if ( (declarator_flags & 1) == 0 )
               ccm_raw_template_message(str_operator_not_valid_in_this_decla);
             if ( !cxx_explicit_scope )
-              cxx_copy_lookup_state((void *)(name_lookup_cache), (const void *)(cxx_class_depth));
+              cxx_copy_lookup_state(&name_lookup_cache, &cxx_class_depth);
             token_or_qualifier = cxx_explicit_scope;
-            cxx_copy_lookup_state((void *)(saved_lookup), (const void *)(name_lookup_cache));
+            cxx_copy_lookup_state(&saved_lookup, &name_lookup_cache);
             cxx_parse_operator_name(&cxx_operator_symbol, (SdsTypeHeader *)&cxx_operator_type);
             cxx_scope_qualifier = 1;
             if ( !cxx_operator_symbol )
             {
               cxx_explicit_scope = token_or_qualifier;
               cxx_lookup_pending = 0;
-              cxx_copy_lookup_state((void *)(name_lookup_cache), (const void *)(saved_lookup));
+              cxx_copy_lookup_state(&name_lookup_cache, &saved_lookup);
             }
           }
           else
@@ -378,19 +376,19 @@ parse_array_or_function_suffix:
             }
             push_numbered_scope();
             save_function_name((unsigned int *)&saved_name_state);
-            if ( compiler_options.dialect && cxx_explicit_scope && CCM1Q_LOW_U16(name_lookup_cache[0]) )
+            if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
             {
               saved_class = cxx_current_class;
-              cxx_copy_lookup_state((void *)(saved_lookup), (const void *)(cxx_class_depth));
-              cxx_current_class = (SdsSymbol *)name_lookup_cache[CCM1Q_LOW_I16(name_lookup_cache[0])];
-              cxx_copy_lookup_state((void *)(cxx_class_depth), (const void *)(name_lookup_cache));
+              cxx_copy_lookup_state(&saved_lookup, &cxx_class_depth);
+              cxx_current_class = name_lookup_cache.scopes[name_lookup_cache.depth - 1];
+              cxx_copy_lookup_state(&cxx_class_depth, &name_lookup_cache);
             }
             parameters_descriptor = parse_parameter_list(saved_name_state.identifier, member_function_scope);
             restore_function_name((int)&saved_name_state);
-            if ( compiler_options.dialect && cxx_explicit_scope && CCM1Q_LOW_U16(name_lookup_cache[0]) )
+            if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
             {
               cxx_current_class = saved_class;
-              cxx_copy_lookup_state((void *)(cxx_class_depth), (const void *)(saved_lookup));
+              cxx_copy_lookup_state(&cxx_class_depth, &saved_lookup);
             }
             advance_counter();
             if ( (parameters_descriptor->flags_and_parameter_count & 1) == 0 && compiler_options.dialect )

@@ -4,7 +4,6 @@
 #include "cxx_parse_state.h"
 
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
-void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
 extern int cxx_explicit_scope;
 extern int cxx_lookup_pending;
 int next_token(void);
@@ -16,8 +15,6 @@ char *cxx_class_name_text(SdsSymbol *class_record);
 char report_error_with_two_texts(char *Format, int, int);
 extern char str_not_a_base_class_of[];
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
-int cxx_lookup_scope_name_with_unqualified_token(
-    void *lookup_state, int *token_out, int lookup_flags, int *unqualified_token_out);
 void cxx_parse_operator_name(int *operator_token_out, SdsTypeHeader *type_header);
 extern int cxx_operator_symbol;
 extern SdsTypeHeader cxx_operator_type;

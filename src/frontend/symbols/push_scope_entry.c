@@ -1,5 +1,6 @@
 /* Push the scope number and lookup floor onto the lexical scope stack. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "cxx_parse_state.h"
 
 char report_fatal_error(char *Source);

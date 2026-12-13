@@ -1,5 +1,6 @@
 /* Consumes class qualifiers before ::, resolving each name through the active scope list, base classes and access checks. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
 
@@ -8,34 +9,29 @@ int next_token(void);
 int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
 char cxx_report_ambiguous_lookup(int, int, int);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *source, int);
-int cxx_copy_lookup_state(void *destination, const void *source);
-SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
 int ccm_find_internal_symbol(char);
 char report_error_with_text(char *Format, int);
 extern char str_invalid_type_name_before[];
 extern char identifier_text;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-void *cxx_push_class_scope(void *, SdsSymbol *);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 char ccm_raw_template_message(char *Source);
 extern char str_maximum_number_of_class_qualifie[];
 char *copy_token_name(void);
 int unget_token(void);
-int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
 
-int cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_out, int lookup_flags, int *unqualified_token_out);
 
-int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags)
+int cxx_lookup_scope_name(SdsClassLookupState *lookup_state, int *token_out, int lookup_flags)
 {
   int unqualified_token;
   return cxx_lookup_scope_name_with_unqualified_token(lookup_state, token_out, lookup_flags, &unqualified_token);
 }
 
-int cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_out, int lookup_flags, int *unqualified_token_out)
+int cxx_lookup_scope_name_with_unqualified_token(SdsClassLookupState *lookup_state, int *token_out, int lookup_flags, int *unqualified_token_out)
 {
   int lookup_status;
   int inherited_access;
-  unsigned int local_lookup_state[17];
+  SdsClassLookupState local_lookup_state;
   int following_token;
   SdsTypeHeader *lookup_path;
   SdsSymbol *scope_record;
@@ -66,13 +62,13 @@ int cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_
     }
     else
     {
-      cxx_copy_lookup_state(local_lookup_state, lookup_state);
-      if ( CCM1Q_LOW_U16(local_lookup_state[0]) )
+      cxx_copy_lookup_state(&local_lookup_state, lookup_state);
+      if ( local_lookup_state.depth )
       {
-        scope_record = cxx_find_in_lookup_scopes(&lookup_path, &lookup_status, &inherited_access, local_lookup_state, lookup_flags | 2);
+        scope_record = cxx_find_in_lookup_scopes(&lookup_path, &lookup_status, &inherited_access, &local_lookup_state, lookup_flags | 2);
         if ( scope_record )
         {
-          if ( !CCM1Q_LOW_U16(local_lookup_state[0]) )
+          if ( !local_lookup_state.depth )
           {
             if ( scope_record->record_class != SDS_SYMBOL_TYPEDEF
               && scope_record->record_class != SDS_SYMBOL_STRUCT_TAG
@@ -84,13 +80,13 @@ int cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_
           }
         }
         if ( lookup_status > 0 )
-          cxx_report_ambiguous_lookup(local_lookup_state[CCM1Q_LOW_I16(local_lookup_state[0])], (int)lookup_path, 0);
-        if ( scope_record && CCM1Q_LOW_U16(local_lookup_state[0]) )
-          cxx_check_member_access(scope_record, 0, (SdsSymbol *)local_lookup_state[CCM1Q_LOW_I16(local_lookup_state[0])], lookup_path, inherited_access, 0, 0);
+          cxx_report_ambiguous_lookup((int)local_lookup_state.scopes[local_lookup_state.depth - 1], (int)lookup_path, 0);
+        if ( scope_record && local_lookup_state.depth )
+          cxx_check_member_access(scope_record, 0, local_lookup_state.scopes[local_lookup_state.depth - 1], lookup_path, inherited_access, 0, 0);
       }
       if ( !scope_record )
       {
-        CCM1Q_LOW_U16(local_lookup_state[0]) = 0;
+        local_lookup_state.depth = 0;
         scope_record = (SdsSymbol *)ccm_find_internal_symbol(lookup_flags | 1);
       }
     }
@@ -107,19 +103,19 @@ int cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_
     if ( scope_record->record_class == SDS_SYMBOL_TYPEDEF || (scope_record->flags & 0x4000) != 0 )
     {
       scope_record = (SdsSymbol *)struct_descriptor(&scope_record->type_header);
-      cxx_push_class_scope(local_lookup_state, scope_record);
+      cxx_push_class_scope(&local_lookup_state, scope_record);
     }
     else
     {
       if ( !scope_record->payload && scope_record->type_header.kind_qualifiers )
         scope_record = (SdsSymbol *)ccm_function_descriptor(&scope_record->type_header);
-      if ( CCM1Q_LOW_I16(local_lookup_state[0]) == 16 )
+      if ( local_lookup_state.depth == CXX_CLASS_SCOPE_LIMIT )
       {
         ccm_raw_template_message(str_maximum_number_of_class_qualifie);
-        CCM1Q_LOW_U16(local_lookup_state[0]) = 15;
+        local_lookup_state.depth = CXX_CLASS_SCOPE_LIMIT - 1;
       }
-      local_lookup_state[CCM1Q_LOW_I16(local_lookup_state[0]) + 1] = (unsigned int)scope_record;
-      ++CCM1Q_LOW_U16(local_lookup_state[0]);
+      local_lookup_state.scopes[local_lookup_state.depth] = scope_record;
+      ++local_lookup_state.depth;
     }
     if ( following_token != TOKEN_IDENTIFIER )
       break;
@@ -130,6 +126,6 @@ int cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_
   }
   unget_token();
 save_lookup_state:
-  cxx_copy_lookup_state(lookup_state, local_lookup_state);
+  cxx_copy_lookup_state(lookup_state, &local_lookup_state);
   return 1;
 }
