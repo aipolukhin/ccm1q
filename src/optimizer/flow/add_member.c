@@ -2,10 +2,9 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-unsigned int *allocate_loop_members_chunk(unsigned int *allocation_out);
-unsigned int *add_member(int loop_address, int block_address, char member_flags)
+SdsLoopMembers *allocate_loop_members_chunk(void);
+void add_member(SdsLoopRecord *loop, SdsSourceFlowBlock *block, unsigned char member_flags)
 {
-    SdsLoopRecord *loop = (SdsLoopRecord *)loop_address;
     SdsLoopMembers **link = &loop->members;
     while (*link && (*link)->count >= SDS_LOOP_MEMBERS_PER_CHUNK)
         link = &(*link)->next;
@@ -13,15 +12,12 @@ unsigned int *add_member(int loop_address, int block_address, char member_flags)
     SdsLoopMembers *chunk = *link;
     if (!chunk)
     {
-        unsigned int allocation;
-        allocate_loop_members_chunk(&allocation);
-        chunk = (SdsLoopMembers *)allocation;
+        chunk = allocate_loop_members_chunk();
         chunk->next = 0;
         chunk->count = 0;
         *link = chunk;
     }
 
-    chunk->blocks[chunk->count] = (SdsSourceFlowBlock *)block_address;
+    chunk->blocks[chunk->count] = block;
     chunk->flags[chunk->count++] = member_flags;
-    return (unsigned int *)chunk;
 }

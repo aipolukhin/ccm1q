@@ -1,19 +1,18 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-int take_and_add_member(int loop, int block, char member_flags, unsigned int *head_membership);
-void decrement_tree_counts(unsigned int *);
-extern SdsLoopRecord *last_natural_loop;
-extern SdsLoopRecord *loop_roots;
+void take_and_add_member(SdsLoopRecord *loop, SdsSourceFlowBlock *block,
+                         unsigned char flags, const SdsLoopRecord *removed_loop);
+void decrement_tree_counts(SdsLoopRecord *first);
 
 void dissolve_loop(SdsLoopRecord *parent, SdsLoopRecord *loop)
 {
-  take_and_add_member((int)parent, (int)loop->entry_block, loop->entry_flags, (unsigned int *)loop);
+  take_and_add_member(parent, loop->entry_block, loop->entry_flags, loop);
   for ( SdsLoopMembers *members = loop->members; members; members = members->next )
     for ( unsigned int index = 0; index < members->count; ++index )
-      take_and_add_member((int)parent, (int)members->blocks[index], members->flags[index], (unsigned int *)loop);
+      take_and_add_member(parent, members->blocks[index], members->flags[index], loop);
 
-  decrement_tree_counts((unsigned int *)loop->first_child);
+  decrement_tree_counts(loop->first_child);
   SdsLoopRecord *last_child = loop->first_child;
   while ( last_child && last_child->next_sibling )
     last_child = last_child->next_sibling;
@@ -26,7 +25,7 @@ void dissolve_loop(SdsLoopRecord *parent, SdsLoopRecord *loop)
       last_natural_loop = last_child;
   }
 
-  SdsLoopRecord **head = loop->pending_count == 1 ? &loop_roots : &loop->parent->first_child;
+  SdsLoopRecord **head = loop->depth == 1 ? &loop_roots : &loop->parent->first_child;
   SdsLoopRecord *predecessor = 0;
   SdsLoopRecord *sibling = *head;
   while ( sibling != loop )

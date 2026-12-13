@@ -2,17 +2,15 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-int list_contains(unsigned int *membership, int block_address);
-int all_members_listed(unsigned int *membership, int loop_address)
+int all_members_listed(const SdsLoopRecord *outer, const SdsLoopRecord *inner)
 {
-    const SdsLoopRecord *loop = (const SdsLoopRecord *)loop_address;
-    if (!list_contains(membership, (int)loop->entry_block))
+    if (!list_contains(outer, inner->entry_block))
         return 0;
-    for (const SdsLoopMembers *chunk = loop->members; chunk; chunk = chunk->next)
+    for (const SdsLoopMembers *chunk = inner->members; chunk; chunk = chunk->next)
     {
         for (int index = 0; index < (int)chunk->count; ++index)
         {
-            if (!list_contains(membership, (int)chunk->blocks[index]))
+            if (!list_contains(outer, chunk->blocks[index]))
                 return 0;
         }
     }

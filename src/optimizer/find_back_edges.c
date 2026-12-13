@@ -1,34 +1,21 @@
-/* Walk the dominator tree and add a natural loop for each back
- * edge from a predecessor dominated by the current block. */
+/* Discover each edge whose predecessor is dominated by the target. */
 #include "compiler_abi.h"
 #include "dominator_links.h"
+#include "flow_lists.h"
 
-unsigned int add_natural_loop(SdsSourceFlowBlock *, SdsSourceFlowBlock *);
 int block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
-int find_back_edges(SdsSourceFlowBlock *first)
-{
-  int result;
-  SdsSourceFlowBlock *predecessor;
-  int pred_index;
-  unsigned short pred_count;
-  int child;
-  SdsSourceNeighborChunk *pred_chunk;
 
-  for ( pred_chunk = first->neighbor_chunks; pred_chunk; pred_chunk = pred_chunk->next )
-  {
-    pred_count = pred_chunk->count;
-    for ( pred_index = 0; pred_count > pred_index; ++pred_index )
-    {
-      predecessor = pred_chunk->neighbors[pred_index];
-      if ( block_in_relation(first, predecessor) )
+void find_back_edges(SdsSourceFlowBlock *first)
+{
+  for (SdsSourceNeighborChunk *chunk = first->neighbor_chunks; chunk; chunk = chunk->next) {
+    unsigned short count = chunk->count;
+    for (unsigned short index = 0; index < count; ++index) {
+      SdsSourceFlowBlock *predecessor = chunk->neighbors[index];
+      if (block_in_relation(first, predecessor))
         add_natural_loop(first, predecessor);
     }
   }
-  result = (int)first->first_dominator_child;
-  for ( child = result; child; child = result )
-  {
-    find_back_edges((SdsSourceFlowBlock *)child);
-    result = (int)((SdsSourceFlowBlock *)child)->next_dominator_sibling;
-  }
-  return result;
+  for (SdsSourceFlowBlock *child = first->first_dominator_child;
+       child; child = child->next_dominator_sibling)
+    find_back_edges(child);
 }

@@ -1,135 +1,97 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
+#include "ir_action_codes.h"
 
-int *allocate_natural_loop(int *);
-extern int loop_member_worklist;
-int add_member_listed(int, int, int);
+SdsLoopRecord *allocate_natural_loop(void);
+void add_member_listed(SdsLoopRecord *loop, SdsSourceFlowBlock *block, unsigned char member_flags);
 void dissolve_loop(SdsLoopRecord *parent, SdsLoopRecord *loop);
-int has_unmarked_member(int);
-int loops_share_entry(const SdsLoopRecord *, const SdsLoopRecord *);
-int all_members_listed(int, int);
-extern int last_natural_loop;
-extern int loop_roots;
-int is_mem_exit(int);
-int keep_deepest_block(int, int);
-unsigned int *add_natural_loop(int header_block, int back_block)
-{
-  unsigned int *result;
-  int deep_index;
-  int member_index;
-  int next_sibling;
-  unsigned int *outer_loop;
-  int pred_index;
-  int popped_block;
-  int **pred_chunk_view;
-  unsigned int *new_loop;
-  unsigned int *member_chunk;
-  unsigned int *previous_sibling;
-  unsigned int *header_loop;
-  unsigned int *member_chunk_view;
-  unsigned int *loop_view;
-  unsigned int *same_header_loop;
-  int *pred_chunk;
-  unsigned int *next_loop;
+int has_unmarked_member(const SdsLoopRecord *loop);
+int loops_share_entry(const SdsLoopRecord *first, const SdsLoopRecord *second);
+int all_members_listed(const SdsLoopRecord *outer, const SdsLoopRecord *inner);
+int is_mem_exit(int block_address);
+void keep_deepest_block(SdsSourceFlowBlock *block, SdsLoopRecord *candidate);
 
-  allocate_natural_loop((int *)&new_loop);
-  loop_view = new_loop;
-  new_loop[3] = header_block;
-  *((unsigned char *)loop_view + 24) = back_block == header_block;
-  loop_view[4] = 0;
+void add_natural_loop(SdsSourceFlowBlock *header, SdsSourceFlowBlock *back_edge)
+{
+  SdsLoopRecord *loop = allocate_natural_loop();
+  loop->entry_block = header;
+  loop->entry_flags = back_edge == header ? SDS_LOOP_EDGE_TO_SELF : 0;
+  loop->members = 0;
   loop_member_worklist = 0;
-  *(unsigned int *)(header_block + 4) |= 0x400u;
-  add_member_listed((int)new_loop, back_block, 1);
-  while ( loop_member_worklist )
-  {
-    popped_block = loop_member_worklist;
-    loop_member_worklist = *(unsigned int *)(loop_member_worklist + 132);
-    for ( pred_chunk = *(int **)(popped_block + 96); pred_chunk; pred_chunk = *pred_chunk_view )
-    {
-      pred_chunk_view = (int **)pred_chunk;
-      for ( pred_index = 0; *((unsigned short *)pred_chunk_view + 2) > pred_index; ++pred_index )
-        add_member_listed((int)new_loop, (int)pred_chunk_view[pred_index + 2], 0);
+  header->flags |= SDS_BLOCK_MARKED_LOOP_MEMBER;
+  add_member_listed(loop, back_edge, SDS_LOOP_BACK_EDGE_MEMBER);
+  while (loop_member_worklist) {
+    SdsSourceFlowBlock *block = loop_member_worklist;
+    loop_member_worklist = block->worklist_next;
+    for (SdsSourceNeighborChunk *chunk = block->neighbor_chunks; chunk; chunk = chunk->next) {
+      for (unsigned int index = 0; index < chunk->count; ++index)
+        add_member_listed(loop, chunk->neighbors[index], 0);
     }
   }
-  for ( header_loop = *(unsigned int **)(header_block + 136); header_loop && loops_share_entry((const SdsLoopRecord *)header_loop, (const SdsLoopRecord *)new_loop) && !all_members_listed((int)header_loop, (int)new_loop); header_loop = next_loop )
-  {
-    next_loop = (unsigned int *)*header_loop;
-    if ( has_unmarked_member((int)header_loop) )
-      dissolve_loop(new_loop, header_loop);
+
+  SdsLoopRecord *outer = header->innermost_loop;
+  while (outer && loops_share_entry(outer, loop) && !all_members_listed(outer, loop)) {
+    SdsLoopRecord *parent = outer->parent;
+    if (has_unmarked_member(outer))
+      dissolve_loop(loop, outer);
     else
-      ++header_loop[5];
+      ++outer->depth;
+    outer = parent;
   }
-  while ( header_loop && !all_members_listed((int)header_loop, (int)new_loop) )
-    header_loop = (unsigned int *)*header_loop;
-  loop_view = new_loop;
-  new_loop[2] = 0;
-  if ( header_loop )
-  {
-    outer_loop = header_loop;
-    loop_view[1] = header_loop[2];
-    outer_loop[2] = new_loop;
-    *loop_view = header_loop;
-    loop_view[5] = outer_loop[5] + 1;
-    same_header_loop = new_loop;
-  }
-  else
-  {
-    if ( loop_roots )
-      *(unsigned int *)(last_natural_loop + 4) = new_loop;
+  while (outer && !all_members_listed(outer, loop))
+    outer = outer->parent;
+
+  SdsLoopRecord *siblings;
+  loop->first_child = 0;
+  if (outer) {
+    loop->next_sibling = outer->first_child;
+    outer->first_child = loop;
+    loop->parent = outer;
+    loop->depth = outer->depth + 1;
+    siblings = loop;
+  } else {
+    if (loop_roots)
+      last_natural_loop->next_sibling = loop;
     else
-      loop_roots = (int)new_loop;
-    loop_view[1] = 0;
-    *loop_view = 0;
-    loop_view[5] = 1;
-    last_natural_loop = (int)new_loop;
-    same_header_loop = (unsigned int *)loop_roots;
+      loop_roots = loop;
+    loop->next_sibling = 0;
+    loop->parent = 0;
+    loop->depth = 1;
+    last_natural_loop = loop;
+    siblings = loop_roots;
   }
-  previous_sibling = 0;
-  while ( same_header_loop && (new_loop == same_header_loop || !loops_share_entry((const SdsLoopRecord *)new_loop, (const SdsLoopRecord *)same_header_loop)) )
-  {
-    previous_sibling = same_header_loop;
-    same_header_loop = (unsigned int *)same_header_loop[1];
+  SdsLoopRecord *previous = 0;
+  while (siblings && (siblings == loop || !loops_share_entry(loop, siblings))) {
+    previous = siblings;
+    siblings = siblings->next_sibling;
   }
-  if ( same_header_loop )
-  {
-    next_sibling = same_header_loop[1];
-    if ( previous_sibling )
-    {
-      previous_sibling[1] = next_sibling;
-    }
-    else if ( new_loop[5] == 1 )
-    {
-      loop_roots = same_header_loop[1];
-    }
+  if (siblings) {
+    SdsLoopRecord *after = siblings->next_sibling;
+    if (previous)
+      previous->next_sibling = after;
+    else if (loop->depth == 1)
+      loop_roots = after;
     else
-    {
-      *(unsigned int *)(*same_header_loop + 8) = next_sibling;
-    }
-    if ( (unsigned int *)last_natural_loop == same_header_loop )
-      last_natural_loop = (int)previous_sibling;
-    *same_header_loop = new_loop;
-    same_header_loop[1] = 0;
-    new_loop[2] = same_header_loop;
+      siblings->parent->first_child = after;
+    if (last_natural_loop == siblings)
+      last_natural_loop = previous;
+    siblings->parent = loop;
+    siblings->next_sibling = 0;
+    loop->first_child = siblings;
   }
-  if ( is_mem_exit(header_block) )
-    *((unsigned char *)loop_view + 24) |= 2u;
-  for ( member_chunk = (unsigned int *)loop_view[4]; member_chunk; member_chunk = (unsigned int *)*member_chunk_view )
-  {
-    member_chunk_view = member_chunk;
-    for ( member_index = 0; (signed int)member_chunk_view[1] > (signed int)member_index; ++member_index )
-    {
-      if ( is_mem_exit(member_chunk_view[member_index + 2]) )
-        *((unsigned char *)member_chunk + member_index + 104) |= 2u;
+
+  if (is_mem_exit((int)header))
+    loop->entry_flags |= SDS_LOOP_MEMBER_HAS_EXIT;
+  for (SdsLoopMembers *chunk = loop->members; chunk; chunk = chunk->next) {
+    for (int index = 0; index < (int)chunk->count; ++index) {
+      if (is_mem_exit((int)chunk->blocks[index]))
+        chunk->flags[index] |= SDS_LOOP_MEMBER_HAS_EXIT;
     }
   }
-  keep_deepest_block(header_block, (int)new_loop);
-  result = (unsigned int *)new_loop[4];
-  for ( member_chunk = result; member_chunk; member_chunk = (unsigned int *)*member_chunk_view )
-  {
-    member_chunk_view = member_chunk;
-    for ( deep_index = 0; (signed int)member_chunk_view[1] > (signed int)deep_index; ++deep_index )
-      keep_deepest_block(member_chunk_view[deep_index + 2], (int)new_loop);
-    result = (unsigned int *)*member_chunk_view;
+
+  keep_deepest_block(header, loop);
+  for (SdsLoopMembers *chunk = loop->members; chunk; chunk = chunk->next) {
+    for (int index = 0; index < (int)chunk->count; ++index)
+      keep_deepest_block(chunk->blocks[index], loop);
   }
-  return result;
 }

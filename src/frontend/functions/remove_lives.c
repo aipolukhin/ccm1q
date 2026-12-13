@@ -1,9 +1,8 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
 extern SdsSourceScopeOwner *scope_owner_list;
 SdsEventHandleRecord *get_act_handle(unsigned int event_index);
-int home_unused_by_sources(int, int, SdsSourceScopeOwner *owner, int, int);
-SdsSourceBinding *common_binding_of_sources(int, int, SdsSourceScopeOwner *owner);
 unsigned int *remove_life(unsigned int *, unsigned int *);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
@@ -46,8 +45,8 @@ SdsSourceScopeOwner *remove_lives(void)
             {
               home_handle = get_act_handle(cell[11]);
               if ( home_unused_by_sources(
-                     (int)home_handle->owner,
-                     (int)home_handle,
+                     (const SdsSourceFlowBlock *)home_handle->owner,
+                     home_handle,
                      scope_owner,
                      ((unsigned int)cell[1] >> 28) & 7,
                      cell[1] & 0xFFFFFFF | ((cell[1] & 0x8000000) == 0 ? 0 : 0xF0000000)) )
@@ -59,7 +58,8 @@ SdsSourceScopeOwner *remove_lives(void)
           else
           {
             shared_handle = get_act_handle(cell[11]);
-            if ( common_binding_of_sources((int)shared_handle->owner, (int)shared_handle, scope_owner) )
+            if ( common_binding_of_sources((const SdsSourceFlowBlock *)shared_handle->owner,
+                                           (const SdsSourceStatement *)shared_handle->predecessor, scope_owner) )
               cell[2] |= 0x40000u;
           }
           if ( next_cell && *((unsigned char *)next_cell + 20) == 81 && (((unsigned int)cell[1] >> 28) & 7) != 0 && cell[1] == next_cell[1] )

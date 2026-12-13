@@ -12,7 +12,6 @@ int free_bitmap(SdsBitmapChunk *bitmap);
 SdsSourceRelatedRecord *get_def_handle(unsigned int event_index);
 int ccm_template_error(char *Source);
 extern char str_scan_defs[];
-int list_contains(unsigned int *, int);
 extern SdsLoopRecord *current_invariant_loop;
 extern char str_scan_defs_2[];
 int scan_defs(int item, int owner)
@@ -49,7 +48,7 @@ next_reaching_definition:
         ccm_template_error(str_scan_defs);
     }
     while ( definition->is_free );
-    if ( list_contains((unsigned int *)current_invariant_loop, (int)definition->saved_context_value) )
+    if ( list_contains(current_invariant_loop, (const SdsSourceFlowBlock *)definition->saved_context_value) )
       break;
     ++outside_definitions;
     if ( inside_definitions )

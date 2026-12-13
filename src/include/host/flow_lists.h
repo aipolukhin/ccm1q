@@ -40,7 +40,24 @@ SdsSourceLocationRecord *allocate_location_symbol(void);
 SdsSourceLocationRecord *add_sclife(SdsSourceVariableAnalysis *variable, int location_kind,
                                   int location_bits, unsigned int event_index, int record_label);
 
-enum { SDS_LOOP_MEMBERS_PER_CHUNK = 24, SDS_LOOP_MEMBER_HAS_EXIT = 2 };
+SdsSourceBinding *binding_or_lookup(const SdsSourceFlowBlock *block, SdsSourceScopeOwner *owner,
+                                    SdsSourceBinding *existing);
+SdsSourceBinding *successor_binding(const SdsSourceFlowBlock *block, const SdsSourceStatement *statement,
+                                    SdsSourceScopeOwner *owner);
+SdsSourceBinding *common_binding_of_sources(const SdsSourceFlowBlock *block,
+                                            const SdsSourceStatement *preceding,
+                                            SdsSourceScopeOwner *owner);
+int home_unused_by_sources(const SdsSourceFlowBlock *block, const SdsEventHandleRecord *use,
+                           SdsSourceScopeOwner *owner, int home_kind, int home_location);
+int alloc_reg_scope(SdsSourceVariableAnalysis *variable);
+SdsSourceScopeOwner *sym_to_objn(SdsSourceVariableAnalysis *variable);
+
+enum {
+    SDS_LOOP_MEMBERS_PER_CHUNK = 24,
+    SDS_LOOP_EDGE_TO_SELF = 1,
+    SDS_LOOP_BACK_EDGE_MEMBER = 1,
+    SDS_LOOP_MEMBER_HAS_EXIT = 2
+};
 
 enum {
     SDS_IDENTITY_HASH_MODULUS = 251,
@@ -62,29 +79,25 @@ typedef struct SdsLoopRecord {
     struct SdsLoopRecord *first_child;
     SdsSourceFlowBlock *entry_block;
     SdsLoopMembers *members;
-    int pending_count;
+    int depth;
     unsigned char entry_flags;
 } SdsLoopRecord;
 
-typedef struct SdsLoopMembership {
-    struct SdsLoopMembership *next;
-} SdsLoopMembership;
+_Static_assert(__builtin_offsetof(SdsSourceFlowBlock, innermost_loop) == 0x88,
+               "innermost loop in a source flow block");
 
-/* Loop membership uses a separate chain for each flow block. */
-_Static_assert(__builtin_offsetof(SdsSourceFlowBlock, loop_membership) == 0x88,
-               "loop membership head in a source flow block");
+#ifndef CCM1Q_DATA_SECTION
+extern SdsLoopRecord *loop_roots;
+extern SdsLoopRecord *last_natural_loop;
+extern SdsSourceFlowBlock *loop_member_worklist;
+#endif
 
-/* O(1) time and space. */
-static inline SdsLoopMembership *block_loop_membership_head(const SdsSourceFlowBlock *block)
-{
-    return block->loop_membership;
-}
-
-/* O(1) time and space. */
-static inline void set_block_loop_membership_head(SdsSourceFlowBlock *block, SdsLoopMembership *head)
-{
-    block->loop_membership = head;
-}
+void find_loops(SdsSourceFlowBlock *first);
+void add_natural_loop(SdsSourceFlowBlock *header, SdsSourceFlowBlock *back_edge);
+int list_contains(const SdsLoopRecord *loop, const SdsSourceFlowBlock *block);
+void add_member_marked(SdsLoopRecord *loop, SdsSourceFlowBlock *block, unsigned char flags);
+void add_member(SdsLoopRecord *loop, SdsSourceFlowBlock *block, unsigned char flags);
+void dump_natural_loop_tree(FILE *stream, const SdsLoopRecord *first_loop);
 
 /* The loop code queues both flow blocks and expression records at these offsets. */
 typedef struct SdsFlowListEntry {

@@ -1,15 +1,15 @@
-/* Test whether any member of the loop lacks the 0x400 mark. */
+/* Test whether any member of the loop is outside the current marked set. */
 #include "compiler_abi.h"
 #include "flow_lists.h"
+#include "ir_action_codes.h"
 
-int has_unmarked_member(int loop_address)
+int has_unmarked_member(const SdsLoopRecord *loop)
 {
-    const SdsLoopRecord *loop = (const SdsLoopRecord *)loop_address;
     for (const SdsLoopMembers *chunk = loop->members; chunk; chunk = chunk->next)
     {
         for (int index = 0; index < (int)chunk->count; ++index)
         {
-            if (!(chunk->blocks[index]->flags & 0x400))
+            if (!(chunk->blocks[index]->flags & SDS_BLOCK_MARKED_LOOP_MEMBER))
                 return 1;
         }
     }

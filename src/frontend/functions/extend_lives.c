@@ -38,9 +38,7 @@ extern char str_dbe_1_dld[];
 int ccm_template_error(char *Source);
 extern char str_extend_lives[];
 int bv_test(unsigned int *, unsigned int);
-SdsSourceBinding *common_binding_of_sources(int, int, SdsSourceScopeOwner *owner);
 int home_fits_entry(int, int, int, unsigned int *, int *);
-SdsSourceBinding *successor_binding(int *, int, SdsSourceScopeOwner *owner);
 int lib_printf(const char *const Format, ...);
 extern char str_variants_passes_cha[];
 #define LIFE_STATES(previous, current, next) (((previous) * 8 + (current)) * 8 + (next))
@@ -105,8 +103,8 @@ int extend_lives(void)
                 bit_index = statement->statement_index;
                 if ( bv_test((unsigned int *)destination, bit_index)
                   && ((SdsAction *)statement->action_or_context)->kind != SDS_ACTION_INLINE_ASSEMBLY
-                  && ((chosen_binding = common_binding_of_sources((int)block, (int)statement, scope_owner)) != 0 && home_fits_entry((int)scope_owner, (int)chosen_binding, (int)statement, (unsigned int *)&home_kind, &home_place)
-                   || (chosen_binding = successor_binding((int *)block, (int)statement, scope_owner)) != 0 && home_fits_entry((int)scope_owner, (int)chosen_binding, (int)statement, (unsigned int *)&home_kind, &home_place)) )
+                  && ((chosen_binding = common_binding_of_sources(block, statement->previous, scope_owner)) != 0 && home_fits_entry((int)scope_owner, (int)chosen_binding, (int)statement, (unsigned int *)&home_kind, &home_place)
+                   || (chosen_binding = successor_binding(block, statement, scope_owner)) != 0 && home_fits_entry((int)scope_owner, (int)chosen_binding, (int)statement, (unsigned int *)&home_kind, &home_place)) )
                 {
                   bv_set(chosen_binding->statement_index_bitmap, bit_index, 1);
                   bv_set(destination, bit_index, 0);

@@ -1,32 +1,33 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
+#include "ir_action_codes.h"
 
-extern int invariant_queue;
-int list_contains(unsigned int *, int);
+extern SdsFlowList invariant_queue;
 extern SdsLoopRecord *current_invariant_loop;
 int bv_test(unsigned int *, unsigned int);
-int uses_covered(int definition)
-{
-  int current_invariant;
-  int *reaching_definition;
-  int *use;
 
-  if ( !*(unsigned int *)(definition + 4) && *(unsigned char *)(*(unsigned int *)(definition + 12) + 36) == 7 )
+int uses_covered(const SdsSourceStatement *definition)
+{
+  const SdsSourceFlowBlock *block = definition->owner_block;
+  if (!definition->next && block->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION)
     return 1;
-  for ( use = *(int **)(definition + 28); use; use = (int *)*use )
-  {
-    if ( !use[3] && use[4] && !*((unsigned char *)use + 33) )
-    {
-      for ( reaching_definition = *(int **)(use[4] + 80); reaching_definition; reaching_definition = (int *)*reaching_definition )
-      {
-        if ( !*((unsigned char *)reaching_definition + 20) && list_contains((unsigned int *)current_invariant_loop, reaching_definition[3]) && bv_test(*(unsigned int **)(definition + 32), reaching_definition[1]) )
-        {
-          for ( current_invariant = invariant_queue; current_invariant && reaching_definition[4] != current_invariant; current_invariant = *(unsigned int *)(current_invariant + 64) )
-            ;
-          if ( !current_invariant )
-            return 0;
-        }
-      }
+
+  for (const SdsSourceUseRecord *use = definition->first_use; use; use = use->next) {
+    if (use->alias_class || !use->owner_identity || use->definition_count)
+      continue;
+
+    const SdsSourceScopeOwner *owner = use->owner_identity;
+    for (const SdsSourceRelatedRecord *record = owner->related_records; record; record = record->next) {
+      if (record->is_free ||
+          !list_contains(current_invariant_loop, (const SdsSourceFlowBlock *)record->saved_context_value) ||
+          !bv_test((unsigned int *)definition->reaching_definitions_in, record->record_index))
+        continue;
+
+      const SdsInvariantWorkItem *item = (const SdsInvariantWorkItem *)invariant_queue.head;
+      while (item && record->current_context != &item->statement)
+        item = item->next;
+      if (!item)
+        return 0;
     }
   }
   return 1;

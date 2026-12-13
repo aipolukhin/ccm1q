@@ -15,14 +15,14 @@ extern SdsFlowList loop_definitions_worklist;
 extern SdsFlowList invariant_queue;
 extern SdsFlowList temporary_invariant_queue;
 extern SdsLoopRecord *current_invariant_loop;
-int is_only_def(int);
+int is_only_def(SdsSourceStatement *item);
 int relation_covers(SdsSourceFlowBlock *first);
 int item_tree(int);
 int expression_has_division_or_remainder(SdsExpression *);
 int live_at_exit(unsigned int *);
 int unlink_block_list(unsigned int *, int);
 int append_block_list(unsigned int *, int);
-int uses_covered(int);
+int uses_covered(const SdsSourceStatement *definition);
 int is_simple_address(int);
 int add_preheader(SdsSourceFlowBlock *, SdsLoopRecord *);
 extern SdsSourceFlowBlock *invariant_analysis_first_block;
@@ -87,10 +87,10 @@ void loop_invariants(SdsLoopRecord *loop)
           && (relation_covers(item->statement.owner_block)
            || (!expression_has_division_or_remainder((SdsExpression *)item_tree((int)item))
             && !live_at_exit((unsigned int *)item)))
-          && is_only_def((int)item) )
+          && is_only_def(&item->statement) )
           item->state = SDS_INVARIANT_SOLE_DEFINITION;
 
-        if ( item->state == SDS_INVARIANT_SOLE_DEFINITION && uses_covered((int)item) )
+        if ( item->state == SDS_INVARIANT_SOLE_DEFINITION && uses_covered(&item->statement) )
         {
           moved = 1;
           item->state = SDS_INVARIANT_QUEUED;
@@ -114,7 +114,7 @@ void loop_invariants(SdsLoopRecord *loop)
           && (item->state == SDS_INVARIANT_CANDIDATE || item->state == SDS_INVARIANT_SOLE_DEFINITION)
           && !is_simple_address(tree->high_word_or_right)
           && !expression_has_division_or_remainder(tree)
-          && uses_covered((int)item) )
+          && uses_covered(&item->statement) )
         {
           moved = 1;
           item->state = SDS_INVARIANT_QUEUED;

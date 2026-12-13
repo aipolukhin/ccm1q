@@ -1,46 +1,37 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
+#include "ir_action_codes.h"
 
 SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
-unsigned int binding_or_lookup(unsigned int, SdsSourceScopeOwner *owner, unsigned int);
-SdsSourceBinding *successor_binding(unsigned int *block, int edge, SdsSourceScopeOwner *owner)
-{
-  int branch_binding;
-  int target_count;
-  int target_index;
-  unsigned int *target_chunk;
-  int selected_binding;
 
-  if ( *(unsigned int *)(edge + 4) )
-    return find_binding_at(owner, *(unsigned int *)(*(unsigned int *)(edge + 4) + 24), 1);
-  switch ( *((unsigned char *)block + 36) )
-  {
-    case 0:
-      selected_binding = 0;
-      break;
-    case 1:
-      selected_binding = binding_or_lookup(*block, owner, 0);
-      break;
-    case 2:
-    case 4:
-    case 6:
-    case 7:
-      selected_binding = binding_or_lookup(block[10], owner, 0);
-      break;
-    case 3:
-      branch_binding = binding_or_lookup(block[10], owner, 0);
-      selected_binding = binding_or_lookup(*block, owner, branch_binding);
-      break;
-    case 5:
-      selected_binding = binding_or_lookup(block[10], owner, 0);
-      for ( target_chunk = *(unsigned int **)(block[13] + 4); !selected_binding && target_chunk; target_chunk = (unsigned int *)*target_chunk )
-      {
-        target_count = target_chunk[1];
-        for ( target_index = 0; !selected_binding && target_count > target_index; ++target_index )
-          selected_binding = binding_or_lookup(target_chunk[2 * target_index + 3], owner, 0);
+SdsSourceBinding *successor_binding(const SdsSourceFlowBlock *block, const SdsSourceStatement *statement,
+                                    SdsSourceScopeOwner *owner)
+{
+  if (statement->next)
+    return find_binding_at(owner, statement->next->statement_index, 1);
+
+  SdsSourceBinding *binding;
+  switch (block->branch_kind) {
+    case SDS_BRANCH_FALL_THROUGH:
+      return binding_or_lookup(block->next, owner, 0);
+    case SDS_BRANCH_JUMP:
+    case SDS_BRANCH_RETURN_VALUE:
+    case SDS_BRANCH_RETURN_MEMORY:
+    case SDS_BRANCH_JUMP_WITH_CONDITION:
+      return binding_or_lookup(block->branch_target, owner, 0);
+    case SDS_BRANCH_CONDITIONAL:
+      binding = binding_or_lookup(block->branch_target, owner, 0);
+      return binding_or_lookup(block->next, owner, binding);
+    case SDS_BRANCH_SWITCH:
+      binding = binding_or_lookup(block->branch_target, owner, 0);
+      for (const SdsSwitchCaseChunk *chunk = block->case_table->targets;
+           !binding && chunk; chunk = chunk->next) {
+        for (unsigned int i = 0; !binding && i < chunk->count; ++i)
+          binding = binding_or_lookup(chunk->entries[i].target_block, owner, 0);
       }
-      break;
+      return binding;
+    case SDS_BRANCH_NONE:
     default:
-      return (SdsSourceBinding *)selected_binding;
+      return 0;
   }
-  return (SdsSourceBinding *)selected_binding;
 }

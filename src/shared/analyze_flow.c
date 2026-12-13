@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "dominator_links.h"
 #include "options_file.h"
 
@@ -34,7 +35,6 @@ extern char str_empty_dominators;
 int find_dominators(unsigned int *);
 extern char str_finding_loops[];
 extern char str_empty_loops;
-unsigned int *find_loops(unsigned int *);
 unsigned int dump_block_predecessors(void *);
 void dump_dominators_and_loops(const SdsSourceFlowBlock *);
 extern char str_finding_loop_invariants[];
@@ -185,7 +185,7 @@ int analyze_flow(void *first_block)
     phase_end();
   if ( compiler_options.report_phase_timing )
     phase_begin(str_finding_loops, (const char *)&str_empty_loops);
-  find_loops(first_block);
+  find_loops((SdsSourceFlowBlock *)first_block);
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( compiler_options.dump_function_passes )

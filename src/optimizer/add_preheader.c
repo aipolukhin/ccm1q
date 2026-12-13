@@ -11,7 +11,6 @@ int lib_printf(const char *const Format, ...);
 extern char str_not_adding_preheader_to_very_fir[];
 int ccm_template_error(char *Source);
 extern char str_add_preheader_1[];
-int list_contains(unsigned int *, int);
 void sub_pred(int, int);
 void add_predecessor(int, int);
 int add_predecessors(int, int);
@@ -29,7 +28,6 @@ void mark_tree_bit(int, unsigned int bit_index);
 extern unsigned int definition_set_bits;
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 extern unsigned int membership_set_bits;
-unsigned int *add_member(int, int, char);
 int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
 {
   SdsSourceFlowBlock *preheader = (SdsSourceFlowBlock *)new_block();
@@ -50,16 +48,16 @@ int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
     ccm_template_error(str_add_preheader_1);
 
   if ((header->flags & SDS_BLOCK_NO_FALL_THROUGH_ENTRY)
-      && list_contains((unsigned int *)loop, (int)previous)) {
+      && list_contains(loop, previous)) {
     SdsSourceFlowBlock *jump_from = 0;
     for (SdsSourceNeighborChunk *chunk = header->neighbor_chunks;
          !jump_from && chunk; chunk = chunk->next) {
       for (unsigned int index = 0; !jump_from && index < chunk->count; ++index) {
         SdsSourceFlowBlock *predecessor = chunk->neighbors[index];
-        if (!list_contains((unsigned int *)loop, (int)predecessor)
+        if (!list_contains(loop, predecessor)
             && (predecessor->branch_kind == SDS_BRANCH_JUMP
                 || (predecessor->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION
-                    && list_contains((unsigned int *)loop, (int)predecessor->next)))) {
+                    && list_contains(loop, predecessor->next)))) {
           jump_from = predecessor;
           preheader->next = predecessor->next;
           predecessor->next = preheader;
@@ -82,7 +80,7 @@ int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
     unsigned int index = 0;
     while (index < chunk->count) {
       SdsSourceFlowBlock *predecessor = chunk->neighbors[index];
-      if (list_contains((unsigned int *)loop, (int)predecessor)) {
+      if (list_contains(loop, predecessor)) {
         ++index;
       } else {
         /* Removing the edge moves another predecessor into this slot. */
@@ -167,16 +165,16 @@ int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
   bv_cpy(statement->live_out, preheader->live_in);
 
   SdsLoopRecord *outer_loop = loop->parent;
-  preheader->loop_membership = (SdsLoopMembership *)outer_loop;
+  preheader->innermost_loop = outer_loop;
   if (outer_loop)
-    preheader->weight_or_dominator_rank = outer_loop->pending_count;
+    preheader->weight_or_dominator_rank = outer_loop->depth;
   for (; outer_loop; outer_loop = outer_loop->parent) {
     if (header == outer_loop->entry_block) {
-      add_member((int)outer_loop, (int)header, outer_loop->entry_flags);
+      add_member(outer_loop, header, outer_loop->entry_flags);
       outer_loop->entry_block = preheader;
       outer_loop->entry_flags = 0;
     } else {
-      add_member((int)outer_loop, (int)preheader, 0);
+      add_member(outer_loop, preheader, 0);
     }
   }
   return (int)preheader;

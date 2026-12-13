@@ -10396,8 +10396,8 @@ static int32_t cxx_saved_member_positions CCM1Q_DATA_AT(cxx_saved_member_positio
 CCM1Q_ZERO_SPAN(60);
 static uint32_t cxx_saved_member_replay[5] CCM1Q_DATA_AT(cxx_saved_member_replay) = {0};
 static uint32_t cxx_inline_method_static_record CCM1Q_DATA_AT(cxx_inline_method_static_record) = 0;
-static uint32_t loop_member_worklist CCM1Q_DATA_AT(loop_member_worklist) = 0;
-static uint32_t last_natural_loop_storage CCM1Q_DATA_AT(last_natural_loop_storage) = 0;
+static SdsSourceFlowBlock *loop_member_worklist CCM1Q_DATA_AT(loop_member_worklist) = 0;
+static SdsLoopRecord *last_natural_loop_storage CCM1Q_DATA_AT(last_natural_loop_storage) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint32_t mode_stack_top CCM1Q_DATA_AT(mode_stack_top) = 0;
 static uint32_t name_list_head CCM1Q_DATA_AT(name_list_head) = 0;
@@ -10719,7 +10719,7 @@ static uint8_t opcode_class_alignment[2] CCM1Q_DATA_AT(opcode_class_alignment) =
 static uint32_t current_section CCM1Q_DATA_AT(current_section) = 0;
 static SdsSymbol *last_statement_symbol CCM1Q_DATA_AT(last_statement_symbol) = 0;
 static uint32_t alignment_ceiling CCM1Q_DATA_AT(alignment_ceiling) = 0;
-static uint32_t loop_roots CCM1Q_DATA_AT(loop_roots) = 0;
+static SdsLoopRecord *loop_roots CCM1Q_DATA_AT(loop_roots) = 0;
 static uint32_t cxx_inline_scope_markers CCM1Q_DATA_AT(cxx_inline_scope_markers) = 0;
 static uint32_t cxx_inline_fragments CCM1Q_DATA_AT(cxx_inline_fragments) = 0;
 static int32_t cxx_saved_inline_count CCM1Q_DATA_AT(cxx_saved_inline_count) = 0;

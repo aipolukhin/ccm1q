@@ -4,7 +4,6 @@
 
 extern int invariant_analysis_first_block;
 extern char has_inline_asm;
-extern SdsLoopRecord *loop_roots;
 int lib_printf(const char *const Format, ...);
 extern char str_loop_invariants[];
 unsigned int dump_block_predecessors(int);

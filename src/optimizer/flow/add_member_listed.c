@@ -1,16 +1,12 @@
-/* Add an unmarked block to the loop and the member work list. */
 #include "compiler_abi.h"
+#include "flow_lists.h"
+#include "ir_action_codes.h"
 
-int add_member_marked(int loop_address, int block_address, char member_flags);
-extern SdsSourceFlowBlock *loop_member_worklist;
-int add_member_listed(int loop_address, int block_address, int member_flags)
+void add_member_listed(SdsLoopRecord *loop, SdsSourceFlowBlock *block, unsigned char member_flags)
 {
-    SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
-    if (!(block->flags & 0x400))
-    {
-        add_member_marked(loop_address, block_address, (char)member_flags);
-        block->worklist_next = loop_member_worklist;
-        loop_member_worklist = block;
-    }
-    return block_address;
+  if (!(block->flags & SDS_BLOCK_MARKED_LOOP_MEMBER)) {
+    add_member_marked(loop, block, member_flags);
+    block->worklist_next = loop_member_worklist;
+    loop_member_worklist = block;
+  }
 }

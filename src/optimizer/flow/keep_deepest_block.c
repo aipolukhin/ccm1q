@@ -1,17 +1,10 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
+#include "ir_action_codes.h"
 
-int keep_deepest_block(int block, int candidate_loop)
+void keep_deepest_block(SdsSourceFlowBlock *block, SdsLoopRecord *candidate)
 {
-  int result;
-  int current_loop;
-
-  *(unsigned int *)(block + 4) &= ~0x400u;
-  current_loop = *(unsigned int *)(block + 136);
-  if ( !current_loop
-    || (result = *(unsigned int *)(block + 136), (signed int)*(unsigned int *)(current_loop + 20) < (signed int)*(unsigned int *)(candidate_loop + 20)) )
-  {
-    *(unsigned int *)(block + 136) = candidate_loop;
-    return candidate_loop;
-  }
-  return result;
+  block->flags &= ~SDS_BLOCK_MARKED_LOOP_MEMBER;
+  if (!block->innermost_loop || block->innermost_loop->depth < candidate->depth)
+    block->innermost_loop = candidate;
 }

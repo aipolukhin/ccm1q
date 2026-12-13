@@ -1,12 +1,12 @@
-/* Decrement the pending count at each node in the loop tree. */
+/* Reduce each nesting depth after removing its enclosing loop. */
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-void decrement_tree_counts(unsigned int *loop_words)
+void decrement_tree_counts(SdsLoopRecord *first)
 {
-    for (SdsLoopRecord *loop = (SdsLoopRecord *)loop_words; loop; loop = loop->next_sibling)
+    for (SdsLoopRecord *loop = first; loop; loop = loop->next_sibling)
     {
-        --loop->pending_count;
-        decrement_tree_counts((unsigned int *)loop->first_child);
+        --loop->depth;
+        decrement_tree_counts(loop->first_child);
     }
 }

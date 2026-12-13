@@ -1,10 +1,9 @@
-/* Mark the block and append it to the loop's member chunks. */
 #include "compiler_abi.h"
+#include "flow_lists.h"
+#include "ir_action_codes.h"
 
-unsigned int *add_member(int loop_address, int block_address, char member_flags);
-int add_member_marked(int loop_address, int block_address, char member_flags)
+void add_member_marked(SdsLoopRecord *loop, SdsSourceFlowBlock *block, unsigned char flags)
 {
-    SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
-    block->flags |= 0x400u;
-    return (int)add_member(loop_address, block_address, member_flags);
+  block->flags |= SDS_BLOCK_MARKED_LOOP_MEMBER;
+  add_member(loop, block, flags);
 }

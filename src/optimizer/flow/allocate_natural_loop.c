@@ -1,10 +1,10 @@
-/* Allocate 28 bytes from the loop pool and return the output slot. */
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "memory_options.h"
 
 extern SdsVirtualPool *loop_pool;
-unsigned int *allocate_natural_loop(unsigned int *allocation_out)
+
+SdsLoopRecord *allocate_natural_loop(void)
 {
-  *allocation_out = bufd_ptrs(loop_pool, 28);
-  return allocation_out;
+  return (SdsLoopRecord *)bufd_ptrs(loop_pool, sizeof(SdsLoopRecord));
 }

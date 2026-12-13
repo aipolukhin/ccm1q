@@ -4,28 +4,27 @@
 unsigned int first_live_use(int);
 int ccm_template_error(char *Source);
 extern char str_is_only_def[];
-int list_contains(unsigned int *, int);
 extern SdsLoopRecord *current_invariant_loop;
 extern char str_is_only_def_2[];
 unsigned int bit_exclusive(int, unsigned int bit_index, unsigned int);
-int is_only_def(int item)
+int is_only_def(SdsSourceStatement *item)
 {
-  int definition_use;
-  int definition_owner;
-  int index_chunk;
-  int *related_definition;
+  const SdsSourceUseRecord *definition_use;
+  SdsSourceScopeOwner *definition_owner;
+  const SdsSourceOwnerIndexChunk *index_chunk;
+  const SdsSourceRelatedRecord *related_definition;
 
-  definition_use = first_live_use(item);
+  definition_use = (const SdsSourceUseRecord *)first_live_use((int)item);
   if ( !definition_use )
     ccm_template_error(str_is_only_def);
-  definition_owner = *(unsigned int *)(definition_use + 16);
-  for ( related_definition = *(int **)(definition_owner + 80); related_definition; related_definition = (int *)*related_definition )
+  definition_owner = definition_use->owner_identity;
+  for ( related_definition = definition_owner->related_records; related_definition; related_definition = related_definition->next )
   {
-    if ( !*((unsigned char *)related_definition + 20) && related_definition[4] != item && list_contains((unsigned int *)current_invariant_loop, related_definition[3]) )
+    if ( !related_definition->is_free && related_definition->current_context != item && list_contains(current_invariant_loop, (const SdsSourceFlowBlock *)related_definition->saved_context_value) )
       return 0;
   }
-  index_chunk = *(unsigned int *)(definition_use + 28);
-  if ( !index_chunk || *(unsigned int *)(index_chunk + 4) != 1 )
+  index_chunk = definition_use->record_indices;
+  if ( !index_chunk || index_chunk->count != 1 )
     ccm_template_error(str_is_only_def_2);
-  return bit_exclusive(definition_owner, *(unsigned int *)(index_chunk + 8), (int)current_invariant_loop->entry_block) != 0;
+  return bit_exclusive((int)definition_owner, index_chunk->first_owner_index, (int)current_invariant_loop->entry_block) != 0;
 }

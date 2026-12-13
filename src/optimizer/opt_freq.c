@@ -2,6 +2,7 @@
  * over the lifetime bitmap when the descriptor has a nonzero context count. */
 #include "compiler_abi.h"
 #include "statement_allocation.h"
+#include "flow_lists.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
@@ -21,9 +22,7 @@ int allocfreq(unsigned int ignored_argument, signed char already_placed);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-SdsSourceScopeOwner *sym_to_objn(unsigned char *);
 int record_allocation(int, char, int);
-int alloc_reg_scope(int);
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
 extern char has_inline_asm;
 int ccm_template_error(char *Source);
@@ -114,7 +113,7 @@ void opt_freq(void *phase_graph)
         && ccm_source_lookup(source_variable, 0, 1)
         && (has_inline_asm && (register_parameter->flags & 0x800) != 0 || !compiler_options.allocate_registers_by_frequency && (compiler_options.allocate_registers_by_cost || (register_parameter->flags & 0x800) != 0)) )
       {
-        if ( alloc_reg_scope((int)source_variable) )
+        if ( alloc_reg_scope(source_variable) )
         {
           already_placed = 1;
           register_parameter_owner = sym_to_objn(source_variable);
@@ -237,7 +236,7 @@ void opt_freq(void *phase_graph)
                 ccm_template_error(str_bad_objn_address);
               if ( (local_owner->binding_success_flags & 0x10) != 0
                 || !ccm_source_lookup(source_variable, 0, 0)
-                || !alloc_reg_scope((int)source_variable) )
+                || !alloc_reg_scope(source_variable) )
               {
                 variable_lifetime = source_variable->lifetime_descriptor;
                 source = variable_lifetime->bitmap;
@@ -272,7 +271,7 @@ void opt_freq(void *phase_graph)
             source_variable->storage_value = 0;
           }
         }
-        else if ( ccm_source_lookup(source_variable, 0, 0) && alloc_reg_scope((int)source_variable) )
+        else if ( ccm_source_lookup(source_variable, 0, 0) && alloc_reg_scope(source_variable) )
         {
           already_placed = 1;
         }

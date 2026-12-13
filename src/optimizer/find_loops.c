@@ -1,22 +1,16 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
-extern int loop_roots;
-unsigned int find_back_edges(unsigned int *);
-unsigned int *find_loops(unsigned int *first_block)
+void find_back_edges(SdsSourceFlowBlock *first);
+
+void find_loops(SdsSourceFlowBlock *first)
 {
-  unsigned int *result;
-  unsigned int *tree_root;
-  unsigned int *block;
-
   loop_roots = 0;
-  for ( tree_root = first_block; tree_root; tree_root = (unsigned int *)tree_root[21] )
-    find_back_edges(tree_root);
-  result = first_block;
-  for ( block = first_block; block; block = (unsigned int *)*block )
-  {
-    if ( block[34] )
-      block[35] = *(unsigned int *)(block[34] + 20);
-    result = (unsigned int *)*block;
+  for (SdsSourceFlowBlock *root = first; root; root = root->next_dominator_sibling)
+    find_back_edges(root);
+
+  for (SdsSourceFlowBlock *block = first; block; block = block->next) {
+    if (block->innermost_loop)
+      block->weight_or_dominator_rank = block->innermost_loop->depth;
   }
-  return result;
 }

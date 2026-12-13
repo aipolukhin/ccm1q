@@ -905,7 +905,7 @@ struct SdsSourceFlowBlock
   SdsBitmapChunk *live_gen;
   SdsBitmapChunk *live_kill;
   struct SdsSourceFlowBlock *worklist_next;
-  struct SdsLoopMembership *loop_membership;
+  struct SdsLoopRecord *innermost_loop;
   unsigned int weight_or_dominator_rank;
 };
 

@@ -1,15 +1,11 @@
-/* Test for a particular link in a block's loop memberships. */
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-int list_contains(unsigned int *membership, int block_address)
+int list_contains(const SdsLoopRecord *loop, const SdsSourceFlowBlock *block)
 {
-    const SdsSourceFlowBlock *block = (const SdsSourceFlowBlock *)block_address;
-    const SdsLoopMembership *link = block_loop_membership_head(block);
-    for (; link; link = link->next)
-    {
-        if (link == (const SdsLoopMembership *)membership)
-            return 1;
-    }
-    return 0;
+  for (const SdsLoopRecord *parent = block->innermost_loop; parent; parent = parent->parent) {
+    if (parent == loop)
+      return 1;
+  }
+  return 0;
 }

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "options_file.h"
 
 extern int registers_taken;
@@ -9,7 +10,6 @@ extern int allocation_size;
 int backend_type_class(SdsTypeHeader *type_header);
 int allocate_rule_register(char, int, char *Source);
 int mark_register_lives(int, int);
-int alloc_reg_scope(int);
 int alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSourceBinding *binding)
 {
   char type_class;
@@ -112,7 +112,7 @@ int alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSource
       return 1;
     }
   }
-  else if ( alloc_reg_scope((int)source_variable) )
+  else if ( alloc_reg_scope(source_variable) )
   {
     record_allocation((int)binding, 97, source_variable->storage_value);
     return 1;
