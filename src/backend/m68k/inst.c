@@ -38,8 +38,8 @@ extern int backend_auxiliary_operand_mask;
 int backend_count_required_temporaries(int selector, unsigned int excluded_mask);
 extern char str_inst_using_plate_0x_rbusy_0x[];
 extern unsigned int ccm_busy_register_mask;
-extern SdsTypeHeader ccm_left_header;
-extern SdsTypeHeader ccm_right_header;
+extern SdsTypeHeader left_operand_type;
+extern SdsTypeHeader right_operand_type;
 void close_call_spills(int);
 unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpression *node, unsigned int excluded_mask, char *left_buffer, char *right_buffer);
 int save_registers(int);
@@ -336,8 +336,8 @@ int inst(
         if ( compiler_options.trace_instruction_selection )
           lib_printf(str_inst_using_plate_0x_rbusy_0x, candidate_rule, ccm_busy_register_mask);
         node_replaced = 0;
-        copy_words8(&ccm_left_header, left_header_words);
-        copy_words8(&ccm_right_header, right_header_words);
+        copy_words8(&left_operand_type, left_header_words);
+        copy_words8(&right_operand_type, right_header_words);
         close_call_spills((int)node);
         preserved_register_mask = backend_expand_rule_template(
                                                        candidate_rule,

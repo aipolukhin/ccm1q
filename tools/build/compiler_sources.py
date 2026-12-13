@@ -1,7 +1,6 @@
 """Translation units and include profiles used by the Linux build."""
 
 import json
-from functools import cache
 from pathlib import Path
 
 
@@ -19,11 +18,6 @@ def units(index):
     return {row['link_key']: row for row in index['units']}
 
 
-@cache
-def source_bindings():
-    return json.loads((CONFIG / 'source-bindings.json').read_text())
-
-
 def validate(index):
     records = index['units']
     sources = {PROJECT / row['file'] for row in records}
@@ -32,8 +26,6 @@ def validate(index):
         problems.append('duplicate translation unit link key')
     if len(sources) != len(records):
         problems.append('duplicate translation unit path')
-    for key in sorted(source_bindings().keys() - units(index).keys()):
-        problems.append(f'symbol bindings for an unregistered translation unit: {key}')
     actual = {path for directory in index['source_directories']
               for path in (PROJECT / directory).rglob('*.c')}
     problems.extend(f'missing source: {p.relative_to(ROOT)}' for p in sorted(sources - actual))

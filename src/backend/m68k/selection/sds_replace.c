@@ -37,8 +37,8 @@ char *sds_replace(char *text,int target_region,int skip_quoted_text)
     if(!cursor) {
         if(ccm_current_rule->node_opcode==EXPR_REGISTER) {
             register_name=ccm_register_text(ccm_current_rule->opcode_aux);
-            ccm_copy_text(ccm_output_cursor,register_name);
-            ccm_output_cursor+=ccm_text_length(register_name);
+            lib_strcpy(ccm_output_cursor,register_name);
+            ccm_output_cursor+=lib_strlen(register_name);
         } else ccm_missing_template_diagnostic(ccm_error_missing_template,(int)ccm_current_rule);
         goto terminate_output;
     }
@@ -60,7 +60,7 @@ char *sds_replace(char *text,int target_region,int skip_quoted_text)
                 node=ccm_current_node;
                 header=&node->type_header;
                 if(node->opcode==EXPR_CONSTANT) {
-                    if(ccm_header_is_integer(header)||ccm_header_is_second_integer(header)) {
+                    if(ccm_header_is_integer(header)||header_is_pointer(header)) {
                         if(directive=='~') constant_bits=ccm_lowest_set_bit(~(int)node->value_or_left);
                         else if(directive=='%') constant_bits=ccm_lowest_set_bit((int)node->value_or_left);
                         else if(cursor[0]==':'&&cursor[1]=='s') {
@@ -86,14 +86,14 @@ char *sds_replace(char *text,int target_region,int skip_quoted_text)
                                     *ccm_output_cursor++='%';
                                     if(!compiler_options.use_fixed_frame_layout &&
                                        ((!signed_constant&&!constant_bits)||(signed_constant&&constant_bits<=0))) {
-                                        ccm_copy_text(ccm_output_cursor,ccm_constant_adjust_text);
-                                        ccm_output_cursor+=ccm_text_length(ccm_output_cursor);
+                                        lib_strcpy(ccm_output_cursor,ccm_constant_adjust_text);
+                                        ccm_output_cursor+=lib_strlen(ccm_output_cursor);
                                         ccm_adjusted_negative_constant=1;
                                     }
                                     if(!signed_constant||constant_bits>=0) *ccm_output_cursor++='+';
                                 }
-                                ccm_format_integer(ccm_output_cursor,(ccm1q_u32)constant_bits,signed_constant);
-                                ccm_output_cursor+=ccm_text_length(ccm_output_cursor);
+                                format_number(ccm_output_cursor,(ccm1q_u32)constant_bits,signed_constant);
+                                ccm_output_cursor+=lib_strlen(ccm_output_cursor);
                             }
                             continue;
                         }
@@ -112,27 +112,27 @@ char *sds_replace(char *text,int target_region,int skip_quoted_text)
                                 float_part_second=0;
                             }
                             character=*cursor++;
-                            if(character=='0') ccm_format_integer(ccm_output_cursor,(ccm1q_u32)float_part_first,0);
-                            else if(character=='1') ccm_format_integer(ccm_output_cursor,(ccm1q_u32)float_part_second,0);
+                            if(character=='0') format_number(ccm_output_cursor,(ccm1q_u32)float_part_first,0);
+                            else if(character=='1') format_number(ccm_output_cursor,(ccm1q_u32)float_part_second,0);
                             else ccm_template_error(ccm_error_float_part);
-                            if(character=='0'||character=='1') ccm_output_cursor+=ccm_text_length(ccm_output_cursor);
+                            if(character=='0'||character=='1') ccm_output_cursor+=lib_strlen(ccm_output_cursor);
                         } else {
                             fragment=ccm_float_operand_text((int *)&node->value_or_left,ccm_current_rule->opcode_aux);
-                            ccm_copy_text(ccm_output_cursor,fragment);
-                            ccm_output_cursor+=ccm_text_length(ccm_output_cursor);
+                            lib_strcpy(ccm_output_cursor,fragment);
+                            ccm_output_cursor+=lib_strlen(ccm_output_cursor);
                         }
-                    } else ccm_opcode_diagnostic(ccm_error_constant_opcode,(signed char)node->opcode);
+                    } else ccm1q_table_failure(ccm_error_constant_opcode,(signed char)node->opcode);
                 } else if(node->opcode==EXPR_SYMBOL||node->opcode==EXPR_PC_RELATIVE_SYMBOL) {
                     *ccm_output_cursor++='_';
                     symbol_name=(char *)ccm_symbol_text((int)node->value_or_left);
-                    ccm_copy_text(ccm_output_cursor,symbol_name);
-                    ccm_output_cursor+=ccm_text_length(ccm_output_cursor);
+                    lib_strcpy(ccm_output_cursor,symbol_name);
+                    ccm_output_cursor+=lib_strlen(ccm_output_cursor);
                     if((ccm1q_i32)node->high_word_or_right>0) *ccm_output_cursor++='+';
                     if(node->high_word_or_right) {
-                        ccm_format_integer(ccm_output_cursor,node->high_word_or_right,1);
-                        ccm_output_cursor+=ccm_text_length(ccm_output_cursor);
+                        format_number(ccm_output_cursor,node->high_word_or_right,1);
+                        ccm_output_cursor+=lib_strlen(ccm_output_cursor);
                     }
-                } else ccm_opcode_diagnostic(ccm_error_constant_opcode,(signed char)node->opcode);
+                } else ccm1q_table_failure(ccm_error_constant_opcode,(signed char)node->opcode);
                 continue;
             case '(':
                 *ccm_output_cursor++='$';*ccm_output_cursor++='(';continue;
@@ -146,10 +146,10 @@ char *sds_replace(char *text,int target_region,int skip_quoted_text)
                 if(!fragment) fragment=ccm_register_text(ccm_selected_temporaries[index]->opcode_aux);
                 goto expand_operand;
             case 'C':
-                if(ccm_drop_left_fragment) { ccm_strip_operand_fragments(ccm_left_operand);cursor=(char *)ccm_skip_fragment((unsigned char *)cursor,'Z'); }
+                if(ccm_drop_left_fragment) { zapreg(ccm_left_operand);cursor=(char *)ccm_skip_fragment((unsigned char *)cursor,'Z'); }
                 continue;
             case 'E':
-                ccm_raw_template_message(cursor);cursor=ccm_find_character(cursor,0);continue;
+                ccm_raw_template_message(cursor);cursor=lib_strchr(cursor,0);continue;
             case 'I':
                 if(ccm_special_temporary_selected) cursor=(char *)ccm_skip_fragment((unsigned char *)cursor,'Z');
                 continue;
@@ -158,53 +158,53 @@ char *sds_replace(char *text,int target_region,int skip_quoted_text)
                 requested_count=data_pointer_width*(*cursor++-'0');
                 if(!requested_count) continue;
                 if(ccm_internal_stack_adjustment) {
-                    ccm_format_integer(count_text,(ccm1q_u32)requested_count,0);
-                    ccm_print_buffer(ccm_output_cursor,ccm_stack_format,count_text);
-                    ccm_output_cursor=ccm_find_character(ccm_output_cursor,0);
+                    format_number(count_text,(ccm1q_u32)requested_count,0);
+                    lib_sprintf(ccm_output_cursor,ccm_stack_format,count_text);
+                    ccm_output_cursor=lib_strchr(ccm_output_cursor,0);
                 }
                 if(!internal_name) ccm_template_error(ccm_error_missing_internal_name);
-                saved_diagnostic=ccm_save_diagnostic_text(&ccm_diagnostic_text);
-                ccm_copy_text_count(&ccm_diagnostic_text,internal_name+1,internal_name_length-1);
+                saved_diagnostic=backend_save_operand_text(identifier_text);
+                lib_strncpy(identifier_text,internal_name+1,internal_name_length-1);
                 ccm_diagnostic_text_prebyte[internal_name_length]=0;
                 symbol=(ccm1q_symbol_view *)ccm_find_internal_symbol(16);
                 if(symbol) {
                     if(ccm_derivation_kind(&symbol->type_header)==2) {
                         if(symbol->record_class==1) {
                             if(((ccm1q_u8 *)&symbol->flags)[0]&0x20u)
-                                ccm_template_diagnostic(ccm_error_internal_symbol,(int)&ccm_diagnostic_text);
+                                ccm_template_diagnostic(ccm_error_internal_symbol,(int)identifier_text);
                             symbol->flags|=0x200000u;
                             symbol->payload=(ccm1q_u32)requested_count;
                         }
                         descriptor=(SdsFunctionDescriptor *)ccm_function_descriptor(&symbol->type_header);
                         if(!descriptor) ccm_template_error(ccm_error_descriptor);
-                        ccm_set_descriptor_count(descriptor,requested_count,&ccm_diagnostic_text,1);
+                        ccm_set_descriptor_count(descriptor,requested_count,identifier_text,1);
                     } else if(symbol->record_class!=1 ||
                               !(((ccm1q_u8 *)&symbol->flags)[2]&0x20u) ||
                               symbol->payload!=(ccm1q_u32)requested_count)
-                        ccm_template_diagnostic(ccm_error_internal_symbol,(int)&ccm_diagnostic_text);
+                        ccm_template_diagnostic(ccm_error_internal_symbol,(int)identifier_text);
                 } else {
-                    ccm_create_internal_symbol((int *)&symbol,&ccm_diagnostic_text,1,1);
+                    ccm_create_internal_symbol((int *)&symbol,identifier_text,1,1);
                     symbol->flags|=0x200000u;
                     symbol->scope_id=0;
                     symbol->payload=(ccm1q_u32)requested_count;
                     ccm_install_internal_symbol((int)symbol,1);
                 }
-                ccm_restore_diagnostic_text(&ccm_diagnostic_text,saved_diagnostic);
+                ccm_restore_diagnostic_text(identifier_text,saved_diagnostic);
                 continue;
             case 'K':
                 ccm_template_error(ccm_error_directive_K);continue;
-            case 'L':requested_count=ccm_object_size(&ccm_right_header);goto format_size;
-            case 'O':requested_count=(ccm1q_u8)(ccm_header_mode_word(&ccm_right_header)>>16);goto format_size;
-            case 'P':requested_count=(ccm1q_u8)(ccm_header_mode_word(&ccm_left_header)>>16);goto format_size;
-            case 'R':requested_count=ccm_object_size(&ccm_left_header);
+            case 'L':requested_count=backend_type_size_bytes(&left_operand_type);goto format_size;
+            case 'O':requested_count=(ccm1q_u8)(ccm_header_mode_word(&left_operand_type)>>16);goto format_size;
+            case 'P':requested_count=(ccm1q_u8)(ccm_header_mode_word(&right_operand_type)>>16);goto format_size;
+            case 'R':requested_count=backend_type_size_bytes(&right_operand_type);
 format_size:
-                ccm_format_integer(ccm_output_cursor,(ccm1q_u32)requested_count,0);
-                ccm_output_cursor+=ccm_text_length(ccm_output_cursor);continue;
+                format_number(ccm_output_cursor,(ccm1q_u32)requested_count,0);
+                ccm_output_cursor+=lib_strlen(ccm_output_cursor);continue;
             case 'N':
                 if(internal_name) ccm_template_error(ccm_error_duplicate_name);
                 internal_name=cursor;cursor=(char *)ccm_skip_fragment((unsigned char *)cursor,0);
                 internal_name_length=(ccm1q_u32)(cursor-internal_name);
-                ccm_copy_text_count(ccm_output_cursor,internal_name,internal_name_length);
+                lib_strncpy(ccm_output_cursor,internal_name,internal_name_length);
                 ccm_output_cursor+=internal_name_length;continue;
             case 'Z':continue;
             case 'g':index=0;goto internal_name_id;
@@ -214,18 +214,18 @@ format_size:
 internal_name_id:
                 *ccm_output_cursor++='_';
                 if(!ccm_internal_name_ids[index]) ccm_internal_name_ids[index]=ccm_new_internal_name_id();
-                symbol_name=(char *)ccm_internal_name_text((unsigned int)ccm_internal_name_ids[index]);
-                ccm_copy_text(ccm_output_cursor,symbol_name);
-                ccm_output_cursor+=ccm_text_length(ccm_output_cursor);continue;
+                symbol_name=(char *)gensym((unsigned int)ccm_internal_name_ids[index]);
+                lib_strcpy(ccm_output_cursor,symbol_name);
+                ccm_output_cursor+=lib_strlen(ccm_output_cursor);continue;
             case 'm':
-                ccm_format_integer(ccm_output_cursor,(ccm1q_u32)ccm_mode_value,0);
-                ccm_output_cursor+=ccm_text_length(ccm_output_cursor);continue;
+                format_number(ccm_output_cursor,(ccm1q_u32)stack_alignment,0);
+                ccm_output_cursor+=lib_strlen(ccm_output_cursor);continue;
             case 'l':
                 fragment=ccm_left_operand;fragment_seen=left_seen;left_seen=1;goto operand_strip;
             case 'r':
                 fragment=ccm_right_operand;fragment_seen=right_seen;right_seen=1;
 operand_strip:
-                if(cursor[0]==':'&&cursor[1]=='z') { cursor+=2;ccm_strip_operand_fragments(fragment); }
+                if(cursor[0]==':'&&cursor[1]=='z') { cursor+=2;zapreg(fragment); }
                 goto expand_operand;
             case 'c':fragment=(char *)ccm_condition_text;goto clobber_operand;
             case 'x':fragment=(char *)ccm_fragment_x;goto clobber_operand;
@@ -234,12 +234,12 @@ operand_strip:
 clobber_operand:
                 fragment_seen=1;
                 if(cursor[0]==':'&&cursor[1]=='z') {
-                    cursor+=2;ccm_committed_usage_mask|=ccm_call_clobber_mask;ccm_note_call_clobbers();
+                    cursor+=2;scratch_registers_used|=scratch_registers;ccm_note_call_clobbers();
                 }
 expand_operand:
                 modifier=0;
                 if(*cursor==':' && (modifier=(ccm1q_u8)ccm_digit_values[(ccm1q_u8)cursor[1]])<=9) {
-                    if((ccm_find_character(fragment,'`')||ccm_find_character(fragment,'\'')) && modifier)
+                    if((lib_strchr(fragment,'`')||lib_strchr(fragment,'\'')) && modifier)
                         ccm_template_diagnostic(ccm_error_quoted_operand,(int)text);
                     cursor+=2;
                 } else modifier=0;
@@ -255,7 +255,7 @@ expand_operand:
                     if(displacement) ccm_edit_displacement((unsigned int)displacement,fragment_start,&ccm_output_cursor,(unsigned int)&ccm_condition_text);
                     if(*cursor==';') ++cursor;
                     else if(*cursor=='%') {
-                        closing_percent=ccm_find_character(++cursor,'%');
+                        closing_percent=lib_strchr(++cursor,'%');
                         if(!closing_percent) ccm_template_diagnostic(ccm_error_address_fragment,(int)text);
                         ccm_edit_address_fragment(cursor,(int)(closing_percent-cursor),fragment_start,
                             (unsigned int *)&ccm_output_cursor,(unsigned int)&ccm_condition_text);

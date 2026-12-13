@@ -26,13 +26,6 @@ def compile_source(unit,source,work,*,shared_headers):
     command = compile_command(unit, source, obj)
     if not compile_rows()[unit].get('direct'):
         command[1:1] = ['-iquote', str(shared_headers)]
-    labels = sources.source_bindings().get(unit)
-    if labels:
-        header = Path(work) / 'source-bindings.h'
-        with header.open('w') as stream:
-            for name, target in labels.items():
-                stream.write(f'#pragma redefine_extname {name} {target}\n')
-        command[1:1] = ['-include', str(header)]
     result=subprocess.run(command,capture_output=True,text=True,env=toolchain.compile_environment())
     if result.returncode:raise RuntimeError(result.stderr[-2000:])
     return obj

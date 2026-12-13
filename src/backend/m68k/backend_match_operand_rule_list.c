@@ -27,8 +27,8 @@ extern char str_modes[];
 extern int backend_auxiliary_operand_mask;
 char *backend_save_operand_text(char *Source);
 void backend_release_operand_text(int);
-extern SdsTypeHeader ccm_left_header;
-extern SdsTypeHeader ccm_right_header;
+extern SdsTypeHeader left_operand_type;
+extern SdsTypeHeader right_operand_type;
 int backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int flags);
 
 int backend_match_operand_rule_list(
@@ -343,8 +343,8 @@ retry_swapped_operands:
   right_operand_mask = 0;
 publish_matched_operands:
   /* Publish the exact captured headers/masks; no snapshot-wide zeroing. */
-  ccm_left_header = left_type;
-  ccm_right_header = right_type;
+  left_operand_type = left_type;
+  right_operand_type = right_type;
   backend_expand_rule_template(record, node, 0, left_buffer, right_buffer);
   backend_operand_text = &ccm_output_storage;
   backend_operand_mask = right_operand_mask | left_operand_mask;
