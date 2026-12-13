@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 extern short push_numbered_scope(void);
 extern SdsFunctionDescriptor *cxx_begin_function_descriptor(int);
 extern int cxx_append_parameter_type(SdsTypeHeader *, char *, int);
 extern SdsTypeHeader *sizeof_result_type;
 extern char cxx_operator_new_parameter_name[];
 extern void cxx_end_function_descriptor(SdsFunctionDescriptor *, int);
-extern void advance_counter(void);
 extern int *allocate_derivation_table(int *, short);
 extern int set_derivation_at(int, int, int, int);
 extern int set_derivation(int, int, int, int);

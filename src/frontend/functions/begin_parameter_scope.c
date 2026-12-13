@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 extern int push_numbered_scope(void);
@@ -13,7 +14,6 @@ extern int cxx_lookup_pending;
 extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
 extern unsigned int cxx_has_virtual_base(SdsSymbol *record);
-extern int advance_counter(void);
 extern int stack_top_mode(void);
 int begin_parameter_scope(SdsSymbol *owner_class)
 {

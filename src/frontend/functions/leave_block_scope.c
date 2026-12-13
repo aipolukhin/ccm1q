@@ -1,17 +1,14 @@
 #include "compiler_abi.h"
-extern int current_block_scope;
-extern int advance_counter(void);
-int leave_block_scope(int advance)
-{
-  int result;
+#include "frontend_scope.h"
 
-  result = current_block_scope;
-  if ( *(unsigned int *)current_block_scope )
-  {
-    result = *(unsigned int *)current_block_scope;
-    current_block_scope = *(unsigned int *)current_block_scope;
-  }
-  if ( advance )
-    return advance_counter();
-  return result;
+extern int current_block_scope;
+
+void leave_block_scope(int advance)
+{
+  int parent_scope = *(int *)current_block_scope;
+
+  if (parent_scope)
+    current_block_scope = parent_scope;
+  if (advance)
+    advance_counter();
 }

@@ -35,7 +35,7 @@ extern int flush_stderr();
 extern int (*resync_hook)(unsigned int);
 extern void (*fatal_exit_hook)(void);
 extern char str_internal_xitfcn[];
-extern void __noreturn lib_exit(int Code);
+extern _Noreturn void lib_exit(int Code);
 extern char suppress_warnings;
 extern char suppress_info;
 extern int options_warning_mask;

@@ -1,5 +1,6 @@
 /* Declares or finds the vector_new or vector_delete helper and constructs its call arguments. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -18,7 +19,6 @@ extern char vector_allocation_count_argument_name[4];
 extern SdsDerivationEntry *cxx_make_vector_new_delete_formals(int is_destruction);
 extern char vector_allocation_function_argument_name[4];
 extern void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
-extern void advance_counter();
 extern int *allocate_derivation_table(int *, short);
 extern int set_derivation(int, int, int, int);
 extern int set_derivation_at(int, int, int, int);

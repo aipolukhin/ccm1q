@@ -1,6 +1,7 @@
 /* Turn a function typedef declared in class scope into a member
  * function type with a new parameter scope and an implicit this argument. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "symbol_kinds.h"
 extern unsigned int ccm_function_descriptor(SdsTypeHeader *);
 extern int push_numbered_scope(void);
@@ -8,7 +9,6 @@ extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, in
 extern int make_tagged_type(int, int);
 extern int copy_words8(unsigned int *, unsigned int *);
 extern SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
-extern void __stdcall advance_counter(void);
 extern void *copy_type_derivations(SdsTypeHeader *, int, int);
 extern int set_derivation_at(int, int, int, int);
 extern char implicit_this_name[];

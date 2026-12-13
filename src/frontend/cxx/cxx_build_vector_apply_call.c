@@ -1,5 +1,6 @@
 /* Declares or finds vector_apply and pairs the element pointers, count and copy function for the call. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -15,7 +16,6 @@ extern char vector_apply_extent_name[4];
 extern SdsDerivationEntry *cxx_make_vector_apply_formals(void);
 extern char vector_apply_function_argument_name[4];
 extern void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
-extern void advance_counter();
 extern int *allocate_derivation_table(int *, short);
 extern int set_derivation_at(int, int, int, int);
 extern int copy_words8(unsigned int *, unsigned int *);

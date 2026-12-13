@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "ir_action_codes.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
@@ -49,7 +50,6 @@ extern unsigned int *enter_block_scope(int);
 extern int ccm_template_error(char *Source);
 extern char str_blknest[];
 extern int compound_statement(int);
-extern void leave_block_scope(int);
 extern int scope_bytes_above(int);
 extern short break_scope_depth;
 extern void cxx_emit_scope_destructors(int);

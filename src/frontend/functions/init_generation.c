@@ -14,7 +14,7 @@ extern void *ccm1q_ref_loop_pool;
 extern void *ccm1q_ref_member_pool;
 extern void *ccm_owner_pool;
 extern void *ccm1q_ref_object_reference_pool;
-extern int reset_state(void);
+extern void __stdcall reset_state(void);
 extern int reset_pred_chunk_free_list(void);
 extern int ccm1q_index_chunks;
 extern int ccm_template_error(char *Source);

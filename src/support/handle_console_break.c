@@ -6,7 +6,7 @@ extern ConsoleBreakHook previous_console_hook;
 extern char console_hook_active;
 extern char console_interrupted;
 extern void pop_console_input_state(void);
-extern void __noreturn lib_exit(int);
+extern _Noreturn void lib_exit(int);
 void handle_console_break(int signal_number)
 {
     int was_active = console_hook_active;

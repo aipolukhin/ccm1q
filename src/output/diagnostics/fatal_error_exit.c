@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
-extern void __noreturn fatal_exit(int);
-void __noreturn fatal_error_exit()
+extern _Noreturn void fatal_exit(int);
+_Noreturn void fatal_error_exit()
 {
   fatal_exit(1);
 }

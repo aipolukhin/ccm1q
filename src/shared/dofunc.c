@@ -1,6 +1,7 @@
 /* The function descriptor at +0x08 receives bit 20 when the current function symbol receives the
  * same bit. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 #include "nominal_record_fields.h"
@@ -85,7 +86,6 @@ extern int copy_words8(unsigned int *, unsigned int *);
 extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern SdsAction *add_nop();
 extern SdsAction *add_param_convert();
-extern void advance_counter();
 extern void ccm_restore_diagnostic_text(char *Destination, char *Source);
 extern int report_error_with_text(char *Format, int);
 extern char str_inconsistent_linkage_for[];
@@ -147,7 +147,6 @@ extern char implicit_int_return_warning;
 extern char missing_return_warning;
 extern unsigned int return_memory_without_value(int);
 extern int current_block;
-extern void leave_block_scope(int);
 extern unsigned int place_new_label(int);
 extern char str_goto_label_was_not_defined[];
 extern int define_label_here(int, int);

@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 extern char *set_program_path(char *Str);
 extern int set_report_context(const char *program_name, void (*on_fatal_exit)(void));
-extern void __noreturn fatal_error_exit(void);
+extern _Noreturn void fatal_error_exit(void);
 extern int (*resync_hook)(unsigned int);
 extern int error_resync(short);
 int init_diagnostics(char *program_name)

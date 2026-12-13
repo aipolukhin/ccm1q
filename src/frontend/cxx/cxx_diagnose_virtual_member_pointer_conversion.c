@@ -1,5 +1,6 @@
 /* Constructs the helper declaration if needed, emits the original unsupported conversion diagnostic and returns a zero node. Both callers supply four stack slots that the original does not read. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "symbol_kinds.h"
 extern char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
@@ -12,7 +13,6 @@ extern int copy_words8(unsigned int *, unsigned int *);
 extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char member_pointer_source_argument_name[4];
 extern char member_pointer_adjustment_argument_name[4];
-extern void advance_counter();
 extern int cxx_encode_formal_byte_count(int byte_count);
 extern int *allocate_derivation_table(int *, short);
 extern int set_derivation_at(int, int, int, int);

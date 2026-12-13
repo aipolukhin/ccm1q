@@ -5,7 +5,7 @@ extern size_t lib_strlen(const char *);
 extern void *checked_malloc(size_t);
 extern char *lib_strcpy(char *, const char *);
 extern int lib_fprintf(FILE *, const char *, ...);
-extern void __noreturn lib_exit(int);
+extern _Noreturn void lib_exit(int);
 extern FILE error_output_file;
 extern const char save_name_allocation_error[];
 char *save_temporary_file_name(const char *tag)

@@ -1,5 +1,6 @@
 /* Builds the class or global operator delete call for an object pointer. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 extern char *lib_strcpy(char *Destination, const char *Source);
@@ -31,7 +32,6 @@ extern int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, 
 extern SdsTypeHeader cxx_void_pointer_type;
 extern char operator_delete_pointer_argument_name[4];
 extern void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
-extern void advance_counter();
 extern int *allocate_derivation_table(int *, short);
 extern int set_derivation_at(int, int, int, int);
 extern SdsTypeHeader operator_delete_function_type;

@@ -1,5 +1,6 @@
 /* Builds a thunk argument tree from the object, virtual-table offset and slot, then emits the virtual dispatch helper call. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 extern SdsAction *add_scope_begin();
@@ -13,7 +14,6 @@ extern char str_virtual_call_helper_parameter[4];
 extern SdsDerivationEntry *cxx_default_function_derivation_table();
 extern unsigned int copy_words8(unsigned int *, const unsigned int *);
 extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
-extern void advance_counter();
 extern int *allocate_derivation_table(int *, short);
 extern unsigned int mark_parameters(SdsTypeHeader *type_header);
 extern int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);

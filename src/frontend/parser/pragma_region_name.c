@@ -5,7 +5,7 @@
 extern short expect_pragma_open();
 extern unsigned int ccm_scan_token(char *, int);
 extern int ccm_raw_template_message(char *Source);
-extern int set_mode(void);
+extern void __stdcall set_mode(void);
 extern short expect_pragma_close();
 extern char str_invalid_pragma_argument[];
 extern int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);

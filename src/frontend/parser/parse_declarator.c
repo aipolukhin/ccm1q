@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
@@ -54,7 +55,6 @@ extern int cxx_paren_is_initializer(void);
 extern short push_numbered_scope();
 extern SdsSymbol *cxx_current_class;
 extern SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol *);
-extern void advance_counter();
 extern char str_old_style_function_definition_il[];
 extern char report_message_0x12(char *Source);
 extern char str_old_style_function_definition_is[];

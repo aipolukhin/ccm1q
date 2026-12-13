@@ -1,5 +1,6 @@
 /* Builds a synthesized method parameter list and derivation descriptor, including the reserved this and that names. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "symbol_kinds.h"
 extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *parameter_type);
 extern short push_numbered_scope();
@@ -13,7 +14,6 @@ extern int *allocate_derivation_table(int *, short);
 extern int set_derivation(int, int, int, int);
 extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern int set_derivation_at(int, int, int, int);
-extern void advance_counter();
 extern int cxx_encode_formal_byte_count(int);
 SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size)
 {

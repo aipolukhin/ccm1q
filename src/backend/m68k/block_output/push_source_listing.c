@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 #include "source_listing.h"
-extern void __noreturn rt_quick_exit(int status);
+extern _Noreturn void rt_quick_exit(int status);
 extern int listing_saved_position;
 extern int lib_ftell(FILE *Stream);
 extern FILE *source_listing_stream;

@@ -1,5 +1,6 @@
 /* Scans a function body, records the inline candidate and restores the enclosing function and parser state. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "options_file.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -57,7 +58,6 @@ extern int frame_link_bytes;
 extern int formal_area_bias;
 extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
-extern void advance_counter();
 extern void ccm_restore_diagnostic_text(char *Destination, char *Source);
 extern char report_warning_with_text(char *Format, int);
 extern char inline_function_linkage_warning;
@@ -104,7 +104,6 @@ extern void cxx_member_initializers(void);
 extern char str_no_return_value_at_closing_brace_2[];
 extern void cxx_finish_destructor_body(void);
 extern int compound_statement(int);
-extern void leave_block_scope(int);
 extern char str_goto_label_was_not_defined[];
 extern char str_unused_symbol_in_function[];
 extern int unlink_internal_symbol_from_hash(SdsSymbol *symbol);

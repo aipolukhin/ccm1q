@@ -9,7 +9,6 @@ typedef unsigned long long ccm_host_u64;
 typedef char ccm_opaque_byte;
 typedef int bool;
 
-#define __noreturn __attribute__((noreturn))
 #ifndef NULL
 #define NULL 0
 #endif

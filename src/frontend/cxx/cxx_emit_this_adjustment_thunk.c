@@ -1,5 +1,6 @@
 /* Builds the adjustment-helper call for a method symbol and compiles it as a synthesized function. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -19,7 +20,6 @@ extern SdsTypeHeader *sizeof_result_type;
 extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_adjustment_helper_second_parameter[8];
 extern SdsDerivationEntry *cxx_default_function_derivation_table();
-extern void advance_counter();
 extern int *allocate_derivation_table(int *, short);
 extern unsigned int mark_parameters(SdsTypeHeader *type_header);
 extern int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);

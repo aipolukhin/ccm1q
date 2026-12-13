@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 #include "source_listing.h"
-extern void __noreturn rt_quick_exit(int status);
+extern _Noreturn void rt_quick_exit(int status);
 extern int close_stream_slot(FILE **);
 extern FILE *source_listing_stream;
 extern int listing_stack;

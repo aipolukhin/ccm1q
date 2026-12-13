@@ -13,7 +13,7 @@ extern char str_wantpl_0x_flags_0x_jump[];
 extern int dump_expression_node(int);
 extern SdsTypeHeader *codegen_expression_root;
 extern int set_rule_mode(int);
-extern int get_state();
+extern unsigned int __stdcall get_state(void);
 extern int reads_volatile(SdsTypeHeader *snapshot_node);
 extern int find_reused_register(unsigned int, int, int, int, int);
 extern void backend_copy_node48(ccm1q_expression_view *conversion_type, ccm1q_expression_view *source_type);

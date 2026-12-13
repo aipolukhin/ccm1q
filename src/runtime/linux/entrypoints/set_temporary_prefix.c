@@ -13,7 +13,7 @@ extern void *checked_malloc(size_t size);
 extern int lib_fprintf(FILE *stream, const char *format, ...);
 extern FILE error_output_file;
 extern char str_no_malloc_space_tmpset[];
-extern void __noreturn lib_exit(int status);
+extern _Noreturn void lib_exit(int status);
 extern char *lib_strcpy(char *destination, const char *source);
 extern char default_temporary_directory[];
 extern char temporary_prefix_ready;

@@ -5,10 +5,10 @@ extern int select_long_multiply_assign_rules(void);
 extern int select_long_divide_assign_rules(void);
 extern int select_long_remainder_assign_rules(void);
 extern int select_byte_extension_rule(void);
-extern int select_condition_value_extension_rule(void);
+extern void __stdcall select_condition_value_extension_rule(void);
 extern int select_fpu_condition_value_extension_rule(void);
-extern int select_divide_assign_alternative(void);
-extern int select_remainder_assign_alternative(void);
+extern void __stdcall select_divide_assign_alternative(void);
+extern void __stdcall select_remainder_assign_alternative(void);
 extern int select_fbcc_condition_rules(void);
 short select_arithmetic_and_condition_rules()
 {

@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 #include "driver_diagnostics.h"
-extern void __noreturn rt_quick_exit(int status);
+extern _Noreturn void rt_quick_exit(int status);
 extern char *output_file_name;
 extern int derive_output_name(char *Str, char *Source);
 extern char output_base_name;

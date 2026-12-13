@@ -3,7 +3,7 @@
 extern char compile_abort_reported;
 extern int ccm_raw_template_message(char *Source);
 extern char str_compile_aborted[];
-extern void __noreturn lib_longjmp(jmp_buf Buf, int Value);
+extern _Noreturn void lib_longjmp(jmp_buf Buf, int Value);
 extern jmp_buf compile_abort_jump;
 extern int error_count;
 extern int next_token();

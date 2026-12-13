@@ -33,7 +33,7 @@ extern void fatal_object_reference_pool_limit(void);
 extern void *ccm1q_ref_tail_merge_pool;
 extern void fatal_tail_merge_pool_limit(void);
 extern int init_generation(struct SdsBasicBlock *);
-extern int reset_state(void);
+extern void __stdcall reset_state(void);
 extern int reset_pred_chunk_free_list(void);
 extern int ccm1q_index_chunks;
 int open_pools()
