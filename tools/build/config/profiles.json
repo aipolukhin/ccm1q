@@ -41,7 +41,6 @@
     "host": "include/host",
     "basic-records": "include/compat/basic-records",
     "nominal-types": "include",
-    "output-bindings": "include/compat/output-bindings",
     "storage": "include"
   }
 }

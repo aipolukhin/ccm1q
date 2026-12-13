@@ -80,9 +80,9 @@ extern char float_rules_flag;
 int select_fpu_rule_tables(void);
 int select_fpu_assign_tables(void);
 extern char literal_fold_mode;
-extern int ccm_fragment_x;
+extern char *ccm_fragment_x;
 extern char call_fragment_x_text[];
-extern int ccm_fragment_y;
+extern char *ccm_fragment_y;
 extern char call_fragment_y_text;
 extern char str_optbsl[];
 extern int branch_size_mode;
@@ -90,7 +90,7 @@ extern char str_move_l_3[];
 extern char str_g_a0_g_jsr_g_pc_a0_l[];
 extern char str_jbsr[];
 extern short far_call_mode;
-extern int ccm_fragment_z;
+extern char *ccm_fragment_z;
 extern char size_suffix_w_text[];
 extern char size_suffix_l_text[];
 void disable_pcrel_value_rules(void);
@@ -200,8 +200,8 @@ int init_target_description(void)
   }
   if ( !float_rules_flag )
     literal_fold_mode = 2;
-  ccm_fragment_x = (int)call_fragment_x_text;
-  ccm_fragment_y = (int)&call_fragment_y_text;
+  ccm_fragment_x = call_fragment_x_text;
+  ccm_fragment_y = &call_fragment_y_text;
   if ( function_pointer_width != 2 && (!compiler_options.pc_relative_functions || far_call_mode != 2) )
   {
     if ( (target_profile.cpu_flags & M68K_CPU_LONG_BRANCH_AND_LINK) != 0 )
@@ -211,21 +211,21 @@ int init_target_description(void)
     }
     else if ( compiler_options.pc_relative_functions )
     {
-      ccm_fragment_x = (int)str_move_l_3;
-      ccm_fragment_y = (int)str_g_a0_g_jsr_g_pc_a0_l;
+      ccm_fragment_x = str_move_l_3;
+      ccm_fragment_y = str_g_a0_g_jsr_g_pc_a0_l;
     }
     else
     {
-      ccm_fragment_x = (int)str_jbsr;
+      ccm_fragment_x = str_jbsr;
     }
   }
   if ( far_call_mode == 2 )
   {
-    ccm_fragment_z = (int)size_suffix_w_text;
+    ccm_fragment_z = size_suffix_w_text;
   }
   else
   {
-    ccm_fragment_z = (int)size_suffix_l_text;
+    ccm_fragment_z = size_suffix_l_text;
     if ( (target_profile.addressing_features & M68K_ADDRESS_SCALED_INDEX) == 0 )
     {
       disable_pcrel_value_rules();

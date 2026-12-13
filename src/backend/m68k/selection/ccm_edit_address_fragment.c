@@ -1,5 +1,6 @@
 /* Insert the expanded address fragment after each percent marker. */
 #include "compiler_abi.h"
+#include "template_output.h"
 
 char ccm_template_error(char *message);
 extern char str_per_adjust_1[];
@@ -10,11 +11,9 @@ extern char str_per_adjust_2[];
 extern char str_per_adjust_2_3[];
 char *lib_strncpy(char *destination, const char *source, size_t count);
 void *rt_memmove(void *destination, const void *source, size_t count);
-void ccm_edit_address_fragment(char *source, int source_length, char *operand,
-                                      unsigned int *operand_end_address, unsigned int limit_address);
 
 void ccm_edit_address_fragment(char *source, int source_length, char *operand,
-                                      unsigned int *operand_end_address, unsigned int limit_address)
+                               char **operand_end, const char *limit)
 {
   if (!source_length)
     return;
@@ -45,20 +44,20 @@ void ccm_edit_address_fragment(char *source, int source_length, char *operand,
     }
   }
 
-  while ((unsigned int)operand < *operand_end_address)
+  while (operand < *operand_end)
   {
     if (*operand++ != '%')
       continue;
 
-    unsigned int previous_end = *operand_end_address;
-    *operand_end_address = previous_end + length;
-    if (*operand_end_address > limit_address)
+    char *previous_end = *operand_end;
+    if (previous_end > limit || length > (size_t)(limit - previous_end))
     {
       ccm_template_error(str_per_adjust_2_3);
       return;
     }
+    *operand_end = previous_end + length;
     /* Move the suffix before copying the replacement into place. */
-    rt_memmove(operand + length, operand, previous_end - (unsigned int)operand);
+    rt_memmove(operand + length, operand, (size_t)(previous_end - operand));
     lib_strncpy(operand, insertion, length);
     operand += length;
   }

@@ -1,5 +1,6 @@
 /* Match an operand against an ordered rule list and retain the best deferred match. */
 #include "ccm_backend_views.h"
+#include "template_output.h"
 #include "m68k_selection.h"
 #include "instruction_rules.h"
 
@@ -16,9 +17,7 @@ int ccm_header_is_integer(SdsTypeHeader *type_header);
 int header_is_pointer(SdsTypeHeader *type_header);
 int ccm_frame_offset_fit_allowed(int);
 int chkcon(int, int, SdsTypeHeader *);
-unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpression *node, unsigned int excluded_mask, char *left_buffer, char *right_buffer);
 extern char *backend_operand_text;
-extern char ccm_output_storage;
 extern unsigned int backend_operand_header_words[2];
 int ccm_header_is_floating(unsigned char *);
 int chkfcon(unsigned int *, int);
@@ -197,7 +196,7 @@ test_floating_constant_constraint:
         {
 expand_operand_template:
           backend_expand_rule_template(record, node, 0, 0, 0);
-          backend_operand_text = &ccm_output_storage;
+          backend_operand_text = asm_template_buffer;
           backend_operand_mask = 0;
           *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.type_header;
           return matched_result;
@@ -208,7 +207,7 @@ expand_operand_template:
           goto try_next_rule;
         backend_operand_mask = candidate_register_mask;
         backend_expand_rule_template(record, node, 0, 0, 0);
-        backend_operand_text = &ccm_output_storage;
+        backend_operand_text = asm_template_buffer;
         *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.type_header;
         return matched_result;
       case EXPR_SYMBOL:
@@ -216,8 +215,8 @@ expand_operand_template:
         goto expand_operand_template;
       case EXPR_NO_VALUE:
         backend_operand_mask = 0;
-        ccm_output_storage = 0;
-        backend_operand_text = &ccm_output_storage;
+        asm_template_buffer[0] = '\0';
+        backend_operand_text = asm_template_buffer;
         *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.type_header;
         return matched_result;
       default:
@@ -346,7 +345,7 @@ publish_matched_operands:
   left_operand_type = left_type;
   right_operand_type = right_type;
   backend_expand_rule_template(record, node, 0, left_buffer, right_buffer);
-  backend_operand_text = &ccm_output_storage;
+  backend_operand_text = asm_template_buffer;
   backend_operand_mask = right_operand_mask | left_operand_mask;
   *(SdsTypeHeader *)backend_operand_header_words = node_snapshot.type_header;
   backend_release_operand_text((int)left_buffer);

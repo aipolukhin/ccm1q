@@ -2,6 +2,7 @@
 
 
 #include "ccm_backend_views.h"
+#include "template_output.h"
 #include "register_reuse.h"
 #include "m68k_selection.h"
 #include "compiler_operators.h"
@@ -99,7 +100,6 @@ extern char str_crunch[];
 int constant_condition(int, unsigned char *);
 extern int branch_always_code;
 extern int condition_never_code;
-extern int ccm_condition_text;
 extern char *branch_condition_names[];
 SdsInstructionRule **condition_rule_list(int type_class);
 int backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int class_size_or_flags);
@@ -1170,7 +1170,7 @@ refresh_node_snapshot:
     }
     if ( (request_flags & 1) != 0 || opcode != EXPR_CONDITION_CODES )
       break;
-    ccm_condition_text = (int)branch_condition_names[snapshot_node.value_or_left];
+    branch_condition_text = branch_condition_names[snapshot_node.value_or_left];
     condition_rules = condition_rule_list(snapshot_node.value_or_left);
     rewritten_operand = backend_copy_expression_node(&snapshot_node);
     rewritten_operand = ccm_make_register_load(rewritten_operand, 0xFFFFFFFF);

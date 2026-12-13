@@ -1,6 +1,7 @@
 /* Compiler data and initialized state. */
 #define CCM1Q_DATA_SECTION ".data"
 #include "data_layout.h"
+#include "template_output.h"
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 #include "cxx_parse_state.h"
@@ -10448,8 +10449,8 @@ static uint32_t active_loop_membership_address_storage CCM1Q_DATA_AT(active_loop
 static uint32_t reaching_definitions_block_filter_storage CCM1Q_DATA_AT(reaching_definitions_block_filter_storage) = 0;
 static uint32_t current_flow_block CCM1Q_DATA_AT(current_flow_block) = 0;
 CCM1Q_ZERO_SPAN(4);
-static uint32_t ccm_current_node CCM1Q_DATA_AT(ccm_current_node) = 0;
-static int32_t ccm_current_rule CCM1Q_DATA_AT(ccm_current_rule) = 0;
+static SdsExpression *ccm_current_node CCM1Q_DATA_AT(ccm_current_node) = 0;
+static SdsInstructionRule *ccm_current_rule CCM1Q_DATA_AT(ccm_current_rule) = 0;
 static int32_t ccm_internal_name_ids CCM1Q_DATA_AT(ccm_internal_name_ids) = 0;
 static uint32_t rule_output_scratch[3] CCM1Q_DATA_AT(rule_output_scratch) = {0};
 static uint8_t ccm_special_temporary_selected CCM1Q_DATA_AT(ccm_special_temporary_selected) = 0;
@@ -10458,9 +10459,9 @@ static uint8_t rputs_forward_text[2048] CCM1Q_DATA_AT(rputs_forward_text) = {0};
 static uint32_t ccm_left_operand CCM1Q_DATA_AT(ccm_left_operand) = 0;
 CCM1Q_ZERO_SPAN(4);
 static char rputs_pending[1024] CCM1Q_DATA_AT(rputs_pending) = {0};
-static uint32_t ccm_output_cursor CCM1Q_DATA_AT(ccm_output_cursor) = 0;
+static char *asm_template_cursor CCM1Q_DATA_AT(asm_template_cursor) = 0;
 static uint32_t ccm_temporary_count CCM1Q_DATA_AT(ccm_temporary_count) = 0;
-static uint32_t ccm_selected_temporaries CCM1Q_DATA_AT(ccm_selected_temporaries) = 0;
+static SdsInstructionRule **ccm_selected_temporaries CCM1Q_DATA_AT(ccm_selected_temporaries) = 0;
 static uint32_t ccm_right_operand CCM1Q_DATA_AT(ccm_right_operand) = 0;
 CCM1Q_ZERO_SPAN(8);
 static uint8_t float_operand_text CCM1Q_DATA_AT(float_operand_text) = 0;
@@ -10677,16 +10678,16 @@ static uint32_t requested_stack_pop_bytes CCM1Q_DATA_AT(requested_stack_pop_byte
 static uint32_t duplicate_expression_detected_storage CCM1Q_DATA_AT(duplicate_expression_detected_storage) = 0;
 CCM1Q_ZERO_SPAN(4);
 static SdsTypeHeader right_operand_type CCM1Q_DATA_AT(right_operand_type) = {0};
-static uint32_t ccm_fragment_x CCM1Q_DATA_AT(ccm_fragment_x) = 0;
-static uint32_t ccm_fragment_y CCM1Q_DATA_AT(ccm_fragment_y) = 0;
+static char *ccm_fragment_x CCM1Q_DATA_AT(ccm_fragment_x) = 0;
+static char *ccm_fragment_y CCM1Q_DATA_AT(ccm_fragment_y) = 0;
 static SdsTypeHeader left_operand_type CCM1Q_DATA_AT(left_operand_type) = {0};
 static uint8_t use_special_temporary_mode CCM1Q_DATA_AT(use_special_temporary_mode) = 0;
 CCM1Q_ZERO_SPAN(15);
-static char ccm_output_storage[1024] CCM1Q_DATA_AT(ccm_output_storage) = {0};
-static uint32_t ccm_condition_text CCM1Q_DATA_AT(ccm_condition_text) = 0;
+static char asm_template_buffer[SDS_TEMPLATE_BUFFER_SIZE] CCM1Q_DATA_AT(asm_template_buffer) = {0};
+static char *branch_condition_text CCM1Q_DATA_AT(branch_condition_text) = 0;
 static uint8_t ccm_drop_left_fragment CCM1Q_DATA_AT(ccm_drop_left_fragment) = 0;
 CCM1Q_ZERO_SPAN(3);
-static uint32_t ccm_fragment_z CCM1Q_DATA_AT(ccm_fragment_z) = 0;
+static char *ccm_fragment_z CCM1Q_DATA_AT(ccm_fragment_z) = 0;
 static char *token_text_cursor_storage CCM1Q_DATA_AT(token_text_cursor_storage) = 0;
 static int32_t token_text_room_storage CCM1Q_DATA_AT(token_text_room_storage) = 0;
 static SdsScannedTokenText *current_token_storage CCM1Q_DATA_AT(current_token_storage) = 0;
@@ -10856,7 +10857,7 @@ static uint8_t position_saved CCM1Q_DATA_AT(position_saved) = 0;
 CCM1Q_ZERO_SPAN(1);
 static uint32_t token_position CCM1Q_DATA_AT(token_position) = 0;
 CCM1Q_ZERO_SPAN(7);
-static char ccm_diagnostic_text_prebyte CCM1Q_DATA_AT(ccm_diagnostic_text_prebyte) = 0;
+static char identifier_text_guard CCM1Q_DATA_AT(identifier_text_guard) = 0;
 static char identifier_text[256] CCM1Q_DATA_AT(identifier_text) = {0};
 static const char *active_section_name_storage[REGION_NAME_COUNT + 1] CCM1Q_DATA_AT(active_section_name_storage) = {0};
 CCM1Q_ZERO_SPAN(12);

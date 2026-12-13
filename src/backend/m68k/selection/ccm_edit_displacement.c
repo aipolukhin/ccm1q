@@ -1,5 +1,6 @@
 /* Insert the displacement before a register operand or its delimiter. */
 #include "compiler_abi.h"
+#include "template_output.h"
 
 char *format_number(char *destination, unsigned int number, int is_signed);
 extern unsigned char register_count;
@@ -8,11 +9,9 @@ char ccm_template_error(char *message);
 extern char str_offmode[];
 char *lib_strncpy(char *destination, const char *source, size_t count);
 void *rt_memmove(void *destination, const void *source, size_t count);
-char *ccm_edit_displacement(unsigned int displacement_bits, char *operand_begin, char **operand_end,
-                                   unsigned int limit_address);
 
 char *ccm_edit_displacement(unsigned int displacement_bits, char *operand_begin, char **operand_end,
-                                   unsigned int limit_address)
+                            const char *limit)
 {
   char displacement_text[16];
   displacement_text[0] = '+';
@@ -46,13 +45,12 @@ char *ccm_edit_displacement(unsigned int displacement_bits, char *operand_begin,
   }
 
   size_t length = lib_strlen(offset_text);
-  unsigned int new_end = (unsigned int)previous_end + length;
-  *operand_end = (char *)new_end;
-  if (new_end > limit_address)
+  if (previous_end > limit || length > (size_t)(limit - previous_end))
   {
     ccm_template_error(str_offmode);
     return 0;
   }
+  *operand_end = previous_end + length;
   if (insert_at < previous_end)
     rt_memmove(insert_at + length, insert_at, (size_t)(previous_end - insert_at));
   return lib_strncpy(insert_at, offset_text, length);

@@ -7771,7 +7771,7 @@
       "link_key": "backend_expand_rule_template",
       "file": "backend/m68k/backend_expand_rule_template.c",
       "include_profile": [
-        "output-bindings",
+        "basic-records",
         "nominal-types"
       ]
     },
@@ -7779,7 +7779,7 @@
       "link_key": "sds_replace",
       "file": "backend/m68k/selection/sds_replace.c",
       "include_profile": [
-        "output-bindings",
+        "basic-records",
         "nominal-types"
       ]
     },

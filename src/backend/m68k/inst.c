@@ -1,5 +1,6 @@
 /* Match instruction rules for the entire expression and materialize deferred operands. */
 #include "ccm_backend_views.h"
+#include "template_output.h"
 #include "register_reuse.h"
 #include "m68k_selection.h"
 #include "compiler_operators.h"
@@ -41,12 +42,10 @@ extern unsigned int ccm_busy_register_mask;
 extern SdsTypeHeader left_operand_type;
 extern SdsTypeHeader right_operand_type;
 void close_call_spills(int);
-unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpression *node, unsigned int excluded_mask, char *left_buffer, char *right_buffer);
 int save_registers(int);
 int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
 int rputs(const char *, FILE *File);
-extern char ccm_output_storage;
 int restore_registers(int);
 int check_output_stream(int);
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
@@ -353,7 +352,7 @@ int inst(
           else
             *asm_output->_ptr++ = 10;
         }
-        rputs(&ccm_output_storage, asm_output);
+        rputs(asm_template_buffer, asm_output);
         if ( preserved_register_mask )
         {
           restore_registers(preserved_register_mask);
