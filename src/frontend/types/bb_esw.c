@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_evaluation.h"
 #include "expression_splitting.h"
 #include "compiler_operators.h"
 
@@ -10,7 +11,6 @@ unsigned int make_comma_expression(int, int, int);
 int ccm_template_error(char *Source);
 extern char str_bb_esw_unexpected_side[];
 unsigned int bb_esw_conditional(int, SdsExpression *, int);
-unsigned int eval_en(SdsExpression *);
 int remove_sides(SdsTypeHeader *, unsigned int *, int, int);
 int copy_words8(unsigned int *, unsigned int *);
 unsigned int make_temporary(SdsTypeHeader *type_header);

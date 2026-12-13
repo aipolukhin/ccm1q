@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_evaluation.h"
 #include "options_file.h"
 
 int item_tree(int);
@@ -8,7 +9,6 @@ int find_single_occurrence(SdsExpression *node, int);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-int eval_en(int);
 int lib_printf(const char *const Format, ...);
 extern char str_fold_exp_action[];
 int print_hex_word(FILE *Stream, int);
@@ -40,7 +40,7 @@ int fold_exp(int block, int fold_item, int use_record)
     assigned_value = (SdsTypeHeader *)convert_for_address((SdsExpression *)assigned_value, &target_type);
   ccm_copy_bytes_forward(first, assigned_value, 0x30u);
   use_tree = item_tree(use_item);
-  eval_en(use_tree);
+  eval_en((SdsExpression *)use_tree);
   *(unsigned char *)(*(unsigned int *)(fold_item + 16) + 21) = 29;
   if ( compiler_options.dump_function_passes )
   {

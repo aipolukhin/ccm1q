@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_evaluation.h"
 #include "options_file.h"
 
 SdsExpression *backend_copy_expression_node(const void *);
@@ -8,7 +9,6 @@ int ccm_same_expression(int, int);
 void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 int push_diagnostic_position(int);
 int item_tree(int);
-int eval_en(int);
 int pop_diagnostic_position(void);
 int lib_printf(const char *const Format, ...);
 extern char str_fold_complex_constant_en[];
@@ -40,7 +40,7 @@ int fold_complex(int block, int fold_item, int fold_expression, ccm1q_expression
     copy_words48(folded_destination, (const ccm1q_expression_view *)node);
     push_diagnostic_position(*source_item);
     node = (SdsExpression *)item_tree((int)source_item);
-    *changed |= eval_en((int)node);
+    *changed |= eval_en((SdsExpression *)node);
     pop_diagnostic_position();
     if ( compiler_options.dump_function_passes )
     {

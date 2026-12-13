@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_evaluation.h"
 #include "expression_splitting.h"
 #include "compiler_operators.h"
 
@@ -10,7 +11,6 @@ extern char str_bb_ebcc_unexpected_side[];
 int bb_beg(void);
 int ccm1q_record_existing(int);
 void set_jump_target(int, int);
-int eval_en(ccm1q_expression_view *destination);
 int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
 extern char str_bb_ebcc[];
 int copy_words8(unsigned int *, unsigned int *);
@@ -82,7 +82,7 @@ int bb_ebcc(ccm1q_expression_view *condition)
   {
     split_off_effects = 0;
     if ( remove_sides((SdsTypeHeader *)condition, &split_off_effects, 4, 0) )
-      eval_en(condition);
+      eval_en((SdsExpression *)condition);
     hoisted_condition = hoist_comma_effects(&current_block, (SdsExpression *)condition, EXPR_VOID);
     if ( !hoisted_condition )
       ccm_template_error(str_bb_ebcc);

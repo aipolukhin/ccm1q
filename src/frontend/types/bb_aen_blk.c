@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_evaluation.h"
 #include "expression_splitting.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -10,7 +11,6 @@ int dump_expression_node(int);
 int ccm_template_error(char *Source);
 extern char str_bb_aen_blk[];
 void conditional_statement_value(int);
-int eval_en(ccm1q_expression_view *destination);
 int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
 SdsExpression *effects_of(int);
 int ispvol(SdsTypeHeader *source);
@@ -65,7 +65,7 @@ SdsAction *bb_aen_blk(int target_block, SdsExpression *statement_tree, int split
   }
   split_off_effects = 0;
   if ( split_effects && remove_sides(&statement_tree->type_header, &split_off_effects, 4, 0) )
-    eval_en((ccm1q_expression_view *)statement_tree);
+    eval_en(statement_tree);
   statement_tree = effects_of((int)statement_tree);
   if ( statement_tree )
     statement_tree = hoist_comma_effects(block_slot, statement_tree, EXPR_VOID);

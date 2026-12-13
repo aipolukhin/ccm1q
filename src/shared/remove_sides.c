@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_evaluation.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
@@ -6,7 +7,6 @@ int lib_printf(const char *const Format, ...);
 extern char str_remove_sides[];
 int dump_expression_node(int);
 SdsExpression *make_comma_expression(int, unsigned char *, unsigned char *);
-int eval_en(int);
 int copy_words8(unsigned int *, unsigned int *);
 void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 SdsExpression *backend_copy_expression_node(const void *);
@@ -171,9 +171,9 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
     if ( (backend_opcode_class_flags[tree_opcode] & EXPR_CLASS_UNARY) != 0 )
     {
       if ( tree_opcode != EXPR_INLINE_CALL_RESULT )
-        return remove_sides((SdsTypeHeader *)tree_node[3].derivation_table, side_effects, 4, 0) && eval_en((int)tree_node);
+        return remove_sides((SdsTypeHeader *)tree_node[3].derivation_table, side_effects, 4, 0) && eval_en((SdsExpression *)tree_node);
       operand_node = tree_node[3].derivation_table;
-      eval_en((int)operand_node);
+      eval_en((SdsExpression *)operand_node);
       copy_words8(&type_header, tree_node);
       if ( (*(unsigned short *)&tree_node[1].kind_qualifiers & 4) != 0 )
       {
@@ -317,12 +317,12 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
           copy_words48(comma_head, (const ccm1q_expression_view *)comma_head_rebuilt);
           comma_head_changed = 1;
         }
-        return remove_sides(*(SdsTypeHeader **)&tree_node[4].kind_qualifiers, side_effects, 4, 0) | comma_head_changed && eval_en((int)tree_node);
+        return remove_sides(*(SdsTypeHeader **)&tree_node[4].kind_qualifiers, side_effects, 4, 0) | comma_head_changed && eval_en((SdsExpression *)tree_node);
       }
       else
       {
         right_changed = remove_sides(*(SdsTypeHeader **)&tree_node[4].kind_qualifiers, side_effects, 4, 0);
-        return remove_sides((SdsTypeHeader *)tree_node[3].derivation_table, side_effects, 4, 0) | right_changed && eval_en((int)tree_node);
+        return remove_sides((SdsTypeHeader *)tree_node[3].derivation_table, side_effects, 4, 0) | right_changed && eval_en((SdsExpression *)tree_node);
       }
     }
     assignment_side_effects = 0;
@@ -332,7 +332,7 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
     assignment_changed |= remove_sides(first, &assignment_side_effects, 4, 0);
     if ( assignment_changed )
     {
-      assignment_changed = eval_en((int)tree_node);
+      assignment_changed = eval_en((SdsExpression *)tree_node);
       *(unsigned int *)&tree_node[2].kind_qualifiers = assignment_side_effects;
       return assignment_changed | remove_sides(tree_node, side_effects, parent_opcode, assigned_slot);
     }

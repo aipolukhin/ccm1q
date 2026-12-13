@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_evaluation.h"
 #include "options_file.h"
 
 void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
@@ -11,7 +12,6 @@ extern char str_into_folden_3[];
 extern char fold_intermediate_trace_end[];
 int push_diagnostic_position(int);
 int item_tree(int);
-int eval_en(ccm1q_expression_view *destination);
 int has_side_effects(int);
 int pop_diagnostic_position(void);
 int fold_intermediate(int block, int fold_item, int fold_expression, ccm1q_expression_view *destination, unsigned int *changed)
@@ -34,6 +34,6 @@ int fold_intermediate(int block, int fold_item, int fold_expression, ccm1q_expre
   push_diagnostic_position(*source_item);
   source = (ccm1q_expression_view *)item_tree((int)source_item);
   if ( !has_side_effects((int)source) )
-    *changed |= eval_en(source);
+    *changed |= eval_en((SdsExpression *)source);
   return pop_diagnostic_position();
 }

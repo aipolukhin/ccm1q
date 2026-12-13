@@ -1,61 +1,55 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+#include "expression_evaluation.h"
+#include "ir_action_codes.h"
 
 int poll_break(void);
 extern int poll_break_counter;
-void set_jump_target(int, int);
-int bbc_hascode(int);
-int opt_recur(int, int, int);
-int *remove_tail_recursion(int *block_list, int exit_target)
-{
-  int *result;
-  char tree_from_action;
-  int exit_tree;
-  int tail_action;
-  int *flow_block;
+void set_jump_target(int block, int destination);
+int bbc_hascode(int block);
 
-  result = block_list;
-  for ( flow_block = block_list; flow_block; flow_block = (int *)*flow_block )
+void remove_tail_recursion(SdsSourceFlowBlock *entry, SdsSourceFlowBlock *exit_block)
+{
+  for ( SdsSourceFlowBlock *block = entry; block; block = block->next )
   {
     if ( (unsigned int)++poll_break_counter >= 0x32 )
       poll_break();
-    if ( *((unsigned char *)flow_block + 36) == 4 )
+    if ( block->branch_kind == SDS_BRANCH_RETURN_VALUE )
     {
-      tree_from_action = 0;
-      exit_tree = flow_block[12];
-      tail_action = flow_block[5];
-      if ( !exit_tree )
+      SdsExpression *return_value = block->branch_expression;
+      SdsAction *action = block->last_action;
+      int return_from_action = 0;
+      if ( !return_value )
       {
-        for ( tail_action = *(unsigned int *)(tail_action + 4); tail_action && !*(unsigned int *)(tail_action + 12); tail_action = *(unsigned int *)(tail_action + 4) )
+        for ( action = action->previous; action && !action->source_statement; action = action->previous )
           ;
-        if ( tail_action && *(unsigned char *)(tail_action + 21) == 1 )
+        if ( action && action->kind == SDS_ACTION_EXPRESSION )
         {
-          exit_tree = *(unsigned int *)(tail_action + 24);
-          tree_from_action = 1;
+          return_value = action->expression;
+          return_from_action = 1;
         }
       }
-      if ( exit_tree && (backend_opcode_class_flags[*(char *)(exit_tree + 10)] & EXPR_CLASS_CALL) != 0 && flow_block != block_list && opt_recur((int)flow_block, tail_action, exit_tree) )
+      if ( return_value && (backend_opcode_class_flags[return_value->opcode] & EXPR_CLASS_CALL)
+        && block != entry && opt_recur(block, action, return_value) )
       {
-        if ( tree_from_action )
-          *(unsigned char *)(tail_action + 21) = 20;
+        if ( return_from_action )
+          action->kind = SDS_ACTION_NO_OP;
         else
-          flow_block[12] = 0;
-        *((unsigned char *)flow_block + 36) = 2;
-        set_jump_target((int)flow_block, *block_list);
-        bbc_hascode((int)flow_block);
+          block->branch_expression = 0;
+        block->branch_kind = SDS_BRANCH_JUMP;
+        set_jump_target((int)block, (int)entry->next);
+        bbc_hascode((int)block);
       }
       else
       {
-        set_jump_target((int)flow_block, exit_target);
-        if ( *((unsigned char *)flow_block + 36) == 4 && !flow_block[12] )
-          *((unsigned char *)flow_block + 36) = 2;
+        set_jump_target((int)block, (int)exit_block);
+        if ( block->branch_kind == SDS_BRANCH_RETURN_VALUE && !block->branch_expression )
+          block->branch_kind = SDS_BRANCH_JUMP;
       }
     }
-    else if ( *((unsigned char *)flow_block + 36) == 6 )
+    else if ( block->branch_kind == SDS_BRANCH_RETURN_MEMORY )
     {
-      set_jump_target((int)flow_block, exit_target);
+      set_jump_target((int)block, (int)exit_block);
     }
-    result = (int *)*flow_block;
   }
-  return result;
 }

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_evaluation.h"
 #include "liveness_actions.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -18,7 +19,6 @@ extern FILE debug_output_file;
 extern char str_into[];
 extern char fold_constant_operand_trace_end[];
 int push_diagnostic_position(int);
-int eval_en(int);
 int pop_diagnostic_position(void);
 int refind_item_objects(void *, SdsExpression *);
 int header_is_pointer(SdsTypeHeader *type_header);
@@ -106,7 +106,7 @@ int fold_constants(int block, int fold_item, int assignment, unsigned int *chang
                       lib_printf(fold_constant_operand_trace_end);
                     }
                     push_diagnostic_position(*(unsigned int *)context_handle);
-                    if ( eval_en(tree_node) )
+                    if ( eval_en((SdsExpression *)tree_node) )
                     {
                       if ( !*((unsigned int *)context_handle + 1) )
                         *changed = 1;
@@ -149,7 +149,7 @@ int fold_constants(int block, int fold_item, int assignment, unsigned int *chang
           if ( replaced )
           {
             push_diagnostic_position(*(unsigned int *)context_handle);
-            if ( eval_en((int)use_tree) && !*((unsigned int *)context_handle + 1) )
+            if ( eval_en((SdsExpression *)use_tree) && !*((unsigned int *)context_handle + 1) )
               *changed = 1;
             pop_diagnostic_position();
             refind_item_objects(context_handle, use_tree);

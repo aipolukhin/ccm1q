@@ -1,227 +1,61 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
+#include "expression_evaluation.h"
 
 int fold_constant_node(const SdsExpression *node);
-int copy_words8(unsigned int *, unsigned int *);
-int header_is_void(unsigned char *);
+int header_is_void(unsigned char *header_bytes);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char no_pointer_scaling;
-SdsExpression *make_assignment(int, unsigned char *, SdsExpression *node);
+SdsExpression *make_assignment(int opcode, SdsExpression *left, SdsExpression *right);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 int is_reference_expression(int);
-SdsExpression *make_conditional(unsigned char *, SdsExpression *node, SdsExpression *);
-SdsExpression *make_binary_expression(int, SdsExpression *first, SdsExpression *second);
-SdsExpression *make_comparison_expression(int, SdsExpression *, SdsExpression *node);
-int ccm_template_error(char *Source);
+SdsExpression *make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
+SdsExpression *make_binary_expression(int opcode, SdsExpression *left, SdsExpression *right);
+SdsExpression *make_comparison_expression(int opcode, SdsExpression *left, SdsExpression *right);
+int ccm_template_error(char *message);
 extern char str_eval_en_unknown_binary_op[];
 SdsExpression *make_negate(SdsExpression *node);
 SdsExpression *make_complement(SdsExpression *node);
-int make_logical_not(unsigned char *);
+int make_logical_not(unsigned char *operand);
 extern char str_eval_en_unknown_unary_op[];
-int eval_en(int folded_expression)
-{
-  int result;
-  unsigned char *inner_not;
-  SdsExpression *assignment_node;
-  SdsExpression *conditional_node;
-  int condition_constant;
-  unsigned char *condition;
-  SdsExpression *false_operand;
-  SdsExpression *true_operand;
-  SdsExpression *assignment_converted;
-  int binary_rebuilt;
-  int left_constant;
-  SdsExpression *left_operand;
-  int right_constant;
-  SdsExpression *right_operand;
-  SdsExpression *binary_node;
-  SdsExpression *binary_converted;
-  int unary_rebuilt;
-  SdsExpression *unary_operand;
-  SdsExpression *unary_node;
-  SdsExpression *unary_converted;
-  SdsTypeHeader type_header;
-  int result_is_void;
-  int expression_opcode;
 
-  if ( !folded_expression )
+int eval_en(SdsExpression *tree)
+{
+  if ( !tree )
     return 0;
-  expression_opcode = (char)((const SdsExpression *)folded_expression)->opcode;
-  if ( (backend_opcode_class_flags[expression_opcode] & EXPR_CLASS_LEAF) != 0 )
-    return fold_constant_node((const SdsExpression *)folded_expression);
-  copy_words8(&type_header, (unsigned int *)folded_expression);
-  result_is_void = header_is_void(&type_header);
-  if ( compiler_options.dialect && derivation_has_kind8(&type_header) )
+
+  unsigned int opcode = tree->opcode;
+  unsigned int opcode_class = backend_opcode_class_flags[opcode];
+  if ( opcode_class & EXPR_CLASS_LEAF )
+    return fold_constant_node(tree);
+
+  SdsTypeHeader result_type = tree->type_header;
+  int result_is_void = header_is_void((unsigned char *)&result_type);
+  if ( compiler_options.dialect && derivation_has_kind8(&result_type) )
     return 0;
-  if ( (backend_opcode_class_flags[expression_opcode] & EXPR_CLASS_UNARY) == 0 || (backend_opcode_class_flags[expression_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 )
+
+  SdsExpression *rebuilt;
+  if ( (opcode_class & EXPR_CLASS_UNARY) && !(opcode_class & EXPR_CLASS_CHANGES_OPERAND) )
   {
-    if ( (backend_opcode_class_flags[expression_opcode] & EXPR_CLASS_BINARY) == 0 || (backend_opcode_class_flags[expression_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 )
-    {
-      if ( (backend_opcode_class_flags[expression_opcode] & EXPR_CLASS_BINARY) != 0 && (backend_opcode_class_flags[expression_opcode] & EXPR_CLASS_ASSIGNMENT) != 0 )
-      {
-        eval_en(*(unsigned int *)(folded_expression + 28));
-        if ( !eval_en(*(unsigned int *)(folded_expression + 32)) || result_is_void )
-        {
-          return 0;
-        }
-        else
-        {
-          switch ( expression_opcode )
-          {
-            case EXPR_ADD_ASSIGN:
-            case EXPR_SUBTRACT_ASSIGN:
-            case EXPR_MULTIPLY_ASSIGN:
-            case EXPR_DIVIDE_ASSIGN:
-            case EXPR_REMAINDER_ASSIGN:
-            case EXPR_SHIFT_RIGHT_ASSIGN:
-            case EXPR_SHIFT_LEFT_ASSIGN:
-            case EXPR_AND_ASSIGN:
-            case EXPR_XOR_ASSIGN:
-            case EXPR_OR_ASSIGN:
-              if ( is_reference_expression(*(unsigned int *)(folded_expression + 28)) )
-              {
-                no_pointer_scaling = 1;
-                assignment_node = make_assignment(expression_opcode, *(unsigned char **)(folded_expression + 28), *(SdsExpression **)(folded_expression + 32));
-                no_pointer_scaling = 0;
-                assignment_converted = backend_convert_expression_type(assignment_node, &type_header);
-                copy_words48((ccm1q_expression_view *)folded_expression, (const ccm1q_expression_view *)assignment_converted);
-              }
-              result = fold_constant_node((const SdsExpression *)folded_expression);
-              break;
-            default:
-              return 0;
-          }
-        }
-      }
-      else if ( expression_opcode == EXPR_CONDITIONAL || expression_opcode == EXPR_CONDITIONAL_EFFECTS )
-      {
-        condition = *(unsigned char **)(folded_expression + 28);
-        true_operand = *(SdsExpression **)(folded_expression + 32);
-        false_operand = *(SdsExpression **)(folded_expression + 36);
-        condition_constant = eval_en((int)condition);
-        eval_en((int)true_operand);
-        eval_en((int)false_operand);
-        if ( !condition_constant || result_is_void )
-        {
-          return 0;
-        }
-        else
-        {
-          conditional_node = make_conditional(condition, true_operand, false_operand);
-          copy_words48((ccm1q_expression_view *)folded_expression, (const ccm1q_expression_view *)conditional_node);
-          return fold_constant_node((const SdsExpression *)folded_expression);
-        }
-      }
-      else
-      {
-        return 0;
-      }
-    }
-    else
-    {
-      left_operand = *(SdsExpression **)(folded_expression + 28);
-      right_operand = *(SdsExpression **)(folded_expression + 32);
-      left_constant = eval_en((int)left_operand);
-      right_constant = eval_en((int)right_operand);
-      if ( !left_constant && !right_constant || expression_opcode != EXPR_COMMA && result_is_void )
-        return 0;
-      switch ( expression_opcode )
-      {
-        case EXPR_CALL_WITH_ARGUMENTS:
-        case EXPR_COMMA_KEEP_OPERANDS:
-        case EXPR_ASSIGN:
-        case EXPR_ADD_ASSIGN:
-        case EXPR_SUBTRACT_ASSIGN:
-        case EXPR_MULTIPLY_ASSIGN:
-        case EXPR_DIVIDE_ASSIGN:
-        case EXPR_REMAINDER_ASSIGN:
-        case EXPR_BIT_FIELD_EXTRACT:
-        case EXPR_BIT_FIELD_TEST:
-        case EXPR_CALL_WITH_RESULT_ADDRESS:
-        case EXPR_COMPARE:
-        case EXPR_COMPARE_REGISTER:
-        case EXPR_TEST_BIT:
-        case EXPR_SHIFT_RIGHT_ASSIGN:
-        case EXPR_SHIFT_LEFT_ASSIGN:
-        case EXPR_AND_ASSIGN:
-        case EXPR_XOR_ASSIGN:
-        case EXPR_OR_ASSIGN:
-        case EXPR_MULTIPLY_BYTES:
-        case EXPR_MULTIPLY_WORDS:
-        case EXPR_DECREMENT_IN_PLACE:
-        case EXPR_INCREMENT_IN_PLACE:
-          binary_rebuilt = 0;
-          break;
-        case EXPR_COMMA:
-        case EXPR_ADD:
-        case EXPR_SUBTRACT:
-        case EXPR_MULTIPLY:
-        case EXPR_DIVIDE:
-        case EXPR_REMAINDER:
-        case EXPR_SHIFT_RIGHT:
-        case EXPR_SHIFT_LEFT:
-        case EXPR_BITWISE_AND:
-        case EXPR_BITWISE_XOR:
-        case EXPR_BITWISE_OR:
-          no_pointer_scaling = 1;
-          binary_rebuilt = 1;
-          binary_node = make_binary_expression(expression_opcode, left_operand, right_operand);
-          no_pointer_scaling = 0;
-          break;
-        case EXPR_EQUAL:
-        case EXPR_NOT_EQUAL:
-        case EXPR_LESS:
-        case EXPR_GREATER:
-        case EXPR_LESS_EQUAL:
-        case EXPR_GREATER_EQUAL:
-          binary_rebuilt = 1;
-          binary_node = make_comparison_expression(expression_opcode, left_operand, right_operand);
-          break;
-        default:
-          ccm_template_error(str_eval_en_unknown_binary_op);
-          break;
-      }
-      if ( binary_rebuilt )
-      {
-        binary_converted = backend_convert_expression_type(binary_node, &type_header);
-        copy_words48((ccm1q_expression_view *)folded_expression, (const ccm1q_expression_view *)binary_converted);
-        *(unsigned int *)(folded_expression + 12) = 0;
-        return fold_constant_node((const SdsExpression *)folded_expression);
-      }
-      else
-      {
-        return 0;
-      }
-    }
-  }
-  else
-  {
-    unary_operand = *(SdsExpression **)(folded_expression + 28);
-    if ( !eval_en((int)unary_operand) || result_is_void )
+    SdsExpression *operand = (SdsExpression *)tree->value_or_left;
+    if ( !eval_en(operand) || result_is_void )
       return 0;
-    switch ( expression_opcode )
+    switch ( opcode )
     {
       case EXPR_NEGATE:
-        unary_rebuilt = 1;
-        unary_node = make_negate(unary_operand);
+        rebuilt = make_negate(operand);
         break;
       case EXPR_COMPLEMENT:
-        unary_rebuilt = 1;
-        unary_node = make_complement(unary_operand);
+        rebuilt = make_complement(operand);
         break;
       case EXPR_LOGICAL_NOT:
-        unary_rebuilt = 1;
-        if ( *(unsigned int *)(folded_expression + 36) )
-        {
-          unary_node = (SdsExpression *)make_logical_not(unary_operand);
-        }
-        else
-        {
-          inner_not = (unsigned char *)make_logical_not(unary_operand);
-          unary_node = (SdsExpression *)make_logical_not(inner_not);
-        }
+        if ( !tree->flags_or_third )
+          operand = (SdsExpression *)make_logical_not((unsigned char *)operand);
+        rebuilt = (SdsExpression *)make_logical_not((unsigned char *)operand);
+        break;
+      case EXPR_CONVERT:
+        rebuilt = operand;
         break;
       case EXPR_INDIRECTION:
       case EXPR_NEGATE_IN_PLACE:
@@ -232,27 +66,123 @@ int eval_en(int folded_expression)
       case EXPR_PUSH_ARGUMENT:
       case EXPR_TEST_VALUE:
       case 40:
-        unary_rebuilt = 0;
-        break;
-      case EXPR_CONVERT:
-        unary_rebuilt = 1;
-        unary_node = unary_operand;
-        break;
+        return 0;
       default:
         ccm_template_error(str_eval_en_unknown_unary_op);
-        break;
-    }
-    if ( unary_rebuilt )
-    {
-      unary_converted = backend_convert_expression_type(unary_node, &type_header);
-      copy_words48((ccm1q_expression_view *)folded_expression, (const ccm1q_expression_view *)unary_converted);
-      *(unsigned int *)(folded_expression + 12) = 0;
-      return fold_constant_node((const SdsExpression *)folded_expression);
-    }
-    else
-    {
-      return 0;
+        return 0;
     }
   }
-  return result;
+  else if ( (opcode_class & EXPR_CLASS_BINARY) && !(opcode_class & EXPR_CLASS_CHANGES_OPERAND) )
+  {
+    SdsExpression *left = (SdsExpression *)tree->value_or_left;
+    SdsExpression *right = (SdsExpression *)tree->high_word_or_right;
+    int left_constant = eval_en(left);
+    int right_constant = eval_en(right);
+    if ( (!left_constant && !right_constant) || (opcode != EXPR_COMMA && result_is_void) )
+      return 0;
+    switch ( opcode )
+    {
+      case EXPR_COMMA:
+      case EXPR_ADD:
+      case EXPR_SUBTRACT:
+      case EXPR_MULTIPLY:
+      case EXPR_DIVIDE:
+      case EXPR_REMAINDER:
+      case EXPR_SHIFT_RIGHT:
+      case EXPR_SHIFT_LEFT:
+      case EXPR_BITWISE_AND:
+      case EXPR_BITWISE_XOR:
+      case EXPR_BITWISE_OR:
+        no_pointer_scaling = 1;
+        rebuilt = make_binary_expression(opcode, left, right);
+        no_pointer_scaling = 0;
+        break;
+      case EXPR_EQUAL:
+      case EXPR_NOT_EQUAL:
+      case EXPR_LESS:
+      case EXPR_GREATER:
+      case EXPR_LESS_EQUAL:
+      case EXPR_GREATER_EQUAL:
+        rebuilt = make_comparison_expression(opcode, left, right);
+        break;
+      case EXPR_CALL_WITH_ARGUMENTS:
+      case EXPR_COMMA_KEEP_OPERANDS:
+      case EXPR_ASSIGN:
+      case EXPR_ADD_ASSIGN:
+      case EXPR_SUBTRACT_ASSIGN:
+      case EXPR_MULTIPLY_ASSIGN:
+      case EXPR_DIVIDE_ASSIGN:
+      case EXPR_REMAINDER_ASSIGN:
+      case EXPR_BIT_FIELD_EXTRACT:
+      case EXPR_BIT_FIELD_TEST:
+      case EXPR_CALL_WITH_RESULT_ADDRESS:
+      case EXPR_COMPARE:
+      case EXPR_COMPARE_REGISTER:
+      case EXPR_TEST_BIT:
+      case EXPR_SHIFT_RIGHT_ASSIGN:
+      case EXPR_SHIFT_LEFT_ASSIGN:
+      case EXPR_AND_ASSIGN:
+      case EXPR_XOR_ASSIGN:
+      case EXPR_OR_ASSIGN:
+      case EXPR_MULTIPLY_BYTES:
+      case EXPR_MULTIPLY_WORDS:
+      case EXPR_DECREMENT_IN_PLACE:
+      case EXPR_INCREMENT_IN_PLACE:
+        return 0;
+      default:
+        ccm_template_error(str_eval_en_unknown_binary_op);
+        return 0;
+    }
+  }
+  else if ( (opcode_class & EXPR_CLASS_BINARY) && (opcode_class & EXPR_CLASS_ASSIGNMENT) )
+  {
+    eval_en((SdsExpression *)tree->value_or_left);
+    if ( !eval_en((SdsExpression *)tree->high_word_or_right) || result_is_void )
+      return 0;
+    switch ( opcode )
+    {
+      case EXPR_ADD_ASSIGN:
+      case EXPR_SUBTRACT_ASSIGN:
+      case EXPR_MULTIPLY_ASSIGN:
+      case EXPR_DIVIDE_ASSIGN:
+      case EXPR_REMAINDER_ASSIGN:
+      case EXPR_SHIFT_RIGHT_ASSIGN:
+      case EXPR_SHIFT_LEFT_ASSIGN:
+      case EXPR_AND_ASSIGN:
+      case EXPR_XOR_ASSIGN:
+      case EXPR_OR_ASSIGN:
+        if ( is_reference_expression(tree->value_or_left) )
+        {
+          no_pointer_scaling = 1;
+          SdsExpression *assignment = make_assignment(opcode, (SdsExpression *)tree->value_or_left,
+                                                      (SdsExpression *)tree->high_word_or_right);
+          no_pointer_scaling = 0;
+          *tree = *backend_convert_expression_type(assignment, &result_type);
+        }
+        return fold_constant_node(tree);
+      default:
+        return 0;
+    }
+  }
+  else if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
+  {
+    SdsExpression *condition = (SdsExpression *)tree->value_or_left;
+    SdsExpression *true_operand = (SdsExpression *)tree->high_word_or_right;
+    SdsExpression *false_operand = (SdsExpression *)tree->flags_or_third;
+    int constant = eval_en(condition);
+    eval_en(true_operand);
+    eval_en(false_operand);
+    if ( !constant || result_is_void )
+      return 0;
+    *tree = *make_conditional((unsigned char *)condition, true_operand, false_operand);
+    return fold_constant_node(tree);
+  }
+  else
+  {
+    return 0;
+  }
+
+  *tree = *backend_convert_expression_type(rebuilt, &result_type);
+  tree->rewrite_owner = 0;
+  return fold_constant_node(tree);
 }

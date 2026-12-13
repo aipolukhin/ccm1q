@@ -31,6 +31,20 @@ enum SdsSymbolKind {
     SDS_SYMBOL_ENUM_END = 'y',
 };
 
+enum SdsMemberFunctionFlags {
+    SDS_MEMBER_CONSTRUCTOR = 0x04,
+    SDS_MEMBER_DESTRUCTOR = 0x08
+};
+
+enum SdsFunctionFrameFlags {
+    SDS_FUNCTION_OMIT_FRAME_POINTER = 0x100000,
+    SDS_INTERRUPT_WITHOUT_FRAME_POINTER = 0x20000000
+};
+
+enum SdsFormalParameterFlags {
+    SDS_FORMAL_VARIADIC = 1
+};
+
 enum SdsSymbolFlags {
     SDS_SYMBOL_INTERNAL_LINKAGE = 0x01,
     SDS_SYMBOL_REFERENCED = 0x02,
