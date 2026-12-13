@@ -1,18 +1,14 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "register_reuse.h"
 
 int lib_printf(const char *const Format, ...);
 extern char str_trkadd[];
-int ccm_header_is_floating(unsigned char *);
-unsigned int track_register_expression(int, SdsTypeHeader *type_header);
-unsigned int trkadd(int tracked_register, SdsTypeHeader *tracked_expression)
+int ccm_header_is_floating(unsigned char *header_bytes);
+void trkadd(int tracked_register, SdsExpression *tracked_expression)
 {
-  unsigned int floating;
-
   if ( compiler_options.trace_instruction_selection )
     lib_printf(str_trkadd);
-  floating = ccm_header_is_floating(tracked_expression);
-  if ( !floating )
-    return track_register_expression(tracked_register, tracked_expression);
-  return floating;
+  if ( !ccm_header_is_floating((unsigned char *)&tracked_expression->type_header) )
+    track_register_expression(tracked_register, tracked_expression);
 }

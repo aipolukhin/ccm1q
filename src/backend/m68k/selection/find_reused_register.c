@@ -1,141 +1,100 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+#include "register_reuse.h"
 
 extern SdsReuseEntry *reuse_entries;
 extern char crunching_stack_pop;
 extern char reuse_address_nodes;
 extern int compare_saw_volatile;
-int claim_reused_register(unsigned int, short, int);
+int claim_reused_register(int claimed_node, short register_id, int keep_registers);
 extern unsigned int register_masks[24];
 extern int registers_taken;
 extern unsigned int ccm_busy_register_mask;
-int ccm_same_expression(int, int);
-int tree_uses_register_mask(SdsExpression *node, int);
+int ccm_same_expression(int left, int right);
+int tree_uses_register_mask(int tree, int register_id);
 extern SdsTypeHeader *codegen_expression_root;
-int copy_words8(unsigned int *, unsigned int *);
-SdsExpression *backend_copy_expression_node(const void *);
-void claim_reused_registers_in_tree(unsigned int, int, int, int);
-int find_reused_register(unsigned int searched_expression, int skip_search, int lookup_mode, int context_opcode, int operand_in_place)
-{
-  int result;
-  SdsReuseEntry *rebased_entry;
-  unsigned int base_type[2];
-  int base_register;
-  SdsExpression *base_copy;
-  SdsExpression *rebased_expression;
-  SdsReuseEntry *entry;
-  SdsReuseEntry *entry_cursor;
-  int expression_opcode;
+SdsExpression *backend_copy_expression_node(const void *tree);
+void claim_reused_registers_in_tree(unsigned int tree, int skip_search, int parent_opcode, int operand_in_place);
 
-  if ( !reuse_entries )
+static const SdsReuseEntry *find_cached_expression(SdsExpression *tree)
+{
+  for ( const SdsReuseEntry *entry = reuse_entries; entry; entry = entry->next )
+  {
+    compare_saw_volatile = 0;
+    if ( !(register_masks[entry->register_id] & ccm_busy_register_mask)
+      && ccm_same_expression((int)tree, (int)entry->expression) && !compare_saw_volatile
+      && !tree_uses_register_mask((int)codegen_expression_root, entry->register_id) )
+      return entry;
+  }
+  return 0;
+}
+
+static int cached_register(SdsExpression *tree, const SdsReuseEntry *entry, enum SdsReuseLookupMode mode)
+{
+  if ( mode == SDS_REUSE_USE_REGISTER )
+    claim_reused_register((int)tree, entry->register_id, 0);
+  if ( mode == SDS_REUSE_FIND_FREE_REGISTER && (register_masks[entry->register_id] & registers_taken) )
     return -1;
-  if ( context_opcode == EXPR_CALL_WITH_RESULT_ADDRESS && operand_in_place )
+  return entry->register_id;
+}
+
+int find_reused_register(SdsExpression *tree, int skip_search, enum SdsReuseLookupMode mode,
+                         int context_opcode, int operand_in_place)
+{
+  if ( !reuse_entries || (context_opcode == EXPR_CALL_WITH_RESULT_ADDRESS && operand_in_place) )
     return -1;
-  expression_opcode = (char)((const SdsExpression *)searched_expression)->opcode;
-  switch ( expression_opcode )
+
+  unsigned char opcode = tree->opcode;
+  switch ( opcode )
   {
     case EXPR_CONSTANT:
-      if ( (*(unsigned short *)(searched_expression + 8) & 8) != 0 || context_opcode == EXPR_PUSH_ARGUMENT )
-        goto search_reused_values;
-      if ( context_opcode == EXPR_INCREMENT_IN_PLACE || context_opcode == EXPR_DECREMENT_IN_PLACE )
-      {
-        result = -1;
-      }
-      else if ( crunching_stack_pop )
-      {
-        result = -1;
-      }
-      else
-      {
-        if ( context_opcode != EXPR_BIT_FIELD_EXTRACT && context_opcode != EXPR_BIT_FIELD_TEST || operand_in_place )
-          goto search_reused_values;
-        result = -1;
-      }
+      if ( !(tree->flags & EXPR_STACK_OFFSET) && context_opcode != EXPR_PUSH_ARGUMENT
+        && (context_opcode == EXPR_INCREMENT_IN_PLACE || context_opcode == EXPR_DECREMENT_IN_PLACE
+          || crunching_stack_pop || ((context_opcode == EXPR_BIT_FIELD_EXTRACT || context_opcode == EXPR_BIT_FIELD_TEST)
+            && !operand_in_place)) )
+        return -1;
       break;
     case EXPR_REGISTER:
-      result = -1;
-      break;
+      return -1;
     case EXPR_SYMBOL:
     case EXPR_PC_RELATIVE_SYMBOL:
-      if ( reuse_address_nodes )
-        goto search_reused_values;
-      result = -1;
+      if ( !reuse_address_nodes )
+        return -1;
       break;
     default:
-search_reused_values:
-      if ( !skip_search )
-      {
-        for ( entry_cursor = reuse_entries; entry_cursor; entry_cursor = entry->next )
-        {
-          entry = entry_cursor;
-          compare_saw_volatile = 0;
-          if ( (register_masks[entry_cursor->register_id] & ccm_busy_register_mask) == 0
-            && ccm_same_expression(searched_expression, (int)entry->expression)
-            && !compare_saw_volatile
-            && !tree_uses_register_mask((SdsExpression *)codegen_expression_root, entry->register_id) )
-          {
-            if ( !lookup_mode )
-              claim_reused_register(searched_expression, entry->register_id, 0);
-            if ( lookup_mode == 2
-              && (register_masks[entry->register_id] & registers_taken) != 0 )
-            {
-              return -1;
-            }
-            else
-            {
-              return entry->register_id;
-            }
-          }
-        }
-        if ( expression_opcode == EXPR_INDIRECTION && *(unsigned char *)(*(unsigned int *)(searched_expression + 28) + 10) == 10 )
-        {
-          base_register = *(unsigned int *)(*(unsigned int *)(searched_expression + 28) + 28);
-          copy_words8(base_type, *(unsigned int **)(searched_expression + 28));
-          for ( entry_cursor = reuse_entries; entry_cursor; entry_cursor = entry_cursor->next )
-          {
-            entry = entry_cursor;
-            if ( entry_cursor->register_id == base_register )
-            {
-              base_copy = backend_copy_expression_node(entry->expression);
-              copy_words8(base_copy, base_type);
-              rebased_expression = backend_copy_expression_node((const void *)searched_expression);
-              rebased_expression->value_or_left = (unsigned int)base_copy;
-              for ( rebased_entry = reuse_entries; rebased_entry; rebased_entry = rebased_entry->next )
-              {
-                compare_saw_volatile = 0;
-                if ( (register_masks[rebased_entry->register_id] & ccm_busy_register_mask) == 0
-                  && ccm_same_expression((int)rebased_expression, (int)rebased_entry->expression)
-                  && !compare_saw_volatile
-                  && !tree_uses_register_mask((SdsExpression *)codegen_expression_root, rebased_entry->register_id) )
-                {
-                  if ( !lookup_mode )
-                    claim_reused_register(searched_expression, rebased_entry->register_id, 0);
-                  if ( lookup_mode == 2
-                    && (register_masks[rebased_entry->register_id] & registers_taken) != 0 )
-                  {
-                    return -1;
-                  }
-                  else
-                  {
-                    return rebased_entry->register_id;
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-      if ( lookup_mode )
-      {
-        result = -1;
-      }
-      else
-      {
-        if ( expression_opcode == EXPR_INDIRECTION && (*(unsigned short *)(searched_expression + 8) & 9) == 0 )
-          claim_reused_registers_in_tree(*(unsigned int *)(searched_expression + 28), 0, *(char *)(searched_expression + 10), 1);
-        result = -1;
-      }
       break;
   }
-  return result;
+
+  if ( !skip_search )
+  {
+    const SdsReuseEntry *entry = find_cached_expression(tree);
+    if ( entry )
+      return cached_register(tree, entry, mode);
+    if ( opcode == EXPR_INDIRECTION )
+    {
+      const SdsExpression *address = (const SdsExpression *)tree->value_or_left;
+      if ( address->opcode == EXPR_REGISTER )
+      {
+        SdsTypeHeader base_type = address->type_header;
+        int base_register = address->value_or_left;
+        for ( const SdsReuseEntry *base = reuse_entries; base; base = base->next )
+        {
+          if ( base->register_id == base_register )
+          {
+            SdsExpression *base_copy = backend_copy_expression_node(base->expression);
+            base_copy->type_header = base_type;
+            SdsExpression *rebased = backend_copy_expression_node(tree);
+            rebased->value_or_left = (unsigned int)base_copy;
+            entry = find_cached_expression(rebased);
+            if ( entry )
+              return cached_register(tree, entry, mode);
+          }
+        }
+      }
+    }
+  }
+  if ( mode == SDS_REUSE_USE_REGISTER && opcode == EXPR_INDIRECTION
+    && (tree->flags & (EXPR_STACK_OFFSET | 1)) == 0 )
+    claim_reused_registers_in_tree(tree->value_or_left, 0, tree->opcode, 1);
+  return -1;
 }

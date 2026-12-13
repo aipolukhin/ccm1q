@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "register_reuse.h"
 #include "inline_assembly.h"
 #include "statement_allocation.h"
 #include "options_file.h"
@@ -47,7 +48,6 @@ extern char shift_registers;
 void print_expression_tree(FILE *, SdsExpression *);
 extern char str_loading[];
 int check_output_stream(int);
-unsigned int ccm_bind_special_temporary(int, SdsTypeHeader *);
 extern int current_section;
 extern int tail_merged_flag;
 int set_statement_position(SdsSymbol *);
@@ -469,7 +469,7 @@ finish_pending_label:
             context_pair = record_statement_allocation(context_pair, source_context, previous_committed_mask);
             follows_jump = 0;
             if ( action->kind == SDS_ACTION_BIND_TEMPORARY )
-              ccm_bind_special_temporary(temp_register, (SdsTypeHeader *)loaded_tree);
+              ccm_bind_special_temporary(temp_register, (SdsExpression *)loaded_tree);
             break;
           case SDS_ACTION_INLINE_ASSEMBLY:
             source_context = current_action->source_statement;

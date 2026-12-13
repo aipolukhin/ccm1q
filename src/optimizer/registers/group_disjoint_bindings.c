@@ -1,16 +1,14 @@
 #include "compiler_abi.h"
+#include "cost_order.h"
 
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
-extern SdsSourceBinding *ccm1q_cost_head;
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
 SdsSourceBinding *new_group_binding(void);
-struct SdsSourceBinding *ccm1q_cost_prepend(struct SdsSourceBinding *, struct SdsSourceBinding *);
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int bv_is_and_null(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
 SdsSourceBinding *cost_order_raise(SdsSourceBinding *binding);
-SdsSourceBinding *cost_order_unlink(SdsSourceBinding **);
 SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding);
 SdsSourceBinding *group_disjoint_bindings(void)
 {
@@ -89,7 +87,7 @@ SdsSourceBinding *group_disjoint_bindings(void)
       member_slot = group_scan;
       for ( member = group_scan->group_member_chain; member; member = member->group_member_chain )
       {
-        cost_order_unlink(&member->next_in_cost_order);
+        cost_order_unlink(member);
         member->ranking_benefit = group_surplus;
         ccm1q_cost_prepend(member, member_slot);
         member_slot = member;
@@ -133,7 +131,7 @@ SdsSourceBinding *group_disjoint_bindings(void)
             cost_order_lower(alias_group);
         }
       }
-      cost_order_unlink(&group_scan->next_in_cost_order);
+      cost_order_unlink(group_scan);
     }
     result = group_scan->next_in_cost_order;
   }

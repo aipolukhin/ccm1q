@@ -2,6 +2,7 @@
 
 
 #include "ccm_backend_views.h"
+#include "register_reuse.h"
 #include "m68k_selection.h"
 #include "compiler_operators.h"
 #include "options_file.h"
@@ -17,8 +18,6 @@ int dump_expression_node(int);
 extern SdsTypeHeader *codegen_expression_root;
 int set_rule_mode(int);
 unsigned int __stdcall get_state(void);
-int reads_volatile(SdsTypeHeader *snapshot_node);
-int find_reused_register(unsigned int, int, int, int, int);
 void backend_copy_node48(ccm1q_expression_view *conversion_type, ccm1q_expression_view *source_type);
 int poll_break(void);
 extern int poll_break_counter;
@@ -232,7 +231,7 @@ int ccm_normalize_and_lower_node(
   }
   if ( compiler_options.select_volatile_instruction_rules )
   {
-    if ( get_state() || !reads_volatile(&node->type_header) )
+    if ( get_state() || !reads_volatile((SdsExpression *)node) )
     {
       restore_policy_on_exit = 0;
     }
@@ -246,14 +245,12 @@ int ccm_normalize_and_lower_node(
   if ( track_node_context )
   {
     if ( context_operand_slot )
-      find_reused_register((unsigned int)node, request_flags & 0x10, 0, context_opcode, *context_operand_slot == (unsigned int)node);
+      find_reused_register((SdsExpression *)node, request_flags & 0x10, SDS_REUSE_USE_REGISTER, context_opcode, *context_operand_slot == (unsigned int)node);
     else
-      find_reused_register((unsigned int)node, request_flags & 0x10, 0, context_opcode, 0);
+      find_reused_register((SdsExpression *)node, request_flags & 0x10, SDS_REUSE_USE_REGISTER, context_opcode, 0);
   }
   backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node);
-  /* Iterate in-place opcode/operand rewrites; reload the48-byte snapshot
-   * after each mutation. Only the+ / comparison paths have named semantics
-   * in the handoff; other numeric opcode cases stay explicit. */
+  /* Refresh the node snapshot after each in-place rewrite. */
   while ( 1 )
   {
     while ( 1 )
@@ -473,7 +470,7 @@ int ccm_normalize_and_lower_node(
               if ( BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_REGISTER
                 || (!track_node_context
                   ? (can_swap_operands = 0)
-                  : (can_swap_operands = find_reused_register(snapshot_node.value_or_left, request_flags & 0x10, 1, (char)snapshot_node.opcode, 1) != -1),
+                  : (can_swap_operands = find_reused_register((SdsExpression *)snapshot_node.value_or_left, request_flags & 0x10, SDS_REUSE_CHECK_REGISTER, (char)snapshot_node.opcode, 1) != -1),
                     can_swap_operands) )
               {
                 node_or_type_view = &node->type_header;
@@ -496,7 +493,7 @@ int ccm_normalize_and_lower_node(
                 (char)snapshot_node.opcode,
                 (int *)&snapshot_node.value_or_left);
               if ( track_node_context )
-                find_reused_register(snapshot_node.value_or_left, request_flags & 0x10, 0, (char)snapshot_node.opcode, 1);
+                find_reused_register((SdsExpression *)snapshot_node.value_or_left, request_flags & 0x10, SDS_REUSE_USE_REGISTER, (char)snapshot_node.opcode, 1);
               children_prepared = 1;
             }
           }
@@ -550,7 +547,7 @@ int ccm_normalize_and_lower_node(
           if ( (backend_opcode_class_flags[other_opcode] & EXPR_CLASS_LEAF) != 0
             && BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_INDIRECTION
             && track_node_context
-            && find_reused_register(snapshot_node.value_or_left, request_flags & 0x10, 2, (char)snapshot_node.opcode, 1) != -1 )
+            && find_reused_register((SdsExpression *)snapshot_node.value_or_left, request_flags & 0x10, SDS_REUSE_FIND_FREE_REGISTER, (char)snapshot_node.opcode, 1) != -1 )
           {
             rewritten_operand = backend_copy_expression_node(&snapshot_node);
             snapshot_node.high_word_or_right = (ccm1q_u32)rewritten_operand;
@@ -562,7 +559,7 @@ int ccm_normalize_and_lower_node(
             backend_copy_node48((ccm1q_expression_view *)node, &snapshot_node);
             opcode = 51;
             if ( track_node_context )
-              find_reused_register(rewritten_operand->value_or_left, request_flags & 0x10, 0, (char)rewritten_operand->opcode, 1);
+              find_reused_register((SdsExpression *)rewritten_operand->value_or_left, request_flags & 0x10, SDS_REUSE_USE_REGISTER, (char)rewritten_operand->opcode, 1);
           }
         }
       }
@@ -618,7 +615,7 @@ int ccm_normalize_and_lower_node(
           {
             crunch_node_operands(second_operand_node);
             if ( track_node_context )
-              find_reused_register(node->value_or_left, 1, 0, (char)node->opcode, 1);
+              find_reused_register((SdsExpression *)node->value_or_left, 1, SDS_REUSE_USE_REGISTER, (char)node->opcode, 1);
             use_rhs_rule_list = 1;
             children_prepared = 1;
           }
@@ -850,7 +847,7 @@ int ccm_normalize_and_lower_node(
             if ( opcode == EXPR_PUSH_ARGUMENT )
             {
               if ( track_node_context )
-                find_reused_register(snapshot_node.value_or_left, 0, 0, (char)snapshot_node.opcode, 1);
+                find_reused_register((SdsExpression *)snapshot_node.value_or_left, 0, SDS_REUSE_USE_REGISTER, (char)snapshot_node.opcode, 1);
               saved_context.byte_count = pending_stack_pop_bytes;
               saved_context.region_begin = stack_pop_region_begin;
               saved_context.region_end = stack_pop_region_end;
@@ -861,9 +858,9 @@ int ccm_normalize_and_lower_node(
               if ( opcode != EXPR_ASSIGN )
                 ccm_template_error(str_crunch_notcrunched);
               if ( track_node_context )
-                find_reused_register(snapshot_node.high_word_or_right, request_flags & 0x10, 0, (char)snapshot_node.opcode, 0);
+                find_reused_register((SdsExpression *)snapshot_node.high_word_or_right, request_flags & 0x10, SDS_REUSE_USE_REGISTER, (char)snapshot_node.opcode, 0);
               if ( BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_INDIRECTION && track_node_context )
-                find_reused_register(snapshot_node.value_or_left, 1, 0, (char)snapshot_node.opcode, 1);
+                find_reused_register((SdsExpression *)snapshot_node.value_or_left, 1, SDS_REUSE_USE_REGISTER, (char)snapshot_node.opcode, 1);
             }
             if ( opcode != EXPR_PUSH_ARGUMENT || (snapshot_node.flags & 0x40) == 0 )
             {

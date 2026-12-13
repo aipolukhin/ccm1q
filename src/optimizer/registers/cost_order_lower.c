@@ -1,7 +1,6 @@
 #include "compiler_abi.h"
+#include "cost_order.h"
 
-int cost_order_unlink(unsigned int *);
-unsigned int *ccm1q_cost_prepend(unsigned int *, int);
 SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding)
 {
   SdsSourceBinding *previous_in_cost_order;
@@ -23,6 +22,6 @@ SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding)
     return binding;
   previous_in_cost_order = binding->previous_in_cost_order;
   cost_order_unlink(binding);
-  ccm1q_cost_prepend(binding, (int)last_above);
+  ccm1q_cost_prepend(binding, last_above);
   return previous_in_cost_order;
 }

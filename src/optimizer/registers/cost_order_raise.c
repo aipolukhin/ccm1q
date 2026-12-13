@@ -1,9 +1,8 @@
 #include "compiler_abi.h"
+#include "cost_order.h"
 
 int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
 int cost_threshold(int signed_kind, int signed_marker);
-int cost_order_unlink(unsigned int *);
-unsigned int *ccm1q_cost_prepend(unsigned int *, int);
 SdsSourceBinding *cost_order_raise(SdsSourceBinding *binding)
 {
   int weighted_score;
@@ -44,7 +43,7 @@ SdsSourceBinding *cost_order_raise(SdsSourceBinding *binding)
   if ( previous_in_cost_order != binding->previous_in_cost_order )
   {
     cost_order_unlink(binding);
-    ccm1q_cost_prepend(binding, (int)previous_in_cost_order);
+    ccm1q_cost_prepend(binding, previous_in_cost_order);
   }
   return next_in_cost_order;
 }

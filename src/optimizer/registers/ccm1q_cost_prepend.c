@@ -1,30 +1,11 @@
-/* Insert a binding at the head of the cost list and retarget the previous head's
- * backlink. */
-#include "ccm1q_types.h"
-/* Physical link prefix only: next at +00, backlink address at +14.
- * Unknown bytes +04..+13 are untouched. A backlink stores the address of
- * a predecessor's zero-offset next cell, identical to its object address. */
-typedef struct ccm1q_cost_link_prefix {
-    struct ccm1q_cost_link_prefix *next;
-    ccm1q_u8 binding_payload[16];
-    struct ccm1q_cost_link_prefix **backlink;
-} ccm1q_cost_link_prefix;
-typedef char ccm1q_backlink_offset[(__builtin_offsetof(ccm1q_cost_link_prefix,backlink)==20)?1:-1];
-extern ccm1q_cost_link_prefix *ccm1q_cost_head;
-ccm1q_cost_link_prefix *ccm1q_cost_prepend(ccm1q_cost_link_prefix *, ccm1q_cost_link_prefix **);
-ccm1q_cost_link_prefix *ccm1q_cost_prepend(ccm1q_cost_link_prefix *link, ccm1q_cost_link_prefix **slot)
+#include "cost_order.h"
+
+void ccm1q_cost_prepend(SdsSourceBinding *binding, SdsSourceBinding *previous)
 {
-    link->backlink = slot;
-    if (slot) {
-        link->next = *slot;
-        if (*slot)
-            (*slot)->backlink = &link->next;
-        *slot = link;
-    } else {
-        link->next = ccm1q_cost_head;
-        if (ccm1q_cost_head)
-            ccm1q_cost_head->backlink = &link->next;
-        ccm1q_cost_head = link;
-    }
-    return link;
+  SdsSourceBinding **link = previous ? &previous->next_in_cost_order : &ccm1q_cost_head;
+  binding->previous_in_cost_order = previous;
+  binding->next_in_cost_order = *link;
+  if ( *link )
+    (*link)->previous_in_cost_order = binding;
+  *link = binding;
 }

@@ -1,49 +1,43 @@
-/* Form an expression identity key from its opcode, leaf payload or child identities. */
+/* Form an identity key from the opcode and the leaf value or child keys. */
 #include "compiler_abi.h"
-#include "compiler_operators.h"
+#include "expression_operands.h"
 
-int ccm_template_error(char *Source);
+int ccm_template_error(char *message);
 extern char str_hashen[];
-int ccm_expression_identity(int node)
-{
-  int leaf_identity;
-  int identity;
-  int opcode_value;
 
-  if ( !node )
+unsigned int ccm_expression_identity(const SdsExpression *tree)
+{
+  if ( !tree )
     return 0;
-  opcode_value = *(char *)(node + 10);
-  if ( (backend_opcode_class_flags[opcode_value] & EXPR_CLASS_LEAF) != 0 )
+
+  unsigned int opcode = tree->opcode;
+  unsigned int prefix = (opcode << 16) + 256;
+  unsigned int opcode_class = backend_opcode_class_flags[opcode];
+  if ( opcode_class & EXPR_CLASS_LEAF )
   {
-    leaf_identity = (opcode_value << 16) + 257;
-    switch ( *(unsigned char *)(node + 10) )
+    unsigned int key = prefix + 1;
+    switch ( opcode )
     {
-      case 8:
-        leaf_identity += *(unsigned int *)(node + 28);
+      case EXPR_CONSTANT:
+      case EXPR_VARIABLE:
+      case EXPR_REGISTER:
+        key += tree->value_or_left;
         break;
-      case 9:
-        leaf_identity += *(unsigned int *)(node + 28);
-        break;
-      case 0xA:
-        leaf_identity += *(unsigned int *)(node + 28);
-        break;
-      case 0xC:
-      case 0xD:
-        leaf_identity += *(unsigned int *)(node + 32) + *(unsigned int *)(node + 28);
+      case EXPR_SYMBOL:
+      case EXPR_PC_RELATIVE_SYMBOL:
+        key += tree->value_or_left + tree->high_word_or_right;
         break;
       default:
         ccm_template_error(str_hashen);
         break;
     }
-    return leaf_identity;
+    return key;
   }
-  else
-  {
-    identity = ccm_expression_identity(*(unsigned int *)(node + 28)) + (opcode_value << 16) + 256;
-    if ( (backend_opcode_class_flags[opcode_value] & EXPR_CLASS_UNARY) == 0 )
-      identity += ccm_expression_identity(*(unsigned int *)(node + 32));
-    if ( opcode_value == 96 || opcode_value == 97 )
-      identity += ccm_expression_identity(*(unsigned int *)(node + 36));
-    return identity;
-  }
+
+  unsigned int key = prefix + ccm_expression_identity((const SdsExpression *)tree->value_or_left);
+  if ( !(opcode_class & EXPR_CLASS_UNARY) )
+    key += ccm_expression_identity((const SdsExpression *)tree->high_word_or_right);
+  if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
+    key += ccm_expression_identity((const SdsExpression *)tree->flags_or_third);
+  return key;
 }

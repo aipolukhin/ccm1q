@@ -1,5 +1,6 @@
 /* Binds a reference to a compatible object or materializes a temporary with the required initialization and cleanup. */
 #include "compiler_abi.h"
+#include "register_reuse.h"
 #include "options_file.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -15,7 +16,6 @@ char *diagnostic_context_text(int);
 char report_error_with_text(char *, int);
 extern char str_incompatible_type_for_referenc[];
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-int reads_volatile(SdsTypeHeader *);
 void cxx_normalize_member_or_constant_operand(SdsExpression **);
 int derivation_has_kind16(SdsTypeHeader *);
 SdsExpression *cxx_member_address(SdsExpression *);
@@ -84,7 +84,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
       compiler_options.honor_volatile_qualifiers = 1;
       if ( (!ccm_qualifier_test(&referent_type, 0x40, 1) && ccm_qualifier_test(&value_type, 0x40, 1))
         || (!ccm_qualifier_test(&referent_type, 0x80, 2)
-         && (reads_volatile(&initializer->type_header) || ccm_qualifier_test(&value_type, 0x80, 2))) )
+         && (reads_volatile(initializer) || ccm_qualifier_test(&value_type, 0x80, 2))) )
         report_error_with_text(str_incompatible_type_for_referenc, (int)diagnostic_context_text(argument_index));
       compiler_options.honor_volatile_qualifiers = previous_diagnostic_option;
     }

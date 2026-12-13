@@ -1,6 +1,7 @@
 /* Expand a matched backend rule and reserve its temporary registers. */
 #include "ccm1q_types.h"
 #include "instruction_rules.h"
+#include "register_reuse.h"
 
 extern ccm1q_u8 ccm_special_temporary_selected;
 extern ccm1q_u8 ccm_special_temporary_mode;
@@ -25,7 +26,6 @@ extern int ccm_internal_name_ids[];
 extern int ccm_temporary_count;
 extern ccm1q_instruction_rule_view **ccm_selected_temporaries;
 char *ccm_expand_template(char *,int,int);
-int ccm_bind_special_temporary(ccm1q_u32,ccm1q_type_header_view *);
 extern ccm1q_u32 ccm_busy_register_mask;
 ccm1q_u32 ccm_expand_rule(ccm1q_instruction_rule_view *,ccm1q_expression_view *,ccm1q_u32,char *,char *);
 
@@ -83,7 +83,7 @@ ccm1q_u32 ccm_expand_rule(ccm1q_instruction_rule_view *record,
     ccm_expand_template((char *)record->template_text,0,0);
     if(ccm_special_temporary_mode) {
         if(!ccm_special_temporary_selected)
-            ccm_bind_special_temporary(choices[0]->opcode_aux,&slot_expression->type_header);
+            ccm_bind_special_temporary(choices[0]->opcode_aux, (SdsExpression *)slot_expression);
         ccm_special_temporary_mode=0;
         count=0;
         ccm_special_temporary_selected=0;

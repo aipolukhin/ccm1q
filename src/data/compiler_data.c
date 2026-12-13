@@ -10283,7 +10283,7 @@ static uint32_t cxx_deferred_declaring_class CCM1Q_DATA_AT(cxx_deferred_declarin
 static int32_t cxx_deferred_inherited_access CCM1Q_DATA_AT(cxx_deferred_inherited_access) = 0;
 static uint32_t cxx_deferred_base_path CCM1Q_DATA_AT(cxx_deferred_base_path) = 0;
 static uint32_t allocation_list_head CCM1Q_DATA_AT(allocation_list_head) = 0;
-static uint32_t ccm1q_cost_head CCM1Q_DATA_AT(ccm1q_cost_head) = 0;
+static SdsSourceBinding *ccm1q_cost_head CCM1Q_DATA_AT(ccm1q_cost_head) = 0;
 static uint32_t allocation_list_tail CCM1Q_DATA_AT(allocation_list_tail) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint8_t generated_label_text_buffer[16] CCM1Q_DATA_AT(generated_label_text_buffer) = {0};

@@ -1,5 +1,6 @@
 /* Group equivalent subexpressions and append their occurrences. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "subexpression_analysis.h"
 
 extern SdsSubexpression *subexpression_head;
@@ -9,13 +10,12 @@ SdsSubexpression **allocate_subexpression(SdsSubexpression **slot);
 SdsSubexpressionOccurrence **allocate_subexpression_occurrence(SdsSubexpressionOccurrence **slot);
 void add_orefs(SdsSubexpression *candidate, SdsExpression *expression);
 
-int ccm_expression_identity(int expression);
 int ccm_same_expression(int left, int right);
 
 SdsSubexpressionOccurrence *note_subexpression(SdsExpression *expression, int weight)
 {
   SdsSubexpression *candidate;
-  int identity = ccm_expression_identity((int)expression);
+  int identity = ccm_expression_identity((const SdsExpression *)expression);
 
   for (candidate = subexpression_head; candidate; candidate = candidate->next)
   {

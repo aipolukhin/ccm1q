@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 
 SdsExpression *make_variable_node(int);
-int ccm_expression_identity(int);
 int ccm_identity_bucket(unsigned int);
 int ccm_same_expression(int, int);
 extern SdsSourceScopeOwner *scope_owner_list;
@@ -15,7 +15,7 @@ SdsSourceScopeOwner *sym_to_objn(int symbol)
   unsigned int identity;
 
   variable_node = make_variable_node(symbol);
-  identity = ccm_expression_identity((int)variable_node);
+  identity = ccm_expression_identity((const SdsExpression *)variable_node);
   for ( owner = ccm_identity_bucket(identity);
         owner && ((*(unsigned char *)(owner + 20) & 6) != 6 || *(unsigned int *)(owner + 16) != identity || !ccm_same_expression((int)variable_node, *(unsigned int *)(owner + 12)));
         owner = *(unsigned int *)(owner + 8) )

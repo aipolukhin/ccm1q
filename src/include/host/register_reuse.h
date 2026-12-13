@@ -1,0 +1,22 @@
+#ifndef CCM1Q_REGISTER_REUSE_H
+#define CCM1Q_REGISTER_REUSE_H
+
+#include "../compiler_records.h"
+
+enum SdsReuseLookupMode {
+    SDS_REUSE_USE_REGISTER,
+    SDS_REUSE_CHECK_REGISTER,
+    SDS_REUSE_FIND_FREE_REGISTER,
+};
+
+int reads_volatile(SdsExpression *tree);
+int find_reused_register(SdsExpression *tree, int skip_search, enum SdsReuseLookupMode mode,
+                         int context_opcode, int operand_in_place);
+int reuse_register_matches(SdsExpression *tree, int wanted_register);
+void track_register_expression(int tracked_register, SdsExpression *tree);
+void ccm_bind_special_temporary(int special_register, SdsExpression *tree);
+void copy_register_reuse_entries(int destination_register, int source_register);
+void trkadd(int tracked_register, SdsExpression *tree);
+void trkreg(int tracked_register, SdsExpression *tree, int copy, char memory_class, unsigned int dependency_mask);
+
+#endif

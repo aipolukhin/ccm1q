@@ -2,9 +2,8 @@
  * the flags permit. */
 #include "ccm1q_types.h"
 #include "memory_options.h"
-#include "compiler_operators.h"
+#include "expression_operands.h"
 
-ccm1q_u32 ccm_expression_identity(ccm1q_expression_view *);
 ccm1q_scope_owner_view *ccm_identity_bucket(ccm1q_u32);
 int ccm_same_expression(ccm1q_expression_view *,ccm1q_expression_view *);
 ccm1q_scope_owner_view **ccm_allocate_owner(ccm1q_scope_owner_view **);
@@ -35,7 +34,7 @@ ccm1q_scope_owner_view *ccm_get_expression_owner(
     ccm1q_type_header_view stripped_header;
     int flags_match;
 
-    identity=ccm_expression_identity(expression);
+    identity=ccm_expression_identity((const SdsExpression *)expression);
     for(owner=ccm_identity_bucket(identity);owner;owner=owner->identity_next) {
         /* Interpret both flags bytes as signed before testing the mask. */
         flags_match=!owner->binding_flags || !flags ||

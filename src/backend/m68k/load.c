@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "register_reuse.h"
 #include "m68k_selection.h"
 #include "memory_options.h"
 #include "options_file.h"
@@ -16,8 +17,6 @@ int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *
 void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
 void ccm_release_tree_registers(int);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
-int reuse_register_matches(int, int);
-SdsReuseEntry *copy_register_reuse_entries(int destination_register, int source_register);
 int load_hook_false(void);
 void reuse_register_value(unsigned int);
 extern int conflict_register_mask;
@@ -135,7 +134,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
       if ( type_header[3].derivation_table == (SdsDerivationEntry *)target_register )
         return 1;
       if ( type_header[3].derivation_table == (SdsDerivationEntry *)-1
-        || reuse_register_matches((int)node, target_register) )
+        || reuse_register_matches((SdsExpression *)node, target_register) )
       {
         if ( type_header[3].derivation_table != (SdsDerivationEntry *)-1 )
           ccm_release_tree_registers((int)node);

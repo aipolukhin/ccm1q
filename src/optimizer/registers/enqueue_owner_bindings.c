@@ -1,37 +1,33 @@
 #include "compiler_abi.h"
+#include "cost_order.h"
+#include "symbol_kinds.h"
 
 extern SdsSourceScopeOwner *scope_owner_list;
-unsigned int *ccm1q_cost_prepend(unsigned int *, int);
-int enqueue_owner_bindings(void)
-{
-  int result;
-  unsigned int *first_chain_binding;
-  unsigned int *second_chain_binding;
-  int owner;
 
-  result = scope_owner_list;
-  for ( owner = scope_owner_list; owner; owner = *(unsigned int *)owner )
+static void enqueue_cost_bindings(SdsSourceBinding *bindings)
+{
+  for ( SdsSourceBinding *binding = bindings; binding; binding = binding->next_in_owner_list_candidate )
   {
-    if ( *(unsigned int *)(owner + 32) == -1 && (*(unsigned char *)(owner + 20) & 0x24) == 0 )
-    {
-      if ( *(unsigned int *)(owner + 36) && (*(unsigned char *)(*(unsigned int *)(owner + 36) + 9) & 3) != 0 )
-        *(unsigned int *)(*(unsigned int *)(owner + 36) + 8) |= 0x20000u;
-    }
-    else if ( *(unsigned int *)(owner + 92) || *(unsigned int *)(owner + 88) )
-    {
-      *(unsigned int *)(*(unsigned int *)(owner + 36) + 8) |= 0x20000u;
-    }
-    for ( first_chain_binding = *(unsigned int **)(owner + 92); first_chain_binding; first_chain_binding = (unsigned int *)first_chain_binding[1] )
-    {
-      if ( !first_chain_binding[8] )
-        ccm1q_cost_prepend(first_chain_binding, 0);
-    }
-    for ( second_chain_binding = *(unsigned int **)(owner + 88); second_chain_binding; second_chain_binding = (unsigned int *)second_chain_binding[1] )
-    {
-      if ( !second_chain_binding[8] )
-        ccm1q_cost_prepend(second_chain_binding, 0);
-    }
-    result = *(unsigned int *)owner;
+    if ( !binding->redirect_binding )
+      ccm1q_cost_prepend(binding, 0);
   }
-  return result;
+}
+
+void enqueue_owner_bindings(void)
+{
+  for ( SdsSourceScopeOwner *owner = scope_owner_list; owner; owner = owner->next_in_source_owner_list )
+  {
+    SdsSourceVariableAnalysis *source = owner->source_analysis_or_payload;
+    if ( owner->membership_index == (unsigned int)-1 && !(owner->binding_success_flags & 0x24) )
+    {
+      if ( source && (source->flags & (SDS_SYMBOL_LOCAL_OBJECT | SDS_SYMBOL_FORMAL_PARAMETER)) )
+        source->flags |= SDS_SYMBOL_FREQUENCY_CANDIDATE;
+    }
+    else if ( owner->second_binding || owner->first_binding )
+    {
+      source->flags |= SDS_SYMBOL_FREQUENCY_CANDIDATE;
+    }
+    enqueue_cost_bindings(owner->second_binding);
+    enqueue_cost_bindings(owner->first_binding);
+  }
 }

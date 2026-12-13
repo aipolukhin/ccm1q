@@ -2,16 +2,16 @@
  * expression in it. */
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "register_reuse.h"
 
 int lib_printf(const char *const Format, ...);
 extern char str_trkass[];
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
 extern unsigned int register_masks[24];
-unsigned int track_register_expression(int, int);
-unsigned int ccm_bind_special_temporary(int special_register, int bound_expression)
+void ccm_bind_special_temporary(int special_register, SdsExpression *bound_expression)
 {
   if ( compiler_options.trace_instruction_selection )
     lib_printf(str_trkass);
   backend_invalidate_register_mask(register_masks[special_register]);
-  return track_register_expression(special_register, bound_expression);
+  track_register_expression(special_register, bound_expression);
 }

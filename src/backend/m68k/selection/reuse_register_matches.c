@@ -1,53 +1,37 @@
 #include "compiler_abi.h"
+#include "register_reuse.h"
 
 extern SdsReuseEntry *reuse_entries;
 extern unsigned int register_masks[24];
 extern unsigned int ccm_busy_register_mask;
-int ccm_same_expression(int, int);
+int ccm_same_expression(int left, int right);
 extern int compare_saw_volatile;
-unsigned int tree_uses_register_mask(int, unsigned int);
+int tree_uses_register_mask(int tree, int register_id);
 extern SdsTypeHeader *codegen_expression_root;
-int reuse_register_matches(int node, int wanted_register)
-{
-  int entry;
-  int entry_link;
-  int old_link;
-  int old_register;
 
-  for ( entry_link = reuse_entries; entry_link; entry_link = *(unsigned int *)entry_link )
+static int register_entry_matches(SdsExpression *tree, int register_id)
+{
+  for ( SdsReuseEntry *entry = reuse_entries; entry; entry = entry->next )
   {
-    entry = entry_link;
-    if ( *(short *)(entry_link + 8) == wanted_register )
-      break;
+    if ( entry->register_id == register_id )
+    {
+      return (register_masks[entry->register_id] & ccm_busy_register_mask) == 0
+        && ccm_same_expression((int)tree, (int)entry->expression)
+        && !compare_saw_volatile
+        && !tree_uses_register_mask((int)codegen_expression_root, entry->register_id);
+    }
   }
-  if ( entry_link
-    && (register_masks[*(short *)(entry + 8)] & ccm_busy_register_mask) == 0
-    && ccm_same_expression(node, *(unsigned int *)(entry + 12))
-    && !compare_saw_volatile
-    && !tree_uses_register_mask(codegen_expression_root, *(short *)(entry + 8)) )
-  {
+  return 0;
+}
+
+int reuse_register_matches(SdsExpression *tree, int wanted_register)
+{
+  if ( register_entry_matches(tree, wanted_register) )
     return 1;
-  }
-  old_register = *(unsigned int *)(node + 28);
-  *(unsigned int *)(node + 28) = wanted_register;
-  for ( old_link = reuse_entries; old_link; old_link = *(unsigned int *)old_link )
-  {
-    entry = old_link;
-    if ( *(short *)(old_link + 8) == old_register )
-      break;
-  }
-  if ( !old_link
-    || (register_masks[*(short *)(entry + 8)] & ccm_busy_register_mask) != 0
-    || !ccm_same_expression(node, *(unsigned int *)(entry + 12))
-    || compare_saw_volatile
-    || tree_uses_register_mask(codegen_expression_root, *(short *)(entry + 8)) )
-  {
-    *(unsigned int *)(node + 28) = old_register;
-    return 0;
-  }
-  else
-  {
-    *(unsigned int *)(node + 28) = old_register;
-    return 1;
-  }
+
+  unsigned int old_register = tree->value_or_left;
+  tree->value_or_left = wanted_register;
+  int matches = register_entry_matches(tree, old_register);
+  tree->value_or_left = old_register;
+  return matches;
 }

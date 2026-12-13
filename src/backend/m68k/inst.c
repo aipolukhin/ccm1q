@@ -1,5 +1,6 @@
 /* Match instruction rules for the entire expression and materialize deferred operands. */
 #include "ccm_backend_views.h"
+#include "register_reuse.h"
 #include "m68k_selection.h"
 #include "compiler_operators.h"
 #include "options_file.h"
@@ -48,11 +49,9 @@ int rputs(const char *, FILE *File);
 extern char ccm_output_storage;
 int restore_registers(int);
 int check_output_stream(int);
-unsigned int ccm_bind_special_temporary(int, SdsTypeHeader *);
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
 int invalidate_reuse_through(int);
 int invalidate_memory_class(int write_type_class);
-int trkadd(unsigned int, SdsExpression *);
 void ccm_release_tree_registers(int);
 extern char str_return_from_inst_en_0x[];
 extern char str_paren_colon_newline[];
@@ -370,7 +369,7 @@ int backend_match_parent_rule_list(
           if ( left_node->opcode == EXPR_REGISTER )
           {
             if ( opcode == EXPR_ASSIGN )
-              ccm_bind_special_temporary((int)BACKEND_LEFT_WORD(node_or_type_view), &right_node->type_header);
+              ccm_bind_special_temporary((int)BACKEND_LEFT_WORD(node_or_type_view), right_node);
             else
               backend_invalidate_register_mask(backend_register_masks[(int)BACKEND_LEFT_WORD(node_or_type_view)]);
           }
