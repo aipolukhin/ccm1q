@@ -1,148 +1,139 @@
 #include "compiler_abi.h"
-#include "options_file.h"
 #include "compiler_operators.h"
+#include "ir_action_codes.h"
+#include "options_file.h"
+#include "symbol_kinds.h"
 
-int item_tree(int);
-int push_diagnostic_position(int);
-int report_warning_with_text(char *Format, int);
+int item_tree(int statement);
+int push_diagnostic_position(int position);
+int report_warning_with_text(char *format, int);
 extern char unused_value_warning;
 int pop_diagnostic_position(void);
 int warning_enabled(int, const char *, ...);
-int effects_of(int);
+int effects_of(int expression);
 int refind_item_objects(void *, SdsExpression *);
-int lib_printf(const char *const Format, ...);
+int lib_printf(const char *const format, ...);
 extern char str_deadcode_removal[];
-int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *stream, int);
 extern FILE debug_output_file;
 extern char newline_text[];
-int bbc_hascode(int);
-void lv_repair_action(int);
+int bbc_hascode(int block);
+void lv_repair_action(int statement);
 int bv_test(unsigned int *, unsigned int);
-int assigns_memory_result(int);
-int lv_repair_block(int);
-int deadcode_removal(unsigned int *block, unsigned int *block_emptied)
-{
-  int item_action;
-  int action_tree;
-  SdsExpression *side_effects;
-  int target_variable;
-  int target_node;
-  int target_variable_node;
-  int defined_symbol;
-  int defined_object;
-  int *reference;
-  int reference_count;
-  int item_expression;
-  int *sole_definition;
-  int lifetime_item;
-  int block_changed;
-  int removed_any;
+int assigns_memory_result(int expression);
+int lv_repair_block(int block);
 
-  removed_any = 0;
+int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
+{
+  int removed_any = 0;
+
   *block_emptied = 0;
-  if ( compiler_options.optimize_expressions || compiler_options.discarded_code_warning_level )
+  if ( !compiler_options.optimize_expressions && !compiler_options.discarded_code_warning_level )
+    return 0;
+
+  for ( ; block; block = block->next )
   {
-    while ( block )
+    int block_changed = 0;
+
+    for ( SdsSourceStatement *statement = block->first_statement; statement; statement = statement->next )
     {
-      block_changed = 0;
-      for ( lifetime_item = block[6]; lifetime_item; lifetime_item = *(unsigned int *)(lifetime_item + 4) )
+      SdsAction *action;
+      SdsSourceUseRecord *sole_definition = 0;
+      int reference_count = 0;
+
+      if ( !statement->statement_index )
+        continue;
+
+      action = statement->action_or_context;
+      if ( action->kind != SDS_ACTION_EXPRESSION )
+        continue;
+
+      for ( SdsSourceUseRecord *reference = statement->first_use; reference; reference = reference->next )
       {
-        if ( *(unsigned int *)(lifetime_item + 24) && *(unsigned char *)(*(unsigned int *)(lifetime_item + 16) + 21) == 1 )
+        if ( reference->alias_class )
         {
-          sole_definition = 0;
-          reference_count = 0;
-          for ( reference = *(int **)(lifetime_item + 28); reference; reference = (int *)*reference )
+          if ( reference->alias_definition_count )
           {
-            if ( !reference[3] && *((unsigned char *)reference + 33) && *((unsigned char *)reference + 36) )
-            {
-              reference_count += *((unsigned char *)reference + 33);
-              sole_definition = reference;
-            }
-            else if ( reference[3] )
-            {
-              if ( *((unsigned char *)reference + 38) )
-              {
-                ++reference_count;
-                sole_definition = 0;
-              }
-            }
-          }
-          if ( reference_count == 1 )
-          {
-            if ( sole_definition )
-            {
-              item_expression = item_tree(lifetime_item);
-              if ( (backend_opcode_class_flags[*(char *)(item_expression + 10)] & EXPR_CLASS_CHANGES_OPERAND) != 0 )
-              {
-                defined_object = sole_definition[4];
-                if ( !bv_test(*(unsigned int **)(lifetime_item + 52), *(unsigned int *)(defined_object + 32)) && !assigns_memory_result(item_expression) )
-                {
-                  defined_symbol = *(unsigned int *)(defined_object + 36);
-                  if ( warning_enabled(compiler_options.discarded_code_warning_level, &unused_value_warning)
-                    && defined_symbol
-                    && (*(unsigned char *)(defined_symbol + 10) & 0x40) == 0
-                    && *(unsigned char *)(defined_symbol + 48) )
-                  {
-                    push_diagnostic_position(*(unsigned int *)lifetime_item);
-                    report_warning_with_text(&unused_value_warning, defined_symbol + 48);
-                    pop_diagnostic_position();
-                  }
-                  if ( compiler_options.optimize_expressions )
-                  {
-                    item_action = *(unsigned int *)(lifetime_item + 16);
-                    action_tree = *(unsigned int *)(item_action + 24);
-                    target_node = *(unsigned int *)(action_tree + 28);
-                    if ( *(unsigned char *)(target_node + 10) == 19 )
-                    {
-                      target_variable_node = *(unsigned int *)(target_node + 28);
-                      if ( *(unsigned char *)(target_variable_node + 10) == 9 )
-                      {
-                        target_variable = *(unsigned int *)(target_variable_node + 28);
-                        if ( (*(unsigned int *)(target_variable + 8) & 0x400000) != 0 )
-                        {
-                          if ( *(unsigned int *)(target_variable + 36) )
-                            *(unsigned int *)(target_variable + 8) &= 0xFFFDFFFD;
-                        }
-                      }
-                    }
-                    if ( (backend_opcode_class_flags[*(char *)(item_expression + 10)] & EXPR_CLASS_BINARY) != 0 )
-                      side_effects = (SdsExpression *)effects_of(*(unsigned int *)(action_tree + 32));
-                    else
-                      side_effects = 0;
-                    *(unsigned int *)(lifetime_item + 28) = 0;
-                    if ( side_effects )
-                    {
-                      *(unsigned int *)(item_action + 24) = side_effects;
-                      refind_item_objects((void *)lifetime_item, side_effects);
-                    }
-                    else
-                    {
-                      *(unsigned char *)(item_action + 21) = 29;
-                      if ( compiler_options.dump_function_passes )
-                      {
-                        lib_printf(str_deadcode_removal);
-                        print_hex_word(&debug_output_file, item_action);
-                        lib_printf(newline_text);
-                      }
-                      if ( !bbc_hascode((int)block) )
-                        *block_emptied = 1;
-                    }
-                    lv_repair_action(lifetime_item);
-                    block_changed = 1;
-                  }
-                }
-              }
-            }
+            ++reference_count;
+            sole_definition = 0;
           }
         }
+        else if ( reference->definition_count && reference->multiplicity )
+        {
+          reference_count += reference->definition_count;
+          sole_definition = reference;
+        }
       }
-      if ( block_changed )
+
+      if ( reference_count != 1 || !sole_definition )
+        continue;
+
+      SdsExpression *expression = (SdsExpression *)item_tree((int)statement);
+      if ( !(backend_opcode_class_flags[(signed char)expression->opcode] & EXPR_CLASS_CHANGES_OPERAND) )
+        continue;
+
+      const SdsSourceScopeOwner *defined_object = sole_definition->owner_identity;
+      if ( bv_test((unsigned int *)statement->live_out, defined_object->membership_index)
+        || assigns_memory_result((int)expression) )
+        continue;
+
+      SdsSymbol *defined_symbol = defined_object->source_analysis_or_payload;
+      if ( warning_enabled(compiler_options.discarded_code_warning_level, &unused_value_warning)
+        && defined_symbol && !(defined_symbol->flags & SDS_SYMBOL_TEMPORARY) && defined_symbol->name[0] )
       {
-        removed_any = 1;
-        lv_repair_block((int)block);
+        push_diagnostic_position(statement->diagnostic_position);
+        report_warning_with_text(&unused_value_warning, (int)defined_symbol->name);
+        pop_diagnostic_position();
       }
-      block = (unsigned int *)*block;
+
+      if ( !compiler_options.optimize_expressions )
+        continue;
+
+      SdsExpression *assignment = action->expression;
+      const SdsExpression *destination = (const SdsExpression *)assignment->value_or_left;
+      if ( destination->opcode == EXPR_INDIRECTION )
+      {
+        const SdsExpression *address = (const SdsExpression *)destination->value_or_left;
+        if ( address->opcode == EXPR_VARIABLE )
+        {
+          SdsSymbol *variable = (SdsSymbol *)address->value_or_left;
+          if ( (variable->flags & SDS_SYMBOL_TEMPORARY)
+            && *(const unsigned int *)variable->nominal_linkage_data )
+            variable->flags &= ~(SDS_SYMBOL_REFERENCED | SDS_SYMBOL_FREQUENCY_CANDIDATE);
+        }
+      }
+
+      SdsExpression *side_effects = 0;
+      if ( backend_opcode_class_flags[(signed char)expression->opcode] & EXPR_CLASS_BINARY )
+        side_effects = (SdsExpression *)effects_of(assignment->high_word_or_right);
+      statement->first_use = 0;
+      if ( side_effects )
+      {
+        action->expression = side_effects;
+        refind_item_objects(statement, side_effects);
+      }
+      else
+      {
+        action->kind = SDS_ACTION_ELIDED_EXPRESSION;
+        if ( compiler_options.dump_function_passes )
+        {
+          lib_printf(str_deadcode_removal);
+          print_hex_word(&debug_output_file, (int)action);
+          lib_printf(newline_text);
+        }
+        if ( !bbc_hascode((int)block) )
+          *block_emptied = 1;
+      }
+      lv_repair_action((int)statement);
+      block_changed = 1;
+    }
+
+    if ( block_changed )
+    {
+      removed_any = 1;
+      lv_repair_block((int)block);
     }
   }
+
   return removed_any;
 }

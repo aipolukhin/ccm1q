@@ -1,87 +1,75 @@
 #include "compiler_abi.h"
-#include "options_file.h"
 #include "compiler_operators.h"
+#include "options_file.h"
+#include "symbol_kinds.h"
 
 int type_base_code(unsigned char *);
-int ccm_raw_template_message(char *Source);
+int ccm_raw_template_message(char *source);
 extern char str_cannot_take_address_of_field[];
-int make_int_constant(int);
+int make_int_constant(int value);
 extern char str_cannot_take_address_of_register[];
 int cxx_note_addressed_symbol(SdsExpression *, int);
-SdsExpression *make_address_node(SdsTypeHeader *source);
+SdsExpression *make_address_node(SdsTypeHeader *);
 extern char str_invalid_operand_to_take_address_o[];
-SdsExpression *take_address(int operand_address)
-{
-  int left_term;
-  int right_term;
-  int variable_term;
-  int base_kind;
-  int address_expression;
 
-  base_kind = type_base_code((unsigned char *)operand_address);
-  if ( base_kind == 11 )
+SdsExpression *take_address(SdsExpression *operand)
+{
+  int base_kind = type_base_code(&operand->type_header.kind_qualifiers);
+
+  if ( base_kind == CCM1Q_TYPE_KIND_BIT_FIELD )
   {
     ccm_raw_template_message(str_cannot_take_address_of_field);
     return (SdsExpression *)make_int_constant(0);
   }
-  if ( *(unsigned char *)(operand_address + 10) == 19 )
+
+  if ( operand->opcode == EXPR_INDIRECTION )
   {
-    address_expression = *(unsigned int *)(operand_address + 28);
-    if ( *(unsigned char *)(address_expression + 10) == 9 || compiler_options.dialect && (*(unsigned char *)(address_expression + 10) == 12 || *(unsigned char *)(address_expression + 10) == 13) )
+    SdsExpression *address = (SdsExpression *)operand->value_or_left;
+    SdsExpression *symbol_expression = 0;
+
+    if ( address->opcode == EXPR_VARIABLE
+      || (compiler_options.dialect
+       && (address->opcode == EXPR_SYMBOL || address->opcode == EXPR_PC_RELATIVE_SYMBOL)) )
     {
-      if ( *(unsigned char *)(address_expression + 10) == 9 && (*(unsigned char *)(*(unsigned int *)(address_expression + 28) + 9) & 8) != 0 )
+      symbol_expression = address;
+    }
+    else if ( address->opcode == EXPR_ADD )
+    {
+      SdsExpression *left = (SdsExpression *)address->value_or_left;
+      SdsExpression *right = (SdsExpression *)address->high_word_or_right;
+      if ( left->opcode == EXPR_VARIABLE && right->opcode == EXPR_CONSTANT )
+        symbol_expression = left;
+      else if ( right->opcode == EXPR_VARIABLE && left->opcode == EXPR_CONSTANT )
+        symbol_expression = right;
+    }
+
+    if ( symbol_expression )
+    {
+      SdsSymbol *symbol = (SdsSymbol *)symbol_expression->value_or_left;
+      if ( symbol_expression->opcode == EXPR_VARIABLE && (symbol->flags & SDS_SYMBOL_PREFER_REGISTER) )
       {
         if ( !compiler_options.dialect )
         {
-report_address_of_register:
           ccm_raw_template_message(str_cannot_take_address_of_register);
           return (SdsExpression *)make_int_constant(0);
         }
-        *(unsigned int *)(*(unsigned int *)(address_expression + 28) + 8) &= ~0x800u;
+        symbol->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
       }
+
       if ( compiler_options.dialect )
-        cxx_note_addressed_symbol((SdsExpression *)address_expression, 0);
+        cxx_note_addressed_symbol(symbol_expression, 0);
       else
-        *(unsigned int *)(*(unsigned int *)(address_expression + 28) + 8) |= 0x400u;
+        symbol->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
     }
-    else if ( *(unsigned char *)(address_expression + 10) == 72 )
-    {
-      left_term = *(unsigned int *)(address_expression + 28);
-      right_term = *(unsigned int *)(address_expression + 32);
-      variable_term = 0;
-      if ( *(unsigned char *)(left_term + 10) == 9 && *(unsigned char *)(right_term + 10) == 8 )
-      {
-        variable_term = *(unsigned int *)(address_expression + 28);
-      }
-      else if ( *(unsigned char *)(right_term + 10) == 9 && *(unsigned char *)(left_term + 10) == 8 )
-      {
-        variable_term = *(unsigned int *)(address_expression + 32);
-      }
-      if ( variable_term )
-      {
-        if ( (*(unsigned char *)(*(unsigned int *)(variable_term + 28) + 9) & 8) != 0 )
-        {
-          if ( !compiler_options.dialect )
-            goto report_address_of_register;
-          *(unsigned int *)(*(unsigned int *)(variable_term + 28) + 8) &= ~0x800u;
-        }
-        if ( compiler_options.dialect )
-          cxx_note_addressed_symbol((SdsExpression *)variable_term, 0);
-        else
-          *(unsigned int *)(*(unsigned int *)(variable_term + 28) + 8) |= 0x400u;
-      }
-    }
-    return (SdsExpression *)address_expression;
+    return address;
   }
-  else if ( ((backend_opcode_class_flags[*(char *)(operand_address + 10)] & EXPR_CLASS_CALL) != 0 || *(unsigned char *)(operand_address + 10) == 96 || *(unsigned char *)(operand_address + 10) == 97)
-         && base_kind == 10
-         || compiler_options.dialect && cxx_note_addressed_symbol((SdsExpression *)operand_address, 1) )
-  {
-    return make_address_node((SdsTypeHeader *)operand_address);
-  }
-  else
-  {
-    ccm_raw_template_message(str_invalid_operand_to_take_address_o);
-    return (SdsExpression *)make_int_constant(0);
-  }
+
+  if ( (base_kind == CCM1Q_TYPE_KIND_STRUCT
+     && ((backend_opcode_class_flags[(signed char)operand->opcode] & EXPR_CLASS_CALL)
+      || operand->opcode == EXPR_CONDITIONAL || operand->opcode == EXPR_CONDITIONAL_EFFECTS))
+    || (compiler_options.dialect && cxx_note_addressed_symbol(operand, 1)) )
+    return make_address_node(&operand->type_header);
+
+  ccm_raw_template_message(str_invalid_operand_to_take_address_o);
+  return (SdsExpression *)make_int_constant(0);
 }

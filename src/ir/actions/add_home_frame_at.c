@@ -21,7 +21,7 @@ SdsAction *add_home_frame_at(
   alloc_action(&output);
   new_action = output;
   output->kind = SDS_ACTION_VARIABLE_HOME;
-  CCM1Q_LOW_U8(new_action->payload) = 2;
+  new_action->home_kind = SDS_HOME_FRAME;
   new_action->home_stack_offset = frame_offset;
   name_length = lib_strlen(Source);
   allocate_action_bytes(&new_action->sequence_or_payload, name_length + 1);

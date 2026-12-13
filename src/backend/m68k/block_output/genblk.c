@@ -2,6 +2,7 @@
 #include "statement_allocation.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
+#include "symbol_kinds.h"
 
 extern char frame_pointer_mode;
 extern char *a6_offset_forms;
@@ -15,8 +16,8 @@ extern int last_statement_symbol;
 extern char genblk_cleared_flag;
 unsigned int dump_blocks(SdsBasicBlock *);
 int ccm_new_internal_name_id(void);
-void mark_label_awaiting_code(int);
-int debug_line_wanted(int);
+void mark_label_awaiting_code(SdsSymbol *);
+int debug_line_wanted(const SdsSymbol *);
 extern char str_gen_cnvt_local[];
 extern char str_unknown_action_4[];
 extern char str_gen_svstk_head[];
@@ -42,14 +43,14 @@ int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_temp[];
 extern char shift_registers;
-void print_expression_tree(FILE *Stream, int);
+void print_expression_tree(FILE *, SdsExpression *);
 extern char str_loading[];
 int check_output_stream(int);
 unsigned int ccm_bind_special_temporary(int, SdsTypeHeader *);
 int genasm(int *, unsigned int event_index);
 extern int current_section;
 extern int tail_merged_flag;
-int set_statement_position(int);
+int set_statement_position(SdsSymbol *);
 int open_source_listing(char *FileName);
 unsigned int *push_source_listing(void);
 void pop_source_listing(void);
@@ -91,7 +92,7 @@ extern char str_using_fp_and_notreg_inconsistent_5[];
 void emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char jump_comment_none[4];
-void emit_folded_exit(int, SdsTypeHeader *, unsigned int, char *Source);
+void emit_folded_exit(SdsSymbol *, SdsTypeHeader *, unsigned int, char *source);
 extern char folded_exit_comment_none[4];
 void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char branch_comment_none[4];
@@ -101,14 +102,19 @@ extern char str_gen_bad_fold_closesym[];
 extern char str_return[];
 void emit_switch(int, int);
 
-/* A kind-5 block has a case-set pointer at +0x34 beyond its common prefix.
- * bb_esw stores it. The first entry provides the internal label symbol. */
-typedef struct SdsSwitchBlock {
-  SdsBasicBlock common;
-  unsigned char branch_extension[8];
-  unsigned int case_set;
-} SdsSwitchBlock;
-_Static_assert(__builtin_offsetof(SdsSwitchBlock, case_set) == 0x34, "switch block case set");
+/* The branch-specific tail is shared with the optimizer's flow blocks. */
+_Static_assert(__builtin_offsetof(SdsSourceFlowBlock, branch_expression) == 0x30
+               && __builtin_offsetof(SdsSourceFlowBlock, case_table) == 0x34,
+               "block output branch data");
+
+typedef struct SdsSavedStackPop {
+  struct SdsSavedStackPop *previous;
+  int byte_count;
+  int region_begin;
+  int region_end;
+} SdsSavedStackPop;
+
+_Static_assert(sizeof(SdsSavedStackPop) == 16, "saved stack-pop pool entry");
 extern char str_genblk_bad_br_type[];
 extern char str_genblk_unused_fold_sn[];
 extern char str_gen_stack_not_cleaned[];
@@ -122,23 +128,22 @@ int genblk(SdsBasicBlock *first_block)
   char *temp_register_text;
   char *home_register_text;
   char *param_register_text;
-  unsigned int *saved_context_words;
   unsigned int temp_number;
   const char *home_name;
   const char *param_name;
   struct SdsBasicBlock *jump_target;
   char param_offset_text[20];
-  unsigned int param_symbol;
+  SdsSourceVariableAnalysis *param_symbol;
   char positive_offset_text[20];
   char negative_offset_text[20];
   int context_found;
   SdsAction *context_action;
   char needs_fresh_cache;
-  int fold_close_symbol;
+  SdsSymbol *fold_close_symbol;
   char cache_fresh;
   SdsBasicBlock *relabeled_block;
   char label_is_new;
-  unsigned int label_symbol;
+  SdsSymbol *label_symbol;
   SdsAction *current_action;
   SdsBasicBlock *label_start_block;
   SdsAction *label_start_action;
@@ -146,15 +151,15 @@ int genblk(SdsBasicBlock *first_block)
   SdsBasicBlock *block;
   SdsSourceStatement *source_context;
   int temp_register;
-  int label_awaiting_code;
+  SdsSymbol *label_awaiting_code;
   char follows_jump;
   unsigned int pending_label;
   SdsAction *action;
-  int loaded_tree;
-  int fold_label_symbol;
-  unsigned int *svstk_entry;
-  unsigned int *new_svstk_entry;
-  unsigned int *svstk_head;
+  SdsExpression *loaded_tree;
+  SdsSymbol *fold_label_symbol;
+  SdsSavedStackPop *saved_stack;
+  SdsSavedStackPop *new_saved_stack;
+  SdsSavedStackPop *saved_stack_head;
   long long context_pair;
   struct SdsBasicBlock *next_block;
   struct SdsBasicBlock *return_target;
@@ -174,7 +179,7 @@ int genblk(SdsBasicBlock *first_block)
   {
     if ( frame_pointer_mode == 3 && (register_masks[frame_register] & reserved_registers) == 0 )
       ccm_template_error(str_using_fp_and_notreg_inconsistent);
-    svstk_head = 0;
+    saved_stack_head = 0;
     last_statement_symbol = 0;
     genblk_cleared_flag = 0;
     if ( compiler_options.dump_flow_optimization )
@@ -224,7 +229,7 @@ finish_pending_label:
             label_start_action = 0;
             break;
           case SDS_ACTION_SOURCE_LABEL:
-            if ( debug_line_wanted(action->payload) )
+            if ( debug_line_wanted(action->source_label) )
             {
               if ( !pending_label || (action->flags & 2) != 0 )
               {
@@ -243,15 +248,15 @@ finish_pending_label:
               current_action->flags &= ~1u;
               if ( label_is_new )
                 current_action->flags |= 1u;
-              label_symbol = action->payload;
-              *(unsigned int *)(label_symbol + 12) = pending_label;
-              if ( *(unsigned char *)(label_symbol + 20) == 17 )
+              label_symbol = action->source_label;
+              label_symbol->generated_label = pending_label;
+              if ( label_symbol->record_class == SDS_SYMBOL_FUNCTION_EXIT )
                 ccm_new_internal_name_id();
-              if ( *(unsigned char *)(label_symbol + 20) != 80
-                && *(unsigned short *)(label_symbol + 18)
-                && (*(unsigned char *)(label_symbol + 10) & 8) == 0 )
+              if ( label_symbol->record_class != 80
+                && label_symbol->saved_token_position
+                && (label_symbol->flags & SDS_SOURCE_LABEL_MOVED) == 0 )
               {
-                label_awaiting_code = action->payload;
+                label_awaiting_code = label_symbol;
               }
             }
             break;
@@ -283,7 +288,7 @@ finish_pending_label:
           case SDS_ACTION_ELIDED_EXPRESSION:
           case SDS_ACTION_FUNCTION_ENTRY:
             source_context = action->source_statement;
-            if ( compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info && source_context && source_context->statement_index != -1 )
+            if ( compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info && source_context && source_context->statement_index != (unsigned int)-1 )
             {
               if ( !pending_label )
               {
@@ -333,7 +338,7 @@ finish_pending_label:
           label_start_action = 0;
         }
       }
-      if ( svstk_head )
+      if ( saved_stack_head )
         ccm_template_error(str_gen_svstk_head);
       switch ( block->branch_kind )
       {
@@ -348,9 +353,9 @@ finish_pending_label:
         case SDS_BRANCH_SWITCH:
           mark_label_awaiting_code(label_awaiting_code);
           label_awaiting_code = 0;
-          label_symbol = *(unsigned int *)((const SdsSwitchBlock *)block)->case_set;
-          *(unsigned int *)(label_symbol + 12) = ccm_new_internal_name_id();
-          *(unsigned int *)(label_symbol + 8) |= 0x2004u;
+          label_symbol = ((const SdsSourceFlowBlock *)block)->case_table->selector_symbol;
+          label_symbol->generated_label = ccm_new_internal_name_id();
+          label_symbol->flags |= SDS_SOURCE_LABEL_AWAITING_CODE | SDS_SYMBOL_SOURCE_LABEL;
           break;
         default:
           continue;
@@ -372,9 +377,9 @@ finish_pending_label:
         reuse_entries_clear(0);
       }
       cache_fresh = 1;
-      if ( block->emission_label && CCM1Q_LOW_CHAR(block->flags) >= 0 )
+      if ( block->emission_label && !(block->flags & SDS_BLOCK_DEFER_LABEL) )
         pending_label = emit_pending_label(0, block->emission_label, 0);
-      if ( follows_jump && ccm_internal_stack_adjustment && (block->flags & 0x20000) != 0 )
+      if ( follows_jump && ccm_internal_stack_adjustment && (block->flags & SDS_BLOCK_SYNC_STACK_AFTER_JUMP) != 0 )
       {
         follows_jump = 0;
         select_section(0);
@@ -400,9 +405,9 @@ finish_pending_label:
             break;
           case SDS_ACTION_BIND_TEMPORARY:
           case SDS_ACTION_ASSIGN_PARAMETER:
-            loaded_tree = current_action->payload;
-            temp_register = *(unsigned int *)(*(unsigned int *)(loaded_tree + 28) + 28);
-            loaded_tree = (int)backend_clone_expression_form(*(SdsExpression **)(loaded_tree + 32), 1);
+            loaded_tree = current_action->expression;
+            temp_register = ((SdsExpression *)loaded_tree->value_or_left)->value_or_left;
+            loaded_tree = backend_clone_expression_form((SdsExpression *)loaded_tree->high_word_or_right, 1);
             context_found = 0;
             for ( context_action = action; !context_found && context_action; context_action = context_action->next )
             {
@@ -468,7 +473,7 @@ finish_pending_label:
             break;
           case SDS_ACTION_INLINE_ASSEMBLY:
             source_context = current_action->source_statement;
-            if ( source_context->statement_index != -1 )
+            if ( source_context->statement_index != (unsigned int)-1 )
             {
               if ( compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info )
                 pending_label = emit_pending_label(pending_label, current_action->emission_label, current_action->flags & 1);
@@ -481,10 +486,11 @@ finish_pending_label:
             current_section = 8;
             break;
           case SDS_ACTION_SOURCE_LABEL:
+            label_symbol = current_action->source_label;
             if ( follows_jump
-              && *(char *)(current_action->payload + 20) >= 32
-              && *(char *)(current_action->payload + 20) <= 79
-              && (*(unsigned char *)(current_action->payload + 10) & 8) == 0
+              && label_symbol->record_class >= SDS_SYMBOL_FIRST_STATEMENT_RECORD
+              && label_symbol->record_class <= SDS_SYMBOL_LAST_STATEMENT_RECORD
+              && (label_symbol->flags & SDS_SOURCE_LABEL_MOVED) == 0
               && ccm_internal_stack_adjustment
               && tail_merged_flag )
             {
@@ -492,28 +498,28 @@ finish_pending_label:
               select_section(0);
               put_stk_directive();
             }
-            if ( debug_line_wanted(current_action->payload) )
+            if ( debug_line_wanted(label_symbol) )
             {
               if ( fold_label_symbol )
               {
-                *(unsigned int *)(current_action->payload + 8) |= 4u;
-                if ( current_action->emission_label == *(unsigned int *)(fold_label_symbol + 12) )
-                  fold_close_symbol = current_action->payload;
+                label_symbol->flags |= SDS_SYMBOL_SOURCE_LABEL;
+                if ( current_action->emission_label == fold_label_symbol->generated_label )
+                  fold_close_symbol = label_symbol;
               }
               else if ( (current_action->flags & 2) != 0 )
               {
-                fold_label_symbol = current_action->payload;
+                fold_label_symbol = label_symbol;
                 fold_close_symbol = fold_label_symbol;
               }
               else
               {
                 pending_label = emit_pending_label(pending_label, current_action->emission_label, current_action->flags & 1);
                 if ( (current_action->flags & 1) != 0 )
-                  *(unsigned int *)(current_action->payload + 8) |= 4u;
+                  label_symbol->flags |= SDS_SYMBOL_SOURCE_LABEL;
               }
             }
             if ( !fold_label_symbol )
-              set_statement_position(current_action->payload);
+              set_statement_position(label_symbol);
             break;
           case SDS_ACTION_LISTING_OPEN:
             open_source_listing((char *)current_action->payload);
@@ -528,26 +534,26 @@ finish_pending_label:
             copy_source_lines(current_action->payload);
             break;
           case SDS_ACTION_VARIABLE_HOME:
-            switch ( CCM1Q_LOW_U8(current_action->payload) )
+            switch ( current_action->home_kind )
             {
-              case 1:
+              case SDS_HOME_REGISTER:
                 home_name = (const char *)current_action->sequence_or_payload;
                 home_register_text = ccm_register_text(current_action->home_register);
                 lib_fprintf(asm_output, str_empty_8, shift_registers == 0 ? 9 : 63, home_register_text, home_name);
                 backend_invalidate_register_mask(register_masks[current_action->home_register]);
                 break;
-              case 2:
+              case SDS_HOME_FRAME:
                 format_number(negative_offset_text, current_action->home_stack_offset, 0);
                 lib_fprintf(asm_output, str_empty_10, *offset_forms, negative_offset_text, offset_forms[1], (const char *)current_action->sequence_or_payload);
                 break;
-              case 3:
+              case SDS_HOME_ARGUMENT:
                 format_number(positive_offset_text, current_action->home_stack_offset, 0);
                 lib_fprintf(asm_output, str_empty_12, offset_forms[2], positive_offset_text, offset_forms[3], (const char *)current_action->sequence_or_payload);
                 break;
-              case 4:
+              case SDS_HOME_UNUSED:
                 lib_fprintf(asm_output, str_unused, (const char *)current_action->sequence_or_payload);
                 break;
-              case 5:
+              case SDS_HOME_DEAD:
                 lib_fprintf(asm_output, str_dead, (const char *)current_action->sequence_or_payload);
                 break;
               default:
@@ -600,23 +606,23 @@ finish_pending_label:
             break;
           case SDS_ACTION_DATA_SPACE:
             select_section(current_action->payload);
-            if ( CCM1Q_LOW_U8(current_action->space_export_word) )
+            if ( current_action->export_symbol )
               put_export_line((char *)current_action->space_name_address);
             emit_labelled_block((char *)current_action->space_name_address, current_action->sequence_or_payload, current_action->space_size);
             break;
           case SDS_ACTION_DECLARE_PARAMETER:
-            param_symbol = current_action->payload;
-            format_number(param_offset_text, *(unsigned int *)(param_symbol + 40), 0);
-            if ( *(unsigned char *)(param_symbol + 20) == 97 )
+            param_symbol = current_action->parameter;
+            format_number(param_offset_text, param_symbol->parameter_offset, 0);
+            if ( param_symbol->storage_class == SDS_SYMBOL_REGISTER_OBJECT )
             {
-              lib_fprintf(asm_output, str_empty_14, offset_forms[2], param_offset_text, offset_forms[3], (const char *)(param_symbol + 48));
-              param_name = (const char *)(param_symbol + 48);
-              param_register_text = ccm_register_text(*(unsigned int *)(param_symbol + 4));
+              lib_fprintf(asm_output, str_empty_14, offset_forms[2], param_offset_text, offset_forms[3], param_symbol->name);
+              param_name = param_symbol->name;
+              param_register_text = ccm_register_text(param_symbol->storage_value);
               lib_fprintf(asm_output, str_empty_16, shift_registers == 0 ? 9 : 63, param_register_text, param_name);
             }
             else
             {
-              lib_fprintf(asm_output, str_empty_18, offset_forms[2], param_offset_text, offset_forms[3], (const char *)(param_symbol + 48));
+              lib_fprintf(asm_output, str_empty_18, offset_forms[2], param_offset_text, offset_forms[3], param_symbol->name);
             }
 check_emitted_output:
             check_output_stream((int)asm_output);
@@ -630,32 +636,30 @@ check_emitted_output:
           case SDS_ACTION_ELIDED_EXPRESSION:
           case SDS_ACTION_FUNCTION_ENTRY:
             source_context = current_action->source_statement;
-            if ( compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info && !fold_label_symbol && source_context && source_context->statement_index != -1 )
+            if ( compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info && !fold_label_symbol && source_context && source_context->statement_index != (unsigned int)-1 )
             {
               pending_label = emit_pending_label(pending_label, current_action->emission_label, current_action->flags & 1);
               follows_jump = 0;
             }
             break;
           case SDS_ACTION_SAVE_CODEGEN_CONTEXT:
-            allocate_block16_pool((int *)&new_svstk_entry);
-            svstk_entry = new_svstk_entry;
-            *new_svstk_entry = svstk_head;
-            saved_context_words = svstk_entry + 1;
-            svstk_entry[1] = pending_stack_pop_bytes;
-            saved_context_words[1] = stack_pop_region_begin;
-            saved_context_words[2] = stack_pop_region_end;
-            svstk_head = new_svstk_entry;
+            allocate_block16_pool((int *)&new_saved_stack);
+            new_saved_stack->previous = saved_stack_head;
+            new_saved_stack->byte_count = pending_stack_pop_bytes;
+            new_saved_stack->region_begin = stack_pop_region_begin;
+            new_saved_stack->region_end = stack_pop_region_end;
+            saved_stack_head = new_saved_stack;
             backend_begin_saved_codegen_context();
             break;
           case SDS_ACTION_RESTORE_CODEGEN_CONTEXT:
             backend_end_saved_codegen_context();
-            if ( !svstk_head )
+            if ( !saved_stack_head )
               ccm_template_error(str_gen_svstk_head_empty);
-            svstk_entry = svstk_head;
-            svstk_head = (unsigned int *)*svstk_head;
-            pending_stack_pop_bytes = svstk_entry[1];
-            stack_pop_region_begin = svstk_entry[2];
-            stack_pop_region_end = svstk_entry[3];
+            saved_stack = saved_stack_head;
+            saved_stack_head = saved_stack->previous;
+            pending_stack_pop_bytes = saved_stack->byte_count;
+            stack_pop_region_begin = saved_stack->region_begin;
+            stack_pop_region_end = saved_stack->region_end;
             break;
           default:
             ccm_template_error(str_gen_bad_action);
@@ -698,49 +702,49 @@ check_emitted_output:
           source_context = block->source_context;
           CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(block->source_context));
           previous_committed_mask = scratch_registers_used;
-          if ( (block->flags & 0x10000) != 0 && fold_label_symbol )
+          if ( (block->flags & SDS_BLOCK_FOLDED_EXIT) != 0 && fold_label_symbol )
           {
             set_statement_position(fold_label_symbol);
             emit_folded_exit(
               fold_label_symbol,
-              (SdsTypeHeader *)block[1].flags,
+              (SdsTypeHeader *)((const SdsSourceFlowBlock *)block)->branch_expression,
               block->target_block->emission_label,
               folded_exit_comment_none);
-            *(unsigned int *)(fold_label_symbol + 8) |= 4u;
+            fold_label_symbol->flags |= SDS_SYMBOL_SOURCE_LABEL;
             fold_label_symbol = 0;
           }
           else
           {
             emit_conditional_branch(
-              (SdsTypeHeader *)block[1].flags,
+              (SdsTypeHeader *)((const SdsSourceFlowBlock *)block)->branch_expression,
               block->target_block->emission_label,
               branch_comment_none);
           }
           context_pair = record_statement_allocation(context_pair, source_context, previous_committed_mask);
           follows_jump = 0;
 visit_jump_target:
-          block->flags |= 0x800u;
+          block->flags |= SDS_BLOCK_OUTPUT_STARTED;
           jump_target = block->target_block;
-          if ( (jump_target->flags & 0x800) == 0 && block_count_expected(jump_target) )
+          if ( (jump_target->flags & SDS_BLOCK_OUTPUT_STARTED) == 0 && block_count_expected(jump_target) )
             jump_target->cache_snapshot = save_reuse_list();
           break;
         case SDS_BRANCH_RETURN_VALUE:
           source_context = block->source_context;
           CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(block->source_context));
           previous_committed_mask = scratch_registers_used;
-          codexp((SdsInstructionRule *)return_rule, (SdsTypeHeader *)block[1].flags);
+          codexp((SdsInstructionRule *)return_rule, (SdsTypeHeader *)((const SdsSourceFlowBlock *)block)->branch_expression);
           return_target = block->target_block;
           next_block = block->next;
-          if ( (block->flags & 0x10000) != 0 && fold_label_symbol )
+          if ( (block->flags & SDS_BLOCK_FOLDED_EXIT) != 0 && fold_label_symbol )
           {
             set_statement_position(fold_label_symbol);
-            emit_pending_label(0, *(unsigned int *)(fold_label_symbol + 12), 1);
-            *(unsigned int *)(fold_label_symbol + 8) |= 4u;
+            emit_pending_label(0, fold_label_symbol->generated_label, 1);
+            fold_label_symbol->flags |= SDS_SYMBOL_SOURCE_LABEL;
             if ( next_block == return_target )
             {
-              if ( !fold_close_symbol || *(unsigned int *)(fold_close_symbol + 12) != *(unsigned int *)(fold_label_symbol + 12) || (*(unsigned char *)(fold_close_symbol + 9) & 0x20) == 0 )
+              if ( !fold_close_symbol || fold_close_symbol->generated_label != fold_label_symbol->generated_label || (fold_close_symbol->flags & SDS_SOURCE_LABEL_AWAITING_CODE) == 0 )
                 ccm_template_error(str_gen_bad_fold_closesym);
-              *(unsigned int *)(fold_close_symbol + 8) &= ~0x2000u;
+              fold_close_symbol->flags &= ~SDS_SOURCE_LABEL_AWAITING_CODE;
             }
             fold_label_symbol = 0;
           }
@@ -753,7 +757,7 @@ visit_jump_target:
           source_context = block->source_context;
           CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(block->source_context));
           previous_committed_mask = scratch_registers_used;
-          emit_switch(((const SdsSwitchBlock *)block)->case_set, (int)block);
+          emit_switch((int)((const SdsSourceFlowBlock *)block)->case_table, (int)block);
           context_pair = record_statement_allocation(context_pair, source_context, previous_committed_mask);
           follows_jump = 0;
           break;
@@ -764,7 +768,7 @@ visit_jump_target:
           break;
       }
       backend_end_saved_codegen_context();
-      block->flags |= 0x800u;
+      block->flags |= SDS_BLOCK_OUTPUT_STARTED;
       if ( fold_label_symbol )
         ccm_template_error(str_genblk_unused_fold_sn);
     }

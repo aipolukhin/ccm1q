@@ -15,7 +15,7 @@ extern short ccm_type_widths[];
 int low_part_offset(SdsTypeHeader *source_type, SdsTypeHeader *target_type);
 int enum_kind_code(SdsTypeHeader *type_header);
 extern int stack_alignment;
-SdsAction *add_param_decl(unsigned int, int);
+SdsAction *add_param_decl(SdsSourceVariableAnalysis *, int);
 SdsAction *add_home_arg(int offset, const char *home_name);
 extern FILE *asm_output;
 extern char home_frames_wanted;
@@ -72,7 +72,7 @@ int allocate_member_offset(
     promoted_kind = argument_promotion_code(type_header) & 0xF;
     if ( promoted_kind )
     {
-      actual_type_kind = type_base_code(type_header);
+      actual_type_kind = type_base_code(&type_header->kind_qualifiers);
       if ( actual_type_kind != promoted_kind )
       {
         if ( actual_type_kind != 9 || (actual_type_kind = enum_kind_code(type_header) & 0xF, actual_type_kind != promoted_kind) )
@@ -92,7 +92,7 @@ int allocate_member_offset(
       ++*byte_count;
     if ( !home_frames_off && allocation_mode == 3 && diagnostic_context )
     {
-      add_param_decl((unsigned int)*diagnostic_context, abs32(member_offset));
+      add_param_decl((SdsSourceVariableAnalysis *)*diagnostic_context, abs32(member_offset));
     }
     else if ( !home_frames_off )
     {

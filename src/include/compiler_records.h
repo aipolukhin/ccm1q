@@ -700,8 +700,17 @@ struct SdsAction
   unsigned char flags;
   unsigned char kind;
   unsigned char kind_padding[2];
-  unsigned int payload;
-  /* The action kind selects the data payload. */
+  /* The action kind selects the active member in each union. */
+  union {
+    unsigned int payload;
+    SdsExpression *expression;
+    SdsSymbol *source_label;
+    SdsSourceVariableAnalysis *parameter;
+    struct {
+      unsigned char home_kind;
+      unsigned char home_kind_padding[3];
+    };
+  };
   union {
     unsigned int last_asm_text_record;
     unsigned int home_register;
@@ -713,6 +722,10 @@ struct SdsAction
     unsigned int address_size;
     unsigned int label_alignment;
     unsigned int space_export_word;
+    struct {
+      unsigned char export_symbol;
+      unsigned char export_symbol_padding[3];
+    };
   };
   unsigned int sequence_or_payload;
   union {
@@ -727,6 +740,9 @@ _Static_assert(__builtin_offsetof(SdsSymbol, default_argument_slot) == 0x12,
                "nominal record slot");
 _Static_assert(__builtin_offsetof(SdsSymbol, declared_linkage) == 0x15,
                "nominal record linkage");
+_Static_assert(__builtin_offsetof(SdsAction, expression) == 0x18 &&
+               __builtin_offsetof(SdsAction, export_symbol) == 0x1c,
+               "action expression and export flag layout");
 _Static_assert(__builtin_offsetof(SdsAction, first_float_word) == 0x1c &&
                __builtin_offsetof(SdsAction, sequence_or_payload) == 0x20 &&
                __builtin_offsetof(SdsAction, data_text_address) == 0x24 &&

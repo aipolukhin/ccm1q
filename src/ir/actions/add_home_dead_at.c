@@ -20,7 +20,7 @@ SdsAction *add_home_dead_at(
   alloc_action(&output);
   new_action = output;
   output->kind = SDS_ACTION_VARIABLE_HOME;
-  CCM1Q_LOW_U8(new_action->payload) = 5;
+  new_action->home_kind = SDS_HOME_DEAD;
   name_length = lib_strlen(Source);
   allocate_action_bytes(&new_action->sequence_or_payload, name_length + 1);
   lib_strcpy((char *)new_action->sequence_or_payload, Source);

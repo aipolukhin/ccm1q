@@ -24,7 +24,7 @@ SdsAction *add_data_space(
   action = output;
   output->kind = SDS_ACTION_DATA_SPACE;
   action->payload = section;
-  CCM1Q_LOW_U8(action->space_export_word) = export_symbol;
+  action->export_symbol = export_symbol;
   action->sequence_or_payload = alignment;
   action->space_size = size_bytes;
   text_length = lib_strlen(name);

@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 
-void mark_label_awaiting_code(int label_symbol)
+void mark_label_awaiting_code(SdsSymbol *label_symbol)
 {
   if ( label_symbol )
-    *(unsigned int *)(label_symbol + 8) |= 0x2000u;
+    label_symbol->flags |= SDS_SOURCE_LABEL_AWAITING_CODE;
 }

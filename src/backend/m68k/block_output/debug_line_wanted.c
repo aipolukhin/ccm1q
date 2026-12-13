@@ -1,11 +1,17 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "symbol_kinds.h"
 
-int debug_line_wanted(int line_symbol)
+int debug_line_wanted(const SdsSymbol *line_symbol)
 {
-  int symbol_class;
+  if ( !compiler_options.emit_debug_info )
+    return 0;
+  if ( !compiler_options.limit_debug_info )
+    return 1;
+  if ( !line_symbol )
+    return 0;
 
-  if ( line_symbol )
-    symbol_class = *(char *)(line_symbol + 20);
-  return compiler_options.emit_debug_info && (!compiler_options.limit_debug_info || line_symbol && (symbol_class < 32 || symbol_class > 79) && symbol_class != 80 && symbol_class != 101);
+  int symbol_class = line_symbol->record_class;
+  return (symbol_class < SDS_SYMBOL_FIRST_STATEMENT_RECORD || symbol_class > SDS_SYMBOL_LAST_STATEMENT_RECORD)
+    && symbol_class != 80 && symbol_class != SDS_SYMBOL_SWITCH_CASE;
 }

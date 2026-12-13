@@ -3,7 +3,7 @@
 
 void cxx_normalize_member_or_constant_operand(SdsExpression **);
 int type_base_code(unsigned char *);
-unsigned int take_address(unsigned char *);
+SdsExpression *take_address(SdsExpression *);
 int ccm_header_base_step(int, int);
 unsigned int make_pointer_type(unsigned char *, unsigned char *);
 unsigned char *decay_operand(unsigned char *operand)
@@ -18,7 +18,7 @@ unsigned char *decay_operand(unsigned char *operand)
   base_code = type_base_code(operand);
   if ( base_code == 768 || base_code == 512 )
   {
-    operand = (unsigned char *)take_address(operand);
+    operand = (unsigned char *)take_address((SdsExpression *)operand);
     if ( base_code == 768 )
     {
       ccm_header_base_step((int)operand, (int)element_type);

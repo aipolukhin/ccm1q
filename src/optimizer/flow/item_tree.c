@@ -1,20 +1,32 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 
-int item_tree(int item_address)
+int item_tree(int statement_address)
 {
-  int block_address;
-  int action_address;
+  const SdsSourceStatement *statement = (const SdsSourceStatement *)statement_address;
+  const SdsAction *action = statement->action_or_context;
 
-  action_address = *(unsigned int *)(item_address + 16);
-  if ( !*(unsigned char *)(action_address + 21) )
-    return 0;
-  if ( *(unsigned char *)(action_address + 21) <= 3u )
-    return *(unsigned int *)(action_address + 24);
-  if ( *(unsigned char *)(action_address + 21) != 23 )
-    return 0;
-  block_address = *(unsigned int *)(item_address + 12);
-  if ( *(unsigned char *)(block_address + 36) >= 3u && (*(unsigned char *)(block_address + 36) <= 5u || *(unsigned char *)(block_address + 36) == 7) )
-    return *(unsigned int *)(block_address + 48);
-  else
-    return 0;
+  switch ( action->kind )
+  {
+    case SDS_ACTION_EXPRESSION:
+    case SDS_ACTION_BIND_TEMPORARY:
+    case SDS_ACTION_ASSIGN_PARAMETER:
+      return (int)action->expression;
+    case SDS_ACTION_BLOCK_TAIL:
+      break;
+    default:
+      return 0;
+  }
+
+  const SdsSourceFlowBlock *block = statement->owner_block;
+  switch ( block->branch_kind )
+  {
+    case SDS_BRANCH_CONDITIONAL:
+    case SDS_BRANCH_RETURN_VALUE:
+    case SDS_BRANCH_SWITCH:
+    case SDS_BRANCH_JUMP_WITH_CONDITION:
+      return (int)block->branch_expression;
+    default:
+      return 0;
+  }
 }

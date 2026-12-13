@@ -41,7 +41,7 @@ int cxx_note_addressed_symbol(SdsExpression *expression, int unwrap_indirection)
       ccm_raw_template_message(str_cannot_call_or_take_address_of);
     return 1;
   }
-  if ( symbol->record_class == SDS_SYMBOL_INTEGRAL_CONSTANT && (symbol->flags & 0x400) == 0 )
+  if ( symbol->record_class == SDS_SYMBOL_INTEGRAL_CONSTANT && (symbol->flags & SDS_SYMBOL_ADDRESS_TAKEN) == 0 )
   {
     if ( (symbol->flags & 1) != 0 )
       append_symbol_to_block_list(symbol, &cxx_static_initializers);
@@ -61,6 +61,6 @@ int cxx_note_addressed_symbol(SdsExpression *expression, int unwrap_indirection)
     }
   }
   if ( symbol->record_class != SDS_SYMBOL_MEMBER )
-    symbol->flags |= 0x400;
+    symbol->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
   return 1;
 }

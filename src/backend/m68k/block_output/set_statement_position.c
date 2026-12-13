@@ -1,16 +1,17 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "symbol_kinds.h"
 
 int set_diagnostic_position(int);
 extern int last_statement_symbol;
-int set_statement_position(int symbol)
+int set_statement_position(SdsSymbol *symbol)
 {
-  if ( *(char *)(symbol + 20) < 32 || *(char *)(symbol + 20) > 79 )
+  if ( symbol->record_class < SDS_SYMBOL_FIRST_STATEMENT_RECORD || symbol->record_class > SDS_SYMBOL_LAST_STATEMENT_RECORD )
     return set_diagnostic_position(0);
   if ( compiler_options.emit_debug_info )
   {
     if ( !compiler_options.limit_debug_info )
-      last_statement_symbol = symbol;
+      last_statement_symbol = (int)symbol;
   }
-  return set_diagnostic_position(*(unsigned short *)(symbol + 18));
+  return set_diagnostic_position(symbol->saved_token_position);
 }

@@ -6006,7 +6006,7 @@
     "expression_variable_format": "ccm_link_expression_variable_format",
     "pc_relative_operand_prefix": "ccm_link_pc_relative_operand_prefix",
     "symbol_addend_format": "ccm_link_symbol_addend_format",
-    "lib_flsbuf": "ccm_link_flsbuf_3",
+    "lib_fputc": "ccm_link_lib_fputc",
     "lib_fprintf": "ccm_link_lib_fprintf",
     "lib_fputs": "ccm_link_lib_fputs",
     "str_econd": "ccm_link_str_econd",

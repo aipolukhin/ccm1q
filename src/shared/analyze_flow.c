@@ -15,8 +15,8 @@ unsigned int lv_local_sets(SdsSourceFlowBlock *first_block);
 int lv_propagate(SdsSourceFlowBlock *first_block);
 int lib_printf(const char *const Format, ...);
 extern char lv_iteration_mark[];
-int deadcode_removal(unsigned int *, unsigned int *);
-int fold_expressions_all(int *, int, unsigned int *);
+int deadcode_removal(SdsSourceFlowBlock *, unsigned int *);
+int fold_expressions_all(int block_list, int fold_mode, int changed_word);
 int scrub_expressions(SdsBasicBlock *first_block);
 extern char percent_s_format[];
 extern char no_deadcode_mark[];
@@ -62,7 +62,7 @@ int analyze_flow(void *first_block)
   int expressions_changed;
   int nothing_changed;
   int liveness_valid;
-  int branch_fold_needed;
+  unsigned int branch_fold_needed;
   int lv_iterations;
   int any_branch_fold_needed;
   int code_changed;
@@ -104,7 +104,7 @@ int analyze_flow(void *first_block)
           code_changed = deadcode_removal(first_block, &branch_fold_needed);
           if ( !code_changed )
           {
-            code_changed = fold_expressions_all((int *)first_block, 0, &branch_fold_needed);
+            code_changed = fold_expressions_all((int)first_block, 0, (int)&branch_fold_needed);
             if ( !code_changed )
               code_changed = scrub_expressions(first_block);
           }

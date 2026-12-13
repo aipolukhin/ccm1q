@@ -13,7 +13,7 @@ SdsAction *add_home_arg(int argument_offset, const char *home_name)
   SdsAction *action;
   alloc_action(&action);
   action->kind = SDS_ACTION_VARIABLE_HOME;
-  CCM1Q_LOW_U8(action->payload) = 3;
+  action->home_kind = SDS_HOME_ARGUMENT;
   action->home_stack_offset = argument_offset;
   allocate_action_bytes(&action->sequence_or_payload, (int)(lib_strlen(home_name) + 1));
   lib_strcpy((char *)action->sequence_or_payload, home_name);

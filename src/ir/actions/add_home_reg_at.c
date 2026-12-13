@@ -21,7 +21,7 @@ SdsAction *add_home_reg_at(
   alloc_action(&output);
   new_action = output;
   output->kind = SDS_ACTION_VARIABLE_HOME;
-  CCM1Q_LOW_U8(new_action->payload) = 1;
+  new_action->home_kind = SDS_HOME_REGISTER;
   new_action->home_register = home_register;
   name_length = lib_strlen(Source);
   allocate_action_bytes(&new_action->sequence_or_payload, name_length + 1);
