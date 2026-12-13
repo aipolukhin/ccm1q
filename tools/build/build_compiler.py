@@ -1,20 +1,18 @@
 """Build ccm1q as an i386 ELF executable."""
-import argparse,hashlib,json,shutil,subprocess,sys
+import argparse,hashlib,json,shutil,subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
-HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[1]
-sys.path.insert(0, str(HERE.parent))
 import compiler_sources as sources
 from compile_unit import compile_source
 import toolchain
 import link_configuration as configuration
 
+HERE = Path(__file__).resolve().parent
+
 
 def compile_objects(out,jobs):
     objects=out/'objects';objects.mkdir(parents=True,exist_ok=True)
-    stamp = out / 'forward-toolchain.txt'
-    stamp.unlink(missing_ok=True)
     index = sources.layout()
     problems = sources.validate(index)
     if problems:
@@ -32,11 +30,9 @@ def compile_objects(out,jobs):
         return key, final
 
     with ThreadPoolExecutor(jobs) as pool:
-        built = dict(pool.map(one, index['units']))
-    stamp.write_text(toolchain.build_key())
-    return built
+        return dict(pool.map(one, index['units']))
 
-def link(out,built,binary,extra=(),traps=None,runtime=None):
+def link(out, built, binary, runtime):
     data_objects = compiler_data_objects(out)
     section_name, link_flags = configuration.section_script()
     section_script = (toolchain.CONFIG / section_name).read_text()
@@ -45,12 +41,10 @@ def link(out,built,binary,extra=(),traps=None,runtime=None):
     sections = out / section_name
     sections.write_text(section_script)
 
-    runtime = runtime or runtime_object(out)
     jump = jump_object(out)
     before_data, after_data = configuration.order(built)
     runtime_aliases = configuration.runtime_aliases(runtime, jump)
-    if traps is None:
-        traps = configuration.compatibility_object(out, after_data, runtime_aliases)
+    imports = configuration.runtime_imports_object(out)
     files=toolchain.runtime_files()
     lib=files['ld-linux.so.2'].parent
     search_path=['-rpath',lib,'-rpath-link',lib] if toolchain.KIT else []
@@ -58,7 +52,7 @@ def link(out,built,binary,extra=(),traps=None,runtime=None):
     linked=[toolchain.binary('ld'),'-m','elf_i386','--error-rwx-segments','--dynamic-linker',files['ld-linux.so.2'],
             *search_path,'-o',binary,files['crt1.o'],files['crti.o'],files['crtbegin.o'],
             *(built[a] for a in before_data),data_objects['data.o'],data_objects['rdata.o'],
-            runtime,trace,traps,jump,*(built[a] for a in after_data),*extra,
+            runtime,trace,imports,jump,*(built[a] for a in after_data),
             *link_flags,'-T',sections,f'-Map={binary}.map',*configuration.aliases(),
             files['libgcc.a'],files['libc.so.6'],files['libm.so.6'],files['libgcc.a'],files['crtend.o'],files['crtn.o'],
             *(f'--defsym={label}={target}' for label,target in runtime_aliases.items())]
@@ -86,9 +80,9 @@ def compiler_data_objects(out):
     return objects
 
 RUNTIME_DIR=sources.PROJECT / sources.layout()['runtime_directory']
-RUNTIME_SOURCE=RUNTIME_DIR/'linux_runtime_v1.c'
-TRACE_SOURCE=RUNTIME_DIR/'linux_trace_v1.c'
-JUMP_SOURCE=RUNTIME_DIR/'linux_jmp_v1.s'
+RUNTIME_SOURCE=RUNTIME_DIR/'runtime.c'
+TRACE_SOURCE=RUNTIME_DIR/'trace.c'
+JUMP_SOURCE=RUNTIME_DIR/'nonlocal_jump.s'
 
 def jump_object(out):
     obj=out/'jmp.o'
@@ -99,7 +93,7 @@ def support_object(out, stem, source):
     obj=out/(stem+'.o')
     prefix_map=[f'-fdebug-prefix-map={toolchain.KIT}=/ccm1q-kit'] if toolchain.KIT else []
     command=[CLANG,*toolchain.profiles()['runtime_flags'],*toolchain.system_includes(libc_headers=True),
-             f'-fdebug-prefix-map={ROOT}=/ccm1q-source',*prefix_map,
+             f'-fdebug-prefix-map={sources.ROOT}=/ccm1q-source',*prefix_map,
              '-c',source,'-o',obj]
     subprocess.run(command,check=True,env=toolchain.compile_environment())
     return obj
@@ -110,7 +104,7 @@ def runtime_object(out):
 def build(out,jobs):
     toolchain.verify_host()
     built=compile_objects(out,jobs)
-    return link(out,built,out/'ccm1q-named',extra=configuration.extra_objects(out),runtime=runtime_object(out)),len(built)
+    return link(out, built, out / 'ccm1q', runtime_object(out)), len(built)
 
 
 def main():

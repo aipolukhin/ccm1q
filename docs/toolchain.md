@@ -18,9 +18,10 @@ sudo apt install --no-install-recommends clang-14 gcc-multilib binutils python3 
 make -j4 build test
 ```
 
-Compiler data, type compatibility headers, link rules, and the forward
-test inputs are in the repository. The built executable requires the
-system's i386 loader and glibc.
+The executable is `build/ccm1q` and requires the system's i386 loader and
+glibc. Set `JOBS` to control compilation concurrency. When overriding
+`BUILD_DIR`, use the same value for `build`, `test`, `smoke`, and
+`install`.
 
 ## Install the command
 
@@ -28,8 +29,8 @@ system's i386 loader and glibc.
 `$(PREFIX)/bin/ccm1q`. The default prefix is `/usr/local`. For a per-user
 installation, use `make install PREFIX="$HOME/.local"` and place that
 directory's `bin` on your `PATH`. Packaging can set `DESTDIR` to stage the
-installation under a temporary root. The build directory still contains
-`ccm1q-named` and the build report.
+installation under a temporary root. The build directory contains the
+executable and `report.json`.
 
 ## Pinned builds
 
@@ -38,15 +39,15 @@ startup objects and runtime archive for i386, and Ubuntu i386 glibc
 2.39-0ubuntu8.9. The checked kit mixes those i386 libraries with a
 qualified set of build headers. Use the individual file digests to
 identify the required files.
-[Version lock](../src/ccm1q/build/toolchain.lock.json) ·
-[File manifest](../src/ccm1q/build/host-kit.sha256).
+[Version lock](../tools/build/config/toolchain.lock.json) ·
+[File manifest](../tools/build/config/host-kit.sha256).
 
 Clang and the binutils programs in `bin/` are 64-bit executables. They
 use the host's dynamic loader and libraries. In particular, the pinned
 binutils build needs its matching shared libraries, including
 `libbfd-2.42-system.so` and `libsframe.so.1`. Run `ldd` on `bin/clang`,
 `bin/ld`, `bin/nm`, and `bin/objcopy` in the kit to verify the host can
-load them. The generated `ccm1q-named` uses the i386 loader in `lib32/`.
+load them. The generated `ccm1q` uses the i386 loader in `lib32/`.
 
 | Kit path | Contents |
 | --- | --- |
@@ -66,7 +67,7 @@ installing the kit. `--map` accepts directories and individual files.
 The more specific mapping takes precedence if two prefixes overlap.
 
 ```sh
-python3 tools/prepare_host_kit.py .tools/ccm1q-host-v3 \
+python3 tools/build/prepare_host_kit.py .tools/ccm1q-host-v3 \
   --map bin=/path/to/matching/tool-executables \
   --map gcc32=/path/to/i386/gcc-runtime \
   --map lib32=/path/to/i386/glibc \

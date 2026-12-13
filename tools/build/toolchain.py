@@ -8,10 +8,8 @@ import subprocess
 from functools import cache
 from pathlib import Path
 
+from compiler_sources import CONFIG, PROJECT, ROOT
 
-ROOT = Path(__file__).resolve().parents[2]
-PROJECT = ROOT / 'src/ccm1q'
-CONFIG = PROJECT / 'build'
 LOCAL_KIT = ROOT / '.tools/ccm1q-host-v3'
 KIT = Path(os.environ['CCM1Q_HOST_KIT']).resolve() if os.environ.get('CCM1Q_HOST_KIT') else None
 if KIT is None and LOCAL_KIT.is_dir():
@@ -86,10 +84,6 @@ def verify_host():
         if shutil.which(name) is None:
             raise SystemExit(f'Missing {name}. Install the packages in docs/toolchain.md.')
     runtime_files()
-
-
-def build_key():
-    return str(KIT) if KIT is not None else 'system'
 
 
 @cache

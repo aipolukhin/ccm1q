@@ -13,10 +13,6 @@ def settings():
     return json.loads((toolchain.CONFIG / 'link-config.json').read_text())
 
 
-def source_label(label):
-    return label
-
-
 def section_script():
     return settings()['sections'], settings()['link_flags']
 
@@ -40,12 +36,8 @@ def aliases():
     return toolchain.link_list('link-symbols.txt')
 
 
-def compatibility_object(out, _remaining, _supplied):
+def runtime_imports_object(out):
     source = Path(__file__).with_name('link') / 'runtime_imports.s'
     obj = out / 'runtime-imports.o'
     subprocess.run([toolchain.binary('clang'), '-m32', '-c', source, '-o', obj], check=True)
     return obj
-
-
-def extra_objects(_out):
-    return []

@@ -5,7 +5,6 @@ from functools import cache
 from pathlib import Path
 
 import compiler_sources as sources
-from link_configuration import source_label
 import toolchain
 
 ABI_HEADER = Path(__file__).with_name('linux_abi.h')
@@ -16,7 +15,7 @@ def compile_rows():
 
 def compile_command(unit,native,obj):
     row=compile_rows()[unit]
-    return [str(toolchain.binary('clang')), *toolchain.profiles()['forward_flags'], '-include', str(ABI_HEADER),
+    return [str(toolchain.binary('clang')), *toolchain.profiles()['compiler_flags'], '-include', str(ABI_HEADER),
             *toolchain.project_includes(row['include_profile']),
             *toolchain.system_includes(libc_headers=row.get('direct', False)),
             '-c', str(native), '-o', str(obj)]
@@ -31,8 +30,7 @@ def compile_source(unit,source,work,*,shared_headers):
     if labels:
         header = Path(work) / 'source-bindings.h'
         with header.open('w') as stream:
-            for name, label in labels.items():
-                target = source_label(label)
+            for name, target in labels.items():
                 stream.write(f'#pragma redefine_extname {name} {target}\n')
         command[1:1] = ['-include', str(header)]
     result=subprocess.run(command,capture_output=True,text=True,env=toolchain.compile_environment())

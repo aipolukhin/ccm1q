@@ -1,4 +1,5 @@
-.work/
+/build/
+/.work/
 .tools/
 __pycache__/
 *.pyc

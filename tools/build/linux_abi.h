@@ -8,7 +8,7 @@
 _Static_assert(sizeof(void*)==4 && sizeof(long)==4,"ILP32 required");
 _Static_assert(sizeof(long double)==8,"Win32 long double required");
 
-#include "../../src/ccm1q/runtime/linux/linux_time32_abi.h"
+#include "../../src/runtime/linux/linux_time32_abi.h"
 
 /* The SDS object-record header precedes its separately supplied word array. */
 typedef struct SdsObjectRecordHeader {

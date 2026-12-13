@@ -1,6 +1,6 @@
 PYTHON ?= python3
 JOBS ?= 6
-BUILD_DIR ?= .work/ccm1q-named-build
+BUILD_DIR ?= build
 PREFIX ?= /usr/local
 
 .DEFAULT_GOAL := build
@@ -18,14 +18,13 @@ install: build
 	  directory="$(DESTDIR)$(PREFIX)/bin"; \
 	  staging=$$(mktemp --tmpdir="$$directory" .ccm1q.XXXXXXXX); \
 	  trap 'rm -f -- "$$staging"' EXIT; \
-	  install -m 755 -- "$(BUILD_DIR)/ccm1q-named" "$$staging"; \
+	  install -m 755 -- "$(BUILD_DIR)/ccm1q" "$$staging"; \
 	  mv -fT -- "$$staging" "$$directory/ccm1q"
 
 check:
-	$(PYTHON) tools/compiler_sources.py
-
+	$(PYTHON) tools/build/compiler_sources.py
 
 smoke:
-	$(PYTHON) tools/compiler_test.py "$(BUILD_DIR)/ccm1q-named"
+	$(PYTHON) tests/run.py "$(BUILD_DIR)/ccm1q"
 
 test: check smoke

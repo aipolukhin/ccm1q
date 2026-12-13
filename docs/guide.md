@@ -7,13 +7,17 @@ executable for Linux. [Toolchain setup](toolchain.md).
 
 ## Compile a file
 
-Run the following from the project root after `make build`. The example
-places the input, options, and assembly in a temporary directory.
+Run the following from the project root after `make build`. It copies the
+bundled CPU32 profile and writes the input and assembly in a temporary
+directory.
 
 ```sh
-compiler="$PWD/.work/ccm1q-named-build/ccm1q-named"
-template="$PWD/tests/fixtures/compiler/standard.bin"
+(
+set -eu
+compiler="$PWD/build/ccm1q"
 work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+cp tests/fixtures/cpu32-options.bin "$work/options.bin"
 cd "$work"
 
 cat > input.i <<'EOF'
@@ -23,19 +27,9 @@ int increment(int value)
 }
 EOF
 
-python3 - "$template" <<'PY'
-from pathlib import Path
-import sys
-
-raw = Path(sys.argv[1]).read_bytes()
-header = bytearray(raw[:128])
-header[0x50] = 0
-_, options_after_output = raw[128:].split(b'\0', 1)
-Path('options.bin').write_bytes(header + b'input.s\0' + options_after_output)
-PY
-
 "$compiler" options.bin input.i
-sed -n '1,16p' input.s
+sed -n '1,16p' compiler.s
+)
 ```
 
 The bundled profile selects CPU32, four-byte `int`, and eight-byte
@@ -52,8 +46,8 @@ strings, each input byte maps to the Unicode code point with the same
 value. After decoding the JSON, encode those strings as Latin-1 to
 recover the recorded bytes.
 
-For a preprocessed C++ input, set `header[0x50] = 1` when generating the
-options file. The option byte selects the dialect regardless of the input
+For preprocessed C++ input, set the source dialect byte to `1` in your
+options file. This byte selects the dialect regardless of the input
 filename extension. [Language coverage and examples](languages.md).
 
 ## Options file
@@ -62,7 +56,7 @@ The compiler takes the options filename first and at least one source
 filename after it. Use one translation unit per invocation when you want
 separate assembly files. The first 128 bytes of the options file form a
 binary header. Start with the bundled profile and edit the fields you need.
-[Default options file](../tests/fixtures/compiler/standard.bin).
+[Default options file](../tests/fixtures/cpu32-options.bin).
 
 | Header offset | Field | Values |
 | --- | --- | --- |
@@ -126,7 +120,7 @@ buffer for a structure result is passed in `A1`. In the bundled profile,
 the callback and variadic call examples remove their arguments in the
 caller. Match the integer width, floating-point widths, and calling
 convention when linking separate translation units or writing assembly
-interfaces. [Call and return examples](../tests/fixtures/compiler/dialects).
+interfaces. [Call and return examples](../tests/fixtures/dialects).
 
 ## Assembly and section extensions
 
