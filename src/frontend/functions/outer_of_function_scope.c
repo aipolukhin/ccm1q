@@ -1,10 +1,9 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 
-extern int function_block_scope;
-int outer_of_function_scope(int scope)
+SdsBlockScope *outer_of_function_scope(SdsBlockScope *scope)
 {
-  if ( function_block_scope == scope )
-    return *(unsigned int *)(function_block_scope + 4);
-  else
-    return scope;
+  if (function_block_scope == scope)
+    return function_block_scope->first_child;
+  return scope;
 }

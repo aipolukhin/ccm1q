@@ -1,5 +1,6 @@
 /* Checks an address operand, selects its matching declaration when needed, and marks or queues the addressed symbol. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -8,7 +9,6 @@
 char report_message_0x12(char *);
 extern char str_inappropriate_use_of_address_of_t[];
 int cxx_is_class_temporary(const SdsExpression *);
-extern int current_block_scope;
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int derivation_has_kind16(SdsTypeHeader *);
 char ccm_raw_template_message(char *);

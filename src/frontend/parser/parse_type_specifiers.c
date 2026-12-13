@@ -16,7 +16,6 @@ extern int cxx_access_symbol;
 int listing_note_label(char *Buffer, int);
 extern char identifier_text;
 extern char listing_open;
-int copy_words8(unsigned int *, unsigned int *);
 int make_tagged_type(int, int);
 void *cxx_record_pending_name(SdsNameListBlock **);
 extern int cxx_pending_names;
@@ -95,7 +94,7 @@ int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_cla
   int tag_symbol;
   int qualifier_bits;
   int size_keyword;
-  enum SdsSymbolKind tag_kind;
+  int tag_kind;
 
   *storage_class_out = 0;
   *inline_out = 0;
@@ -148,8 +147,8 @@ resolve_typedef_name:
             listing_note_label(&identifier_text, 0);
           base_keyword = TOKEN_KEYWORD_STRUCT;
           tag_record = (SdsSymbol *)tag_symbol;
-          if ( *(unsigned char *)(tag_symbol + 20) == 99 )
-            copy_words8(type_header, &tag_record->type_header.kind_qualifiers);
+          if ( tag_record->record_class == SDS_SYMBOL_TYPEDEF )
+            *type_header = tag_record->type_header;
           else
             make_tagged_type((int)type_header, tag_symbol);
           if ( cxx_pending_names_count )
@@ -408,7 +407,7 @@ start_tagged_type:
               if ( listing_open )
                 listing_note_label(&identifier_text, 0);
               tag_record = (SdsSymbol *)tag_symbol;
-              if ( *(char *)(tag_symbol + 20) == tag_kind )
+              if ( tag_record->record_class == tag_kind )
               {
                 if ( compiler_options.dialect && (tag_record->flags & 0x4000) != 0 )
                   report_error_with_text(str_invalid_use_of_type, (int)&identifier_text);
@@ -442,7 +441,8 @@ start_tagged_type:
               tag_record->payload = 0;
               new_tag_created = 1;
               friend_tag_start = tag_symbol;
-              *(unsigned int *)(*ccm_create_internal_symbol((int *)&cursor, tag_mark_name_a, tag_end_kind, 0) + 4) = 0;
+              ccm_create_internal_symbol((int *)&cursor, tag_mark_name_a, tag_end_kind, 0);
+              cursor->payload = 0;
             }
             make_tagged_type((int)type_header, tag_symbol);
             continue;
@@ -454,7 +454,7 @@ start_tagged_type:
           if ( tag_symbol )
           {
             tag_record = (SdsSymbol *)tag_symbol;
-            if ( *(char *)(tag_symbol + 8) >= 0 )
+            if ( (tag_record->flags & 0x80u) == 0 )
             {
               if ( compiler_options.dialect && (tag_record->flags & 0x4000) != 0 )
                 report_error_with_text(str_invalid_use_of_type_3, (int)&identifier_text);
@@ -498,20 +498,21 @@ start_tagged_type:
         {
           if ( compiler_options.member_pointer_model == MEMBER_POINTER_MULTIPLE_INHERITANCE )
           {
-            tag_record->flags |= 0x2000000u;
+            tag_record->flags |= SDS_CLASS_MULTIPLE_INHERITANCE;
           }
           else if ( compiler_options.member_pointer_model == MEMBER_POINTER_VIRTUAL_INHERITANCE )
           {
-            tag_record->flags |= 0x4000000u;
+            tag_record->flags |= SDS_CLASS_VIRTUAL_INHERITANCE;
           }
         }
         make_tagged_type((int)type_header, tag_symbol);
         if ( outer_tag )
         {
           tag_record = outer_tag;
-          copy_words8(&outer_tag->type_header.kind_qualifiers, type_header);
+          outer_tag->type_header = *type_header;
           tag_record->flags |= 8u;
-          *(unsigned int *)(tag_symbol + 8) |= tag_record->flags & 0x6000000;
+          ((SdsSymbol *)tag_symbol)->flags |= tag_record->flags &
+              (SDS_CLASS_MULTIPLE_INHERITANCE | SDS_CLASS_VIRTUAL_INHERITANCE);
           next_member_record(&cursor, &outer_tag);
           if ( cursor )
             cursor->flags |= 8u;
@@ -538,13 +539,14 @@ start_tagged_type:
         }
         advance_scope_stack();
         defines_type = 1;
-        *(unsigned int *)(*ccm_create_internal_symbol((int *)&cursor, tag_mark_name_b, tag_end_kind, 0) + 4) = 0;
+        ccm_create_internal_symbol((int *)&cursor, tag_mark_name_b, tag_end_kind, 0);
+        cursor->payload = 0;
         if ( compiler_options.dialect && cxx_current_class )
           make_tagged_type((int)&cursor->type_header, (int)cxx_current_class);
         if ( aggregate_keyword != TOKEN_KEYWORD_ENUM )
         {
           tag_record = (SdsSymbol *)tag_symbol;
-          *(unsigned int *)(tag_symbol + 4) = allocation_size;
+          tag_record->payload = allocation_size;
           struct_alignment = type_alignment(type_header);
           if ( struct_alignment )
           {
@@ -555,7 +557,7 @@ start_tagged_type:
             ++allocation_size;
         }
         tag_record = (SdsSymbol *)tag_symbol;
-        *(unsigned int *)(tag_symbol + 4) = allocation_size;
+        tag_record->payload = allocation_size;
         allocation_size = saved_allocation_size;
         registers_taken = saved_registers_taken;
         expect_token(TOKEN_RIGHT_BRACE);

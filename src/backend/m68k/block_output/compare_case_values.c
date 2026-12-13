@@ -1,9 +1,11 @@
 #include "compiler_abi.h"
+#include "switch_strategy.h"
 
-int compare_case_values(unsigned int *case_first, unsigned int *case_second)
+int compare_case_values(const void *first, const void *second)
 {
-  if ( *case_second >= *case_first )
-    return *case_second != *case_first;
-  else
-    return -1;
+  const SdsSwitchCase *a = first;
+  const SdsSwitchCase *b = second;
+  unsigned int first_value = a->value;
+  unsigned int second_value = b->value;
+  return (first_value < second_value) - (first_value > second_value);
 }

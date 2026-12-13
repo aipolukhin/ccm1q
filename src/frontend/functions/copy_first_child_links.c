@@ -1,11 +1,10 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 
-void copy_first_child_links(unsigned int *node)
+void copy_first_child_links(SdsBlockScope *scope)
 {
-  while ( node )
-  {
-    node[3] = node[1];
-    copy_first_child_links((unsigned int *)node[1]);
-    node = (unsigned int *)node[2];
+  for (; scope; scope = scope->next_sibling) {
+    scope->next_child = scope->first_child;
+    copy_first_child_links(scope->first_child);
   }
 }

@@ -8,7 +8,6 @@ int *ccm_create_internal_symbol(int *, char *Source, char, int);
 int stack_top_mode(void);
 extern char str_this[];
 int make_tagged_type(int, int);
-int copy_words8(unsigned int *, unsigned int *);
 extern char str_dtor[];
 extern char str_ctor[];
 extern int cxx_lookup_pending;
@@ -23,7 +22,7 @@ int parse_parameter_type(unsigned int *, int, int);
 int peek_token(void);
 int adjust_parameter_type(SdsTypeHeader *type_header);
 extern char str_invalid_class_for_parameter[];
-int class_register_free(SdsTypeHeader *type_header);
+int class_register_free(unsigned char *type_header);
 int ccm_find_internal_symbol(char);
 int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
@@ -46,18 +45,18 @@ unsigned int parameter_bytes(SdsFunctionDescriptor *);
 SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol *member_class)
 {
   int argument_count;
-  int parameter_symbol;
+  SdsSymbol *parameter_symbol;
   SdsTypeHeader specifier_type;
   int separator;
-  char storage_class[4];
+  unsigned char storage_class[4];
   unsigned char inline_flag[4];
   int parameter_position;
   char saved_in_parameter_list;
   int variadic;
-  int scratch_symbol;
+  SdsSymbol *scratch_symbol;
   SdsTypeHeader parameter_type;
   SdsFunctionDescriptor *descriptor;
-  int end_symbol;
+  SdsSymbol *end_symbol;
 
   saved_in_parameter_list = in_parameter_list;
   in_parameter_list = 1;
@@ -70,19 +69,19 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
     descriptor->flags_and_parameter_count = 0;
   if ( member_class )
   {
-    ccm_create_internal_symbol(&scratch_symbol, str_this, SDS_SYMBOL_FRAME_OBJECT, 0);
-    *(unsigned int *)(scratch_symbol + 8) |= 0x200u;
+    ccm_create_internal_symbol((int *)&scratch_symbol, str_this, SDS_SYMBOL_FRAME_OBJECT, 0);
+    scratch_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
     make_tagged_type((int)&parameter_type, (int)member_class);
     parameter_type.derivation_count = 1;
     parameter_type.derivation_index = -5;
-    copy_words8((unsigned int *)(scratch_symbol + 24), &parameter_type);
+    scratch_symbol->type_header = parameter_type;
     if ( !lib_strcmp(&identifier_text, member_class->name) && (cxx_lookup_pending || cxx_has_virtual_base(member_class)) )
     {
-      ccm_create_internal_symbol(&scratch_symbol, &str_dtor[(str_ctor - str_dtor) & ((cxx_lookup_pending != 0) - 1)], SDS_SYMBOL_FRAME_OBJECT, 0);
-      *(unsigned int *)(scratch_symbol + 8) |= 0x200u;
+      ccm_create_internal_symbol((int *)&scratch_symbol, &str_dtor[(str_ctor - str_dtor) & ((cxx_lookup_pending != 0) - 1)], SDS_SYMBOL_FRAME_OBJECT, 0);
+      scratch_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
       parameter_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
       parameter_type.derivation_count = 0;
-      copy_words8((unsigned int *)(scratch_symbol + 24), &parameter_type);
+      scratch_symbol->type_header = parameter_type;
     }
   }
   if ( parse_type_specifiers(&specifier_type, storage_class, inline_flag, 0) && compiler_options.dialect )
@@ -106,20 +105,20 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
         specifier_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
         specifier_type.derivation_count = 0;
       }
-      parse_parameter_type(&specifier_type, (int)&parameter_type, 0);
+      parse_parameter_type((unsigned int *)&specifier_type, (int)&parameter_type, 0);
     }
-    if ( !header_is_void(&parameter_type) )
+    if ( !header_is_void(&parameter_type.kind_qualifiers) )
     {
       while ( 1 )
       {
         adjust_parameter_type(&parameter_type);
         if ( storage_class[0] && storage_class[0] != 84 && (!compiler_options.dialect || storage_class[0] != 66) )
           ccm_raw_template_message(str_invalid_class_for_parameter);
-        if ( storage_class[0] == 84 && class_register_free(&parameter_type) == -1 )
+        if ( storage_class[0] == 84 && class_register_free(&parameter_type.kind_qualifiers) == -1 )
           storage_class[0] = 0;
         if ( identifier_text )
         {
-          scratch_symbol = ccm_find_internal_symbol(4);
+          scratch_symbol = (SdsSymbol *)ccm_find_internal_symbol(4);
           if ( scratch_symbol )
             report_error_with_text(str_identifier_redefined, (int)&identifier_text);
           if ( compiler_options.dialect && cxx_explicit_scope )
@@ -127,18 +126,20 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
           if ( listing_open )
             listing_note_label(&identifier_text, 0);
         }
-        ccm_create_internal_symbol(&parameter_symbol, &identifier_text, SDS_SYMBOL_FRAME_OBJECT, 1);
-        *(unsigned int *)(parameter_symbol + 8) |= (storage_class[0] == 84 ? 0x800 : 0) | 0x200;
-        copy_words8((unsigned int *)(parameter_symbol + 24), &parameter_type);
+        ccm_create_internal_symbol((int *)&parameter_symbol, &identifier_text, SDS_SYMBOL_FRAME_OBJECT, 1);
+        parameter_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
+        if (storage_class[0] == 84)
+          parameter_symbol->flags |= SDS_SYMBOL_PREFER_REGISTER;
+        parameter_symbol->type_header = parameter_type;
         if ( compiler_options.dialect && peek_token() == TOKEN_ASSIGN )
         {
-          *(unsigned int *)(parameter_symbol + 8) |= 0x4000u;
-          *(unsigned short *)(parameter_symbol + 18) = default_argument_count++;
+          parameter_symbol->flags |= 0x4000u;
+          parameter_symbol->default_argument_slot = default_argument_count++;
           next_token();
           if ( nominal_record_unflagged() )
             cxx_defer_default_argument();
           else
-            cxx_parse_default_argument((SdsSymbol *)parameter_symbol, parameter_position);
+            cxx_parse_default_argument(parameter_symbol, parameter_position);
         }
         ++parameter_position;
         separator = next_token();
@@ -168,7 +169,7 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
           specifier_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
           specifier_type.derivation_count = 0;
         }
-        parse_parameter_type(&specifier_type, (int)&parameter_type, 0);
+        parse_parameter_type((unsigned int *)&specifier_type, (int)&parameter_type, 0);
       }
     }
   }
@@ -180,13 +181,13 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
     identifier_pending = 0;
     while ( 1 )
     {
-      scratch_symbol = ccm_find_internal_symbol(4);
+      scratch_symbol = (SdsSymbol *)ccm_find_internal_symbol(4);
       if ( scratch_symbol )
         report_error_with_text(str_identifier_redefined, (int)&identifier_text);
       if ( listing_open )
         listing_note_label(&identifier_text, 0);
-      ccm_create_internal_symbol(&scratch_symbol, &identifier_text, SDS_SYMBOL_FRAME_OBJECT, 1);
-      *(unsigned int *)(scratch_symbol + 8) |= 0x200u;
+      ccm_create_internal_symbol((int *)&scratch_symbol, &identifier_text, SDS_SYMBOL_FRAME_OBJECT, 1);
+      scratch_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
       if ( next_token() != TOKEN_COMMA )
         break;
       separator = 0;
@@ -201,10 +202,10 @@ check_parameter_separator:
     if ( !separator )
       ccm_raw_template_message(str_missing_parameter_after_comma);
   }
-  ccm_create_internal_symbol(&end_symbol, 0, SDS_SYMBOL_FORMAL_END, 0);
+  ccm_create_internal_symbol((int *)&end_symbol, 0, SDS_SYMBOL_FORMAL_END, 0);
   if ( variadic )
   {
-    *(unsigned int *)(end_symbol + 4) |= 1u;
+    end_symbol->payload |= SDS_FORMAL_VARIADIC;
     ccm_set_descriptor_count(descriptor, 0, diagnostic_context, 1);
   }
   if ( (descriptor->flags_and_parameter_count & 3) == 3 )

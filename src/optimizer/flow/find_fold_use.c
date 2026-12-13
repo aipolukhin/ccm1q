@@ -8,7 +8,10 @@ int bv_test(unsigned int *, unsigned int);
 int item_tree(int);
 extern int stack_pointer_register;
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-int block_tests_symbol(int block, int tested_owner, int definition, int caller_comparison_word);
+int block_tests_symbol(const SdsSourceFlowBlock *block,
+                       const SdsSourceScopeOwner *tested_owner,
+                       const SdsSourceStatement *definition,
+                       unsigned int caller_comparison_word);
 int bv_test_with_word_index(unsigned int *vector, unsigned int bit, int *chunk_word_index);
 int actions_between_have_kind2(int, int);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
@@ -92,8 +95,8 @@ enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
           }
           else
           {
-            if ( fold_kind != SDS_ACTION_BLOCK_TAIL || !block_tests_symbol((int)fold_item->owner_block, (int)owner_identity,
-                                                       (int)definition_item, caller_comparison_word) )
+            if ( fold_kind != SDS_ACTION_BLOCK_TAIL || !block_tests_symbol(fold_item->owner_block, owner_identity,
+                                                         definition_item, caller_comparison_word) )
               return SDS_FOLD_USE_REJECTED;
             for ( skip_item = definition_item->next; skip_item != fold_item; skip_item = skip_item->next )
             {

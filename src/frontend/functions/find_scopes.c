@@ -1,101 +1,100 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
+#include "ir_action_codes.h"
 
-void copy_first_child_links(unsigned int *);
-extern unsigned int *function_block_scope;
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
 int bv_count_bits(unsigned int *);
-int outer_of_function_scope(int);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int ccm_template_error(char *Source);
 extern char str_find_scopes_6[];
 extern char str_find_scopes_unknown_action[];
-unsigned int *find_scopes(unsigned int *first_block)
+SdsBasicBlock *find_scopes(SdsBasicBlock *first_block)
 {
-  unsigned int *result;
+  SdsBasicBlock *result;
   SdsBitmapChunk *parent_bitmap;
-  int next_sibling;
+  SdsBlockScope *next_sibling;
   SdsBitmapChunk *function_bitmap;
-  int action_item;
-  int *action;
+  SdsSourceStatement *statement;
+  SdsAction *action;
   SdsBitmapChunk *bitmap;
-  unsigned int *block;
-  unsigned int *scope;
+  SdsBasicBlock *block;
+  SdsBlockScope *scope;
 
   copy_first_child_links(function_block_scope);
   scope = function_block_scope;
   bitmap = bv_new(statement_count, statement_count == 1);
-  scope[4] = bitmap;
-  scope[5] = bv_count_bits(bitmap);
+  scope->statements = bitmap;
+  scope->statement_count = bv_count_bits((unsigned int *)bitmap);
   result = first_block;
-  for ( block = first_block; block; block = (unsigned int *)*block )
+  for ( block = first_block; block; block = block->next )
   {
-    for ( action = (int *)block[4]; action; action = (int *)*action )
+    for ( action = block->first_action; action; action = action->next )
     {
-      action_item = action[3];
-      if ( action_item )
+      statement = action->source_statement;
+      if ( statement )
       {
-        *(unsigned int *)(action_item + 20) = outer_of_function_scope((int)scope);
-        bv_set(bitmap, *(unsigned int *)(action_item + 24), 1);
+        statement->statement_context_storage = (unsigned int)outer_of_function_scope(scope);
+        bv_set(bitmap, statement->statement_index, 1);
         if ( scope )
-          ++scope[5];
+          ++scope->statement_count;
       }
-      switch ( *((unsigned char *)action + 21) )
+      switch ( action->kind )
       {
-        case 1:
-        case 4:
-        case 5:
-        case 6:
-        case 7:
-        case 8:
-        case 9:
-        case 0xA:
-        case 0xB:
-        case 0xC:
-        case 0xD:
-        case 0xE:
-        case 0xF:
-        case 0x10:
-        case 0x11:
-        case 0x12:
-        case 0x13:
-        case 0x14:
-        case 0x15:
-        case 0x17:
-        case 0x1A:
-        case 0x1B:
-        case 0x1C:
-        case 0x1D:
-        case 0x1E:
+        case SDS_ACTION_EXPRESSION:
+        case SDS_ACTION_INLINE_ASSEMBLY:
+        case SDS_ACTION_SOURCE_LABEL:
+        case SDS_ACTION_LISTING_OPEN:
+        case SDS_ACTION_LISTING_SUSPEND:
+        case SDS_ACTION_LISTING_RESUME:
+        case SDS_ACTION_LISTING_LINES:
+        case SDS_ACTION_VARIABLE_HOME:
+        case SDS_ACTION_DATA_STRING:
+        case SDS_ACTION_DATA_INTEGER:
+        case SDS_ACTION_DATA_FLOAT:
+        case SDS_ACTION_DATA_PADDING:
+        case SDS_ACTION_DATA_ADDRESS:
+        case SDS_ACTION_DATA_LABEL:
+        case SDS_ACTION_DATA_SPACE:
+        case SDS_ACTION_DECLARE_LOCAL:
+        case SDS_ACTION_DECLARE_PARAMETER:
+        case SDS_ACTION_NO_OP:
+        case SDS_ACTION_CONVERT_PARAMETER:
+        case SDS_ACTION_BLOCK_TAIL:
+        case SDS_ACTION_SAVE_CODEGEN_CONTEXT:
+        case SDS_ACTION_RESTORE_CODEGEN_CONTEXT:
+        case SDS_ACTION_COLLAPSED_INCREMENT:
+        case SDS_ACTION_ELIDED_EXPRESSION:
+        case SDS_ACTION_FUNCTION_ENTRY:
           continue;
-        case 0x18:
+        case SDS_ACTION_SCOPE_BEGIN:
           if ( scope )
           {
             function_bitmap = function_block_scope == scope ? bitmap : 0;
-            scope = (unsigned int *)scope[3];
+            scope = scope->next_child;
             if ( scope )
             {
               bitmap = bv_new(statement_count, statement_count == 1);
               if ( function_bitmap )
                 bv_or(bitmap, function_bitmap);
-              scope[4] = bitmap;
-              scope[5] = bv_count_bits(bitmap);
+              scope->statements = bitmap;
+              scope->statement_count = bv_count_bits((unsigned int *)bitmap);
             }
           }
           break;
-        case 0x19:
-          if ( scope && *scope )
+        case SDS_ACTION_SCOPE_END:
+          if ( scope && scope->parent )
           {
-            next_sibling = scope[2];
-            scope = (unsigned int *)*scope;
-            scope[3] = next_sibling;
+            next_sibling = scope->next_sibling;
+            scope = scope->parent;
+            scope->next_child = next_sibling;
             if ( !scope )
               ccm_template_error(str_find_scopes_6);
-            parent_bitmap = (SdsBitmapChunk *)scope[4];
+            parent_bitmap = scope->statements;
             bv_or(parent_bitmap, bitmap);
             bitmap = parent_bitmap;
-            scope[5] = bv_count_bits(parent_bitmap);
+            scope->statement_count = bv_count_bits((unsigned int *)parent_bitmap);
           }
           break;
         default:
@@ -103,7 +102,7 @@ unsigned int *find_scopes(unsigned int *first_block)
           break;
       }
     }
-    result = (unsigned int *)*block;
+    result = block->next;
   }
   return result;
 }

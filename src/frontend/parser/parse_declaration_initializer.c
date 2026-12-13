@@ -11,7 +11,6 @@ extern int initializer_not_file_scope;
 extern int initializer_has_code;
 extern int initializer_pending_count;
 extern int initializer_aggregate;
-int copy_words8(unsigned int *, unsigned int *);
 int type_base_code(SdsTypeHeader *type_header);
 int next_token(void);
 extern int cxx_constructor_initializer;
@@ -73,21 +72,21 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
   SdsExpression *value_address;
   SdsExpression *value_pointer;
   SdsExpression *initializing_assignment;
-  char *constant_label_text;
+  unsigned char *constant_label_text;
   SdsTypeHeader struct_type;
   SdsTypeHeader constant_type;
   int in_braces;
   SdsTypeHeader *initializer_value;
   int constant_symbol_slot;
   int initialized_target;
-  unsigned int *constant_symbol;
+  SdsSymbol *constant_symbol;
   unsigned int constant_label_id;
   int parenthesized;
   int base_code;
   int first_token;
   int member_slot;
   SdsTypeHeader type_header;
-  int symbol_view;
+  SdsSymbol *symbol_view;
 
   initializer_symbol = declared_symbol;
   initializer_offset = 0;
@@ -95,10 +94,10 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
   initializer_has_code = 0;
   initializer_pending_count = 0;
   initializer_aggregate = 0;
-  symbol_view = declared_symbol;
-  copy_words8(&type_header, (unsigned int *)(declared_symbol + 24));
+  symbol_view = (SdsSymbol *)declared_symbol;
+  type_header = symbol_view->type_header;
   base_code = type_base_code(&type_header);
-  if ( *(unsigned char *)(declared_symbol + 20) == 8 )
+  if ( symbol_view->record_class == SDS_SYMBOL_DEFINITION )
   {
     if ( cxx_constructor_initializer )
       first_token = TOKEN_LEFT_PAREN;
@@ -118,7 +117,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
       }
     }
     if ( layout_initializer_type(&type_header) )
-      copy_words8((unsigned int *)(declared_symbol + 24), &type_header);
+      symbol_view->type_header = type_header;
     if ( first_token == TOKEN_LEFT_PAREN )
       expect_token(TOKEN_RIGHT_PAREN);
     finish_initializer();
@@ -145,19 +144,19 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
     {
       if ( parenthesized )
         ccm_raw_template_message(str_cannot_use_initializer_with_a);
-      constant_symbol = (unsigned int *)*ccm_create_internal_symbol(&constant_symbol_slot, anonymous_name_a, 8, 0);
-      constant_symbol[2] |= 8u;
+      constant_symbol = (SdsSymbol *)*ccm_create_internal_symbol(&constant_symbol_slot, anonymous_name_a, SDS_SYMBOL_DEFINITION, 0);
+      constant_symbol->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
       constant_label_id = ccm_new_internal_name_id();
-      constant_symbol[3] = constant_label_id;
-      copy_words8(constant_symbol + 6, &type_header);
+      constant_symbol->generated_label = constant_label_id;
+      constant_symbol->type_header = type_header;
       initializer_space_kind = 4;
       constant_label_text = gensym(constant_label_id);
       constant_alignment = type_alignment(&type_header);
-      add_data_label(initializer_space_kind, constant_alignment, constant_label_text);
+      add_data_label(initializer_space_kind, constant_alignment, (char *)constant_label_text);
       initializer_symbol = constant_symbol_slot;
       if ( layout_initializer_type(&type_header) )
-        copy_words8((unsigned int *)(declared_symbol + 24), &type_header);
-      copy_words8(&constant_type, &type_header);
+        symbol_view->type_header = type_header;
+      constant_type = type_header;
       if ( initializer_space_kind == 4 )
         add_type_qualifier(&constant_type, 64, 1);
       initializer_value = (SdsTypeHeader *)make_symbol_value((SdsDerivationEntry *)constant_symbol_slot, &constant_type, 0);
@@ -165,20 +164,20 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
         cxx_begin_full_expression();
       if ( base_code == 768 )
       {
-        symbol_view = *new_scoped_symbol(&declared_symbol, anonymous_name_b, SDS_SYMBOL_STRUCT_TAG);
+        symbol_view = (SdsSymbol *)*new_scoped_symbol(&declared_symbol, anonymous_name_b, SDS_SYMBOL_STRUCT_TAG);
         struct_bytes = backend_type_size_bytes(&type_header);
-        *(unsigned int *)(symbol_view + 4) = struct_bytes;
-        *(unsigned int *)(symbol_view + 8) |= 0x88u;
+        symbol_view->payload = struct_bytes;
+        symbol_view->flags |= 0x88u;
         make_tagged_type((int)&struct_type, declared_symbol);
         push_new_scope();
         member_slot = add_member_symbol((SdsSymbol *)declared_symbol, &type_header, 0);
-        symbol_view = member_slot;
-        *(unsigned int *)(member_slot + 4) = 0;
-        *(unsigned int *)(symbol_view + 8) |= 8u;
+        symbol_view = (SdsSymbol *)member_slot;
+        symbol_view->payload = 0;
+        symbol_view->flags |= 8u;
         advance_scope_stack();
-        symbol_view = *ccm_create_internal_symbol(&member_slot, anonymous_name_c, SDS_SYMBOL_STRUCT_END, 0);
-        *(unsigned int *)(symbol_view + 4) = 0;
-        *(unsigned int *)(symbol_view + 8) |= 8u;
+        symbol_view = (SdsSymbol *)*ccm_create_internal_symbol(&member_slot, anonymous_name_c, SDS_SYMBOL_STRUCT_END, 0);
+        symbol_view->payload = 0;
+        symbol_view->flags |= 8u;
         make_pointer_type(&struct_type, &type_header);
         target_address = make_address_of_function(initialized_target);
         target_pointer = backend_convert_expression_type(target_address, &type_header);
@@ -221,7 +220,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
       cxx_destroy_temporaries((SdsExpression **)&initialized_target, 0);
     add_or_note_expression(initialized_target);
     const_assignment_allowed = 0;
-    *(unsigned int *)(declared_symbol + 8) |= 2u;
+    ((SdsSymbol *)declared_symbol)->flags |= SDS_SYMBOL_REFERENCED;
     if ( compiler_options.dialect
       && ccm_qualifier_test(&type_header, 0x40u, 1u)
       && ccm_header_is_integer(&type_header)

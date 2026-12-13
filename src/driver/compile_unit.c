@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "frontend_scope.h"
 
 #include "driver_streams.h"
 #include "driver_unit.h"
@@ -11,7 +12,6 @@ struct SdsSymbol;
 
 extern int current_function_symbol;
 extern struct SdsSymbol *cxx_current_class;
-extern int function_block_scope;
 void cxx_begin_unit(void);
 extern char frame_pointer_mode;
 int declaration_statement(int scope_kind, int initializer_flags);

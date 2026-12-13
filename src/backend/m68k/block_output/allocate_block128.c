@@ -1,10 +1,11 @@
-/* Allocate 128 bytes from the block part pool and return the output slot. */
 #include "compiler_abi.h"
 #include "memory_options.h"
+#include "switch_strategy.h"
 
 extern SdsVirtualPool *block_part_pool;
-unsigned int *allocate_block128(unsigned int *allocation_out)
+
+SdsSwitchCaseChunk **allocate_block128(SdsSwitchCaseChunk **allocation_out)
 {
-  *allocation_out = bufd_ptrs(block_part_pool, 128);
+  *allocation_out = (SdsSwitchCaseChunk *)bufd_ptrs(block_part_pool, SDS_SWITCH_CASE_CHUNK_BYTES);
   return allocation_out;
 }

@@ -1,5 +1,6 @@
 /* Retargets symbol leaves in queued initializer or destructor expressions before emission. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "symbol_kinds.h"
 #include "compiler_operators.h"
 
@@ -7,7 +8,6 @@ extern SdsSymbol *current_function_symbol;
 int lib_strcmp(const char *Str1, const char *Str2);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern int current_block_scope;
 void cxx_rebind_initializer_symbols(SdsExpression *expression)
 {
   int symbol_address;
@@ -34,7 +34,7 @@ void cxx_rebind_initializer_symbols(SdsExpression *expression)
             *(unsigned int *)(replacement_symbol + 8) = 330;
             replacement_words[2] |= *(unsigned int *)(symbol_address + 8) & 0x400400;
             copy_words8(replacement_words + 6, (const unsigned int *)(symbol_address + 24));
-            replacement_words[11] = current_block_scope;
+            replacement_words[11] = (unsigned int)current_block_scope;
           }
           expression->value_or_left = replacement_symbol;
         }

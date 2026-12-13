@@ -114,7 +114,6 @@ extern char str_undeclared_symbol[];
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 extern SdsScopeEntry *scope_stack_top;
 int ccm_install_internal_symbol(int, int);
-extern int current_block_scope;
 int peek_token(void);
 extern int char_kind_code;
 int ccm_new_internal_name_id(void);
@@ -765,7 +764,7 @@ record_identifier_reference:
             symbol_record = found_symbol;
             found_symbol->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
             symbol_record->type_header.derivation_count = 0;
-            symbol_record->declaration_block_scope = current_block_scope;
+            symbol_record->declaration_block_scope = (unsigned int)current_block_scope;
           }
         }
       }

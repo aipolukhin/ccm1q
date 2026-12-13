@@ -11,7 +11,6 @@ int select_section(int);
 int put_stmt_label_line(unsigned int);
 extern unsigned int register_masks[24];
 extern int registers_taken;
-int build_case_table(int, int);
 int trailing_zeros(unsigned int);
 int poll_break(void);
 extern int poll_break_counter;
@@ -100,7 +99,7 @@ void emit_switch(int case_set, int switch_block)
   selector = block->branch_expression;
   invalidated_mask = register_masks[selector->value_or_left];
   registers_taken |= invalidated_mask;
-  build_case_table(switch_block, case_set);
+  build_case_table(block, cases);
   cases->case_alignment = trailing_zeros(cases->combined_case_bits);
   cases->sorted_case_alignment = trailing_zeros(cases->sorted_case_bits);
   cases->sorted_delta_alignment = trailing_zeros(cases->sorted_delta_bits);

@@ -1,111 +1,91 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
+#include "switch_strategy.h"
 
-const void **copy_block_list(unsigned int *, int, int);
-int *allocate_block128(int *);
 int poll_break(void);
 extern int poll_break_counter;
-void lib_qsort(void *Base, size_t NumOfElements, size_t SizeOfElements, _CoreCrtNonSecureSearchSortCompareFunction CompareFunction);
-int compare_case_values(unsigned int *, unsigned int *);
+void lib_qsort(void *base, size_t count, size_t entry_size,
+               _CoreCrtNonSecureSearchSortCompareFunction compare);
 int vfree(char *, unsigned int);
 extern SdsVirtualPool *block_part_pool;
-int build_case_table(int switch_record, int case_set)
-{
-  int width;
-  unsigned int *output_block;
-  unsigned int work_list[10];
-  unsigned int *output_current;
-  int width_mask;
-  unsigned int least;
-  unsigned int work_block;
-  unsigned int *chosen;
-  int signed_value;
-  unsigned int *case_view;
-  unsigned int sign_bit;
-  unsigned int *block;
-  unsigned int *trimmed;
 
-  copy_block_list(work_list, case_set, 0);
-  case_view = (unsigned int *)case_set;
-  work_list[2] = *(unsigned int *)(case_set + 16);
-  work_list[3] = *(unsigned int *)(case_set + 12);
-  work_list[5] = *(unsigned int *)(case_set + 28);
-  work_list[6] = *(unsigned int *)(case_set + 24);
-  work_list[4] = 0;
-  work_list[7] = 0;
-  work_list[8] = 0;
-  width = *(char *)(case_set + 87);
-  if ( width == 8 )
-  {
-    width_mask = 255;
-    sign_bit = 128;
+int build_case_table(const SdsSourceFlowBlock *switch_block, SdsSourceBranchTable *cases)
+{
+  copy_block_list(cases->targets, &cases->sorted_targets, &cases->sorted_tail, 0);
+  cases->sorted_minimum = cases->maximum;
+  cases->sorted_maximum = cases->minimum;
+  cases->sorted_case_count = 0;
+  cases->sorted_signed_minimum = cases->signed_maximum;
+  cases->sorted_signed_maximum = cases->signed_minimum;
+  cases->sorted_case_bits = 0;
+  cases->sorted_delta_bits = 0;
+
+  unsigned int width_mask = ~0u;
+  unsigned int sign_bit = 1u << 31;
+  if (cases->case_width == 8) {
+    width_mask = 0xffu;
+    sign_bit = 1u << 7;
+  } else if (cases->case_width == 16) {
+    width_mask = 0xffffu;
+    sign_bit = 1u << 15;
   }
-  else if ( width == 16 )
-  {
-    width_mask = 0xFFFF;
-    sign_bit = 0x8000;
-  }
-  else
-  {
-    width_mask = -1;
-    sign_bit = 0x80000000;
-  }
-  ccm_copy_bytes_forward((void *)(case_set + 44), work_list, 0x28u);
-  allocate_block128((int *)&work_block);
-  copy_block_list(work_list, case_set, 1);
-  for ( block = (unsigned int *)work_list[0]; block; block = (unsigned int *)*block )
-  {
-    if ( (unsigned int)++poll_break_counter >= 0xA )
+
+  /* Keep the sorted output when releasing the scratch copies. */
+  SdsSwitchCaseChunk *scratch_mark;
+  SdsSwitchCaseChunk *scratch_head;
+  SdsSwitchCaseChunk *scratch_tail;
+  allocate_block128(&scratch_mark);
+  copy_block_list(cases->targets, &scratch_head, &scratch_tail, 1);
+  for (SdsSwitchCaseChunk *chunk = scratch_head; chunk; chunk = chunk->next) {
+    if ((unsigned int)++poll_break_counter >= 10)
       poll_break();
-    trimmed = block;
-    lib_qsort(block + 2, block[1], 8u, (_CoreCrtNonSecureSearchSortCompareFunction)compare_case_values);
+    lib_qsort(chunk->entries, chunk->count, sizeof(chunk->entries[0]), compare_case_values);
   }
-  output_current = *(unsigned int **)(case_set + 44);
-  chosen = (unsigned int *)work_list[0];
-  while ( chosen )
-  {
-    chosen = 0;
-    least = *(unsigned int *)(case_set + 16);
-    for ( block = (unsigned int *)work_list[0]; block; block = (unsigned int *)*block )
-    {
-      for ( trimmed = block; trimmed[1] && trimmed[2 * trimmed[1] + 1] == *(unsigned int *)(switch_record + 40); --trimmed[1] )
-        ;
-      if ( trimmed[1] && trimmed[2 * trimmed[1]] <= least )
-      {
-        least = trimmed[2 * trimmed[1]];
-        chosen = block;
+
+  /* Each scratch chunk is sorted from largest to smallest. Merge from
+     their tails, skipping cases that lead to the default branch. */
+  SdsSwitchCaseChunk *output = cases->sorted_targets;
+  for (;;) {
+    SdsSwitchCaseChunk *chosen = 0;
+    unsigned int least = cases->maximum;
+    for (SdsSwitchCaseChunk *chunk = scratch_head; chunk; chunk = chunk->next) {
+      while (chunk->count &&
+             chunk->entries[chunk->count - 1].target_block == switch_block->branch_target)
+        --chunk->count;
+      if (chunk->count) {
+        unsigned int value = chunk->entries[chunk->count - 1].value;
+        if (value <= least) {
+          least = value;
+          chosen = chunk;
+        }
       }
     }
-    if ( chosen )
-    {
-      if ( output_current[1] == 15 )
-      {
-        output_current = (unsigned int *)*output_current;
-        output_current[1] = 0;
-      }
-      output_block = output_current;
-      trimmed = chosen;
-      output_current[2 * output_current[1] + 3] = chosen[2 * chosen[1] + 1];
-      output_block[2 * output_block[1]++ + 2] = least;
-      --trimmed[1];
-      case_view = (unsigned int *)case_set;
-      ++*(unsigned int *)(case_set + 60);
-      if ( case_view[13] > least )
-        case_view[13] = least;
-      if ( case_view[14] < least )
-        case_view[14] = least;
-      signed_value = least & width_mask;
-      if ( (sign_bit & least & width_mask) != 0 )
-        signed_value |= ~width_mask;
-      if ( (signed int)case_view[16] > (signed int)signed_value )
-        case_view[16] = signed_value;
-      if ( (signed int)case_view[17] < (signed int)signed_value )
-        case_view[17] = signed_value;
-      case_view[18] |= least;
-      case_view[19] |= least - case_view[13];
+    if (!chosen)
+      break;
+
+    if (output->count == SDS_SWITCH_CASES_PER_CHUNK) {
+      output = output->next;
+      output->count = 0;
     }
+    output->entries[output->count++] = chosen->entries[--chosen->count];
+
+    ++cases->sorted_case_count;
+    if (cases->sorted_minimum > least)
+      cases->sorted_minimum = least;
+    if (cases->sorted_maximum < least)
+      cases->sorted_maximum = least;
+    unsigned int signed_bits = least & width_mask;
+    if (signed_bits & sign_bit)
+      signed_bits |= ~width_mask;
+    int signed_value = (int)signed_bits;
+    if (cases->sorted_signed_minimum > signed_value)
+      cases->sorted_signed_minimum = signed_value;
+    if (cases->sorted_signed_maximum < signed_value)
+      cases->sorted_signed_maximum = signed_value;
+    cases->sorted_case_bits |= least;
+    cases->sorted_delta_bits |= least - cases->sorted_minimum;
   }
-  if ( output_current )
-    *output_current = 0;
-  return vfree((char *)block_part_pool, work_block);
+  if (output)
+    output->next = 0;
+  return vfree((char *)block_part_pool, (unsigned int)scratch_mark);
 }

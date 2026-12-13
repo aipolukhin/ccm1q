@@ -61,8 +61,8 @@ void opt_freq(void *phase_graph)
   SdsSourceScopeOwner *local_owner;
   int parameter_frame_offset;
   SdsSourceScopeOwner *parameter_owner;
-  int frame_parameter_binding;
-  int register_parameter_binding;
+  SdsSourceBinding *frame_parameter_binding;
+  SdsSourceBinding *register_parameter_binding;
   unsigned int parameter_register;
   SdsSourceScopeOwner *register_parameter_owner;
   signed char already_placed;
@@ -122,12 +122,14 @@ void opt_freq(void *phase_graph)
           {
             register_parameter_owner->binding_success_flags |= 8u;
             parameter_register = source_variable->storage_value;
-            for ( register_parameter_binding = (int)register_parameter_owner->first_binding; register_parameter_binding; register_parameter_binding = *(unsigned int *)(register_parameter_binding + 4) )
+            for ( register_parameter_binding = register_parameter_owner->first_binding;
+                  register_parameter_binding;
+                  register_parameter_binding = register_parameter_binding->next_in_owner_list_candidate )
             {
-              if ( !*(unsigned int *)(register_parameter_binding + 32) && (*(unsigned char *)(register_parameter_binding + 48) & 1) == 0 )
+              if ( !register_parameter_binding->redirect_binding && (register_parameter_binding->binding_flags & 1) == 0 )
               {
-                *(unsigned char *)(register_parameter_binding + 49) = register_parameter_owner->source_cost_kind;
-                record_allocation(register_parameter_binding, 97, parameter_register);
+                register_parameter_binding->cost_kind = register_parameter_owner->source_cost_kind;
+                record_allocation((int)register_parameter_binding, SDS_SYMBOL_REGISTER_OBJECT, parameter_register);
               }
             }
           }
@@ -149,14 +151,16 @@ void opt_freq(void *phase_graph)
         ccm_template_error(str_opt_freq_no_obj_ndx);
       if ( source_variable->storage_class != 102 )
         parameter_owner->binding_success_flags |= 0x20u;
-      for ( frame_parameter_binding = (int)parameter_owner->first_binding; frame_parameter_binding; frame_parameter_binding = *(unsigned int *)(frame_parameter_binding + 4) )
+      for ( frame_parameter_binding = parameter_owner->first_binding;
+            frame_parameter_binding;
+            frame_parameter_binding = frame_parameter_binding->next_in_owner_list_candidate )
       {
-        if ( !*(unsigned int *)(frame_parameter_binding + 32) && (*(unsigned char *)(frame_parameter_binding + 48) & 1) == 0 )
+        if ( !frame_parameter_binding->redirect_binding && (frame_parameter_binding->binding_flags & 1) == 0 )
         {
-          avail_asn(*(void **)(frame_parameter_binding + 44), 1);
+          avail_asn(frame_parameter_binding->statement_index_bitmap, 1);
           parameter_frame_offset = parameter_owner->guarded_source_value;
-          *(unsigned char *)(frame_parameter_binding + 49) = parameter_owner->source_cost_kind;
-          record_allocation(frame_parameter_binding, 96, parameter_frame_offset);
+          frame_parameter_binding->cost_kind = parameter_owner->source_cost_kind;
+          record_allocation((int)frame_parameter_binding, SDS_SYMBOL_FRAME_OBJECT, parameter_frame_offset);
           mark_frame_lives((int)source_variable, parameter_frame_offset);
         }
       }

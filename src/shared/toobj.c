@@ -7,7 +7,7 @@
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char global_record_directive[];
 extern FILE *asm_output;
-int put_type_record_reference(int);
+int put_type_record_reference(SdsSymbol *record);
 extern char type_record_directive[];
 char push_object_mode(char);
 extern int scope_stack_base;
@@ -21,7 +21,7 @@ extern char plus_one_text[];
 int put_signed_number(signed int);
 extern int saved_register_bytes;
 int lib_flsbuf(int Ch, FILE *File);
-int symbol_debug_flags(int, int, int);
+int symbol_debug_flags(const SdsSymbol *symbol, int kind, int check_name);
 int put_number(signed int);
 int decay_parameter_type(int);
 SdsObjectRecordHeader *reset_object_record_encoding(SdsObjectRecordHeader *);
@@ -123,7 +123,7 @@ int toobj(int symbol, int second_pass)
     case SDS_SYMBOL_STRUCT_TAG:
     case SDS_SYMBOL_UNION_TAG:
     case SDS_SYMBOL_ENUM_TAG:
-      put_type_record_reference(symbol);
+      put_type_record_reference(record);
       is_type_record = 1;
       lib_fputs(type_record_directive, asm_output);
       if ( symbol_class != SDS_SYMBOL_FORMAL_LIST )
@@ -196,7 +196,7 @@ enter_nested_object_mode:
     lib_flsbuf(',', asm_output);
   else
     *asm_output->_ptr++ = ',';
-  storage_flags_word = symbol_debug_flags(symbol, symbol_class, is_global_record);
+  storage_flags_word = symbol_debug_flags(record, symbol_class, is_global_record);
   put_number(record_class | (storage_flags_word << 16));
   if ( --asm_output->_cnt < 0 )
     lib_flsbuf(',', asm_output);
@@ -404,7 +404,7 @@ reset_unencoded_type_record:
         put_number((signed int)encoded_words[word_index]);
       }
     }
-    else if ( put_type_record_reference((int)encoded_words[((unsigned int)encoded_words[word_index] & 0xFFFFFFF) + 64]) )
+    else if ( put_type_record_reference((SdsSymbol *)encoded_words[((unsigned int)encoded_words[word_index] & 0xFFFFFFF) + 64]) )
     {
       if ( --asm_output->_cnt < 0 )
         lib_flsbuf('|', asm_output);

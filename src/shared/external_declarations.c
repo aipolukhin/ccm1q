@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "symbol_lookup.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
@@ -88,7 +89,6 @@ int backend_type_class(SdsTypeHeader *type_header);
 extern char str_global_register_of_invalid_type[];
 int allocate_rule_register(char, int, char *Source);
 int class_register_free(unsigned char *);
-extern int current_block_scope;
 SdsAction *add_local_decl(unsigned int);
 int ccm_pragma_warning(char *Source);
 extern char unreachable_statement_warning[];
@@ -557,7 +557,7 @@ check_redefined_symbol:
           declared_symbol->type_header = type_header;
           declared_symbol->payload = 0;
           declared_symbol->flags |= SDS_SYMBOL_LOCAL_OBJECT;
-          declared_symbol->declaration_block_scope = current_block_scope;
+          declared_symbol->declaration_block_scope = (unsigned int)current_block_scope;
           if ( storage_class )
           {
             if ( storage_class == TOKEN_KEYWORD_REGISTER )

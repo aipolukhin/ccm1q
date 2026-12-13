@@ -1,36 +1,31 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 
-int lib_flsbuf(int Ch, FILE *File);
+int lib_flsbuf(int character, FILE *stream);
 extern FILE *asm_output;
 int check_output_stream(int);
 int ccm_new_internal_name_id(void);
 int put_stmt_label(unsigned int);
 int put_internal_label(unsigned int);
-int put_type_record_reference(int record_address)
-{
-  int label_record;
 
-  if ( !record_address || (label_record = record_address, (*(unsigned char *)(record_address + 8) & 8) != 0) )
-  {
-    if ( --asm_output->_cnt < 0 )
-      lib_flsbuf(48, asm_output);
+int put_type_record_reference(SdsSymbol *record)
+{
+  if (!record || (record->flags & SDS_SYMBOL_SUPPRESS_OUTPUT)) {
+    if (--asm_output->_cnt < 0)
+      lib_flsbuf('0', asm_output);
     else
-      *asm_output->_ptr++ = 48;
+      *asm_output->_ptr++ = '0';
     check_output_stream((int)asm_output);
     return 0;
   }
-  else
-  {
-    if ( !*(unsigned int *)(record_address + 12) )
-    {
-      label_record = record_address;
-      *(unsigned int *)(record_address + 12) = ccm_new_internal_name_id();
-      *(unsigned int *)(record_address + 8) |= 4u;
-    }
-    if ( (*(unsigned char *)(label_record + 8) & 4) != 0 )
-      put_stmt_label(*(unsigned int *)(label_record + 12));
-    else
-      put_internal_label(*(unsigned int *)(label_record + 12));
-    return 1;
+
+  if (!record->generated_label) {
+    record->generated_label = ccm_new_internal_name_id();
+    record->flags |= SDS_SYMBOL_SOURCE_LABEL;
   }
+  if (record->flags & SDS_SYMBOL_SOURCE_LABEL)
+    put_stmt_label(record->generated_label);
+  else
+    put_internal_label(record->generated_label);
+  return 1;
 }

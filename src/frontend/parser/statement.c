@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "frontend_scope.h"
+#include "switch_strategy.h"
 #include "ir_action_codes.h"
 #include "compiler_operators.h"
 #include "scanner_tokens.h"
@@ -49,7 +50,6 @@ char ccm_pragma_warning(char *Source);
 extern char no_effect_warning;
 int expect_token(int);
 int cxx_declaration_follows(int, int);
-unsigned int *enter_block_scope(int);
 int ccm_template_error(char *Source);
 extern char str_blknest[];
 int compound_statement(int);
@@ -76,7 +76,6 @@ int fits_unsigned(int, int);
 int fits_signed(int, int);
 int copy_words8(unsigned int *, unsigned int *);
 extern char str_case_value_or_default_already_us[];
-int *allocate_block128(int *);
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
 int record_switch_case_value(int);
@@ -467,8 +466,8 @@ parse_declaration_or_expression:
                   bb_beg();
                 if ( !case_chunk || case_chunk->count == SDS_SWITCH_CASES_PER_CHUNK )
                 {
-                  allocate_block128((int *)&case_scan);
-                    case_scan->next = 0;
+                  allocate_block128(&case_scan);
+                  case_scan->next = 0;
                   case_scan->count = 0;
                   case_switch_table = (SdsSourceBranchTable *)switch_table;
                   if ( case_chunk )

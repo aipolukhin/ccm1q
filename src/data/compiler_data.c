@@ -11,6 +11,7 @@
 #include "driver_source.h"
 #include "driver_streams.h"
 #include "flow_lists.h"
+#include "frontend_scope.h"
 #include "instruction_rules.h"
 #include "memory_options.h"
 #include "pragma_directives.h"
@@ -10880,10 +10881,10 @@ CCM1Q_ZERO_SPAN(4);
 static int16_t scope_frame_bytes[64] CCM1Q_DATA_AT(scope_frame_bytes) = {0};
 static uint32_t block_nesting_depth CCM1Q_DATA_AT(block_nesting_depth) = 0;
 static uint32_t diagnostic_function_symbol CCM1Q_DATA_AT(diagnostic_function_symbol) = 0;
-static uint32_t current_block_scope CCM1Q_DATA_AT(current_block_scope) = 0;
+static SdsBlockScope *current_block_scope CCM1Q_DATA_AT(current_block_scope) = 0;
 static uint8_t has_inline_asm CCM1Q_DATA_AT(has_inline_asm) = 0;
 CCM1Q_ZERO_SPAN(3);
-static uint32_t function_block_scope CCM1Q_DATA_AT(function_block_scope) = 0;
+static SdsBlockScope *function_block_scope CCM1Q_DATA_AT(function_block_scope) = 0;
 static uint32_t const_assignment_allowed CCM1Q_DATA_AT(const_assignment_allowed) = 0;
 static uint8_t console_escape_key_storage CCM1Q_DATA_AT(console_escape_key_storage) = 0;
 static uint8_t console_cancel_key_storage CCM1Q_DATA_AT(console_cancel_key_storage) = 0;

@@ -41,7 +41,6 @@ extern SdsNameListBlock *cxx_pending_names_count[17];
 extern SdsNameListBlock *cxx_anonymous_member_paths;
 extern int cxx_anonymous_member_path_count;
 extern int allocation_size;
-extern int current_block_scope;
 extern SdsScopeEntry *scope_stack_top;
 extern char identifier_text;
 void cxx_promote_anonymous_union_members(int, int, SdsTypeHeader *,
@@ -139,7 +138,7 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
             if (backing_class == '`') {
                 __builtin_memset(&alias->payload, 0, sizeof(unsigned int));
                 alias->flags |= 0x100u;
-                __builtin_memcpy(&alias->declaration_block_scope, &current_block_scope, sizeof(current_block_scope));
+                alias->declaration_block_scope = (unsigned int)current_block_scope;
                 if (storage_class == 'B')
                     alias->flags |= 0x1000u;
                 if (!backing_action)

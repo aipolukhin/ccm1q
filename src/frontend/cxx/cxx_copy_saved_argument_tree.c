@@ -1,10 +1,10 @@
 /* Copies a saved default argument and rebinds its symbol leaves to the active parameter records. */
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "symbol_kinds.h"
 #include "compiler_operators.h"
 
 SdsExpression *backend_copy_expression_node(const void *);
-extern int current_block_scope;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 int ccm_template_error(char *Source);
 extern char str_cpysnen[];
@@ -30,7 +30,7 @@ SdsExpression *cxx_copy_saved_argument_tree(unsigned int *saved_expression, SdsS
       saved_symbol_address = saved_expression[7];
       if ( (*(unsigned int *)(saved_symbol_address + 8) & 0x108) == 0x108 )
       {
-        *(unsigned int *)(saved_symbol_address + 44) = current_block_scope;
+        ((SdsSymbol *)saved_symbol_address)->declaration_block_scope = (unsigned int)current_block_scope;
         if ( previous_formals )
         {
           formal_ordinal = 0;

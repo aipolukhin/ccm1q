@@ -2,9 +2,10 @@
 #include "expression_evaluation.h"
 #include "expression_splitting.h"
 #include "compiler_operators.h"
+#include "ir_action_codes.h"
 
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(unsigned int *);
+SdsExpression *copy_expression_tree(SdsExpression *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsAction *add_statement_expression(int);
 extern int current_block;
@@ -23,9 +24,9 @@ int bb_eret(SdsExpression *return_value)
   SdsExpression *value_temporary;
   int false_jump;
   SdsExpression *pending_effects;
-  unsigned int comma_tail;
+  SdsExpression *comma_tail;
   int value_opcode;
-  int return_block;
+  SdsSourceFlowBlock *return_block;
   SdsExpression *split_off_effects;
   SdsExpression *saved_value;
 
@@ -40,32 +41,32 @@ preserve_return_value_during_effects:
       saved_value = make_assignment(EXPR_ASSIGN, temporary_copy, return_value);
       add_statement_expression((int)saved_value);
       add_statement_expression((int)split_off_effects);
-      return_block = current_block;
-      *(unsigned char *)(current_block + 36) = 4;
-      *(unsigned int *)(return_block + 48) = return_third(current_block, 0, (int)value_temporary);
+      return_block = (SdsSourceFlowBlock *)current_block;
+      return_block->branch_kind = SDS_BRANCH_RETURN_VALUE;
+      return_block->branch_expression = (SdsExpression *)return_third(current_block, 0, (int)value_temporary);
     }
     else
     {
-      return_block = current_block;
-      *(unsigned char *)(current_block + 36) = 4;
-      *(unsigned int *)(return_block + 48) = return_third(current_block, 0, (int)return_value);
+      return_block = (SdsSourceFlowBlock *)current_block;
+      return_block->branch_kind = SDS_BRANCH_RETURN_VALUE;
+      return_block->branch_expression = (SdsExpression *)return_third(current_block, 0, (int)return_value);
     }
-    *(unsigned int *)(return_block + 4) |= 8u;
-    return return_block;
+    return_block->flags |= 8u;
+    return (int)return_block;
   }
   value_opcode = (char)return_value->opcode;
   if ( value_opcode == EXPR_COMMA_KEEP_OPERANDS || value_opcode == EXPR_COMMA )
   {
     pending_effects = (SdsExpression *)return_value->pending_effects;
     append_expression(current_block, return_value->value_or_left);
-    comma_tail = return_value->high_word_or_right;
+    comma_tail = (SdsExpression *)return_value->high_word_or_right;
     if ( pending_effects )
     {
-      if ( *(unsigned int *)(comma_tail + 16) )
-        pending_effects = make_comma_expression(EXPR_COMMA, *(SdsExpression **)(comma_tail + 16), pending_effects);
-      *(unsigned int *)(comma_tail + 16) = pending_effects;
+      if ( comma_tail->pending_effects )
+        pending_effects = make_comma_expression(EXPR_COMMA, (SdsExpression *)comma_tail->pending_effects, pending_effects);
+      comma_tail->pending_effects = (unsigned int)pending_effects;
     }
-    return bb_eret((SdsExpression *)comma_tail);
+    return bb_eret(comma_tail);
   }
   if ( value_opcode != EXPR_CONDITIONAL && value_opcode != EXPR_CONDITIONAL_EFFECTS )
   {

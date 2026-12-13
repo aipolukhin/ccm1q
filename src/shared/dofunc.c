@@ -24,7 +24,6 @@ extern int stack_directive_emitted;
 extern int ccm_adjusted_negative_constant;
 extern char temporaries_closed;
 extern SdsTypeHeader return_type;
-extern unsigned int *function_block_scope;
 extern int return_location;
 void reuse_entries_clear(int);
 int genblk(SdsBasicBlock *first_block);
@@ -76,14 +75,11 @@ extern SdsTypeHeader *codegen_expression_root;
 void ccm_spill_all_temporaries(void);
 int bb_beg(void);
 int add_entry_action(unsigned int *);
-int begin_function_scope(void);
 short push_scope_same(short);
-unsigned int *enter_block_scope(int);
 int parse_parameter_declarations(void);
 extern int frame_link_bytes;
 extern int formal_area_bias;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int current_block_scope;
 int copy_words8(unsigned int *, unsigned int *);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 SdsAction *add_nop(void);
@@ -169,7 +165,6 @@ int assign_indexed_action_indexes(void *first_block);
 int dump_definition_records(void);
 unsigned int dump_variant_frequencies(SdsBasicBlock *);
 unsigned int dump_invariant_frequencies(SdsBasicBlock *);
-unsigned int *find_scopes(unsigned int *);
 int refresh_loop_analysis(void *source_context);
 extern char str_scrubbing_expressions[];
 int scrub_expressions(SdsBasicBlock *first_block);
@@ -292,7 +287,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   SdsSymbol *cursor;
   int formal_offset;
   SdsGotoLabel *label;
-  unsigned int *saved_be880;
+  SdsBlockScope *saved_function_scope;
   int scopes_found_early;
 
   linkage_symbol = 0;
@@ -312,7 +307,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   allocation_size = 0;
   frame_pointer_mode = 0;
   ccm_copy_bytes_forward(saved_return_type, &return_type, sizeof(saved_return_type));
-  saved_be880 = function_block_scope;
+  saved_function_scope = function_block_scope;
   saved_return_location = return_location;
   reuse_entries_clear(1);
   genblk(unit_block);
@@ -412,7 +407,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
     if ( current_record->record_class == SDS_SYMBOL_FORMAL_END )
       break;
     current_record = cursor;
-    cursor->declaration_block_scope = current_block_scope;
+    cursor->declaration_block_scope = (unsigned int)current_block_scope;
     if ( !current_record->type_header.kind_qualifiers )
       current_record->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
     copy_words8(&type_header, &current_record->type_header.kind_qualifiers);
@@ -968,7 +963,7 @@ compare_definition_with_declaration:
   current_function_symbol = saved_function_symbol;
   return_location = saved_return_location;
   ccm_copy_bytes_forward(&return_type, saved_return_type, 0x14u);
-  function_block_scope = saved_be880;
+  function_block_scope = saved_function_scope;
   allocation_size = saved_frame_size;
   registers_taken = saved_registers_taken;
   compiler_options.dump_function_passes = saved_function_dump;

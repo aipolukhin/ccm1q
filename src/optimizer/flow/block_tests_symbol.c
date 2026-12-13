@@ -1,35 +1,38 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
+#include "fold_analysis.h"
+#include "ir_action_codes.h"
 
+int item_tree(int statement_address);
 
-unsigned int item_tree(int);
-int block_tests_symbol(int block, int tested_owner, int definition, int caller_comparison_word)
+int block_tests_symbol(const SdsSourceFlowBlock *block,
+                       const SdsSourceScopeOwner *tested_owner,
+                       const SdsSourceStatement *definition,
+                       unsigned int caller_comparison_word)
 {
-  int assignment_source_owner;
-  int branch_expression;
-  int definition_expression;
-  int condition_owner = caller_comparison_word;
+  unsigned int condition_owner = caller_comparison_word;
 
-  if ( *(unsigned char *)(block + 36) == 3 )
-  {
-    branch_expression = *(unsigned int *)(block + 48);
-    if ( *(unsigned char *)(branch_expression + 10) == 18 )
-    {
-      condition_owner = *(unsigned int *)(*(unsigned int *)(branch_expression + 28) + 12);
-      if ( condition_owner == tested_owner )
+  if (block->branch_kind == SDS_BRANCH_CONDITIONAL) {
+    const SdsExpression *condition = block->branch_expression;
+    if (condition->opcode == EXPR_LOGICAL_NOT) {
+      const SdsExpression *operand = (const SdsExpression *)condition->value_or_left;
+      condition_owner = operand->rewrite_owner;
+      if (condition_owner == (unsigned int)tested_owner)
         return 1;
     }
-  }
-  else
-  {
-    if ( *(unsigned char *)(block + 36) != 4 )
+  } else {
+    if (block->branch_kind != SDS_BRANCH_RETURN_VALUE)
       return 0;
-    condition_owner = *(unsigned int *)(*(unsigned int *)(block + 48) + 12);
-    if ( condition_owner == tested_owner )
+    condition_owner = block->branch_expression->rewrite_owner;
+    if (condition_owner == (unsigned int)tested_owner)
       return 1;
   }
-  definition_expression = item_tree(definition);
-  if ( *(unsigned char *)(definition_expression + 10) == 51 && (assignment_source_owner = *(unsigned int *)(*(unsigned int *)(definition_expression + 32) + 12)) != 0 && condition_owner == assignment_source_owner )
-    return 2;
-  else
-    return 0;
+
+  const SdsExpression *assignment = (const SdsExpression *)item_tree((int)definition);
+  if (assignment->opcode == EXPR_ASSIGN) {
+    const SdsExpression *source = (const SdsExpression *)assignment->high_word_or_right;
+    if (source->rewrite_owner && condition_owner == source->rewrite_owner)
+      return 2;
+  }
+  return 0;
 }

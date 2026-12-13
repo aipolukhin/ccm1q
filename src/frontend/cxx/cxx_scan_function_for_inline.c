@@ -13,8 +13,6 @@ extern char str_unused_symbol_in_function[];
 extern int allocation_size;
 extern int registers_taken;
 extern SdsTypeHeader return_type;
-extern int function_block_scope;
-extern int current_block_scope;
 extern SdsSymbol *current_function_symbol;
 char *backend_save_operand_text(char *Source);
 extern char identifier_text;
@@ -50,9 +48,7 @@ int sizeof_units(SdsTypeHeader *type_header);
 extern int return_in_memory;
 extern SdsInstructionRuleView *return_rule;
 SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
-int begin_function_scope(void);
 short push_scope_same(short);
-unsigned int *enter_block_scope(int);
 extern int home_frames_off;
 int parse_parameter_declarations(void);
 extern int frame_link_bytes;
@@ -137,11 +133,11 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
   unsigned char saved_return_state[20];
   int saved_action_context[3];
   int saved_nesting_depth;
-  int saved_function_scope;
+  SdsBlockScope *saved_function_scope;
   SdsSymbol *saved_function_symbol;
   SdsSymbol *symbol;
   int saved_replay_flag;
-  int saved_block_scope;
+  SdsBlockScope *saved_block_scope;
   SdsGotoLabel *saved_label_list;
   SdsSymbol *cursor;
   int parameter_flags;
@@ -230,7 +226,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
     symbol = *next_parameter_record(&cursor, &cursor);
     if ( symbol->record_class == SDS_SYMBOL_FORMAL_END )
       break;
-    symbol->declaration_block_scope = current_block_scope;
+    symbol->declaration_block_scope = (unsigned int)current_block_scope;
     if ( !symbol->type_header.kind_qualifiers )
     {
       symbol = cursor;

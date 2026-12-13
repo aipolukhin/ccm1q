@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "symbol_kinds.h"
 
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
@@ -7,13 +8,10 @@ extern int temporaries_count;
 int ccm_template_error(char *Source);
 extern char str_mkinter[];
 extern char temporaries_closed;
-extern int function_block_scope;
-extern int current_block_scope;
 extern SdsSymbol *internal_symbol_tail;
 extern int return_label;
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *name, char, int);
 SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
-int outer_of_function_scope(int scope);
 extern SdsSymbol *current_function_symbol;
 int mkinter(const SdsTypeHeader *source_header)
 {
@@ -21,7 +19,7 @@ int mkinter(const SdsTypeHeader *source_header)
   char temporary_name[20];
   char move_to_function;
   SdsTypeHeader temporary_type;
-  int frame_word;
+  SdsBlockScope *scope;
   SdsSymbol *tail_before;
   SdsSymbol *temporary;
 
@@ -29,9 +27,9 @@ int mkinter(const SdsTypeHeader *source_header)
   if ( temporaries_closed )
     ccm_template_error(str_mkinter);
   if ( function_block_scope && current_block_scope == function_block_scope )
-    frame_word = outer_of_function_scope(current_block_scope);
+    scope = outer_of_function_scope(current_block_scope);
   else
-    frame_word = current_block_scope;
+    scope = current_block_scope;
   if ( return_label )
   {
     move_to_function = 1;
@@ -47,7 +45,7 @@ int mkinter(const SdsTypeHeader *source_header)
   temporary_type = *source_header;
   clear_qualifiers(&temporary_type, (char)(CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE), 3);
   temporary->type_header = temporary_type;
-  temporary->declaration_block_scope = frame_word;
+  temporary->declaration_block_scope = (unsigned int)scope;
   if ( move_to_function )
   {
     if ( current_function_symbol )
