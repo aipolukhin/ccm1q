@@ -29,7 +29,7 @@ extern SdsClassLookupState cxx_class_depth;
 extern char str_invalid_type_combination[];
 extern int char_kind_code;
 extern int cxx_access_scope_found;
-extern int specifiers_declared_tag;
+extern int friend_tag_declared_here;
 SdsTypeHeader *add_type_qualifier(SdsTypeHeader *type_header, char, int);
 extern char str_storage_class_not_combinable_wit[];
 int cxx_linkage_specification(void);
@@ -49,7 +49,7 @@ extern int member_access_current;
 SdsSymbol *cxx_new_nested_tag(char);
 int *new_scoped_symbol(int *, char *Source, char);
 int nominal_record_unflagged(void);
-extern int last_declared_tag;
+extern int friend_tag_start;
 extern char tag_mark_name_a[4];
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
@@ -239,7 +239,7 @@ apply_plain_char_signedness:
             if ( base_keyword != TOKEN_KEYWORD_STRUCT && !signedness_keyword && !type_header->derivation_count && (type_header->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_CHAR )
               type_header->kind_qualifiers |= char_kind_code;
             cxx_access_scope_found = typedef_found;
-            specifiers_declared_tag = new_tag_created;
+            friend_tag_declared_here = new_tag_created;
             return defines_type;
           case TOKEN_KEYWORD_FLOAT:
             if ( signedness_keyword )
@@ -441,7 +441,7 @@ start_tagged_type:
               }
               tag_record->payload = 0;
               new_tag_created = 1;
-              last_declared_tag = tag_symbol;
+              friend_tag_start = tag_symbol;
               *(unsigned int *)(*ccm_create_internal_symbol((int *)&cursor, tag_mark_name_a, tag_end_kind, 0) + 4) = 0;
             }
             make_tagged_type((int)type_header, tag_symbol);

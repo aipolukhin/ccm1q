@@ -12,7 +12,7 @@ char report_error_with_text(const char *, int);
 char ccm_template_error(const char *);
 int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-int nonzero_object_size_candidate(SdsTypeHeader *);
+int backend_type_size_bytes(SdsTypeHeader *);
 int type_alignment(SdsTypeHeader *);
 int header_is_function(SdsTypeHeader *);
 char *lib_strcpy(char *, const char *);
@@ -31,13 +31,13 @@ SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
 int set_derivation_at(int, int, int, int);
 SdsNameListBlock *split_symbol_list_at_snapshot(SdsNameListBlock **, SdsNameListBlock *, short);
 void prepend_symbol_list_blocks(SdsNameListBlock **, SdsNameListBlock *);
-extern SdsClassLookupState cxx_active_lookup;
+extern SdsClassLookupState cxx_class_depth;
 extern SdsSymbol *cxx_current_class;
 extern SdsSymbol *internal_symbol_tail;
 extern SdsNameListBlock *cxx_pending_names;
 extern SdsNameListBlock *cxx_class_pending_names;
 /* Slots 1..16 are the class scope list heads at cxx_class_scopes. */
-extern SdsNameListBlock *cxx_scope_name_blocks[17];
+extern SdsNameListBlock *cxx_pending_names_count[17];
 extern SdsNameListBlock *cxx_anonymous_member_paths;
 extern int cxx_anonymous_member_path_count;
 extern int allocation_size;
@@ -84,7 +84,7 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
             backing_class = 8;
             if (storage_class != STATIC_STORAGE)
                 ccm_raw_template_message("global anonymous union must be static");
-            object_size_or_member_offset = nonzero_object_size_candidate(union_type);
+            object_size_or_member_offset = backend_type_size_bytes(union_type);
             object_alignment = type_alignment(union_type);
             segment_kind = ccm_qualifier_test(union_type, 0x40, 1) ? 2 : 3;
         } else {
@@ -197,8 +197,8 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
             else
                 record->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_UNSPECIFIED;
             if (saved_scopes) {
-                for (int i = cxx_active_lookup.depth; i < 16; ++i) {
-                    SdsNameListBlock **scope_head = &cxx_scope_name_blocks[i + 1];
+                for (int i = cxx_class_depth.depth; i < 16; ++i) {
+                    SdsNameListBlock **scope_head = &cxx_pending_names_count[i + 1];
                     SdsNameListBlock *added;
                     if (saved_scopes[i])
                         added = split_symbol_list_at_snapshot(scope_head, saved_scopes[i], saved_counts[i]);
@@ -206,7 +206,7 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
                         added = *scope_head;
                         *scope_head = 0;
                     }
-                    prepend_symbol_list_blocks(&cxx_scope_name_blocks[i], added);
+                    prepend_symbol_list_blocks(&cxx_pending_names_count[i], added);
                 }
             }
             break;

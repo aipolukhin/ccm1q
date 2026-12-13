@@ -8,15 +8,15 @@ ccm1q_scope_owner_view *ccm_identity_bucket(ccm1q_u32);
 int ccm_same_expression(ccm1q_expression_view *,ccm1q_expression_view *);
 ccm1q_scope_owner_view **ccm_allocate_owner(ccm1q_scope_owner_view **);
 ccm1q_u32 ccm_assign_owner_ordinal(ccm1q_scope_owner_view *);
-int ccm_release_pool_bytes(void *,void *);
+int vfree(void *,void *);
 ccm1q_u32 ccm_assign_owner_membership(ccm1q_scope_owner_view *);
-int ccm_owner_error(char *);
+int ccm_template_error(char *);
 ccm1q_u32 ccm_header_grouping_key(ccm1q_type_header_view *);
-int ccm_copy_header_words(void *,const void *);
+int copy_words8(void *,const void *);
 void ccm_header_base_step(ccm1q_type_header_view *,ccm1q_type_header_view *);
-int ccm_header_class(ccm1q_type_header_view *);
+int backend_type_class(ccm1q_type_header_view *);
 int ccm_source_lookup(void *,int,int);
-ccm1q_expression_view *ccm_copy_expression(ccm1q_expression_view *);
+ccm1q_expression_view *copy_expression_tree(ccm1q_expression_view *);
 ccm1q_u32 ccm_insert_identity_owner(ccm1q_scope_owner_view *,ccm1q_u32);
 extern SdsVirtualPool *ccm_owner_pool;
 extern char ccm_missing_owner_source[];
@@ -48,7 +48,7 @@ ccm1q_scope_owner_view *ccm_get_expression_owner(
     ccm_allocate_owner(&owner);
     owner->ordinal=ccm_assign_owner_ordinal(owner);
     if(owner->ordinal==0xffffffffu) {
-        ccm_release_pool_bytes(ccm_owner_pool,owner);
+        vfree(ccm_owner_pool,owner);
         return 0;
     }
     if(flags & 4) owner->membership=ccm_assign_owner_membership(owner);
@@ -68,7 +68,7 @@ ccm1q_scope_owner_view *ccm_get_expression_owner(
     if(flags & 4) {
         owner->binding_flags|=2u;
         if(owner->promotion_expression->opcode==EXPR_VARIABLE) {
-            if(!source_record) ccm_owner_error(ccm_missing_owner_source);
+            if(!source_record) ccm_template_error(ccm_missing_owner_source);
             source_view=(ccm1q_symbol_view *)source_record;
             /* Read the high byte of the flags for the owner lookup. */
             if(((ccm1q_u8 *)source_record)[9] & 2u) {
@@ -80,17 +80,17 @@ ccm1q_scope_owner_view *ccm_get_expression_owner(
                 owner->register_set_or_grouping_key=ccm_header_grouping_key(&source_view->type_header);
             } else {
                 /* All eight copied bytes are preserved; no zero-filled header. */
-                ccm_copy_header_words(&stripped_header,&source_view->type_header);
-                while(ccm_header_class(&stripped_header)==31)
+                copy_words8(&stripped_header,&source_view->type_header);
+                while(backend_type_class(&stripped_header)==31)
                     ccm_header_base_step(&stripped_header,&stripped_header);
-                owner->guarded_alias_class=(ccm1q_u32)ccm_header_class(&stripped_header);
+                owner->guarded_alias_class=(ccm1q_u32)backend_type_class(&stripped_header);
                 owner->register_set_or_grouping_key=0;
             }
-        } else ccm_owner_error(ccm_bad_owner_expression);
+        } else ccm_template_error(ccm_bad_owner_expression);
     } else {
         owner->register_set_or_grouping_key=ccm_header_grouping_key(&expression->type_header);
         owner->guarded_alias_class=0;
-        owner->promotion_expression=ccm_copy_expression(expression);
+        owner->promotion_expression=copy_expression_tree(expression);
     }
     ccm_insert_identity_owner(owner,identity);
     return owner;

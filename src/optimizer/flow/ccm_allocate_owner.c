@@ -3,15 +3,12 @@
 #include "memory_options.h"
 
 extern SdsVirtualPool *ccm_owner_pool;
-void *ccm_allocate_pool_bytes(void *,int);
 ccm1q_scope_owner_view **ccm_allocate_owner(ccm1q_scope_owner_view **);
 
-/* The returned value is the caller's output-slot address, not the Owner.
-   Only five observed fields are initialized. Other bytes stay inherited. */
 ccm1q_scope_owner_view **ccm_allocate_owner(ccm1q_scope_owner_view **output)
 {
     ccm1q_scope_owner_view *owner;
-    *output=(ccm1q_scope_owner_view *)ccm_allocate_pool_bytes(ccm_owner_pool,100);
+    *output=(ccm1q_scope_owner_view *)bufd_ptrs(ccm_owner_pool, sizeof(*owner));
     owner=*output;
     owner->ordinal=0xffffffffu;
     owner->membership=0xffffffffu;

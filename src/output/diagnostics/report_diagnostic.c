@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 
 extern char diagnostic_message;
-extern int lib_errno;
+extern int native_errno;
 extern int enabled_warning_classes;
 extern int error_count;
 extern int warning_count;
@@ -51,7 +51,7 @@ char report_diagnostic(unsigned int flags)
 
   warning_class = 0;
   message = &diagnostic_message;
-  saved_position = lib_errno;
+  saved_position = native_errno;
   if ( diagnostic_message && diagnostic_message < 32 )
   {
     warning_class = diagnostic_message;
@@ -167,7 +167,7 @@ char report_diagnostic(unsigned int flags)
         put_stderr_string(message);
         put_stderr_string(diagnostic_system_error_separator);
       }
-      lib_errno = saved_position;
+      native_errno = saved_position;
       system_error_text(position_text);
       put_stderr_string(position_text);
     }

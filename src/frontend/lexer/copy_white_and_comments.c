@@ -10,8 +10,8 @@ int line_comments_allowed(void);
 char ccm_raw_template_message(char *message);
 int ccm_pragma_warning(char *message);
 int lib_isctype(int character, int flags);
-extern int lib_mb_cur_max;
-extern const unsigned short *lib_pctype;
+extern int ctype_maximum_bytes;
+extern const unsigned short *native_ctype_table;
 extern int diagnostic_position;
 extern int newline_seen;
 extern char copy_source_spacing;
@@ -59,7 +59,7 @@ int copy_white_and_comments(int first_character)
                 src_push(next_character);
             }
             if (character < 0x80 &&
-                (lib_mb_cur_max <= 1 ? lib_pctype[character] & 8
+                (ctype_maximum_bytes <= 1 ? native_ctype_table[character] & 8
                                          : lib_isctype(character, 8))) {
                 if (character == '\n')
                     saw_newline = 1;

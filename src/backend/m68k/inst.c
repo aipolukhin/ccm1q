@@ -19,10 +19,10 @@ extern char str_inst_0[];
 extern short register_type_class_masks[];
 int backend_type_class(SdsTypeHeader *node_or_type_view);
 int backend_query_type_selector(SdsTypeHeader *node_or_type_view);
-int backend_copy_header8(unsigned int *, unsigned int *);
-void backend_copy_node48(ccm1q_expression_view *destination, ccm1q_expression_view *saved_assignment_source);
-extern unsigned int backend_register_masks[24];
-extern int backend_blocked_register_mask;
+int copy_words8(unsigned int *, unsigned int *);
+void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *saved_assignment_source);
+extern unsigned int register_masks[24];
+extern int registers_taken;
 extern int backend_context_register_mask;
 extern unsigned int ccm_internal_stack_adjustment;
 int simple_address_operand(SdsExpression *node);
@@ -64,7 +64,7 @@ extern char str_coding[];
 extern FILE error_output_file;
 extern char str_inst_no_match_and_not_crunched[];
 SdsInstructionRule *select_push_operand_rule(void);
-int backend_normalize_and_lower_node(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
+int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 extern char str_inst_notcrunched[];
 int expression_has_indirection(SdsExpression *);
 extern char str_inst_no_match_or_almost_match_f[];
@@ -82,9 +82,9 @@ void invalidate_dependency_mask(unsigned int invalidated_mask);
 SdsExpression *ccm_make_register_store(unsigned int *, unsigned int);
 int find_register_node(SdsExpression *node, int);
 SdsExpression *prepend_register_store(SdsExpression *node, SdsExpression *destination, unsigned int register_id);
-int backend_match_parent_rule_list(SdsInstructionRule **rule_list, SdsExpression *node, SdsInstructionRule *wanted_rule, unsigned int flags);
+int inst(SdsInstructionRule **rule_list, SdsExpression *node, SdsInstructionRule *wanted_rule, unsigned int flags);
 
-int backend_match_parent_rule_list(
+int inst(
         SdsInstructionRule **rule_list,
         SdsExpression *node,
         SdsInstructionRule *wanted_rule,
@@ -200,12 +200,12 @@ int backend_match_parent_rule_list(
     {
       node_or_type_view = &right_node->type_header;
       if ( right_node->opcode == EXPR_REGISTER
-        && (backend_register_masks[(int)BACKEND_LEFT_WORD(node_or_type_view)] & backend_blocked_register_mask) == 0 )
+        && (register_masks[(int)BACKEND_LEFT_WORD(node_or_type_view)] & registers_taken) == 0 )
       {
         node_or_type_view = &node->type_header;
-        backend_copy_header8(left_header_words, node);
-        backend_copy_node48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)right_node);
-        backend_copy_header8(node_or_type_view, left_header_words);
+        copy_words8(left_header_words, node);
+        copy_words48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)right_node);
+        copy_words8(node_or_type_view, left_header_words);
         return 1;
       }
     }
@@ -261,7 +261,7 @@ int backend_match_parent_rule_list(
     {
       left_operand_text = backend_save_operand_text(backend_operand_text);
       left_operand_mask = backend_operand_mask;
-      backend_copy_header8(left_header_words, backend_operand_header_words);
+      copy_words8(left_header_words, backend_operand_header_words);
       left_score = (SdsMatchScore){.affinity = 1};
     }
     else
@@ -293,7 +293,7 @@ int backend_match_parent_rule_list(
       {
         right_operand_text = backend_save_operand_text(backend_operand_text);
         right_operand_mask = backend_operand_mask;
-        backend_copy_header8(right_header_words, backend_operand_header_words);
+        copy_words8(right_header_words, backend_operand_header_words);
         right_score = (SdsMatchScore){.affinity = 1};
       }
       else
@@ -336,8 +336,8 @@ int backend_match_parent_rule_list(
         if ( compiler_options.trace_instruction_selection )
           lib_printf(str_inst_using_plate_0x_rbusy_0x, candidate_rule, ccm_busy_register_mask);
         node_replaced = 0;
-        backend_copy_header8(&ccm_left_header, left_header_words);
-        backend_copy_header8(&ccm_right_header, right_header_words);
+        copy_words8(&ccm_left_header, left_header_words);
+        copy_words8(&ccm_right_header, right_header_words);
         close_call_spills((int)node);
         preserved_register_mask = backend_expand_rule_template(
                                                        candidate_rule,
@@ -371,7 +371,7 @@ int backend_match_parent_rule_list(
             if ( opcode == EXPR_ASSIGN )
               ccm_bind_special_temporary((int)BACKEND_LEFT_WORD(node_or_type_view), right_node);
             else
-              backend_invalidate_register_mask(backend_register_masks[(int)BACKEND_LEFT_WORD(node_or_type_view)]);
+              backend_invalidate_register_mask(register_masks[(int)BACKEND_LEFT_WORD(node_or_type_view)]);
           }
           else
           {
@@ -409,9 +409,9 @@ int backend_match_parent_rule_list(
                 backend_release_operand_text((int)left_operand_text);
                 ccm_release_tree_registers((int)left_node);
                 node_or_type_view = &node->type_header;
-                backend_copy_header8(left_header_words, node);
-                backend_copy_node48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)right_node);
-                backend_copy_header8(node_or_type_view, left_header_words);
+                copy_words8(left_header_words, node);
+                copy_words48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)right_node);
+                copy_words8(node_or_type_view, left_header_words);
 return_after_node_replacement:
                 backend_context_register_mask = 0;
                 if ( compiler_options.trace_instruction_selection )
@@ -459,9 +459,9 @@ return_after_node_replacement:
         {
           strip_operators((ccm1q_expression_view *)left_node);
           node_or_type_view = &node->type_header;
-          backend_copy_header8(left_header_words, node);
-          backend_copy_node48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)left_node);
-          backend_copy_header8(node_or_type_view, left_header_words);
+          copy_words8(left_header_words, node);
+          copy_words48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)left_node);
+          copy_words8(node_or_type_view, left_header_words);
         }
         goto return_after_node_replacement;
       }
@@ -523,13 +523,13 @@ consider_normalization_fallback:
           if ( ccm_internal_stack_adjustment && simple_address_operand(rewritten_operand) )
           {
             push_operand_rule = select_push_operand_rule();
-            backend_normalize_and_lower_node(rewritten_operand, push_operand_rule, 0, 0, 33, 0);
+            crunch(rewritten_operand, push_operand_rule, 0, 0, 33, 0);
           }
           else
           {
-            backend_normalize_and_lower_node(rewritten_operand, 0, 0, 0, 33, 0);
+            crunch(rewritten_operand, 0, 0, 0, 33, 0);
           }
-          return backend_match_parent_rule_list(rule_list, node, wanted_rule, remaining_flags);
+          return inst(rule_list, node, wanted_rule, remaining_flags);
         }
       }
       else if ( opcode == EXPR_ASSIGN )
@@ -539,15 +539,15 @@ consider_normalization_fallback:
         if ( (backend_opcode_class_flags[operand_opcode] & EXPR_CLASS_LEAF) == 0 && operand_opcode != EXPR_INDIRECTION )
         {
           destination_operand_slot = node->value_or_left;
-          backend_normalize_and_lower_node(rewritten_operand, 0, 0, 0, 51, (int *)&destination_operand_slot);
-          backend_normalize_and_lower_node(
+          crunch(rewritten_operand, 0, 0, 0, 51, (int *)&destination_operand_slot);
+          crunch(
             (SdsExpression *)node->value_or_left,
             0,
             16,
             0,
             51,
             0);
-          return backend_match_parent_rule_list(rule_list, node, wanted_rule, remaining_flags);
+          return inst(rule_list, node, wanted_rule, remaining_flags);
         }
       }
       else
@@ -563,7 +563,7 @@ consider_normalization_fallback:
     if ( opcode == EXPR_TEST_BIT )
     {
       node->opcode = EXPR_BITWISE_AND;
-      backend_normalize_and_lower_node(node, 0, request_value_flag | 8, 0, 0, 0);
+      crunch(node, 0, request_value_flag | 8, 0, 0, 0);
       return 0;
     }
     if ( split_compound_assignment(node) )
@@ -613,14 +613,14 @@ consider_normalization_fallback:
         pending_left_node = backend_clone_expression_form((ccm1q_expression_view *)left_node, 0);
         if ( left_node->opcode == EXPR_REGISTER )
           backend_materialize_expression(left_node, 0);
-        backend_copy_header8(left_header_words, node);
+        copy_words8(left_header_words, node);
         rewritten_operand = make_node(opcode, (unsigned int)left_node, (unsigned int)right_node, left_header_words);
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_ASSIGN;
         BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)pending_left_node;
         BACKEND_RIGHT_WORD(node_or_type_view) = (unsigned int)rewritten_operand;
-        backend_match_parent_rule_list(rule_list, rewritten_operand, 0, remaining_flags & 0xFFFFFFFE);
-        backend_normalize_and_lower_node(node, wanted_rule, assignment_return_flag, 0, 0, 0);
+        inst(rule_list, rewritten_operand, 0, remaining_flags & 0xFFFFFFFE);
+        crunch(node, wanted_rule, assignment_return_flag, 0, 0, 0);
         return 0;
       }
       backend_materialize_expression(left_node, 0);
@@ -628,7 +628,7 @@ consider_normalization_fallback:
     }
     if ( materialized_operand )
     {
-      backend_match_parent_rule_list(rule_list, node, wanted_rule, remaining_flags);
+      inst(rule_list, node, wanted_rule, remaining_flags);
       return 0;
     }
   }
@@ -675,7 +675,7 @@ consider_normalization_fallback:
     {
       saved_left_node = backend_clone_expression_form((ccm1q_expression_view *)best_left_match.deferred_node, 0);
       left_register = best_left_match.deferred_rule->opcode_dependent_aux;
-      loaded_register_mask = backend_register_masks[left_register];
+      loaded_register_mask = register_masks[left_register];
       if ( replace_assignment_with_register )
       {
         if ( opcode == EXPR_ASSIGN )
@@ -692,13 +692,13 @@ consider_normalization_fallback:
   {
     saved_right_node = backend_clone_expression_form((ccm1q_expression_view *)best_right_match.deferred_node, 0);
     right_register = best_right_match.deferred_rule->opcode_dependent_aux;
-    loaded_register_mask |= backend_register_masks[right_register];
+    loaded_register_mask |= register_masks[right_register];
   }
   if ( backend_auxiliary_score.affinity && best_auxiliary_match.score.destructive )
   {
     saved_auxiliary_node = backend_clone_expression_form((ccm1q_expression_view *)best_auxiliary_match.deferred_node, 0);
     auxiliary_register = best_auxiliary_match.deferred_rule->opcode_dependent_aux;
-    loaded_register_mask |= backend_register_masks[auxiliary_register];
+    loaded_register_mask |= register_masks[auxiliary_register];
   }
   /* Materialize higher-affinity registers first. Use the shared match slot while swapping. */
   if ( left_score.affinity > 0 && right_score.affinity > 0 && left_score.affinity < right_score.affinity )
@@ -751,20 +751,20 @@ consider_normalization_fallback:
   if ( left_score.affinity && best_left_match.deferred_rule->node_opcode == EXPR_REGISTER )
     load(best_left_match.deferred_rule, best_left_match.deferred_node, 0);
   ccm_busy_register_mask &= ~loaded_register_mask;
-  backend_blocked_register_mask |= loaded_register_mask;
+  registers_taken |= loaded_register_mask;
   single_rule_list[0] = best_parent_rule;
   single_rule_list[1] = 0;
   if ( loaded_register_mask )
     remaining_flags &= ~1u;
-  node_replaced = backend_match_parent_rule_list(single_rule_list, node, wanted_rule, remaining_flags | 4);
+  node_replaced = inst(single_rule_list, node, wanted_rule, remaining_flags | 4);
   if ( !node_replaced && saved_destination_operand && opcode != EXPR_PUSH_ARGUMENT && node->opcode != EXPR_CONDITION_CODES )
   {
     node_or_type_view = &node->type_header;
-    backend_copy_header8(left_header_words, node);
-    backend_copy_node48((ccm1q_expression_view *)node_or_type_view, saved_destination_operand);
-    backend_copy_header8(node_or_type_view, left_header_words);
+    copy_words8(left_header_words, node);
+    copy_words48((ccm1q_expression_view *)node_or_type_view, saved_destination_operand);
+    copy_words8(node_or_type_view, left_header_words);
   }
-  backend_blocked_register_mask &= ~loaded_register_mask;
+  registers_taken &= ~loaded_register_mask;
   invalidate_dependency_mask(loaded_register_mask);
   ccm_busy_register_mask |= loaded_register_mask;
   left_node = 0;
@@ -772,7 +772,7 @@ consider_normalization_fallback:
   {
     rewritten_operand = ccm_make_register_store(saved_left_node, left_register);
     node_or_type_view = &node->type_header;
-    backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
+    copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
   }
   else if ( saved_left_node )
   {
@@ -781,7 +781,7 @@ consider_normalization_fallback:
     {
       left_node = ccm_make_register_store(saved_left_node, left_register);
       node_or_type_view = &rewritten_operand->type_header;
-      backend_copy_node48((ccm1q_expression_view *)rewritten_operand, (ccm1q_expression_view *)left_node);
+      copy_words48((ccm1q_expression_view *)rewritten_operand, (ccm1q_expression_view *)left_node);
       left_node = rewritten_operand;
     }
     else
@@ -796,8 +796,8 @@ consider_normalization_fallback:
   if ( loaded_register_mask )
   {
     if ( left_node )
-      backend_normalize_and_lower_node(left_node, 0, 0, 0, 0, 0);
-    backend_normalize_and_lower_node(node, wanted_rule, assignment_return_flag, 0, 0, 0);
+      crunch(left_node, 0, 0, 0, 0, 0);
+    crunch(node, wanted_rule, assignment_return_flag, 0, 0, 0);
   }
   return node_replaced;
 }

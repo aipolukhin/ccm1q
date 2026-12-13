@@ -2,11 +2,11 @@
 
 extern SdsInstructionRule *const push_operand_rules[];
 extern unsigned int register_masks[];
-extern unsigned int busy_registers;
+extern unsigned int ccm_busy_register_mask;
 extern unsigned int scratch_registers_used;
 extern unsigned int scratch_registers;
 extern unsigned int reserved_registers;
-extern unsigned int blocked_registers;
+extern unsigned int registers_taken;
 SdsInstructionRule *select_push_operand_rule(void)
 {
   /* Jump-table scores indexed by scratch, previously used and currently free. */
@@ -16,11 +16,11 @@ SdsInstructionRule *select_push_operand_rule(void)
   for (SdsInstructionRule *const *entry = push_operand_rules; *entry; ++entry)
   {
     unsigned int mask = register_masks[(*entry)->opcode_dependent_aux];
-    if (!(mask & (reserved_registers | blocked_registers)))
+    if (!(mask & (reserved_registers | registers_taken)))
     {
       unsigned int index = ((mask & scratch_registers) != 0) * 4
                          + ((mask & scratch_registers_used) != 0) * 2
-                         + ((mask & busy_registers) == 0);
+                         + ((mask & ccm_busy_register_mask) == 0);
       if (priority[index] > best_priority)
       {
         best_priority = priority[index];

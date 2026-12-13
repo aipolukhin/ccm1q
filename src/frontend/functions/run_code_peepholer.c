@@ -11,7 +11,7 @@ int stream_close_checked(FILE *Stream);
 extern char keep_output_flag;
 char *ccm1q_make_output_name(const char *);
 extern char source_temporary_tag[];
-int lib_unlink(const char *filename);
+int lib_remove(const char *filename);
 int run_code_peepholer(void)
 {
   int result;
@@ -36,7 +36,7 @@ int run_code_peepholer(void)
   if ( !keep_output_flag )
   {
     scratch_filename = ccm1q_make_output_name(source_temporary_tag);
-    return lib_unlink(scratch_filename);
+    return lib_remove(scratch_filename);
   }
   return result;
 }

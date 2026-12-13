@@ -21,7 +21,7 @@ extern SdsClassLookupState cxx_class_depth;
 extern char str_identifier_not_followed_by[];
 extern char str_specified_tmptr_single_but_tmp_4[];
 extern char str_specified_tmptr_single_but_tmp_6[];
-extern char str_specified_tmptr_multiple_but_t[];
+extern char ccm_link_str_specified_tmptr_multiple_but_t_3[];
 void cxx_incomplete_member_pointer(SdsSymbol *owner);
 extern char str_type_declaration_nested_too_deep[];
 extern char str_in_declarator_not_followed_by_i_3[];
@@ -188,7 +188,7 @@ read_pointer_qualifiers:
           }
           else if ( compiler_options.member_pointer_model == MEMBER_POINTER_MULTIPLE_INHERITANCE && member_pointer_mode == 4 )
           {
-            report_error_with_text(str_specified_tmptr_multiple_but_t, (int)member_pointer_class->name);
+            report_error_with_text(ccm_link_str_specified_tmptr_multiple_but_t_3, (int)member_pointer_class->name);
           }
         }
         else

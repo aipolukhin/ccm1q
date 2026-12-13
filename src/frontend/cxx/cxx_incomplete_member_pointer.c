@@ -6,9 +6,9 @@
 
 extern SdsClassLookupState cxx_class_depth;
 extern char cxx_incomplete_member_hint_pending;
-extern char str_specified_tmptr_single_but_tmp[];
+extern char ccm_link_str_specified_tmptr_single_but_tmp_9[];
 extern char str_specified_tmptr_single_but_tmp_8[];
-extern char str_specified_tmptr_multiple_but_t[];
+extern char ccm_link_str_specified_tmptr_multiple_but_t_5[];
 extern char str_pointer_to_member_of_incomplete_c[];
 extern char str_try_using_tmptr_single_or_tmpt[];
 int nominal_record_unflagged(void);
@@ -53,13 +53,13 @@ void cxx_incomplete_member_pointer(SdsSymbol *owner)
     switch (compiler_options.member_pointer_model) {
     case MEMBER_POINTER_SINGLE_INHERITANCE:
         if (owner->flags & 0x4000000)
-            report_error_with_text(str_specified_tmptr_single_but_tmp, (int)owner->name);
+            report_error_with_text(ccm_link_str_specified_tmptr_single_but_tmp_9, (int)owner->name);
         else if (owner->flags & 0x2000000)
             report_error_with_text(str_specified_tmptr_single_but_tmp_8, (int)owner->name);
         break;
     case MEMBER_POINTER_MULTIPLE_INHERITANCE:
         if (owner->flags & 0x4000000)
-            report_error_with_text(str_specified_tmptr_multiple_but_t, (int)owner->name);
+            report_error_with_text(ccm_link_str_specified_tmptr_multiple_but_t_5, (int)owner->name);
         else
             owner->flags |= 0x2000000;
         break;

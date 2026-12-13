@@ -20,7 +20,7 @@ extern char saved_presumed_name[1026];
 extern char saved_source_file_name[1040];
 extern char saved_name_known;
 extern int diagnostic_position_alternate;
-char *read_working_directory(char *output, int capacity);
+char *lib_getcwd(char *output, int capacity);
 
 char *begin_source_file(CompilerStream *source_stream, char *presumed_source, int keyword_mode)
 {
@@ -47,6 +47,6 @@ char *begin_source_file(CompilerStream *source_stream, char *presumed_source, in
   diagnostic_position_alternate = diagnostic_position;
   result = (char *)srcpath_directory;
   if ( !srcpath_directory )
-    return read_working_directory(&srcpath_directory, PRESUMED_SOURCE_LIMIT);
+    return lib_getcwd(&srcpath_directory, PRESUMED_SOURCE_LIMIT);
   return result;
 }

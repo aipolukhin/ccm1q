@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-extern int lib_errno;
+extern int native_errno;
 extern int virtual_memory_limit;
 extern int allocated_bytes;
 void *lib_realloc(void *reserve_probe, size_t new_size);
@@ -24,7 +24,7 @@ void *allocate_counted(const char *pool_tag, const char *allocation_tag, void *o
   void *reserve_probe;
   void *allocated_block;
 
-  lib_errno = 0;
+  native_errno = 0;
   if ( virtual_memory_limit && old_size < new_size && (int)(allocated_bytes + new_size - old_size) > virtual_memory_limit )
     return 0;
   if ( old_block )
@@ -66,6 +66,6 @@ void *allocate_counted(const char *pool_tag, const char *allocation_tag, void *o
       report_virtual_memory_failure();
     }
   }
-  lib_errno = 0;
+  native_errno = 0;
   return allocated_block;
 }

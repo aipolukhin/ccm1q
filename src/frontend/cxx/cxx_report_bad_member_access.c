@@ -14,7 +14,7 @@ int types_assignable(unsigned int *, unsigned int *, int);
 int expect_token(int);
 int unget_token(void);
 char ccm_raw_template_message(char *);
-extern SdsClassLookupState cxx_active_lookup;
+extern SdsClassLookupState cxx_class_depth;
 extern int cxx_simple_cast_token_count;
 extern const unsigned char cxx_simple_cast_tokens[];
 extern const unsigned char cxx_simple_cast_type_kinds[];
@@ -33,7 +33,7 @@ void cxx_report_bad_member_access(SdsTypeHeader *pointer_type)
     const int token = next_token();
     if (token == TOKEN_IDENTIFIER) {
         copy_token_name();
-        cxx_copy_lookup_state(&lookup, &cxx_active_lookup);
+        cxx_copy_lookup_state(&lookup, &cxx_class_depth);
         type_name = cxx_find_in_lookup_scopes(&base_path, &ambiguity, &inherited_access, &lookup, 2);
         if (!type_name || type_name->record_class != SDS_SYMBOL_TYPEDEF) {
             ccm_raw_template_message(str_member_expected);
@@ -68,7 +68,7 @@ void cxx_report_bad_member_access(SdsTypeHeader *pointer_type)
         return;
     }
 
-    cxx_copy_lookup_state(&lookup, &cxx_active_lookup);
+    cxx_copy_lookup_state(&lookup, &cxx_class_depth);
     if (next_token() != token) {
         ccm_raw_template_message(str_destructor_name_mismatch);
         return;

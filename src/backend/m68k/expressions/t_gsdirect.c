@@ -9,8 +9,8 @@ extern char dc_long_text[];
 int ccm_template_error(char *Source);
 extern char str_t_gsdirect[];
 int spill_temporary_register(int);
-extern char count_scratch_rule;
-extern char index_scratch_rule;
+extern char compiler_rule_operand_register_form_2;
+extern char compiler_rule_operand_register_form_9;
 int ccm_new_internal_name_id(void);
 unsigned char *gensym(unsigned int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
@@ -62,8 +62,8 @@ char *t_gsdirect(int selector, unsigned int offsets_label, unsigned int values_l
       ccm_template_error(str_t_gsdirect);
       break;
   }
-  spill_temporary_register((int)&count_scratch_rule);
-  spill_temporary_register((int)&index_scratch_rule);
+  spill_temporary_register((int)&compiler_rule_operand_register_form_2);
+  spill_temporary_register((int)&compiler_rule_operand_register_form_9);
   loop_label = ccm_new_internal_name_id();
   search_label = ccm_new_internal_name_id();
   values_text = gensym(values_label);

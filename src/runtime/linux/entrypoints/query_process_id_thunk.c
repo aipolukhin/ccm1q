@@ -3,7 +3,7 @@
 #include "compiler_abi.h"
 
 extern DWORD (__stdcall *runtime_get_process_id)(void);
-DWORD __stdcall query_process_id_thunk(void)
+DWORD __stdcall lib_GetCurrentProcessId(void)
 {
   return runtime_get_process_id();
 }

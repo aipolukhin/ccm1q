@@ -18,14 +18,14 @@ int dump_expression_node(int);
 extern SdsTypeHeader *codegen_expression_root;
 int set_rule_mode(int);
 unsigned int __stdcall get_state(void);
-void backend_copy_node48(ccm1q_expression_view *conversion_type, ccm1q_expression_view *source_type);
+void copy_words48(ccm1q_expression_view *conversion_type, ccm1q_expression_view *source_type);
 int poll_break(void);
 extern int poll_break_counter;
 int backend_type_size_bytes(SdsTypeHeader *snapshot_node);
 int integer_class_of_size(int object_size);
 SdsExpression *backend_copy_expression_node(const void *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-int backend_copy_header8(unsigned int *, unsigned int *);
+int copy_words8(unsigned int *, unsigned int *);
 extern unsigned int int_type_header[2];
 int backend_type_class(SdsTypeHeader *snapshot_node);
 void crunch_node_operands(SdsExpression *node);
@@ -34,7 +34,7 @@ extern char backend_normalized_opcodes[];
 int register_class_conversion(int first_type_class, int second_type_class, int ignored_register_id);
 int binary_float_conversion(int opcode, int left_type_class, int right_type_class);
 int unary_conversion_none(int ignored_opcode, int ignored_type_class);
-int backend_prepare_register_rule(SdsInstructionRule *record, int allow_busy_special);
+int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 int ccm_is_address_register_id(int operand_register_id);
 int simple_address_operand(SdsExpression *node);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
@@ -46,7 +46,7 @@ int unary_float_conversion(int opcode, int type_class);
 int header_is_bit_field(unsigned char *);
 int operand_reusable(int);
 int rule_register_supports(int, char);
-int backend_match_parent_rule_list(SdsInstructionRule **records, SdsExpression *node, SdsInstructionRule *wanted_record, unsigned int class_size_or_flags);
+int inst(SdsInstructionRule **records, SdsExpression *node, SdsInstructionRule *wanted_record, unsigned int class_size_or_flags);
 int ccm_qualifier_test(SdsTypeHeader *snapshot_node, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int ccm_same_expression(int, int);
 extern int pending_stack_pop_bytes;
@@ -56,8 +56,8 @@ void backend_begin_saved_codegen_context(void);
 void backend_end_saved_codegen_context(void);
 SdsExpression *make_logical_not(SdsExpression *);
 SdsExpression *make_comparison_expression(int, SdsExpression *, SdsExpression *node);
-extern unsigned int backend_register_masks[24];
-extern int backend_blocked_register_mask;
+extern unsigned int register_masks[24];
+extern int registers_taken;
 int ccm_template_error(char *Source);
 extern char str_crunch_notcrunched[];
 extern char ccm_drop_left_fragment;
@@ -67,7 +67,7 @@ int backend_lower_condition_selector(int condition_code, signed char type_class,
 SdsInstructionRule **backend_condition_preparation_rules(void);
 int spill_temporary_register(int);
 int ccm_any_register_rule_free(SdsInstructionRule **records);
-void backend_prepare_codegen_state(void);
+void ccm_spill_all_temporaries(void);
 SdsInstructionRule **backend_alternate_preparation_rules(void);
 extern int condition_code_map[];
 void backend_materialize_expression(SdsExpression *node, int mode);
@@ -130,9 +130,9 @@ SdsSymbol *float_constant_label(SdsTypeHeader *snapshot_node, unsigned int *);
 int make_symbol_value(int symbol, int reference_type, int reference_offset);
 extern char literal_fold_mode;
 int ccm_header_is_floating(unsigned char *);
-int ccm_normalize_and_lower_node(SdsExpression *node, SdsInstructionRule *rule, int request_flags, int *jump_pair, int context_opcode, int *context_operand_slot);
+int crunch(SdsExpression *node, SdsInstructionRule *rule, int request_flags, int *jump_pair, int context_opcode, int *context_operand_slot);
 
-int ccm_normalize_and_lower_node(
+int crunch(
         SdsExpression *node,
         SdsInstructionRule *rule,
         int request_flags,
@@ -249,7 +249,7 @@ int ccm_normalize_and_lower_node(
     else
       find_reused_register((SdsExpression *)node, request_flags & 0x10, SDS_REUSE_USE_REGISTER, context_opcode, 0);
   }
-  backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node);
+  copy_words48(&snapshot_node, (ccm1q_expression_view *)node);
   /* Refresh the node snapshot after each in-place rewrite. */
   while ( 1 )
   {
@@ -269,7 +269,7 @@ int ccm_normalize_and_lower_node(
         node_or_type_view = &node->type_header;
         node->value_or_left = snapshot_node.high_word_or_right;
         BACKEND_RIGHT_WORD(node_or_type_view) = snapshot_node.value_or_left;
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       }
       if ( (request_flags & 1) != 0 && opcode == EXPR_BITWISE_AND )
       {
@@ -304,8 +304,8 @@ int ccm_normalize_and_lower_node(
           rewritten_operand = backend_copy_expression_node(&snapshot_node);
           rewritten_operand = backend_convert_expression_type(rewritten_operand, &conversion_type);
           node_or_type_view = &node->type_header;
-          backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
-          backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+          copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
+          copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
           if ( (char)snapshot_node.opcode != opcode )
           {
             opcode = (char)snapshot_node.opcode;
@@ -364,8 +364,8 @@ int ccm_normalize_and_lower_node(
           snapshot_node.high_word_or_right = (ccm1q_u32)backend_convert_expression_type(
                                                       (SdsExpression *)snapshot_node.high_word_or_right,
                                                       &conversion_type);
-          backend_copy_header8(&snapshot_node, &conversion_type);
-          backend_copy_node48((ccm1q_expression_view *)node, &snapshot_node);
+          copy_words8(&snapshot_node, &conversion_type);
+          copy_words48((ccm1q_expression_view *)node, &snapshot_node);
         }
       }
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF) != 0 || opcode == EXPR_INDIRECTION )
@@ -377,21 +377,21 @@ int ccm_normalize_and_lower_node(
           node_or_type_view = &node->type_header;
           opcode = 66;
           node->opcode = EXPR_TEST_BIT;
-          backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+          copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
         }
         else if ( opcode == EXPR_ADD )
         {
           node_or_type_view = (SdsTypeHeader *)snapshot_node.high_word_or_right;
           if ( BACKEND_OPCODE_U(snapshot_node.high_word_or_right) == EXPR_NEGATE )
           {
-            backend_copy_header8(&conversion_type, node_or_type_view);
-            backend_copy_node48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)BACKEND_LEFT_WORD(node_or_type_view));
-            backend_copy_header8(node_or_type_view, &conversion_type);
+            copy_words8(&conversion_type, node_or_type_view);
+            copy_words48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)BACKEND_LEFT_WORD(node_or_type_view));
+            copy_words8(node_or_type_view, &conversion_type);
             node_or_type_view = &node->type_header;
             opcode = 87;
             node->opcode = EXPR_NOT_EQUAL;
-            backend_copy_header8(node_or_type_view, int_type_header);
-            backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+            copy_words8(node_or_type_view, int_type_header);
+            copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
           }
         }
       }
@@ -415,18 +415,18 @@ int ccm_normalize_and_lower_node(
         rewritten_operand = backend_copy_expression_node(node);
         rewritten_operand = ccm_make_register_load(rewritten_operand, 0xFFFFFFFF);
         node_or_type_view = &node->type_header;
-        backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+        copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
         opcode = 51;
       }
       if ( rule && rule->node_opcode == EXPR_REGISTER && ccm_is_address_register_id(rule->opcode_dependent_aux) && simple_address_operand(node) )
       {
-        backend_prepare_register_rule(rule, 0);
+        tmpreg(rule, 0);
         rewritten_operand = backend_copy_expression_node(node);
         rewritten_operand = ccm_make_register_load(rewritten_operand, rule->opcode_dependent_aux);
-        backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
-        ccm_normalize_and_lower_node(node, rule, request_flags, 0, context_opcode, context_operand_slot);
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node);
+        copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
+        crunch(node, rule, request_flags, 0, context_opcode, context_operand_slot);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node);
         break;
       }
       if ( backend_normalized_opcodes[opcode] || opcode == EXPR_COMPARE && (snapshot_node.third_or_mode & 2) != 0 )
@@ -444,12 +444,12 @@ int ccm_normalize_and_lower_node(
                 {
                   if ( ccm_is_address_register_id((int)BACKEND_LEFT_WORD(node_or_type_view)) )
                   {
-                    backend_copy_header8(&conversion_type, node_or_type_view);
+                    copy_words8(&conversion_type, node_or_type_view);
                     copied_operand = backend_copy_expression_node(node_or_type_view);
                     temporary_assignment_node = (ccm1q_expression_view *)make_node(EXPR_ASSIGN, (unsigned int)copied_operand, (unsigned int)node, &conversion_type);
-                    ccm_normalize_and_lower_node((SdsExpression *)temporary_assignment_node, 0, request_flags, 0, 51, context_operand_slot);
-                    backend_copy_node48((ccm1q_expression_view *)node, temporary_assignment_node);
-                    backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node);
+                    crunch((SdsExpression *)temporary_assignment_node, 0, request_flags, 0, 51, context_operand_slot);
+                    copy_words48((ccm1q_expression_view *)node, temporary_assignment_node);
+                    copy_words48(&snapshot_node, (ccm1q_expression_view *)node);
                     opcode = (char)snapshot_node.opcode;
                     children_prepared = 1;
                     if ( (backend_opcode_class_flags[(char)snapshot_node.opcode] & EXPR_CLASS_LEAF) != 0 )
@@ -476,7 +476,7 @@ int ccm_normalize_and_lower_node(
                 node_or_type_view = &node->type_header;
                 node->value_or_left = snapshot_node.high_word_or_right;
                 BACKEND_RIGHT_WORD(node_or_type_view) = snapshot_node.value_or_left;
-                backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+                copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
               }
             }
           }
@@ -485,7 +485,7 @@ int ccm_normalize_and_lower_node(
             class_size_or_flags = BACKEND_OPCODE_S(snapshot_node.value_or_left);
             if ( class_size_or_flags == 8 || class_size_or_flags == 12 )
             {
-              ccm_normalize_and_lower_node(
+              crunch(
                 (SdsExpression *)snapshot_node.high_word_or_right,
                 0,
                 0,
@@ -519,7 +519,7 @@ int ccm_normalize_and_lower_node(
           node->opcode = opcode;
           BACKEND_NODE_FLAGS(node_or_type_view) = 0;
           BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)rewritten_operand;
-          backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+          copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
           if ( children_prepared )
           {
             prepared_child_rule = rule;
@@ -529,7 +529,7 @@ int ccm_normalize_and_lower_node(
             {
               prepared_child_rule = 0;
             }
-            ccm_normalize_and_lower_node(
+            crunch(
               (SdsExpression *)snapshot_node.value_or_left,
               prepared_child_rule,
               16,
@@ -556,7 +556,7 @@ int ccm_normalize_and_lower_node(
             snapshot_node.value_or_left = (ccm1q_u32)backend_clone_expression_form(
                                                         (ccm1q_expression_view *)snapshot_node.value_or_left,
                                                         0);
-            backend_copy_node48((ccm1q_expression_view *)node, &snapshot_node);
+            copy_words48((ccm1q_expression_view *)node, &snapshot_node);
             opcode = 51;
             if ( track_node_context )
               find_reused_register((SdsExpression *)rewritten_operand->value_or_left, request_flags & 0x10, SDS_REUSE_USE_REGISTER, (char)rewritten_operand->opcode, 1);
@@ -578,13 +578,13 @@ int ccm_normalize_and_lower_node(
               node_or_type_view = (SdsTypeHeader *)snapshot_node.high_word_or_right;
               second_operand_node->opcode = EXPR_ASSIGN;
               BACKEND_RIGHT_WORD(node_or_type_view) = BACKEND_LEFT_WORD(node_or_type_view);
-              backend_copy_header8(node_or_type_view, &snapshot_node);
+              copy_words8(node_or_type_view, &snapshot_node);
               BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)snapshot_node.value_or_left;
               node_or_type_view = &node->type_header;
               node->opcode = backend_normalized_opcodes[other_opcode];
               opcode = BACKEND_NODE_OPCODE_SIGNED(node_or_type_view);
               BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)second_operand_node;
-              backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+              copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
             }
           }
         }
@@ -596,7 +596,7 @@ int ccm_normalize_and_lower_node(
         if ( backend_normalized_opcodes[BACKEND_OPCODE_S(snapshot_node.high_word_or_right)] )
         {
           saved_operand_predicate = header_is_bit_field(&snapshot_node);
-          backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+          copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
           opcode = (char)snapshot_node.opcode;
           class_size_or_flags = backend_type_class((SdsTypeHeader *)&snapshot_node);
           node_or_type_view = (SdsTypeHeader *)snapshot_node.value_or_left;
@@ -619,7 +619,7 @@ int ccm_normalize_and_lower_node(
             use_rhs_rule_list = 1;
             children_prepared = 1;
           }
-          backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node);
+          copy_words48(&snapshot_node, (ccm1q_expression_view *)node);
           opcode = (char)snapshot_node.opcode;
         }
       }
@@ -649,7 +649,7 @@ int ccm_normalize_and_lower_node(
                   right_type_class = backend_type_class(third_arm_type_view);
                 }
                 operand_node = (SdsExpression *)snapshot_node.value_or_left;
-                backend_copy_header8(&conversion_type, (unsigned int *)snapshot_node.value_or_left);
+                copy_words8(&conversion_type, (unsigned int *)snapshot_node.value_or_left);
                 class_size_or_flags = backend_type_class(&conversion_type);
                 if ( other_opcode == EXPR_CONVERT
                   && !register_class_conversion(first_type_class, class_size_or_flags, operand_register_id)
@@ -664,8 +664,8 @@ int ccm_normalize_and_lower_node(
                        queried_type_class_4 == first_type_class))
                   && !binary_float_conversion(other_opcode, first_type_class, right_type_class) )
                 {
-                  backend_copy_header8(&conversion_type, second_operand_node);
-                  backend_copy_header8(operand_node, &conversion_type);
+                  copy_words8(&conversion_type, second_operand_node);
+                  copy_words8(operand_node, &conversion_type);
                   operand_node = make_node(EXPR_ASSIGN, (unsigned int)operand_node, (unsigned int)second_operand_node, &conversion_type);
                   node_or_type_view = &node->type_header;
                   opcode = replacement_opcode;
@@ -673,7 +673,7 @@ int ccm_normalize_and_lower_node(
                   BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)operand_node;
                   if ( other_opcode != EXPR_CONVERT )
                     BACKEND_RIGHT_WORD(node_or_type_view) = (unsigned int)third_arm_type_view;
-                  backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+                  copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
                 }
               }
             }
@@ -693,12 +693,12 @@ int ccm_normalize_and_lower_node(
               node_or_type_view = &node->type_header;
               opcode = 53;
               node->opcode = EXPR_SUBTRACT_ASSIGN;
-              backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+              copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
               node_or_type_view = &second_operand_node->type_header;
-              backend_copy_header8(&conversion_type, second_operand_node);
+              copy_words8(&conversion_type, second_operand_node);
               third_arm_type_view = (SdsTypeHeader *)BACKEND_LEFT_WORD(node_or_type_view);
-              backend_copy_node48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)third_arm_type_view);
-              backend_copy_header8(node_or_type_view, &conversion_type);
+              copy_words48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)third_arm_type_view);
+              copy_words8(node_or_type_view, &conversion_type);
             }
           }
         }
@@ -706,7 +706,7 @@ int ccm_normalize_and_lower_node(
         if ( use_rhs_rule_list )
         {
           class_size_or_flags |= 2u;
-          backend_match_parent_rule_list(
+          inst(
             backend_parent_rules_by_opcode[BACKEND_OPCODE_S(snapshot_node.high_word_or_right)],
             node,
             rule,
@@ -742,7 +742,7 @@ int ccm_normalize_and_lower_node(
             {
               keep_assignment_node = !ccm_qualifier_test((SdsTypeHeader *)&snapshot_node, 0x80u, 2u)
                  || !ccm_same_expression(snapshot_node.high_word_or_right, snapshot_node.value_or_left);
-              ccm_normalize_and_lower_node(
+              crunch(
                 (SdsExpression *)snapshot_node.high_word_or_right,
                 rhs_wanted_rule,
                 0,
@@ -753,8 +753,8 @@ int ccm_normalize_and_lower_node(
               {
                 if ( ccm_same_expression(snapshot_node.high_word_or_right, snapshot_node.value_or_left) )
                 {
-                  backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)snapshot_node.value_or_left);
-                  backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node);
+                  copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)snapshot_node.value_or_left);
+                  copy_words48(&snapshot_node, (ccm1q_expression_view *)node);
                   break;
                 }
               }
@@ -773,7 +773,7 @@ int ccm_normalize_and_lower_node(
               saved_context.region_end = stack_pop_region_end;
               backend_begin_saved_codegen_context();
             }
-            ccm_normalize_and_lower_node(
+            crunch(
               (SdsExpression *)snapshot_node.value_or_left,
               lhs_wanted_rule,
               !constant_fold_candidate ? 0x10 : 0,
@@ -788,7 +788,7 @@ int ccm_normalize_and_lower_node(
               stack_pop_region_end = saved_context.region_end;
             }
             if ( opcode != EXPR_ASSIGN && (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
-              ccm_normalize_and_lower_node(
+              crunch(
                 (SdsExpression *)snapshot_node.high_word_or_right,
                 rhs_wanted_rule,
                 0,
@@ -828,8 +828,8 @@ int ccm_normalize_and_lower_node(
                  (SdsTypeHeader *)snapshot_node.value_or_left) )
           {
             node_or_type_view = &node->type_header;
-            backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)snapshot_node.value_or_left);
-            backend_copy_header8(node_or_type_view, &snapshot_node);
+            copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)snapshot_node.value_or_left);
+            copy_words8(node_or_type_view, &snapshot_node);
           }
           else if ( opcode != EXPR_CONSTANT )
           {
@@ -837,12 +837,12 @@ int ccm_normalize_and_lower_node(
               && BACKEND_OPCODE_U(snapshot_node.value_or_left) == EXPR_INDIRECTION
               && (*(unsigned short *)(snapshot_node.value_or_left + 8) & 1) != 0
               && BACKEND_OPCODE_U(snapshot_node.high_word_or_right) == EXPR_REGISTER
-              && (backend_register_masks[*(unsigned int *)(snapshot_node.high_word_or_right + 28)]
-                & backend_blocked_register_mask) == 0 )
+              && (register_masks[*(unsigned int *)(snapshot_node.high_word_or_right + 28)]
+                & registers_taken) == 0 )
             {
               node->value_or_left = snapshot_node.high_word_or_right;
               node->high_word_or_right = snapshot_node.value_or_left;
-              backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node);
+              copy_words48(&snapshot_node, (ccm1q_expression_view *)node);
             }
             if ( opcode == EXPR_PUSH_ARGUMENT )
             {
@@ -866,7 +866,7 @@ int ccm_normalize_and_lower_node(
             {
               saved_parent_mode = ccm_drop_left_fragment;
               ccm_drop_left_fragment = context_opcode == EXPR_VOID;
-              backend_match_parent_rule_list(backend_parent_rules_by_opcode[opcode], node, rule, selection_flags | class_size_or_flags);
+              inst(backend_parent_rules_by_opcode[opcode], node, rule, selection_flags | class_size_or_flags);
               ccm_drop_left_fragment = saved_parent_mode;
             }
             if ( opcode == EXPR_PUSH_ARGUMENT )
@@ -878,7 +878,7 @@ int ccm_normalize_and_lower_node(
             }
           }
         }
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node);
         break;
       }
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_COMPARISON) != 0 )
@@ -904,9 +904,9 @@ int ccm_normalize_and_lower_node(
         }
         else
         {
-          backend_prepare_codegen_state();
+          ccm_spill_all_temporaries();
         }
-        ccm_normalize_and_lower_node(node, 0, 1, 0, context_opcode, context_operand_slot);
+        crunch(node, 0, 1, 0, context_opcode, context_operand_slot);
         node_or_type_view = &node->type_header;
         if ( !node->value_or_left )
           BACKEND_LEFT_WORD(node_or_type_view) = condition_code;
@@ -924,7 +924,7 @@ int ccm_normalize_and_lower_node(
           }
           else
           {
-            backend_prepare_codegen_state();
+            ccm_spill_all_temporaries();
           }
         }
         if ( jump_pair )
@@ -965,12 +965,12 @@ int ccm_normalize_and_lower_node(
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_CONDITION_CODES;
         BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)class_size_or_flags;
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       }
       else if ( opcode == EXPR_ADDRESS_OF )
       {
         operand_node = (SdsExpression *)snapshot_node.value_or_left;
-        ccm_normalize_and_lower_node(
+        crunch(
           (SdsExpression *)snapshot_node.value_or_left,
           0,
           16,
@@ -985,19 +985,19 @@ int ccm_normalize_and_lower_node(
         }
         operand_node = (SdsExpression *)BACKEND_LEFT_WORD(node_or_type_view);
         node_or_type_view = &node->type_header;
-        backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)operand_node);
-        backend_copy_header8(node_or_type_view, &snapshot_node);
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+        copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)operand_node);
+        copy_words8(node_or_type_view, &snapshot_node);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       }
       else if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_CALL) != 0 )
       {
         if ( last_statement_symbol )
           *(unsigned int *)(last_statement_symbol + 8) |= 0x10u;
-        backend_prepare_codegen_state();
+        ccm_spill_all_temporaries();
         if ( opcode == EXPR_CALL_WITH_ARGUMENTS )
         {
           operand_node = (SdsExpression *)snapshot_node.value_or_left;
-          ccm_normalize_and_lower_node(
+          crunch(
             (SdsExpression *)snapshot_node.value_or_left,
             0,
             0,
@@ -1009,9 +1009,9 @@ int ccm_normalize_and_lower_node(
           opcode = 31;
           node->opcode = EXPR_CALL_NO_ARGUMENTS;
           BACKEND_LEFT_WORD(node_or_type_view) = BACKEND_RIGHT_WORD(node_or_type_view);
-          backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+          copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
         }
-        backend_copy_header8(&source_type, (unsigned int *)snapshot_node.value_or_left);
+        copy_words8(&source_type, (unsigned int *)snapshot_node.value_or_left);
         ccm_header_base_step(&source_type, &conversion_type);
         needs_hidden_result = 0;
         if ( !header_is_void(&conversion_type) )
@@ -1043,7 +1043,7 @@ int ccm_normalize_and_lower_node(
               node->opcode = EXPR_CALL_WITH_RESULT_ADDRESS;
               needs_hidden_result = 1;
               BACKEND_RIGHT_WORD(node_or_type_view) = (unsigned int)second_operand_node;
-              backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+              copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
             }
           }
         }
@@ -1053,14 +1053,14 @@ int ccm_normalize_and_lower_node(
         saved_context.region_begin = stack_pop_region_begin;
         saved_context.region_end = stack_pop_region_end;
         backend_begin_saved_codegen_context();
-        ccm_normalize_and_lower_node(
+        crunch(
           operand_node,
           0,
           0,
           0,
           needs_hidden_result == 0 ? 0 : 0x3B,
           needs_hidden_result == 0 ? 0 : (int *)&operand_node);
-        backend_match_parent_rule_list(backend_parent_rules_by_opcode[opcode], node, 0, 0);
+        inst(backend_parent_rules_by_opcode[opcode], node, 0, 0);
         backend_end_saved_codegen_context();
         pending_stack_pop_bytes = saved_context.byte_count;
         stack_pop_region_begin = saved_context.region_begin;
@@ -1089,7 +1089,7 @@ int ccm_normalize_and_lower_node(
         {
           BACKEND_NODE_OPCODE(node_or_type_view) = EXPR_REGISTER;
           BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)result_rule_view->opcode_dependent_aux;
-          backend_prepare_register_rule((SdsInstructionRule *)result_rule_view, 0);
+          tmpreg((SdsInstructionRule *)result_rule_view, 0);
         }
         function_descriptor_word = ccm_function_descriptor(&source_type);
         if ( !function_descriptor_word )
@@ -1106,12 +1106,12 @@ int ccm_normalize_and_lower_node(
         {
           emit_stack_pop(third_or_mode_word);
         }
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node);
       }
       else if ( opcode == EXPR_COMMA || opcode == EXPR_COMMA_KEEP_OPERANDS )
       {
         operand_node = (SdsExpression *)snapshot_node.value_or_left;
-        ccm_normalize_and_lower_node(
+        crunch(
           (SdsExpression *)snapshot_node.value_or_left,
           0,
           0,
@@ -1121,13 +1121,13 @@ int ccm_normalize_and_lower_node(
         ccm_release_tree_registers((int)operand_node);
         node_or_type_view = &node->type_header;
         if ( opcode != EXPR_COMMA_KEEP_OPERANDS )
-          backend_copy_header8(&conversion_type, node_or_type_view);
+          copy_words8(&conversion_type, node_or_type_view);
         third_arm_type_view = (SdsTypeHeader *)BACKEND_RIGHT_WORD(node_or_type_view);
-        backend_copy_node48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)third_arm_type_view);
+        copy_words48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)third_arm_type_view);
         if ( opcode != EXPR_COMMA_KEEP_OPERANDS )
-          backend_copy_header8(node_or_type_view, &conversion_type);
+          copy_words8(node_or_type_view, &conversion_type);
 refresh_node_snapshot:
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       }
       else
       {
@@ -1149,9 +1149,9 @@ refresh_node_snapshot:
         node->opcode = EXPR_TEST_VALUE;
         snapshot_copy_node = backend_copy_expression_node(&snapshot_node);
         BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)snapshot_copy_node;
-        backend_copy_header8(node_or_type_view, int_type_header);
-        ccm_normalize_and_lower_node(node, 0, 1, 0, context_opcode, context_operand_slot);
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node);
+        copy_words8(node_or_type_view, int_type_header);
+        crunch(node, 0, 1, 0, context_opcode, context_operand_slot);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node);
       }
       else
       {
@@ -1162,8 +1162,8 @@ refresh_node_snapshot:
           BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)branch_always_code;
         else
           BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)condition_never_code;
-        backend_copy_header8(node_or_type_view, int_type_header);
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+        copy_words8(node_or_type_view, int_type_header);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       }
       goto restore_policy_and_return;
     }
@@ -1174,8 +1174,8 @@ refresh_node_snapshot:
     rewritten_operand = backend_copy_expression_node(&snapshot_node);
     rewritten_operand = ccm_make_register_load(rewritten_operand, 0xFFFFFFFF);
     node_or_type_view = &node->type_header;
-    backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
-    backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+    copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
+    copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
     rewritten_operand = (SdsExpression *)snapshot_node.value_or_left;
     backend_match_operand_rule_list(
       condition_rules,
@@ -1189,11 +1189,11 @@ refresh_node_snapshot:
       load(backend_pending_rule, backend_pending_node, 64);
       if ( !backend_match_operand_rule_list(condition_rules, rewritten_operand, 0, -1, 0) )
         ccm_template_error(str_crunch_3);
-      backend_invalidate_register_mask(backend_register_masks[result_rule_view->opcode_dependent_aux]);
+      backend_invalidate_register_mask(register_masks[result_rule_view->opcode_dependent_aux]);
       rputs(backend_operand_text, asm_output);
       node_or_type_view = &node->type_header;
-      backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
-      backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+      copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
+      copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       goto restore_policy_and_return;
     }
     node_or_type_view = (SdsTypeHeader *)snapshot_node.high_word_or_right;
@@ -1210,8 +1210,8 @@ refresh_node_snapshot:
                          (unsigned int)typed_zero_value_node,
                          &snapshot_node);
     node_or_type_view = &node->type_header;
-    backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
-    backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+    copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
+    copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
 lower_conditional_node:
     /* Select a rule for the condition and both result operands. */
     operand_node = (SdsExpression *)snapshot_node.value_or_left;
@@ -1260,7 +1260,7 @@ lower_conditional_node:
             node_or_type_view = &node->type_header;
             node->opcode = EXPR_CONDITION_CODES;
             BACKEND_LEFT_WORD(node_or_type_view) = second_arm_condition;
-            backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+            copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
           }
           else
           {
@@ -1281,7 +1281,7 @@ lower_conditional_node:
             node_or_type_view = &node->type_header;
             node->opcode = EXPR_CONDITION_CODES;
             BACKEND_LEFT_WORD(node_or_type_view) = second_arm_condition;
-            backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+            copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
           }
         }
       }
@@ -1294,8 +1294,8 @@ lower_conditional_node:
           {
             node_or_type_view = &node->type_header;
             node->value_or_left = (unsigned int)operand_node;
-            backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
-            ccm_normalize_and_lower_node(operand_node, 0, 0, 0, 4, 0);
+            copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+            crunch(operand_node, 0, 0, 0, 4, 0);
             ccm_release_tree_registers((int)operand_node);
           }
         }
@@ -1311,7 +1311,7 @@ lower_conditional_node:
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_CONDITION_CODES;
         BACKEND_LEFT_WORD(node_or_type_view) = second_arm_condition;
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       }
     }
     if ( (char)snapshot_node.opcode == opcode )
@@ -1328,7 +1328,7 @@ lower_conditional_node:
         backend_begin_saved_codegen_context();
         if ( opcode != EXPR_CONDITIONAL || header_is_void(second_operand_node) )
         {
-          ccm_normalize_and_lower_node(second_operand_node, 0, 0, 0, 0, 0);
+          crunch(second_operand_node, 0, 0, 0, 0, 0);
         }
         else
         {
@@ -1336,12 +1336,12 @@ lower_conditional_node:
           result_rule_view = (SdsInstructionRuleView *)backend_select_arm_result_rule(second_arm_type_class, &requires_nonregister_path);
           if ( requires_nonregister_path )
           {
-            ccm_normalize_and_lower_node(second_operand_node, 0, 0, 0, 0, 0);
+            crunch(second_operand_node, 0, 0, 0, 0, 0);
             store_arm_through_rule((SdsInstructionRule *)result_rule_view, (SdsExpression *)second_operand_node);
           }
           else
           {
-            ccm_normalize_and_lower_node(second_operand_node, (SdsInstructionRule *)result_rule_view, 0, 0, 0, 0);
+            crunch(second_operand_node, (SdsInstructionRule *)result_rule_view, 0, 0, 0, 0);
             load((SdsInstructionRule *)result_rule_view, second_operand_node, 0);
           }
         }
@@ -1355,7 +1355,7 @@ lower_conditional_node:
       false_value_node = make_int_constant(0);
       node_or_type_view = &node->type_header;
       node->high_word_or_right = (unsigned int)false_value_node;
-      backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+      copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       join_label = ccm_new_internal_name_id();
       clear_and_jump(branch_always_code, join_label, str_empty_join_jump);
       emit_label_symbol(branch_label, 8);
@@ -1367,7 +1367,7 @@ lower_conditional_node:
         backend_begin_saved_codegen_context();
         if ( opcode != EXPR_CONDITIONAL || header_is_void(third_arm_type_view) )
         {
-          ccm_normalize_and_lower_node((SdsExpression *)third_arm_type_view, 0, 0, 0, 0, 0);
+          crunch((SdsExpression *)third_arm_type_view, 0, 0, 0, 0, 0);
         }
         else
         {
@@ -1375,12 +1375,12 @@ lower_conditional_node:
           result_rule_view = (SdsInstructionRuleView *)backend_select_arm_result_rule(third_arm_type_class, &requires_nonregister_path);
           if ( requires_nonregister_path )
           {
-            ccm_normalize_and_lower_node((SdsExpression *)third_arm_type_view, 0, 0, 0, 0, 0);
+            crunch((SdsExpression *)third_arm_type_view, 0, 0, 0, 0, 0);
             store_arm_through_rule((SdsInstructionRule *)result_rule_view, (SdsExpression *)third_arm_type_view);
           }
           else
           {
-            ccm_normalize_and_lower_node(
+            crunch(
               (SdsExpression *)third_arm_type_view,
               (SdsInstructionRule *)result_rule_view,
               0,
@@ -1400,9 +1400,9 @@ lower_conditional_node:
         node_or_type_view = &node->type_header;
         if ( !third_arm_type_view )
           third_arm_type_view = &second_operand_node->type_header;
-        backend_copy_node48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)third_arm_type_view);
-        backend_copy_header8(node_or_type_view, &snapshot_node);
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+        copy_words48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)third_arm_type_view);
+        copy_words8(node_or_type_view, &snapshot_node);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       }
       else
       {
@@ -1415,7 +1415,7 @@ lower_conditional_node:
         }
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_VOID;
-        backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+        copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
       }
       emit_label_symbol(join_label, 8);
     }
@@ -1432,8 +1432,8 @@ lower_conditional_node:
     rewritten_operand = (SdsExpression *)make_symbol_value((int)literal_symbol,
                                                             (int)&snapshot_node.type_header, 0);
     node_or_type_view = &node->type_header;
-    backend_copy_node48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
-    backend_copy_node48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
+    copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
+    copy_words48(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
   }
 restore_policy_and_return:
   result = compiler_options.select_volatile_instruction_rules;

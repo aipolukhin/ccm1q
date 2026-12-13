@@ -9,7 +9,7 @@ extern SdsSymbol *cxx_current_class;
 extern SdsSymbol *friend_tag_start;
 extern SdsSymbol *internal_symbol_tail;
 extern SdsScopeEntry *scope_stack_top;
-extern SdsClassLookupState cxx_active_lookup;
+extern SdsClassLookupState cxx_class_depth;
 extern int friend_tag_declared_here;
 extern char str_dfrnd[];
 extern char friend_record_name[];
@@ -39,7 +39,7 @@ SdsSymbol *cxx_add_friend(SdsSymbol *friend_list, SdsTypeHeader *type)
         friend_list->next = friend_tag_start;
         friend_list = friend_tag_start->next;
         friend_list->next = cxx_current_class;
-        if (cxx_active_lookup.depth == 1) {
+        if (cxx_class_depth.depth == 1) {
             cxx_insert_symbol_at_scope(friend_tag_start, 0);
             friend_tag_start->lookup_scope = scope_stack_top[1].scope_number;
         }

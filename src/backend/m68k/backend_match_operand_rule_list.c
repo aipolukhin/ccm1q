@@ -4,12 +4,12 @@
 #include "instruction_rules.h"
 
 extern int backend_context_register_mask;
-extern int backend_blocked_register_mask;
+extern int registers_taken;
 extern int backend_operand_mask;
 int backend_type_class(SdsTypeHeader *type_header);
 int backend_query_type_selector(SdsTypeHeader *type_header);
 char *lib_strchr(const char *Str, int type_selector);
-extern unsigned int backend_register_masks[24];
+extern unsigned int register_masks[24];
 extern unsigned int ccm_busy_register_mask;
 int ccm_count_tree_nodes(SdsExpression *node);
 int ccm_header_is_integer(SdsTypeHeader *type_header);
@@ -70,7 +70,7 @@ int backend_match_operand_rule_list(
   SdsExpression node_snapshot;
 
   matched_result = 1;
-  excluded_register_mask = backend_context_register_mask | operand_mask & ~backend_blocked_register_mask;
+  excluded_register_mask = backend_context_register_mask | operand_mask & ~registers_taken;
   consider_auxiliary_operand = flags & 2;
   if ( (flags & 2) != 0 )
   {
@@ -115,9 +115,9 @@ try_next_rule:
           if ( consider_auxiliary_operand || record->node_opcode != EXPR_REGISTER )
             break;
           rule_register = record->opcode_dependent_aux;
-          candidate_register_mask = backend_register_masks[rule_register];
+          candidate_register_mask = register_masks[rule_register];
           if ( (candidate_register_mask & excluded_register_mask) == 0
-            && ((backend_blocked_register_mask & candidate_register_mask) == 0
+            && ((registers_taken & candidate_register_mask) == 0
              || candidate_opcode == EXPR_REGISTER && node_snapshot.value_or_left == rule_register) )
           {
             if ( candidate_opcode == EXPR_REGISTER && node_snapshot.value_or_left == rule_register )
@@ -126,8 +126,8 @@ try_next_rule:
             if ( (unsigned int)wanted_register == rule_register )
               ++candidate_score;
             if ( !best_match.deferred_node
-              || (new_register_available = (backend_register_masks[rule_register] & ccm_busy_register_mask) == 0,
-                  old_register_available = (backend_register_masks[best_match.deferred_rule->opcode_dependent_aux] & ccm_busy_register_mask) == 0,
+              || (new_register_available = (register_masks[rule_register] & ccm_busy_register_mask) == 0,
+                  old_register_available = (register_masks[best_match.deferred_rule->opcode_dependent_aux] & ccm_busy_register_mask) == 0,
                   new_register_available > old_register_available)
               || new_register_available == old_register_available && best_match.score.affinity < candidate_score )
             {

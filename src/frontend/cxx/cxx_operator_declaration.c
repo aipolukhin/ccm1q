@@ -21,7 +21,7 @@ extern char str_must_be_member_function[];
 extern char identifier_text;
 extern char str_invalid_return_type_for_operato[];
 char *lib_strcpy(char *Destination, const char *Source);
-extern char str_operator[];
+extern char ccm_link_str_operator_3[];
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 extern char str_must_be_member_function_2[];
@@ -156,7 +156,7 @@ check_binary_parameter_count:
         else
         {
           ccm_raw_template_message(str_invalid_return_type_for_operato);
-          lib_strcpy(&identifier_text, str_operator);
+          lib_strcpy(&identifier_text, ccm_link_str_operator_3);
         }
       }
       else

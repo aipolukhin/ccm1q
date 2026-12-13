@@ -9,7 +9,7 @@ extern SdsInstructionRule **four_preferred_register_temporary_slots[];
 extern SdsInstructionRule **supplementary_register_temporary_slots[];
 extern SdsInstructionRule **index_temporary_slots[];
 extern SdsInstructionRule **wide_integer_temporary_slots[];
-extern unsigned char use_special_temporary_mode;
+extern unsigned char ccm_special_temporary_mode;
 extern char temporary_selector_error_text[];
 int ccm1q_table_failure(char *, int);
 
@@ -25,7 +25,7 @@ SdsInstructionRule ***temporary_requirements(int selector)
     case TEMPORARY_INDEX: return index_temporary_slots;
     case TEMPORARY_WIDE_INTEGER: return wide_integer_temporary_slots;
     case TEMPORARY_SPECIAL_REGISTER:
-        use_special_temporary_mode = 1;
+        ccm_special_temporary_mode = 1;
         return integer_temporary_slots;
     default:
         return (SdsInstructionRule ***)ccm1q_table_failure(temporary_selector_error_text, selector);

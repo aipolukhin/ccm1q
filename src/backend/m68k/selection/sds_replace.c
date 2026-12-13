@@ -2,11 +2,11 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 
-char *ccm_expand_template(char *,int,int);
+char *sds_replace(char *,int,int);
 
 /* Track the temporary registers used while expanding a replacement template. */
 
-char *ccm_expand_template(char *text,int target_region,int skip_quoted_text)
+char *sds_replace(char *text,int target_region,int skip_quoted_text)
 {
     char *cursor=text;
     char *fragment;
@@ -244,7 +244,7 @@ expand_operand:
                     cursor+=2;
                 } else modifier=0;
                 fragment_start=ccm_output_cursor;
-                ccm_expand_template(fragment,modifier,fragment_seen);
+                sds_replace(fragment,modifier,fragment_seen);
                 if(cursor[0]==':'&&cursor[1]=='x') {
                     cursor+=2;displacement=0;
                     while((modifier=(ccm1q_u8)ccm_digit_values[(ccm1q_u8)*cursor])<16) {

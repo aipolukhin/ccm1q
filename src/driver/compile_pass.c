@@ -13,7 +13,7 @@ extern char explicit_output_with_multiple_inputs[];
 extern char output_file_given;
 extern CompilerStream *primary_source_stream;
 extern char source_read_mode[];
-int reset_token_pool(void);
+int reset_token_storage_pool(void);
 int reset_symbol_tables(void);
 extern char include_unit_flag;
 int lib_setjmp3(int *snapshot, int registration_words);
@@ -54,7 +54,7 @@ void compile_pass(int pass_number, char *source_name)
     }
     if (!lib_setjmp3(compile_abort_jump, 0)) {
         primary_source_stream = ccm1q_open_output(source_name, source_read_mode);
-        reset_token_pool();
+        reset_token_storage_pool();
         reset_symbol_tables();
         include_unit_flag = 0;
         begin_source_file(primary_source_stream, source_name, compiler_options.strict_c_syntax);

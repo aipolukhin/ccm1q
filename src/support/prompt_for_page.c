@@ -2,8 +2,8 @@
  * page length. A zero continue count uses the existing default. */
 #include "compiler_abi.h"
 
-extern FILE pager_stdin;
-extern FILE pager_stdout;
+extern FILE crt_initial_streams;
+extern FILE debug_output_file;
 int lib_fileno(FILE *);
 int lib_isatty(int);
 void push_console_input_state(char, int);
@@ -19,7 +19,7 @@ extern const char pager_clear_prompt[];
 extern const char pager_help[];
 int prompt_for_page(int *lines)
 {
-    if (!lib_isatty(lib_fileno(&pager_stdin)) || !lib_isatty(lib_fileno(&pager_stdout))) {
+    if (!lib_isatty(lib_fileno(&crt_initial_streams)) || !lib_isatty(lib_fileno(&debug_output_file))) {
         *lines = 0;
         return 1;
     }

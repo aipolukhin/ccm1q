@@ -4,8 +4,8 @@
 
 int source_getc(void);
 extern char identifier_extra_char;
-extern int lib_mb_cur_max;
-extern char *lib_pctype;
+extern int ctype_maximum_bytes;
+extern char *native_ctype_table;
 int lib_isctype(int C, int Type);
 int src_push(int);
 short scan_number_token(int unused, char first_char)
@@ -19,7 +19,7 @@ short scan_number_token(int unused, char first_char)
   while ( 1 )
   {
     next_char = source_getc();
-    if ( next_char >= 0x80 || (lib_mb_cur_max <= 1 ? (class_bits = *((unsigned short *)lib_pctype + next_char) & 0x107) : (class_bits = lib_isctype(next_char, 263)), !class_bits) )
+    if ( next_char >= 0x80 || (ctype_maximum_bytes <= 1 ? (class_bits = *((unsigned short *)native_ctype_table + next_char) & 0x107) : (class_bits = lib_isctype(next_char, 263)), !class_bits) )
     {
       if ( next_char != 95 && (unsigned char)identifier_extra_char != next_char && next_char != 46 && (!after_exponent || next_char != 43 && next_char != 45) )
         break;

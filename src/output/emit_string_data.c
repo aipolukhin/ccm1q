@@ -9,8 +9,8 @@ int insert_action_before_tail(unsigned int *, int, unsigned short);
 extern int current_block;
 char *format_number(char *Destination, unsigned int, int);
 size_t lib_strlen(const char *Str);
-extern int lib_mb_cur_max;
-extern char *lib_pctype;
+extern int ctype_maximum_bytes;
+extern char *native_ctype_table;
 int lib_isctype(int C, int Type);
 unsigned int emit_string_data(int data_space, int alignment, int label_number, unsigned int byte_limit)
 {
@@ -55,7 +55,7 @@ unsigned int emit_string_data(int data_space, int alignment, int label_number, u
       }
       if ( character_width != 1
         || (unsigned int)character >= 0x80
-        || (lib_mb_cur_max <= 1 ? (character_class = *((unsigned short *)lib_pctype + character) & 0x157) : (character_class = lib_isctype(character, 343)),
+        || (ctype_maximum_bytes <= 1 ? (character_class = *((unsigned short *)native_ctype_table + character) & 0x157) : (character_class = lib_isctype(character, 343)),
             !character_class || character == 92 || character == 36 || character == 34) )
       {
         if ( in_quotes )

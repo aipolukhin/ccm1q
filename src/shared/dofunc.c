@@ -167,8 +167,8 @@ extern char str_lifetime_analysis[];
 int analyze_flow(void *first_block);
 int assign_indexed_action_indexes(void *first_block);
 int dump_definition_records(void);
-unsigned int dump_scope_lives(SdsBasicBlock *);
-unsigned int dump_scope_blocks(SdsBasicBlock *);
+unsigned int dump_variant_frequencies(SdsBasicBlock *);
+unsigned int dump_invariant_frequencies(SdsBasicBlock *);
 unsigned int *find_scopes(unsigned int *);
 int refresh_loop_analysis(void *source_context);
 extern char str_scrubbing_expressions[];
@@ -712,8 +712,8 @@ compare_definition_with_declaration:
     if ( compiler_options.dump_function_passes )
     {
       dump_definition_records();
-      dump_scope_lives(first_block);
-      dump_scope_blocks(first_block);
+      dump_variant_frequencies(first_block);
+      dump_invariant_frequencies(first_block);
     }
     find_scopes(first_block);
     refresh_loop_analysis(first_block);

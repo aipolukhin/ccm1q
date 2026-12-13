@@ -2,11 +2,11 @@
  * scratch rule. */
 #include "compiler_abi.h"
 
-extern char alternate_result_register_rule;
+extern char compiler_rule_register_supplementary_forms_choice_17;
 extern char float_rules_flag;
-extern char index_scratch_rule;
-extern char register_rule_d0_override;
-extern char *result_rule_override;
+extern char compiler_rule_operand_register_form_9;
+extern char compiler_rule_operand_register_form;
+extern char *result_rule_override_operand_rules;
 SdsInstructionRule *backend_select_arm_result_rule(int type_class, int *requires_nonregister_path)
 {
   *requires_nonregister_path = 0;
@@ -15,16 +15,16 @@ SdsInstructionRule *backend_select_arm_result_rule(int type_class, int *requires
     case 8:
     case 9:
       if ( float_rules_flag )
-        return (SdsInstructionRule *)&alternate_result_register_rule;
+        return (SdsInstructionRule *)&compiler_rule_register_supplementary_forms_choice_17;
       break;
     case 11:
     case 21:
-      return (SdsInstructionRule *)&index_scratch_rule;
+      return (SdsInstructionRule *)&compiler_rule_operand_register_form_9;
     case 19:
       break;
     default:
-      return (SdsInstructionRule *)&register_rule_d0_override;
+      return (SdsInstructionRule *)&compiler_rule_operand_register_form;
   }
   *requires_nonregister_path = 1;
-  return (SdsInstructionRule *)result_rule_override;
+  return (SdsInstructionRule *)result_rule_override_operand_rules;
 }

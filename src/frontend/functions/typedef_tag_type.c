@@ -15,7 +15,7 @@ unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int
 int *new_scoped_symbol(int *, char *Source, char);
 unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 int lib_strcmp(const char *Str1, const char *Str2);
-extern int active_tag_slot_address;
+extern int cxx_class_flags;
 char ccm_template_error(char *Source);
 extern char str_tag_not_found_for_typd[];
 char *lib_strcpy(char *Destination, const char *Source);
@@ -67,7 +67,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
     if (original->flags & 0x01000000u)
         return 0;
 
-    int *active_tag_slot = (int *)active_tag_slot_address;
+    int *active_tag_slot = (int *)cxx_class_flags;
     ccm1q_symbol_view *previous = (ccm1q_symbol_view *)*active_tag_slot;
     if (original != previous)
         ccm_template_error(str_tag_not_found_for_typd);
@@ -83,8 +83,8 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
         new_scoped_symbol(&replacement_address, internal_name, 0);
     }
     ccm1q_symbol_view *replacement = (ccm1q_symbol_view *)replacement_address;
-    replace_descriptor(active_tag_slot_address, replacement_address, (int)previous);
-    *(int *)active_tag_slot_address = replacement_address;
+    replace_descriptor(cxx_class_flags, replacement_address, (int)previous);
+    *(int *)cxx_class_flags = replacement_address;
     replacement->next = previous->next;
     replacement->payload = previous->payload;
     replacement->scope_id = previous->scope_id;

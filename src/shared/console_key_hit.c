@@ -2,17 +2,17 @@
  * unread terminal bytes directly, with no Windows key-up events. */
 #include "compiler_abi.h"
 
-extern int console_pending_byte;
+extern int native_console_pending;
 int init_console_input(void);
-extern HANDLE console_input;
+extern HANDLE native_conin;
 int rt_console_event_available(int);
 int console_key_hit(void)
 {
-    if (console_pending_byte != -1)
+    if (native_console_pending != -1)
         return 1;
-    if (console_input == (HANDLE)-2)
+    if (native_conin == (HANDLE)-2)
         init_console_input();
-    if (console_input == (HANDLE)-1)
+    if (native_conin == (HANDLE)-1)
         return 0;
-    return rt_console_event_available((int)console_input);
+    return rt_console_event_available((int)native_conin);
 }

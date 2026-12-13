@@ -7,9 +7,9 @@ char *lib_strchr(const char *, int);
 int lib_fileno(FILE *);
 int lib_isatty(int);
 int prompt_for_page(int *);
-extern FILE pager_stdin;
-extern FILE pager_stdout;
-extern FILE pager_stderr;
+extern FILE crt_initial_streams;
+extern FILE debug_output_file;
+extern FILE error_output_file;
 extern int poll_break_counter;
 extern int page_length;
 extern int page_lines_remaining;
@@ -44,9 +44,9 @@ int account_pager_output(const char *text, int extra_lines, int require_stderr_t
     if (line_count <= page_lines_remaining) {
         result = page_lines_remaining;
         if (line_count) {
-            if (!lib_isatty(lib_fileno(&pager_stdout)) ||
-                !lib_isatty(lib_fileno(&pager_stdin)) ||
-                (require_stderr_terminal && !lib_isatty(lib_fileno(&pager_stderr))))
+            if (!lib_isatty(lib_fileno(&debug_output_file)) ||
+                !lib_isatty(lib_fileno(&crt_initial_streams)) ||
+                (require_stderr_terminal && !lib_isatty(lib_fileno(&error_output_file))))
                 return 0;
             page_lines_remaining -= line_count;
             result = line_count;
@@ -57,7 +57,7 @@ int account_pager_output(const char *text, int extra_lines, int require_stderr_t
             return 0;
     }
 
-    if (!lib_isatty(lib_fileno(&pager_stdout)) || !lib_isatty(lib_fileno(&pager_stdin)))
+    if (!lib_isatty(lib_fileno(&debug_output_file)) || !lib_isatty(lib_fileno(&crt_initial_streams)))
         return 0;
     int requested_lines;
     if (!prompt_for_page(&requested_lines)) {

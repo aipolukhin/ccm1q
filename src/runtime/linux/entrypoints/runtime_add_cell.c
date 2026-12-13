@@ -1,21 +1,21 @@
 #include "compiler_abi.h"
 
-void *runtime_malloc(size_t Size);
-extern int runtime_list_tail_address;
-extern void *runtime_list_head;
-int runtime_add_cell(int value)
+void *lib_malloc(size_t Size);
+extern int crt_wildcard_tail;
+extern void *crt_wildcard_head;
+int crt_append_wildcard_cell(int value)
 {
   unsigned int *cell;
 
-  cell = runtime_malloc(8u);
+  cell = lib_malloc(8u);
   if ( !cell )
     return -1;
   *cell = value;
   cell[1] = 0;
-  if ( runtime_list_head )
-    *(unsigned int *)(runtime_list_tail_address + 4) = cell;
+  if ( crt_wildcard_head )
+    *(unsigned int *)(crt_wildcard_tail + 4) = cell;
   else
-    runtime_list_head = cell;
-  runtime_list_tail_address = (int)cell;
+    crt_wildcard_head = cell;
+  crt_wildcard_tail = (int)cell;
   return 0;
 }

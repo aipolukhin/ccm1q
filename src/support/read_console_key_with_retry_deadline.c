@@ -5,7 +5,7 @@
 extern char console_read_can_fail;
 extern char console_interrupted;
 extern int console_retry_ticks;
-extern int crt_errno;
+extern int native_errno;
 int read_console_command_key(void);
 int sample_console_ticks(void);
 int read_console_key_with_retry_deadline(void)
@@ -19,13 +19,13 @@ restart_mode:
 
     int key;
     do {
-        crt_errno = 0;
+        native_errno = 0;
         key = read_console_command_key();
         if (key != -1)
             break;
         if (console_interrupted)
             goto restart_mode;
-    } while (crt_errno == CRT_EINTR ||
+    } while (native_errno == CRT_EINTR ||
              (int)((unsigned int)sample_console_ticks() - start) <= console_retry_ticks);
 
     console_read_can_fail = saved_mode;

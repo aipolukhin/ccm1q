@@ -5,7 +5,7 @@
 extern int owner_ordinal_count;
 extern int owner_ordinal_limit;
 int append_index_entry(unsigned int *, int);
-extern unsigned int owner_ordinal_table[2];
+extern unsigned int object_handle_chunks[2];
 extern SdsSourceScopeOwner *scope_owner_list;
 int ccm_assign_owner_ordinal(SdsSourceScopeOwner *owner)
 {
@@ -13,7 +13,7 @@ int ccm_assign_owner_ordinal(SdsSourceScopeOwner *owner)
     return owner->ordinal;
   if ( owner_ordinal_count + 1 >= (unsigned int)owner_ordinal_limit )
     return -1;
-  append_index_entry(owner_ordinal_table, (int)owner);
+  append_index_entry(object_handle_chunks, (int)owner);
   owner->next_in_source_owner_list = scope_owner_list;
   scope_owner_list = owner;
   return owner_ordinal_count++;

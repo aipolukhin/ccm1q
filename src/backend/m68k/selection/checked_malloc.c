@@ -2,12 +2,12 @@
 #include "compiler_abi.h"
 
 void *lib_malloc(size_t size);
-extern int lib_errno;
+extern int native_errno;
 void *checked_malloc(size_t size)
 {
     enum { CRT_ENOMEM = 12 };
     void *allocation = size ? lib_malloc(size) : 0;
     if (!allocation)
-        lib_errno = CRT_ENOMEM;
+        native_errno = CRT_ENOMEM;
     return allocation;
 }
