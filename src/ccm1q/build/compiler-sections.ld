@@ -1,0 +1,5 @@
+SECTIONS {
+ .ccm_constants ALIGN(CONSTANT(MAXPAGESIZE)) : { "@RDATA@"(.rodata) }
+ .ccm_state ALIGN(CONSTANT(MAXPAGESIZE)) : { "@DATA@"(.data) }
+ . = ALIGN(CONSTANT(MAXPAGESIZE)) + CONSTANT(MAXPAGESIZE);
+} INSERT AFTER .fini;

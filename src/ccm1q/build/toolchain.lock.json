@@ -1,0 +1,9 @@
+{
+  "layout": "ccm1q-host-v3",
+  "sha256sums_sha256": "de078fe396c43f9fe026abfb45a517e38e068446e9e0662bd05f23fddef454a7",
+  "files": 2826,
+  "clang": "clang version 14.0.6 (https://github.com/llvm/llvm-project.git f28c006a5895fc0e329fe15fead81e37457cb1d1)",
+  "binutils": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+  "glibc32": "ld.so (Ubuntu GLIBC 2.39-0ubuntu8.9) stable release version 2.39.",
+  "gcc32": "13.3.0-6ubuntu2~24.04.1"
+}

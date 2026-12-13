@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "case": "single",
+      "files": [
+        "header.c",
+        "main.c"
+      ]
+    },
+    {
+      "case": "single-derived",
+      "files": [
+        "header.c",
+        "main.c"
+      ]
+    },
+    {
+      "case": "nested",
+      "files": [
+        "header.c",
+        "main.c"
+      ]
+    },
+    {
+      "case": "nested-derived",
+      "files": [
+        "header.c",
+        "main.c"
+      ]
+    },
+    {
+      "case": "missing-second",
+      "arguments": [
+        "input.i",
+        "absent.i"
+      ]
+    },
+    {
+      "case": "syntax-second",
+      "files": [
+        "bad.i"
+      ],
+      "arguments": [
+        "input.i",
+        "bad.i"
+      ]
+    },
+    {
+      "case": "leading-code"
+    },
+    {
+      "case": "leading-data"
+    },
+    {
+      "case": "after-code"
+    },
+    {
+      "case": "after-data"
+    }
+  ]
+}

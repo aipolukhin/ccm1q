@@ -1,0 +1,189 @@
+{
+  "normalization": "case-directory-v5",
+  "remap_source_paths": false,
+  "runs": {
+    "after-code": {
+      "exit": 0,
+      "files": {
+        "input.s": "0c82f829ea3ae68071ca2a1782aec62a307436a45fd4a0b11b08670a64d5a0fe"
+      },
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "after-data": {
+      "exit": 0,
+      "files": {
+        "input.s": "70b30e67f574c8701bb1809353dd6d22ed1dfacfd9ccf360dc5ec3c7eb806f2f"
+      },
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "leading-code": {
+      "exit": 0,
+      "files": {
+        "input.s": "07b1184941a821041ab2966f3681e6fc3007212bcdc531b10de9f8959aad009b"
+      },
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "leading-data": {
+      "exit": 0,
+      "files": {
+        "input.s": "902e7c4842970c2ec1730e0d0baecf67d00a05c59231cf1e929471a607d7bbcc"
+      },
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "missing-second": {
+      "exit": 1,
+      "files": {},
+      "stderr": "813521bf5d83b91bea96bfe2533af87542fb2e8883425424817111324101c172",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nested": {
+      "exit": 0,
+      "files": {
+        "compiler.s": "bf01ef51e06f919c3e6f9cc4c388934a1fa9af06a4de5f0a18448f3928b9a5a3"
+      },
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "nested-derived": {
+      "exit": 0,
+      "files": {
+        "input.s": "bf01ef51e06f919c3e6f9cc4c388934a1fa9af06a4de5f0a18448f3928b9a5a3",
+        "main.s": "768f62a0838f144b9024009ed9aa95f5d72e6ddee91863d2f31ebb366e680caa"
+      },
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "single": {
+      "exit": 0,
+      "files": {
+        "compiler.s": "c9ada08fb5b68822d2f76bedef726eafd29bb367b77ae41f44a04f08cef119d8"
+      },
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "single-derived": {
+      "exit": 0,
+      "files": {
+        "header.s": "41d9114b9d9202ebfe58893c4badef593f97f2fc60e1a95f871bb998bd9c930c",
+        "input.s": "c9ada08fb5b68822d2f76bedef726eafd29bb367b77ae41f44a04f08cef119d8"
+      },
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "syntax-second": {
+      "exit": 1,
+      "files": {
+        "input.s": "5713233304e5797a80dc88eec9d61581bcabad376ed376c12df9430999fb758e"
+      },
+      "stderr": "cf3e6cb64c8f900fed30d090fd7b8cd27b50d1d6b2fd5a094b8c0bec032b37fb",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "staged_inputs": {
+    "after-code": {
+      "arguments": [
+        "input.i"
+      ],
+      "comparison_files": {
+        "input.i": "7f1aa75548ae23cd0ac9232259449077e8323cc7320109fb1deccdae0e07aa08",
+        "options.bin": "1eaee02b85142f9c4e6c8d457b5bdfb53224522a77668c9396e2dcdb7e9a49a3"
+      }
+    },
+    "after-data": {
+      "arguments": [
+        "input.i"
+      ],
+      "comparison_files": {
+        "input.i": "319dd903aa9b1ca0a7d76ff72d0bfcb8c31d7e21653031c0dd174757efefc221",
+        "options.bin": "1eaee02b85142f9c4e6c8d457b5bdfb53224522a77668c9396e2dcdb7e9a49a3"
+      }
+    },
+    "leading-code": {
+      "arguments": [
+        "input.i"
+      ],
+      "comparison_files": {
+        "input.i": "d50d3f9273271e86047bfaf00a0e62bb96da1ddbdec4027ef7c2a21ca371a5bd",
+        "options.bin": "1eaee02b85142f9c4e6c8d457b5bdfb53224522a77668c9396e2dcdb7e9a49a3"
+      }
+    },
+    "leading-data": {
+      "arguments": [
+        "input.i"
+      ],
+      "comparison_files": {
+        "input.i": "fae203a871495b26ad8a6882c6f750ad505ae44734777e6aff0418ad362bcf74",
+        "options.bin": "1eaee02b85142f9c4e6c8d457b5bdfb53224522a77668c9396e2dcdb7e9a49a3"
+      }
+    },
+    "missing-second": {
+      "arguments": [
+        "input.i",
+        "absent.i"
+      ],
+      "comparison_files": {
+        "input.i": "13276a02672f4e1aee69d8b3481b2263bfb7ed2ac04fb42cfcc925173d737323",
+        "options.bin": "1eaee02b85142f9c4e6c8d457b5bdfb53224522a77668c9396e2dcdb7e9a49a3"
+      }
+    },
+    "nested": {
+      "arguments": [
+        "input.i"
+      ],
+      "comparison_files": {
+        "header.c": "24e0322a5f176b088f84de9d9fbe051f7606a4389c9b13dbbdaf8e1dd9ad9e57",
+        "input.i": "7f969f8dc27171df4086353588b62b564be087e6d90272963da3b5e49c402727",
+        "main.c": "9247c61a9bb487ea070801292cdee3a929d65fd9f13fc814ed9d7ca42f6af02f",
+        "options.bin": "0e58dfc137e26651406e698baeddd15b475884b85c8499dcfecf412a7216a4f7"
+      }
+    },
+    "nested-derived": {
+      "arguments": [
+        "input.i"
+      ],
+      "comparison_files": {
+        "header.c": "24e0322a5f176b088f84de9d9fbe051f7606a4389c9b13dbbdaf8e1dd9ad9e57",
+        "input.i": "7f969f8dc27171df4086353588b62b564be087e6d90272963da3b5e49c402727",
+        "main.c": "9247c61a9bb487ea070801292cdee3a929d65fd9f13fc814ed9d7ca42f6af02f",
+        "options.bin": "1eaee02b85142f9c4e6c8d457b5bdfb53224522a77668c9396e2dcdb7e9a49a3"
+      }
+    },
+    "single": {
+      "arguments": [
+        "input.i"
+      ],
+      "comparison_files": {
+        "header.c": "24e0322a5f176b088f84de9d9fbe051f7606a4389c9b13dbbdaf8e1dd9ad9e57",
+        "input.i": "97664637d0c957b13bbd1ea7e4d29e09737c85c7c93ddbd4771a85af97a305a8",
+        "main.c": "9247c61a9bb487ea070801292cdee3a929d65fd9f13fc814ed9d7ca42f6af02f",
+        "options.bin": "0e58dfc137e26651406e698baeddd15b475884b85c8499dcfecf412a7216a4f7"
+      }
+    },
+    "single-derived": {
+      "arguments": [
+        "input.i"
+      ],
+      "comparison_files": {
+        "header.c": "24e0322a5f176b088f84de9d9fbe051f7606a4389c9b13dbbdaf8e1dd9ad9e57",
+        "input.i": "97664637d0c957b13bbd1ea7e4d29e09737c85c7c93ddbd4771a85af97a305a8",
+        "main.c": "9247c61a9bb487ea070801292cdee3a929d65fd9f13fc814ed9d7ca42f6af02f",
+        "options.bin": "1eaee02b85142f9c4e6c8d457b5bdfb53224522a77668c9396e2dcdb7e9a49a3"
+      }
+    },
+    "syntax-second": {
+      "arguments": [
+        "input.i",
+        "bad.i"
+      ],
+      "comparison_files": {
+        "bad.i": "a3cf40e1643ba30a3a56dfc095e9437e9689f18d700e01c329fc2a954c34becd",
+        "input.i": "13276a02672f4e1aee69d8b3481b2263bfb7ed2ac04fb42cfcc925173d737323",
+        "options.bin": "1eaee02b85142f9c4e6c8d457b5bdfb53224522a77668c9396e2dcdb7e9a49a3"
+      }
+    }
+  }
+}

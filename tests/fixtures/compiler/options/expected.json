@@ -1,0 +1,27 @@
+{
+  "normalization": "case-directory-v5",
+  "remap_source_paths": false,
+  "runs": {
+    "header-only": {
+      "exit": 1,
+      "files": {},
+      "stderr": "c32aad17013994c168d462b6fd678060f41551608609f6cdb47e38c246752b42",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "staged_inputs": {
+    "header-only": {
+      "arguments": [
+        "input.i"
+      ],
+      "comparison_files": {
+        "input.i": "496ddf00c415bbb129570b7b72fb27cded9e35a60a5cbb0d9305a8ad59b217cb",
+        "options.bin": "064f54bdb375be033a022b9a1cafac89038590870689eea5afc25c5cd88aa01c"
+      },
+      "files": {
+        "input.i": "496ddf00c415bbb129570b7b72fb27cded9e35a60a5cbb0d9305a8ad59b217cb",
+        "options.bin": "064f54bdb375be033a022b9a1cafac89038590870689eea5afc25c5cd88aa01c"
+      }
+    }
+  }
+}
