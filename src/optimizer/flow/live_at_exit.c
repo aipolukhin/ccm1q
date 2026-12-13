@@ -3,7 +3,7 @@
 int *first_live_use(unsigned int *);
 int ccm_template_error(char *Source);
 extern char str_live_at_exit[];
-extern int ccm1q_ref_membership;
+extern int current_invariant_loop;
 int successor_has_bit(int, unsigned int);
 int live_at_exit(unsigned int *live_record)
 {
@@ -21,9 +21,9 @@ int live_at_exit(unsigned int *live_record)
   if ( membership_bit == -1 )
     return 1;
   live = 0;
-  loop_record = ccm1q_ref_membership;
-  if ( (*(unsigned char *)(ccm1q_ref_membership + 24) & 2) != 0 )
-    live = successor_has_bit(*(unsigned int *)(ccm1q_ref_membership + 12), membership_bit);
+  loop_record = current_invariant_loop;
+  if ( (*(unsigned char *)(current_invariant_loop + 24) & 2) != 0 )
+    live = successor_has_bit(*(unsigned int *)(current_invariant_loop + 12), membership_bit);
   for ( exit_chunk = *(unsigned int **)(loop_record + 16); !live && exit_chunk; exit_chunk = (unsigned int *)*exit_chunk )
   {
     for ( exit_index = 0; (signed int)exit_chunk[1] > (signed int)exit_index; ++exit_index )

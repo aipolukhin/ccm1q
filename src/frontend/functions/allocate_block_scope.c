@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-unsigned int bufd_ptrs(void *, int);
-extern void *ccm1q_ref_block_part_pool;
+extern SdsVirtualPool *block_part_pool;
 unsigned int *allocate_block_scope(unsigned int *output_slot)
 {
   unsigned int *record;
 
-  *output_slot = bufd_ptrs(ccm1q_ref_block_part_pool, 28);
+  *output_slot = bufd_ptrs(block_part_pool, 28);
   record = (unsigned int *)*output_slot;
   *record = 0;
   record[1] = 0;

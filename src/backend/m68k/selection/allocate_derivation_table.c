@@ -1,8 +1,8 @@
 /* Allocate eight bytes per derivation entry in the type-part pool. */
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-unsigned int bufd_ptrs(void *, int);
-extern void *type_part_pool;
+extern SdsVirtualPool *type_part_pool;
 unsigned int *allocate_derivation_table(unsigned int *derivation_table_out, int entry_count)
 {
   *derivation_table_out = bufd_ptrs(type_part_pool, 8 * entry_count);

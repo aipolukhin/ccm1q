@@ -5,13 +5,13 @@
 
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *Str1, const char *Str2);
-extern char ccm1q_ref_text_this_12[];
-extern char ccm1q_ref_text_this_13[];
+extern char destination_parameter_object_name[];
+extern char source_parameter_object_name[];
 int copy_words8(unsigned int *, unsigned int *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 int types_assignable(unsigned int *, unsigned int *, int);
-extern char ccm1q_ref_text_this_14[];
+extern char remaining_parameter_object_name[];
 int parameters_assignable(SdsSymbol *target_cursor, SdsSymbol *source_cursor, int mode)
 {
   SdsTypeHeader source;
@@ -37,7 +37,7 @@ int parameters_assignable(SdsSymbol *target_cursor, SdsSymbol *source_cursor, in
       break;
     if ( leading_names )
     {
-      if ( !lib_strcmp(record->name, ccm1q_ref_text_this_12) )
+      if ( !lib_strcmp(record->name, destination_parameter_object_name) )
       {
         leading_record = target_cursor;
         record = *next_parameter_record(&target_cursor, &target_cursor);
@@ -47,7 +47,7 @@ int parameters_assignable(SdsSymbol *target_cursor, SdsSymbol *source_cursor, in
     }
     if ( (*next_parameter_record(&source_cursor, &source_cursor))->record_class == SDS_SYMBOL_FORMAL_END )
       return 0;
-    if ( leading_names && !lib_strcmp(source_cursor->name, ccm1q_ref_text_this_13) )
+    if ( leading_names && !lib_strcmp(source_cursor->name, source_parameter_object_name) )
     {
       if ( (mode & 1) != 0
         && leading_record
@@ -92,7 +92,7 @@ int parameters_assignable(SdsSymbol *target_cursor, SdsSymbol *source_cursor, in
   }
   target_variadic = record->payload & 1;
   record = *next_parameter_record(&source_cursor, &source_cursor);
-  if ( leading_names && record->record_class != SDS_SYMBOL_FORMAL_END && !lib_strcmp(record->name, ccm1q_ref_text_this_14) )
+  if ( leading_names && record->record_class != SDS_SYMBOL_FORMAL_END && !lib_strcmp(record->name, remaining_parameter_object_name) )
   {
     if ( (mode & 1) != 0
       && leading_record

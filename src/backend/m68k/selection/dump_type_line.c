@@ -9,9 +9,9 @@ char *lib_strcpy(char *Destination, const char *Source);
 char *lib_strcat(char *Destination, const char *Source);
 extern char type_dump_open_parenthesis[];
 extern char type_dump_close_parenthesis[];
-extern char ccm1q_ref_text_c_0[];
+extern char type_dump_const_suffix[];
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern char ccm1q_ref_text_v_0[];
+extern char type_dump_volatile_suffix[];
 extern char str_s_3[];
 extern char type_dump_separator[];
 extern char type_dump_line_end[];
@@ -37,9 +37,9 @@ int dump_type_line(SdsTypeHeader *type_header, int indent, FILE *stream, const c
     lib_strcat(line, type_dump_close_parenthesis);
   }
   if ( ccm_qualifier_test(type_header, 0x40u, 1u) )
-    lib_strcat(line, ccm1q_ref_text_c_0);
+    lib_strcat(line, type_dump_const_suffix);
   if ( ccm_qualifier_test(type_header, 0x80u, 2u) )
-    lib_strcat(line, ccm1q_ref_text_v_0);
+    lib_strcat(line, type_dump_volatile_suffix);
   if ( symbol_name )
     return lib_fprintf(
              stream,

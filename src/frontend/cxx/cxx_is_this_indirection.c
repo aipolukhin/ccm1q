@@ -3,7 +3,7 @@
 
 int copy_words8(unsigned int *, unsigned int *);
 int lib_strcmp(const char *Str1, const char *Str2);
-extern char ccm1q_ref_text_this[];
+extern char implicit_object_indirection_name[];
 int types_assignable(unsigned int *, unsigned int *, int);
 int cxx_is_this_indirection(int expression)
 {
@@ -20,7 +20,7 @@ int cxx_is_this_indirection(int expression)
       copy_words8(dereferenced_type, child);
       child = (unsigned int *)child[7];
       if ( *((unsigned char *)child + 10) == 9
-        && !lib_strcmp((const char *)(child[7] + 48), ccm1q_ref_text_this)
+        && !lib_strcmp((const char *)(child[7] + 48), implicit_object_indirection_name)
         && types_assignable(dereferenced_type, (unsigned int *)(child[7] + 24), 0) )
       {
         return true;

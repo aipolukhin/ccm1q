@@ -1,7 +1,8 @@
 /* Allocate and initialize a source-scope owner. Return the caller's output slot. */
 #include "ccm1q_types.h"
+#include "memory_options.h"
 
-extern void *ccm_owner_pool;
+extern SdsVirtualPool *ccm_owner_pool;
 void *ccm_allocate_pool_bytes(void *,int);
 ccm1q_scope_owner_view **ccm_allocate_owner(ccm1q_scope_owner_view **);
 

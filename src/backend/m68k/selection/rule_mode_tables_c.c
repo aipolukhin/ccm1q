@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
 
-extern char *ccm1q_ref_or_assign_rules_table;
+extern char *or_assign_rules_table;
 extern char or_assign_byte_alternate_rule;
-extern char ccm1q_ref_or_assign_forms;
+extern char or_assign_forms;
 extern char *set_word_bits_0_to_7_rule_slot;
 extern char or_assign_byte_rule;
 extern char set_word_bits_0_to_7_rule;
@@ -19,9 +19,9 @@ extern char set_long_bits_24_to_31_rule;
 void rule_mode_tables_c(int mode)
 {
   if ( mode )
-    ccm1q_ref_or_assign_rules_table = &or_assign_byte_alternate_rule;
+    or_assign_rules_table = &or_assign_byte_alternate_rule;
   else
-    ccm1q_ref_or_assign_rules_table = &ccm1q_ref_or_assign_forms;
+    or_assign_rules_table = &or_assign_forms;
   if ( mode )
     set_word_bits_0_to_7_rule_slot = &or_assign_byte_rule;
   else

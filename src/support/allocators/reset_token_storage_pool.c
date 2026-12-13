@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
 int vfree(char *, unsigned int);
-extern void *token_storage_pool;
-unsigned int bufd_ptrs(void *, int);
+extern SdsVirtualPool *token_storage_pool;
 int reset_token_storage_pool(void)
 {
   vfree((char *)token_storage_pool, 0);

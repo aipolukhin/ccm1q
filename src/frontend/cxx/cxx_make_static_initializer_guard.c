@@ -10,7 +10,7 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char str_init_2[];
 char cxx_append_identifier_component(char *name_component);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
-extern SdsSymbol *ccm1q_ref_symbol_out;
+extern SdsSymbol *local_static_guard_symbol;
 int copy_words8(unsigned int *, unsigned int *);
 extern SdsTypeHeader shift_count_type;
 int ccm_new_internal_name_id(void);
@@ -34,9 +34,9 @@ SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *object_record)
   saved_identifier = backend_save_operand_text(&identifier_text);
   lib_strcpy(&identifier_text, str_init_2);
   cxx_append_identifier_component(object_record->name);
-  ccm_create_internal_symbol((int *)&ccm1q_ref_symbol_out, &identifier_text, 8, 0);
-  guard_record = ccm1q_ref_symbol_out;
-  ccm1q_ref_symbol_out->flags |= 9u;
+  ccm_create_internal_symbol((int *)&local_static_guard_symbol, &identifier_text, 8, 0);
+  guard_record = local_static_guard_symbol;
+  local_static_guard_symbol->flags |= 9u;
   copy_words8(&guard_record->type_header.kind_qualifiers, &shift_count_type);
   *nominal_record_label_slot(guard_record) = ccm_new_internal_name_id();
   guard_label = gensym(*nominal_record_label_slot(guard_record));
@@ -45,6 +45,6 @@ SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *object_record)
   add_data_space(3u, 0, guard_alignment, guard_size, guard_label);
   ccm_restore_diagnostic_text(&identifier_text, saved_identifier);
   initialized_value = make_int_constant(1u);
-  guard_expression = make_symbol_value((SdsDerivationEntry *)ccm1q_ref_symbol_out, &shift_count_type, 0);
+  guard_expression = make_symbol_value((SdsDerivationEntry *)local_static_guard_symbol, &shift_count_type, 0);
   return make_assignment(EXPR_ASSIGN, guard_expression, initialized_value);
 }

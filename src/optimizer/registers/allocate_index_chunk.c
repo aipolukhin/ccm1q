@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-unsigned int bufd_ptrs(void *, int);
-extern void *ccm1q_ref_pool;
+extern SdsVirtualPool *index_pool;
 int *allocate_index_chunk(int *result_slot)
 {
   int chunk;
 
-  *result_slot = bufd_ptrs(ccm1q_ref_pool, 256);
+  *result_slot = bufd_ptrs(index_pool, 256);
   chunk = *result_slot;
   *(unsigned int *)chunk = 0;
   *(unsigned short *)(chunk + 4) = 0;

@@ -37,7 +37,7 @@ SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *);
 SdsAction *add_or_note_expression(int);
 extern SdsNameListBlock *initializer_pending_count;
 extern SdsNameListBlock *cxx_local_static_dtors;
-extern SdsSymbol *ccm1q_ref_symbol_out;
+extern SdsSymbol *local_static_guard_symbol;
 int cxx_queue_declared_object_destructor(SdsSymbol *symbol, int scope_kind)
 {
   SdsExpression *variable_node;
@@ -144,7 +144,7 @@ int cxx_queue_declared_object_destructor(SdsSymbol *symbol, int scope_kind)
         add_or_note_expression((int)guard_assignment);
       }
       append_symbol_to_block_list(symbol, &cxx_local_static_dtors);
-      append_symbol_to_block_list(ccm1q_ref_symbol_out, &cxx_local_static_dtors);
+      append_symbol_to_block_list(local_static_guard_symbol, &cxx_local_static_dtors);
     }
   }
   return guard_created;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
 extern char object_mode;
 extern int saved_register_bytes;
@@ -9,11 +10,10 @@ extern int internal_symbol_head;
 extern int internal_symbol_tail;
 extern int identifier_buckets[256];
 int vfree(char *, unsigned int);
-extern void *symbol_pool;
-unsigned int bufd_ptrs(void *, int);
-extern void *node_pool;
+extern SdsVirtualPool *symbol_pool;
+extern SdsVirtualPool *node_pool;
 SdsExpression **node_allocate(SdsExpression **output);
-extern void *ccm1q_ref_type_part_pool;
+extern SdsVirtualPool *type_part_pool;
 unsigned int *allocate_derivation_table(unsigned int *, int);
 int clear_derivation_cache(void);
 int reset_symbol_tables(void)
@@ -34,7 +34,7 @@ int reset_symbol_tables(void)
   output = (SdsExpression *)bufd_ptrs(symbol_pool, 52);
   vfree((char *)node_pool, 0);
   node_allocate(&output);
-  vfree((char *)ccm1q_ref_type_part_pool, 0);
+  vfree((char *)type_part_pool, 0);
   allocate_derivation_table(&output, 1);
   return clear_derivation_cache();
 }

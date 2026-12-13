@@ -1,30 +1,30 @@
 #include "compiler_abi.h"
 
-extern int ccm1q_ref_source_position_stack_storage[];
-extern int ccm1q_ref_source_position_depth_storage;
-extern int ccm1q_ref_current_character_line_storage;
-extern int ccm1q_ref_current_source_line_storage;
+extern int source_position_stack[];
+extern int source_position_depth;
+extern int current_character_line;
+extern int current_source_line;
 int lib_filbuf(FILE *File);
 extern FILE *physical_source_stream;
 extern int source_at_line_start;
 int lib_ungetc(int Character, FILE *Stream);
 int ccm_pragma_warning(char *Source);
-extern char ccm1q_ref_text_missing_newline[];
+extern char missing_final_newline_warning[];
 int src_push(int);
 int source_getc(void)
 {
   int character;
   int following;
 
-  if ( ccm1q_ref_source_position_depth_storage )
+  if ( source_position_depth )
   {
-    return ccm1q_ref_source_position_stack_storage[--ccm1q_ref_source_position_depth_storage];
+    return source_position_stack[--source_position_depth];
   }
   else
   {
     while ( 1 )
     {
-      ccm1q_ref_current_character_line_storage = ccm1q_ref_current_source_line_storage;
+      current_character_line = current_source_line;
       if ( --physical_source_stream->_cnt < 0 )
         character = lib_filbuf(physical_source_stream);
       else
@@ -33,7 +33,7 @@ int source_getc(void)
         break;
       if ( character == 10 )
       {
-        ++ccm1q_ref_current_source_line_storage;
+        ++current_source_line;
         source_at_line_start = 1;
         return character;
       }
@@ -52,15 +52,15 @@ int source_getc(void)
         source_at_line_start = 0;
         return character;
       }
-      ++ccm1q_ref_current_source_line_storage;
+      ++current_source_line;
     }
     if ( !source_at_line_start )
     {
-      ccm_pragma_warning(ccm1q_ref_text_missing_newline);
+      ccm_pragma_warning(missing_final_newline_warning);
       src_push(-1);
       character = 10;
-      ++ccm1q_ref_current_source_line_storage;
-      ++ccm1q_ref_current_character_line_storage;
+      ++current_source_line;
+      ++current_character_line;
     }
     return character;
   }

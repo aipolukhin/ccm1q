@@ -2,7 +2,7 @@
 
 int cost_threshold(int signed_kind, int signed_marker);
 int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
-extern SdsCostPair ccm1q_ref_coefficients;
+extern SdsCostPair expression_spill_cost;
 extern int registers_taken;
 extern int allocation_size;
 long long avail_asn(void *selection_bitmap, int reset_event_flags);
@@ -13,7 +13,7 @@ int record_allocation(int, char, int);
 int backend_clone_expression_form(int, int);
 int ccm_make_register_load(int, int);
 SdsAction *bb_acexp(unsigned int event_index, SdsExpression *expression, unsigned int sequence);
-extern unsigned int ccm1q_ref_sequence;
+extern unsigned int expression_action_sequence;
 int mark_register_lives(int, int);
 int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char *already_placed)
 {
@@ -31,7 +31,7 @@ int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char
   if ( binding->cost_kind == 18 )
   {
     for ( parent_binding = binding->cost_parent_chain; parent_binding && parent_binding->cost_kind == 18; parent_binding = parent_binding->cost_parent_chain )
-      threshold += weighted_cost(0, &ccm1q_ref_coefficients);
+      threshold += weighted_cost(0, &expression_spill_cost);
   }
   if ( binding->weighted_score < threshold )
     return 1;
@@ -61,7 +61,7 @@ int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char
   owner->selected_register = chosen_register;
   expression_clone = backend_clone_expression_form((int)node, 1);
   register_load = (SdsExpression *)ccm_make_register_load(expression_clone, chosen_register);
-  bb_acexp(owner->location_event_index, register_load, ++ccm1q_ref_sequence);
+  bb_acexp(owner->location_event_index, register_load, ++expression_action_sequence);
   mark_register_lives(0, chosen_register);
   if ( *already_placed )
     return 1;

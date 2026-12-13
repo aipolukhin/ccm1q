@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "options_file.h"
 #include "instruction_rules.h"
 
@@ -24,7 +25,7 @@ void ccm_walk_temporary_register_nodes(int, void (*)(int, int), int);
 extern SdsTypeHeader *codegen_expression_root;
 void ccm_spill_if_conflicting(int, int);
 int vfree(char *, unsigned int);
-extern void *node_pool;
+extern SdsVirtualPool *node_pool;
 extern unsigned int ccm_busy_register_mask;
 extern int registers_taken;
 void invalidate_dependency_mask(unsigned int invalidated_mask);

@@ -3,7 +3,7 @@
 unsigned int *take_and_add_member(int, int, char, unsigned int *);
 void decrement_tree_counts(unsigned int *);
 extern int last_natural_loop;
-extern int ccm1q_ref_loop_roots;
+extern int loop_roots;
 int dissolve_loop(int parent_record, int loop_record)
 {
   int result;
@@ -34,7 +34,7 @@ int dissolve_loop(int parent_record, int loop_record)
   }
   predecessor_loop = 0;
   if ( *(unsigned int *)(loop_record + 20) == 1 )
-    sibling_walk = ccm1q_ref_loop_roots;
+    sibling_walk = loop_roots;
   else
     sibling_walk = *(unsigned int *)(*(unsigned int *)loop_record + 8);
   while ( sibling_walk != loop_record )
@@ -48,7 +48,7 @@ int dissolve_loop(int parent_record, int loop_record)
   }
   else if ( *(unsigned int *)(loop_record + 20) == 1 )
   {
-    ccm1q_ref_loop_roots = *(unsigned int *)(loop_record + 4);
+    loop_roots = *(unsigned int *)(loop_record + 4);
   }
   else
   {

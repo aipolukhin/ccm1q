@@ -1,16 +1,16 @@
 #include "compiler_abi.h"
 
-extern int ccm1q_ref_rewrite_use_free_list_storage;
+extern int rewrite_use_free_list;
 SdsSourceRewriteUse **allocate_rewrite_use(SdsSourceRewriteUse **output);
 SdsSourceRewriteUse *new_rewrite_use(void)
 {
   SdsSourceRewriteUse *output;
   SdsSourceRewriteUse *record;
 
-  if ( ccm1q_ref_rewrite_use_free_list_storage )
+  if ( rewrite_use_free_list )
   {
-    output = (SdsSourceRewriteUse *)ccm1q_ref_rewrite_use_free_list_storage;
-    ccm1q_ref_rewrite_use_free_list_storage = *(unsigned int *)ccm1q_ref_rewrite_use_free_list_storage;
+    output = (SdsSourceRewriteUse *)rewrite_use_free_list;
+    rewrite_use_free_list = *(unsigned int *)rewrite_use_free_list;
   }
   else
   {

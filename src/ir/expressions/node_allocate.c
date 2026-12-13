@@ -1,7 +1,8 @@
 /* Allocate an expression and clear its bookkeeping fields. */
 #include "ccm1q_types.h"
+#include "memory_options.h"
 
-extern void *node_pool;
+extern SdsVirtualPool *node_pool;
 void *ccm1q_allocate_node(void *pool, ccm1q_i16 bytes);
 
 ccm1q_expression_view **ccm1q_node_allocate(ccm1q_expression_view **output)

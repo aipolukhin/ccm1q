@@ -7,7 +7,7 @@ SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 extern int (*reaching_definitions_block_filter)(unsigned int);
-unsigned int ccm1q_ref_dump_reaching_definitions_sweep(SdsSourceFlowBlock *, int);
+unsigned int dump_reaching_definitions_sweep(SdsSourceFlowBlock *, int);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 extern unsigned int alias_definition_index_limit;
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
@@ -47,7 +47,7 @@ unsigned int rd_solve(void)
   do
   {
     if ( compiler_options.dump_function_passes )
-      ccm1q_ref_dump_reaching_definitions_sweep(ccm1q_flow_tail, ++sweep);
+      dump_reaching_definitions_sweep(ccm1q_flow_tail, ++sweep);
     changed = 0;
     for ( swept = ccm1q_flow_tail; swept; swept = swept->next_in_flow_order )
     {

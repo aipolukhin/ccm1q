@@ -2,7 +2,7 @@
 
 extern char *assign_rules;
 extern char byte_clear_alternate_assignment_rule;
-extern char ccm1q_ref_assign_supplementary_forms;
+extern char assign_supplementary_forms;
 extern char *clear_word_assignment_rule_slot;
 extern char word_clear_alternate_assignment_rule;
 extern char clear_word_assignment_rule;
@@ -14,7 +14,7 @@ void rule_mode_tables_e(int mode)
   if ( mode )
     assign_rules = &byte_clear_alternate_assignment_rule;
   else
-    assign_rules = &ccm1q_ref_assign_supplementary_forms;
+    assign_rules = &assign_supplementary_forms;
   if ( mode )
     clear_word_assignment_rule_slot = &word_clear_alternate_assignment_rule;
   else

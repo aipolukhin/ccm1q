@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "statement_allocation.h"
 
 unsigned int reset_analysis_state(void);
@@ -6,18 +7,18 @@ extern SdsBasicBlock *unit_block;
 SdsAction *init_block_tail(int);
 extern int current_block;
 int vfree(char *, unsigned int);
-extern void *ccm1q_ref_block_part_pool;
-extern void *ccm1q_ref_action_part_pool;
-extern void *ccm1q_ref_pool;
-extern void *ccm1q_ref_assignment_pool;
-extern void *ccm1q_ref_predecessor_pool;
-extern void *bitmap_pool;
-extern void *ccm1q_ref_loop_pool;
-extern void *ccm1q_ref_member_pool;
-extern void *ccm_owner_pool;
-extern void *ccm1q_ref_object_reference_pool;
+extern SdsVirtualPool *block_part_pool;
+extern SdsVirtualPool *action_part_pool;
+extern SdsVirtualPool *index_pool;
+extern SdsVirtualPool *assignment_pool;
+extern SdsVirtualPool *predecessor_pool;
+extern SdsVirtualPool *bitmap_pool;
+extern SdsVirtualPool *loop_pool;
+extern SdsVirtualPool *member_pool;
+extern SdsVirtualPool *ccm_owner_pool;
+extern SdsVirtualPool *object_reference_pool;
 void __stdcall reset_state(void);
-int reset_pred_chunk_free_list(void);
+void reset_pred_chunk_free_list(void);
 int ccm_template_error(char *Source);
 extern char str_initgen[];
 int new_block(void);
@@ -44,19 +45,19 @@ int init_generation(struct SdsBasicBlock *resume_block)
     }
     else if ( unit_block->next == resume_block )
     {
-      vfree((char *)ccm1q_ref_block_part_pool, (unsigned int)resume_block);
-      if ( ccm1q_ref_action_part_pool != ccm1q_ref_block_part_pool )
-        vfree((char *)ccm1q_ref_action_part_pool, 0);
-      if ( ccm1q_ref_block_part_pool != ccm1q_ref_pool )
-        vfree((char *)ccm1q_ref_pool, 0);
-      if ( ccm1q_ref_block_part_pool != ccm1q_ref_assignment_pool )
-        vfree((char *)ccm1q_ref_assignment_pool, 0);
-      vfree((char *)ccm1q_ref_predecessor_pool, 0);
+      vfree((char *)block_part_pool, (unsigned int)resume_block);
+      if ( action_part_pool != block_part_pool )
+        vfree((char *)action_part_pool, 0);
+      if ( block_part_pool != index_pool )
+        vfree((char *)index_pool, 0);
+      if ( block_part_pool != assignment_pool )
+        vfree((char *)assignment_pool, 0);
+      vfree((char *)predecessor_pool, 0);
       vfree((char *)bitmap_pool, 0);
-      vfree((char *)ccm1q_ref_loop_pool, 0);
-      vfree((char *)ccm1q_ref_member_pool, 0);
+      vfree((char *)loop_pool, 0);
+      vfree((char *)member_pool, 0);
       vfree((char *)ccm_owner_pool, 0);
-      vfree((char *)ccm1q_ref_object_reference_pool, 0);
+      vfree((char *)object_reference_pool, 0);
       reset_state();
       reset_pred_chunk_free_list();
       init_block_tail((int)unit_block);

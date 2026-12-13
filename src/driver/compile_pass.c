@@ -6,7 +6,7 @@
 
 extern int source_file_count;
 extern char no_input_file_message[];
-int open_token_space(void);
+void open_token_space(void);
 int open_listing_output(void);
 unsigned int init_backend_tables(void);
 extern char explicit_output_with_multiple_inputs[];

@@ -141,8 +141,8 @@
   },
   "alloc_expression": {
     "allocation_size": "ccm_link_allocation_size",
-    "ccm1q_ref_sequence": "ccm_link_sequence",
-    "ccm1q_ref_coefficients": "ccm_link_coefficients",
+    "expression_action_sequence": "ccm_link_expression_action_sequence",
+    "expression_spill_cost": "ccm_link_expression_spill_cost",
     "registers_taken": "ccm_link_registers_taken"
   },
   "make_lifetimes": {
@@ -537,15 +537,15 @@
   },
   "init_generation": {
     "statement_allocation_chunks": "ccm_link_statement_allocation_chunks",
-    "ccm1q_ref_block_part_pool": "ccm_link_block_part_pool",
-    "ccm1q_ref_action_part_pool": "ccm_link_action_part_pool",
-    "ccm1q_ref_predecessor_pool": "ccm_link_predecessor_pool",
-    "ccm1q_ref_pool": "ccm_link_pool",
-    "ccm1q_ref_loop_pool": "ccm_link_loop_pool",
-    "ccm1q_ref_member_pool": "ccm_link_member_pool",
+    "block_part_pool": "ccm_link_block_part_pool",
+    "action_part_pool": "ccm_link_action_part_pool",
+    "predecessor_pool": "ccm_link_predecessor_pool",
+    "index_pool": "ccm_link_index_pool",
+    "loop_pool": "ccm_link_loop_pool",
+    "member_pool": "ccm_link_member_pool",
     "bitmap_pool": "ccm_link_bitmap_pool",
-    "ccm1q_ref_object_reference_pool": "ccm_link_object_reference_pool",
-    "ccm1q_ref_assignment_pool": "ccm_link_assignment_pool",
+    "object_reference_pool": "ccm_link_object_reference_pool",
+    "assignment_pool": "ccm_link_assignment_pool",
     "ccm_owner_pool": "ccm_link_ccm_owner_pool",
     "current_block": "ccm_link_current_block",
     "shift_registers": "ccm_link_shift_registers",
@@ -774,15 +774,15 @@
     "temporaries_closed": "ccm_link_temporaries_closed"
   },
   "bv_test": {
-    "ccm1q_ref_bit_masks_storage": "ccm_link_bit_masks_storage",
+    "bitmap_bit_masks": "ccm_link_bitmap_bit_masks",
     "str_bv_test": "ccm_link_str_bv_test"
   },
   "bv_test_set": {
-    "bit_masks": "ccm_link_bit_masks_storage",
+    "bit_masks": "ccm_link_bitmap_bit_masks",
     "invalid_bitmap_index": "ccm_link_invalid_bitmap_index"
   },
   "bv_set": {
-    "ccm1q_ref_bit_masks_storage": "ccm_link_bit_masks_storage",
+    "bitmap_bit_masks": "ccm_link_bitmap_bit_masks",
     "str_bv_set": "ccm_link_str_bv_set"
   },
   "bv_and": {
@@ -829,7 +829,7 @@
     "bitmap_pool": "ccm_link_bitmap_pool"
   },
   "bv_next_set": {
-    "ccm1q_ref_bit_masks_storage": "ccm_link_bit_masks_storage"
+    "bitmap_bit_masks": "ccm_link_bitmap_bit_masks"
   },
   "compound_statement": {
     "block_nesting_depth": "ccm_link_block_nesting_depth",
@@ -941,7 +941,7 @@
     "str_insea": "ccm_link_str_insea"
   },
   "cxx_is_this_indirection": {
-    "ccm1q_ref_text_this": "ccm_link_text_this",
+    "implicit_object_indirection_name": "ccm_link_implicit_object_indirection_name",
     "lib_strcmp": "ccm_link_lib_strcmp"
   },
   "cxx_undeclared_name": {
@@ -963,7 +963,7 @@
     "conversion_target_type": "ccm_link_conversion_target_type"
   },
   "cxx_resolve_member_call_arguments": {
-    "ccm1q_ref_text_this_0": "ccm_link_text_this_0",
+    "member_call_object_parameter_name": "ccm_link_member_call_object_parameter_name",
     "cxx_function_record": "ccm_link_cxx_function_record",
     "cxx_referenced_static_functions": "ccm_link_cxx_referenced_static_functions",
     "identifier_text": "ccm_link_identifier_text",
@@ -999,7 +999,7 @@
   },
   "cxx_unknown_formal_derivation": {
     "unknown_formal_derivation_initialized": "ccm_link_unknown_formal_derivation_initialized",
-    "ccm1q_ref_derivation_table_out": "ccm_link_derivation_table_out"
+    "unspecified_formal_derivation": "ccm_link_unspecified_formal_derivation"
   },
   "cxx_choose_overload_candidate": {
     "lib_memcpy": "ccm_link_lib_memcpy",
@@ -1044,7 +1044,7 @@
     "asm_output": "ccm_link_asm_output",
     "lib_remove": "ccm_link_lib_remove",
     "lib_access": "ccm_link_lib_access",
-    "ccm1q_ref_text_s_16": "ccm_link_text_s_16",
+    "assembly_filename_suffix": "ccm_link_assembly_filename_suffix",
     "standard_output_filename": "ccm_link_standard_output_filename",
     "debug_output_file": "ccm_link_debug_output_file",
     "error_count": "ccm_link_error_count",
@@ -1214,31 +1214,31 @@
     "str_unable_to_read": "ccm_link_str_unable_to_read"
   },
   "set_source_stream": {
-    "ccm1q_ref_current_source_line_storage": "ccm_link_current_source_line_storage",
+    "current_source_line": "ccm_link_current_source_line",
     "source_at_line_start": "ccm_link_source_at_line_start",
     "physical_source_stream": "ccm_link_physical_source_stream"
   },
   "source_char_line": {
-    "ccm1q_ref_current_character_line_storage": "ccm_link_current_character_line_storage"
+    "current_character_line": "ccm_link_current_character_line"
   },
   "set_source_line": {
-    "current_character_line": "ccm_link_current_character_line_storage",
-    "current_source_line": "ccm_link_current_source_line_storage"
+    "current_character_line": "ccm_link_current_character_line",
+    "current_source_line": "ccm_link_current_source_line"
   },
   "source_getc": {
-    "ccm1q_ref_text_missing_newline": "ccm_link_text_missing_newline",
-    "ccm1q_ref_source_position_depth_storage": "ccm_link_source_position_depth_storage",
-    "ccm1q_ref_current_source_line_storage": "ccm_link_current_source_line_storage",
-    "ccm1q_ref_current_character_line_storage": "ccm_link_current_character_line_storage",
+    "missing_final_newline_warning": "ccm_link_missing_final_newline_warning",
+    "source_position_depth": "ccm_link_source_position_depth",
+    "current_source_line": "ccm_link_current_source_line",
+    "current_character_line": "ccm_link_current_character_line",
     "source_at_line_start": "ccm_link_source_at_line_start",
     "physical_source_stream": "ccm_link_physical_source_stream",
-    "ccm1q_ref_source_position_stack_storage": "ccm_link_source_position_stack_storage",
+    "source_position_stack": "ccm_link_source_position_stack",
     "lib_filbuf": "ccm_link_lib_filbuf",
     "lib_ungetc": "ccm_link_lib_ungetc"
   },
   "src_push": {
-    "source_position_depth": "ccm_link_source_position_depth_storage",
-    "source_position_stack": "ccm_link_source_position_stack_storage",
+    "source_position_depth": "ccm_link_source_position_depth",
+    "source_position_stack": "ccm_link_source_position_stack",
     "str_src_push": "ccm_link_str_src_push"
   },
   "listing_note_label": {
@@ -1257,7 +1257,7 @@
     "token_position": "ccm_link_token_position"
   },
   "open_listing_output": {
-    "ccm1q_ref_text_a_0": "ccm_link_text_a_0",
+    "listing_append_mode": "ccm_link_listing_append_mode",
     "listing_file_name": "ccm_link_listing_file_name",
     "listing_line_cache": "ccm_link_listing_line_cache",
     "listing_open": "ccm_link_listing_open",
@@ -1376,17 +1376,17 @@
   },
   "print_space_sizes": {
     "token_storage_pool": "ccm_link_token_storage_pool",
-    "ccm1q_ref_type_part_pool": "ccm_link_type_part_pool",
-    "ccm1q_ref_block_part_pool": "ccm_link_block_part_pool",
-    "ccm1q_ref_action_part_pool": "ccm_link_action_part_pool",
-    "ccm1q_ref_predecessor_pool": "ccm_link_predecessor_pool",
-    "ccm1q_ref_pool": "ccm_link_pool",
-    "ccm1q_ref_loop_pool": "ccm_link_loop_pool",
-    "ccm1q_ref_member_pool": "ccm_link_member_pool",
+    "type_part_pool": "ccm_link_type_part_pool",
+    "block_part_pool": "ccm_link_block_part_pool",
+    "action_part_pool": "ccm_link_action_part_pool",
+    "predecessor_pool": "ccm_link_predecessor_pool",
+    "index_pool": "ccm_link_index_pool",
+    "loop_pool": "ccm_link_loop_pool",
+    "member_pool": "ccm_link_member_pool",
     "bitmap_pool": "ccm_link_bitmap_pool",
-    "ccm1q_ref_object_reference_pool": "ccm_link_object_reference_pool",
-    "ccm1q_ref_tail_merge_pool": "ccm_link_tail_merge_pool",
-    "ccm1q_ref_assignment_pool": "ccm_link_assignment_pool",
+    "object_reference_pool": "ccm_link_object_reference_pool",
+    "tail_merge_pool": "ccm_link_tail_merge_pool",
+    "assignment_pool": "ccm_link_assignment_pool",
     "ccm_owner_pool": "ccm_link_ccm_owner_pool",
     "compiler_options": "ccm_link_compiler_options",
     "keep_output_flag": "ccm_link_keep_output_flag",
@@ -1455,7 +1455,7 @@
     "keyword_table": "ccm_link_keyword_table"
   },
   "get_token": {
-    "ccm1q_ref_text_line": "ccm_link_text_line",
+    "line_directive_keyword": "ccm_link_line_directive_keyword",
     "diagnostic_position": "ccm_link_diagnostic_position",
     "diagnostic_position_alternate": "ccm_link_diagnostic_position_alternate",
     "lib_strcmp": "ccm_link_lib_strcmp",
@@ -1679,7 +1679,7 @@
   },
   "save_registers": {
     "asm_output": "ccm_link_asm_output",
-    "ccm1q_ref_text_r_1": "ccm_link_text_r_1",
+    "saved_register_label_prefix": "ccm_link_saved_register_label_prefix",
     "compiler_options": "ccm_link_compiler_options",
     "current_function_symbol": "ccm_link_current_function_symbol",
     "ds_b_directive": "ccm_link_ds_b_directive",
@@ -1734,7 +1734,7 @@
   },
   "restore_registers": {
     "asm_output": "ccm_link_asm_output",
-    "ccm1q_ref_text_r_1": "ccm_link_text_r_1",
+    "saved_register_label_prefix": "ccm_link_saved_register_label_prefix",
     "compiler_options": "ccm_link_compiler_options",
     "current_function_symbol": "ccm_link_current_function_symbol",
     "lib_fprintf": "ccm_link_lib_fprintf",
@@ -1817,8 +1817,8 @@
   },
   "emit_switch_jump": {
     "asm_output": "ccm_link_asm_output",
-    "ccm1q_ref_text_dc_l": "ccm_link_text_dc_l",
-    "ccm1q_ref_text_dc_w": "ccm_link_text_dc_w",
+    "long_data_directive_text": "ccm_link_long_data_directive_text",
+    "word_data_directive_text": "ccm_link_word_data_directive_text",
     "compiler_options": "ccm_link_compiler_options",
     "function_pointer_width": "ccm_link_function_pointer_width",
     "lib_fprintf": "ccm_link_lib_fprintf",
@@ -2215,17 +2215,17 @@
   },
   "open_pools": {
     "statement_allocation_chunks": "ccm_link_statement_allocation_chunks",
-    "ccm1q_ref_type_part_pool": "ccm_link_type_part_pool",
-    "ccm1q_ref_block_part_pool": "ccm_link_block_part_pool",
-    "ccm1q_ref_action_part_pool": "ccm_link_action_part_pool",
-    "ccm1q_ref_predecessor_pool": "ccm_link_predecessor_pool",
-    "ccm1q_ref_pool": "ccm_link_pool",
-    "ccm1q_ref_loop_pool": "ccm_link_loop_pool",
-    "ccm1q_ref_member_pool": "ccm_link_member_pool",
+    "type_part_pool": "ccm_link_type_part_pool",
+    "block_part_pool": "ccm_link_block_part_pool",
+    "action_part_pool": "ccm_link_action_part_pool",
+    "predecessor_pool": "ccm_link_predecessor_pool",
+    "index_pool": "ccm_link_index_pool",
+    "loop_pool": "ccm_link_loop_pool",
+    "member_pool": "ccm_link_member_pool",
     "bitmap_pool": "ccm_link_bitmap_pool",
-    "ccm1q_ref_object_reference_pool": "ccm_link_object_reference_pool",
-    "ccm1q_ref_tail_merge_pool": "ccm_link_tail_merge_pool",
-    "ccm1q_ref_assignment_pool": "ccm_link_assignment_pool",
+    "object_reference_pool": "ccm_link_object_reference_pool",
+    "tail_merge_pool": "ccm_link_tail_merge_pool",
+    "assignment_pool": "ccm_link_assignment_pool",
     "ccm_owner_pool": "ccm_link_ccm_owner_pool",
     "node_pool": "ccm_link_node_pool",
     "saved_token_pool": "ccm_link_saved_token_pool",
@@ -2241,7 +2241,7 @@
     "type_part_pool": "ccm_link_type_part_pool"
   },
   "allocate_flow_block": {
-    "ccm1q_ref_block_part_pool": "ccm_link_block_part_pool"
+    "block_part_pool": "ccm_link_block_part_pool"
   },
   "allocate_switch_table": {
     "block_part_pool": "ccm_link_block_part_pool"
@@ -2250,10 +2250,10 @@
     "block_part_pool": "ccm_link_block_part_pool"
   },
   "alloc_action": {
-    "ccm1q_ref_action_part_pool": "ccm_link_action_part_pool"
+    "action_part_pool": "ccm_link_action_part_pool"
   },
   "allocate_item": {
-    "ccm1q_ref_action_part_pool": "ccm_link_action_part_pool"
+    "action_part_pool": "ccm_link_action_part_pool"
   },
   "allocate_block_part_cell": {
     "block_part_pool": "ccm_link_block_part_pool"
@@ -2268,13 +2268,13 @@
     "action_part_pool": "ccm_link_action_part_pool"
   },
   "allocate_action_bytes": {
-    "ccm1q_ref_action_part_pool": "ccm_link_action_part_pool"
+    "action_part_pool": "ccm_link_action_part_pool"
   },
   "allocate_binding": {
-    "ccm1q_ref_block_part_pool": "ccm_link_block_part_pool"
+    "block_part_pool": "ccm_link_block_part_pool"
   },
   "allocate_block_scope": {
-    "ccm1q_ref_block_part_pool": "ccm_link_block_part_pool"
+    "block_part_pool": "ccm_link_block_part_pool"
   },
   "allocate_mode_stack_cell": {
     "saved_token_pool": "ccm_link_saved_token_pool"
@@ -2283,10 +2283,10 @@
     "saved_token_pool": "ccm_link_saved_token_pool"
   },
   "allocate_spill_record": {
-    "ccm1q_ref_block_part_pool": "ccm_link_block_part_pool"
+    "block_part_pool": "ccm_link_block_part_pool"
   },
   "allocate_block20": {
-    "ccm1q_ref_block_part_pool": "ccm_link_block_part_pool"
+    "block_part_pool": "ccm_link_block_part_pool"
   },
   "allocate_saved_token": {
     "saved_token_pool": "ccm_link_saved_token_pool"
@@ -2301,17 +2301,17 @@
     "block_part_pool": "ccm_link_block_part_pool"
   },
   "allocate_index_chunk": {
-    "ccm1q_ref_pool": "ccm_link_pool"
+    "index_pool": "ccm_link_index_pool"
   },
   "ccm_allocate_owner": {
     "ccm_allocate_pool_bytes": "bufd_ptrs",
     "ccm_owner_pool": "ccm_link_ccm_owner_pool"
   },
   "allocate_rewrite_use": {
-    "ccm1q_ref_object_reference_pool": "ccm_link_object_reference_pool"
+    "object_reference_pool": "ccm_link_object_reference_pool"
   },
   "allocate_related_record": {
-    "ccm1q_ref_object_reference_pool": "ccm_link_object_reference_pool"
+    "object_reference_pool": "ccm_link_object_reference_pool"
   },
   "allocate_statement_allocation_chunk": {
     "assignment_pool": "ccm_link_assignment_pool"
@@ -2358,7 +2358,7 @@
     "str_maximum_number_of_class_qualifie": "ccm_link_str_maximum_number_of_class_qualifie"
   },
   "cxx_member_definition": {
-    "ccm1q_ref_text_this_1": "ccm_link_text_this_1",
+    "member_definition_object_parameter_name": "ccm_link_member_definition_object_parameter_name",
     "cxx_deferred_definitions": "ccm_link_cxx_deferred_definitions",
     "cxx_lookup_pending": "ccm_link_cxx_lookup_pending",
     "cxx_operator_symbol": "ccm_link_cxx_operator_symbol",
@@ -2477,7 +2477,7 @@
     "str_cpythis": "ccm_link_str_cpythis"
   },
   "cxx_make_static_initializer_guard": {
-    "ccm1q_ref_symbol_out": "ccm_link_symbol_out",
+    "local_static_guard_symbol": "ccm_link_local_static_guard_symbol",
     "identifier_text": "ccm_link_identifier_text",
     "lib_strcpy": "ccm_link_lib_strcpy",
     "shift_count_type": "ccm_link_shift_count_type",
@@ -2524,7 +2524,7 @@
     "str_incompatible_type_for_referenc": "ccm_link_str_incompatible_type_for_referenc"
   },
   "finish_initializer": {
-    "ccm1q_ref_symbol_out": "ccm_link_symbol_out",
+    "local_static_guard_symbol": "ccm_link_local_static_guard_symbol",
     "home_frames_off": "ccm_link_home_frames_off",
     "initializer_aggregate": "ccm_link_initializer_aggregate",
     "initializer_pending_count": "ccm_link_initializer_pending_count",
@@ -2651,13 +2651,13 @@
     "str_vlookup": "ccm_link_str_vlookup"
   },
   "cxx_this_symbol": {
-    "ccm1q_ref_text_this_6": "ccm_link_text_this_6",
+    "implicit_object_lookup_name": "ccm_link_implicit_object_lookup_name",
     "current_function_symbol": "ccm_link_current_function_symbol",
     "function_type": "ccm_link_function_type",
     "lib_strcmp": "ccm_link_lib_strcmp"
   },
   "encode_argument_types": {
-    "ccm1q_ref_text_this_7": "ccm_link_text_this_7",
+    "encoded_argument_object_name": "ccm_link_encoded_argument_object_name",
     "compiler_options": "ccm_link_compiler_options",
     "lib_strcmp": "ccm_link_lib_strcmp"
   },
@@ -2972,7 +2972,7 @@
     "derivation_cache": "ccm_link_derivation_cache"
   },
   "begin_parameter_scope": {
-    "ccm1q_ref_text_this_8": "ccm_link_text_this_8",
+    "implicit_object_parameter_name": "ccm_link_implicit_object_parameter_name",
     "compiler_options": "ccm_link_compiler_options",
     "cxx_lookup_pending": "ccm_link_cxx_lookup_pending",
     "identifier_text": "ccm_link_identifier_text",
@@ -3257,7 +3257,7 @@
   },
   "cxx_queue_declared_object_destructor": {
     "void_type_header": "ccm_link_void_type_header",
-    "ccm1q_ref_symbol_out": "ccm_link_symbol_out",
+    "local_static_guard_symbol": "ccm_link_local_static_guard_symbol",
     "cxx_local_static_dtors": "ccm_link_cxx_local_static_dtors",
     "cxx_parameter_destructor_count": "ccm_link_cxx_parameter_destructor_count",
     "cxx_parameter_destructors": "ccm_link_cxx_parameter_destructors",
@@ -3804,15 +3804,15 @@
   "reset_analysis_state": {
     "block_ordinal_count": "ccm_link_block_ordinal_count",
     "block_set_bits": "ccm_link_block_set_bits",
-    "ccm1q_ref_pool": "ccm_link_pool",
-    "ccm1q_ref_definition_handle_table_storage": "ccm_link_definition_handle_table_storage",
-    "ccm1q_ref_block_handle_chunks": "ccm_link_block_handle_chunks",
-    "ccm1q_ref_lifetime_handle_chunks": "ccm_link_lifetime_handle_chunks",
-    "ccm1q_ref_owner_ordinal_limit_storage": "ccm_link_owner_ordinal_limit_storage",
-    "ccm1q_ref_words": "ccm_link_words",
-    "ccm1q_ref_variable_handle_chunks": "ccm_link_variable_handle_chunks",
-    "ccm1q_ref_object_handle_chunks": "ccm_link_object_handle_chunks",
-    "ccm1q_ref_lifetime_ordinal_count_storage": "ccm_link_lifetime_ordinal_count_storage",
+    "index_pool": "ccm_link_index_pool",
+    "definition_handle_table": "ccm_link_definition_handle_table",
+    "block_handle_chunks": "ccm_link_block_handle_chunks",
+    "lifetime_handle_chunks": "ccm_link_lifetime_handle_chunks",
+    "owner_ordinal_limit": "ccm_link_owner_ordinal_limit",
+    "action_handle_chunks": "ccm_link_action_handle_chunks",
+    "variable_handle_chunks": "ccm_link_variable_handle_chunks",
+    "object_handle_chunks": "ccm_link_object_handle_chunks",
+    "lifetime_ordinal_count": "ccm_link_lifetime_ordinal_count",
     "compiler_options": "ccm_link_compiler_options",
     "definition_count": "ccm_link_definition_count",
     "definition_set_bits": "ccm_link_definition_set_bits",
@@ -3824,7 +3824,7 @@
   },
   "block_ordinal": {
     "block_ordinal_count": "ccm_link_block_ordinal_count",
-    "ccm1q_ref_block_handle_chunks": "ccm_link_block_handle_chunks",
+    "block_handle_chunks": "ccm_link_block_handle_chunks",
     "str_too_many_blocks": "ccm_link_str_too_many_blocks"
   },
   "get_block_handle": {
@@ -3837,17 +3837,17 @@
   },
   "action_event_index": {
     "statement_count": "ccm_link_statement_count",
-    "statement_handle_table": "ccm_link_words",
+    "statement_handle_table": "ccm_link_action_handle_chunks",
     "str_too_many_actions": "ccm_link_str_too_many_actions"
   },
   "get_act_handle": {
-    "ccm1q_ref_words": "ccm_link_words",
+    "action_handle_chunks": "ccm_link_action_handle_chunks",
     "statement_count": "ccm_link_statement_count",
     "str_get_act_handle": "ccm_link_str_get_act_handle"
   },
   "ccm_assign_owner_ordinal": {
     "owner_ordinal_count": "ccm_link_owner_ordinal_count",
-    "owner_ordinal_limit": "ccm_link_owner_ordinal_limit_storage",
+    "owner_ordinal_limit": "ccm_link_owner_ordinal_limit",
     "owner_ordinal_table": "ccm_link_object_handle_chunks",
     "scope_owner_list": "ccm_link_scope_owner_list"
   },
@@ -3857,7 +3857,7 @@
     "str_get_object_handle": "ccm_link_str_get_object_handle"
   },
   "ccm_assign_owner_membership": {
-    "ccm1q_ref_variable_handle_chunks": "ccm_link_variable_handle_chunks",
+    "variable_handle_chunks": "ccm_link_variable_handle_chunks",
     "membership_count": "ccm_link_membership_count",
     "str_too_many_variables": "ccm_link_str_too_many_variables"
   },
@@ -3867,23 +3867,23 @@
     "variable_ordinal_count": "ccm_link_membership_count"
   },
   "definition_index": {
-    "ccm1q_ref_definition_handle_table_storage": "ccm_link_definition_handle_table_storage",
+    "definition_handle_table": "ccm_link_definition_handle_table",
     "definition_count": "ccm_link_definition_count",
     "str_too_many_definitions": "ccm_link_str_too_many_definitions"
   },
   "get_def_handle": {
     "definition_count": "ccm_link_definition_count",
-    "definition_handle_table": "ccm_link_definition_handle_table_storage",
+    "definition_handle_table": "ccm_link_definition_handle_table",
     "str_get_def_handle": "ccm_link_str_get_def_handle"
   },
   "lifetime_ordinal": {
-    "ccm1q_ref_lifetime_handle_chunks": "ccm_link_lifetime_handle_chunks",
-    "ccm1q_ref_lifetime_ordinal_count_storage": "ccm_link_lifetime_ordinal_count_storage",
+    "lifetime_handle_chunks": "ccm_link_lifetime_handle_chunks",
+    "lifetime_ordinal_count": "ccm_link_lifetime_ordinal_count",
     "str_too_many_lifetimes": "ccm_link_str_too_many_lifetimes"
   },
   "get_lifetime_handle": {
     "lifetime_handle_chunks": "ccm_link_lifetime_handle_chunks",
-    "lifetime_ordinal_count": "ccm_link_lifetime_ordinal_count_storage",
+    "lifetime_ordinal_count": "ccm_link_lifetime_ordinal_count",
     "str_get_lifetime_handle": "ccm_link_str_get_lifetime_handle"
   },
   "sym_to_objn": {
@@ -4004,8 +4004,8 @@
     "allocation_size": "ccm_link_allocation_size",
     "block_nesting_depth": "ccm_link_block_nesting_depth",
     "inline_function_linkage_warning": "ccm_link_inline_function_linkage_warning",
-    "ccm1q_ref_text_main_2": "ccm_link_text_main_2",
-    "ccm1q_ref_text_main_3": "ccm_link_text_main_3",
+    "prototype_warning_main_name": "ccm_link_prototype_warning_main_name",
+    "missing_prototype_main_name": "ccm_link_missing_prototype_main_name",
     "compiler_options": "ccm_link_compiler_options",
     "current_block": "ccm_link_current_block",
     "current_block_scope": "ccm_link_current_block_scope",
@@ -4300,19 +4300,19 @@
     "str_remove_lives": "ccm_link_str_remove_lives"
   },
   "find_loops": {
-    "ccm1q_ref_loop_roots": "ccm_link_loop_roots"
+    "loop_roots": "ccm_link_loop_roots"
   },
   "add_natural_loop": {
-    "ccm1q_ref_member_worklist_storage": "ccm_link_member_worklist_storage",
+    "loop_member_worklist": "ccm_link_loop_member_worklist",
     "last_natural_loop": "ccm_link_last_natural_loop",
-    "ccm1q_ref_loop_roots": "ccm_link_loop_roots"
+    "loop_roots": "ccm_link_loop_roots"
   },
   "add_member_listed": {
-    "member_worklist": "ccm_link_member_worklist_storage"
+    "member_worklist": "ccm_link_loop_member_worklist"
   },
   "dissolve_loop": {
     "last_natural_loop": "ccm_link_last_natural_loop",
-    "ccm1q_ref_loop_roots": "ccm_link_loop_roots"
+    "loop_roots": "ccm_link_loop_roots"
   },
   "is_mem_exit": {
     "str_is_mem_exit": "ccm_link_str_is_mem_exit",
@@ -4440,8 +4440,8 @@
   },
   "emit_bit_field_fill": {
     "asm_output": "ccm_link_asm_output",
-    "ccm1q_ref_a0_3": "ccm_link_a0_3",
-    "ccm1q_ref_a0_4": "ccm_link_a0_4",
+    "single_zero_fill_text": "ccm_link_single_zero_fill_text",
+    "repeated_zero_fill_suffix": "ccm_link_repeated_zero_fill_suffix",
     "lib_flsbuf": "ccm_link_flsbuf_3",
     "lib_fputs": "ccm_link_lib_fputs"
   },
@@ -4468,7 +4468,7 @@
   },
   "find_loop_invariants": {
     "invariant_analysis_first_block": "ccm_link_invariant_analysis_first_block",
-    "ccm1q_ref_loop_roots": "ccm_link_loop_roots",
+    "loop_roots": "ccm_link_loop_roots",
     "compiler_options": "ccm_link_compiler_options",
     "has_inline_asm": "ccm_link_has_inline_asm",
     "lib_printf": "ccm_link_lib_printf",
@@ -4477,13 +4477,13 @@
   "loop_invariants": {
     "block_ordinal_count": "ccm_link_block_ordinal_count",
     "block_set_bits": "ccm_link_block_set_bits",
-    "ccm1q_ref_text_ran_out_of_loop_re": "ccm_link_text_ran_out_of_loop_re",
+    "loop_resource_limit_warning": "ccm_link_loop_resource_limit_warning",
     "invariant_analysis_first_block": "ccm_link_invariant_analysis_first_block",
     "loop_definitions_worklist": "ccm_link_loop_definitions_worklist",
     "temporary_invariant_queue": "ccm_link_temporary_invariant_queue",
-    "ccm1q_ref_membership": "ccm_link_membership",
+    "current_invariant_loop": "ccm_link_current_invariant_loop",
     "invariant_queue": "ccm_link_invariant_queue",
-    "ccm1q_ref_list": "ccm_link_list",
+    "invariant_candidate_list": "ccm_link_invariant_candidate_list",
     "compiler_options": "ccm_link_compiler_options",
     "current_function_symbol": "ccm_link_current_function_symbol",
     "definition_count": "ccm_link_definition_count",
@@ -4491,19 +4491,19 @@
   },
   "queue_by_def_class": {
     "loop_definitions_worklist": "ccm_link_loop_definitions_worklist",
-    "ccm1q_ref_list": "ccm_link_list"
+    "invariant_candidate_list": "ccm_link_invariant_candidate_list"
   },
   "scan_defs": {
-    "ccm1q_ref_membership": "ccm_link_membership",
+    "current_invariant_loop": "ccm_link_current_invariant_loop",
     "definition_set_bits": "ccm_link_definition_set_bits",
     "str_scan_defs": "ccm_link_str_scan_defs",
     "str_scan_defs_2": "ccm_link_str_scan_defs_2"
   },
   "relation_covers": {
-    "ccm1q_ref_membership": "ccm_link_membership"
+    "current_invariant_loop": "ccm_link_current_invariant_loop"
   },
   "is_only_def": {
-    "ccm1q_ref_membership": "ccm_link_membership",
+    "current_invariant_loop": "ccm_link_current_invariant_loop",
     "str_is_only_def": "ccm_link_str_is_only_def",
     "str_is_only_def_2": "ccm_link_str_is_only_def_2"
   },
@@ -4511,15 +4511,15 @@
     "definition_set_bits": "ccm_link_definition_set_bits"
   },
   "uses_covered": {
-    "ccm1q_ref_membership": "ccm_link_membership",
+    "current_invariant_loop": "ccm_link_current_invariant_loop",
     "invariant_queue": "ccm_link_invariant_queue"
   },
   "live_at_exit": {
-    "ccm1q_ref_membership": "ccm_link_membership",
+    "current_invariant_loop": "ccm_link_current_invariant_loop",
     "str_live_at_exit": "ccm_link_str_live_at_exit"
   },
   "successor_has_bit": {
-    "ccm1q_ref_membership": "ccm_link_membership"
+    "current_invariant_loop": "ccm_link_current_invariant_loop"
   },
   "lv_local_sets": {
     "alias_class_owner_sets": "ccm_link_alias_class_owner_sets",
@@ -4551,7 +4551,7 @@
   },
   "lv_solve_loop": {
     "ccm1q_flow_tail": "ccm_link_ccm1q_flow_tail",
-    "ccm1q_ref_dump_live_variables_actions": "dump_live_variables_actions",
+    "dump_live_variables_actions": "dump_live_variables_actions",
     "liveness_sweep_block_list": "ccm_link_liveness_sweep_block_list",
     "liveness_block_filter": "ccm_link_liveness_block_filter",
     "liveness_sweep_header": "ccm_link_liveness_sweep_header",
@@ -4564,14 +4564,14 @@
     "liveness_sweep_header": "ccm_link_liveness_sweep_header"
   },
   "lv_propagate": {
-    "ccm1q_ref_dump_live_variables_actions": "dump_live_variables_actions",
+    "dump_live_variables_actions": "dump_live_variables_actions",
     "liveness_block_filter": "ccm_link_liveness_block_filter",
     "compiler_options": "ccm_link_compiler_options"
   },
   "lv_solve": {
     "ccm1q_flow_head": "ccm_link_ccm1q_flow_head",
     "ccm1q_flow_tail": "ccm_link_ccm1q_flow_tail",
-    "ccm1q_ref_dump_live_variables_sweep": "dump_live_variables_sweep",
+    "dump_live_variables_sweep": "dump_live_variables_sweep",
     "liveness_block_filter": "ccm_link_liveness_block_filter",
     "compiler_options": "ccm_link_compiler_options",
     "membership_set_bits": "ccm_link_membership_set_bits"
@@ -4940,7 +4940,7 @@
     "rewrite_use_free_list": "ccm_link_rewrite_use_free_list"
   },
   "new_rewrite_use": {
-    "ccm1q_ref_rewrite_use_free_list_storage": "ccm_link_rewrite_use_free_list_storage"
+    "rewrite_use_free_list": "ccm_link_rewrite_use_free_list"
   },
   "note_variable_use": {
     "operand_cost_by_class": "ccm_link_operand_cost_by_class",
@@ -4953,7 +4953,7 @@
     "current_use_context": "ccm_link_current_use_context"
   },
   "free_rewrite_use": {
-    "rewrite_use_free_list": "ccm_link_rewrite_use_free_list_storage"
+    "rewrite_use_free_list": "ccm_link_rewrite_use_free_list"
   },
   "free_objdef": {
     "str_free_objdef": "ccm_link_str_free_objdef"
@@ -5080,7 +5080,7 @@
     "str_operator_conversion_ambiguity_fo": "ccm_link_str_operator_conversion_ambiguity_fo"
   },
   "cxx_find_operator_overload": {
-    "ccm1q_ref_selected_call_ranks_storage": "ccm_link_selected_call_ranks",
+    "selected_call_ranks": "ccm_link_selected_call_ranks",
     "final_operator_right_rank": "ccm_link_final_operator_right_rank",
     "cxx_selected_operator_left_rank": "ccm_link_cxx_selected_operator_left_rank",
     "cxx_selected_operator_right_rank": "ccm_link_cxx_selected_operator_right_rank",
@@ -5192,9 +5192,9 @@
     "indexed_add_displacement_rule": "ccm_link_indexed_add_displacement_rule"
   },
   "select_scaled_index_forms": {
-    "ccm1q_ref_delegate_integers_and_pointers_forms": "ccm_link_delegate_integers_and_pointers_forms",
+    "delegate_integers_and_pointers_forms": "ccm_link_delegate_integers_and_pointers_forms",
     "scaled_index_long_identity_rule": "ccm_link_scaled_index_long_identity_rule",
-    "ccm1q_ref_delegate_integers_and_pointers_operand_rules_table": "ccm_link_delegate_integers_and_pointers_operand_rules_table",
+    "delegate_integers_and_pointers_operand_rules_table": "ccm_link_delegate_integers_and_pointers_operand_rules_table",
     "scaled_index_identity_rule_slot": "ccm_link_scaled_index_identity_rule_slot",
     "word_scale_by_eight_rule_slot": "ccm_link_word_scale_by_eight_rule_slot",
     "scaled_index_delegate_rule_slot": "ccm_link_scaled_index_delegate_rule_slot",
@@ -5202,16 +5202,16 @@
     "long_scale_by_four_rule_slot": "ccm_link_long_scale_by_four_rule_slot",
     "long_scale_by_eight_rule_slot": "ccm_link_long_scale_by_eight_rule_slot",
     "long_scaled_index_identity_rule_slot": "ccm_link_long_scaled_index_identity_rule_slot",
-    "ccm1q_ref_scaled_index_forms_supplementary_forms": "ccm_link_scaled_index_forms_supplementary_forms",
-    "ccm1q_ref_scaled_index_forms_supplementary_forms_2": "ccm_link_scaled_index_forms_supplementary_forms_2",
+    "scaled_index_forms_supplementary_forms": "ccm_link_scaled_index_forms_supplementary_forms",
+    "scaled_index_forms_supplementary_forms_2": "ccm_link_scaled_index_forms_supplementary_forms_2",
     "word_scale_by_eight_rule": "ccm_link_word_scale_by_eight_rule",
     "long_scale_by_two_rule": "ccm_link_long_scale_by_two_rule",
     "long_scale_by_four_rule": "ccm_link_long_scale_by_four_rule",
     "long_scale_by_eight_rule": "ccm_link_long_scale_by_eight_rule",
-    "ccm1q_ref_scaled_index_forms_supplementary_forms_3": "ccm_link_scaled_index_forms_supplementary_forms_3",
-    "ccm1q_ref_delegate_word_or_long_integers_and_pointers_forms": "ccm_link_delegate_word_or_long_integers_and_pointers_forms",
-    "ccm1q_ref_scaled_index_forms_supplementary_forms_4": "ccm_link_scaled_index_forms_supplementary_forms_4",
-    "ccm1q_ref_add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2_table": "ccm_link_add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2_table",
+    "scaled_index_forms_supplementary_forms_3": "ccm_link_scaled_index_forms_supplementary_forms_3",
+    "delegate_word_or_long_integers_and_pointers_forms": "ccm_link_delegate_word_or_long_integers_and_pointers_forms",
+    "scaled_index_forms_supplementary_forms_4": "ccm_link_scaled_index_forms_supplementary_forms_4",
+    "add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2_table": "ccm_link_add_or_delegate_word_or_long_integers_and_pointers_operand_rules_2_table",
     "scaled_index_displacement_rule_slot": "ccm_link_scaled_index_displacement_rule_slot",
     "word_or_long_index_delegate_rule_slot": "ccm_link_word_or_long_index_delegate_rule_slot"
   },
@@ -5548,7 +5548,7 @@
     "pending_address_increments": "ccm_link_pending_address_increments"
   },
   "check_post_pre": {
-    "ccm1q_ref_operand_decrement_in_place_or_increment_in_place_rules": "ccm_link_operand_decrement_in_place_or_increment_in_place_rules",
+    "operand_decrement_in_place_or_increment_in_place_rules": "ccm_link_operand_decrement_in_place_or_increment_in_place_rules",
     "address_update_before_trace_end": "ccm_link_address_update_before_trace_end",
     "address_update_after_trace_end": "ccm_link_address_update_after_trace_end",
     "compiler_options": "ccm_link_compiler_options",
@@ -5741,24 +5741,24 @@
   },
   "rd_solve_loop": {
     "ccm1q_flow_tail": "ccm_link_ccm1q_flow_tail",
-    "ccm1q_ref_dump_reaching_definitions_actions": "dump_reaching_definitions_actions",
-    "ccm1q_ref_active_loop_membership_address_storage": "ccm_link_active_loop_membership_address",
+    "dump_reaching_definitions_actions": "dump_reaching_definitions_actions",
+    "active_loop_record": "ccm_link_active_loop_membership_address",
     "reaching_definitions_block_filter": "ccm_link_reaching_definitions_block_filter",
-    "ccm1q_ref_current_flow_block_address_storage": "ccm_link_current_flow_block_address_storage",
+    "current_flow_block": "ccm_link_current_flow_block",
     "compiler_options": "ccm_link_compiler_options"
   },
   "block_in_reaching_definitions_sweep": {
     "active_loop_membership_address": "ccm_link_active_loop_membership_address",
-    "current_flow_block_address": "ccm_link_current_flow_block_address_storage"
+    "current_flow_block_address": "ccm_link_current_flow_block"
   },
   "rd_propagate": {
-    "ccm1q_ref_dump_reaching_definitions_actions": "dump_reaching_definitions_actions",
+    "dump_reaching_definitions_actions": "dump_reaching_definitions_actions",
     "reaching_definitions_block_filter": "ccm_link_reaching_definitions_block_filter",
     "compiler_options": "ccm_link_compiler_options"
   },
   "rd_solve": {
     "ccm1q_flow_tail": "ccm_link_ccm1q_flow_tail",
-    "ccm1q_ref_dump_reaching_definitions_sweep": "dump_reaching_definitions_sweep",
+    "dump_reaching_definitions_sweep": "dump_reaching_definitions_sweep",
     "reaching_definitions_block_filter": "ccm_link_reaching_definitions_block_filter",
     "alias_definition_index_limit": "ccm_link_alias_definition_index_limit",
     "compiler_options": "ccm_link_compiler_options",
@@ -5922,10 +5922,10 @@
     "floating_condition_value_rules": "ccm_link_floating_condition_value_rules"
   },
   "backend_alternate_preparation_rules": {
-    "ccm1q_ref_register_integers_and_pointers_operand_rules_table": "ccm_link_register_integers_and_pointers_operand_rules_table"
+    "register_integers_and_pointers_operand_rules_table": "ccm_link_register_integers_and_pointers_operand_rules_table"
   },
   "backend_condition_preparation_rules": {
-    "ccm1q_ref_register_integers_and_pointers_operand_rules_table": "ccm_link_register_integers_and_pointers_operand_rules_table"
+    "register_integers_and_pointers_operand_rules_table": "ccm_link_register_integers_and_pointers_operand_rules_table"
   },
   "switch_rules": {
     "register_rule_d0_override": "ccm_link_register_rule_d0_override"
@@ -5989,7 +5989,7 @@
     "asm_output": "ccm_link_asm_output"
   },
   "constant_text": {
-    "ccm1q_ref_text_ld": "ccm_link_text_ld",
+    "integer_constant_format": "ccm_link_integer_constant_format",
     "lib_sprintf": "ccm_link_lib_sprintf",
     "str_flt": "ccm_link_str_flt"
   },
@@ -5997,15 +5997,15 @@
     "backend_opcode_class_flags": "ccm_link_backend_opcode_class_flags",
     "branch_condition_names": "ccm_link_branch_condition_names",
     "expression_open_parenthesis": "ccm_link_expression_open_parenthesis",
-    "ccm1q_ref_text_s_0": "ccm_link_text_s_0",
+    "binary_operator_format": "ccm_link_binary_operator_format",
     "expression_close_parenthesis": "ccm_link_expression_close_parenthesis",
     "conditional_open_parenthesis": "ccm_link_conditional_open_parenthesis",
     "conditional_close_parenthesis": "ccm_link_conditional_close_parenthesis",
-    "ccm1q_ref_text_s_1": "ccm_link_text_s_1",
-    "ccm1q_ref_text_estk": "ccm_link_text_estk",
-    "ccm1q_ref_text_s_2": "ccm_link_text_s_2",
-    "ccm1q_ref_text_pc": "ccm_link_text_pc",
-    "ccm1q_ref_text_ld_0": "ccm_link_text_ld_0",
+    "unary_operator_format": "ccm_link_unary_operator_format",
+    "stack_value_text": "ccm_link_stack_value_text",
+    "expression_variable_format": "ccm_link_expression_variable_format",
+    "pc_relative_operand_prefix": "ccm_link_pc_relative_operand_prefix",
+    "symbol_addend_format": "ccm_link_symbol_addend_format",
     "lib_flsbuf": "ccm_link_flsbuf_3",
     "lib_fprintf": "ccm_link_lib_fprintf",
     "lib_fputs": "ccm_link_lib_fputs",
@@ -6066,7 +6066,7 @@
     "backend_opcode_class_flags": "ccm_link_backend_opcode_class_flags",
     "expression_type_comment_prefix": "ccm_link_expression_type_comment_prefix",
     "expression_type_comment_separator": "ccm_link_expression_type_comment_separator",
-    "ccm1q_ref_text_side": "ccm_link_text_side",
+    "side_expression_label": "ccm_link_side_expression_label",
     "conditional_type_dump_then": "ccm_link_conditional_type_dump_then",
     "conditional_type_dump_else": "ccm_link_conditional_type_dump_else",
     "lib_flsbuf": "ccm_link_flsbuf_3",
@@ -6080,8 +6080,8 @@
     "type_dump_comment_prefix": "ccm_link_type_dump_comment_prefix",
     "type_dump_open_parenthesis": "ccm_link_type_dump_open_parenthesis",
     "type_dump_close_parenthesis": "ccm_link_type_dump_close_parenthesis",
-    "ccm1q_ref_text_c_0": "ccm_link_text_c_0",
-    "ccm1q_ref_text_v_0": "ccm_link_text_v_0",
+    "type_dump_const_suffix": "ccm_link_type_dump_const_suffix",
+    "type_dump_volatile_suffix": "ccm_link_type_dump_volatile_suffix",
     "type_dump_line_end": "ccm_link_type_dump_line_end",
     "empty_type_dump_suffix": "ccm_link_empty_type_dump_suffix",
     "empty_type_dump_name": "ccm_link_empty_type_dump_name",
@@ -6317,7 +6317,7 @@
     "str_missing_colon_after_access_spec": "ccm_link_str_missing_colon_after_access_spec"
   },
   "local_subexpressions": {
-    "ccm1q_ref_tail_merge_pool": "ccm_link_tail_merge_pool",
+    "tail_merge_pool": "ccm_link_tail_merge_pool",
     "compiler_options": "ccm_link_compiler_options",
     "subexpression_head": "ccm_link_subexpression_head",
     "subexpression_tail": "ccm_link_subexpression_tail"
@@ -6360,13 +6360,13 @@
     "subexpression_tail": "ccm_link_subexpression_tail"
   },
   "allocate_subexpression": {
-    "ccm1q_ref_tail_merge_pool": "ccm_link_tail_merge_pool"
+    "tail_merge_pool": "ccm_link_tail_merge_pool"
   },
   "allocate_subexpression_occurrence": {
-    "ccm1q_ref_tail_merge_pool": "ccm_link_tail_merge_pool"
+    "tail_merge_pool": "ccm_link_tail_merge_pool"
   },
   "allocate_subexpression_reference": {
-    "ccm1q_ref_tail_merge_pool": "ccm_link_tail_merge_pool"
+    "tail_merge_pool": "ccm_link_tail_merge_pool"
   },
   "switch_binary": {
     "branch_always_code": "ccm_link_branch_always_code",
@@ -6422,7 +6422,7 @@
   },
   "emit_switch": {
     "asm_output": "ccm_link_asm_output",
-    "ccm1q_ref_text_s_9": "ccm_link_text_s_9",
+    "selected_switch_strategy_format": "ccm_link_selected_switch_strategy_format",
     "emit_switch_trace_end": "ccm_link_emit_switch_trace_end",
     "compiler_options": "ccm_link_compiler_options",
     "lib_fprintf": "ccm_link_lib_fprintf",
@@ -6438,7 +6438,7 @@
   },
   "build_case_table": {
     "lib_qsort": "ccm_link_lib_qsort",
-    "ccm1q_ref_block_part_pool": "ccm_link_block_part_pool",
+    "block_part_pool": "ccm_link_block_part_pool",
     "poll_break_counter": "ccm_link_poll_break_counter"
   },
   "offset_table_cost": {
@@ -6546,7 +6546,7 @@
     "srcpath_directory": "ccm_link_srcpath_directory"
   },
   "reset_symbol_tables": {
-    "ccm1q_ref_type_part_pool": "ccm_link_type_part_pool",
+    "type_part_pool": "ccm_link_type_part_pool",
     "identifier_buckets": "ccm_link_identifier_buckets",
     "internal_symbol_head": "ccm_link_internal_symbol_head",
     "internal_symbol_tail": "ccm_link_internal_symbol_tail",
@@ -6586,7 +6586,7 @@
   "tosssym": {
     "asm_output": "ccm_link_asm_output",
     "unknown_function_argument_size_warning": "ccm_link_unknown_function_argument_size_warning",
-    "ccm1q_ref_text_s_10": "ccm_link_text_s_10",
+    "function_reference_suffix_format": "ccm_link_function_reference_suffix_format",
     "compiler_options": "ccm_link_compiler_options",
     "internal_symbol_head": "ccm_link_internal_symbol_head",
     "lib_fprintf": "ccm_link_lib_fprintf",
@@ -6642,7 +6642,7 @@
     "lib_flsbuf": "ccm_link_flsbuf_3"
   },
   "symbol_debug_flags": {
-    "ccm1q_ref_text_main_4": "ccm_link_text_main_4",
+    "main_debug_symbol_name": "ccm_link_main_debug_symbol_name",
     "compiler_options": "ccm_link_compiler_options",
     "lib_strcmp": "ccm_link_lib_strcmp"
   },
@@ -6650,7 +6650,7 @@
     "str_operator": "ccm_link_str_operator_5"
   },
   "opt_tail": {
-    "ccm1q_ref_tail_merge_pool": "ccm_link_tail_merge_pool",
+    "tail_merge_pool": "ccm_link_tail_merge_pool",
     "tail_merge_candidates_trace_end": "ccm_link_tail_merge_candidates_trace_end",
     "tail_split_branch_separator": "ccm_link_tail_split_branch_separator",
     "tail_split_trace_end": "ccm_link_tail_split_trace_end",
@@ -6868,12 +6868,12 @@
   },
   "select_bit_field_test_rule": {
     "bit_field_test_value_rule_slot": "ccm_link_bit_field_test_value_rule_slot",
-    "ccm1q_ref_bit_field_test_rule_supplementary_forms": "ccm_link_bit_field_test_rule_supplementary_forms"
+    "bit_field_test_rule_supplementary_forms": "ccm_link_bit_field_test_rule_supplementary_forms"
   },
   "select_long_multiply_assign_rules": {
     "long_multiply_assign_rule_slot": "ccm_link_long_multiply_assign_rule_slot",
     "long_multiply_exchanged_operands_rule_slot": "ccm_link_long_multiply_exchanged_operands_rule_slot",
-    "ccm1q_ref_long_multiply_assign_rules_supplementary_forms": "ccm_link_long_multiply_assign_rules_supplementary_forms"
+    "long_multiply_assign_rules_supplementary_forms": "ccm_link_long_multiply_assign_rules_supplementary_forms"
   },
   "select_divide_assign_alternative": {
     "active_rule_table": "ccm_link_active_rule_table",
@@ -6882,8 +6882,8 @@
   "select_long_divide_assign_rules": {
     "unsigned_long_divide_rule_slot": "ccm_link_unsigned_long_divide_rule_slot",
     "signed_long_divide_rule_slot": "ccm_link_signed_long_divide_rule_slot",
-    "ccm1q_ref_long_divide_assign_rules_supplementary_forms": "ccm_link_long_divide_assign_rules_supplementary_forms",
-    "ccm1q_ref_long_divide_assign_rules_supplementary_forms_2": "ccm_link_long_divide_assign_rules_supplementary_forms_2"
+    "long_divide_assign_rules_supplementary_forms": "ccm_link_long_divide_assign_rules_supplementary_forms",
+    "long_divide_assign_rules_supplementary_forms_2": "ccm_link_long_divide_assign_rules_supplementary_forms_2"
   },
   "select_remainder_assign_alternative": {
     "active_rule_table": "ccm_link_active_rule_table_3",
@@ -6894,14 +6894,14 @@
     "signed_long_remainder_rule_slot": "ccm_link_signed_long_remainder_rule_slot",
     "unsigned_long_remainder_stack_rule_slot": "ccm_link_unsigned_long_remainder_stack_rule_slot",
     "signed_long_remainder_stack_rule_slot": "ccm_link_signed_long_remainder_stack_rule_slot",
-    "ccm1q_ref_long_remainder_assign_rules_supplementary_forms": "ccm_link_long_remainder_assign_rules_supplementary_forms",
-    "ccm1q_ref_long_remainder_assign_rules_supplementary_forms_2": "ccm_link_long_remainder_assign_rules_supplementary_forms_2",
+    "long_remainder_assign_rules_supplementary_forms": "ccm_link_long_remainder_assign_rules_supplementary_forms",
+    "long_remainder_assign_rules_supplementary_forms_2": "ccm_link_long_remainder_assign_rules_supplementary_forms_2",
     "unsigned_long_remainder_stack_rule": "ccm_link_unsigned_long_remainder_stack_rule",
     "signed_long_remainder_stack_rule": "ccm_link_signed_long_remainder_stack_rule"
   },
   "select_byte_extension_rule": {
     "byte_extension_rule_slot": "ccm_link_byte_extension_rule_slot",
-    "ccm1q_ref_byte_extension_rule_supplementary_forms": "ccm_link_byte_extension_rule_supplementary_forms"
+    "byte_extension_rule_supplementary_forms": "ccm_link_byte_extension_rule_supplementary_forms"
   },
   "select_condition_value_extension_rule": {
     "integer_condition_value_rules": "ccm_link_integer_condition_value_rules",
@@ -7003,8 +7003,8 @@
     "btst_bit_test_rule_slot": "ccm_link_btst_bit_test_rule_slot"
   },
   "rule_mode_tables_b": {
-    "ccm1q_ref_and_assign_supplementary_forms": "ccm_link_and_assign_supplementary_forms",
-    "ccm1q_ref_and_assign_forms": "ccm_link_and_assign_forms",
+    "and_assign_supplementary_forms": "ccm_link_and_assign_supplementary_forms",
+    "and_assign_forms": "ccm_link_and_assign_forms",
     "and_assign_byte_rule": "ccm_link_and_assign_byte_rule",
     "clear_word_bits_0_to_7_rule": "ccm_link_clear_word_bits_0_to_7_rule",
     "clear_word_bits_8_to_15_rule": "ccm_link_clear_word_bits_8_to_15_rule",
@@ -7012,7 +7012,7 @@
     "clear_long_bits_8_to_15_rule": "ccm_link_clear_long_bits_8_to_15_rule",
     "clear_long_bits_16_to_23_rule": "ccm_link_clear_long_bits_16_to_23_rule",
     "clear_long_bits_24_to_31_rule": "ccm_link_clear_long_bits_24_to_31_rule",
-    "ccm1q_ref_and_assign_rules_table": "ccm_link_and_assign_rules",
+    "and_assign_rules_table": "ccm_link_and_assign_rules",
     "clear_word_bits_0_to_7_rule_slot": "ccm_link_clear_word_bits_0_to_7_rule_slot",
     "clear_word_bits_8_to_15_rule_slot": "ccm_link_clear_word_bits_8_to_15_rule_slot",
     "clear_long_bits_0_to_7_rule_slot": "ccm_link_clear_long_bits_0_to_7_rule_slot",
@@ -7021,7 +7021,7 @@
     "clear_long_bits_24_to_31_rule_slot": "ccm_link_clear_long_bits_24_to_31_rule_slot"
   },
   "rule_mode_tables_c": {
-    "ccm1q_ref_or_assign_forms": "ccm_link_or_assign_forms",
+    "or_assign_forms": "ccm_link_or_assign_forms",
     "or_assign_byte_alternate_rule": "ccm_link_or_assign_byte_alternate_rule",
     "or_assign_byte_rule": "ccm_link_or_assign_byte_rule",
     "set_word_bits_0_to_7_rule": "ccm_link_set_word_bits_0_to_7_rule",
@@ -7030,7 +7030,7 @@
     "set_long_bits_8_to_15_rule": "ccm_link_set_long_bits_8_to_15_rule",
     "set_long_bits_16_to_23_rule": "ccm_link_set_long_bits_16_to_23_rule",
     "set_long_bits_24_to_31_rule": "ccm_link_set_long_bits_24_to_31_rule",
-    "ccm1q_ref_or_assign_rules_table": "ccm_link_or_assign_rules_table",
+    "or_assign_rules_table": "ccm_link_or_assign_rules_table",
     "set_word_bits_0_to_7_rule_slot": "ccm_link_set_word_bits_0_to_7_rule_slot",
     "set_word_bits_8_to_15_rule_slot": "ccm_link_set_word_bits_8_to_15_rule_slot",
     "set_long_bits_0_to_7_rule_slot": "ccm_link_set_long_bits_0_to_7_rule_slot",
@@ -7059,20 +7059,20 @@
   "select_bit_field_assignment_rules": {
     "bit_field_assignment_first_choice_slot": "ccm_link_bit_field_assignment_first_choice_slot",
     "bit_field_assignment_second_choice_slot": "ccm_link_bit_field_assignment_second_choice_slot",
-    "ccm1q_ref_bit_field_assignment_rules_supplementary_forms": "ccm_link_bit_field_assignment_rules_supplementary_forms",
-    "ccm1q_ref_bit_field_assignment_rules_supplementary_forms_2": "ccm_link_bit_field_assignment_rules_supplementary_forms_2"
+    "bit_field_assignment_rules_supplementary_forms": "ccm_link_bit_field_assignment_rules_supplementary_forms",
+    "bit_field_assignment_rules_supplementary_forms_2": "ccm_link_bit_field_assignment_rules_supplementary_forms_2"
   },
   "select_signed_byte_float_conversion_rules": {
     "signed_byte_to_single_float_rule_slot": "ccm_link_signed_byte_to_single_float_rule_slot",
     "signed_byte_to_wide_float_rule_slot": "ccm_link_signed_byte_to_wide_float_rule_slot",
-    "ccm1q_ref_signed_byte_float_conversion_rules_supplementary_forms": "ccm_link_signed_byte_float_conversion_rules_supplementary_forms",
-    "ccm1q_ref_signed_byte_float_conversion_rules_supplementary_forms_2": "ccm_link_signed_byte_float_conversion_rules_supplementary_forms_2"
+    "signed_byte_float_conversion_rules_supplementary_forms": "ccm_link_signed_byte_float_conversion_rules_supplementary_forms",
+    "signed_byte_float_conversion_rules_supplementary_forms_2": "ccm_link_signed_byte_float_conversion_rules_supplementary_forms_2"
   },
   "select_bit_field_conversion_rules": {
     "bit_field_conversion_first_choice_slot": "ccm_link_bit_field_conversion_first_choice_slot",
     "bit_field_conversion_second_choice_slot": "ccm_link_bit_field_conversion_second_choice_slot",
-    "ccm1q_ref_bit_field_conversion_rules_supplementary_forms": "ccm_link_bit_field_conversion_rules_supplementary_forms",
-    "ccm1q_ref_bit_field_conversion_rules_supplementary_forms_2": "ccm_link_bit_field_conversion_rules_supplementary_forms_2"
+    "bit_field_conversion_rules_supplementary_forms": "ccm_link_bit_field_conversion_rules_supplementary_forms",
+    "bit_field_conversion_rules_supplementary_forms_2": "ccm_link_bit_field_conversion_rules_supplementary_forms_2"
   },
   "select_fpu_assign_rules": {
     "assign_rules_46": "ccm_link_assign_rules_46",
@@ -7105,7 +7105,7 @@
   },
   "rule_mode_tables_e": {
     "assign_rules": "ccm_link_assign_rules",
-    "ccm1q_ref_assign_supplementary_forms": "ccm_link_assign_supplementary_forms",
+    "assign_supplementary_forms": "ccm_link_assign_supplementary_forms",
     "clear_word_assignment_rule": "ccm_link_clear_word_assignment_rule",
     "clear_long_assignment_rule": "ccm_link_clear_long_assignment_rule",
     "clear_word_assignment_rule_slot": "ccm_link_clear_word_assignment_rule_slot",
@@ -7587,9 +7587,9 @@
     "compiler_options": "ccm_link_compiler_options"
   },
   "parameters_assignable": {
-    "ccm1q_ref_text_this_12": "ccm_link_text_this_12",
-    "ccm1q_ref_text_this_13": "ccm_link_text_this_13",
-    "ccm1q_ref_text_this_14": "ccm_link_text_this_14",
+    "destination_parameter_object_name": "ccm_link_destination_parameter_object_name",
+    "source_parameter_object_name": "ccm_link_source_parameter_object_name",
+    "remaining_parameter_object_name": "ccm_link_remaining_parameter_object_name",
     "lib_strcmp": "ccm_link_lib_strcmp"
   },
   "arithmetic_conversion_code": {
@@ -8142,12 +8142,12 @@
     "other_diagnostic_count": "ccm_link_other_diagnostic_count",
     "diagnostic_function_name": "ccm_link_diagnostic_function_name",
     "alternate_diagnostic_kind_text": "ccm_link_alternate_diagnostic_kind_text",
-    "ccm1q_ref_text_info": "ccm_link_text_info",
+    "information_kind_text": "ccm_link_information_kind_text",
     "diagnostic_stream_start": "ccm_link_diagnostic_stream_start",
     "diagnostic_program_name_colon": "ccm_link_diagnostic_program_name_colon",
     "diagnostic_location_colon": "ccm_link_diagnostic_location_colon",
     "diagnostic_prefix_separator": "ccm_link_diagnostic_prefix_separator",
-    "ccm1q_ref_text_d_1": "ccm_link_text_d_1",
+    "warning_class_format": "ccm_link_warning_class_format",
     "diagnostic_kind_separator": "ccm_link_diagnostic_kind_separator",
     "diagnostic_function_name_separator": "ccm_link_diagnostic_function_name_separator",
     "diagnostic_system_error_separator": "ccm_link_diagnostic_system_error_separator",
@@ -8237,14 +8237,14 @@
     "target_entry_magic_words": "ccm_link_target_entry_magic_words",
     "target_entry_option_bytes": "ccm_link_target_entry_option_bytes",
     "target_entry_family_bytes": "ccm_link_target_entry_family_bytes",
-    "ccm1q_ref_text_m32r": "ccm_link_text_m32r",
+    "m32r_selector_text": "ccm_link_m32r_selector_text",
     "lib_sprintf": "ccm_link_lib_sprintf",
     "str_option_3": "ccm_link_str_option_3",
     "str_unknown_target": "ccm_link_str_unknown_target",
     "target_name_buffer": "ccm_link_target_name_buffer"
   },
   "find_target_entry": {
-    "ccm1q_ref_text_m32r_0": "ccm_link_text_m32r_0",
+    "m32r_target_name": "ccm_link_m32r_target_name",
     "lib_strlen": "ccm_link_lib_strlen",
     "target_family_filter": "ccm_link_target_family_filter",
     "target_table": "ccm_link_target_table"
@@ -8290,8 +8290,8 @@
     "lib_sprintf": "ccm_link_lib_sprintf"
   },
   "format_source_position": {
-    "ccm1q_ref_text_s_12": "ccm_link_text_s_12",
-    "ccm1q_ref_text_s_13": "ccm_link_text_s_13",
+    "diagnostic_filename_format": "ccm_link_diagnostic_filename_format",
+    "diagnostic_function_format": "ccm_link_diagnostic_function_format",
     "diagnostic_location": "ccm_link_diagnostic_location",
     "lib_sprintf": "ccm_link_lib_sprintf",
     "lib_strchr": "ccm_link_lib_strchr",
@@ -8399,7 +8399,7 @@
     "lib_fflush": "ccm_link_lib_fflush"
   },
   "find_executable": {
-    "ccm1q_ref_text_exe_0": "ccm_link_text_exe_0",
+    "executable_name_suffix": "ccm_link_executable_name_suffix",
     "lib_strcat": "ccm_link_lib_strcat",
     "lib_strchr": "ccm_link_lib_strchr",
     "lib_strcpy": "ccm_link_lib_strcpy",
@@ -8437,7 +8437,7 @@
     "lib_fflush": "ccm_link_lib_fflush"
   },
   "system_error_text": {
-    "ccm1q_ref_text_s_14": "ccm_link_text_s_14",
+    "system_error_detail_format": "ccm_link_system_error_detail_format",
     "lib_errno": "ccm_link_lib_errno",
     "lib_sprintf": "ccm_link_lib_sprintf",
     "lib_sys_errlist": "ccm_link_lib_sys_errlist",

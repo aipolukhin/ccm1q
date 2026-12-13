@@ -18,7 +18,7 @@ int select_section(int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_empty_4[];
 extern char *export_directive;
-extern char ccm1q_ref_text_r_1[];
+extern char saved_register_label_prefix[];
 extern int current_function_symbol;
 extern char str_4[];
 extern char *ds_b_directive;
@@ -82,10 +82,10 @@ int save_registers(int mask)
   if ( compiler_options.record_d0_at_entry_and_exit )
   {
     select_section(7);
-    lib_fprintf(asm_output, str_empty_4, export_directive, ccm1q_ref_text_r_1, (const char *)(current_function_symbol + 48));
-    lib_fprintf(asm_output, str_4, ccm1q_ref_text_r_1, (const char *)(current_function_symbol + 48), ds_b_directive);
+    lib_fprintf(asm_output, str_empty_4, export_directive, saved_register_label_prefix, (const char *)(current_function_symbol + 48));
+    lib_fprintf(asm_output, str_4, saved_register_label_prefix, (const char *)(current_function_symbol + 48), ds_b_directive);
     select_section(0);
-    lib_fprintf(asm_output, str_move_w_d0, ccm1q_ref_text_r_1, (const char *)(current_function_symbol + 48));
+    lib_fprintf(asm_output, str_move_w_d0, saved_register_label_prefix, (const char *)(current_function_symbol + 48));
     return check_output_stream((int)asm_output);
   }
   return result;

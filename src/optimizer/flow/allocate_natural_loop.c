@@ -1,8 +1,8 @@
 /* Allocate 28 bytes from the loop pool and return the output slot. */
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-unsigned int bufd_ptrs(void *, int);
-extern void *loop_pool;
+extern SdsVirtualPool *loop_pool;
 unsigned int *allocate_natural_loop(unsigned int *allocation_out)
 {
   *allocation_out = bufd_ptrs(loop_pool, 28);

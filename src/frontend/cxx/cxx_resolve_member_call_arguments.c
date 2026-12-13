@@ -38,7 +38,7 @@ extern char str_non_volatile_function_calle[];
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 extern char str_non_const_function_called_f[];
 int lib_strcmp(const char *Str1, const char *Str2);
-extern char ccm1q_ref_text_this_0[];
+extern char member_call_object_parameter_name[];
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 unsigned int cxx_build_base_object_argument(SdsExpression *first, SdsSymbol *derived_class, SdsSymbol *base_record);
 extern char str_no_object_for_member_function[];
@@ -255,7 +255,7 @@ count_formal_parameters:
         record = cxx_find_formal_parameter(0, &(*selected_symbol)->type_header, 0);
         if ( record )
         {
-          if ( !lib_strcmp(record->name, ccm1q_ref_text_this_0) )
+          if ( !lib_strcmp(record->name, member_call_object_parameter_name) )
           {
             ccm_header_base_step(&record->type_header, &type_header);
             if ( !ccm_qualifier_test(&destination, 0x40u, 1u) || ccm_qualifier_test(&type_header, 0x40u, 1u) )

@@ -1,6 +1,6 @@
 --defsym=ccm_link_operator_rules=ccm_link_operator_rule_storage
 --defsym=ccm_link_rule_mode=ccm_link_rule_mode_3
---defsym=ccm_link_rewrite_use_free_list=ccm_link_rewrite_use_free_list_storage
+--defsym=ccm_link_rewrite_use_free_list=ccm_link_rewrite_use_free_list
 --defsym=ccm_link_scope_stack_top=ccm_link_scope_stack_top_3
 --defsym=ccm_link_current_section=ccm_link_current_section_3
 --defsym=ccm_link_no_effect_reported=ccm_link_no_effect_reported_3

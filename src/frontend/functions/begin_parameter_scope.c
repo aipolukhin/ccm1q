@@ -5,7 +5,7 @@
 
 int push_numbered_scope(void);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
-extern char ccm1q_ref_text_this_8[];
+extern char implicit_object_parameter_name[];
 unsigned int make_tagged_type(SdsTypeHeader *, SdsSymbol *);
 int copy_words8(unsigned int *, unsigned int *);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
@@ -29,7 +29,7 @@ int begin_parameter_scope(SdsSymbol *owner_class)
   ccm_create_internal_symbol(&scope_start, 0, SDS_SYMBOL_FORMAL_LIST, 0);
   if ( owner_class )
   {
-    ccm_create_internal_symbol(&parameter_or_scope_end, ccm1q_ref_text_this_8, SDS_SYMBOL_FRAME_OBJECT, 0);
+    ccm_create_internal_symbol(&parameter_or_scope_end, implicit_object_parameter_name, SDS_SYMBOL_FRAME_OBJECT, 0);
     *(unsigned int *)(parameter_or_scope_end + 8) |= 0x200u;
     make_tagged_type(&type_header, owner_class);
     type_header.derivation_count = 1;

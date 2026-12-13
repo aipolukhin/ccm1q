@@ -10,7 +10,7 @@ extern char keep_output_flag;
 extern char *output_file_name;
 extern char output_base_name;
 int derive_output_name(char *Str, char *Source);
-extern char ccm1q_ref_text_s_16[];
+extern char assembly_filename_suffix[];
 char *lib_strcpy(char *Destination, const char *Source);
 char *path_basename(char *Str);
 extern char str_file_name_conflict[];
@@ -49,7 +49,7 @@ int finish_output(void)
         result = output_base_name;
         if ( !output_base_name )
           return result;
-        output_name = (char *)derive_output_name(&output_base_name, ccm1q_ref_text_s_16);
+        output_name = (char *)derive_output_name(&output_base_name, assembly_filename_suffix);
         if ( !output_name )
         {
           lib_strcpy(name_copy, &output_base_name);

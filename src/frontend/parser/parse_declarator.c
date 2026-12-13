@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "frontend_scope.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
@@ -47,7 +48,7 @@ extern char str_dimension_must_be_integral_const[];
 extern char str_dimension_must_be_integral[];
 int ccm_header_is_integer(SdsTypeHeader *type_header);
 int vfree(char *, unsigned int);
-extern void *node_pool;
+extern SdsVirtualPool *node_pool;
 int restore_function_name(int);
 SdsSymbol *cxx_member_function_scope(const SdsDerivationEntry *, int);
 int begin_parameter_scope(SdsSymbol *);

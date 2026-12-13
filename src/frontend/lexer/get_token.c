@@ -17,7 +17,7 @@ extern char presumed_name_known;
 short ccm_scan_token(unsigned int *, int);
 int ccm_process_pragma(void);
 int lib_strcmp(const char *Str1, const char *Str2);
-extern char ccm1q_ref_text_line[];
+extern char line_directive_keyword[];
 char *line_directive(void);
 extern char str_pragma[];
 unsigned int token_message_text(int);
@@ -67,7 +67,7 @@ short get_token(void)
         }
         else
         {
-          if ( lib_strcmp((const char *)(scanned_token + 16), ccm1q_ref_text_line) )
+          if ( lib_strcmp((const char *)(scanned_token + 16), line_directive_keyword) )
             goto invalid_directive;
           line_directive();
         }

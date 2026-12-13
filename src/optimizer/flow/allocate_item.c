@@ -1,14 +1,14 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-unsigned int bufd_ptrs(void *, int);
-extern void *ccm1q_ref_action_part_pool;
+extern SdsVirtualPool *action_part_pool;
 unsigned int clear_quad_block(int);
 unsigned int clear_quad(int);
 int *allocate_item(int *output_slot)
 {
   int item;
 
-  *output_slot = bufd_ptrs(ccm1q_ref_action_part_pool, 76);
+  *output_slot = bufd_ptrs(action_part_pool, 76);
   item = *output_slot;
   *(unsigned int *)(item + 24) = -1;
   *(unsigned int *)(item + 12) = 0;

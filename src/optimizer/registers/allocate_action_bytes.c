@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-unsigned int bufd_ptrs(void *, int);
-extern void *ccm1q_ref_action_part_pool;
+extern SdsVirtualPool *action_part_pool;
 unsigned int *allocate_action_bytes(unsigned int *result_slot, int byte_count)
 {
-  *result_slot = bufd_ptrs(ccm1q_ref_action_part_pool, byte_count);
+  *result_slot = bufd_ptrs(action_part_pool, byte_count);
   return result_slot;
 }

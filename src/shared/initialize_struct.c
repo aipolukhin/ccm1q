@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -26,7 +27,7 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
 int vfree(char *, unsigned int);
-extern void *node_pool;
+extern SdsVirtualPool *node_pool;
 unsigned int describe_type_text(SdsTypeHeader *);
 int report_error_with_text(char *Format, int);
 extern char str_unknown_dimension_of_array_in[];

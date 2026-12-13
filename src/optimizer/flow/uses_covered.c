@@ -2,7 +2,7 @@
 
 extern int invariant_queue;
 int list_contains(unsigned int *, int);
-extern int ccm1q_ref_membership;
+extern int current_invariant_loop;
 int bv_test(unsigned int *, unsigned int);
 int uses_covered(int definition)
 {
@@ -18,7 +18,7 @@ int uses_covered(int definition)
     {
       for ( reaching_definition = *(int **)(use[4] + 80); reaching_definition; reaching_definition = (int *)*reaching_definition )
       {
-        if ( !*((unsigned char *)reaching_definition + 20) && list_contains((unsigned int *)ccm1q_ref_membership, reaching_definition[3]) && bv_test(*(unsigned int **)(definition + 32), reaching_definition[1]) )
+        if ( !*((unsigned char *)reaching_definition + 20) && list_contains((unsigned int *)current_invariant_loop, reaching_definition[3]) && bv_test(*(unsigned int **)(definition + 32), reaching_definition[1]) )
         {
           for ( current_invariant = invariant_queue; current_invariant && reaching_definition[4] != current_invariant; current_invariant = *(unsigned int *)(current_invariant + 64) )
             ;

@@ -15,8 +15,8 @@ extern char str_add[];
 extern char str_add_3[];
 extern char str_move_pc[];
 extern char str_jmp_pc[];
-extern char ccm1q_ref_text_dc_l[];
-extern char ccm1q_ref_text_dc_w[];
+extern char long_data_directive_text[];
+extern char word_data_directive_text[];
 char *emit_switch_jump(unsigned int label, int range, int register_index, char index_size)
 {
   const char *move_label;
@@ -48,7 +48,7 @@ char *emit_switch_jump(unsigned int label, int range, int register_index, char i
   jump_label = gensym(label);
   lib_fprintf(asm_output, str_jmp_pc, jump_label, register_name, operation_size);
   if ( operation_size == 76 )
-    return ccm1q_ref_text_dc_l;
+    return long_data_directive_text;
   else
-    return ccm1q_ref_text_dc_w;
+    return word_data_directive_text;
 }

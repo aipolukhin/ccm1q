@@ -2,7 +2,7 @@
 
 extern char *target_table;
 unsigned int compare_folded_n(char *, char *, int);
-extern char ccm1q_ref_text_m32r_0[];
+extern char m32r_target_name[];
 size_t lib_strlen(const char *Str);
 unsigned int ascii_lower(unsigned int);
 extern char target_family_filter;
@@ -20,7 +20,7 @@ int find_target_entry(char *name)
   entry = &target_table;
   part_end = name;
   index = 0;
-  m32r_name = compare_folded_n(name, ccm1q_ref_text_m32r_0, 4) == 0;
+  m32r_name = compare_folded_n(name, m32r_target_name, 4) == 0;
   while ( *part_end && (*part_end != 47 || m32r_name) )
     ++part_end;
   if ( name + 2 > part_end )

@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-unsigned int bufd_ptrs(void *, int);
-extern void *ccm1q_ref_object_reference_pool;
+extern SdsVirtualPool *object_reference_pool;
 SdsSourceRewriteUse **allocate_rewrite_use(SdsSourceRewriteUse **output)
 {
-  *output = (SdsSourceRewriteUse *)bufd_ptrs(ccm1q_ref_object_reference_pool, 40);
+  *output = (SdsSourceRewriteUse *)bufd_ptrs(object_reference_pool, 40);
   return output;
 }

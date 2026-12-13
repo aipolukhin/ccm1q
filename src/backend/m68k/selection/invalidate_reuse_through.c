@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
 int invalidate_reuse_of(int);
 int copy_words8(unsigned int *, unsigned int *);
@@ -9,7 +10,7 @@ int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
 SdsExpression *make_register_node(unsigned int, unsigned int *);
 int ccm_same_expression(int, int);
 int vfree(char *, unsigned int);
-extern void *node_pool;
+extern SdsVirtualPool *node_pool;
 int invalidate_reuse_through(int invalid_through)
 {
   int result;

@@ -28,7 +28,7 @@ extern int cxx_operator_symbol;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
-extern char ccm1q_ref_text_this_1[];
+extern char member_definition_object_parameter_name[];
 SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_deferred_definitions;
@@ -119,7 +119,7 @@ SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int
       {
         start = (SdsSymbol *)ccm_function_descriptor(function_type);
         formal_record = *next_parameter_record(&cursor, &start);
-        if ( formal_record->record_class != SDS_SYMBOL_FORMAL_END && !lib_strcmp(formal_record->name, ccm1q_ref_text_this_1) )
+        if ( formal_record->record_class != SDS_SYMBOL_FORMAL_END && !lib_strcmp(formal_record->name, member_definition_object_parameter_name) )
         {
           byte_count = 0;
           copy_words8(&prepared_type, &formal_record->type_header.kind_qualifiers);

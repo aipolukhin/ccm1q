@@ -2,7 +2,7 @@
 
 int ccm_template_error(char *Source);
 extern char str_bv_set[];
-extern int ccm1q_ref_bit_masks_storage[32];
+extern int bitmap_bit_masks[32];
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value)
 {
   unsigned int result;
@@ -17,10 +17,10 @@ unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_va
   }
   if ( !head )
     ccm_template_error(str_bv_set);
-  bit_mask = ccm1q_ref_bit_masks_storage[bit_index & 0x1F];
+  bit_mask = bitmap_bit_masks[bit_index & 0x1F];
   if ( nonzero_value )
   {
-    result = ccm1q_ref_bit_masks_storage[bit_index & 0x1F];
+    result = bitmap_bit_masks[bit_index & 0x1F];
     *(&head->first_word + word_in_chunk) |= bit_mask;
   }
   else

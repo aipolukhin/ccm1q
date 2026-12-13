@@ -1,9 +1,9 @@
 /* Allocates the 72-byte block used by symbol lists with 16 pointer slots. */
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "cxx_parse_state.h"
 
-int bufd_ptrs(char *, short);
-extern char *saved_token_pool;
+extern SdsVirtualPool *saved_token_pool;
 SdsNameListBlock **allocate_symbol_list_block(SdsNameListBlock **block_out)
 {
   *block_out = (SdsNameListBlock *)bufd_ptrs(saved_token_pool, sizeof **block_out + 16 * sizeof (*block_out)->records[0]);

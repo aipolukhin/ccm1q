@@ -4,7 +4,7 @@
 extern int invariant_analysis_first_block;
 extern char has_inline_asm;
 void invariants_over_loops(int);
-extern int ccm1q_ref_loop_roots;
+extern int loop_roots;
 int lib_printf(const char *const Format, ...);
 extern char str_loop_invariants[];
 unsigned int dump_block_predecessors(int);
@@ -21,7 +21,7 @@ int find_loop_invariants(int first_block)
     result = compiler_options.analyze_loop_invariants;
     if ( compiler_options.analyze_loop_invariants )
     {
-      invariants_over_loops(ccm1q_ref_loop_roots);
+      invariants_over_loops(loop_roots);
       result = compiler_options.dump_function_passes;
       if ( compiler_options.dump_function_passes )
       {

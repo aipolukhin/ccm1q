@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
 
 extern char *bit_field_assignment_first_choice_slot;
-extern char ccm1q_ref_bit_field_assignment_rules_supplementary_forms;
+extern char bit_field_assignment_rules_supplementary_forms;
 extern char *bit_field_assignment_second_choice_slot;
-extern char ccm1q_ref_bit_field_assignment_rules_supplementary_forms_2;
+extern char bit_field_assignment_rules_supplementary_forms_2;
 void select_bit_field_assignment_rules(void)
 {
-  bit_field_assignment_first_choice_slot = &ccm1q_ref_bit_field_assignment_rules_supplementary_forms;
-  bit_field_assignment_second_choice_slot = &ccm1q_ref_bit_field_assignment_rules_supplementary_forms_2;
+  bit_field_assignment_first_choice_slot = &bit_field_assignment_rules_supplementary_forms;
+  bit_field_assignment_second_choice_slot = &bit_field_assignment_rules_supplementary_forms_2;
 }

@@ -1,8 +1,8 @@
 /* Allocate 8 bytes from the block part pool and return the output slot. */
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-unsigned int bufd_ptrs(void *, int);
-extern void *block_part_pool;
+extern SdsVirtualPool *block_part_pool;
 unsigned int *allocate_block_part_cell(unsigned int *allocation_out)
 {
   *allocation_out = bufd_ptrs(block_part_pool, 8);

@@ -2,14 +2,14 @@
 #include "flow_lists.h"
 
 int *allocate_natural_loop(int *);
-extern int ccm1q_ref_member_worklist_storage;
+extern int loop_member_worklist;
 int add_member_listed(int, int, int);
 int dissolve_loop(int, int);
 int has_unmarked_member(int);
 int loops_share_entry(const SdsLoopRecord *, const SdsLoopRecord *);
 int all_members_listed(int, int);
 extern int last_natural_loop;
-extern int ccm1q_ref_loop_roots;
+extern int loop_roots;
 int is_mem_exit(int);
 int keep_deepest_block(int, int);
 unsigned int *add_natural_loop(int header_block, int back_block)
@@ -37,13 +37,13 @@ unsigned int *add_natural_loop(int header_block, int back_block)
   new_loop[3] = header_block;
   *((unsigned char *)loop_view + 24) = back_block == header_block;
   loop_view[4] = 0;
-  ccm1q_ref_member_worklist_storage = 0;
+  loop_member_worklist = 0;
   *(unsigned int *)(header_block + 4) |= 0x400u;
   add_member_listed((int)new_loop, back_block, 1);
-  while ( ccm1q_ref_member_worklist_storage )
+  while ( loop_member_worklist )
   {
-    popped_block = ccm1q_ref_member_worklist_storage;
-    ccm1q_ref_member_worklist_storage = *(unsigned int *)(ccm1q_ref_member_worklist_storage + 132);
+    popped_block = loop_member_worklist;
+    loop_member_worklist = *(unsigned int *)(loop_member_worklist + 132);
     for ( pred_chunk = *(int **)(popped_block + 96); pred_chunk; pred_chunk = *pred_chunk_view )
     {
       pred_chunk_view = (int **)pred_chunk;
@@ -74,15 +74,15 @@ unsigned int *add_natural_loop(int header_block, int back_block)
   }
   else
   {
-    if ( ccm1q_ref_loop_roots )
+    if ( loop_roots )
       *(unsigned int *)(last_natural_loop + 4) = new_loop;
     else
-      ccm1q_ref_loop_roots = (int)new_loop;
+      loop_roots = (int)new_loop;
     loop_view[1] = 0;
     *loop_view = 0;
     loop_view[5] = 1;
     last_natural_loop = (int)new_loop;
-    same_header_loop = (unsigned int *)ccm1q_ref_loop_roots;
+    same_header_loop = (unsigned int *)loop_roots;
   }
   previous_sibling = 0;
   while ( same_header_loop && (new_loop == same_header_loop || !loops_share_entry((const SdsLoopRecord *)new_loop, (const SdsLoopRecord *)same_header_loop)) )
@@ -99,7 +99,7 @@ unsigned int *add_natural_loop(int header_block, int back_block)
     }
     else if ( new_loop[5] == 1 )
     {
-      ccm1q_ref_loop_roots = same_header_loop[1];
+      loop_roots = same_header_loop[1];
     }
     else
     {

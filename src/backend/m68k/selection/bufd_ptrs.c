@@ -14,9 +14,8 @@ extern char str_virtual_space_reached_max_siz[];
 extern char pool_maximum_space_context[4];
 extern char bufd_ptrs_trace_end[];
 char report_virtual_memory_failure(void);
-int bufd_ptrs(char *pool_address, short requested_bytes)
+int bufd_ptrs(SdsVirtualPool *pool, short requested_bytes)
 {
-    SdsVirtualPool *pool = (SdsVirtualPool *)pool_address;
     unsigned short rounded_bytes = (requested_bytes + 3) & 0xfffc;
     unsigned short new_end = rounded_bytes + pool->used_bytes;
     if (new_end > pool->buffer_bytes)
@@ -82,6 +81,6 @@ int bufd_ptrs(char *pool_address, short requested_bytes)
 
 pool_limit:
     /* The native cdecl call supplies the pool even to handlers that take no arguments. */
-    ((void (*)(char *))pool->on_limit)(pool_address);
+    ((void (*)(char *))pool->on_limit)((char *)pool);
     return 0;
 }

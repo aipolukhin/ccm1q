@@ -4,7 +4,7 @@ unsigned int first_live_use(int);
 int ccm_template_error(char *Source);
 extern char str_is_only_def[];
 int list_contains(unsigned int *, int);
-extern int ccm1q_ref_membership;
+extern int current_invariant_loop;
 extern char str_is_only_def_2[];
 unsigned int bit_exclusive(int, unsigned int bit_index, unsigned int);
 int is_only_def(int item)
@@ -20,11 +20,11 @@ int is_only_def(int item)
   definition_owner = *(unsigned int *)(definition_use + 16);
   for ( related_definition = *(int **)(definition_owner + 80); related_definition; related_definition = (int *)*related_definition )
   {
-    if ( !*((unsigned char *)related_definition + 20) && related_definition[4] != item && list_contains((unsigned int *)ccm1q_ref_membership, related_definition[3]) )
+    if ( !*((unsigned char *)related_definition + 20) && related_definition[4] != item && list_contains((unsigned int *)current_invariant_loop, related_definition[3]) )
       return 0;
   }
   index_chunk = *(unsigned int *)(definition_use + 28);
   if ( !index_chunk || *(unsigned int *)(index_chunk + 4) != 1 )
     ccm_template_error(str_is_only_def_2);
-  return bit_exclusive(definition_owner, *(unsigned int *)(index_chunk + 8), *(unsigned int *)(ccm1q_ref_membership + 12)) != 0;
+  return bit_exclusive(definition_owner, *(unsigned int *)(index_chunk + 8), *(unsigned int *)(current_invariant_loop + 12)) != 0;
 }

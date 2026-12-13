@@ -28,7 +28,7 @@ SdsExpression *cxx_resolve_member_call(SdsSymbol **selected_symbol, SdsTypeHeade
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 extern char cxx_selected_operator_left_rank;
-extern char ccm1q_ref_selected_call_ranks_storage;
+extern char selected_call_ranks;
 extern char cxx_selected_operator_right_rank;
 extern char final_operator_right_rank;
 extern SdsSymbol *diagnostic_function_symbol;
@@ -194,7 +194,7 @@ int cxx_find_operator_overload(
         full_arguments = cxx_prepend_call_argument((unsigned int)argument_tree, (unsigned int)right_operand);
         argument_tree = cxx_resolve_member_call(&selected_operator, &callee_node->type_header, full_arguments, 0, 0, 0);
     }
-    cxx_selected_operator_left_rank = ccm1q_ref_selected_call_ranks_storage;
+    cxx_selected_operator_left_rank = selected_call_ranks;
     cxx_selected_operator_right_rank = final_operator_right_rank;
     diagnostic_function_symbol = selected_operator;
     *left_slot = bcall(argument_tree, callee_node);

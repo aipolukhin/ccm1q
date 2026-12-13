@@ -12,7 +12,7 @@ int type_alignment(SdsTypeHeader *type_header);
 extern int home_frames_off;
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *);
 extern int initializer_pending_count;
-extern int ccm1q_ref_symbol_out;
+extern int local_static_guard_symbol;
 SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *);
 extern int initializer_symbol;
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
@@ -60,7 +60,7 @@ void finish_initializer(void)
   {
     chunk = (int *)reverse_symbol_list_blocks((SdsNameListBlock *)initializer_pending_count);
     guarded = 0;
-    ccm1q_ref_symbol_out = 0;
+    local_static_guard_symbol = 0;
     if ( *(unsigned char *)(initializer_symbol + 48) )
     {
       guarded = 1;
@@ -81,7 +81,7 @@ void finish_initializer(void)
     while ( *chunk_head );
     if ( guarded )
     {
-      flag_value = make_symbol_value((SdsDerivationEntry *)ccm1q_ref_symbol_out, (SdsTypeHeader *)(ccm1q_ref_symbol_out + 24), 0);
+      flag_value = make_symbol_value((SdsDerivationEntry *)local_static_guard_symbol, (SdsTypeHeader *)(local_static_guard_symbol + 24), 0);
       aggregate_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
       aggregate_type.derivation_count = 0;
       zero_constant = make_int_constant(0);

@@ -15,7 +15,7 @@ extern char str_fref[];
 extern FILE *asm_output;
 int put_label(char *Buffer);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern char ccm1q_ref_text_s_10[];
+extern char function_reference_suffix_format[];
 extern char str_tosssym_no_barg[];
 extern char str_tosssym_bad_barg[];
 unsigned int unmark_parameters(SdsTypeHeader *type_header);
@@ -53,7 +53,7 @@ unsigned int *tosssym(void)
                         format_number(number_text, symbol->payload, 1);
                         lib_fputs(str_fref, asm_output);
                         put_label(symbol->name);
-                        lib_fprintf(asm_output, ccm1q_ref_text_s_10, number_text);
+                        lib_fprintf(asm_output, function_reference_suffix_format, number_text);
                     }
                     symbol->flags |= 8;
                 }

@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-extern int ccm1q_ref_membership;
+extern int current_invariant_loop;
 int block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
 int relation_covers(SdsSourceFlowBlock *first)
 {
@@ -8,9 +8,9 @@ int relation_covers(SdsSourceFlowBlock *first)
   unsigned int *member_chunk;
   int loop;
 
-  loop = ccm1q_ref_membership;
-  if ( (*(unsigned char *)(ccm1q_ref_membership + 24) & 2) != 0
-    && !block_in_relation(first, *(const SdsSourceFlowBlock **)(ccm1q_ref_membership + 12)) )
+  loop = current_invariant_loop;
+  if ( (*(unsigned char *)(current_invariant_loop + 24) & 2) != 0
+    && !block_in_relation(first, *(const SdsSourceFlowBlock **)(current_invariant_loop + 12)) )
   {
     return 0;
   }

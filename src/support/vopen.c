@@ -26,10 +26,9 @@ extern char bad_pool_set_count_context;
 extern char bad_pool_group_power_line_end[];
 extern char str_bufd_ptrs[];
 char **allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index);
-char *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitHandler on_limit);
 
 /* Time and new storage are proportional to the initial number of buffers and groups. */
-char *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitHandler on_limit)
+SdsVirtualPool *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitHandler on_limit)
 {
     unsigned char buffers_per_group = options->set_count;
     if (!next_pool_tag)
@@ -105,5 +104,5 @@ char *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitHandler on_
     pool->current_group = 0;
     pool->current_slot = pool->groups[0];
     pool->cursor_flags = 0;
-    return (char *)pool;
+    return pool;
 }

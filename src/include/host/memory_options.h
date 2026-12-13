@@ -9,6 +9,26 @@ typedef struct {
   unsigned char reserved;
 } SdsVirtualPoolOptions;
 
+enum SdsVirtualPoolKind {
+  SDS_POOL_TOKEN,
+  SDS_POOL_SYMBOL,
+  SDS_POOL_EXPRESSION,
+  SDS_POOL_TYPE_PART,
+  SDS_POOL_BLOCK_PART,
+  SDS_POOL_SAVED_TOKEN,
+  SDS_POOL_ACTION_PART,
+  SDS_POOL_PREDECESSOR,
+  SDS_POOL_INDEX,
+  SDS_POOL_ASSIGNMENT,
+  SDS_POOL_BITMAP,
+  SDS_POOL_LOOP,
+  SDS_POOL_MEMBER,
+  SDS_POOL_OWNER,
+  SDS_POOL_OBJECT_REFERENCE,
+  SDS_POOL_TAIL_MERGE,
+  SDS_POOL_COUNT
+};
+
 typedef void (*SdsVirtualPoolLimitHandler)(void);
 
 /* vopen builds this 40-byte descriptor. Each group points to one buffer-pointer
@@ -37,6 +57,10 @@ typedef struct SdsVirtualPool {
   char ***groups;
   SdsVirtualPoolLimitHandler on_limit;
 } SdsVirtualPool;
+
+SdsVirtualPool *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitHandler on_limit);
+int bufd_ptrs(SdsVirtualPool *pool, short requested_bytes);
+void free_virtual_space(SdsVirtualPool *pool);
 
 _Static_assert(sizeof(SdsVirtualPool) == 40
                && __builtin_offsetof(SdsVirtualPool, group_capacity) == 0x0a

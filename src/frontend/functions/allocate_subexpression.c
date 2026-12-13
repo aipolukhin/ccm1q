@@ -1,13 +1,13 @@
 /* Allocate one SdsSubexpression in the block-local pool. */
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "subexpression_analysis.h"
 
 
-unsigned int bufd_ptrs(void *pool, int bytes);
-extern void *ccm1q_ref_tail_merge_pool;
+extern SdsVirtualPool *tail_merge_pool;
 
 SdsSubexpression **allocate_subexpression(SdsSubexpression **slot)
 {
-  *slot = (SdsSubexpression *)bufd_ptrs(ccm1q_ref_tail_merge_pool, sizeof(**slot));
+  *slot = (SdsSubexpression *)bufd_ptrs(tail_merge_pool, sizeof(**slot));
   return slot;
 }

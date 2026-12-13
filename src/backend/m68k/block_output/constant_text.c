@@ -4,7 +4,7 @@ int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_flt[];
 int ccm_header_is_integer(SdsTypeHeader *type_header);
 int header_is_pointer(SdsTypeHeader *type_header);
-extern char ccm1q_ref_text_ld[];
+extern char integer_constant_format[];
 char *format_number(char *Destination, unsigned int, int);
 char *constant_text(char *text_out, SdsTypeHeader *type_header, int plain_format)
 {
@@ -25,7 +25,7 @@ char *constant_text(char *text_out, SdsTypeHeader *type_header, int plain_format
     plain_format = 0;
   }
   if ( plain_format )
-    return (char *)lib_sprintf(text_out, ccm1q_ref_text_ld, type_header[3].derivation_table);
+    return (char *)lib_sprintf(text_out, integer_constant_format, type_header[3].derivation_table);
   else
     return format_number(text_out, (unsigned int)type_header[3].derivation_table, signed_value);
 }

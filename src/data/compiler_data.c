@@ -1915,7 +1915,7 @@ static char text_s_overloaded_with_varying_acc[36] CCM1Q_DATA_AT(text_s_overload
 static char text_dfrnd[8] CCM1Q_DATA_AT(text_dfrnd) = "dfrnd";
 static char friend_record_name_storage[4] CCM1Q_DATA_AT(friend_record_name_storage) = {0};
 static char str_scope_prefix[4] CCM1Q_DATA_AT(str_scope_prefix) = "::";
-static uint32_t sequence CCM1Q_DATA_AT(sequence) = 0;
+static uint32_t expression_action_sequence CCM1Q_DATA_AT(expression_action_sequence) = 0;
 static char text_starting_opt_freq[44] CCM1Q_DATA_AT(text_starting_opt_freq) = "==========   starting opt_freq  ==========\n";
 static char text_opt_freq_no_obj_ndx[24] CCM1Q_DATA_AT(text_opt_freq_no_obj_ndx) = "opt_freq, no obj ndx";
 static char text_opt_freq_bad_locvar[24] CCM1Q_DATA_AT(text_opt_freq_bad_locvar) = "opt_freq - bad locvar";
@@ -2112,7 +2112,7 @@ static char text_different_structure_types_at[36] CCM1Q_DATA_AT(text_different_s
 static char text_pointers_have_different_types_at[40] CCM1Q_DATA_AT(text_pointers_have_different_types_at) = "pointers have different types at ':'";
 static char text_member_pointers_have_different_t[44] CCM1Q_DATA_AT(text_member_pointers_have_different_t) = "member pointers have different types at ':'";
 static char text_invalid_type_combination_at[32] CCM1Q_DATA_AT(text_invalid_type_combination_at) = "invalid type combination at ':'";
-static uint32_t bit_masks_storage[32] CCM1Q_DATA_AT(bit_masks_storage) = {
+static uint32_t bitmap_bit_masks[32] CCM1Q_DATA_AT(bitmap_bit_masks) = {
     1u << 0, 1u << 1, 1u << 2, 1u << 3, 1u << 4, 1u << 5, 1u << 6, 1u << 7,
     1u << 8, 1u << 9, 1u << 10, 1u << 11, 1u << 12, 1u << 13, 1u << 14, 1u << 15,
     1u << 16, 1u << 17, 1u << 18, 1u << 19, 1u << 20, 1u << 21, 1u << 22, 1u << 23,
@@ -2182,11 +2182,11 @@ static char text_non_const_function_s_called_f[48] CCM1Q_DATA_AT(text_non_const_
 static char text_non_volatile_function_s_calle[56] CCM1Q_DATA_AT(text_non_volatile_function_s_calle) = "non-volatile function '%s' called for volatile object";
 static char text_pure_virtual_function_s_calle[52] CCM1Q_DATA_AT(text_pure_virtual_function_s_calle) = "pure virtual function '%s' called in constructor";
 static char text_insea[8] CCM1Q_DATA_AT(text_insea) = "insea";
-static char text_this[8] CCM1Q_DATA_AT(text_this) = "this";
+static char implicit_object_indirection_name[8] CCM1Q_DATA_AT(implicit_object_indirection_name) = "this";
 static char text_number_of_arguments_to_function_e[44] CCM1Q_DATA_AT(text_number_of_arguments_to_function_e) = "number of arguments to function exceeds %d";
 static char text_number_of_candidate_functions_ex[44] CCM1Q_DATA_AT(text_number_of_candidate_functions_ex) = "number of candidate functions exceeds %d";
 static char text_cxxcall_local[16] CCM1Q_DATA_AT(text_cxxcall_local) = "cxxcall - local";
-static char text_this_0[8] CCM1Q_DATA_AT(text_this_0) = "this";
+static char member_call_object_parameter_name[8] CCM1Q_DATA_AT(member_call_object_parameter_name) = "this";
 static char text_no_object_for_member_function[36] CCM1Q_DATA_AT(text_no_object_for_member_function) = "no object for member function '%s'";
 static char text_vfcall[8] CCM1Q_DATA_AT(text_vfcall) = "vfcall";
 static char text_cxxcall_scope[16] CCM1Q_DATA_AT(text_cxxcall_scope) = "cxxcall - scope";
@@ -2248,7 +2248,7 @@ static char text_exit_0[8] CCM1Q_DATA_AT(text_exit_0) = "exit";
 static char text_tags[8] CCM1Q_DATA_AT(text_tags) = "tags";
 static char assembly_suffix_text[4] CCM1Q_DATA_AT(assembly_suffix_text) = ".s";
 static char standard_stream_name[4] CCM1Q_DATA_AT(standard_stream_name) = "-";
-static char text_s_16[4] CCM1Q_DATA_AT(text_s_16) = ".s";
+static char assembly_filename_suffix[4] CCM1Q_DATA_AT(assembly_filename_suffix) = ".s";
 static char standard_output_filename[4] CCM1Q_DATA_AT(standard_output_filename) = "-";
 static char ccm1q_source_suffix[4] CCM1Q_DATA_AT(ccm1q_source_suffix) = "src";
 static char text_src_0[4] CCM1Q_DATA_AT(text_src_0) = "src";
@@ -2272,9 +2272,9 @@ static char text_invalid_pragma_srcpath[24] CCM1Q_DATA_AT(text_invalid_pragma_sr
 static char text_invalid_pragma_srcfile[24] CCM1Q_DATA_AT(text_invalid_pragma_srcfile) = "invalid #pragma srcfile";
 static char text_invalid_pragma_srcdiff[24] CCM1Q_DATA_AT(text_invalid_pragma_srcdiff) = "invalid #pragma srcdiff";
 static char text_unable_to_read_s[20] CCM1Q_DATA_AT(text_unable_to_read_s) = "unable to read '%s'";
-static uint32_t source_position_depth_storage CCM1Q_DATA_AT(source_position_depth_storage) = 0;
-static uint32_t current_source_line_storage CCM1Q_DATA_AT(current_source_line_storage) = 1;
-static uint32_t current_character_line_storage CCM1Q_DATA_AT(current_character_line_storage) = 1;
+static uint32_t source_position_depth CCM1Q_DATA_AT(source_position_depth) = 0;
+static uint32_t current_source_line CCM1Q_DATA_AT(current_source_line) = 1;
+static uint32_t current_character_line CCM1Q_DATA_AT(current_character_line) = 1;
 static uint32_t source_at_line_start_storage CCM1Q_DATA_AT(source_at_line_start_storage) = 1;
 static char text_src_push[12] CCM1Q_DATA_AT(text_src_push) = "src_push";
 static uint32_t listing_stream CCM1Q_DATA_AT(listing_stream) = 0;
@@ -2290,64 +2290,64 @@ static char text_pragma_interrupt_not_allowed_i[60] CCM1Q_DATA_AT(text_pragma_in
 static char text_pragma_region_not_allowed_insi[48] CCM1Q_DATA_AT(text_pragma_region_not_allowed_insi) = "\"pragma region\" not allowed inside a function";
 static char empty_pragma_text[4] CCM1Q_DATA_AT(empty_pragma_text) = {0};
 static char text_numeric_token_overflows_buffer[36] CCM1Q_DATA_AT(text_numeric_token_overflows_buffer) = "numeric token overflows buffer";
-static uint32_t token_storage_pool_handle CCM1Q_DATA_AT(token_storage_pool_handle) = 0;
-static uint32_t symbol_pool CCM1Q_DATA_AT(symbol_pool) = 0;
-static uint32_t node_pool CCM1Q_DATA_AT(node_pool) = 0;
-static uint32_t type_part_pool CCM1Q_DATA_AT(type_part_pool) = 0;
-static uint32_t block_part_pool CCM1Q_DATA_AT(block_part_pool) = 0;
-static uint32_t saved_token_pool CCM1Q_DATA_AT(saved_token_pool) = 0;
-static uint32_t action_part_pool CCM1Q_DATA_AT(action_part_pool) = 0;
-static uint32_t predecessor_pool CCM1Q_DATA_AT(predecessor_pool) = 0;
-static uint32_t pool CCM1Q_DATA_AT(pool) = 0;
-static uint32_t loop_pool CCM1Q_DATA_AT(loop_pool) = 0;
-static uint32_t member_pool CCM1Q_DATA_AT(member_pool) = 0;
-static uint32_t bitmap_pool_storage CCM1Q_DATA_AT(bitmap_pool_storage) = 0;
-static uint32_t ccm_owner_pool CCM1Q_DATA_AT(ccm_owner_pool) = 0;
-static uint32_t object_reference_pool CCM1Q_DATA_AT(object_reference_pool) = 0;
-static uint32_t tail_merge_pool CCM1Q_DATA_AT(tail_merge_pool) = 0;
-static uint32_t assignment_pool CCM1Q_DATA_AT(assignment_pool) = 0;
+static SdsVirtualPool *token_storage_pool_handle CCM1Q_DATA_AT(token_storage_pool_handle) = 0;
+static SdsVirtualPool *symbol_pool CCM1Q_DATA_AT(symbol_pool) = 0;
+static SdsVirtualPool *node_pool CCM1Q_DATA_AT(node_pool) = 0;
+static SdsVirtualPool *type_part_pool CCM1Q_DATA_AT(type_part_pool) = 0;
+static SdsVirtualPool *block_part_pool CCM1Q_DATA_AT(block_part_pool) = 0;
+static SdsVirtualPool *saved_token_pool CCM1Q_DATA_AT(saved_token_pool) = 0;
+static SdsVirtualPool *action_part_pool CCM1Q_DATA_AT(action_part_pool) = 0;
+static SdsVirtualPool *predecessor_pool CCM1Q_DATA_AT(predecessor_pool) = 0;
+static SdsVirtualPool *index_pool CCM1Q_DATA_AT(index_pool) = 0;
+static SdsVirtualPool *loop_pool CCM1Q_DATA_AT(loop_pool) = 0;
+static SdsVirtualPool *member_pool CCM1Q_DATA_AT(member_pool) = 0;
+static SdsVirtualPool *bitmap_pool_storage CCM1Q_DATA_AT(bitmap_pool_storage) = 0;
+static SdsVirtualPool *ccm_owner_pool CCM1Q_DATA_AT(ccm_owner_pool) = 0;
+static SdsVirtualPool *object_reference_pool CCM1Q_DATA_AT(object_reference_pool) = 0;
+static SdsVirtualPool *tail_merge_pool CCM1Q_DATA_AT(tail_merge_pool) = 0;
+static SdsVirtualPool *assignment_pool CCM1Q_DATA_AT(assignment_pool) = 0;
 
 /* Initial allocator pool configuration. */
-static SdsVirtualPoolOptions default_pool_options[17] CCM1Q_DATA_AT(default_pool_options) = {
-    { .block_size = 1024, .buffers_per_set = 2, .set_count = 4 },
-    { .block_size = 1024, .buffers_per_set = 2, .set_count = 32 },
-    { .block_size = 1024, .buffers_per_set = 2, .set_count = 32 },
-    { .block_size = 512, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 1024, .buffers_per_set = 2, .set_count = 8 },
-    { .block_size = 512, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 1024, .buffers_per_set = 2, .set_count = 8 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 4 },
-    { .block_size = 1024, .buffers_per_set = 2, .set_count = 4 },
-    { .block_size = 2048, .buffers_per_set = 2, .set_count = 16 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 4 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 4 },
-    { .block_size = 1024, .buffers_per_set = 2, .set_count = 4 },
-    { .block_size = 1024, .buffers_per_set = 2, .set_count = 4 },
-    { .block_size = 1024, .buffers_per_set = 2, .set_count = 2 },
-    {0},
+static SdsVirtualPoolOptions default_pool_options[SDS_POOL_COUNT + 1] CCM1Q_DATA_AT(default_pool_options) = {
+    [SDS_POOL_TOKEN] = { .block_size = 1024, .buffers_per_set = 2, .set_count = 4 },
+    [SDS_POOL_SYMBOL] = { .block_size = 1024, .buffers_per_set = 2, .set_count = 32 },
+    [SDS_POOL_EXPRESSION] = { .block_size = 1024, .buffers_per_set = 2, .set_count = 32 },
+    [SDS_POOL_TYPE_PART] = { .block_size = 512, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_BLOCK_PART] = { .block_size = 1024, .buffers_per_set = 2, .set_count = 8 },
+    [SDS_POOL_SAVED_TOKEN] = { .block_size = 512, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_ACTION_PART] = { .block_size = 1024, .buffers_per_set = 2, .set_count = 8 },
+    [SDS_POOL_PREDECESSOR] = { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_INDEX] = { .block_size = 256, .buffers_per_set = 2, .set_count = 4 },
+    [SDS_POOL_ASSIGNMENT] = { .block_size = 1024, .buffers_per_set = 2, .set_count = 4 },
+    [SDS_POOL_BITMAP] = { .block_size = 2048, .buffers_per_set = 2, .set_count = 16 },
+    [SDS_POOL_LOOP] = { .block_size = 256, .buffers_per_set = 2, .set_count = 4 },
+    [SDS_POOL_MEMBER] = { .block_size = 256, .buffers_per_set = 2, .set_count = 4 },
+    [SDS_POOL_OWNER] = { .block_size = 1024, .buffers_per_set = 2, .set_count = 4 },
+    [SDS_POOL_OBJECT_REFERENCE] = { .block_size = 1024, .buffers_per_set = 2, .set_count = 4 },
+    [SDS_POOL_TAIL_MERGE] = { .block_size = 1024, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_COUNT] = {0},
 };
 CCM1Q_ZERO_SPAN(2);
 
 /* Fixed allocation used when minimum memory is requested. */
-static SdsVirtualPoolOptions fixed_pool_options[17] CCM1Q_DATA_AT(fixed_pool_options) = {
-    { .block_size = 1024, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 128, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 512, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 1024, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 2048, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 128, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 128, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
-    { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
-    {0},
+static SdsVirtualPoolOptions fixed_pool_options[SDS_POOL_COUNT + 1] CCM1Q_DATA_AT(fixed_pool_options) = {
+    [SDS_POOL_TOKEN] = { .block_size = 1024, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_SYMBOL] = { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_EXPRESSION] = { .block_size = 128, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_TYPE_PART] = { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_BLOCK_PART] = { .block_size = 512, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_SAVED_TOKEN] = { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_ACTION_PART] = { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_PREDECESSOR] = { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_INDEX] = { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_ASSIGNMENT] = { .block_size = 1024, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_BITMAP] = { .block_size = 2048, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_LOOP] = { .block_size = 128, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_MEMBER] = { .block_size = 128, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_OWNER] = { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_OBJECT_REFERENCE] = { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_TAIL_MERGE] = { .block_size = 256, .buffers_per_set = 2, .set_count = 2 },
+    [SDS_POOL_COUNT] = {0},
 };
 CCM1Q_ZERO_SPAN(2);
 static char text_too_many_definitions[24] CCM1Q_DATA_AT(text_too_many_definitions) = "too many definitions";
@@ -2518,7 +2518,7 @@ static char keyword_spelling_throw[8] CCM1Q_DATA_AT(keyword_spelling_throw) = "t
 static char keyword_spelling_try[4] CCM1Q_DATA_AT(keyword_spelling_try) = "try";
 static char keyword_spelling_virtual[8] CCM1Q_DATA_AT(keyword_spelling_virtual) = "virtual";
 static char text_pragma[8] CCM1Q_DATA_AT(text_pragma) = "pragma";
-static char text_line[8] CCM1Q_DATA_AT(text_line) = "line";
+static char line_directive_keyword[8] CCM1Q_DATA_AT(line_directive_keyword) = "line";
 static char text_ignored_pragma[16] CCM1Q_DATA_AT(text_ignored_pragma) = "\nignored pragma";
 static char text_filename_too_long[20] CCM1Q_DATA_AT(text_filename_too_long) = "filename too long";
 static char text_invalid_line_directive[24] CCM1Q_DATA_AT(text_invalid_line_directive) = "Invalid #line directive";
@@ -2570,7 +2570,7 @@ static char text_bcl_off_virtual_base_offset_pro[44] CCM1Q_DATA_AT(text_bcl_off_
 static char text_vbp_set[8] CCM1Q_DATA_AT(text_vbp_set) = "vbp_set";
 static char frame_size_exceeds_short_link_warning_storage[40] CCM1Q_DATA_AT(frame_size_exceeds_short_link_warning_storage) =
     "\037" "function used over 32767 stack bytes";
-static char text_r_1[4] CCM1Q_DATA_AT(text_r_1) = "_r_";
+static char saved_register_label_prefix[4] CCM1Q_DATA_AT(saved_register_label_prefix) = "_r_";
 static char text_stk_2[12] CCM1Q_DATA_AT(text_stk_2) = "\t.STK\t+2\n";
 static char text_fmovem_x[12] CCM1Q_DATA_AT(text_fmovem_x) = "\tFMOVEM.X ";
 static char text_a7[8] CCM1Q_DATA_AT(text_a7) = ",-(A7)\n";
@@ -2632,8 +2632,8 @@ static char text_add_c_s_s_2[16] CCM1Q_DATA_AT(text_add_c_s_s_2) = "\tADD.%c\t%s
 static char text_move_c_s_pc_s_c_s[28] CCM1Q_DATA_AT(text_move_c_s_pc_s_c_s) = "\tMOVE.%c\t_%s(PC,%s.%c),%s\n";
 static char text_move_c_s_pc_s_c_d_s[32] CCM1Q_DATA_AT(text_move_c_s_pc_s_c_d_s) = "\tMOVE.%c\t_%s(PC,%s.%c*%d),%s\n";
 static char text_jmp_s_pc_s_c[20] CCM1Q_DATA_AT(text_jmp_s_pc_s_c) = "\tJMP\t_%s(PC,%s.%c)\n";
-static char text_dc_l[8] CCM1Q_DATA_AT(text_dc_l) = "DC.L";
-static char text_dc_w[8] CCM1Q_DATA_AT(text_dc_w) = "DC.W";
+static char long_data_directive_text[8] CCM1Q_DATA_AT(long_data_directive_text) = "DC.L";
+static char word_data_directive_text[8] CCM1Q_DATA_AT(word_data_directive_text) = "DC.W";
 static char dc_byte_text[8] CCM1Q_DATA_AT(dc_byte_text) = "DC.B";
 static char dc_word_text[8] CCM1Q_DATA_AT(dc_word_text) = "DC.W";
 static char dc_long_text[8] CCM1Q_DATA_AT(dc_long_text) = "DC.L";
@@ -2701,7 +2701,7 @@ static SdsCostPair register_cost_thresholds[] CCM1Q_DATA_AT(register_cost_thresh
     {10, 36}, {7, 28},
     {8, 32}, {5, 24},
 };
-static uint8_t coefficients[8] CCM1Q_DATA_AT(coefficients) = { 0x06, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00 };
+static uint8_t expression_spill_cost[8] CCM1Q_DATA_AT(expression_spill_cost) = { 0x06, 0x00, 0x00, 0x00, 0x0c, 0x00, 0x00, 0x00 };
 static uint32_t operand_cost_by_class_storage[35] CCM1Q_DATA_AT(operand_cost_by_class_storage) = {
     2, 9, 2, 9, 2, 0x0000000b, 2, 0x0000001a,
     2, 0x0000001a, 4, 0x00000015, 4, 0x00000019, 0, 0,
@@ -2801,7 +2801,7 @@ static char text_constructor_destructor_must_be_f[40] CCM1Q_DATA_AT(text_constru
 static char text_constructor_destructor_cannot_ha[48] CCM1Q_DATA_AT(text_constructor_destructor_cannot_ha) = "constructor/destructor cannot have return type";
 static char text_illegal_use_of_complement_operat[36] CCM1Q_DATA_AT(text_illegal_use_of_complement_operat) = "illegal use of complement operator";
 static char text_undefined_member_s[24] CCM1Q_DATA_AT(text_undefined_member_s) = "undefined member '%s'";
-static char text_this_1[8] CCM1Q_DATA_AT(text_this_1) = "this";
+static char member_definition_object_parameter_name[8] CCM1Q_DATA_AT(member_definition_object_parameter_name) = "this";
 static char text_s_not_static_or_function_memb[36] CCM1Q_DATA_AT(text_s_not_static_or_function_memb) = "'%s' not static or function member";
 static char text_invalid_storage_class_for_member[44] CCM1Q_DATA_AT(text_invalid_storage_class_for_member) = "invalid storage class for member definition";
 static char text_static_members_can_be_defined_on[52] CCM1Q_DATA_AT(text_static_members_can_be_defined_on) = "static members can be defined only in global scope";
@@ -2867,8 +2867,8 @@ static char text_getibclacc[12] CCM1Q_DATA_AT(text_getibclacc) = "getibclacc";
 static char str_hidden_this_parameter[8] CCM1Q_DATA_AT(str_hidden_this_parameter) = "this";
 static char str_hidden_this_index[8] CCM1Q_DATA_AT(str_hidden_this_index) = "this";
 static char text_vlookup[8] CCM1Q_DATA_AT(text_vlookup) = "vlookup";
-static char text_this_6[8] CCM1Q_DATA_AT(text_this_6) = "this";
-static char text_this_7[12] CCM1Q_DATA_AT(text_this_7) = "this";
+static char implicit_object_lookup_name[8] CCM1Q_DATA_AT(implicit_object_lookup_name) = "this";
+static char encoded_argument_object_name[12] CCM1Q_DATA_AT(encoded_argument_object_name) = "this";
 static char cxx_cast_start_tokens CCM1Q_DATA_AT(cxx_cast_start_tokens) = 0x45;
 static char text_jnrsvw_95_f_q_z_l[23] CCM1Q_DATA_AT(text_jnrsvw_95_f_q_z_l) = "JNRSVW^_95F`qZ]L";
 static char cxx_builtin_type_tokens CCM1Q_DATA_AT(cxx_builtin_type_tokens) = 0x45;
@@ -2931,7 +2931,7 @@ static char text_invalid_enum_list[20] CCM1Q_DATA_AT(text_invalid_enum_list) = "
 static char text_enum_values_overflowed[24] CCM1Q_DATA_AT(text_enum_values_overflowed) = "enum values overflowed";
 static char text_missing_enum_member_after_comma[36] CCM1Q_DATA_AT(text_missing_enum_member_after_comma) = "missing enum member after comma";
 static char text_type_declaration_nested_too_deep[36] CCM1Q_DATA_AT(text_type_declaration_nested_too_deep) = "type declaration nested too deep";
-static char text_this_8[8] CCM1Q_DATA_AT(text_this_8) = "this";
+static char implicit_object_parameter_name[8] CCM1Q_DATA_AT(implicit_object_parameter_name) = "this";
 static char text_array_of_references_not_allowed[32] CCM1Q_DATA_AT(text_array_of_references_not_allowed) = "array of references not allowed";
 static char text_pointer_to_reference_not_allowed[36] CCM1Q_DATA_AT(text_pointer_to_reference_not_allowed) = "pointer to reference not allowed";
 static char text_reference_to_reference_not_allow[36] CCM1Q_DATA_AT(text_reference_to_reference_not_allow) = "reference to reference not allowed";
@@ -3173,9 +3173,9 @@ static char text_dofunc_no_barg_2[20] CCM1Q_DATA_AT(text_dofunc_no_barg_2) = "do
 static char inline_function_linkage_warning_storage[32] CCM1Q_DATA_AT(inline_function_linkage_warning_storage) =
     "\032" "inconsistent linkage for '%s'";
 static char text_dofunc_no_barg2_2[20] CCM1Q_DATA_AT(text_dofunc_no_barg2_2) = "dofunc - no barg2";
-static char text_main_2[8] CCM1Q_DATA_AT(text_main_2) = "main";
+static char prototype_warning_main_name[8] CCM1Q_DATA_AT(prototype_warning_main_name) = "main";
 static char text_definition_4[12] CCM1Q_DATA_AT(text_definition_4) = "definition";
-static char text_main_3[8] CCM1Q_DATA_AT(text_main_3) = "main";
+static char missing_prototype_main_name[8] CCM1Q_DATA_AT(missing_prototype_main_name) = "main";
 static char text_definition_6[12] CCM1Q_DATA_AT(text_definition_6) = "definition";
 static char text_function_definition_not_same_as_d_2[44] CCM1Q_DATA_AT(text_function_definition_not_same_as_d_2) = "function definition not same as declaration";
 static char text_function_called_before_defined_a[44] CCM1Q_DATA_AT(text_function_called_before_defined_a) = "function called before defined as inline";
@@ -3283,14 +3283,14 @@ static char label_alignment_digits[12] CCM1Q_DATA_AT(label_alignment_digits) = "
 static char label_alignment_flush_digits[12] CCM1Q_DATA_AT(label_alignment_flush_digits) = "012345678";
 static char block_alignment_digits[12] CCM1Q_DATA_AT(block_alignment_digits) = "012345678";
 static char block_alignment_flush_digits[12] CCM1Q_DATA_AT(block_alignment_flush_digits) = "012345678";
-static char a0_3[4] CCM1Q_DATA_AT(a0_3) = "0\n";
-static char a0_4[4] CCM1Q_DATA_AT(a0_4) = "]0\n";
+static char single_zero_fill_text[4] CCM1Q_DATA_AT(single_zero_fill_text) = "0\n";
+static char repeated_zero_fill_suffix[4] CCM1Q_DATA_AT(repeated_zero_fill_suffix) = "]0\n";
 static char text_missing_c[16] CCM1Q_DATA_AT(text_missing_c) = "missing '%c'";
 static char text_frame_off[12] CCM1Q_DATA_AT(text_frame_off) = "frame_off";
 static char text_t_d[8] CCM1Q_DATA_AT(text_t_d) = "_t_%d";
 static char text_mkinter[8] CCM1Q_DATA_AT(text_mkinter) = "mkinter";
 static char text_loop_invariants[20] CCM1Q_DATA_AT(text_loop_invariants) = "Loop Invariants:\n";
-static char text_ran_out_of_loop_re[48] CCM1Q_DATA_AT(text_ran_out_of_loop_re) = "\033ran out of loop resources for function '%s'";
+static char loop_resource_limit_warning[48] CCM1Q_DATA_AT(loop_resource_limit_warning) = "\033ran out of loop resources for function '%s'";
 static char text_scan_defs[12] CCM1Q_DATA_AT(text_scan_defs) = "scan_defs";
 static char text_scan_defs_2[12] CCM1Q_DATA_AT(text_scan_defs_2) = "scan_defs-2";
 static char text_is_only_def[12] CCM1Q_DATA_AT(text_is_only_def) = "is_only_def";
@@ -6415,23 +6415,23 @@ static char text_cmpcc_d[12] CCM1Q_DATA_AT(text_cmpcc_d) = "cmpcc %d";
 static char text_chkcon_d[12] CCM1Q_DATA_AT(text_chkcon_d) = "chkcon %d";
 static char text_chkfcon_d[12] CCM1Q_DATA_AT(text_chkfcon_d) = "chkfcon %d";
 static char temporary_selector_error_text[12] CCM1Q_DATA_AT(temporary_selector_error_text) = "tmpneeds %d";
-static char text_ld[4] CCM1Q_DATA_AT(text_ld) = "%ld";
+static char integer_constant_format[4] CCM1Q_DATA_AT(integer_constant_format) = "%ld";
 static char text_flt_08_08l_x_08_08l_x[24] CCM1Q_DATA_AT(text_flt_08_08l_x_08_08l_x) = "flt:%08.08lX%08.08lX";
 static char expression_open_parenthesis[4] CCM1Q_DATA_AT(expression_open_parenthesis) = "( ";
-static char text_s_0[8] CCM1Q_DATA_AT(text_s_0) = " %s ";
+static char binary_operator_format[8] CCM1Q_DATA_AT(binary_operator_format) = " %s ";
 static char expression_close_parenthesis[4] CCM1Q_DATA_AT(expression_close_parenthesis) = " )";
 static char conditional_open_parenthesis[4] CCM1Q_DATA_AT(conditional_open_parenthesis) = "( ";
 static char conditional_then_separator[8] CCM1Q_DATA_AT(conditional_then_separator) = " ) \077 (";
 static char conditional_else_separator[8] CCM1Q_DATA_AT(conditional_else_separator) = " ) : (";
 static char conditional_close_parenthesis[4] CCM1Q_DATA_AT(conditional_close_parenthesis) = " )";
-static char text_s_1[4] CCM1Q_DATA_AT(text_s_1) = "%s(";
+static char unary_operator_format[4] CCM1Q_DATA_AT(unary_operator_format) = "%s(";
 static char text_enone[8] CCM1Q_DATA_AT(text_enone) = "ENONE";
-static char text_estk[8] CCM1Q_DATA_AT(text_estk) = "ESTK";
+static char stack_value_text[8] CCM1Q_DATA_AT(stack_value_text) = "ESTK";
 static char text_econd[8] CCM1Q_DATA_AT(text_econd) = "ECOND:";
 static char text_ereg_unchosen[16] CCM1Q_DATA_AT(text_ereg_unchosen) = "EREG:unchosen";
-static char text_s_2[8] CCM1Q_DATA_AT(text_s_2) = "& %s";
-static char text_pc[8] CCM1Q_DATA_AT(text_pc) = "(pc)";
-static char text_ld_0[4] CCM1Q_DATA_AT(text_ld_0) = "%ld";
+static char expression_variable_format[8] CCM1Q_DATA_AT(expression_variable_format) = "& %s";
+static char pc_relative_operand_prefix[8] CCM1Q_DATA_AT(pc_relative_operand_prefix) = "(pc)";
+static char symbol_addend_format[4] CCM1Q_DATA_AT(symbol_addend_format) = "%ld";
 static char text_data_0x_02_2x_2[12] CCM1Q_DATA_AT(text_data_0x_02_2x_2) = "0x%02.2x";
 static char assign_operator_text[4] CCM1Q_DATA_AT(assign_operator_text) = "=";
 static char add_assign_operator_text[4] CCM1Q_DATA_AT(add_assign_operator_text) = "+=";
@@ -6474,15 +6474,15 @@ static char text_data_0x00[12] CCM1Q_DATA_AT(text_data_0x00) = ";   0x00\n";
 static char expression_type_comment_prefix[8] CCM1Q_DATA_AT(expression_type_comment_prefix) = ";   ";
 static char text_side_expression[20] CCM1Q_DATA_AT(text_side_expression) = "side expression\n";
 static char expression_type_comment_separator[4] CCM1Q_DATA_AT(expression_type_comment_separator) = " ";
-static char text_side[8] CCM1Q_DATA_AT(text_side) = "side";
+static char side_expression_label[8] CCM1Q_DATA_AT(side_expression_label) = "side";
 static char text_data_15s_s_s[16] CCM1Q_DATA_AT(text_data_15s_s_s) = "  %-15s%*s%s";
 static char conditional_type_dump_then[4] CCM1Q_DATA_AT(conditional_type_dump_then) = "\077";
 static char conditional_type_dump_else[4] CCM1Q_DATA_AT(conditional_type_dump_else) = ":";
 static char type_dump_comment_prefix[8] CCM1Q_DATA_AT(type_dump_comment_prefix) = ";   ";
 static char type_dump_open_parenthesis[4] CCM1Q_DATA_AT(type_dump_open_parenthesis) = "(";
 static char type_dump_close_parenthesis[4] CCM1Q_DATA_AT(type_dump_close_parenthesis) = ")";
-static char text_c_0[4] CCM1Q_DATA_AT(text_c_0) = "c";
-static char text_v_0[4] CCM1Q_DATA_AT(text_v_0) = "v";
+static char type_dump_const_suffix[4] CCM1Q_DATA_AT(type_dump_const_suffix) = "c";
+static char type_dump_volatile_suffix[4] CCM1Q_DATA_AT(type_dump_volatile_suffix) = "v";
 static char type_dump_line_end[4] CCM1Q_DATA_AT(type_dump_line_end) = "\n";
 static uint8_t empty_type_dump_suffix_storage[8] CCM1Q_DATA_AT(empty_type_dump_suffix_storage) = {0};
 static char type_dump_separator[4] CCM1Q_DATA_AT(type_dump_separator) = " ";
@@ -6773,7 +6773,7 @@ static char text_nofreq[8] CCM1Q_DATA_AT(text_nofreq) = "nofreq";
 static char text_force[8] CCM1Q_DATA_AT(text_force) = "force_";
 static char text_s_score_u_space_u_time_u_x[56] CCM1Q_DATA_AT(text_s_score_u_space_u_time_u_x) = ";%s: score %u space %u time %u xarg[0] %u, xarg[1] %u\n";
 static char text_smallest_s_best_s[28] CCM1Q_DATA_AT(text_smallest_s_best_s) = ";smallest: %s\n;best: %s\n";
-static char text_s_9[8] CCM1Q_DATA_AT(text_s_9) = ";%s!";
+static char selected_switch_strategy_format[8] CCM1Q_DATA_AT(selected_switch_strategy_format) = ";%s!";
 static char text_forced_to_s[20] CCM1Q_DATA_AT(text_forced_to_s) = "; forced to %s!!";
 static char text_cannot_force_switch_to_s[28] CCM1Q_DATA_AT(text_cannot_force_switch_to_s) = "cannot force switch to '%s'";
 static char text_forced_back_to_s[24] CCM1Q_DATA_AT(text_forced_back_to_s) = "; forced back to %s!!!";
@@ -6796,7 +6796,7 @@ static char text_tosssym_no_barg2[20] CCM1Q_DATA_AT(text_tosssym_no_barg2) = "to
 static char unknown_function_argument_size_warning_storage[36] CCM1Q_DATA_AT(unknown_function_argument_size_warning_storage) =
     "\030" "'%s' unknown total argument size";
 static char text_fref[8] CCM1Q_DATA_AT(text_fref) = "\t.FREF\t";
-static char text_s_10[8] CCM1Q_DATA_AT(text_s_10) = ",%s\n";
+static char function_reference_suffix_format[8] CCM1Q_DATA_AT(function_reference_suffix_format) = ",%s\n";
 static char text_tosssym_no_barg[20] CCM1Q_DATA_AT(text_tosssym_no_barg) = "tosssym - no barg";
 static char text_tosssym_bad_barg[20] CCM1Q_DATA_AT(text_tosssym_bad_barg) = "tosssym - bad barg";
 static char text_tosssym[8] CCM1Q_DATA_AT(text_tosssym) = "tosssym";
@@ -6816,7 +6816,7 @@ static char text_d_28[8] CCM1Q_DATA_AT(text_d_28) = "%d<<28";
 static char record_comma_text[4] CCM1Q_DATA_AT(record_comma_text) = ",";
 static char text_stdin[8] CCM1Q_DATA_AT(text_stdin) = "stdin";
 static char quote_newline_text[4] CCM1Q_DATA_AT(quote_newline_text) = "\"\n";
-static char text_main_4[8] CCM1Q_DATA_AT(text_main_4) = "main";
+static char main_debug_symbol_name[8] CCM1Q_DATA_AT(main_debug_symbol_name) = "main";
 static char text_operator_5[12] CCM1Q_DATA_AT(text_operator_5) = "operator";
 static char text_opt_tail_finding_matches[28] CCM1Q_DATA_AT(text_opt_tail_finding_matches) = "opt_tail: finding matches: ";
 static char tail_merge_candidates_trace_end[4] CCM1Q_DATA_AT(tail_merge_candidates_trace_end) = "\n";
@@ -9507,9 +9507,9 @@ static char text_ispvol_not_ptr[20] CCM1Q_DATA_AT(text_ispvol_not_ptr) = "ispvol
 static char text_tcode_d[12] CCM1Q_DATA_AT(text_tcode_d) = "tcode %d";
 static uint8_t unnamed_incomplete_type_text_storage[4] CCM1Q_DATA_AT(unnamed_incomplete_type_text_storage) = {0};
 static char text_invalid_zero_sized_object[28] CCM1Q_DATA_AT(text_invalid_zero_sized_object) = "invalid zero sized object";
-static char text_this_12[8] CCM1Q_DATA_AT(text_this_12) = "this";
-static char text_this_13[8] CCM1Q_DATA_AT(text_this_13) = "this";
-static char text_this_14[8] CCM1Q_DATA_AT(text_this_14) = "this";
+static char destination_parameter_object_name[8] CCM1Q_DATA_AT(destination_parameter_object_name) = "this";
+static char source_parameter_object_name[8] CCM1Q_DATA_AT(source_parameter_object_name) = "this";
+static char remaining_parameter_object_name[8] CCM1Q_DATA_AT(remaining_parameter_object_name) = "this";
 static char text_data_signed_3[8] CCM1Q_DATA_AT(text_data_signed_3) = "signed";
 static char text_data_unsigned_6[12] CCM1Q_DATA_AT(text_data_unsigned_6) = "unsigned";
 static char return_convention_mismatch_warning_storage[32] CCM1Q_DATA_AT(return_convention_mismatch_warning_storage) =
@@ -9718,7 +9718,7 @@ static char text_r[4] CCM1Q_DATA_AT(text_r) = "r";
 static char str_read_binary_mode[4] CCM1Q_DATA_AT(str_read_binary_mode) = "rb";
 static char write_mode_text[4] CCM1Q_DATA_AT(write_mode_text) = "w";
 static char text_wb[4] CCM1Q_DATA_AT(text_wb) = "wb";
-static char text_a_0[4] CCM1Q_DATA_AT(text_a_0) = "a+";
+static char listing_append_mode[4] CCM1Q_DATA_AT(listing_append_mode) = "a+";
 static char text_ab[4] CCM1Q_DATA_AT(text_ab) = "ab";
 static char text_r_0[4] CCM1Q_DATA_AT(text_r_0) = "r+";
 static char text_rb[4] CCM1Q_DATA_AT(text_rb) = "r+b";
@@ -9776,14 +9776,14 @@ static uint8_t diagnostic_name_storage[8] CCM1Q_DATA_AT(diagnostic_name_storage)
 static char text_col[4] CCM1Q_DATA_AT(text_col) = "COL";
 static char text_error[8] CCM1Q_DATA_AT(text_error) = "error";
 static char text_warning[8] CCM1Q_DATA_AT(text_warning) = "warning";
-static char text_info[8] CCM1Q_DATA_AT(text_info) = "info";
+static char information_kind_text[8] CCM1Q_DATA_AT(information_kind_text) = "info";
 static char text_other[8] CCM1Q_DATA_AT(text_other) = "other";
 static char text_internal[12] CCM1Q_DATA_AT(text_internal) = "internal";
 static char diagnostic_stream_start[4] CCM1Q_DATA_AT(diagnostic_stream_start) = "x\n";
 static char diagnostic_program_name_colon[4] CCM1Q_DATA_AT(diagnostic_program_name_colon) = ":";
 static char diagnostic_location_colon[4] CCM1Q_DATA_AT(diagnostic_location_colon) = ":";
 static char diagnostic_prefix_separator[4] CCM1Q_DATA_AT(diagnostic_prefix_separator) = " ";
-static char text_d_1[8] CCM1Q_DATA_AT(text_d_1) = "(%d)";
+static char warning_class_format[8] CCM1Q_DATA_AT(warning_class_format) = "(%d)";
 static char diagnostic_kind_separator[4] CCM1Q_DATA_AT(diagnostic_kind_separator) = ": ";
 static char diagnostic_function_name_separator[4] CCM1Q_DATA_AT(diagnostic_function_name_separator) = ": ";
 static char diagnostic_system_error_separator[4] CCM1Q_DATA_AT(diagnostic_system_error_separator) = ": ";
@@ -9843,17 +9843,17 @@ CCM1Q_ZERO_SPAN(2);
 static uint32_t target_index_word CCM1Q_DATA_AT(target_index_word) = 0xffffffff;
 static uint8_t target_family_filter CCM1Q_DATA_AT(target_family_filter) = 0;
 CCM1Q_ZERO_SPAN(3);
-static char text_m32r[8] CCM1Q_DATA_AT(text_m32r) = "m32r";
+static char m32r_selector_text[8] CCM1Q_DATA_AT(m32r_selector_text) = "m32r";
 static char text_option_c[16] CCM1Q_DATA_AT(text_option_c) = "option -%c: ";
 static char text_sunknown_target_40s[28] CCM1Q_DATA_AT(text_sunknown_target_40s) = "%sunknown target '%.40s'";
-static char text_m32r_0[8] CCM1Q_DATA_AT(text_m32r_0) = "m32r";
+static char m32r_target_name[8] CCM1Q_DATA_AT(m32r_target_name) = "m32r";
 static char text_m32r_1[8] CCM1Q_DATA_AT(text_m32r_1) = "m32r";
 static char text_data_0x_x_unknown_target_magic[28] CCM1Q_DATA_AT(text_data_0x_x_unknown_target_magic) = "0x%X: unknown target magic";
 static char target_name_path_separator[4] CCM1Q_DATA_AT(target_name_path_separator) = "/";
 static char text_m32r_2[8] CCM1Q_DATA_AT(text_m32r_2) = "m32r";
 static char text_trgt_strv[12] CCM1Q_DATA_AT(text_trgt_strv) = "trgt_strv";
-static char text_s_12[8] CCM1Q_DATA_AT(text_s_12) = "\"%s\"";
-static char text_s_13[8] CCM1Q_DATA_AT(text_s_13) = "(%s)";
+static char diagnostic_filename_format[8] CCM1Q_DATA_AT(diagnostic_filename_format) = "\"%s\"";
+static char diagnostic_function_format[8] CCM1Q_DATA_AT(diagnostic_function_format) = "(%s)";
 static char text_line_ld[12] CCM1Q_DATA_AT(text_line_ld) = "line %ld";
 static char text_col_d[8] CCM1Q_DATA_AT(text_col_d) = " col %d";
 static char line_number_zero_text[8] CCM1Q_DATA_AT(line_number_zero_text) = "    0";
@@ -9874,14 +9874,14 @@ static char pager_clear_prompt_text[20] CCM1Q_DATA_AT(pager_clear_prompt_text) =
 static char text_return_1_line_space_1_page_5[140] CCM1Q_DATA_AT(text_return_1_line_space_1_page_5) = "<return>    1 line\n<space>     1 page\n5<space>    5 lines\n7<return>   7 lines (new page size)\nx           cancel \"more\"\nq           exit\n";
 static uint32_t pager_byte_sink CCM1Q_DATA_AT(pager_byte_sink) = 0;
 static uint32_t flush_stdout_hook_storage CCM1Q_DATA_AT(flush_stdout_hook_storage) = 0;
-static char text_exe_0[8] CCM1Q_DATA_AT(text_exe_0) = ".exe";
+static char executable_name_suffix[8] CCM1Q_DATA_AT(executable_name_suffix) = ".exe";
 static char search_path_directory_separator[4] CCM1Q_DATA_AT(search_path_directory_separator) = "/";
 static uint8_t fold_path_case CCM1Q_DATA_AT(fold_path_case) = 1;
 CCM1Q_ZERO_SPAN(3);
 static uint32_t put_stderr_char_hook_storage CCM1Q_DATA_AT(put_stderr_char_hook_storage) = 0;
 static uint32_t flush_stderr_hook_storage CCM1Q_DATA_AT(flush_stderr_hook_storage) = 0;
 static char text_system_error_code_d[24] CCM1Q_DATA_AT(text_system_error_code_d) = "system error code = %d\n";
-static char text_s_14[4] CCM1Q_DATA_AT(text_s_14) = "%s\n";
+static char system_error_detail_format[4] CCM1Q_DATA_AT(system_error_detail_format) = "%s\n";
 static char text_c_null_list_element[24] CCM1Q_DATA_AT(text_c_null_list_element) = "-%c: null list element";
 static char text_c_unknown_s_option[32] CCM1Q_DATA_AT(text_c_unknown_s_option) = "-%c: unknown '%s' option";
 static char text_c_multiple_definitions_of_s[48] CCM1Q_DATA_AT(text_c_multiple_definitions_of_s) = "-%c: multiple definitions of '%s' not allowed";
@@ -10338,14 +10338,14 @@ static uint8_t conversion_best_result_type[8] CCM1Q_DATA_AT(conversion_best_resu
 static uint32_t unknown_formal_derivation_initialized_storage CCM1Q_DATA_AT(unknown_formal_derivation_initialized_storage) = 0;
 static uint32_t conversion_kind CCM1Q_DATA_AT(conversion_kind) = 0;
 static uint8_t conversion_target_type[8] CCM1Q_DATA_AT(conversion_target_type) = {0};
-static uint32_t derivation_table_out CCM1Q_DATA_AT(derivation_table_out) = 0;
+static uint32_t unspecified_formal_derivation CCM1Q_DATA_AT(unspecified_formal_derivation) = 0;
 CCM1Q_ZERO_SPAN(4);
 static char *header_line_storage[ASSEMBLY_HEADER_LINE_LIMIT] CCM1Q_DATA_AT(header_line_storage) = {0};
 static int32_t listing_saved_position_storage CCM1Q_DATA_AT(listing_saved_position_storage) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint32_t physical_source_stream_storage CCM1Q_DATA_AT(physical_source_stream_storage) = 0;
 CCM1Q_ZERO_SPAN(4);
-static int32_t source_position_stack_storage CCM1Q_DATA_AT(source_position_stack_storage) = 0;
+static int32_t source_position_stack CCM1Q_DATA_AT(source_position_stack) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint8_t listing_line_cache[508] CCM1Q_DATA_AT(listing_line_cache) = {0};
 static uint32_t char_constant_cursor CCM1Q_DATA_AT(char_constant_cursor) = 0;
@@ -10404,13 +10404,13 @@ static uint32_t unreachable_first_line CCM1Q_DATA_AT(unreachable_first_line) = 0
 static int32_t unreachable_last_line CCM1Q_DATA_AT(unreachable_last_line) = 0;
 static uint8_t genblk_cleared_flag CCM1Q_DATA_AT(genblk_cleared_flag) = 0;
 CCM1Q_ZERO_SPAN(7);
-static uint32_t definition_handle_table_storage CCM1Q_DATA_AT(definition_handle_table_storage) = 0;
+static uint32_t definition_handle_table CCM1Q_DATA_AT(definition_handle_table) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint32_t block_handle_chunks[2] CCM1Q_DATA_AT(block_handle_chunks) = {0};
 static uint32_t lifetime_handle_chunks[2] CCM1Q_DATA_AT(lifetime_handle_chunks) = {0};
-static uint32_t owner_ordinal_limit_storage CCM1Q_DATA_AT(owner_ordinal_limit_storage) = 0;
+static uint32_t owner_ordinal_limit CCM1Q_DATA_AT(owner_ordinal_limit) = 0;
 CCM1Q_ZERO_SPAN(4);
-static uint32_t words CCM1Q_DATA_AT(words) = 0;
+static uint32_t action_handle_chunks CCM1Q_DATA_AT(action_handle_chunks) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint32_t variable_handle_chunks[2] CCM1Q_DATA_AT(variable_handle_chunks) = {0};
 static uint32_t object_handle_chunks[2] CCM1Q_DATA_AT(object_handle_chunks) = {0};
@@ -10418,7 +10418,7 @@ static int32_t cxx_saved_member_positions CCM1Q_DATA_AT(cxx_saved_member_positio
 CCM1Q_ZERO_SPAN(60);
 static uint32_t cxx_saved_member_replay[5] CCM1Q_DATA_AT(cxx_saved_member_replay) = {0};
 static uint32_t cxx_inline_method_static_record CCM1Q_DATA_AT(cxx_inline_method_static_record) = 0;
-static uint32_t member_worklist_storage CCM1Q_DATA_AT(member_worklist_storage) = 0;
+static uint32_t loop_member_worklist CCM1Q_DATA_AT(loop_member_worklist) = 0;
 static uint32_t last_natural_loop_storage CCM1Q_DATA_AT(last_natural_loop_storage) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint32_t mode_stack_top CCM1Q_DATA_AT(mode_stack_top) = 0;
@@ -10429,10 +10429,10 @@ static uint32_t invariant_analysis_first_block_storage CCM1Q_DATA_AT(invariant_a
 CCM1Q_ZERO_SPAN(4);
 static uint8_t loop_definitions_worklist_storage[8] CCM1Q_DATA_AT(loop_definitions_worklist_storage) = {0};
 static uint8_t temporary_invariant_queue_storage[8] CCM1Q_DATA_AT(temporary_invariant_queue_storage) = {0};
-static uint32_t membership CCM1Q_DATA_AT(membership) = 0;
+static uint32_t current_invariant_loop CCM1Q_DATA_AT(current_invariant_loop) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint8_t invariant_queue_storage[8] CCM1Q_DATA_AT(invariant_queue_storage) = {0};
-static uint8_t list[8] CCM1Q_DATA_AT(list) = {0};
+static uint8_t invariant_candidate_list[8] CCM1Q_DATA_AT(invariant_candidate_list) = {0};
 static uint32_t liveness_sweep_block_list_storage CCM1Q_DATA_AT(liveness_sweep_block_list_storage) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint32_t alias_class_owner_sets_storage CCM1Q_DATA_AT(alias_class_owner_sets_storage) = 0;
@@ -10450,7 +10450,7 @@ static uint8_t operator_delete_function_type_storage[8] CCM1Q_DATA_AT(operator_d
 static uint8_t cxx_operator_new_type[8] CCM1Q_DATA_AT(cxx_operator_new_type) = {0};
 static uint8_t vector_new_type_storage[8] CCM1Q_DATA_AT(vector_new_type_storage) = {0};
 static uint32_t current_use_context CCM1Q_DATA_AT(current_use_context) = 0;
-static uint32_t rewrite_use_free_list_storage CCM1Q_DATA_AT(rewrite_use_free_list_storage) = 0;
+static uint32_t rewrite_use_free_list CCM1Q_DATA_AT(rewrite_use_free_list) = 0;
 static uint32_t cxx_operator_conversion_mask CCM1Q_DATA_AT(cxx_operator_conversion_mask) = 0;
 static uint8_t cxx_selected_operator_left_rank CCM1Q_DATA_AT(cxx_selected_operator_left_rank) = 0;
 static uint8_t cxx_selected_operator_right_rank CCM1Q_DATA_AT(cxx_selected_operator_right_rank) = 0;
@@ -10469,7 +10469,7 @@ static uint32_t pred_chunk_free_list CCM1Q_DATA_AT(pred_chunk_free_list) = 0;
 static uint8_t pushed_back_token[56] CCM1Q_DATA_AT(pushed_back_token) = {0};
 static uint32_t active_loop_membership_address_storage CCM1Q_DATA_AT(active_loop_membership_address_storage) = 0;
 static uint32_t reaching_definitions_block_filter_storage CCM1Q_DATA_AT(reaching_definitions_block_filter_storage) = 0;
-static uint32_t current_flow_block_address_storage CCM1Q_DATA_AT(current_flow_block_address_storage) = 0;
+static uint32_t current_flow_block CCM1Q_DATA_AT(current_flow_block) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint32_t ccm_current_node CCM1Q_DATA_AT(ccm_current_node) = 0;
 static int32_t ccm_current_rule CCM1Q_DATA_AT(ccm_current_rule) = 0;
@@ -10758,7 +10758,7 @@ static uint32_t definition_count CCM1Q_DATA_AT(definition_count) = 0;
 static uint32_t statement_count CCM1Q_DATA_AT(statement_count) = 0;
 static uint32_t membership_count CCM1Q_DATA_AT(membership_count) = 0;
 static uint32_t scope_owner_list CCM1Q_DATA_AT(scope_owner_list) = 0;
-static uint32_t lifetime_ordinal_count_storage CCM1Q_DATA_AT(lifetime_ordinal_count_storage) = 0;
+static uint32_t lifetime_ordinal_count CCM1Q_DATA_AT(lifetime_ordinal_count) = 0;
 static uint32_t alias_definition_index_limit_storage CCM1Q_DATA_AT(alias_definition_index_limit_storage) = 0;
 static int32_t block_ordinal_count CCM1Q_DATA_AT(block_ordinal_count) = 0;
 static uint32_t owner_ordinal_count CCM1Q_DATA_AT(owner_ordinal_count) = 0;
@@ -10842,7 +10842,7 @@ static int32_t registers_taken CCM1Q_DATA_AT(registers_taken) = 0;
 static uint32_t token_recording_stream CCM1Q_DATA_AT(token_recording_stream) = 0;
 static uint32_t token_replay_list CCM1Q_DATA_AT(token_replay_list) = 0;
 static uint32_t cxx_conflicting_base_path CCM1Q_DATA_AT(cxx_conflicting_base_path) = 0;
-static uint32_t symbol_out CCM1Q_DATA_AT(symbol_out) = 0;
+static uint32_t local_static_guard_symbol CCM1Q_DATA_AT(local_static_guard_symbol) = 0;
 static uint32_t initializer_aggregate CCM1Q_DATA_AT(initializer_aggregate) = 0;
 static int32_t cxx_access_flags CCM1Q_DATA_AT(cxx_access_flags) = 0;
 static uint32_t cxx_access_class CCM1Q_DATA_AT(cxx_access_class) = 0;

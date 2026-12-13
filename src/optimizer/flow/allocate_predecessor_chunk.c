@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-unsigned int bufd_ptrs(void *, int);
-extern void *predecessor_pool;
+extern SdsVirtualPool *predecessor_pool;
 
 SdsSourceNeighborChunk **allocate_predecessor_chunk(SdsSourceNeighborChunk **output)
 {

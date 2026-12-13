@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-extern int ccm1q_ref_bit_masks_storage[32];
+extern int bitmap_bit_masks[32];
 int bv_next_set(unsigned int *chunk, int start_bit)
 {
   int bit;
@@ -26,7 +26,7 @@ int bv_next_set(unsigned int *chunk, int start_bit)
         {
           for ( bit = word_bit_base; word_bit_base + 32 > bit; ++bit )
           {
-            if ( start_bit <= bit && (chunk[word_index + 2] & ccm1q_ref_bit_masks_storage[bit & 0x1F]) != 0 )
+            if ( start_bit <= bit && (chunk[word_index + 2] & bitmap_bit_masks[bit & 0x1F]) != 0 )
               return bit;
           }
         }

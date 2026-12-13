@@ -10,7 +10,7 @@ extern int liveness_sweep_block_list;
 int lv_solve(void);
 extern SdsSourceFlowBlock *ccm1q_flow_tail;
 unsigned int live_out_backward(SdsSourceFlowBlock *block);
-unsigned int ccm1q_ref_dump_live_variables_actions(SdsSourceFlowBlock *);
+unsigned int dump_live_variables_actions(SdsSourceFlowBlock *);
 int lv_solve_loop(int filter_record, int filter_block)
 {
   int result;
@@ -29,6 +29,6 @@ int lv_solve_loop(int filter_record, int filter_block)
   }
   result = compiler_options.dump_function_passes;
   if ( compiler_options.dump_function_passes )
-    return ccm1q_ref_dump_live_variables_actions(ccm1q_flow_tail);
+    return dump_live_variables_actions(ccm1q_flow_tail);
   return result;
 }

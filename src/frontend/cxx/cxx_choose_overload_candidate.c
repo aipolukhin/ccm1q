@@ -1,5 +1,6 @@
 /* Ranks viable call candidates using their argument conversion ranks and parameter types. */
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
@@ -14,7 +15,7 @@ int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count,
 void *lib_memcpy(void *, const void *Src, size_t Size);
 extern unsigned char selected_call_ranks[CXX_CONVERSION_RANK_BYTES];
 int vfree(char *, unsigned int);
-extern char *saved_token_pool;
+extern SdsVirtualPool *saved_token_pool;
 char cxx_report_qualified_call_error(SdsSymbol *, char *, SdsTypeHeader *);
 extern char str_call_to_function_is_ambiguo[];
 SdsSymbol *cxx_choose_overload_candidate(int *candidate_count, int supplied_arguments, SdsNameListBlock *head, SdsExpression *const *argument_nodes, char *const *conversion_rank_rows, SdsSymbol *base_record)

@@ -13,7 +13,7 @@ unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int lib_strcmp(const char *Str1, const char *Str2);
-extern char ccm1q_ref_text_this_7[];
+extern char encoded_argument_object_name[];
 int encode_argument_types(SdsSymbol *function_record, int buffer_address, int cursor_offset, int buffer_size, int require_formals)
 {
   SdsTypeDescriptor *underlying_class;
@@ -45,7 +45,7 @@ int encode_argument_types(SdsSymbol *function_record, int buffer_address, int cu
       parameter = cursor;
       if ( cursor->record_class == SDS_SYMBOL_FORMAL_END )
         break;
-      if ( compiler_options.dialect && !lib_strcmp(parameter->name, ccm1q_ref_text_this_7) )
+      if ( compiler_options.dialect && !lib_strcmp(parameter->name, encoded_argument_object_name) )
       {
         implicit_object_parameter = cursor;
       }

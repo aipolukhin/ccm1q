@@ -4,7 +4,7 @@
 extern int (*liveness_block_filter)(unsigned int);
 int lv_solve(void);
 unsigned int live_out_backward(SdsSourceFlowBlock *block);
-unsigned int ccm1q_ref_dump_live_variables_actions(SdsSourceFlowBlock *);
+unsigned int dump_live_variables_actions(SdsSourceFlowBlock *);
 int lv_propagate(SdsSourceFlowBlock *first_block)
 {
   int result;
@@ -16,6 +16,6 @@ int lv_propagate(SdsSourceFlowBlock *first_block)
     live_out_backward(block);
   result = compiler_options.dump_function_passes;
   if ( compiler_options.dump_function_passes )
-    return ccm1q_ref_dump_live_variables_actions(first_block);
+    return dump_live_variables_actions(first_block);
   return result;
 }

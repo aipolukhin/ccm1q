@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "options_file.h"
 #include "subexpression_analysis.h"
 
@@ -9,7 +10,7 @@ int promote_costly_objects(void);
 int replace_common_subexpression(void);
 int scan_block_subexpressions(const SdsSourceFlowBlock *block);
 int vfree(char *, unsigned int);
-extern void *ccm1q_ref_tail_merge_pool;
+extern SdsVirtualPool *tail_merge_pool;
 unsigned int dump_blocks(const SdsBasicBlock *block);
 int local_subexpressions(SdsBasicBlock *first_block)
 {
@@ -32,7 +33,7 @@ int local_subexpressions(SdsBasicBlock *first_block)
       promote_costly_objects();
       block_replacements = replace_common_subexpression();
       total_replacements += block_replacements;
-      vfree((char *)ccm1q_ref_tail_merge_pool, (unsigned int)pool_marker);
+      vfree((char *)tail_merge_pool, (unsigned int)pool_marker);
     }
     result = compiler_options.dump_function_passes;
     if ( compiler_options.dump_function_passes )

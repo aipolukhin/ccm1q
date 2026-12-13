@@ -13,7 +13,7 @@ extern int diagnostic_hook_active;
 extern int (*source_position_hook)(unsigned int);
 extern char str_error[];
 extern char str_warning[];
-extern char ccm1q_ref_text_info[];
+extern char information_kind_text[];
 extern char str_other[];
 extern char str_internal[];
 extern char *alternate_diagnostic_kind_text;
@@ -26,7 +26,7 @@ extern char diagnostic_program_name_colon[];
 extern char diagnostic_location_colon[];
 extern char diagnostic_prefix_separator[];
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
-extern char ccm1q_ref_text_d_1[];
+extern char warning_class_format[];
 extern char diagnostic_kind_separator[];
 extern char diagnostic_function_name_separator[];
 int put_stderr_char(int Character);
@@ -115,7 +115,7 @@ char report_diagnostic(unsigned int flags)
         kind_text = str_warning;
         break;
       case 0x18u:
-        kind_text = ccm1q_ref_text_info;
+        kind_text = information_kind_text;
         break;
       case 0x20u:
         kind_text = str_other;
@@ -145,7 +145,7 @@ char report_diagnostic(unsigned int flags)
       put_stderr_string(kind_text);
       if ( warning_class )
       {
-        lib_sprintf(class_text, ccm1q_ref_text_d_1, warning_class);
+        lib_sprintf(class_text, warning_class_format, warning_class);
         put_stderr_string(class_text);
       }
       put_stderr_string(diagnostic_kind_separator);

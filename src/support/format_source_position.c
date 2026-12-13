@@ -3,8 +3,8 @@
 extern char diagnostic_location;
 char *lib_strchr(const char *Str, int Val);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
-extern char ccm1q_ref_text_s_12[];
-extern char ccm1q_ref_text_s_13[];
+extern char diagnostic_filename_format[];
+extern char diagnostic_function_format[];
 extern char str_line[];
 extern char show_column;
 extern char str_col[];
@@ -20,12 +20,12 @@ int format_source_position(const char *file_name, const char *function_name, int
   if ( file_name )
   {
     file_end = lib_strchr(&diagnostic_location, 0);
-    lib_sprintf(file_end, ccm1q_ref_text_s_12, file_name);
+    lib_sprintf(file_end, diagnostic_filename_format, file_name);
   }
   if ( function_name )
   {
     function_end = lib_strchr(&diagnostic_location, 0);
-    lib_sprintf(function_end, ccm1q_ref_text_s_13, function_name);
+    lib_sprintf(function_end, diagnostic_function_format, function_name);
   }
   if ( line != -1 )
   {

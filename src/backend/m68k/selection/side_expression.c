@@ -7,7 +7,7 @@ int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char expression_type_comment_prefix[];
 int print_hex_word(FILE *Stream, int);
 extern char str_s[];
-extern char ccm1q_ref_text_side[];
+extern char side_expression_label[];
 extern char expression_type_comment_separator[];
 extern char str_side_expression[];
 unsigned int hex_text_slot_b(int);
@@ -36,7 +36,7 @@ FILE *side_expression(int dumped_node, int indent, FILE *stream)
     *(unsigned int *)(dumped_node + 16) = pending_list;
     lib_fprintf(stream, expression_type_comment_prefix);
     print_hex_word(stream, dumped_node);
-    lib_fprintf(stream, str_s, ccm1q_ref_text_side, indent + 1, expression_type_comment_separator, str_side_expression);
+    lib_fprintf(stream, str_s, side_expression_label, indent + 1, expression_type_comment_separator, str_side_expression);
     return side_expression(pending_list, indent + 2, stream);
   }
   else if ( (backend_opcode_class_flags[*(char *)(dumped_node + 10)] & EXPR_CLASS_BINARY) != 0 )

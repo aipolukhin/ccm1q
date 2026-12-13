@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
 const void **copy_block_list(unsigned int *, int, int);
 int *allocate_block128(int *);
@@ -7,7 +8,7 @@ extern int poll_break_counter;
 void lib_qsort(void *Base, size_t NumOfElements, size_t SizeOfElements, _CoreCrtNonSecureSearchSortCompareFunction CompareFunction);
 int compare_case_values(unsigned int *, unsigned int *);
 int vfree(char *, unsigned int);
-extern void *ccm1q_ref_block_part_pool;
+extern SdsVirtualPool *block_part_pool;
 int build_case_table(int switch_record, int case_set)
 {
   int width;
@@ -106,5 +107,5 @@ int build_case_table(int switch_record, int case_set)
   }
   if ( output_current )
     *output_current = 0;
-  return vfree((char *)ccm1q_ref_block_part_pool, work_block);
+  return vfree((char *)block_part_pool, work_block);
 }

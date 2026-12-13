@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 
 int compare_folded_n(unsigned char *, char *, int);
-extern char ccm1q_ref_text_m32r[];
+extern char m32r_selector_text[];
 int find_target_entry(char *);
 extern char target_entry_family_bytes[];
 extern char target_entry_option_bytes[];
@@ -26,7 +26,7 @@ int parse_target_spec(int option, char *text)
   part = text;
   processor = -1;
   family = 0;
-  m32r_text = compare_folded_n(text, ccm1q_ref_text_m32r, 4) == 0;
+  m32r_text = compare_folded_n(text, m32r_selector_text, 4) == 0;
   while ( *part )
   {
     entry = find_target_entry(part);

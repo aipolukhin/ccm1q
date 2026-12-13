@@ -1,28 +1,24 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-void release_counted_block(int, void *Block, int);
+void release_counted_block(int tag, void *block, int byte_count);
 extern char str_buffers[];
 extern char str_buf_descrs[];
 extern char str_buf_descr_ptrs[];
 extern char str_virtual_space_3[];
-void free_virtual_space(unsigned short *Block)
-{
-  int i;
 
-  if ( Block )
-  {
-    if ( *((unsigned int *)Block + 8) )
-    {
-      for ( i = Block[8] - 1; i >= 0; --i )
-      {
-        release_counted_block(
-          (int)str_buffers,
-          **(void ***)(*((unsigned int *)Block + 8) + 4 * i),
-          Block[6] * *((unsigned char *)Block + 8));
-        release_counted_block((int)str_buf_descrs, *(void **)(*((unsigned int *)Block + 8) + 4 * i), 4 * *((unsigned char *)Block + 8));
-      }
-      release_counted_block((int)str_buf_descr_ptrs, *((void **)Block + 8), 4 * Block[5]);
+void free_virtual_space(SdsVirtualPool *pool)
+{
+  if (!pool)
+    return;
+
+  if (pool->groups) {
+    for (unsigned int index = pool->allocated_groups; index; --index) {
+      char **buffers = pool->groups[index - 1];
+      release_counted_block((int)str_buffers, buffers[0], pool->buffer_bytes * pool->buffers_per_group);
+      release_counted_block((int)str_buf_descrs, buffers, sizeof(*buffers) * pool->buffers_per_group);
     }
-    release_counted_block((int)str_virtual_space_3, Block, 40);
+    release_counted_block((int)str_buf_descr_ptrs, pool->groups, sizeof(*pool->groups) * pool->group_capacity);
   }
+  release_counted_block((int)str_virtual_space_3, pool, sizeof(*pool));
 }

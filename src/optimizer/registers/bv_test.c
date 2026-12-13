@@ -2,7 +2,7 @@
 
 int ccm_template_error(char *Source);
 extern char str_bv_test[];
-extern int ccm1q_ref_bit_masks_storage[32];
+extern int bitmap_bit_masks[32];
 int bv_test(unsigned int *vector, unsigned int bit);
 
 
@@ -25,7 +25,7 @@ int bv_test_with_word_index(unsigned int *vector, unsigned int bit, int *chunk_w
   word_index += chunk[1];
   if ( chunk_word_index )
     *chunk_word_index = word_index;
-  return (chunk[word_index + 2] & ccm1q_ref_bit_masks_storage[bit & 0x1F]) != 0;
+  return (chunk[word_index + 2] & bitmap_bit_masks[bit & 0x1F]) != 0;
 }
 
 int bv_test(unsigned int *vector, unsigned int bit)

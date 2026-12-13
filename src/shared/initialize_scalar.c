@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "options_file.h"
 #include "ir_data_actions.h"
 #include "compiler_operators.h"
@@ -38,7 +39,7 @@ extern int third_frame_register;
 extern int second_frame_register;
 extern char str_invalid_static_initializer[];
 int vfree(char *, unsigned int);
-extern void *node_pool;
+extern SdsVirtualPool *node_pool;
 extern int initializer_aggregate;
 int check_const_assignments(int);
 void cxx_queue_static_initialization(SdsTypeHeader *, SdsExpression *);

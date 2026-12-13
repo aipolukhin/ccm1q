@@ -1,6 +1,7 @@
 /* The function descriptor at +0x08 receives bit 20 when the current function symbol receives the
  * same bit. */
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "frontend_scope.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
@@ -231,7 +232,7 @@ int begin_frame(int);
 extern char str_code_peepholer[];
 int run_code_peepholer(void);
 int vfree(char *, unsigned int);
-extern void *node_pool;
+extern SdsVirtualPool *node_pool;
 void cxx_emit_local_static_dtors(void);
 char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)(int))
 {

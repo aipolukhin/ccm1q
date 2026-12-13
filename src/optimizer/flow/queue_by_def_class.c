@@ -3,7 +3,7 @@
 unsigned int uses_def_class(int, unsigned int);
 int append_block_list(unsigned int *, int);
 extern int loop_definitions_worklist;
-extern int ccm1q_ref_list;
+extern int invariant_candidate_list;
 int queue_by_def_class(int def_record)
 {
   int def_class;
@@ -18,7 +18,7 @@ int queue_by_def_class(int def_record)
       *(unsigned char *)(def_record + 72) = 1;
       break;
     case 2:
-      append_block_list(&ccm1q_ref_list, def_record);
+      append_block_list(&invariant_candidate_list, def_record);
       *(unsigned char *)(def_record + 72) = 2;
       return 1;
     case 3:

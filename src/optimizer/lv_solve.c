@@ -7,7 +7,7 @@ void bv_clear(SdsBitmapChunk *destination);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int membership_set_bits;
 extern int (*liveness_block_filter)(unsigned int);
-unsigned int ccm1q_ref_dump_live_variables_sweep(SdsSourceFlowBlock *, int);
+unsigned int dump_live_variables_sweep(SdsSourceFlowBlock *, int);
 extern SdsSourceFlowBlock *ccm1q_flow_head;
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
@@ -48,7 +48,7 @@ int lv_solve(void)
   do
   {
     if ( compiler_options.dump_function_passes )
-      ccm1q_ref_dump_live_variables_sweep(ccm1q_flow_tail, ++sweep);
+      dump_live_variables_sweep(ccm1q_flow_tail, ++sweep);
     changed = 0;
     for ( swept = ccm1q_flow_head; swept; swept = swept->next_in_reverse_flow_order )
     {

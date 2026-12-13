@@ -19,7 +19,7 @@ int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_score_space_time_x[];
 extern char str_smallest_best[];
-extern char ccm1q_ref_text_s_9[];
+extern char selected_switch_strategy_format[];
 extern char str_forced_to[];
 int report_error_with_text(char *Format, int);
 extern char str_cannot_force_switch_to[];
@@ -153,7 +153,7 @@ void emit_switch(int case_set, int switch_block)
                 switch_strategies[best_score_index].name);
   selected_index = compiler_options.code_size_preference ? smallest_index : best_score_index;
   if ( compiler_options.report_switch_strategy_scores )
-    lib_fprintf(asm_output, ccm1q_ref_text_s_9, switch_strategies[selected_index].name);
+    lib_fprintf(asm_output, selected_switch_strategy_format, switch_strategies[selected_index].name);
   if ( cases->forced_strategy )
   {
     unsigned int automatic_index = selected_index;

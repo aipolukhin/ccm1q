@@ -2,7 +2,7 @@
 #include "options_file.h"
 
 int lib_strcmp(const char *Str1, const char *Str2);
-extern char ccm1q_ref_text_main_4[];
+extern char main_debug_symbol_name[];
 int symbol_debug_flags(int symbol, int kind, int check_name)
 {
   int flags;
@@ -10,7 +10,7 @@ int symbol_debug_flags(int symbol, int kind, int check_name)
   flags = 0;
   if ( (*(unsigned char *)(symbol + 9) & 0x20) != 0 )
     flags = 16;
-  if ( *(unsigned char *)(symbol + 21) && (check_name && lib_strcmp((const char *)(symbol + 48), ccm1q_ref_text_main_4) || kind == 116) )
+  if ( *(unsigned char *)(symbol + 21) && (check_name && lib_strcmp((const char *)(symbol + 48), main_debug_symbol_name) || kind == 116) )
     flags |= 8u;
   if ( (*(unsigned char *)(symbol + 8) & 0x10) != 0 || kind == 16 && (*(unsigned char *)(symbol + 8) & 1) != 0 )
     flags |= 8u;

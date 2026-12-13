@@ -2,11 +2,11 @@
 
 int put_data_directive(int);
 int lib_fputs(const char *Buffer, FILE *Stream);
-extern char ccm1q_ref_a0_3[];
+extern char single_zero_fill_text[];
 extern FILE *asm_output;
 int lib_flsbuf(int Ch, FILE *File);
 int put_number(signed int);
-extern char ccm1q_ref_a0_4[];
+extern char repeated_zero_fill_suffix[];
 int check_output_stream(int);
 int emit_bit_field_fill(signed int fill_count)
 {
@@ -15,7 +15,7 @@ int emit_bit_field_fill(signed int fill_count)
     if ( fill_count == 1 )
     {
       put_data_directive(1);
-      lib_fputs(ccm1q_ref_a0_3, asm_output);
+      lib_fputs(single_zero_fill_text, asm_output);
     }
     else
     {
@@ -25,7 +25,7 @@ int emit_bit_field_fill(signed int fill_count)
       else
         *asm_output->_ptr++ = 91;
       put_number(fill_count);
-      lib_fputs(ccm1q_ref_a0_4, asm_output);
+      lib_fputs(repeated_zero_fill_suffix, asm_output);
     }
   }
   return check_output_stream((int)asm_output);

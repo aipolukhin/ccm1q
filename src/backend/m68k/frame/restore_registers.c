@@ -4,7 +4,7 @@
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_move_w_d0_2[];
-extern char ccm1q_ref_text_r_1[];
+extern char saved_register_label_prefix[];
 extern int current_function_symbol;
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_fmovem_x_a7[];
@@ -29,7 +29,7 @@ int restore_registers(int mask)
 
   result = compiler_options.record_d0_at_entry_and_exit;
   if ( compiler_options.record_d0_at_entry_and_exit )
-    result = lib_fprintf(asm_output, str_move_w_d0_2, ccm1q_ref_text_r_1, (const char *)(current_function_symbol + 48));
+    result = lib_fprintf(asm_output, str_move_w_d0_2, saved_register_label_prefix, (const char *)(current_function_symbol + 48));
   if ( mask )
   {
     if ( !compiler_options.use_fixed_frame_layout && CCM1Q_BYTE_2(registers_taken) )

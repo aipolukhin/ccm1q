@@ -5,7 +5,7 @@ CCM1Q_DATA_ALIAS(ccm_link_str_illegal_newline_in_character_or_s, text_illegal_ne
 CCM1Q_DATA_ALIAS(ccm_link_str_illegal_newline_in_header_file_n, text_illegal_newline_in_header_file_n, 0)
 CCM1Q_DATA_ALIAS(ccm_link_str_comment_not_terminated, text_comment_not_terminated, 0)
 CCM1Q_DATA_ALIAS(ccm_link_nested_comment_warning, nested_comment_warning_storage, 0)
-CCM1Q_DATA_ALIAS(ccm_link_text_missing_newline, text_missing_newline, 0)
+CCM1Q_DATA_ALIAS(ccm_link_missing_final_newline_warning, text_missing_newline, 0)
 CCM1Q_DATA_ALIAS(ccm_link_decimal_digit_double_words, decimal_scaling_constants, 0)
 CCM1Q_DATA_ALIAS(ccm_link_powers_of_ten_base, decimal_scaling_constants, 72)
 CCM1Q_DATA_ALIAS(ccm_link_double_ten, decimal_scaling_constants, 80)

@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-unsigned int bufd_ptrs(void *, int);
-extern void *symbol_pool;
+extern SdsVirtualPool *symbol_pool;
 int *allocate_location_symbol(int *result_slot)
 {
   int symbol;

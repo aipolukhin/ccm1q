@@ -72,13 +72,13 @@ extern char str_definition[];
 int warning_enabled(int, char *);
 extern SdsClassLookupState cxx_class_depth;
 int lib_strcmp(const char *Str1, const char *Str2);
-extern char ccm1q_ref_text_main_2[];
+extern char prototype_warning_main_name[];
 char cxx_report_overload_mismatch(SdsTypeHeader *declared_type, SdsTypeHeader *prior_type);
 int header_is_function(SdsTypeHeader *type_header);
 char report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
 extern char str_definition_6[];
-extern char ccm1q_ref_text_main_3[];
+extern char missing_prototype_main_name[];
 char ccm_raw_template_message(char *Source);
 extern char str_function_definition_not_same_as_d_2[];
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
@@ -274,7 +274,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
       if ( warning_enabled(compiler_options.additional_warning_level, &str_without_prototype)
         && (!compiler_options.dialect || !cxx_class_depth.depth)
         && (prior_descriptor->flags_and_parameter_count & 1) == 0
-        && lib_strcmp(&identifier_text, ccm1q_ref_text_main_2) )
+        && lib_strcmp(&identifier_text, prototype_warning_main_name) )
       {
         report_format2_0x1b(&str_without_prototype, (int)&identifier_text, (int)str_definition);
       }
@@ -298,7 +298,7 @@ incompatible_prototype:
   else if ( definition_token != 89
          && (!compiler_options.dialect || !cxx_class_depth.depth)
          && warning_enabled(compiler_options.additional_warning_level, &str_without_prototype)
-         && lib_strcmp(&identifier_text, ccm1q_ref_text_main_3) )
+         && lib_strcmp(&identifier_text, missing_prototype_main_name) )
   {
     report_format2_0x1b(&str_without_prototype, (int)&identifier_text, (int)str_definition_6);
   }

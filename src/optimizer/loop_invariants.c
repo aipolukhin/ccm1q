@@ -3,18 +3,18 @@
 #include "options_file.h"
 
 int report_warning_with_text(char *Format, int);
-extern char ccm1q_ref_text_ran_out_of_loop_re[];
+extern char loop_resource_limit_warning[];
 extern int current_function_symbol;
 extern unsigned int block_set_bits;
 extern int block_ordinal_count;
 extern unsigned int definition_set_bits;
 extern unsigned int definition_count;
 unsigned int *clear_pair(unsigned int *);
-extern int ccm1q_ref_list;
+extern int invariant_candidate_list;
 extern int loop_definitions_worklist;
 extern int invariant_queue;
 extern int temporary_invariant_queue;
-extern int ccm1q_ref_membership;
+extern int current_invariant_loop;
 int mark_items_one(int);
 int requeue_def_class_one(int);
 int queue_by_def_class(int);
@@ -57,12 +57,12 @@ int loop_invariants(int loop_record)
   unsigned int *preheader;
 
   if ( block_set_bits <= block_ordinal_count || definition_set_bits <= definition_count )
-    return report_warning_with_text(ccm1q_ref_text_ran_out_of_loop_re, current_function_symbol + 48);
-  clear_pair(&ccm1q_ref_list);
+    return report_warning_with_text(loop_resource_limit_warning, current_function_symbol + 48);
+  clear_pair(&invariant_candidate_list);
   clear_pair(&loop_definitions_worklist);
   clear_pair(&invariant_queue);
   clear_pair(&temporary_invariant_queue);
-  ccm1q_ref_membership = loop_record;
+  current_invariant_loop = loop_record;
   mark_items_one(*(unsigned int *)(loop_record + 12));
   for ( member_chunk = *(unsigned int **)(loop_record + 16); member_chunk; member_chunk = (unsigned int *)*member_chunk )
   {
@@ -94,12 +94,12 @@ int loop_invariants(int loop_record)
     }
     while ( requeued && loop_definitions_worklist );
   }
-  if ( ccm1q_ref_list )
+  if ( invariant_candidate_list )
   {
     do
     {
       moved_any = 0;
-      for ( candidate = ccm1q_ref_list; candidate; candidate = candidate_next )
+      for ( candidate = invariant_candidate_list; candidate; candidate = candidate_next )
       {
         candidate_next = *(unsigned int *)(candidate + 64);
         if ( *(unsigned char *)(candidate + 72) == 2 )
@@ -115,17 +115,17 @@ int loop_invariants(int loop_record)
         {
           moved_any = 1;
           *(unsigned char *)(candidate + 72) = 5;
-          unlink_block_list(&ccm1q_ref_list, candidate);
+          unlink_block_list(&invariant_candidate_list, candidate);
           append_block_list(&invariant_queue, candidate);
         }
       }
     }
-    while ( moved_any && ccm1q_ref_list );
+    while ( moved_any && invariant_candidate_list );
     do
     {
       temp_moved = 0;
-      result = ccm1q_ref_list;
-      for ( temp_candidate = ccm1q_ref_list; temp_candidate; temp_candidate = temp_next )
+      result = invariant_candidate_list;
+      for ( temp_candidate = invariant_candidate_list; temp_candidate; temp_candidate = temp_next )
       {
         temp_next = *(unsigned int *)(temp_candidate + 64);
         candidate_tree = (SdsExpression *)item_tree(temp_candidate);
@@ -137,17 +137,17 @@ int loop_invariants(int loop_record)
         {
           temp_moved = 1;
           *(unsigned char *)(temp_candidate + 72) = 5;
-          unlink_block_list(&ccm1q_ref_list, temp_candidate);
+          unlink_block_list(&invariant_candidate_list, temp_candidate);
           append_block_list(&temporary_invariant_queue, temp_candidate);
         }
         result = temp_next;
       }
     }
-    while ( temp_moved && ccm1q_ref_list );
+    while ( temp_moved && invariant_candidate_list );
   }
   if ( invariant_queue || temporary_invariant_queue )
   {
-    result = add_preheader((SdsSourceFlowBlock *)invariant_analysis_first_block, (SdsLoopRecord *)ccm1q_ref_membership);
+    result = add_preheader((SdsSourceFlowBlock *)invariant_analysis_first_block, (SdsLoopRecord *)current_invariant_loop);
     preheader = (unsigned int *)result;
     if ( result )
     {
@@ -155,8 +155,8 @@ int loop_invariants(int loop_record)
         move_invariant(preheader, invariant);
       for ( temp_invariant = (unsigned int *)temporary_invariant_queue; definition_set_bits > definition_count && temp_invariant; temp_invariant = (unsigned int *)temp_invariant[16] )
         move_invar_temp(preheader, temp_invariant);
-      lv_solve_loop(ccm1q_ref_membership, (int)preheader);
-      rd_solve_loop(ccm1q_ref_membership, (int)preheader);
+      lv_solve_loop(current_invariant_loop, (int)preheader);
+      rd_solve_loop(current_invariant_loop, (int)preheader);
       result = compiler_options.dump_function_passes;
       if ( compiler_options.dump_function_passes )
         return dump_blocks(invariant_analysis_first_block);

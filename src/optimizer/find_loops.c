@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-extern int ccm1q_ref_loop_roots;
+extern int loop_roots;
 unsigned int find_back_edges(unsigned int *);
 unsigned int *find_loops(unsigned int *first_block)
 {
@@ -8,7 +8,7 @@ unsigned int *find_loops(unsigned int *first_block)
   unsigned int *tree_root;
   unsigned int *block;
 
-  ccm1q_ref_loop_roots = 0;
+  loop_roots = 0;
   for ( tree_root = first_block; tree_root; tree_root = (unsigned int *)tree_root[21] )
     find_back_edges(tree_root);
   result = first_block;

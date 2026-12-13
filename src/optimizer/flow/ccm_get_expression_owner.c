@@ -1,6 +1,7 @@
 /* Find an owner with a matching expression in the identity bucket, or create one when
  * the flags permit. */
 #include "ccm1q_types.h"
+#include "memory_options.h"
 #include "compiler_operators.h"
 
 ccm1q_u32 ccm_expression_identity(ccm1q_expression_view *);
@@ -18,7 +19,7 @@ int ccm_header_class(ccm1q_type_header_view *);
 int ccm_source_lookup(void *,int,int);
 ccm1q_expression_view *ccm_copy_expression(ccm1q_expression_view *);
 ccm1q_u32 ccm_insert_identity_owner(ccm1q_scope_owner_view *,ccm1q_u32);
-extern void *ccm_owner_pool;
+extern SdsVirtualPool *ccm_owner_pool;
 extern char ccm_missing_owner_source[];
 extern char ccm_bad_owner_expression[];
 ccm1q_scope_owner_view *ccm_get_expression_owner(ccm1q_expression_view *,ccm1q_i8,void *);

@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-unsigned int bufd_ptrs(void *, int);
-extern void *block_part_pool;
+extern SdsVirtualPool *block_part_pool;
 
 SdsSourceBranchTable **allocate_switch_table(SdsSourceBranchTable **output)
 {

@@ -1,9 +1,9 @@
 /* Allocate and link an internal symbol, then hash its name when requested. */
 #include "compiler_abi.h"
+#include "memory_options.h"
 
 size_t lib_strlen(const char *Str);
-unsigned int bufd_ptrs(void *, int);
-extern void *symbol_pool;
+extern SdsVirtualPool *symbol_pool;
 extern int internal_symbol_tail;
 extern int internal_symbol_head;
 extern int scope_stack_top;
