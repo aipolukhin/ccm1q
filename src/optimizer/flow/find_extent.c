@@ -1,51 +1,52 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
+#include "ir_action_codes.h"
+#include "symbol_kinds.h"
+#include "tail_merging.h"
 
 int ccm_template_error(char *Source);
 extern char str_find_extent_bn1_exit[];
 extern char str_find_extent_bn2_exit[];
-unsigned int an_merge(int);
 int ccm_same_expression(int, int);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
-unsigned int an_exp(unsigned int);
 extern int tail_match_svstk;
-void *find_extent(void *extent_out, int first_block, int second_block)
+void find_extent(SdsTailMatch *extent_out, SdsSourceFlowBlock *first_block, SdsSourceFlowBlock *second_block)
 {
   char second_kind;
   char first_kind;
-  int second_assign;
-  int second_expression;
-  int first_assign;
-  int first_expression;
-  SdsTypeHeader *first_variable;
-  SdsTypeHeader *second_variable;
-  SdsTypeHeader *second_indirection;
-  SdsTypeHeader *first_indirection;
-  SdsTypeHeader *second;
-  SdsTypeHeader *first;
-  unsigned char saved_extent[32];
+  SdsExpression *second_assign;
+  SdsAction *second_expression;
+  SdsExpression *first_assign;
+  SdsAction *first_expression;
+  SdsExpression *first_variable;
+  SdsExpression *second_variable;
+  SdsExpression *second_indirection;
+  SdsExpression *first_indirection;
+  SdsExpression *second;
+  SdsExpression *first;
+  SdsTailMatch saved_extent;
   char second_exit_kind;
   char first_exit_kind;
   char pending_save_region;
-  unsigned int extent[8];
-  int second_action;
-  int first_action;
+  SdsTailMatch extent = {0};
+  SdsAction *second_action;
+  SdsAction *first_action;
 
-  extent[1] = 0;
   pending_save_region = 0;
-  first_exit_kind = *(unsigned char *)(first_block + 36);
-  second_exit_kind = *(unsigned char *)(second_block + 36);
+  first_exit_kind = first_block->branch_kind;
+  second_exit_kind = second_block->branch_kind;
   switch ( first_exit_kind )
   {
-    case 0:
-    case 3:
-    case 5:
-    case 7:
+    case SDS_BRANCH_NONE:
+    case SDS_BRANCH_CONDITIONAL:
+    case SDS_BRANCH_SWITCH:
+    case SDS_BRANCH_JUMP_WITH_CONDITION:
       goto return_extent;
-    case 1:
-    case 2:
+    case SDS_BRANCH_FALL_THROUGH:
+    case SDS_BRANCH_JUMP:
       goto compare_second_exit_kind;
-    case 4:
-    case 6:
+    case SDS_BRANCH_RETURN_VALUE:
+    case SDS_BRANCH_RETURN_MEMORY:
       if ( second_exit_kind == first_exit_kind )
         goto compare_second_exit_kind;
       goto return_extent;
@@ -54,16 +55,16 @@ void *find_extent(void *extent_out, int first_block, int second_block)
 compare_second_exit_kind:
       switch ( second_exit_kind )
       {
-        case 0:
-        case 3:
-        case 5:
-        case 7:
+        case SDS_BRANCH_NONE:
+        case SDS_BRANCH_CONDITIONAL:
+        case SDS_BRANCH_SWITCH:
+        case SDS_BRANCH_JUMP_WITH_CONDITION:
           goto return_extent;
-        case 1:
-        case 2:
+        case SDS_BRANCH_FALL_THROUGH:
+        case SDS_BRANCH_JUMP:
           break;
-        case 4:
-        case 6:
+        case SDS_BRANCH_RETURN_VALUE:
+        case SDS_BRANCH_RETURN_MEMORY:
           if ( second_exit_kind != first_exit_kind )
             goto return_extent;
           break;
@@ -71,76 +72,76 @@ compare_second_exit_kind:
           ccm_template_error(str_find_extent_bn2_exit);
           break;
       }
-      extent[2] = first_block;
-      extent[4] = *(unsigned int *)(first_block + 56);
-      extent[5] = second_block;
-      extent[7] = *(unsigned int *)(second_block + 56);
-      first_action = *(unsigned int *)(first_block + 20);
-      second_action = *(unsigned int *)(second_block + 20);
-      if ( first_exit_kind != 4 )
+      extent.first.block = first_block;
+      extent.first.block_number = first_block->block_number;
+      extent.second.block = second_block;
+      extent.second.block_number = second_block->block_number;
+      first_action = first_block->last_action;
+      second_action = second_block->last_action;
+      if ( first_exit_kind != SDS_BRANCH_RETURN_VALUE )
       {
-        if ( first_exit_kind != 6 )
+        if ( first_exit_kind != SDS_BRANCH_RETURN_MEMORY )
           goto scan_remaining_extent_actions;
         goto merge_first_extent_action;
       }
-      first = *(SdsTypeHeader **)(first_block + 48);
-      second = *(SdsTypeHeader **)(second_block + 48);
+      first = first_block->branch_expression;
+      second = second_block->branch_expression;
       if ( ccm_same_expression((int)first, (int)second) )
       {
 merge_first_extent_action:
-        extent[1] = 1;
+        extent.action_count = 1;
         first_action = an_merge(first_action);
-        extent[3] = first_action;
+        extent.first.split_action = first_action;
         second_action = an_merge(second_action);
-        extent[6] = second_action;
+        extent.second.split_action = second_action;
         goto scan_remaining_extent_actions;
       }
-      if ( CCM1Q_LOW_U8(first[1].derivation_index) != 20 )
+      if ( first->opcode != EXPR_ADDRESS_OF )
         goto return_extent;
-      if ( CCM1Q_LOW_U8(second[1].derivation_index) != 20 )
+      if ( second->opcode != EXPR_ADDRESS_OF )
         goto return_extent;
-      if ( !same_type_class(first, second) )
+      if ( !same_type_class(&first->type_header, &second->type_header) )
         goto return_extent;
-      first_indirection = (SdsTypeHeader *)first[3].derivation_table;
-      second_indirection = (SdsTypeHeader *)second[3].derivation_table;
-      if ( CCM1Q_LOW_U8(first_indirection[1].derivation_index) != 19
-        || CCM1Q_LOW_U8(second_indirection[1].derivation_index) != 19
-        || !same_type_class(first_indirection, second_indirection)
-        || (first_variable = (SdsTypeHeader *)first_indirection[3].derivation_table,
-            second_variable = (SdsTypeHeader *)second_indirection[3].derivation_table,
-            CCM1Q_LOW_U8(first_variable[1].derivation_index) != 9)
-        || CCM1Q_LOW_U8(second_variable[1].derivation_index) != 9
-        || !same_type_class(first_variable, second_variable)
-        || (first_variable[3].derivation_table[1].kind_or_flags & second_variable[3].derivation_table[1].kind_or_flags & 0x400000) == 0
+      first_indirection = (SdsExpression *)first->value_or_left;
+      second_indirection = (SdsExpression *)second->value_or_left;
+      if ( first_indirection->opcode != EXPR_INDIRECTION
+        || second_indirection->opcode != EXPR_INDIRECTION
+        || !same_type_class(&first_indirection->type_header, &second_indirection->type_header)
+        || (first_variable = (SdsExpression *)first_indirection->value_or_left,
+            second_variable = (SdsExpression *)second_indirection->value_or_left,
+            first_variable->opcode != EXPR_VARIABLE)
+        || second_variable->opcode != EXPR_VARIABLE
+        || !same_type_class(&first_variable->type_header, &second_variable->type_header)
+        || (((const SdsSymbol *)first_variable->value_or_left)->flags & ((const SdsSymbol *)second_variable->value_or_left)->flags & SDS_SYMBOL_TEMPORARY) == 0
         || (first_expression = an_exp(first_action), second_expression = an_exp(second_action), !first_expression)
         || !second_expression
-        || (first_assign = *(unsigned int *)(first_expression + 24), second_assign = *(unsigned int *)(second_expression + 24), *(unsigned char *)(first_assign + 10) != 51)
-        || *(unsigned char *)(second_assign + 10) != 51
-        || !ccm_same_expression(*(unsigned int *)(first_assign + 28), (int)first_indirection)
-        || !ccm_same_expression(*(unsigned int *)(second_assign + 28), (int)second_indirection)
-        || !ccm_same_expression(*(unsigned int *)(first_assign + 32), *(unsigned int *)(second_assign + 32)) )
+        || (first_assign = first_expression->expression, second_assign = second_expression->expression, first_assign->opcode != EXPR_ASSIGN)
+        || second_assign->opcode != EXPR_ASSIGN
+        || !ccm_same_expression(first_assign->value_or_left, (int)first_indirection)
+        || !ccm_same_expression(second_assign->value_or_left, (int)second_indirection)
+        || !ccm_same_expression(first_assign->high_word_or_right, second_assign->high_word_or_right) )
       {
 return_extent:
-        ccm_copy_bytes_forward(extent_out, extent, 0x20u);
-        return extent_out;
+        *extent_out = extent;
+        return;
       }
-      extent[1] = 2;
+      extent.action_count = 2;
       first_action = an_merge(first_expression);
-      extent[3] = first_action;
+      extent.first.split_action = first_action;
       second_action = an_merge(second_expression);
-      extent[6] = second_action;
+      extent.second.split_action = second_action;
 scan_remaining_extent_actions:
       first_action = an_exp(first_action);
       second_action = an_exp(second_action);
       while ( first_action && second_action )
       {
-        first_kind = *(unsigned char *)(first_action + 21);
-        second_kind = *(unsigned char *)(second_action + 21);
-        if ( first_kind == 27 || first_kind == 26 || second_kind == 27 || second_kind == 26 )
+        first_kind = first_action->kind;
+        second_kind = second_action->kind;
+        if ( first_kind == SDS_ACTION_RESTORE_CODEGEN_CONTEXT || first_kind == SDS_ACTION_SAVE_CODEGEN_CONTEXT || second_kind == SDS_ACTION_RESTORE_CODEGEN_CONTEXT || second_kind == SDS_ACTION_SAVE_CODEGEN_CONTEXT )
         {
           if ( second_kind == first_kind )
           {
-            if ( first_kind == 27 )
+            if ( first_kind == SDS_ACTION_RESTORE_CODEGEN_CONTEXT )
             {
               if ( pending_save_region )
               {
@@ -148,26 +149,26 @@ scan_remaining_extent_actions:
               }
               else
               {
-                ccm_copy_bytes_forward(saved_extent, extent, sizeof(saved_extent));
+                saved_extent = extent;
                 pending_save_region = 1;
                 tail_match_svstk = 1;
-                ++extent[1];
-                extent[3] = an_merge(first_action);
-                extent[6] = an_merge(second_action);
-                first_action = an_exp(extent[3]);
-                second_action = an_exp(extent[6]);
+                ++extent.action_count;
+                extent.first.split_action = an_merge(first_action);
+                extent.second.split_action = an_merge(second_action);
+                first_action = an_exp(extent.first.split_action);
+                second_action = an_exp(extent.second.split_action);
               }
             }
-            else if ( first_kind == 26 )
+            else if ( first_kind == SDS_ACTION_SAVE_CODEGEN_CONTEXT )
             {
               if ( pending_save_region )
               {
                 pending_save_region = 0;
-                ++extent[1];
-                extent[3] = an_merge(first_action);
-                extent[6] = an_merge(second_action);
-                first_action = an_exp(extent[3]);
-                second_action = an_exp(extent[6]);
+                ++extent.action_count;
+                extent.first.split_action = an_merge(first_action);
+                extent.second.split_action = an_merge(second_action);
+                first_action = an_exp(extent.first.split_action);
+                second_action = an_exp(extent.second.split_action);
               }
               else
               {
@@ -180,13 +181,13 @@ scan_remaining_extent_actions:
             first_action = 0;
           }
         }
-        else if ( ccm_same_expression(*(unsigned int *)(first_action + 24), *(unsigned int *)(second_action + 24)) )
+        else if ( ccm_same_expression(first_action->payload, second_action->payload) )
         {
-          ++extent[1];
-          extent[3] = an_merge(first_action);
-          extent[6] = an_merge(second_action);
-          first_action = an_exp(extent[3]);
-          second_action = an_exp(extent[6]);
+          ++extent.action_count;
+          extent.first.split_action = an_merge(first_action);
+          extent.second.split_action = an_merge(second_action);
+          first_action = an_exp(extent.first.split_action);
+          second_action = an_exp(extent.second.split_action);
         }
         else
         {
@@ -194,9 +195,9 @@ scan_remaining_extent_actions:
         }
       }
       if ( pending_save_region )
-        ccm_copy_bytes_forward(extent_out, saved_extent, 0x20u);
+        *extent_out = saved_extent;
       else
-        ccm_copy_bytes_forward(extent_out, extent, 0x20u);
-      return extent_out;
+        *extent_out = extent;
+      return;
   }
 }

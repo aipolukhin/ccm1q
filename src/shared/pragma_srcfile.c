@@ -4,9 +4,8 @@
 #include "source_listing.h"
 #include "scanner_tokens.h"
 
-unsigned int ccm_scan_token(unsigned char *, int);
-unsigned int token_decimal_value(unsigned char *, int);
-unsigned int scan_signed_decimal(unsigned char *);
+short ccm_scan_token(unsigned int *, int);
+short scan_signed_decimal(unsigned int *);
 unsigned int listing_source_line(int);
 extern int diagnostic_position;
 SdsAction *add_listing_suspend(void);
@@ -35,21 +34,21 @@ short pragma_srcfile(void)
   bool depth_edge;
   char file_name[1028];
   int entering;
-  int token;
-  unsigned char token_record[56];
-  unsigned char line_word[4];
+  short token;
+  SdsTokenBuffer token_record;
+  unsigned int line_offset;
   CcmIncludeEntry *include_entry;
   char *listing_path;
 
-  CCM1Q_LOW_U16(token) = ccm_scan_token(token_record, SCANNER_DIRECTIVE);
-  if ( (unsigned short)token == TOKEN_NUMBER_TEXT )
+  token = ccm_scan_token(token_record.words, SCANNER_DIRECTIVE);
+  if ( token == TOKEN_NUMBER_TEXT )
   {
-    entering = token_decimal_value(token_record, 0x7FFFFFFF);
-    CCM1Q_LOW_U16(token) = scan_signed_decimal(line_word);
-    if ( (unsigned short)token == TOKEN_NUMBER_TEXT )
+    entering = token_decimal_value(&token_record.token, 0x7FFFFFFF);
+    token = scan_signed_decimal(&line_offset);
+    if ( token == TOKEN_NUMBER_TEXT )
     {
-      CCM1Q_LOW_U16(token) = ccm_scan_token(token_record, SCANNER_DIRECTIVE);
-      if ( (unsigned short)token == TOKEN_STRING_LITERAL && token_record[16] == 34 )
+      token = ccm_scan_token(token_record.words, SCANNER_DIRECTIVE);
+      if ( token == TOKEN_STRING_LITERAL && token_record.token.text[0] == '"' )
       {
         if ( entering )
         {
@@ -90,7 +89,7 @@ short pragma_srcfile(void)
           if ( !presumed_name_known )
             source_file_name = 0;
         }
-        copy_string_token((SdsScannedTokenText *)token_record, file_name, 1026);
+        copy_string_token(&token_record.token, file_name, 1026);
         if ( home_frames_wanted && (compiler_options.force_listing_source_updates || !presumed_name_known) )
         {
           if ( is_absolute_path(file_name) )
@@ -109,8 +108,8 @@ short pragma_srcfile(void)
         }
         if ( entering )
           begin_unit(file_name, presumed_name_known);
-        CCM1Q_LOW_U16(token) = ccm_scan_token(token_record, SCANNER_DIRECTIVE);
-        if ( (unsigned short)token == TOKEN_LINE_BREAK )
+        token = ccm_scan_token(token_record.words, SCANNER_DIRECTIVE);
+        if ( token == TOKEN_LINE_BREAK )
           return token;
       }
     }

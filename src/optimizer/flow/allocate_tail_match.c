@@ -1,10 +1,10 @@
-/* Allocate 32 bytes from the tail merge pool and return the output slot. */
 #include "compiler_abi.h"
 #include "memory_options.h"
+#include "tail_merging.h"
 
 extern SdsVirtualPool *tail_merge_pool;
-unsigned int *allocate_tail_match(unsigned int *allocation_out)
+
+SdsTailMatch *allocate_tail_match(void)
 {
-  *allocation_out = bufd_ptrs(tail_merge_pool, 32);
-  return allocation_out;
+  return (SdsTailMatch *)bufd_ptrs(tail_merge_pool, sizeof(SdsTailMatch));
 }

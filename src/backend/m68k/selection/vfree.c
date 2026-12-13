@@ -1,69 +1,54 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 
-int lib_sprintf(char *const Buffer, const char *const Format, ...);
+int lib_sprintf(char *const buffer, const char *const format, ...);
 extern char str_vfree_not_a_virtual_in_sp[];
 extern char diagnostic_message;
 extern char str_empty_36[];
-char *lib_strchr(const char *Str, int Val);
+char *lib_strchr(const char *text, int character);
 extern char pool_release_context;
 extern char vfree_trace_end[];
 char report_virtual_memory_failure(void);
+
 int vfree(char *space, unsigned int address)
 {
-  char *tag_end;
-  char *message_end;
-  int result;
-  char message_text[60];
-  int page_bytes;
-  int cursor_page_offset;
-  int cursor_unit;
-  int cursor_slot;
-  int page_table;
-  int page;
-  int unit_bytes;
-  int page_count;
-  unsigned int page_base;
-
+  SdsVirtualPool *pool = (SdsVirtualPool *)space;
   if ( address )
   {
-    unit_bytes = (unsigned char)space[8];
-    page_bytes = unit_bytes * *((unsigned short *)space + 6);
-    page_count = *((unsigned short *)space + 5);
-    page_table = *((unsigned int *)space + 8);
-    for ( page = 0; page_count > page; ++page )
+    unsigned int group_bytes = pool->buffers_per_group * pool->buffer_bytes;
+    unsigned short group;
+    unsigned int base;
+    for ( group = 0; group < pool->group_capacity; ++group )
     {
-      page_base = **(unsigned int **)(page_table + 4 * page);
-      if ( page_base <= address && page_base + page_bytes > address )
+      base = (unsigned int)pool->groups[group][0];
+      if ( base <= address && base + group_bytes > address )
         break;
     }
-    if ( page_count <= page )
+    if ( group == pool->group_capacity )
     {
-      lib_sprintf(message_text, str_vfree_not_a_virtual_in_sp, address, space);
-      lib_sprintf(&diagnostic_message, str_empty_36, *space);
-      tag_end = lib_strchr(&diagnostic_message, 0);
-      lib_sprintf(tag_end, message_text, &pool_release_context);
+      char message_text[60];
+      lib_sprintf(message_text, str_vfree_not_a_virtual_in_sp, address, pool);
+      lib_sprintf(&diagnostic_message, str_empty_36, pool->tag);
+      char *message_end = lib_strchr(&diagnostic_message, 0);
+      lib_sprintf(message_end, message_text, &pool_release_context);
       message_end = lib_strchr(&diagnostic_message, 0);
       lib_sprintf(message_end, vfree_trace_end);
       report_virtual_memory_failure();
+      return 0;
     }
-    else
-    {
-      CCM1Q_LOW_U16(cursor_page_offset) = page;
-      CCM1Q_LOW_U8(cursor_unit) = (int)(address - page_base) >> space[2];
-      CCM1Q_HIGH_U16(cursor_page_offset) = (address - page_base) & *((unsigned short *)space + 3);
-      cursor_slot = *(unsigned int *)(page_table + 4 * page) + 4 * (unsigned char)cursor_unit;
-    }
+
+    unsigned int group_offset = address - base;
+    pool->current_group = group;
+    pool->current_buffer = (int)group_offset >> pool->buffer_shift;
+    pool->used_bytes = group_offset & pool->buffer_offset_mask;
   }
   else
   {
-    CCM1Q_LOW_U16(cursor_unit) = 0;
-    cursor_page_offset = 0;
-    cursor_slot = **((unsigned int **)space + 8);
+    pool->current_group = 0;
+    pool->current_buffer = 0;
+    pool->used_bytes = 0;
   }
-  CCM1Q_BYTE_1(cursor_unit) = 0;
-  *((unsigned int *)space + 5) = cursor_page_offset;
-  *((unsigned int *)space + 6) = cursor_unit;
-  result = cursor_slot;
-  *((unsigned int *)space + 7) = cursor_slot;
-  return result;
+  pool->cursor_flags = 0;
+  pool->current_slot = &pool->groups[pool->current_group][pool->current_buffer];
+  return (int)pool->current_slot;
 }

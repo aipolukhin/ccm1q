@@ -1,35 +1,36 @@
 #include "compiler_abi.h"
+#include "scanner_text.h"
 
 extern int lib_mb_cur_max;
 extern char *lib_pctype;
-int lib_isctype(int C, int Type);
+int lib_isctype(int character, int mask);
+
+enum { CTYPE_DECIMAL_DIGIT = 4 };
 extern char ccm_digit_values[256];
-unsigned int token_decimal_value(int token_address, unsigned int limit)
+unsigned int token_decimal_value(const SdsScannedTokenText *token, unsigned int limit)
 {
   int digit;
-  unsigned int *continuation;
-  unsigned int *next_continuation;
-  unsigned char *text;
+  const SdsTokenTextFragment *continuation;
+  const unsigned char *text;
   unsigned int value;
 
-  text = (unsigned char *)(token_address + 16);
+  text = (const unsigned char *)token->text;
   value = 0;
-  next_continuation = *(unsigned int **)(token_address + 12);
+  continuation = token->suffix;
   while ( 1 )
   {
-    if ( !*text && !next_continuation )
+    if ( !*text && !continuation )
       return value;
     if ( !*text )
     {
-      continuation = next_continuation;
-      next_continuation = (unsigned int *)*next_continuation;
-      text = continuation + 1;
+      text = (const unsigned char *)continuation->text;
+      continuation = continuation->next;
     }
-    if ( (unsigned int)(char)*text >= 0x80 )
+    if ( *text >= 0x80u )
       break;
-    if ( !(lib_mb_cur_max <= 1 ? *((unsigned short *)lib_pctype + (char)*text) & 4 : lib_isctype((char)*text, 4)) )
+    if ( !(lib_mb_cur_max <= 1 ? ((unsigned short *)lib_pctype)[*text] & CTYPE_DECIMAL_DIGIT : lib_isctype(*text, CTYPE_DECIMAL_DIGIT)) )
       break;
-    digit = (unsigned int)(char)*text < 0xFF ? (unsigned char)ccm_digit_values[(char)*text] : 100;
+    digit = (unsigned char)ccm_digit_values[*text];
     value = digit + 10 * value;
     if ( value > limit )
       break;

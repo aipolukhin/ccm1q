@@ -24,12 +24,20 @@ _Static_assert(__builtin_offsetof(SdsScannedTokenText, starts_line) == 8, "token
 _Static_assert(__builtin_offsetof(SdsScannedTokenText, suffix) == 12, "token text continuation");
 _Static_assert(sizeof(SdsScannedTokenText) == 16, "token inline text offset");
 
+typedef union SdsTokenBuffer {
+    SdsScannedTokenText token;
+    unsigned int words[SCANNER_TOKEN_BYTES / sizeof(unsigned int)];
+} SdsTokenBuffer;
+
+_Static_assert(sizeof(SdsTokenBuffer) == SCANNER_TOKEN_BYTES, "scanner token buffer");
+
 extern SdsScannedTokenText *current_token;
 extern char *token_text_cursor;
 extern int token_text_room;
 
 SdsScannedTokenText *start_token(SdsScannedTokenText *token, int line);
 char *finish_token_text(short code);
+unsigned int token_decimal_value(const SdsScannedTokenText *token, unsigned int limit);
 char spill_token_text(char byte);
 
 static inline void append_token_text_byte(char byte)

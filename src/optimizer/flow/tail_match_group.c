@@ -1,39 +1,22 @@
 #include "compiler_abi.h"
+#include "tail_merging.h"
 
-extern int tail_match_groups;
-unsigned int *allocate_tail_merge_group(unsigned int *);
-unsigned int *tail_match_group(int block)
+extern SdsTailMergeGroup *tail_match_groups;
+
+SdsTailMergeGroup *tail_match_group(SdsSourceFlowBlock *target)
 {
-  unsigned int *before;
-  unsigned int *scan;
-  unsigned int *group;
-  unsigned int *last;
+  for ( SdsTailMergeGroup *group = tail_match_groups; group; group = group->next )
+    if ( group->target == target )
+      return group;
 
-  for ( group = (unsigned int *)tail_match_groups; group; group = (unsigned int *)*last )
-  {
-    last = group;
-    if ( group[1] == block )
-      break;
-  }
-  if ( !group )
-  {
-    allocate_tail_merge_group(&group);
-    last = group;
-    group[1] = block;
-    last[2] = 0;
-    before = 0;
-    for ( scan = (unsigned int *)tail_match_groups; scan && *(unsigned int *)(scan[1] + 56) > *(unsigned int *)(block + 56); scan = (unsigned int *)*scan )
-      before = scan;
-    if ( before )
-    {
-      *group = scan;
-      *before = group;
-    }
-    else
-    {
-      *group = tail_match_groups;
-      tail_match_groups = (int)group;
-    }
-  }
+  SdsTailMergeGroup **link = &tail_match_groups;
+  while ( *link && (*link)->target->block_number > target->block_number )
+    link = &(*link)->next;
+
+  SdsTailMergeGroup *group = allocate_tail_merge_group();
+  group->target = target;
+  group->matches = 0;
+  group->next = *link;
+  *link = group;
   return group;
 }

@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
+#include "scanner_text.h"
 
 short expect_pragma_open(void);
 short ccm_scan_token(unsigned int *, int);
@@ -12,20 +13,21 @@ short pragma_minalign(void)
 {
   short token_code;
   short open_code;
-  unsigned int token[14];
+  SdsTokenBuffer input;
 
   open_code = expect_pragma_open();
   if ( open_code )
     return open_code;
-  token_code = ccm_scan_token(token, SCANNER_DIRECTIVE);
+  token_code = ccm_scan_token(input.words, SCANNER_DIRECTIVE);
+  const char *text = input.token.text;
   if ( token_code == TOKEN_RIGHT_PAREN )
   {
-    push_back_token(token);
+    push_back_token(input.words);
     set_alignment_floor(0);
   }
-  else if ( token_code == TOKEN_NUMBER_TEXT && !CCM1Q_BYTE_1(token[4]) && (CCM1Q_LOW_CHAR(token[4]) == 49 || CCM1Q_LOW_CHAR(token[4]) == 50 || CCM1Q_LOW_CHAR(token[4]) == 52) )
+  else if ( token_code == TOKEN_NUMBER_TEXT && !text[1] && (text[0] == '1' || text[0] == '2' || text[0] == '4') )
   {
-    set_alignment_floor(CCM1Q_LOW_CHAR(token[4]) - 48);
+    set_alignment_floor(text[0] - '0');
   }
   else
   {

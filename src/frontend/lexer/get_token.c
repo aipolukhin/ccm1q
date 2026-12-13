@@ -18,7 +18,7 @@ short ccm_scan_token(unsigned int *, int);
 int ccm_process_pragma(void);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char line_directive_keyword[];
-char *line_directive(void);
+void line_directive(void);
 extern char str_pragma[];
 unsigned int token_message_text(int);
 int report_error_with_text(char *Format, int);

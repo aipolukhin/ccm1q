@@ -1,15 +1,10 @@
 #include "compiler_abi.h"
+#include "tail_merging.h"
 
-unsigned int tail_match_group(unsigned int);
-unsigned int *allocate_tail_match(unsigned int *);
-unsigned int insert_tail_match(int, void *);
-int record_tail_match(unsigned int *extent)
+void record_tail_match(const SdsTailMatch *extent)
 {
-  int group;
-  void *match;
-
-  group = tail_match_group(extent[5]);
-  allocate_tail_match(&match);
-  ccm_copy_bytes_forward(match, extent, 0x20u);
-  return insert_tail_match(group, match);
+  SdsTailMergeGroup *group = tail_match_group(extent->second.block);
+  SdsTailMatch *match = allocate_tail_match();
+  *match = *extent;
+  insert_tail_match(group, match);
 }
