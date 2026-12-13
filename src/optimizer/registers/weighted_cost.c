@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-int __cdecl weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
-
-int __cdecl weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients)
+int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients)
 {
   int second;
   int first;

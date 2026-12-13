@@ -1,14 +1,12 @@
 /* Compares formal parameter lists and optionally return types. Yields -1 for a parameter mismatch and 1 for a return-type mismatch. */
 #include "compiler_abi.h"
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl types_assignable(unsigned int *, unsigned int *, int);
-int __cdecl cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
-
-int __cdecl cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved)
+extern int header_is_function(SdsTypeHeader *type_header);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int types_assignable(unsigned int *, unsigned int *, int);
+int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved)
 {
   SdsSymbol *first_formals;
   SdsSymbol *second_formals;

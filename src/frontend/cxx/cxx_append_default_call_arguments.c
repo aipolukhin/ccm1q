@@ -2,18 +2,18 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
-extern SdsSymbol *__cdecl cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-extern int __cdecl get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
+extern SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
+extern int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 extern SdsNameListBlock *cxx_default_argument_fragments;
 extern int default_argument_count;
 extern SdsNameListBlock *cxx_default_argument_scope_markers;
-extern int __cdecl cxx_copy_saved_argument_parameters(SdsSymbol *);
-extern SdsExpression *__cdecl cxx_copy_saved_argument_tree(unsigned int *, SdsSymbol *, SdsSymbol **);
-extern SdsExpression *__cdecl make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-SdsExpression *__cdecl cxx_append_default_call_arguments(SdsExpression *argument_tree, int formal_index, int formal_count, SdsTypeHeader *function_type);
+extern int cxx_copy_saved_argument_parameters(SdsSymbol *);
+extern SdsExpression *cxx_copy_saved_argument_tree(unsigned int *, SdsSymbol *, SdsSymbol **);
+extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+SdsExpression *cxx_append_default_call_arguments(SdsExpression *argument_tree, int formal_index, int formal_count, SdsTypeHeader *function_type);
 
-SdsExpression *__cdecl cxx_append_default_call_arguments(
+SdsExpression *cxx_append_default_call_arguments(
         SdsExpression *argument_tree,
         int formal_index,
         int formal_count,

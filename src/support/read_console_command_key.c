@@ -9,8 +9,6 @@ extern int poll_break(void);
 extern int read_console_input_byte(void);
 extern void push_console_input_state(char, int);
 extern void rt_raise_console_interrupt(void);
-int read_console_command_key(void);
-
 int read_console_command_key(void)
 {
     console_interrupted = 0;

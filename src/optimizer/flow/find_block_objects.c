@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern int __cdecl find_obj_an(int, int);
-int __cdecl find_block_objects(int objects_block);
-
-int __cdecl find_block_objects(int objects_block)
+extern int find_obj_an(int, int);
+int find_block_objects(int objects_block)
 {
   int result;
   int block_action;

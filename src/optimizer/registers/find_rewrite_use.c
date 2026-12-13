@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern SdsSourceRewriteUse *__cdecl new_rewrite_use();
-SdsSourceRewriteUse *__cdecl find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-
-SdsSourceRewriteUse *__cdecl find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing)
+extern SdsSourceRewriteUse *new_rewrite_use();
+SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing)
 {
   SdsSourceRewriteUse *rewrite_use;
 

@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
-extern int __cdecl derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern unsigned int __cdecl copy_type_derivations(SdsTypeHeader *type_header, SdsTypeHeader *, unsigned int);
-extern int __cdecl set_derivation(int, int, int, int);
-extern unsigned int __cdecl derivation_payload_at(SdsTypeHeader *type_header, int index);
-extern unsigned int __cdecl set_derivation_at(SdsTypeHeader *, int, unsigned int, int);
-SdsTypeHeader *__cdecl clear_qualifiers(SdsTypeHeader *type_header, char base_qualifier_mask, int derived_qualifier_mask);
-
-SdsTypeHeader *__cdecl clear_qualifiers(SdsTypeHeader *type_header, char base_qualifier_mask, int derived_qualifier_mask)
+extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern unsigned int copy_type_derivations(SdsTypeHeader *type_header, SdsTypeHeader *, unsigned int);
+extern int set_derivation(int, int, int, int);
+extern unsigned int derivation_payload_at(SdsTypeHeader *type_header, int index);
+extern unsigned int set_derivation_at(SdsTypeHeader *, int, unsigned int, int);
+SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char base_qualifier_mask, int derived_qualifier_mask)
 {
   SdsTypeHeader *result;
   int derivation_payload;

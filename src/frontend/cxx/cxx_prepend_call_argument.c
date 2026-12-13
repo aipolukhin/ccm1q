@@ -1,12 +1,10 @@
 /* Inserts an argument at the leading end of an opcode-50 argument chain. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern char __cdecl ccm_template_error(char *message) __attribute__((noreturn));
+extern char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_insea[];
-extern SdsExpression *__cdecl make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-SdsExpression *__cdecl cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
-
-SdsExpression *__cdecl cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree)
+extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree)
 {
   unsigned int leading_argument;
   SdsExpression *prepended_pair;

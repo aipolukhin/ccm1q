@@ -2,14 +2,12 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
 #include "compiler_operators.h"
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
+extern SdsExpression *backend_copy_expression_node(const void *);
 extern int current_block_scope;
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl ccm_template_error(char *Source);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int ccm_template_error(char *Source);
 extern char str_cpysnen[];
-SdsExpression *__cdecl cxx_copy_saved_argument_tree(unsigned int *saved_expression, SdsSymbol *previous_formals, SdsSymbol **active_formals);
-
-SdsExpression *__cdecl cxx_copy_saved_argument_tree(unsigned int *saved_expression, SdsSymbol *previous_formals, SdsSymbol **active_formals)
+SdsExpression *cxx_copy_saved_argument_tree(unsigned int *saved_expression, SdsSymbol *previous_formals, SdsSymbol **active_formals)
 {
   int steps_before_decrement;
   int formal_ordinal;

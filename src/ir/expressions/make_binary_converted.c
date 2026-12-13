@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern unsigned char *__cdecl decay_operand(unsigned char *);
-extern int __cdecl arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *__cdecl make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second);
-SdsExpression *__cdecl make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
-
-SdsExpression *__cdecl make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second)
+extern unsigned char *decay_operand(unsigned char *);
+extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second);
+SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second)
 {
   SdsExpression *converted_first;
   SdsExpression *converted_second;

@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl plain_tagged_type(unsigned char *type_bytes);
-
-int __cdecl plain_tagged_type(unsigned char *type_bytes)
+int plain_tagged_type(unsigned char *type_bytes)
 {
   int result;
   int base_kind;

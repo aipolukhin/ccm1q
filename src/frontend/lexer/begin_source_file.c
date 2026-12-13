@@ -11,17 +11,17 @@ extern char first_token_buffer;
 extern int spare_token;
 extern char second_token_buffer;
 extern char srcpath_directory;
-extern int __cdecl set_source_stream(FILE *stream, int first_line);
+extern int set_source_stream(FILE *stream, int first_line);
 extern short get_token();
 extern int unget_token_words(void);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char saved_presumed_name[1026];
 extern char saved_source_file_name[1040];
 extern char saved_name_known;
 extern int diagnostic_position_alternate;
-extern char *__cdecl read_working_directory(char *output, int capacity);
+extern char *read_working_directory(char *output, int capacity);
 
-char *__cdecl begin_source_file(CompilerStream *source_stream, char *presumed_source, int keyword_mode)
+char *begin_source_file(CompilerStream *source_stream, char *presumed_source, int keyword_mode)
 {
   char *result;
 

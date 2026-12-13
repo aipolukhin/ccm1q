@@ -2,15 +2,15 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
 
-extern void *__cdecl allocate_counted_new(const char *pool_tag, const char *allocation_tag, size_t byte_count);
+extern void *allocate_counted_new(const char *pool_tag, const char *allocation_tag, size_t byte_count);
 extern char str_n_sets_buf_descrs[];
 extern char str_n_sets_bufs[];
-extern void __cdecl release_counted_block(int unused, void *block, int block_size);
+extern void release_counted_block(int unused, void *block, int block_size);
 extern char str_n_sets_buf_descrs_3[];
-char **__cdecl allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index);
+char **allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index);
 
 /* O(n) time for n buffers and O(1) temporary space besides the new group. */
-char **__cdecl allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index)
+char **allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index)
 {
     unsigned int buffer_count = pool->buffers_per_group;
     unsigned int buffer_bytes = pool->buffer_bytes;

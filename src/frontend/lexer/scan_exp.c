@@ -3,17 +3,17 @@
 #include "subexpression_analysis.h"
 #include "compiler_operators.h"
 
-extern SdsSubexpressionOccurrence *__cdecl note_subexpression(SdsExpression *expression, int weight);
-extern int __cdecl scan_exp(SdsExpression *expression);
+extern SdsSubexpressionOccurrence *note_subexpression(SdsExpression *expression, int weight);
+extern int scan_exp(SdsExpression *expression);
 
-extern int __cdecl ispvol(int type_header_address);
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern char __cdecl ccm_template_error(char *message);
+extern int ispvol(int type_header_address);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern char ccm_template_error(char *message);
 extern char str_scan_exp[];
-extern int __cdecl ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
+extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+extern int header_is_function(SdsTypeHeader *type_header);
 
-int __cdecl scan_exp(SdsExpression *expression)
+int scan_exp(SdsExpression *expression)
 {
   if (!expression)
     return 0;

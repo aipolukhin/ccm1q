@@ -2,17 +2,15 @@
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
-extern void *__cdecl cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
+extern void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
 extern unsigned short *scope_stack_top;
-extern int __cdecl ccm_find_internal_symbol(char);
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *, char *, char, int);
+extern int ccm_find_internal_symbol(char);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char identifier_text;
 extern int ccm_new_internal_name_id();
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
-extern int __cdecl ccm_install_internal_symbol(int, int);
-SdsSymbol *__cdecl cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up_in_class_scope, const SdsTypeHeader *table_type);
-
-SdsSymbol *__cdecl cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up_in_class_scope, const SdsTypeHeader *table_type)
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+extern int ccm_install_internal_symbol(int, int);
+SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up_in_class_scope, const SdsTypeHeader *table_type)
 {
   SdsClassLookupState lookup_state;
   lookup_state.depth = 0;

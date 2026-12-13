@@ -3,17 +3,15 @@
 #include "scanner_tokens.h"
 extern int next_token();
 extern int unget_token();
-extern int __cdecl parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
-extern char __cdecl ccm_raw_template_message(char *Source);
+extern int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
+extern char ccm_raw_template_message(char *Source);
 extern char str_storage_class_invalid_in_type_na[];
-extern int __cdecl parse_declared_type(unsigned int *, int, int);
+extern int parse_declared_type(unsigned int *, int, int);
 extern char str_conversion_operator_cannot_retur[];
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern void __cdecl cxx_spell_operator_name(int, const SdsTypeHeader *);
+extern int header_is_function(SdsTypeHeader *type_header);
+extern void cxx_spell_operator_name(int, const SdsTypeHeader *);
 extern char str_invalid_operator_function_type[];
-void __cdecl cxx_parse_operator_name(int *operator_token_out, SdsTypeHeader *type_header);
-
-void __cdecl cxx_parse_operator_name(int *operator_token_out, SdsTypeHeader *type_header)
+void cxx_parse_operator_name(int *operator_token_out, SdsTypeHeader *type_header)
 {
   unsigned char secondary_specifier[4];
   int operator_token;

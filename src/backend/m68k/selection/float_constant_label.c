@@ -12,18 +12,18 @@ _Static_assert(sizeof(SdsFloatConstantEntry) == 16 &&
     __builtin_offsetof(SdsFloatConstantEntry, label) == 12,
     "floating literal pool entry layout");
 
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern SdsFloatConstantEntry *float_constants_4;
 extern SdsFloatConstantEntry *float_constants_8;
-extern int __cdecl ccm_compare_fp(const unsigned int *left, const unsigned int *right);
-extern unsigned int *__cdecl allocate_block16(unsigned int *slot);
-extern int __cdecl type_alignment(SdsTypeHeader *type_header);
-extern int __cdecl emit_aligned_label(int section, int alignment);
-extern void __cdecl emit_float_constant(int section, unsigned int *words, int width);
-int __cdecl float_constant_label(SdsTypeHeader *constant_type, unsigned int *words);
+extern int ccm_compare_fp(const unsigned int *left, const unsigned int *right);
+extern unsigned int *allocate_block16(unsigned int *slot);
+extern int type_alignment(SdsTypeHeader *type_header);
+extern int emit_aligned_label(int section, int alignment);
+extern void emit_float_constant(int section, unsigned int *words, int width);
+int float_constant_label(SdsTypeHeader *constant_type, unsigned int *words);
 
 /* O(n) time for a pool of n entries and O(1) additional space. */
-int __cdecl float_constant_label(SdsTypeHeader *constant_type, unsigned int *words)
+int float_constant_label(SdsTypeHeader *constant_type, unsigned int *words)
 {
     enum { CONSTANT_SECTION = 4 };
     int constant_size = backend_type_size_bytes(constant_type);

@@ -2,27 +2,25 @@
 #include "compiler_operators.h"
 extern int poll_break();
 extern int poll_break_counter;
-extern int __cdecl sizeof_units(SdsTypeHeader *type_header);
-extern unsigned int __cdecl object_owner(SdsExpression *node);
-extern int __cdecl type_base_code_scalar(SdsTypeHeader *);
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern int __cdecl note_alias_definition(unsigned int alias_class, SdsExpression *expression_or_null);
-extern SdsExpression *__cdecl count_type_class_use(SdsExpression *type_header);
-extern void __cdecl note_use_multiplicity(SdsExpression *expression_or_null, void *owner_identity, int);
-extern void __cdecl note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode);
-extern void __cdecl note_use_routing_both(SdsExpression *expression_or_null, void *owner_identity, int);
-extern void __cdecl note_use_routing(SdsExpression *expression_or_null, void *owner_identity, int);
-extern int __cdecl note_alias_read(unsigned int alias_class, SdsExpression *expression);
+extern int sizeof_units(SdsTypeHeader *type_header);
+extern unsigned int object_owner(SdsExpression *node);
+extern int type_base_code_scalar(SdsTypeHeader *);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern int note_alias_definition(unsigned int alias_class, SdsExpression *expression_or_null);
+extern SdsExpression *count_type_class_use(SdsExpression *type_header);
+extern void note_use_multiplicity(SdsExpression *expression_or_null, void *owner_identity, int);
+extern void note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode);
+extern void note_use_routing_both(SdsExpression *expression_or_null, void *owner_identity, int);
+extern void note_use_routing(SdsExpression *expression_or_null, void *owner_identity, int);
+extern int note_alias_read(unsigned int alias_class, SdsExpression *expression);
 extern unsigned int char_type_class;
-extern int __cdecl note_alias_implicit_definition(unsigned int alias_class, SdsExpression *expression);
-extern int __cdecl ccm_template_error(char *Source);
+extern int note_alias_implicit_definition(unsigned int alias_class, SdsExpression *expression);
+extern int ccm_template_error(char *Source);
 extern char str_rfind_objects_bad_post_pre[];
-extern void __cdecl note_use_related_both(SdsExpression *expression_or_null, SdsSourceScopeOwner *owner_identity, int);
+extern void note_use_related_both(SdsExpression *expression_or_null, SdsSourceScopeOwner *owner_identity, int);
 extern void *current_use_context;
-extern int __cdecl chkalias(int, int);
-int __cdecl rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode, SdsExpression *indirection, int access_opcode, int access_kind);
-
-int __cdecl rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode, SdsExpression *indirection, int access_opcode, int access_kind)
+extern int chkalias(int, int);
+int rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode, SdsExpression *indirection, int access_opcode, int access_kind)
 {
   unsigned int indirection_class;
   unsigned int register_class;

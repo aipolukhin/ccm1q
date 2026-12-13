@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern int __cdecl lib_access(const char *FileName, int AccessMode);
-extern int __cdecl lib_stat(const char *const FileName, struct _stat32 *const Stat);
-int __cdecl file_accessible(char *FileName, int AccessMode);
-
-int __cdecl file_accessible(char *FileName, int AccessMode)
+extern int lib_access(const char *FileName, int AccessMode);
+extern int lib_stat(const char *const FileName, struct _stat32 *const Stat);
+int file_accessible(char *FileName, int AccessMode)
 {
   struct _stat32 Stat;
 

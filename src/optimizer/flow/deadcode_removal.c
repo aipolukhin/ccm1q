@@ -1,27 +1,25 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern int __cdecl item_tree(int);
-extern int __cdecl push_diagnostic_position(int);
-extern int __cdecl report_warning_with_text(char *Format, int);
+extern int item_tree(int);
+extern int push_diagnostic_position(int);
+extern int report_warning_with_text(char *Format, int);
 extern char unused_value_warning;
 extern int pop_diagnostic_position();
 extern int warning_enabled(int, const char *, ...);
-extern int __cdecl effects_of(int);
-extern int __cdecl refind_item_objects(void *, SdsExpression *);
+extern int effects_of(int);
+extern int refind_item_objects(void *, SdsExpression *);
 extern int lib_printf(const char *const Format, ...);
 extern char str_deadcode_removal[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char newline_text[];
-extern int __cdecl bbc_hascode(int);
-extern void __cdecl lv_repair_action(int);
-extern int __cdecl bv_test(unsigned int *, unsigned int);
-extern int __cdecl assigns_memory_result(int);
-extern int __cdecl lv_repair_block(int);
-int __cdecl deadcode_removal(unsigned int *block, unsigned int *block_emptied);
-
-int __cdecl deadcode_removal(unsigned int *block, unsigned int *block_emptied)
+extern int bbc_hascode(int);
+extern void lv_repair_action(int);
+extern int bv_test(unsigned int *, unsigned int);
+extern int assigns_memory_result(int);
+extern int lv_repair_block(int);
+int deadcode_removal(unsigned int *block, unsigned int *block_emptied)
 {
   int item_action;
   int action_tree;

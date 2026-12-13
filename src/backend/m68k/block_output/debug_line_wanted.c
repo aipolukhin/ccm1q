@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-int __cdecl debug_line_wanted(int line_symbol);
-
-int __cdecl debug_line_wanted(int line_symbol)
+int debug_line_wanted(int line_symbol)
 {
   int symbol_class;
 

@@ -20,16 +20,16 @@ extern char *region_directive;
 extern char str_section[];
 extern char *assembler_options_text;
 extern char assembler_options_buffer[52];
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char str_noaligndc[];
-extern char *__cdecl lib_strcat(char *Destination, const char *Source);
+extern char *lib_strcat(char *Destination, const char *Source);
 extern char str_small[];
 extern short data_pointer_width;
 extern short function_pointer_width;
 extern char str_optbrl[];
-extern char *__cdecl target_name_text(unsigned short);
+extern char *target_name_text(unsigned short);
 extern short target_magic;
-extern int __cdecl report_format_0x12(char *Format, int);
+extern int report_format_0x12(char *Format, int);
 extern char str_code_for_a_function_must_fit_i[];
 extern char *a6_offset_forms;
 extern char a6_form_text_0;
@@ -125,8 +125,6 @@ extern char register_rule_d0_override;
 extern int multiply_method_a;
 extern int multiply_method_b;
 extern int init_register_class_masks();
-int init_target_description();
-
 int init_target_description()
 {
   char *target_name;

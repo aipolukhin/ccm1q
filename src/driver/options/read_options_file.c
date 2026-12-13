@@ -7,12 +7,12 @@
 #include "driver_streams.h"
 #include "options_file.h"
 
-extern int __cdecl read_fully(char *buffer, size_t size, size_t count, CompilerStream *stream);
-extern void *__cdecl malloc_or_fatal(size_t size);
-extern int __cdecl parse_target_spec(int option, char *text);
-extern int __cdecl trgt_init(unsigned short magic, int target_index);
+extern int read_fully(char *buffer, size_t size, size_t count, CompilerStream *stream);
+extern void *malloc_or_fatal(size_t size);
+extern int parse_target_spec(int option, char *text);
+extern int trgt_init(unsigned short magic, int target_index);
 extern void disable_pool_disk(void);
-_Noreturn void __cdecl rt_quick_exit(int status);
+_Noreturn void rt_quick_exit(int status);
 
 extern CompilerStream *options_stream;
 extern char options_read_mode[];
@@ -28,7 +28,7 @@ extern uint32_t info_as_error_classes;
 extern uint16_t symbol_length_limit;
 extern char symbol_length_set;
 
-short __cdecl read_options_file(char *path)
+short read_options_file(char *path)
 {
     const uint32_t signature = 0x13371512;
     options_stream = ccm1q_open_output(path, options_read_mode);

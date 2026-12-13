@@ -2,9 +2,7 @@
 #include "compiler_operators.h"
 extern unsigned int register_masks[24];
 extern int registers_taken;
-void __cdecl ccm_walk_temporary_register_nodes(int expression, void (__cdecl *visit_register)(int, int), int assignment_destination);
-
-void __cdecl ccm_walk_temporary_register_nodes(int expression, void (__cdecl *visit_register)(int, int), int assignment_destination)
+void ccm_walk_temporary_register_nodes(int expression, void (*visit_register)(int, int), int assignment_destination)
 {
   const SdsExpression *node = (const SdsExpression *)expression;
   int opcode;

@@ -1,19 +1,17 @@
 /* Builds and checks a constructor call, adding the virtual base argument for classes that require it. */
 #include "compiler_abi.h"
-extern SdsSymbol *__cdecl first_constructor_record(SdsSymbol *);
-extern char __cdecl cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern SdsExpression *__cdecl cxx_prepend_call_argument(unsigned int, unsigned int);
-extern int __cdecl cxx_has_virtual_base(SdsSymbol *);
-extern SdsExpression *__cdecl cxx_call_with_implicit_object(SdsSymbol *, SdsExpression *, SdsExpression *);
-extern int __cdecl check_const_assignments(int);
-extern int __cdecl effects_of(int);
-extern char *__cdecl cxx_class_name_text(SdsSymbol *);
-extern char __cdecl report_error_with_text(char *, int);
+extern SdsSymbol *first_constructor_record(SdsSymbol *);
+extern char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
+extern SdsExpression *make_int_constant(unsigned int);
+extern SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
+extern int cxx_has_virtual_base(SdsSymbol *);
+extern SdsExpression *cxx_call_with_implicit_object(SdsSymbol *, SdsExpression *, SdsExpression *);
+extern int check_const_assignments(int);
+extern int effects_of(int);
+extern char *cxx_class_name_text(SdsSymbol *);
+extern char report_error_with_text(char *, int);
 extern char str_no_constructor_defined_for_class[];
-SdsExpression *__cdecl cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
-
-SdsExpression *__cdecl cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access)
+SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access)
 {
   SdsSymbol *constructor = first_constructor_record(class_record);
   if ( !constructor )

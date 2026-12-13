@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 extern int rule_mode;
-extern unsigned int __cdecl select_rule_mode_tables(int);
-int __cdecl set_rule_mode(int mode);
-
-int __cdecl set_rule_mode(int mode)
+extern unsigned int select_rule_mode_tables(int);
+int set_rule_mode(int mode)
 {
   int previous_mode;
 

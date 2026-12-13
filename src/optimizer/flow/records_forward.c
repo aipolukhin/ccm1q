@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
-extern SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
+extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
-extern void __cdecl bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void __cdecl bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void __cdecl bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-unsigned int __cdecl records_forward(SdsSourceFlowBlock *block);
-
-unsigned int __cdecl records_forward(SdsSourceFlowBlock *block)
+extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+unsigned int records_forward(SdsSourceFlowBlock *block)
 {
   unsigned int result;
   SdsSourceStatement *statement;

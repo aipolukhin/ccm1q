@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
 extern void *current_use_context;
-extern SdsExpression *__cdecl make_variable_node(int);
-extern SdsSourceScopeOwner *__cdecl ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
-extern char __cdecl alias_access_kind(int, SdsTypeHeader *type_header);
-extern void __cdecl set_owner_access(int, char, unsigned int *, SdsExpression *expression, unsigned int *);
+extern SdsExpression *make_variable_node(int);
+extern SdsSourceScopeOwner *ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
+extern char alias_access_kind(int, SdsTypeHeader *type_header);
+extern void set_owner_access(int, char, unsigned int *, SdsExpression *expression, unsigned int *);
 extern unsigned int operand_cost_by_class[42];
-extern void __cdecl note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode);
-void __cdecl note_variable_use(void *current_context, void *source_record);
-
-void __cdecl note_variable_use(void *current_context, void *source_record)
+extern void note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode);
+void note_variable_use(void *current_context, void *source_record)
 {
   SdsSourceScopeOwner *owner_or_null;
   SdsExpression *expression;

@@ -2,21 +2,19 @@
 #include "options_file.h"
 #include "address_increments.h"
 #include "compiler_operators.h"
-extern SdsPendingAddressIncrement *__cdecl reset_counter_once(int reset);
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern void __cdecl copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
-extern int __cdecl copy_ian_asn(int, void *source_context);
+extern SdsPendingAddressIncrement *reset_counter_once(int reset);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+extern int copy_ian_asn(int, void *source_context);
 extern int lib_printf(const char *const Format, ...);
 extern char str_postflag_collapse_action_index[];
-extern int __cdecl ccm_same_expression(int, int);
+extern int ccm_same_expression(int, int);
 extern char str_preflag_ba_last_action_index[];
-extern int __cdecl same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
-extern int __cdecl find_single_occurrence(SdsExpression *node, int);
+extern int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
+extern int find_single_occurrence(SdsExpression *node, int);
 extern char str_preflag_not_last_action_index[];
-extern int __cdecl fold_expressions_all(int *, int, unsigned int *);
-int __cdecl postflag_collapse(int *block_list);
-
-int __cdecl postflag_collapse(int *block_list)
+extern int fold_expressions_all(int *, int, unsigned int *);
+int postflag_collapse(int *block_list)
 {
   int result;
   const ccm1q_expression_view *assignment_tree;

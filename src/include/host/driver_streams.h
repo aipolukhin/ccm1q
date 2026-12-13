@@ -3,8 +3,8 @@
 
 typedef struct _iobuf CompilerStream;
 
-CompilerStream *__cdecl ccm1q_open_output(char *path, char *mode);
-int __cdecl stream_size(CompilerStream *stream);
-int __cdecl close_stream_slot(CompilerStream **slot);
+CompilerStream *ccm1q_open_output(char *path, char *mode);
+int stream_size(CompilerStream *stream);
+int close_stream_slot(CompilerStream **slot);
 
 #endif

@@ -1,11 +1,9 @@
 /* List lifetime bindings awaiting allocation and already allocated. */
 #include "compiler_abi.h"
 extern int lib_printf(const char *, ...);
-extern int __cdecl dump_lifetime_binding(const SdsSourceBinding *);
+extern int dump_lifetime_binding(const SdsSourceBinding *);
 extern SdsSourceBinding *ccm1q_cost_head;
 extern SdsSourceBinding *allocation_list_head;
-int dump_binding_allocations(void);
-
 int dump_binding_allocations(void)
 {
     lib_printf("\n\n============   Lifetime list - consider ===============\n");

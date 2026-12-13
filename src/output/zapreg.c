@@ -1,19 +1,17 @@
 #include "compiler_abi.h"
-extern char *__cdecl lib_strchr(const char *Str, int Val);
-extern char __cdecl ccm_template_error(char *Source);
+extern char *lib_strchr(const char *Str, int Val);
+extern char ccm_template_error(char *Source);
 extern char str_zapreg_zap_bad_partition[];
-extern char *__cdecl copy_register_name(const char *source, size_t count, char *destination, int buffer_size);
-extern size_t __cdecl lib_strlen(const char *Str);
+extern char *copy_register_name(const char *source, size_t count, char *destination, int buffer_size);
+extern size_t lib_strlen(const char *Str);
 extern const char *register_names[];
-extern int __cdecl lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
+extern int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char register_count;
-extern void __cdecl backend_invalidate_register_mask(unsigned int mask);
+extern void backend_invalidate_register_mask(unsigned int mask);
 extern unsigned int register_masks[24];
-extern char __cdecl ccm_template_diagnostic(char *Format, int);
+extern char ccm_template_diagnostic(char *Format, int);
 extern char str_zapreg_bad_zap[];
-int __cdecl zapreg(char *text);
-
-int __cdecl zapreg(char *text)
+int zapreg(char *text)
 {
   int letter;
   size_t name_length;

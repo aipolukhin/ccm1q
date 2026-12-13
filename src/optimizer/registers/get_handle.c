@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_get_handle[];
-SdsEventHandleRecord *__cdecl get_handle(SdsEventHandleChunk **table, unsigned int event_index);
-
-SdsEventHandleRecord *__cdecl get_handle(SdsEventHandleChunk **table, unsigned int event_index)
+SdsEventHandleRecord *get_handle(SdsEventHandleChunk **table, unsigned int event_index)
 {
   SdsEventHandleChunk *chunk;
 

@@ -4,10 +4,10 @@
 #include "driver_source.h"
 
 extern char source_name_too_long[];
-extern size_t __cdecl lib_strlen(const char *text);
-extern char *__cdecl lib_strcpy(char *destination, const char *source);
+extern size_t lib_strlen(const char *text);
+extern char *lib_strcpy(char *destination, const char *source);
 
-char *__cdecl set_presumed_source(char *name)
+char *set_presumed_source(char *name)
 {
     if (lib_strlen(name) >= PRESUMED_SOURCE_LIMIT) {
         report_fatal_error(source_name_too_long);

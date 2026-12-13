@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-void __cdecl bv_clear(SdsBitmapChunk *destination);
-
-void __cdecl bv_clear(SdsBitmapChunk *destination)
+void bv_clear(SdsBitmapChunk *destination)
 {
   unsigned int i;
 

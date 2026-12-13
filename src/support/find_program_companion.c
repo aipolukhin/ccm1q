@@ -11,8 +11,6 @@ extern char *lib_strcat(char *, const char *);
 extern const char executable_suffix[];
 extern char *join_drive_path(char *, size_t, char *);
 extern int lib_access(const char *, int);
-char *find_program_companion(char *name);
-
 char *find_program_companion(char *name)
 {
     if (!program_path || basename_offset(name))

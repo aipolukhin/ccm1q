@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-char __cdecl alias_access_kind(int object_address, SdsTypeHeader *type_header);
-
-char __cdecl alias_access_kind(int object_address, SdsTypeHeader *type_header)
+extern int backend_type_class(SdsTypeHeader *type_header);
+char alias_access_kind(int object_address, SdsTypeHeader *type_header)
 {
   int type_class;
   bool has_first_access_flag;

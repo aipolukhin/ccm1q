@@ -3,18 +3,18 @@
 #include "memory_options.h"
 extern int next_pool_tag;
 extern size_t allocation_reserve_size;
-extern void *__cdecl allocate_counted_new(const char *pool_tag, const char *allocation_tag, size_t byte_count);
+extern void *allocate_counted_new(const char *pool_tag, const char *allocation_tag, size_t byte_count);
 extern char str_virtual_space[];
-extern char __cdecl report_virtual_pool_memory_failure(const char *pool_tag);
-extern int *__cdecl power_of_two(int);
+extern char report_virtual_pool_memory_failure(const char *pool_tag);
+extern int *power_of_two(int);
 extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char diagnostic_message;
 extern char str_empty_26[];
-extern char *__cdecl lib_strchr(const char *Str, int Val);
+extern char *lib_strchr(const char *Str, int Val);
 extern char str_vopen_blksz[];
 extern char bad_pool_buffer_size_context;
 extern char bad_pool_buffer_size_line_end[];
-extern char __cdecl report_virtual_memory_failure(void);
+extern char report_virtual_memory_failure(void);
 extern char str_empty_28[];
 extern char str_vopen_bufs_per_set[];
 extern char bad_pool_buffers_per_set_context;
@@ -24,11 +24,11 @@ extern char str_vopen_n_sets[];
 extern char bad_pool_set_count_context;
 extern char bad_pool_group_power_line_end[];
 extern char str_bufd_ptrs[];
-extern char **__cdecl allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index);
-char *__cdecl vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitHandler on_limit);
+extern char **allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index);
+char *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitHandler on_limit);
 
 /* Time and new storage are proportional to the initial number of buffers and groups. */
-char *__cdecl vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitHandler on_limit)
+char *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitHandler on_limit)
 {
     unsigned char buffers_per_group = options->set_count;
     if (!next_pool_tag)

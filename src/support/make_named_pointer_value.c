@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
 
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *symbol_out, char *name, char symbol_class, int hash_it);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *name, char symbol_class, int hash_it);
 extern char listing_open;
-extern int __cdecl listing_note_label(char *label, int is_definition);
-extern int __cdecl make_symbol_value(int symbol, int reference_type, int reference_offset);
-extern void __cdecl copy_words48(unsigned int *destination, const unsigned int *source);
-extern unsigned int __cdecl copy_words8(unsigned int *destination, const unsigned int *source);
-void __cdecl make_named_pointer_value(SdsExpression *destination, char *name);
-
-void __cdecl make_named_pointer_value(SdsExpression *destination, char *name)
+extern int listing_note_label(char *label, int is_definition);
+extern int make_symbol_value(int symbol, int reference_type, int reference_offset);
+extern void copy_words48(unsigned int *destination, const unsigned int *source);
+extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+void make_named_pointer_value(SdsExpression *destination, char *name)
 {
     unsigned int symbol_address;
     ccm_create_internal_symbol(&symbol_address, name, 1, 1);

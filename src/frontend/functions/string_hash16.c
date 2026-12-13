@@ -1,6 +1,6 @@
 #include "scanner_keywords.h"
 
-int __cdecl string_hash16(const char *text)
+int string_hash16(const char *text)
 {
     unsigned int byte_sum = 0;
 

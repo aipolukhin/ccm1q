@@ -4,20 +4,18 @@ extern SdsSymbol *cxx_current_class;
 extern int current_block;
 extern int home_frames_off;
 extern SdsExpression *single_expression_record;
-extern SdsSymbol *__cdecl cxx_this_symbol(void);
-extern unsigned int __cdecl copy_words8(unsigned int *destination, const unsigned int *source);
-extern SdsExpression *__cdecl make_variable_node(int symbol_entry);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *expression);
-extern int __cdecl make_logical_not(unsigned char *expression);
-extern SdsExpression *__cdecl cxx_build_vtable_initializers(SdsSymbol *class_record, SdsExpression *object);
-extern void __cdecl append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
-extern int __cdecl bb_ebcc(ccm1q_expression_view *condition);
+extern SdsSymbol *cxx_this_symbol(void);
+extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+extern SdsExpression *make_variable_node(int symbol_entry);
+extern SdsExpression *make_indirection(SdsExpression *expression);
+extern int make_logical_not(unsigned char *expression);
+extern SdsExpression *cxx_build_vtable_initializers(SdsSymbol *class_record, SdsExpression *object);
+extern void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
+extern int bb_ebcc(ccm1q_expression_view *condition);
 extern int bb_beg(void);
-extern int __cdecl bb_eret(SdsExpression *return_value);
-extern void __cdecl set_jump_target(int branch, int target);
-extern SdsAction *__cdecl add_statement_expression(int statement_tree);
-void cxx_begin_destructor_body(void);
-
+extern int bb_eret(SdsExpression *return_value);
+extern void set_jump_target(int branch, int target);
+extern SdsAction *add_statement_expression(int statement_tree);
 void cxx_begin_destructor_body(void)
 {
     SdsSymbol *this_symbol = cxx_this_symbol();

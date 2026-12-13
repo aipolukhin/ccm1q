@@ -5,20 +5,18 @@ extern DWORD __stdcall lib_GetCurrentProcessId(void);
 extern int lib_sprintf(char *destination, const char *format, ...);
 extern char temporary_process_digits[8];
 extern char temporary_process_format[];
-extern char *__cdecl environment_value(char *name);
+extern char *environment_value(char *name);
 extern char tmp_environment_name[];
 extern char *temporary_directory;
-extern size_t __cdecl lib_strlen(const char *text);
-extern void *__cdecl checked_malloc(size_t size);
+extern size_t lib_strlen(const char *text);
+extern void *checked_malloc(size_t size);
 extern int lib_fprintf(FILE *stream, const char *format, ...);
 extern FILE error_output_file;
 extern char str_no_malloc_space_tmpset[];
-extern void __cdecl __noreturn lib_exit(int status);
-extern char *__cdecl lib_strcpy(char *destination, const char *source);
+extern void __noreturn lib_exit(int status);
+extern char *lib_strcpy(char *destination, const char *source);
 extern char default_temporary_directory[];
 extern char temporary_prefix_ready;
-char *set_temporary_prefix(void);
-
 char *set_temporary_prefix(void)
 {
     unsigned int process_digits = lib_GetCurrentProcessId() & 0x7fffu;

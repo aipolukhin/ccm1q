@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern SdsSourceBinding *__cdecl find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
-SdsSourceBinding *__cdecl common_binding_of_sources(int statement, int use, SdsSourceScopeOwner *owner);
-
-SdsSourceBinding *__cdecl common_binding_of_sources(int statement, int use, SdsSourceScopeOwner *owner)
+extern SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
+SdsSourceBinding *common_binding_of_sources(int statement, int use, SdsSourceScopeOwner *owner)
 {
   int *source_statement;
   SdsSourceBinding *source_binding;

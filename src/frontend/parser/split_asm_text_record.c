@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl allocate_asm_text_record(int *);
-int __cdecl split_asm_text_record(int text_record, int record_word);
-
-int __cdecl split_asm_text_record(int text_record, int record_word)
+extern unsigned int allocate_asm_text_record(int *);
+int split_asm_text_record(int text_record, int record_word)
 {
   char kind;
   int record;

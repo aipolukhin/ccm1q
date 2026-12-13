@@ -3,8 +3,6 @@
 #include "options_file.h"
 extern int peek_token();
 extern int cxx_constructor_initializer;
-int initializer_follows();
-
 int initializer_follows()
 {
   int following_token;

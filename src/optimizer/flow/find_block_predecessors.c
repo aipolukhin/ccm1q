@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern unsigned int *__cdecl free_pred_chunk(unsigned int *chunk);
-extern void __cdecl add_predecessor(int successor_block, int predecessor_block);
-unsigned int *__cdecl find_block_predecessors(unsigned int *first_block);
-
-unsigned int *__cdecl find_block_predecessors(unsigned int *first_block)
+extern unsigned int *free_pred_chunk(unsigned int *chunk);
+extern void add_predecessor(int successor_block, int predecessor_block);
+unsigned int *find_block_predecessors(unsigned int *first_block)
 {
   int case_count;
   int case_index;

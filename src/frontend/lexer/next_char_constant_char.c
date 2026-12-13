@@ -2,7 +2,7 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 
-extern int __cdecl decode_string_char(char **cursor, char *end_flag);
+extern int decode_string_char(char **cursor, char *end_flag);
 extern char *char_constant_cursor;
 extern char char_constant_quote;
 extern int unget_token(void);
@@ -10,9 +10,7 @@ extern int next_token(void);
 extern SdsTokenReplay *replayed_token_list;
 extern const SdsTokenTextFragment *char_constant_next_cell;
 extern SdsScannedTokenText *scanned_token;
-int __cdecl next_char_constant_char(unsigned char *at_end);
-
-int __cdecl next_char_constant_char(unsigned char *at_end)
+int next_char_constant_char(unsigned char *at_end)
 {
     enum { STRING_TOKEN = 58 };
     for (;;)

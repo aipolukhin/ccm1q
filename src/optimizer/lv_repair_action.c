@@ -2,20 +2,18 @@
 #include "options_file.h"
 extern int lib_printf(const char *const Format, ...);
 extern char str_lv_repair_action_action[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char lv_repair_action_trace_end[];
-extern void __cdecl bv_clear(SdsBitmapChunk *destination);
-extern int __cdecl ccm_template_error(char *Source);
+extern void bv_clear(SdsBitmapChunk *destination);
+extern int ccm_template_error(char *Source);
 extern char str_lv_repair_action[];
-extern SdsBitmapChunk *__cdecl alias_class_owners(unsigned int class_index);
-extern void __cdecl bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern unsigned int __cdecl bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+extern SdsBitmapChunk *alias_class_owners(unsigned int class_index);
+extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 extern unsigned int alias_definition_index_limit;
-extern void __cdecl bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-void __cdecl lv_repair_action(int flow_statement);
-
-void __cdecl lv_repair_action(int flow_statement)
+extern void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+void lv_repair_action(int flow_statement)
 {
   int entry_index;
   int entry_count;

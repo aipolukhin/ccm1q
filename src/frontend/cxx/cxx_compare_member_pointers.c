@@ -4,24 +4,24 @@
 extern SdsTypeHeader void_type_header;
 extern char str_invalid_pointer_comparison[];
 extern char str_invalid_member_pointer_compariso[];
-extern int __cdecl derivation_has_kind16(SdsTypeHeader *type_header);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-extern int __cdecl type_base_code(SdsTypeHeader *type_header);
-extern int __cdecl types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
-extern int __cdecl pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern char __cdecl ccm_raw_template_message(char *message);
-extern SdsExpression *__cdecl make_int_constant(unsigned int value);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern unsigned int __cdecl copy_words8(unsigned int *destination, const unsigned int *source);
-extern SdsExpression *__cdecl cxx_build_member_pointer_comparison(int comparison, SdsExpression *left, SdsExpression *right);
-int __cdecl cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExpression **left, SdsTypeHeader *right_type, SdsExpression **right);
+extern int derivation_has_kind16(SdsTypeHeader *type_header);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern int header_is_pointer(SdsTypeHeader *type_header);
+extern int type_base_code(SdsTypeHeader *type_header);
+extern int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
+extern int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern char ccm_raw_template_message(char *message);
+extern SdsExpression *make_int_constant(unsigned int value);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+extern SdsExpression *cxx_build_member_pointer_comparison(int comparison, SdsExpression *left, SdsExpression *right);
+int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExpression **left, SdsTypeHeader *right_type, SdsExpression **right);
 
 static void convert_comparison_operand(SdsExpression **operand, SdsTypeHeader *type, SdsTypeHeader *target_type);
 
-int __cdecl cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExpression **left, SdsTypeHeader *right_type, SdsExpression **right)
+int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExpression **left, SdsTypeHeader *right_type, SdsExpression **right)
 {
     if (derivation_has_kind16(left_type) || derivation_has_kind16(right_type)) {
         if (!derivation_has_kind16(left_type)) {

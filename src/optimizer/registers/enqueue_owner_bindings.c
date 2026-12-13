@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 extern SdsSourceScopeOwner *scope_owner_list;
-extern unsigned int *__cdecl ccm1q_cost_prepend(unsigned int *, int);
-int enqueue_owner_bindings();
-
+extern unsigned int *ccm1q_cost_prepend(unsigned int *, int);
 int enqueue_owner_bindings()
 {
   int result;

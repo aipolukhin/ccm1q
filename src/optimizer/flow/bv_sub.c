@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_bv_sub_svect[];
 extern char str_bv_sub_count[];
 extern char str_bv_sub_dvect[];
-void __cdecl bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-
-void __cdecl bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source)
+void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source)
 {
   unsigned int i;
 

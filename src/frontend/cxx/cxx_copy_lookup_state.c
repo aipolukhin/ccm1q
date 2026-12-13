@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
-int __cdecl cxx_copy_lookup_state(void *, const void *);
+int cxx_copy_lookup_state(void *, const void *);
 
 /* O(n) time and O(1) space. The two bytes after the count stay untouched. */
-int __cdecl cxx_copy_lookup_state(void *destination, const void *source)
+int cxx_copy_lookup_state(void *destination, const void *source)
 {
   int count = *(const short *)source;
   *(short *)destination = (short)count;

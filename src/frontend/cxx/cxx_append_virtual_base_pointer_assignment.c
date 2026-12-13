@@ -1,20 +1,18 @@
 /* Builds and appends the virtual base pointer assignment at the computed subobject offset. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern unsigned int __cdecl cxx_copy_stable_object_expression(int);
-extern ccm1q_expression_view *__cdecl cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_find_virtual_base_member(SdsSymbol *descriptor, SdsSymbol *base_type);
-extern char __cdecl ccm_template_error(char *message) __attribute__((noreturn));
+extern int copy_words8(unsigned int *, unsigned int *);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern unsigned int cxx_copy_stable_object_expression(int);
+extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+extern SdsExpression *make_indirection(SdsExpression *);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_find_virtual_base_member(SdsSymbol *descriptor, SdsSymbol *base_type);
+extern char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_vbp_set[];
-extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
-extern void __cdecl append_expression_sequence(SdsExpression **, SdsExpression *);
-void __cdecl cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chain, int object_expression, SdsSymbol *descriptor, unsigned int *virtual_base_type_header, unsigned int byte_offset);
-
-void __cdecl cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chain, int object_expression, SdsSymbol *descriptor, unsigned int *virtual_base_type_header, unsigned int byte_offset)
+extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+extern void append_expression_sequence(SdsExpression **, SdsExpression *);
+void cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chain, int object_expression, SdsSymbol *descriptor, unsigned int *virtual_base_type_header, unsigned int byte_offset)
 {
   SdsExpression *base_offset_object;
   SdsExpression *offset_argument_pair;

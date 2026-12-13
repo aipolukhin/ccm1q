@@ -1,27 +1,25 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
-extern int __cdecl parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
+extern int ccm_raw_template_message(char *Source);
 extern char str_type_definition_not_allowed_in_t[];
-extern int __cdecl parse_declared_type(unsigned int *, int, int);
-extern int __cdecl adjust_parameter_type(SdsTypeHeader *type_header);
+extern int parse_declared_type(unsigned int *, int, int);
+extern int adjust_parameter_type(SdsTypeHeader *type_header);
 extern char str_invalid_class_for_parameter[];
-extern int __cdecl class_register_free(unsigned char *);
-extern int __cdecl ccm_find_internal_symbol(char);
-extern int __cdecl listing_note_label(char *Buffer, int);
+extern int class_register_free(unsigned char *);
+extern int ccm_find_internal_symbol(char);
+extern int listing_note_label(char *Buffer, int);
 extern char identifier_text;
 extern char listing_open;
-extern int __cdecl report_error_with_text(char *Format, int);
+extern int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern char str_parameter_omitted[];
 extern int next_token();
 extern int unget_token();
 extern int peek_token();
-extern int __cdecl expect_token(int);
-int parse_parameter_declarations();
-
+extern int expect_token(int);
 int parse_parameter_declarations()
 {
   int result;

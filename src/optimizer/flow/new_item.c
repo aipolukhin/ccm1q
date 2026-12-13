@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl allocate_item(unsigned int **);
+extern unsigned int allocate_item(unsigned int **);
 extern int diagnostic_position;
-unsigned int *__cdecl new_item(int owner_block, int owner_action);
-
-unsigned int *__cdecl new_item(int owner_block, int owner_action)
+unsigned int *new_item(int owner_block, int owner_action)
 {
   SdsSourceStatement *item;
   unsigned int *allocated_item;

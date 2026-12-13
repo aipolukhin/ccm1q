@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 extern char diagnostic_message;
-extern char __cdecl report_diagnostic(unsigned int);
-char report_stream_failure();
-
+extern char report_diagnostic(unsigned int);
 char report_stream_failure()
 {
   diagnostic_message = 0;

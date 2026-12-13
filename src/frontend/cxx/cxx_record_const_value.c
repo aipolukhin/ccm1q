@@ -6,15 +6,13 @@
 extern SdsSymbol *initializer_symbol;
 extern int initializer_offset;
 extern int cxx_explicit_scope;
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *);
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *, char *, char, int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl types_assignable(unsigned int *, unsigned int *, int);
-extern SdsAction *__cdecl find_last_block_action_of_kind(int);
+extern int ccm_header_is_integer(SdsTypeHeader *);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int types_assignable(unsigned int *, unsigned int *, int);
+extern SdsAction *find_last_block_action_of_kind(int);
 
-int __cdecl cxx_record_const_value(SdsTypeHeader *type, unsigned int value);
-
-int __cdecl cxx_record_const_value(SdsTypeHeader *type, unsigned int value)
+int cxx_record_const_value(SdsTypeHeader *type, unsigned int value)
 {
     SdsSymbol *symbol = initializer_symbol;
     if (!ccm_header_is_integer(&symbol->type_header))

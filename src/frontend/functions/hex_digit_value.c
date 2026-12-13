@@ -2,11 +2,9 @@
 #include "compiler_abi.h"
 
 extern char hex_digits[];
-extern char *__cdecl lib_strchr(const char *text, int character);
-extern int __cdecl ascii_lower(int character);
-int __cdecl hex_digit_value(int character);
-
-int __cdecl hex_digit_value(int character)
+extern char *lib_strchr(const char *text, int character);
+extern int ascii_lower(int character);
+int hex_digit_value(int character)
 {
     if (!character)
         return -1;

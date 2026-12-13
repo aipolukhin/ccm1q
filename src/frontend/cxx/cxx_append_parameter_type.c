@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern int *__cdecl ccm_create_internal_symbol(int *, char *, char, int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl allocate_member_offset(int *, SdsTypeHeader *, int, void **);
-int __cdecl cxx_append_parameter_type(SdsTypeHeader *, char *, int);
+extern int *ccm_create_internal_symbol(int *, char *, char, int);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
+int cxx_append_parameter_type(SdsTypeHeader *, char *, int);
 
-int __cdecl cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes)
+int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes)
 {
   int parameter_address;
   SdsSymbol *parameter = (SdsSymbol *)

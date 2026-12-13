@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl scan_defs(int, int);
-int __cdecl uses_def_class(int statement_record, int *use_list);
-
-int __cdecl uses_def_class(int statement_record, int *use_list)
+extern unsigned int scan_defs(int, int);
+int uses_def_class(int statement_record, int *use_list)
 {
   int scan_value;
   int counted;

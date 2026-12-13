@@ -2,22 +2,20 @@
 #include "options_file.h"
 #include "symbol_kinds.h"
 extern int push_numbered_scope(void);
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 extern char ccm1q_ref_text_this_8[];
-extern unsigned int __cdecl make_tagged_type(SdsTypeHeader *, SdsSymbol *);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
+extern unsigned int make_tagged_type(SdsTypeHeader *, SdsSymbol *);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_dtor[];
 extern char str_ctor[];
 extern int cxx_lookup_pending;
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
-extern unsigned int __cdecl cxx_has_virtual_base(SdsSymbol *record);
+extern unsigned int cxx_has_virtual_base(SdsSymbol *record);
 extern int advance_counter(void);
 extern int stack_top_mode(void);
-int __cdecl begin_parameter_scope(SdsSymbol *owner_class);
-
-int __cdecl begin_parameter_scope(SdsSymbol *owner_class)
+int begin_parameter_scope(SdsSymbol *owner_class)
 {
   int byte_count;
   unsigned int parameter_flags;

@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 extern short expect_pragma_open();
-extern short __cdecl ccm_scan_token(unsigned int *, int);
-extern int __cdecl push_back_token(const void *);
-extern void __cdecl set_alignment_floor(int requested_alignment);
-extern char __cdecl ccm_raw_template_message(char *Source);
+extern short ccm_scan_token(unsigned int *, int);
+extern int push_back_token(const void *);
+extern void set_alignment_floor(int requested_alignment);
+extern char ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_argument[];
 extern short expect_pragma_close();
-short pragma_minalign();
-
 short pragma_minalign()
 {
   short token_code;

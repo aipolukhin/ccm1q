@@ -1,29 +1,27 @@
 /* Spells pointer, reference, array and function derivations in the conversion operator encoding. */
 #include "compiler_abi.h"
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern void __cdecl cxx_prepend_conversion_indirection(char *, const char *, const char *, char);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern void cxx_prepend_conversion_indirection(char *, const char *, const char *, char);
 extern char str_cxx_conversion_pointer_owner_empty[];
 extern char str_cxx_conversion_pointer[];
 extern char str_cxx_conversion_reference_owner_empty[];
 extern char str_cxx_conversion_reference[];
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern char *__cdecl cxx_class_name_text(SdsSymbol *class_record);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern char *cxx_class_name_text(SdsSymbol *class_record);
 extern char str_cxx_conversion_member_pointer[];
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char str_cxx_conversion_array_group_open[];
-extern void __cdecl cxx_append_conversion_spelling(char *, const char *);
+extern void cxx_append_conversion_spelling(char *, const char *);
 extern char str_cxx_conversion_array_group_close[];
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern unsigned int __cdecl ccm_header_mode_word(SdsTypeHeader *type_header);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern char str_cxx_conversion_function_group_open[];
 extern char str_cxx_conversion_function_group_close[];
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern void __cdecl cxx_spell_conversion_formals(char *Destination, SdsSymbol *cursor);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern void cxx_spell_conversion_formals(char *Destination, SdsSymbol *cursor);
 extern char str_cxx_conversion_member_prefix_separator[];
-void __cdecl cxx_spell_conversion_declarator(char *spelling, SdsTypeHeader *type_header);
-
-void __cdecl cxx_spell_conversion_declarator(char *spelling, SdsTypeHeader *type_header)
+void cxx_spell_conversion_declarator(char *spelling, SdsTypeHeader *type_header)
 {
   SdsTypeDescriptor *class_descriptor;
   char *class_name;

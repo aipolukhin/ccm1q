@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl class_size_bytes(unsigned int type_class);
-
-int __cdecl class_size_bytes(unsigned int type_class)
+int class_size_bytes(unsigned int type_class)
 {
   int result;
 

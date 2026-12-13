@@ -1,23 +1,21 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned short *__cdecl copy_expression_tree(unsigned int *);
-extern SdsAction *__cdecl append_expression(int, int);
+extern unsigned short *copy_expression_tree(unsigned int *);
+extern SdsAction *append_expression(int, int);
 extern int current_block;
-extern int __cdecl is_simple_address(int);
-extern unsigned int __cdecl make_comma_expression(int, int, int);
-extern int __cdecl ccm_template_error(char *Source);
+extern int is_simple_address(int);
+extern unsigned int make_comma_expression(int, int, int);
+extern int ccm_template_error(char *Source);
 extern char str_bb_esw_unexpected_side[];
-extern unsigned int __cdecl bb_esw_conditional(int, SdsExpression *, int);
-extern unsigned int __cdecl eval_en(SdsExpression *);
-extern int __cdecl remove_sides(SdsTypeHeader *, unsigned int *, int, int);
-extern unsigned int __cdecl hoist_comma_effects(int *, SdsExpression *, int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern unsigned int __cdecl make_temporary(SdsTypeHeader *type_header);
-extern unsigned int __cdecl make_assignment(int, unsigned short *, SdsExpression *node);
-extern int __cdecl return_third(int, int, int);
-unsigned int *__cdecl bb_esw(int switch_record, SdsExpression *selector);
-
-unsigned int *__cdecl bb_esw(int switch_record, SdsExpression *selector)
+extern unsigned int bb_esw_conditional(int, SdsExpression *, int);
+extern unsigned int eval_en(SdsExpression *);
+extern int remove_sides(SdsTypeHeader *, unsigned int *, int, int);
+extern unsigned int hoist_comma_effects(int *, SdsExpression *, int);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern unsigned int make_temporary(SdsTypeHeader *type_header);
+extern unsigned int make_assignment(int, unsigned short *, SdsExpression *node);
+extern int return_third(int, int, int);
+unsigned int *bb_esw(int switch_record, SdsExpression *selector)
 {
   unsigned int *exit_result;
   unsigned short *temporary_copy;

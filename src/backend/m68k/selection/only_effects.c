@@ -1,16 +1,14 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned int __cdecl make_comma_expression(int, unsigned int, int);
-extern unsigned char *__cdecl decay_operand(unsigned char *);
-extern int __cdecl ispvol(int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl make_node(char, int, int, int);
-extern int __cdecl effects_of(int);
-extern int __cdecl ccm1q_table_failure(char *Format, int);
+extern unsigned int make_comma_expression(int, unsigned int, int);
+extern unsigned char *decay_operand(unsigned char *);
+extern int ispvol(int);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int make_node(char, int, int, int);
+extern int effects_of(int);
+extern int ccm1q_table_failure(char *Format, int);
 extern char str_i_only_effects[];
-int __cdecl only_effects(int effects_expression, unsigned int *pending_out);
-
-int __cdecl only_effects(int effects_expression, unsigned int *pending_out)
+int only_effects(int effects_expression, unsigned int *pending_out)
 {
   int pending_list;
   int third_effects;

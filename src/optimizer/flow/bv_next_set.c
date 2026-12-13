@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 extern int ccm1q_ref_bit_masks_storage[32];
-int __cdecl bv_next_set(unsigned int *chunk, int start_bit);
-
-int __cdecl bv_next_set(unsigned int *chunk, int start_bit)
+int bv_next_set(unsigned int *chunk, int start_bit)
 {
   int bit;
   unsigned int word_index;

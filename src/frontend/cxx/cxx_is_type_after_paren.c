@@ -2,13 +2,11 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
-extern char *__cdecl cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *);
+extern char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *);
 extern int next_token(void);
-extern int __cdecl cxx_read_type_start(int *);
-extern void __cdecl cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *);
-int __cdecl cxx_is_type_after_paren(void);
-
-int __cdecl cxx_is_type_after_paren(void)
+extern int cxx_read_type_start(int *);
+extern void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *);
+int cxx_is_type_after_paren(void)
 {
   SdsDeclaratorLookahead saved;
   int looks_like_type = 0;

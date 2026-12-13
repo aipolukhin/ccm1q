@@ -1,10 +1,8 @@
 /* Decode the language name through the normal literal reader. */
 #include "compiler_abi.h"
 extern void begin_char_constant(void);
-extern int __cdecl next_char_constant_char(unsigned char *at_end);
-extern int __cdecl lib_strcmp(const char *, const char *);
-int cxx_linkage_specification(void);
-
+extern int next_char_constant_char(unsigned char *at_end);
+extern int lib_strcmp(const char *, const char *);
 int cxx_linkage_specification(void)
 {
     enum { LINKAGE_C = 0, LINKAGE_UNKNOWN = 1, LINKAGE_CXX = 2 };

@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 
-extern char __cdecl ccm_template_error(char *message);
+extern char ccm_template_error(char *message);
 extern char str_rmvid[];
-unsigned int __cdecl remove_symbol_list_entries(int remaining, SdsNameListBlock **head);
-
-unsigned int __cdecl remove_symbol_list_entries(int remaining, SdsNameListBlock **head)
+unsigned int remove_symbol_list_entries(int remaining, SdsNameListBlock **head)
 {
     SdsNameListBlock *block = *head;
     while (!block->count && block->next)

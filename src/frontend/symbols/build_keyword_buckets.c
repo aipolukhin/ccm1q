@@ -1,7 +1,7 @@
 #include "options_file.h"
 #include "scanner_keywords.h"
 
-ScannerKeyword *__cdecl build_keyword_buckets(int strict_c_syntax)
+ScannerKeyword *build_keyword_buckets(int strict_c_syntax)
 {
     ScannerKeyword *keyword;
     int bucket;

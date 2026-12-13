@@ -15,9 +15,7 @@ extern char *clear_long_bits_16_to_23_rule_slot;
 extern char clear_long_bits_16_to_23_rule;
 extern char *clear_long_bits_24_to_31_rule_slot;
 extern char clear_long_bits_24_to_31_rule;
-void __cdecl rule_mode_tables_b(int mode);
-
-void __cdecl rule_mode_tables_b(int mode)
+void rule_mode_tables_b(int mode)
 {
   if ( mode )
     ccm1q_ref_and_assign_rules_table = &ccm1q_ref_and_assign_forms;

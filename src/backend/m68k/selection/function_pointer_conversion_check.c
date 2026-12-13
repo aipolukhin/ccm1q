@@ -1,21 +1,19 @@
 #include "compiler_abi.h"
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern unsigned int __cdecl descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
-extern int __cdecl isfcncd(SdsTypeHeader *type_header);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
+extern int isfcncd(SdsTypeHeader *type_header);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern char return_convention_mismatch_warning;
 extern char differing_function_argument_size_warning;
-extern void __cdecl ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
+extern void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
 extern char complete_source_argument_context[4];
 extern char complete_target_argument_context[4];
 extern char incomplete_function_argument_size_warning;
 extern char empty_target_signature_context[4];
 extern char empty_source_signature_context[8];
-int __cdecl function_pointer_conversion_check(unsigned int *target_header, unsigned int *source_header, unsigned int *warning_out);
-
-int __cdecl function_pointer_conversion_check(unsigned int *target_header, unsigned int *source_header, unsigned int *warning_out)
+int function_pointer_conversion_check(unsigned int *target_header, unsigned int *source_header, unsigned int *warning_out)
 {
   const SdsFunctionDescriptor *target_signature;
   const SdsFunctionDescriptor *source_signature;

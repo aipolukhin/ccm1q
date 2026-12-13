@@ -2,12 +2,10 @@
 /* The descriptor test reads only bit 7 of the byte at +0x09. This query uses that bit to decide
  * whether the class is abstract. */
 #include "compiler_abi.h"
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl copy_words8(unsigned int *, const unsigned int *);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-int __cdecl cxx_is_abstract_class(SdsTypeHeader *input_type, int normalize_type);
-
-int __cdecl cxx_is_abstract_class(SdsTypeHeader *input_type, int normalize_type)
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int copy_words8(unsigned int *, const unsigned int *);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+int cxx_is_abstract_class(SdsTypeHeader *input_type, int normalize_type)
 {
   SdsTypeHeader inspected_type;
 

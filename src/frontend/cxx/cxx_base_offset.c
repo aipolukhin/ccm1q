@@ -1,16 +1,14 @@
 /* Returns the direct base offset or the virtual base and pointer offsets through the output slots. */
 #include "compiler_abi.h"
-extern int __cdecl cxx_search_base_offset(SdsSymbol *, SdsSymbol *, SdsSymbol *, int *, int *);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_find_virtual_base_member(SdsSymbol *, SdsSymbol *);
-extern char __cdecl ccm_template_error(char *);
+extern int cxx_search_base_offset(SdsSymbol *, SdsSymbol *, SdsSymbol *, int *, int *);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_find_virtual_base_member(SdsSymbol *, SdsSymbol *);
+extern char ccm_template_error(char *);
 extern char str_bcloff[];
-extern int __cdecl cxx_virtual_base_offset(SdsSymbol *, SdsSymbol *);
-extern SdsSymbol *__cdecl cxx_find_virtual_base_pointer(SdsSymbol *, SdsSymbol *);
+extern int cxx_virtual_base_offset(SdsSymbol *, SdsSymbol *);
+extern SdsSymbol *cxx_find_virtual_base_pointer(SdsSymbol *, SdsSymbol *);
 extern char str_bcloff_2[];
-int __cdecl cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
-
-int __cdecl cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset)
+int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset)
 {
   SdsSymbol *base_type;
   int virtual_offset;

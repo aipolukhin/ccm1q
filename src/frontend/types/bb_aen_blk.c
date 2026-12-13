@@ -4,33 +4,31 @@
 extern int current_block;
 extern int lib_printf(const char *const Format, ...);
 extern char str_presented_to_bb_aen_blk[];
-extern int __cdecl dump_expression_node(int);
-extern int __cdecl ccm_template_error(char *Source);
+extern int dump_expression_node(int);
+extern int ccm_template_error(char *Source);
 extern char str_bb_aen_blk[];
-extern void __cdecl conditional_statement_value(int);
-extern int __cdecl eval_en(ccm1q_expression_view *destination);
-extern int __cdecl remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
-extern SdsExpression *__cdecl effects_of(int);
-extern int __cdecl hoist_comma_effects(int *, int, int);
-extern int __cdecl ispvol(SdsTypeHeader *source);
-extern int __cdecl has_side_effects(int);
-extern int __cdecl count_expression_occurrences(SdsExpression *node, int);
+extern void conditional_statement_value(int);
+extern int eval_en(ccm1q_expression_view *destination);
+extern int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
+extern SdsExpression *effects_of(int);
+extern int hoist_comma_effects(int *, int, int);
+extern int ispvol(SdsTypeHeader *source);
+extern int has_side_effects(int);
+extern int count_expression_occurrences(SdsExpression *node, int);
 extern char str_bb_aen_blk2[];
 extern char str_bb_aen_blk_bad_side[];
 extern char str_bb_aen_blk_2[];
 extern char str_bb_aen_blk_2_bad_side[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl make_logical_not(SdsExpression *);
-extern int __cdecl bb_ebcc(int);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *make_logical_not(SdsExpression *);
+extern int bb_ebcc(int);
 extern int bb_beg();
-extern SdsExpression *__cdecl make_unary_node(unsigned char, unsigned int, unsigned int *);
-extern SdsAction *__cdecl add_statement_expression(int);
-extern int __cdecl ccm1q_record_existing(int);
-extern void __cdecl set_jump_target(int, int);
-extern SdsAction *__cdecl bb_iexp(unsigned int *, int);
-SdsAction *__cdecl bb_aen_blk(int target_block, SdsExpression *statement_tree, int split_effects);
-
-SdsAction *__cdecl bb_aen_blk(int target_block, SdsExpression *statement_tree, int split_effects)
+extern SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
+extern SdsAction *add_statement_expression(int);
+extern int ccm1q_record_existing(int);
+extern void set_jump_target(int, int);
+extern SdsAction *bb_iexp(unsigned int *, int);
+SdsAction *bb_aen_blk(int target_block, SdsExpression *statement_tree, int split_effects)
 {
   SdsExpression *negated_test;
   SdsExpression *then_statement;

@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_too_many_lifetimes[];
 extern int ccm1q_ref_lifetime_ordinal_count_storage;
-extern int __cdecl append_index_entry(unsigned int *, int);
+extern int append_index_entry(unsigned int *, int);
 extern unsigned int ccm1q_ref_lifetime_handle_chunks[2];
-unsigned int __cdecl lifetime_ordinal(SdsSourceBinding *binding);
-
-unsigned int __cdecl lifetime_ordinal(SdsSourceBinding *binding)
+unsigned int lifetime_ordinal(SdsSourceBinding *binding)
 {
   if ( binding->ordinal_index != -1 )
     return binding->ordinal_index;

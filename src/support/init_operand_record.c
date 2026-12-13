@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
-int __cdecl init_operand_record(SdsExpression *record, int register_id);
-
-int __cdecl init_operand_record(SdsExpression *record, int register_id)
+int init_operand_record(SdsExpression *record, int register_id)
 {
   record->type_header.kind_qualifiers = 0;
   record->type_header.derivation_count = 1;

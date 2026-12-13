@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl types_compatible(unsigned char *, unsigned char *);
-extern int __cdecl same_type_class(unsigned char *left_address, unsigned char *right_address);
+extern int types_compatible(unsigned char *, unsigned char *);
+extern int same_type_class(unsigned char *left_address, unsigned char *right_address);
 extern int compare_saw_volatile;
-extern unsigned int __cdecl ispvol(unsigned int);
-extern int __cdecl ccm_compare_fp(int, int);
-extern int __cdecl ccm_header_is_floating(unsigned char *);
-int __cdecl expressions_equal(int left_address, int right_address, int comparison_mode);
-
-int __cdecl expressions_equal(int left_address, int right_address, int comparison_mode)
+extern unsigned int ispvol(unsigned int);
+extern int ccm_compare_fp(int, int);
+extern int ccm_header_is_floating(unsigned char *);
+int expressions_equal(int left_address, int right_address, int comparison_mode)
 {
   int right_operands_equal;
   const SdsExpression *left = (const SdsExpression *)left_address;

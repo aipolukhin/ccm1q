@@ -2,9 +2,7 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-int __cdecl has_unmarked_member(int loop_address);
-
-int __cdecl has_unmarked_member(int loop_address)
+int has_unmarked_member(int loop_address)
 {
     const SdsLoopRecord *loop = (const SdsLoopRecord *)loop_address;
     for (const SdsLoopMembers *chunk = loop->members; chunk; chunk = chunk->next)

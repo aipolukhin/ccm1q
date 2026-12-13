@@ -3,18 +3,16 @@
 #include "options_file.h"
 #include "symbol_kinds.h"
 extern int return_in_memory;
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
+extern int header_is_pointer(SdsTypeHeader *type_header);
 extern SdsTypeHeader return_type;
-extern int __cdecl derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern int __cdecl derivation_has_kind16(SdsTypeHeader *type_header);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
+extern int derivation_has_kind16(SdsTypeHeader *type_header);
 
-int __cdecl cxx_inline_parameter_flags(void);
-
-int __cdecl cxx_inline_parameter_flags(void)
+int cxx_inline_parameter_flags(void)
 {
     if (!compiler_options.allow_inline_parameter_layout || return_in_memory)
         return 0x80;

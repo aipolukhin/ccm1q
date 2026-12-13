@@ -8,8 +8,6 @@ extern int lib_fprintf(FILE *, const char *, ...);
 extern void __noreturn lib_exit(int);
 extern FILE error_output_file;
 extern const char save_name_allocation_error[];
-char *save_temporary_file_name(const char *tag);
-
 char *save_temporary_file_name(const char *tag)
 {
     const char *transient_name = ccm1q_make_output_name(tag);

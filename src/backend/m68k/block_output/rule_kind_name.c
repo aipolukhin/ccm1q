@@ -26,11 +26,9 @@ extern char less_operator_text[];
 extern char greater_operator_text[];
 extern char less_equal_operator_text[];
 extern char greater_equal_operator_text[];
-extern int __cdecl hex_byte_text(char *Buffer, int);
+extern int hex_byte_text(char *Buffer, int);
 extern char rule_kind_hex_buffer[24];
-char *__cdecl rule_kind_name(int rule_kind);
-
-char *__cdecl rule_kind_name(int rule_kind)
+char *rule_kind_name(int rule_kind)
 {
   char *name;
 

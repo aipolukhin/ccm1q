@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_add_sclife_end[];
 extern unsigned int statement_count;
 extern char str_add_sclife[];
-extern int *__cdecl allocate_location_symbol(int *);
-extern SdsEventHandleRecord *__cdecl get_act_handle(unsigned int event_index);
+extern int *allocate_location_symbol(int *);
+extern SdsEventHandleRecord *get_act_handle(unsigned int event_index);
 extern char str_add_sclife_al_ll[];
-int __cdecl add_sclife(int variable, int location_kind, int location_bits, unsigned int event_index, int action_flag);
-
-int __cdecl add_sclife(int variable, int location_kind, int location_bits, unsigned int event_index, int action_flag)
+int add_sclife(int variable, int location_kind, int location_bits, unsigned int event_index, int action_flag)
 {
   int result;
   SdsAction **action_boundary;

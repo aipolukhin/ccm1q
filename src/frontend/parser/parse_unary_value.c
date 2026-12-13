@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern SdsExpression *__cdecl parse_unary(int, unsigned char *);
-extern int __cdecl make_indirection(unsigned char *);
-int __cdecl parse_unary_value(int parse_flags);
-
-int __cdecl parse_unary_value(int parse_flags)
+extern SdsExpression *parse_unary(int, unsigned char *);
+extern int make_indirection(unsigned char *);
+int parse_unary_value(int parse_flags)
 {
   SdsExpression *node;
   unsigned char pending[4];

@@ -2,14 +2,12 @@
 #include "compiler_abi.h"
 
 extern char backend_opcode_class_flags[98];
-extern unsigned int __cdecl copy_words8(unsigned int *destination, const unsigned int *source);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl header_is_void(unsigned char *header_bytes);
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern SdsInstructionRule *__cdecl backend_select_result_rule(int type_class, int *requires_nonregister_path);
-int __cdecl assigns_memory_result(int assignment_address);
-
-int __cdecl assigns_memory_result(int assignment_address)
+extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int header_is_void(unsigned char *header_bytes);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
+int assigns_memory_result(int assignment_address)
 {
     enum { ASSIGN = 51, DIRECT_CALL = 31, CALL_CLASS = 2 };
     const SdsExpression *assignment = (const SdsExpression *)assignment_address;

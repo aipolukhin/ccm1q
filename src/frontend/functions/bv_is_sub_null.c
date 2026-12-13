@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_bv_sub_svect_3[];
 extern char str_bv_sub_count_3[];
 extern char str_bv_is_sub_null_dvect[];
-int __cdecl bv_is_sub_null(unsigned int *subset_chunk, unsigned int *superset_chunk);
-
-int __cdecl bv_is_sub_null(unsigned int *subset_chunk, unsigned int *superset_chunk)
+int bv_is_sub_null(unsigned int *subset_chunk, unsigned int *superset_chunk)
 {
   unsigned int word_index;
 

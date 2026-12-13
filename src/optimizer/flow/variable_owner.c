@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl make_variable_node(unsigned int *);
-extern SdsSourceScopeOwner *__cdecl ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
-SdsSourceScopeOwner *__cdecl variable_owner(signed char flags, unsigned int *source_record);
-
-SdsSourceScopeOwner *__cdecl variable_owner(signed char flags, unsigned int *source_record)
+extern unsigned int make_variable_node(unsigned int *);
+extern SdsSourceScopeOwner *ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
+SdsSourceScopeOwner *variable_owner(signed char flags, unsigned int *source_record)
 {
   SdsExpression *variable_node;
 

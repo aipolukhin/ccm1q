@@ -1,11 +1,9 @@
 /* Form an expression identity key from its opcode, leaf payload or child identities. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_hashen[];
-int __cdecl ccm_expression_identity(int node);
-
-int __cdecl ccm_expression_identity(int node)
+int ccm_expression_identity(int node)
 {
   int leaf_identity;
   int identity;

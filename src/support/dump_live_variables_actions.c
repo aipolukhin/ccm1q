@@ -1,11 +1,9 @@
 /* Print live variables for each 32-bit group of the block and action sets. */
 #include "compiler_abi.h"
 extern int lib_printf(const char *, ...);
-extern unsigned int __cdecl bitmap_group_word(const SdsBitmapChunk *, unsigned int);
+extern unsigned int bitmap_group_word(const SdsBitmapChunk *, unsigned int);
 extern unsigned int membership_set_bits;
-unsigned int __cdecl dump_live_variables_actions(const SdsSourceFlowBlock *first_block);
-
-unsigned int __cdecl dump_live_variables_actions(const SdsSourceFlowBlock *first_block)
+unsigned int dump_live_variables_actions(const SdsSourceFlowBlock *first_block)
 {
     lib_printf("\n\n**********************\nAction Live Variable\n***********************\n");
     const unsigned int group_count = (membership_set_bits >> 5) + 1;

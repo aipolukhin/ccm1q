@@ -1,22 +1,20 @@
 #include "compiler_abi.h"
-extern int __cdecl cost_threshold(int signed_kind, int signed_marker);
-extern int __cdecl weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
+extern int cost_threshold(int signed_kind, int signed_marker);
+extern int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
 extern SdsCostPair ccm1q_ref_coefficients;
 extern int registers_taken;
 extern int allocation_size;
-extern long long __cdecl avail_asn(void *selection_bitmap, int reset_event_flags);
-extern int __cdecl allocate_rule_register(char, int, char *Source);
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern void __cdecl consume_parent_cost(SdsSourceBinding *binding, int consumed_first, int consumed_second);
-extern int __cdecl record_allocation(int, char, int);
-extern int __cdecl backend_clone_expression_form(int, int);
-extern int __cdecl ccm_make_register_load(int, int);
-extern SdsAction *__cdecl bb_acexp(unsigned int event_index, SdsExpression *expression, unsigned int sequence);
+extern long long avail_asn(void *selection_bitmap, int reset_event_flags);
+extern int allocate_rule_register(char, int, char *Source);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern void consume_parent_cost(SdsSourceBinding *binding, int consumed_first, int consumed_second);
+extern int record_allocation(int, char, int);
+extern int backend_clone_expression_form(int, int);
+extern int ccm_make_register_load(int, int);
+extern SdsAction *bb_acexp(unsigned int event_index, SdsExpression *expression, unsigned int sequence);
 extern unsigned int ccm1q_ref_sequence;
-extern int __cdecl mark_register_lives(int, int);
-int __cdecl alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char *already_placed);
-
-int __cdecl alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char *already_placed)
+extern int mark_register_lives(int, int);
+int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char *already_placed)
 {
   int register_choice;
   int expression_clone;

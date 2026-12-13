@@ -2,27 +2,25 @@
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern int initializer_aggregate;
 extern int statement_kinds_seen;
-extern unsigned char *__cdecl gensym(unsigned int);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int __cdecl type_alignment(SdsTypeHeader *type_header);
+extern unsigned char *gensym(unsigned int);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern int type_alignment(SdsTypeHeader *type_header);
 extern int home_frames_off;
-extern SdsNameListBlock *__cdecl reverse_symbol_list_blocks(SdsNameListBlock *);
+extern SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *);
 extern int initializer_pending_count;
 extern int ccm1q_ref_symbol_out;
-extern SdsExpression *__cdecl cxx_make_static_initializer_guard(SdsSymbol *);
+extern SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *);
 extern int initializer_symbol;
-extern SdsExpression *__cdecl make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern void __cdecl add_or_note_expression(int);
-extern SdsExpression *__cdecl make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *__cdecl make_logical_not(SdsExpression *);
-extern SdsExpression *__cdecl make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
-void finish_initializer();
-
+extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+extern void add_or_note_expression(int);
+extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+extern SdsExpression *make_int_constant(unsigned int);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern SdsExpression *make_logical_not(SdsExpression *);
+extern SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 void finish_initializer()
 {
   unsigned int alignment;

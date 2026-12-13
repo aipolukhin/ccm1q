@@ -1,23 +1,21 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int __cdecl item_tree(int);
-extern int __cdecl ccm_template_error(char *Source);
+extern int item_tree(int);
+extern int ccm_template_error(char *Source);
 extern char str_fold_exp[];
-extern int __cdecl find_single_occurrence(SdsExpression *node, int);
-extern int __cdecl same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-extern int __cdecl eval_en(int);
+extern int find_single_occurrence(SdsExpression *node, int);
+extern int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
+extern int eval_en(int);
 extern int lib_printf(const char *const Format, ...);
 extern char str_fold_exp_action[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char fold_exp_trace_separator[];
 extern char str_into_5[];
 extern char fold_exp_trace_end[];
-int __cdecl fold_exp(int block, int fold_item, int use_record);
-
-int __cdecl fold_exp(int block, int fold_item, int use_record)
+int fold_exp(int block, int fold_item, int use_record)
 {
   int use_tree;
   int action;

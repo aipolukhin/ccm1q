@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
-int __cdecl record_switch_case_value(int symbol_word);
-
-int __cdecl record_switch_case_value(int symbol_word)
+extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
+int record_switch_case_value(int symbol_word)
 {
   unsigned int *slot;
   int symbol_slot;

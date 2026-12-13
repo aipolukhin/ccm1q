@@ -2,16 +2,14 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern int __cdecl has_side_effects(int);
-extern SdsExpression *__cdecl make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *);
-extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
-extern void __cdecl append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
+extern int has_side_effects(int);
+extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern SdsExpression *copy_expression_tree(unsigned int *);
+extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+extern void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 
-SdsExpression *__cdecl cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
-
-SdsExpression *__cdecl cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence)
+SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence)
 {
     char saved_flag = compiler_options.honor_volatile_qualifiers;
     compiler_options.honor_volatile_qualifiers = 1;

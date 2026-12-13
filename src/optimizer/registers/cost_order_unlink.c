@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 extern SdsSourceBinding *ccm1q_cost_head;
-int __cdecl cost_order_unlink(unsigned int *binding);
-
-int __cdecl cost_order_unlink(unsigned int *binding)
+int cost_order_unlink(unsigned int *binding)
 {
   int result;
 

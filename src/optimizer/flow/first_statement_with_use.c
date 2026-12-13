@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern SdsSourceRewriteUse *__cdecl find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-SdsSourceStatement *__cdecl first_statement_with_use(SdsSourceFlowBlock *block, void *owner_identity);
-
-SdsSourceStatement *__cdecl first_statement_with_use(SdsSourceFlowBlock *block, void *owner_identity)
+extern SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
+SdsSourceStatement *first_statement_with_use(SdsSourceFlowBlock *block, void *owner_identity)
 {
   SdsSourceStatement *context_handle;
 

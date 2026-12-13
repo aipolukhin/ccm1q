@@ -1,12 +1,12 @@
 #include "output_bindings.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-char *__cdecl ccm_expand_template(char *,int,int);
+char *ccm_expand_template(char *,int,int);
 
 /* Only the observed nine temporary-use bytes are initialized; all strings,
    globals, original diagnostics and recursive side effects are preserved. */
 
-char *__cdecl ccm_expand_template(char *text,int target_region,int skip_quoted_text)
+char *ccm_expand_template(char *text,int target_region,int skip_quoted_text)
 {
     char *cursor=text;
     char *fragment;

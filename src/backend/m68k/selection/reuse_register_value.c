@@ -2,11 +2,9 @@
 #include "compiler_operators.h"
 extern SdsReuseEntry *reuse_entries;
 extern int compare_saw_volatile;
-extern int __cdecl claim_reused_register(int, short, int);
-extern int __cdecl ccm_same_expression(int, int);
-void __cdecl reuse_register_value(int node);
-
-void __cdecl reuse_register_value(int node)
+extern int claim_reused_register(int, short, int);
+extern int ccm_same_expression(int, int);
+void reuse_register_value(int node)
 {
   int entry;
 

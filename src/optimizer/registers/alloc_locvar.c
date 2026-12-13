@@ -1,15 +1,15 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_alloc_locvar[];
-extern int __cdecl record_allocation(int, char, int);
-extern int __cdecl test_and_mark_binding(int);
-extern int __cdecl ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
-extern int __cdecl cost_threshold(int signed_kind, int signed_marker);
-extern int __cdecl alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSourceBinding *binding);
-int __cdecl alloc_locvar(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
+extern int record_allocation(int, char, int);
+extern int test_and_mark_binding(int);
+extern int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
+extern int cost_threshold(int signed_kind, int signed_marker);
+extern int alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSourceBinding *binding);
+int alloc_locvar(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
 
-int __cdecl alloc_locvar(
+int alloc_locvar(
         SdsSourceBinding *binding,
         SdsSourceVariableAnalysis *source_variable,
         signed char *already_placed)

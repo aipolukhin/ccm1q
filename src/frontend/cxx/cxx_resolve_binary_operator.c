@@ -1,44 +1,42 @@
 /* Resolves class operands for binary operators, diagnoses conflicting conversions and emits implicit copy assignment when allowed. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl is_struct_or_union_type(const SdsTypeHeader *source_type);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
 extern int cxx_operator_conversion_mask;
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int __cdecl derivation_has_kind16(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
-extern int __cdecl cxx_rank_operator_conversion(SdsSymbol *conversion_member);
-extern char *__cdecl cxx_class_name_text(SdsSymbol *class_record);
-extern char __cdecl report_error_with_text(char *Format, int);
+extern int header_is_pointer(SdsTypeHeader *type_header);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern int derivation_has_kind16(SdsTypeHeader *type_header);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
+extern int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
+extern char *cxx_class_name_text(SdsSymbol *class_record);
+extern char report_error_with_text(char *Format, int);
 extern char str_operator_conversion_ambiguity_fo[];
 extern char cxx_selected_operator_left_rank;
 extern char cxx_selected_operator_right_rank;
-extern SdsExpression *__cdecl cxx_member_address(SdsExpression *expression);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *);
-extern int __cdecl cxx_is_class_temporary(const SdsExpression *expression);
-extern SdsExpression *__cdecl make_address_of_function(int);
-extern SdsExpression *__cdecl make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *);
-extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
-extern int __cdecl has_side_effects(int);
-extern SdsExpression *__cdecl cxx_copy_stable_object_expression(unsigned int *object_expression);
-extern SdsExpression *__cdecl cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *destination_object, SdsExpression *source_object, int copy_flags, int assignment_operation);
-extern SdsExpression *__cdecl make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern void __cdecl append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
-extern int __cdecl cxx_subobject_requires_copy_assignment(const SdsTypeHeader *declared_type);
-extern int __cdecl types_assignable(unsigned int *, unsigned int *, int);
-extern int __cdecl type_base_code(SdsTypeHeader *type_header);
-extern int __cdecl pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
-extern int __cdecl convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
-extern int __cdecl cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
-int __cdecl cxx_resolve_binary_operator(int operator_token, SdsExpression **left_slot, unsigned char *left_reference, SdsExpression **right_slot);
-
-int __cdecl cxx_resolve_binary_operator(int operator_token, SdsExpression **left_slot, unsigned char *left_reference, SdsExpression **right_slot)
+extern SdsExpression *cxx_member_address(SdsExpression *expression);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern SdsExpression *make_indirection(SdsExpression *);
+extern int cxx_is_class_temporary(const SdsExpression *expression);
+extern SdsExpression *make_address_of_function(int);
+extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
+extern SdsExpression *copy_expression_tree(unsigned int *);
+extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+extern int has_side_effects(int);
+extern SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
+extern SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *destination_object, SdsExpression *source_object, int copy_flags, int assignment_operation);
+extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+extern void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
+extern int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *declared_type);
+extern int types_assignable(unsigned int *, unsigned int *, int);
+extern int type_base_code(SdsTypeHeader *type_header);
+extern int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
+extern int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
+extern int cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
+int cxx_resolve_binary_operator(int operator_token, SdsExpression **left_slot, unsigned char *left_reference, SdsExpression **right_slot)
 {
     SdsTypeDescriptor *left_class;
     SdsTypeDescriptor *right_class;

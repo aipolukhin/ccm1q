@@ -1,9 +1,9 @@
 /* Print one block's predecessors, wrapping after ten entries. */
 #include "compiler_abi.h"
 extern int lib_fprintf(FILE *, const char *, ...);
-int __cdecl print_block_predecessor_row(const SdsSourceFlowBlock *, FILE *);
+int print_block_predecessor_row(const SdsSourceFlowBlock *, FILE *);
 
-int __cdecl print_block_predecessor_row(const SdsSourceFlowBlock *block, FILE *stream)
+int print_block_predecessor_row(const SdsSourceFlowBlock *block, FILE *stream)
 {
     const SdsSourceNeighborChunk *chunk = block->neighbor_chunks;
     if (!chunk)

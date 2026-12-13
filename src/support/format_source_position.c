@@ -1,15 +1,13 @@
 #include "compiler_abi.h"
 extern char diagnostic_location;
-extern char *__cdecl lib_strchr(const char *Str, int Val);
+extern char *lib_strchr(const char *Str, int Val);
 extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char ccm1q_ref_text_s_12[];
 extern char ccm1q_ref_text_s_13[];
 extern char str_line[];
 extern char show_column;
 extern char str_col[];
-int __cdecl format_source_position(const char *file_name, const char *function_name, int line, int column);
-
-int __cdecl format_source_position(const char *file_name, const char *function_name, int line, int column)
+int format_source_position(const char *file_name, const char *function_name, int line, int column)
 {
   char *file_end;
   char *function_end;

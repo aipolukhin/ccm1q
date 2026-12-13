@@ -2,25 +2,23 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 extern SdsTypeHeader void_type_header;
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_find_class_destructor(SdsSymbol *class_record);
-extern char __cdecl cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-extern int __cdecl has_side_effects(int expression);
-extern int __cdecl make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *expression);
-extern SdsExpression *__cdecl make_assignment(int operation, SdsExpression *left, SdsExpression *right);
-extern SdsExpression *__cdecl make_int_constant(unsigned int value);
-extern SdsExpression *__cdecl cxx_copy_stable_object_expression(unsigned int *object_expression);
-extern SdsExpression *__cdecl cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
-extern int __cdecl check_const_assignments(int tree);
-extern int __cdecl effects_of(int effects_expression);
-extern SdsExpression *__cdecl cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *__cdecl make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
-extern SdsExpression *__cdecl make_comma_expression(int operation, SdsExpression *left, SdsExpression *right);
-SdsExpression *__cdecl cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address);
-
-SdsExpression *__cdecl cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address)
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
+extern char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
+extern int has_side_effects(int expression);
+extern int make_temporary(SdsTypeHeader *type_header);
+extern SdsExpression *copy_expression_tree(unsigned int *expression);
+extern SdsExpression *make_assignment(int operation, SdsExpression *left, SdsExpression *right);
+extern SdsExpression *make_int_constant(unsigned int value);
+extern SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
+extern SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
+extern int check_const_assignments(int tree);
+extern int effects_of(int effects_expression);
+extern SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
+extern SdsExpression *make_comma_expression(int operation, SdsExpression *left, SdsExpression *right);
+SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address)
 {
     unsigned int cleanup_flags = 0;
     SdsSymbol *owner = (SdsSymbol *)struct_descriptor(object_type);

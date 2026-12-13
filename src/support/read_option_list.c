@@ -1,14 +1,14 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
-extern int __cdecl ccm1q_table_failure(char *, int);
-extern char __cdecl report_fatal_with_value(char *, int);
-extern char __cdecl report_fatal_with_two_values(char *, int, int);
-extern char *__cdecl split_option_element(const SdsMultiOptionGroup *, char *);
-extern SdsMultiOptionEntry *__cdecl find_option_entry(const SdsMultiOptionGroup *, char *);
-extern SdsMultiOptionEntry *__cdecl find_default_option_entry(const SdsMultiOptionGroup *);
-extern int __cdecl read_option_boolean(char *, int, const char *);
-extern char *__cdecl lib_strchr(const char *, int);
-extern unsigned long __cdecl lib_strtoul(const char *, char **, int);
+extern int ccm1q_table_failure(char *, int);
+extern char report_fatal_with_value(char *, int);
+extern char report_fatal_with_two_values(char *, int, int);
+extern char *split_option_element(const SdsMultiOptionGroup *, char *);
+extern SdsMultiOptionEntry *find_option_entry(const SdsMultiOptionGroup *, char *);
+extern SdsMultiOptionEntry *find_default_option_entry(const SdsMultiOptionGroup *);
+extern int read_option_boolean(char *, int, const char *);
+extern char *lib_strchr(const char *, int);
+extern unsigned long lib_strtoul(const char *, char **, int);
 extern char str_not_in_opt_multi[];
 extern char str_null_list_element[];
 extern char str_multiple_definitions_of[];
@@ -17,10 +17,10 @@ extern char str_no_definition_given_for[];
 extern char str_requires_a_number[];
 extern char str_can_t_assign_a_value_to[];
 extern char empty_option_value[];
-void __cdecl read_option_list(int letter, char *text, const SdsMultiOptionGroup *group)
+void read_option_list(int letter, char *text, const SdsMultiOptionGroup *group)
 ;
 
-void __cdecl read_option_list(int letter, char *text, const SdsMultiOptionGroup *group)
+void read_option_list(int letter, char *text, const SdsMultiOptionGroup *group)
 {
   while (group->letter != letter)
   {

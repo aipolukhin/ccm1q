@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl toobj(int, unsigned int);
+extern unsigned int toobj(int, unsigned int);
 extern int internal_symbol_head;
-int emit_source_records();
-
 int emit_source_records()
 {
   int result;

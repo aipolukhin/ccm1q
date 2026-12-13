@@ -1,18 +1,16 @@
 #include "compiler_abi.h"
-extern void __cdecl copy_first_child_links(unsigned int *);
+extern void copy_first_child_links(unsigned int *);
 extern unsigned int *function_block_scope;
-extern SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
+extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
-extern int __cdecl bv_count_bits(unsigned int *);
-extern int __cdecl outer_of_function_scope(int);
-extern unsigned int __cdecl bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern void __cdecl bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern int __cdecl ccm_template_error(char *Source);
+extern int bv_count_bits(unsigned int *);
+extern int outer_of_function_scope(int);
+extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern int ccm_template_error(char *Source);
 extern char str_find_scopes_6[];
 extern char str_find_scopes_unknown_action[];
-unsigned int *__cdecl find_scopes(unsigned int *first_block);
-
-unsigned int *__cdecl find_scopes(unsigned int *first_block)
+unsigned int *find_scopes(unsigned int *first_block)
 {
   unsigned int *result;
   SdsBitmapChunk *parent_bitmap;

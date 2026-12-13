@@ -5,12 +5,10 @@ extern SdsSymbol *internal_symbol_tail;
 extern SdsTokenReplay *token_replay_list;
 extern SdsTokenReplay *token_recording_stream;
 extern SdsTokenReplay cxx_lookahead_token_stream;
-extern SdsTokenReplay *__cdecl initialize_token_replay(SdsTokenReplay *);
-extern char *__cdecl backend_save_operand_text(char *);
+extern SdsTokenReplay *initialize_token_replay(SdsTokenReplay *);
+extern char *backend_save_operand_text(char *);
 extern char identifier_text;
-char *__cdecl cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *saved);
-
-char *__cdecl cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *saved)
+char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *saved)
 {
   saved->symbol_tail = internal_symbol_tail;
   saved->replay = token_replay_list;

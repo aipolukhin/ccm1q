@@ -3,21 +3,19 @@
 #include "options_file.h"
 extern char *register_names;
 extern short function_pointer_width;
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern int __cdecl class_size_bytes(unsigned int type_class);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern int class_size_bytes(unsigned int type_class);
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_and_w_0xff[];
 extern char str_ext_w[];
-extern int __cdecl fits_signed(int, int);
-extern char *__cdecl emit_switch_jump(unsigned int, int, int, char);
+extern int fits_signed(int, int);
+extern char *emit_switch_jump(unsigned int, int, int, char);
 extern char str_and_w_0xffff[];
 extern char str_ext_l[];
-extern char __cdecl ccm_template_error(char *Source);
+extern char ccm_template_error(char *Source);
 extern char str_t_gdirect[];
-char *__cdecl t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span);
-
-char *__cdecl t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span)
+char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span)
 {
   unsigned int value_class;
   int word_fits;

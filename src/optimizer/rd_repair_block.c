@@ -2,18 +2,16 @@
 #include "options_file.h"
 extern int lib_printf(const char *const Format, ...);
 extern char str_rd_repair_block_seq[];
-extern void __cdecl bv_clear(SdsBitmapChunk *destination);
-extern int __cdecl ccm_template_error(char *Source);
+extern void bv_clear(SdsBitmapChunk *destination);
+extern int ccm_template_error(char *Source);
 extern char str_rd_repair_block[];
-extern SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
+extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
-extern void __cdecl bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void __cdecl bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void __cdecl bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern int __cdecl free_bitmap(SdsBitmapChunk *bitmap);
-int __cdecl rd_repair_block(int block_address);
-
-int __cdecl rd_repair_block(int block_address)
+extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern int free_bitmap(SdsBitmapChunk *bitmap);
+int rd_repair_block(int block_address)
 {
   SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
   int result;

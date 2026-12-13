@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern char *__cdecl format_number(char *Destination, unsigned int, int);
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern char *format_number(char *Destination, unsigned int, int);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern FILE *asm_output;
-extern int __cdecl check_output_stream(int);
-int __cdecl put_number(unsigned int number);
-
-int __cdecl put_number(unsigned int number)
+extern int check_output_stream(int);
+int put_number(unsigned int number)
 {
   char number_text[20];
 

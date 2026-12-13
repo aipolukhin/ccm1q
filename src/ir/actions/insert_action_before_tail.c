@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 extern int last_action_kind;
 extern int diagnostic_position;
-int __cdecl insert_action_before_tail(unsigned int *block, int action, unsigned short block_flags);
-
-int __cdecl insert_action_before_tail(unsigned int *block, int action, unsigned short block_flags)
+int insert_action_before_tail(unsigned int *block, int action, unsigned short block_flags)
 {
   int result;
   unsigned int *previous_action;

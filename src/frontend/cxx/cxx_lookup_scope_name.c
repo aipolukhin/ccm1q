@@ -4,33 +4,33 @@
 #include "symbol_kinds.h"
 extern int peek_token();
 extern int next_token();
-extern int __cdecl cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
-extern char __cdecl cxx_report_ambiguous_lookup(int, int, int);
-extern char __cdecl cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *source, int);
-extern int __cdecl cxx_copy_lookup_state(void *destination, const void *source);
-extern SdsSymbol *__cdecl cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
-extern int __cdecl ccm_find_internal_symbol(char);
-extern char __cdecl report_error_with_text(char *Format, int);
+extern int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
+extern char cxx_report_ambiguous_lookup(int, int, int);
+extern char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *source, int);
+extern int cxx_copy_lookup_state(void *destination, const void *source);
+extern SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
+extern int ccm_find_internal_symbol(char);
+extern char report_error_with_text(char *Format, int);
 extern char str_invalid_type_name_before[];
 extern char identifier_text;
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern void *__cdecl cxx_push_class_scope(void *, SdsSymbol *);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern char __cdecl ccm_raw_template_message(char *Source);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern void *cxx_push_class_scope(void *, SdsSymbol *);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern char ccm_raw_template_message(char *Source);
 extern char str_maximum_number_of_class_qualifie[];
 extern char *copy_token_name();
 extern int unget_token();
-int __cdecl cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
+int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
 
-int __cdecl cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_out, int lookup_flags, int *unqualified_token_out);
+int cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_out, int lookup_flags, int *unqualified_token_out);
 
-int __cdecl cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags)
+int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags)
 {
   int unqualified_token;
   return cxx_lookup_scope_name_with_unqualified_token(lookup_state, token_out, lookup_flags, &unqualified_token);
 }
 
-int __cdecl cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_out, int lookup_flags, int *unqualified_token_out)
+int cxx_lookup_scope_name_with_unqualified_token(void *lookup_state, int *token_out, int lookup_flags, int *unqualified_token_out)
 {
   int lookup_status;
   int inherited_access;

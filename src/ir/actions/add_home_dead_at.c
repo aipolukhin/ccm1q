@@ -1,13 +1,13 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern size_t __cdecl lib_strlen(const char *Str);
-extern unsigned int __cdecl allocate_action_bytes(unsigned int *, size_t);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
-extern int __cdecl ins_action2(SdsBasicBlock *owner, SdsEventHandleRecord *handle, SdsAction *action, unsigned short owner_flags);
-SdsAction *__cdecl add_home_dead_at(SdsBasicBlock *owner, SdsEventHandleRecord *handle, char *Source);
+extern SdsAction **alloc_action(SdsAction **output);
+extern size_t lib_strlen(const char *Str);
+extern unsigned int allocate_action_bytes(unsigned int *, size_t);
+extern char *lib_strcpy(char *Destination, const char *Source);
+extern int ins_action2(SdsBasicBlock *owner, SdsEventHandleRecord *handle, SdsAction *action, unsigned short owner_flags);
+SdsAction *add_home_dead_at(SdsBasicBlock *owner, SdsEventHandleRecord *handle, char *Source);
 
-SdsAction *__cdecl add_home_dead_at(
+SdsAction *add_home_dead_at(
         SdsBasicBlock *owner,
         SdsEventHandleRecord *handle,
         char *Source)

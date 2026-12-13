@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 extern char anonymous_valued_label_name[4];
 extern int token_position;
 extern char labels_used;
-int __cdecl new_valued_label_symbol(int label_value, int symbol_class);
-
-int __cdecl new_valued_label_symbol(int label_value, int symbol_class)
+int new_valued_label_symbol(int label_value, int symbol_class)
 {
   int symbol;
   int symbol_out;

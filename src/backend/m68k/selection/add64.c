@@ -1,8 +1,6 @@
 /* Add two unsigned two-word integers and return the carry out of the high word. */
 #include "compiler_abi.h"
-int __cdecl add64(unsigned int *high_part, unsigned int *low_part, unsigned int *addend_high, unsigned int *addend_low);
-
-int __cdecl add64(unsigned int *high_part, unsigned int *low_part, unsigned int *addend_high, unsigned int *addend_low)
+int add64(unsigned int *high_part, unsigned int *low_part, unsigned int *addend_high, unsigned int *addend_low)
 {
   int low_carry;
 

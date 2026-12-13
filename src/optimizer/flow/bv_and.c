@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_bv_and_svect[];
 extern char str_bv_and_count[];
 extern char str_bv_and_dvect[];
-void __cdecl bv_and(unsigned int *destination_chunk, int *source_chunk);
-
-void __cdecl bv_and(unsigned int *destination_chunk, int *source_chunk)
+void bv_and(unsigned int *destination_chunk, int *source_chunk)
 {
   unsigned int word_index;
 

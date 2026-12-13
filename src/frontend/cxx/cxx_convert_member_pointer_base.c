@@ -1,18 +1,18 @@
 /* Selects the member-pointer representation and adjustment for conversion between a base and a derived class. */
 #include "compiler_abi.h"
-extern int __cdecl cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
-extern int __cdecl ccm_template_error(char *Source);
+extern int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
+extern int ccm_template_error(char *Source);
 extern char str_mptrcast[];
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl cxx_has_virtual_base(SdsSymbol *class_or_base);
-extern SdsExpression *__cdecl cxx_build_member_pointer_conversion(SdsExpression *operand, SdsSymbol *source_class, SdsSymbol *target_class, unsigned int first_adjustment, unsigned int second_adjustment, int conversion_mode);
-extern void *__cdecl copy_type_derivations(SdsTypeHeader *type_header, int, int);
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern int __cdecl set_derivation_at(int, int, int, int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-SdsExpression *__cdecl cxx_convert_member_pointer_base(SdsExpression *operand, SdsSymbol *derived_class, SdsSymbol *base_record, int reverse_conversion);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int cxx_has_virtual_base(SdsSymbol *class_or_base);
+extern SdsExpression *cxx_build_member_pointer_conversion(SdsExpression *operand, SdsSymbol *source_class, SdsSymbol *target_class, unsigned int first_adjustment, unsigned int second_adjustment, int conversion_mode);
+extern void *copy_type_derivations(SdsTypeHeader *type_header, int, int);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern int set_derivation_at(int, int, int, int);
+extern int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *cxx_convert_member_pointer_base(SdsExpression *operand, SdsSymbol *derived_class, SdsSymbol *base_record, int reverse_conversion);
 
-SdsExpression *__cdecl cxx_convert_member_pointer_base(
+SdsExpression *cxx_convert_member_pointer_base(
         SdsExpression *operand,
         SdsSymbol *derived_class,
         SdsSymbol *base_record,

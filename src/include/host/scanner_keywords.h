@@ -27,8 +27,8 @@ _Static_assert(sizeof(ScannerKeyword) == 12 &&
 extern ScannerKeyword keyword_table[];
 extern ScannerKeyword *keyword_buckets[KEYWORD_BUCKET_COUNT];
 
-int __cdecl string_hash16(const char *text);
-ScannerKeyword *__cdecl build_keyword_buckets(int strict_c_syntax);
-short __cdecl find_hashed_name(const char *spelling);
+int string_hash16(const char *text);
+ScannerKeyword *build_keyword_buckets(int strict_c_syntax);
+short find_hashed_name(const char *spelling);
 
 #endif

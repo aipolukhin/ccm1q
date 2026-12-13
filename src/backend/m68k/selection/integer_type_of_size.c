@@ -10,9 +10,7 @@ extern short short_type_width;
 extern unsigned int long_type_header[2];
 extern char unsigned_long_type_header;
 extern short int_type_width;
-SdsTypeHeader *__cdecl integer_type_of_size(int object_size, int signed_requested);
-
-SdsTypeHeader *__cdecl integer_type_of_size(int object_size, int signed_requested)
+SdsTypeHeader *integer_type_of_size(int object_size, int signed_requested)
 {
   if ( int_type_width >= object_size )
   {

@@ -1,21 +1,19 @@
 #include "compiler_abi.h"
-extern int __cdecl reads_volatile(int);
-extern int __cdecl header_is_bit_field(unsigned char *);
-extern int __cdecl sizeof_units(unsigned char *);
+extern int reads_volatile(int);
+extern int header_is_bit_field(unsigned char *);
+extern int sizeof_units(unsigned char *);
 extern SdsReuseEntry *reuse_entries;
-extern int __cdecl trkreg(int, int, int, char, int);
+extern int trkreg(int, int, int, char, int);
 extern unsigned int register_masks[24];
 extern int registers_taken;
 extern unsigned int ccm_internal_stack_adjustment;
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern void *__cdecl backend_copy_expression_node(const void *);
-extern unsigned int __cdecl make_pointer_type(unsigned int *, unsigned int *);
-extern int __cdecl backend_type_class(unsigned char *);
-extern int __cdecl alias_class_merge(int, int);
-extern int __cdecl types_compatible(unsigned char *, unsigned char *);
-unsigned int __cdecl track_register_expression(int tracked_register, int tracked_expression);
-
-unsigned int __cdecl track_register_expression(int tracked_register, int tracked_expression)
+extern int copy_words8(unsigned int *, unsigned int *);
+extern void *backend_copy_expression_node(const void *);
+extern unsigned int make_pointer_type(unsigned int *, unsigned int *);
+extern int backend_type_class(unsigned char *);
+extern int alias_class_merge(int, int);
+extern int types_compatible(unsigned char *, unsigned char *);
+unsigned int track_register_expression(int tracked_register, int tracked_expression)
 {
   unsigned int result;
   unsigned int pointer_type[2];

@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
-SdsSpillBookkeeping *__cdecl spill_list_unlink(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
+SdsSpillBookkeeping *spill_list_unlink(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
 
-SdsSpillBookkeeping *__cdecl spill_list_unlink(
+SdsSpillBookkeeping *spill_list_unlink(
         SdsSpillBookkeeping *record,
         SdsSpillBookkeeping **head)
 {

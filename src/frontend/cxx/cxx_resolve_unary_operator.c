@@ -1,18 +1,16 @@
 /* Resolves unary and postfix operators on class operands with the original conversion mask and postfix int argument. */
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *operand_type);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl is_struct_or_union_type(const SdsTypeHeader *source_type);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *operand_type);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
 extern int cxx_operator_conversion_mask;
-extern int __cdecl cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
+extern int cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
 extern SdsTypeHeader int_type_header;
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
-extern int __cdecl cxx_rank_operator_conversion(SdsSymbol *conversion_member);
-int __cdecl cxx_resolve_unary_operator(int operator_token, SdsExpression **operand_slot, unsigned char *operand_reference, int postfix);
-
-int __cdecl cxx_resolve_unary_operator(int operator_token, SdsExpression **operand_slot, unsigned char *operand_reference, int postfix)
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
+extern int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
+int cxx_resolve_unary_operator(int operator_token, SdsExpression **operand_slot, unsigned char *operand_reference, int postfix)
 {
     int overload_found;
     SdsTypeDescriptor *class_descriptor;

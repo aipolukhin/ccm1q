@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_is_opc[];
-int __cdecl is_opc(int node);
-
-int __cdecl is_opc(int node)
+int is_opc(int node)
 {
   int result;
 

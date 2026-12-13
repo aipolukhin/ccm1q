@@ -4,34 +4,32 @@
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 extern int next_token();
-extern char __cdecl ccm_raw_template_message(char *Source);
+extern char ccm_raw_template_message(char *Source);
 extern char str_multiple_access_specifier_for_ba[];
 extern char *copy_token_name();
-extern SdsSymbol *__cdecl cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_global_scope, int *qualification_out);
+extern SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_global_scope, int *qualification_out);
 extern char str_union_cannot_be_base_class[];
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern char __cdecl report_error_with_text(char *Format, int);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern char report_error_with_text(char *Format, int);
 extern char str_specified_as_base_class_mor[];
 extern char identifier_text;
-extern int __cdecl cxx_class_base_relationship(int target_class, SdsSymbol *base_scan);
+extern int cxx_class_base_relationship(int target_class, SdsSymbol *base_scan);
 extern char str_inaccessible_base_of_previ[];
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char anonymous_base_record_name[4];
-extern int __cdecl make_tagged_type(int, int);
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
-extern unsigned int __cdecl cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
+extern int make_tagged_type(int, int);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+extern unsigned int cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
 extern int allocation_size;
 extern char str_invalid_base_class_name[];
 extern char str_base_class_name_expected[];
 extern char str_name_missing_from_base_class_lis[];
 extern int unget_token();
-extern int __cdecl expect_token(int);
+extern int expect_token(int);
 extern int cxx_base_flags;
-extern int __cdecl cxx_count_inherited_pure_virtuals(SdsSymbol *, SdsSymbol **visited, int *count);
-int __cdecl cxx_parse_base_classes(SdsSymbol *derived_class, int private_default);
-
-int __cdecl cxx_parse_base_classes(SdsSymbol *derived_class, int private_default)
+extern int cxx_count_inherited_pure_virtuals(SdsSymbol *, SdsSymbol **visited, int *count);
+int cxx_parse_base_classes(SdsSymbol *derived_class, int private_default)
 {
   unsigned int existing_base_type;
   int inherited_pure_count;

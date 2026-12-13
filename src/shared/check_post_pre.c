@@ -4,27 +4,25 @@
 #include "compiler_operators.h"
 extern int lib_printf(const char *const Format, ...);
 extern char str_check_post_pre_begin[];
-extern SdsPendingAddressIncrement *__cdecl reset_counter_once(int reset);
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern SdsExpression *__cdecl make_typed_constant(unsigned int, unsigned int *);
+extern SdsPendingAddressIncrement *reset_counter_once(int reset);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 extern unsigned int long_type_header[2];
 extern char str_match_en[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char address_update_after_trace_end[];
-extern void __cdecl copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 extern char str_no_match_en[];
 extern char address_update_before_trace_end[];
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern SdsExpression *__cdecl make_assignment(int, unsigned char *, SdsExpression *node);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl make_addition_expression(SdsExpression *first, SdsExpression *second);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int __cdecl backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int flags);
+extern SdsExpression *make_int_constant(unsigned int);
+extern SdsExpression *make_assignment(int, unsigned char *, SdsExpression *node);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern int backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int flags);
 extern SdsInstructionRule *ccm1q_ref_operand_decrement_in_place_or_increment_in_place_rules;
 extern char str_check_post_pre_done[];
-int check_post_pre();
-
 int check_post_pre()
 {
   int result;

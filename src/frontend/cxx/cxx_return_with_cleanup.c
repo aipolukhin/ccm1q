@@ -1,31 +1,29 @@
 /* Prepares a reference or object return value, preserves it across temporary destruction, and emits the cleanups for scopes being left. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern char __cdecl ccm_raw_template_message(char *);
+extern char ccm_raw_template_message(char *);
 extern char str_returning_reference_to_temporary[];
-extern char __cdecl report_message_0x12(char *);
+extern char report_message_0x12(char *);
 extern char str_returning_reference_to_auto[];
-extern int __cdecl derivation_has_kind8(SdsTypeHeader *);
+extern int derivation_has_kind8(SdsTypeHeader *);
 extern SdsTypeHeader return_type;
-extern int __cdecl cxx_passes_class_copy(const SdsTypeHeader *);
-extern void __cdecl make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-extern int __cdecl make_temporary(SdsTypeHeader *);
+extern int cxx_passes_class_copy(const SdsTypeHeader *);
+extern void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
+extern int make_temporary(SdsTypeHeader *);
 extern int home_frames_off;
-extern SdsExpression *__cdecl cxx_copy_construct(SdsExpression *, SdsExpression *);
-extern unsigned short *__cdecl copy_expression_tree(unsigned int *);
+extern SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
+extern unsigned short *copy_expression_tree(unsigned int *);
 extern SdsExpression *return_location;
-extern SdsExpression *__cdecl make_assignment(int, unsigned char *, SdsExpression *);
-extern int __cdecl make_comma_expression(int, unsigned char *, unsigned char *);
-extern SdsAction *__cdecl add_statement_expression(int);
-extern int __cdecl make_indirection(unsigned char *);
+extern SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
+extern int make_comma_expression(int, unsigned char *, unsigned char *);
+extern SdsAction *add_statement_expression(int);
+extern int make_indirection(unsigned char *);
 extern int return_in_memory;
-extern SdsExpression *__cdecl cxx_destroy_temporaries(SdsExpression **, int);
-extern void __cdecl add_or_note_expression(int);
+extern SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
+extern void add_or_note_expression(int);
 extern int cxx_temporaries_pending;
-extern void __cdecl cxx_emit_scope_destructors(int);
-void __cdecl cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups);
-
-void __cdecl cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
+extern void cxx_emit_scope_destructors(int);
+void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
 {
   if ( derivation_has_kind8(&return_type) )
   {

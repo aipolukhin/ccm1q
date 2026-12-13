@@ -1,17 +1,15 @@
 /* Checks whether a class member reference has a usable implicit object and reports a missing object. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
+extern int header_is_function(SdsTypeHeader *type_header);
 extern int cxx_explicit_scope;
 extern SdsClassLookupState cxx_class_depth;
 extern SdsClassLookupState name_lookup_cache;
-extern SdsSymbol *__cdecl cxx_this_symbol(void);
-extern char __cdecl report_error_with_text(char *Format, int);
+extern SdsSymbol *cxx_this_symbol(void);
+extern char report_error_with_text(char *Format, int);
 extern char str_no_object_for_member[];
 extern char identifier_text;
-int __cdecl cxx_validate_implicit_member_object(SdsSymbol *member_record);
-
-int __cdecl cxx_validate_implicit_member_object(SdsSymbol *member_record)
+int cxx_validate_implicit_member_object(SdsSymbol *member_record)
 {
   if ( (member_record->flags & 0x400) != 0 )
     return 0;

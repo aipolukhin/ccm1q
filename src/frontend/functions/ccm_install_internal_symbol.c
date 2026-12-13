@@ -2,11 +2,11 @@
 #include "compiler_abi.h"
 
 extern ccm1q_symbol_view *identifier_buckets[256];
-extern int __cdecl identifier_hash(const char *identifier);
-int __cdecl ccm_install_internal_symbol(int symbol_address, int minimum_scope);
+extern int identifier_hash(const char *identifier);
+int ccm_install_internal_symbol(int symbol_address, int minimum_scope);
 
 /* O(n) time for n examined links and O(1) additional space. */
-int __cdecl ccm_install_internal_symbol(int symbol_address, int minimum_scope)
+int ccm_install_internal_symbol(int symbol_address, int minimum_scope)
 {
     ccm1q_symbol_view *symbol = (ccm1q_symbol_view *)symbol_address;
     ccm1q_symbol_view *previous = 0;

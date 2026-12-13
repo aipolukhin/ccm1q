@@ -1,10 +1,10 @@
 /* Searches the class and its bases, recording the member, base path, effective access and virtual owner. Returns -1 for no match, 0 for a unique match and 1 for ambiguity. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol *__cdecl cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern int __cdecl cxx_class_base_relationship(int, SdsSymbol *);
+extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern int cxx_class_base_relationship(int, SdsSymbol *);
 extern int cxx_conflicting_base_path;
 struct CxxLookupPath
 {
@@ -13,9 +13,9 @@ struct CxxLookupPath
   int virtual_edge;
 };
 
-int __cdecl cxx_find_member_in_base_graph(SdsSymbol *scope_class, int is_virtual_edge, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode, const struct CxxLookupPath *parent_path, unsigned int *virtual_owner_out);
+int cxx_find_member_in_base_graph(SdsSymbol *scope_class, int is_virtual_edge, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode, const struct CxxLookupPath *parent_path, unsigned int *virtual_owner_out);
 
-static int __cdecl find_member_in_base_graph(
+static int find_member_in_base_graph(
         SdsSymbol *scope_class,
         int is_virtual_edge,
         SdsSymbol **member_out,
@@ -26,7 +26,7 @@ static int __cdecl find_member_in_base_graph(
         unsigned int *virtual_owner_out,
         int initial_access);
 
-int __cdecl cxx_find_member_in_base_graph(
+int cxx_find_member_in_base_graph(
         SdsSymbol *scope_class,
         int is_virtual_edge,
         SdsSymbol **member_out,
@@ -40,7 +40,7 @@ int __cdecl cxx_find_member_in_base_graph(
                               lookup_mode, parent_path, virtual_owner_out, 0);
 }
 
-int __cdecl cxx_lookup_unqualified_member(
+int cxx_lookup_unqualified_member(
     SdsSymbol *scope_class, SdsSymbol **member_out,
     SdsTypeHeader **path_out, int *access_out, char lookup_mode, int next_token_code)
 {
@@ -49,7 +49,7 @@ int __cdecl cxx_lookup_unqualified_member(
                                   lookup_mode, 0, &virtual_owner, next_token_code);
 }
 
-static int __cdecl find_member_in_base_graph(
+static int find_member_in_base_graph(
         SdsSymbol *scope_class,
         int is_virtual_edge,
         SdsSymbol **member_out,

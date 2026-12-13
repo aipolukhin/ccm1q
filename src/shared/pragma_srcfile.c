@@ -3,34 +3,32 @@
 #include "cxx_parse_state.h"
 #include "source_listing.h"
 #include "scanner_tokens.h"
-extern unsigned int __cdecl ccm_scan_token(unsigned char *, int);
-extern unsigned int __cdecl token_decimal_value(unsigned char *, int);
-extern unsigned int __cdecl scan_signed_decimal(unsigned char *);
-extern unsigned int __cdecl listing_source_line(int);
+extern unsigned int ccm_scan_token(unsigned char *, int);
+extern unsigned int token_decimal_value(unsigned char *, int);
+extern unsigned int scan_signed_decimal(unsigned char *);
+extern unsigned int listing_source_line(int);
 extern int diagnostic_position;
 extern SdsAction *add_listing_suspend();
 extern char home_frames_wanted;
 extern char source_listing_open;
 extern char presumed_name_known;
-extern int __cdecl malloc_or_fatal(size_t Size);
+extern int malloc_or_fatal(size_t Size);
 extern int include_stack;
 extern int unit_symbol;
 extern char labels_used;
 extern int presumed_name_depth;
 extern SdsAction *add_listing_resume();
 extern int close_unit_symbol(void);
-extern void __cdecl lib_free(void *Block);
+extern void lib_free(void *Block);
 extern char source_file_name;
-extern int __cdecl copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
-extern int __cdecl join_path(char *Str, char *Source);
+extern int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
+extern int join_path(char *Str, char *Source);
 extern char srcpath_directory;
-extern int __cdecl is_absolute_path(char *Str);
-extern SdsAction *__cdecl bb_aopen(char *Source);
-extern int __cdecl begin_unit(char *Source, int);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern int is_absolute_path(char *Str);
+extern SdsAction *bb_aopen(char *Source);
+extern int begin_unit(char *Source, int);
+extern int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_srcfile[];
-short pragma_srcfile();
-
 short pragma_srcfile()
 {
   bool depth_edge; // cf

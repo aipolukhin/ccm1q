@@ -5,42 +5,40 @@
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 extern SdsSymbol *diagnostic_function_symbol;
-extern int __cdecl get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
+extern int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern SdsNameListBlock *cxx_inline_fragments;
 extern int cxx_saved_inline_count;
 extern SdsNameListBlock *cxx_inline_scope_markers;
 extern SdsSymbol *current_function_symbol;
-extern int __cdecl cxx_count_function_parameters(int *, const SdsTypeHeader *, unsigned int);
-extern char __cdecl ccm_template_error(char *) __attribute__((noreturn));
+extern int cxx_count_function_parameters(int *, const SdsTypeHeader *, unsigned int);
+extern char ccm_template_error(char *) __attribute__((noreturn));
 extern char str_cxxinlf[];
 extern char str_cxxinlf_2[];
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *);
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **, SdsSymbol **);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
-extern int __cdecl header_is_arithmetic(SdsTypeHeader *);
-extern int __cdecl has_side_effects(int);
-extern void __cdecl cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *, int);
-extern int __cdecl make_temporary(SdsTypeHeader *);
-extern unsigned short *__cdecl copy_expression_tree(unsigned int *);
-extern SdsExpression *__cdecl make_assignment(int, unsigned char *, SdsExpression *);
-extern int __cdecl make_comma_expression(int, unsigned char *, unsigned char *);
-extern int __cdecl cxx_copy_saved_argument_parameters(SdsSymbol *);
-extern SdsExpression *__cdecl cxx_copy_saved_argument_tree(unsigned int *, SdsSymbol *, SdsSymbol **);
-extern SdsExpression *__cdecl cxx_substitute_inline_arguments(SdsExpression *, SdsSymbol *const *, SdsExpression *const *, int, int *);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *);
+extern SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
+extern int header_is_arithmetic(SdsTypeHeader *);
+extern int has_side_effects(int);
+extern void cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *, int);
+extern int make_temporary(SdsTypeHeader *);
+extern unsigned short *copy_expression_tree(unsigned int *);
+extern SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
+extern int make_comma_expression(int, unsigned char *, unsigned char *);
+extern int cxx_copy_saved_argument_parameters(SdsSymbol *);
+extern SdsExpression *cxx_copy_saved_argument_tree(unsigned int *, SdsSymbol *, SdsSymbol **);
+extern SdsExpression *cxx_substitute_inline_arguments(SdsExpression *, SdsSymbol *const *, SdsExpression *const *, int, int *);
+extern SdsExpression *make_int_constant(unsigned int);
 extern SdsTypeHeader void_type_header;
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
-extern int __cdecl derivation_has_kind8(SdsTypeHeader *);
-extern int __cdecl header_is_void(unsigned char *);
-extern SdsExpression *__cdecl make_unary_node(unsigned char, unsigned int, unsigned int *);
-extern int __cdecl cxx_argument_tree_count(const SdsExpression *);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+extern int derivation_has_kind8(SdsTypeHeader *);
+extern int header_is_void(unsigned char *);
+extern SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
+extern int cxx_argument_tree_count(const SdsExpression *);
 extern int cxx_suppress_lifetime_inlining;
-extern short __cdecl queue_cxx_static_initializer(SdsSymbol *);
-extern char __cdecl report_warning_with_text(char *, int);
+extern short queue_cxx_static_initializer(SdsSymbol *);
+extern char report_warning_with_text(char *, int);
 extern char str_inline_used_before_definition[];
-int __cdecl cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree, SdsTypeHeader *result_type);
-
-int __cdecl cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree, SdsTypeHeader *result_type)
+int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree, SdsTypeHeader *result_type)
 {
   SdsSymbol *callee = diagnostic_function_symbol;
   if ( (callee->flags & 0x4000) != 0 && callee->record_class == 8 )

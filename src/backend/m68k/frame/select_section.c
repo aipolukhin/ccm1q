@@ -1,17 +1,15 @@
 #include "compiler_abi.h"
 #include "driver_regions.h"
 extern int current_section;
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_doreg[];
 extern char drop_region_open;
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *region_directive;
 extern FILE *asm_output;
-extern int __cdecl lib_flsbuf(int Ch, FILE *File);
-extern unsigned int __cdecl check_output_stream(FILE *);
-int __cdecl select_section(int section);
-
-int __cdecl select_section(int section)
+extern int lib_flsbuf(int Ch, FILE *File);
+extern unsigned int check_output_stream(FILE *);
+int select_section(int section)
 {
   int result;
 

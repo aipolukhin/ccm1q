@@ -9,19 +9,17 @@ extern char identifier_text;
 extern char str_vfcall[];
 extern char virtual_call_class_separator[];
 extern char virtual_call_method_separator[];
-extern int __cdecl get_compiler_list_entry(const SdsNameListBlock *head, int index, int count, int forward);
-extern char *__cdecl backend_save_operand_text(char *text);
-extern char *__cdecl lib_strcpy(char *destination, const char *source);
-extern char *__cdecl lib_strcat(char *destination, const char *source);
-extern size_t __cdecl lib_strlen(const char *text);
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *symbol_out, char *identifier, char symbol_class, int hash_it);
+extern int get_compiler_list_entry(const SdsNameListBlock *head, int index, int count, int forward);
+extern char *backend_save_operand_text(char *text);
+extern char *lib_strcpy(char *destination, const char *source);
+extern char *lib_strcat(char *destination, const char *source);
+extern size_t lib_strlen(const char *text);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *identifier, char symbol_class, int hash_it);
 extern int ccm_new_internal_name_id(void);
-extern SdsNameListBlock *__cdecl append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
-extern int __cdecl symbol_list_contains(const SdsSymbol *record, SdsNameListBlock *const *head);
-extern void __cdecl ccm_restore_diagnostic_text(char *destination, char *source);
-SdsSymbol *__cdecl cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method);
-
-SdsSymbol *__cdecl cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method)
+extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+extern int symbol_list_contains(const SdsSymbol *record, SdsNameListBlock *const *head);
+extern void ccm_restore_diagnostic_text(char *destination, char *source);
+SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method)
 {
     /* Byte 0x12 of a virtual method stores a one-based thunk index. */
     unsigned short *index = &method->virtual_method_index;

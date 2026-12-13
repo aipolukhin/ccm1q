@@ -1,24 +1,22 @@
 #include "compiler_abi.h"
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern unsigned int __cdecl hex_text_slot_a(SdsDerivationEntry *);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern unsigned int hex_text_slot_a(SdsDerivationEntry *);
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char type_dump_comment_prefix[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
-extern char *__cdecl lib_strcat(char *Destination, const char *Source);
+extern int print_hex_word(FILE *Stream, int);
+extern char *lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcat(char *Destination, const char *Source);
 extern char type_dump_open_parenthesis[];
 extern char type_dump_close_parenthesis[];
 extern char ccm1q_ref_text_c_0[];
-extern int __cdecl ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 extern char ccm1q_ref_text_v_0[];
 extern char str_s_3[];
 extern char type_dump_separator[];
 extern char type_dump_line_end[];
 extern char empty_type_dump_suffix[4];
 extern char empty_type_dump_name[4];
-int __cdecl dump_type_line(SdsTypeHeader *type_header, int indent, FILE *stream, const char *symbol_name);
-
-int __cdecl dump_type_line(SdsTypeHeader *type_header, int indent, FILE *stream, const char *symbol_name)
+int dump_type_line(SdsTypeHeader *type_header, int indent, FILE *stream, const char *symbol_name)
 {
   int type_class;
   char *class_text;

@@ -1,16 +1,16 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
-extern int __cdecl cxx_visit_base_once(SdsSymbol *, SdsSymbol **, int *);
-SdsSymbol *__cdecl find_conversion_operator(SdsSymbol *class_record, int (__cdecl *rank_callback)(SdsSymbol *), unsigned int *ambiguous_out, int access_class, int access_flags);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int header_is_function(SdsTypeHeader *type_header);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int lib_strcmp(const char *Str1, const char *Str2);
+extern int cxx_visit_base_once(SdsSymbol *, SdsSymbol **, int *);
+SdsSymbol *find_conversion_operator(SdsSymbol *class_record, int (*rank_callback)(SdsSymbol *), unsigned int *ambiguous_out, int access_class, int access_flags);
 
-SdsSymbol *__cdecl find_conversion_operator(
+SdsSymbol *find_conversion_operator(
         SdsSymbol *class_record,
-        int (__cdecl *rank_callback)(SdsSymbol *),
+        int (*rank_callback)(SdsSymbol *),
         unsigned int *ambiguous_out,
         int access_class,
         int access_flags)

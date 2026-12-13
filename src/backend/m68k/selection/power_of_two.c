@@ -5,9 +5,7 @@ extern int sign_bit_masks_below[];
 extern int power_value;
 extern int sign_bit_masks[34];
 extern int power_exponent;
-int *__cdecl power_of_two(int number);
-
-int *__cdecl power_of_two(int number)
+int *power_of_two(int number)
 {
   int width;
 

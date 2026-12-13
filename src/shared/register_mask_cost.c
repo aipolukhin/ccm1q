@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl register_mask_cost(int mask, int pair_flag);
-
-int __cdecl register_mask_cost(int mask, int pair_flag)
+int register_mask_cost(int mask, int pair_flag)
 {
   int i;
   int cost;

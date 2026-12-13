@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 extern int ccm1q_ref_membership;
-extern int __cdecl block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
-int __cdecl relation_covers(SdsSourceFlowBlock *first);
-
-int __cdecl relation_covers(SdsSourceFlowBlock *first)
+extern int block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
+int relation_covers(SdsSourceFlowBlock *first)
 {
   int member_index;
   unsigned int *member_chunk;

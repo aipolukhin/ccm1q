@@ -1,21 +1,19 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int __cdecl item_tree(int);
-extern int __cdecl ccm_template_error(char *Source);
+extern int item_tree(int);
+extern int ccm_template_error(char *Source);
 extern char str_fold_last[];
-extern int __cdecl find_single_occurrence(SdsExpression *node, int);
-extern int __cdecl same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
-extern int *__cdecl mark_label_flag2(int, int);
+extern int find_single_occurrence(SdsExpression *node, int);
+extern int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
+extern int *mark_label_flag2(int, int);
 extern int lib_printf(const char *const Format, ...);
 extern char str_fold_last_action[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char fold_last_trace_separator[];
 extern char str_into_7[];
 extern char fold_last_trace_end[];
-int __cdecl fold_last(int fold_block, int definition_item, int use_reference);
-
-int __cdecl fold_last(int fold_block, int definition_item, int use_reference)
+int fold_last(int fold_block, int definition_item, int use_reference)
 {
   int definition_action;
   SdsTypeHeader *assignment_node;

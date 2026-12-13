@@ -2,23 +2,21 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern SdsNameListBlock *__cdecl reverse_symbol_list_blocks(SdsNameListBlock *head);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-extern unsigned int __cdecl cxx_compare_base_conversion_types(SdsTypeHeader *type_header, SdsTypeHeader *source, SdsTypeHeader *, int);
-extern int __cdecl class_object_or_reference(SdsTypeHeader *type_header, int);
-extern int __cdecl get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
-extern void *__cdecl lib_memcpy(void *, const void *Src, size_t Size);
+extern SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
+extern unsigned int cxx_compare_base_conversion_types(SdsTypeHeader *type_header, SdsTypeHeader *source, SdsTypeHeader *, int);
+extern int class_object_or_reference(SdsTypeHeader *type_header, int);
+extern int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
+extern void *lib_memcpy(void *, const void *Src, size_t Size);
 extern unsigned char selected_call_ranks[CXX_CONVERSION_RANK_BYTES];
-extern int __cdecl vfree(char *, unsigned int);
+extern int vfree(char *, unsigned int);
 extern char *saved_token_pool;
-extern char __cdecl cxx_report_qualified_call_error(SdsSymbol *, char *, SdsTypeHeader *);
+extern char cxx_report_qualified_call_error(SdsSymbol *, char *, SdsTypeHeader *);
 extern char str_call_to_function_is_ambiguo[];
-SdsSymbol *__cdecl cxx_choose_overload_candidate(int *candidate_count, int supplied_arguments, SdsNameListBlock *head, SdsExpression *const *argument_nodes, char *const *conversion_rank_rows, SdsSymbol *base_record);
-
-SdsSymbol *__cdecl cxx_choose_overload_candidate(int *candidate_count, int supplied_arguments, SdsNameListBlock *head, SdsExpression *const *argument_nodes, char *const *conversion_rank_rows, SdsSymbol *base_record)
+SdsSymbol *cxx_choose_overload_candidate(int *candidate_count, int supplied_arguments, SdsNameListBlock *head, SdsExpression *const *argument_nodes, char *const *conversion_rank_rows, SdsSymbol *base_record)
 {
   SdsNameListBlock *block;
   int index;

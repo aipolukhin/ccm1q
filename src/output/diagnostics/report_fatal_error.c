@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char diagnostic_message;
-extern char __cdecl report_diagnostic(unsigned int);
-char __cdecl report_fatal_error(char *message_text);
-
-char __cdecl report_fatal_error(char *message_text)
+extern char report_diagnostic(unsigned int);
+char report_fatal_error(char *message_text)
 {
   lib_strcpy(&diagnostic_message, message_text);
   return report_diagnostic(0x209u);

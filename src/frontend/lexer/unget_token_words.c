@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_ungettok[];
 extern char position_saved;
 extern int scanned_token;
 extern int spare_token;
-int unget_token_words();
-
 int unget_token_words()
 {
   int last_scanned_token;

@@ -1,11 +1,9 @@
 /* Checks for a conditional node with assignment-compatible value operands that both contain an indirection. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl types_assignable(unsigned int *, unsigned int *, int);
-extern SdsExpression *__cdecl cxx_find_indirection_operand(const SdsExpression *);
-int __cdecl cxx_is_class_conditional(const SdsExpression *expression);
-
-int __cdecl cxx_is_class_conditional(const SdsExpression *expression)
+extern int types_assignable(unsigned int *, unsigned int *, int);
+extern SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
+int cxx_is_class_conditional(const SdsExpression *expression)
 {
   if ( expression->opcode != EXPR_CONDITIONAL )
     return 0;

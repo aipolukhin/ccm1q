@@ -10,8 +10,8 @@ typedef char ccm1q_flow_next_offset[(__builtin_offsetof(ccm1q_flow_link_prefix,n
 extern ccm1q_flow_link_prefix *ccm1q_flow_head;
 extern ccm1q_flow_link_prefix *ccm1q_flow_tail;
 extern ccm1q_u32 ccm1q_flow_ordinal;
-ccm1q_flow_link_prefix *__cdecl ccm1q_flow_append(ccm1q_flow_link_prefix *);
-ccm1q_flow_link_prefix *__cdecl ccm1q_flow_append(ccm1q_flow_link_prefix *link)
+ccm1q_flow_link_prefix *ccm1q_flow_append(ccm1q_flow_link_prefix *);
+ccm1q_flow_link_prefix *ccm1q_flow_append(ccm1q_flow_link_prefix *link)
 {
     link->next = 0;
     link->previous = ccm1q_flow_tail;

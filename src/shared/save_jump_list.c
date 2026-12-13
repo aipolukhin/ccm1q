@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-unsigned int *__cdecl save_jump_list(unsigned int *current_jumps, unsigned int *saved_jumps);
-
-unsigned int *__cdecl save_jump_list(unsigned int *current_jumps, unsigned int *saved_jumps)
+unsigned int *save_jump_list(unsigned int *current_jumps, unsigned int *saved_jumps)
 {
   int saved_target;
 

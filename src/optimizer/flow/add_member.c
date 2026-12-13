@@ -2,10 +2,8 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-extern unsigned int *__cdecl allocate_loop_members_chunk(unsigned int *allocation_out);
-unsigned int *__cdecl add_member(int loop_address, int block_address, char member_flags);
-
-unsigned int *__cdecl add_member(int loop_address, int block_address, char member_flags)
+extern unsigned int *allocate_loop_members_chunk(unsigned int *allocation_out);
+unsigned int *add_member(int loop_address, int block_address, char member_flags)
 {
     SdsLoopRecord *loop = (SdsLoopRecord *)loop_address;
     SdsLoopMembers **link = &loop->members;

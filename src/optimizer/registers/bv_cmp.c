@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_bv_cmp_svect[];
 extern char str_bv_cmp_count[];
 extern char str_bv_cmp_dvect[];
-int __cdecl bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-
-int __cdecl bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second)
+int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second)
 {
   unsigned int i;
 

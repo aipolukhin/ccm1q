@@ -2,10 +2,8 @@
 #include "compiler_operators.h"
 extern int poll_break();
 extern int poll_break_counter;
-extern void __cdecl repl_auto(unsigned int event_index, SdsExpression *load_parent, SdsExpression *address_node, int allow_direct);
-void __cdecl repl_tree(unsigned int event_index, SdsExpression *load_parent, int allow_direct);
-
-void __cdecl repl_tree(unsigned int event_index, SdsExpression *load_parent, int allow_direct)
+extern void repl_auto(unsigned int event_index, SdsExpression *load_parent, SdsExpression *address_node, int allow_direct);
+void repl_tree(unsigned int event_index, SdsExpression *load_parent, int allow_direct)
 {
   int opcode;
 

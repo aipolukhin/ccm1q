@@ -2,35 +2,35 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
-extern SdsTypeDescriptor *__cdecl complete_struct_descriptor(SdsTypeHeader *type_header);
-extern void *__cdecl cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
+extern SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
+extern void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
 extern int cxx_explicit_scope;
 extern int cxx_lookup_pending;
 extern int next_token();
-extern char __cdecl ccm_raw_template_message(char *Source);
+extern char ccm_raw_template_message(char *Source);
 extern char str_invalid_member_name_expression[];
 extern int unget_token();
-extern SdsSymbol *__cdecl cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
-extern char *__cdecl cxx_class_name_text(SdsSymbol *class_record);
-extern char __cdecl report_error_with_two_texts(char *Format, int, int);
+extern SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
+extern char *cxx_class_name_text(SdsSymbol *class_record);
+extern char report_error_with_two_texts(char *Format, int, int);
 extern char str_not_a_base_class_of[];
-extern char __cdecl cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
-extern int __cdecl cxx_lookup_scope_name_with_unqualified_token(
+extern char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
+extern int cxx_lookup_scope_name_with_unqualified_token(
     void *lookup_state, int *token_out, int lookup_flags, int *unqualified_token_out);
-extern void __cdecl cxx_parse_operator_name(int *operator_token_out, SdsTypeHeader *type_header);
+extern void cxx_parse_operator_name(int *operator_token_out, SdsTypeHeader *type_header);
 extern int cxx_operator_symbol;
 extern SdsTypeHeader cxx_operator_type;
-extern int __cdecl cxx_parse_qualified_destructor_name(int *token_out, SdsClassLookupState *lookup_state);
+extern int cxx_parse_qualified_destructor_name(int *token_out, SdsClassLookupState *lookup_state);
 extern char identifier_text;
 extern char identifier_text_second[];
-extern SdsSymbol *__cdecl cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
-extern char __cdecl cxx_append_identifier_component(char *name_component);
-extern int __cdecl cxx_lookup_unqualified_member(
+extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
+extern char cxx_append_identifier_component(char *name_component);
+extern int cxx_lookup_unqualified_member(
     SdsSymbol *scope_class, SdsSymbol **member_out,
     SdsTypeHeader **path_out, int *access_out, char lookup_mode, int next_token_code);
-SdsSymbol *__cdecl cxx_find_member(int member_token, SdsTypeHeader *object_type, SdsTypeHeader **path_out, int *access_out);
+SdsSymbol *cxx_find_member(int member_token, SdsTypeHeader *object_type, SdsTypeHeader **path_out, int *access_out);
 
-SdsSymbol *__cdecl cxx_find_member(
+SdsSymbol *cxx_find_member(
         int member_token,
         SdsTypeHeader *object_type,
         SdsTypeHeader **path_out,

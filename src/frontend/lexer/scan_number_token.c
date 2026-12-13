@@ -5,11 +5,9 @@ extern int source_getc();
 extern char identifier_extra_char;
 extern int lib_mb_cur_max;
 extern char *lib_pctype;
-extern int __cdecl lib_isctype(int C, int Type);
-extern int __cdecl src_push(int);
-short __cdecl scan_number_token(int unused, char first_char);
-
-short __cdecl scan_number_token(int unused, char first_char)
+extern int lib_isctype(int C, int Type);
+extern int src_push(int);
+short scan_number_token(int unused, char first_char)
 {
   int class_bits;
   int after_exponent;

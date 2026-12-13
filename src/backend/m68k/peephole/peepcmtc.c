@@ -12,16 +12,14 @@ extern PeepholeStage peephole_after_increment_of_move_destination;
 extern PeepholeStage peephole_after_move_to_address_register;
 extern PeepholeStage peephole_after_move_from_address_register;
 extern PeepholeStage peephole_after_long_register_move;
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_peepcmtc_bad_state[];
-extern int __cdecl peep_abort_window(int);
-extern char *__cdecl lib_strcat(char *Destination, const char *Source);
-extern size_t __cdecl lib_strlen(const char *Str);
-extern int __cdecl lib_fputc(int Character, FILE *Stream);
+extern int peep_abort_window(int);
+extern char *lib_strcat(char *Destination, const char *Source);
+extern size_t lib_strlen(const char *Str);
+extern int lib_fputc(int Character, FILE *Stream);
 extern FILE *asm_output;
-char *__cdecl peepcmtc(char character);
-
-char *__cdecl peepcmtc(char character)
+char *peepcmtc(char character)
 {
   char *result;
   char character_text[4];

@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 extern char float_rules_flag;
-int __cdecl unary_float_conversion(int opcode, int type_class);
-
-int __cdecl unary_float_conversion(int opcode, int type_class)
+int unary_float_conversion(int opcode, int type_class)
 {
   if ( float_rules_flag )
     return 0;

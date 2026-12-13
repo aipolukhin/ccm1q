@@ -1,15 +1,13 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 extern char compile_abort_reported;
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern int ccm_raw_template_message(char *Source);
 extern char str_compile_aborted[];
-extern void __cdecl __noreturn lib_longjmp(jmp_buf Buf, int Value);
+extern void __noreturn lib_longjmp(jmp_buf Buf, int Value);
 extern jmp_buf compile_abort_jump;
 extern int error_count;
 extern int next_token();
-int __cdecl error_resync(short resync_flags);
-
-int __cdecl error_resync(short resync_flags)
+int error_resync(short resync_flags)
 {
   int result;
 

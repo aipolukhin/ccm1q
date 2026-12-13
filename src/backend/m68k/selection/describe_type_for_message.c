@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 extern char type_text_buffer;
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern char *__cdecl lib_strcat(char *Destination, const char *Source);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern char *lib_strcat(char *Destination, const char *Source);
 extern char str_const_2[];
 extern char str_volatile_2[];
 extern char str_pointer[];
@@ -10,9 +10,7 @@ extern char str_const_4[];
 extern char str_volatile_4[];
 extern char str_unsigned_2[];
 extern const char *base_type_names[];
-char *__cdecl describe_type_for_message(SdsTypeHeader *type_header);
-
-char *__cdecl describe_type_for_message(SdsTypeHeader *type_header)
+char *describe_type_for_message(SdsTypeHeader *type_header)
 {
   char derivation_bits;
 

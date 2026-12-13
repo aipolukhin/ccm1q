@@ -7,7 +7,7 @@ enum {
     POWER_EXPONENT = 3,
 };
 
-void __cdecl read_memory_option(int letter, char *text)
+void read_memory_option(int letter, char *text)
 {
     char *end;
     int number = (int)lib_strtol(text, &end, 0);

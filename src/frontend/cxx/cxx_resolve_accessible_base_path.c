@@ -1,11 +1,9 @@
 /* Walks base paths, propagates access restrictions and detects ambiguity between distinct base subobjects. */
 #include "compiler_abi.h"
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern int cxx_conflicting_base_path;
-SdsSymbol *__cdecl cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
-
-SdsSymbol *__cdecl cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out)
+SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out)
 {
   SdsSymbol *chosen_base;
   int chosen_access;

@@ -4,13 +4,13 @@
 /* Test the whole node for a descendant with opcode 32. */
 
 
-extern ccm1q_u32 __cdecl ccm1q_node_test(const void *);
-extern ccm1q_u32 __cdecl ccm1q_node_contains32(const void *);
-extern void *__cdecl ccm1q_node_payload(const void *);
+extern ccm1q_u32 ccm1q_node_test(const void *);
+extern ccm1q_u32 ccm1q_node_contains32(const void *);
+extern void *ccm1q_node_payload(const void *);
 
-extern void __cdecl ccm1q_record_existing(void *);
-void *__cdecl ccm1q_set_node_record(void *, const void *);
-void *__cdecl ccm1q_set_node_record(void *input, const void *node)
+extern void ccm1q_record_existing(void *);
+void *ccm1q_set_node_record(void *, const void *);
+void *ccm1q_set_node_record(void *input, const void *node)
 {
     ccm1q_u8 *record = (ccm1q_u8 *)input;
     if (ccm1q_node_test(node) || ccm1q_node_contains32(node)) {

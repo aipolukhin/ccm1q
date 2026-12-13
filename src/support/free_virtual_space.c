@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
-extern void __cdecl release_counted_block(int, void *Block, int);
+extern void release_counted_block(int, void *Block, int);
 extern char str_buffers[];
 extern char str_buf_descrs[];
 extern char str_buf_descr_ptrs[];
 extern char str_virtual_space_3[];
-void __cdecl free_virtual_space(unsigned short *Block);
-
-void __cdecl free_virtual_space(unsigned short *Block)
+void free_virtual_space(unsigned short *Block)
 {
   int i;
 

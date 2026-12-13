@@ -7,15 +7,15 @@
 extern int next_token(void);
 extern char *copy_token_name(void);
 extern int cxx_copy_lookup_state(void *, const void *);
-extern SdsSymbol *__cdecl cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
-extern char __cdecl cxx_report_ambiguous_lookup(int, int, int);
-extern char __cdecl cxx_check_member_access(SdsSymbol *, int, SdsSymbol *,
+extern SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **, int *, int *, void *, char);
+extern char cxx_report_ambiguous_lookup(int, int, int);
+extern char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *,
                                           SdsTypeHeader *, int, SdsTypeHeader *, int);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-extern int __cdecl types_assignable(unsigned int *, unsigned int *, int);
-extern int __cdecl expect_token(int);
+extern void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
+extern int types_assignable(unsigned int *, unsigned int *, int);
+extern int expect_token(int);
 extern int unget_token(void);
-extern char __cdecl ccm_raw_template_message(char *);
+extern char ccm_raw_template_message(char *);
 extern SdsClassLookupState cxx_active_lookup;
 extern int cxx_simple_cast_token_count;
 extern const unsigned char cxx_simple_cast_tokens[];
@@ -23,9 +23,7 @@ extern const unsigned char cxx_simple_cast_type_kinds[];
 extern char str_member_expected[];
 extern char str_destructor_name_mismatch[];
 extern char str_erroneous_type_destructor[];
-void __cdecl cxx_report_bad_member_access(SdsTypeHeader *pointer_type);
-
-void __cdecl cxx_report_bad_member_access(SdsTypeHeader *pointer_type)
+void cxx_report_bad_member_access(SdsTypeHeader *pointer_type)
 {
     enum { TOKEN_IDENTIFIER = 57, TOKEN_SCOPE = 53, TOKEN_COMPLEMENT = 41 };
     SdsTypeHeader qualified_type;

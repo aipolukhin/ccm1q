@@ -4,22 +4,20 @@ extern int run_code_peepholer();
 extern FILE *asm_output;
 extern FILE *final_output;
 extern FILE debug_output_file;
-extern int __cdecl stream_close_checked(FILE *Stream);
+extern int stream_close_checked(FILE *Stream);
 extern char keep_output_flag;
 extern char *output_file_name;
 extern char output_base_name;
-extern int __cdecl derive_output_name(char *Str, char *Source);
+extern int derive_output_name(char *Str, char *Source);
 extern char ccm1q_ref_text_s_16[];
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
-extern char *__cdecl path_basename(char *Str);
+extern char *lib_strcpy(char *Destination, const char *Source);
+extern char *path_basename(char *Str);
 extern char str_file_name_conflict[];
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char standard_output_filename[];
-extern int __cdecl lib_access(const char *FileName, int AccessMode);
-extern int __cdecl lib_remove(const char *FileName);
+extern int lib_access(const char *FileName, int AccessMode);
+extern int lib_remove(const char *FileName);
 extern int error_count;
-int finish_output();
-
 int finish_output()
 {
   int result;

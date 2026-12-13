@@ -2,9 +2,7 @@
 #include "compiler_abi.h"
 #include "float_record.h"
 
-unsigned int __cdecl ccm1q_encode_pair(unsigned int *destination, const SdsFloatRecord *record);
-
-unsigned int __cdecl ccm1q_encode_pair(unsigned int *destination, const SdsFloatRecord *record)
+unsigned int ccm1q_encode_pair(unsigned int *destination, const SdsFloatRecord *record)
 {
     unsigned int sign_word = record->flags & SDS_FLOAT_SIGN ? 0x80000000u : 0u;
     unsigned int nan_flags = record->flags & SDS_FLOAT_NAN_MASK;

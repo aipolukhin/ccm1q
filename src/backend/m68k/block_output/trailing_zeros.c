@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl trailing_zeros(unsigned int zero_word);
-
-int __cdecl trailing_zeros(unsigned int zero_word)
+int trailing_zeros(unsigned int zero_word)
 {
   int zeros;
 

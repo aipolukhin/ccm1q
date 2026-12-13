@@ -1,17 +1,15 @@
 #include "compiler_abi.h"
-extern int __cdecl invalidate_reuse_of(int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern int invalidate_reuse_of(int);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern SdsReuseEntry *reuse_entries;
-extern void __cdecl copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern int __cdecl types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
-extern SdsExpression *__cdecl make_register_node(unsigned int, unsigned int *);
-extern int __cdecl ccm_same_expression(int, int);
-extern int __cdecl vfree(char *, unsigned int);
+extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
+extern SdsExpression *make_register_node(unsigned int, unsigned int *);
+extern int ccm_same_expression(int, int);
+extern int vfree(char *, unsigned int);
 extern void *node_pool;
-int __cdecl invalidate_reuse_through(int invalid_through);
-
-int __cdecl invalidate_reuse_through(int invalid_through)
+int invalidate_reuse_through(int invalid_through)
 {
   int result;
   SdsTypeHeader register_type;

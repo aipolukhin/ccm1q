@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-int __cdecl is_foldable_leaf(int node_address);
-
-int __cdecl is_foldable_leaf(int node_address)
+extern int header_is_pointer(SdsTypeHeader *type_header);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+int is_foldable_leaf(int node_address)
 {
   int result;
 

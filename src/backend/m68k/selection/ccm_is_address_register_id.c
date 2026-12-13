@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl ccm_is_address_register_id(int register_id);
-
-int __cdecl ccm_is_address_register_id(int register_id)
+int ccm_is_address_register_id(int register_id)
 {
   int result;
 

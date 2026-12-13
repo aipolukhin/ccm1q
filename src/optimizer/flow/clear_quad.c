@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-unsigned int *__cdecl clear_quad(unsigned int *words);
-
-unsigned int *__cdecl clear_quad(unsigned int *words)
+unsigned int *clear_quad(unsigned int *words)
 {
   *words = 0;
   words[1] = 0;

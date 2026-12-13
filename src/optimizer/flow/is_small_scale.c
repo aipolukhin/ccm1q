@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl is_small_scale(int step);
-
-int __cdecl is_small_scale(int step)
+int is_small_scale(int step)
 {
   int result;
 

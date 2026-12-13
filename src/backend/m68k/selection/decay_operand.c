@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern void __cdecl cxx_normalize_member_or_constant_operand(SdsExpression **);
-extern int __cdecl type_base_code(unsigned char *);
-extern unsigned int __cdecl take_address(unsigned char *);
-extern int __cdecl ccm_header_base_step(int, int);
-extern unsigned int __cdecl make_pointer_type(unsigned char *, unsigned char *);
-unsigned char *__cdecl decay_operand(unsigned char *operand);
-
-unsigned char *__cdecl decay_operand(unsigned char *operand)
+extern void cxx_normalize_member_or_constant_operand(SdsExpression **);
+extern int type_base_code(unsigned char *);
+extern unsigned int take_address(unsigned char *);
+extern int ccm_header_base_step(int, int);
+extern unsigned int make_pointer_type(unsigned char *, unsigned char *);
+unsigned char *decay_operand(unsigned char *operand)
 {
   int base_code;
   unsigned char element_type[8];

@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 extern int ccm1q_index_chunks;
-extern int __cdecl add_location_life(int, int, int, int);
-int __cdecl mark_frame_lives(int variable, int frame_offset);
-
-int __cdecl mark_frame_lives(int variable, int frame_offset)
+extern int add_location_life(int, int, int, int);
+int mark_frame_lives(int variable, int frame_offset)
 {
   int result;
   char chunk_flags;

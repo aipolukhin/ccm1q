@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-void __cdecl reset_expression_rewrite_state(int node_address);
-
-void __cdecl reset_expression_rewrite_state(int node_address)
+void reset_expression_rewrite_state(int node_address)
 {
   SdsExpression *node = (SdsExpression *)node_address;
   int opcode;

@@ -2,34 +2,32 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern int __cdecl make_tagged_type(int, int);
-extern unsigned int __cdecl cxx_allocate_single_object(SdsTypeHeader *type_header);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *__cdecl make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern unsigned int __cdecl cxx_copy_stable_object_expression(SdsExpression *);
-extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *);
-extern SdsExpression *__cdecl make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern int __cdecl has_side_effects(int);
-extern SdsSymbol *__cdecl cxx_find_virtual_base_list(SdsSymbol *class_record);
-extern SdsSymbol *__cdecl cxx_append_virtual_base_initializers(int, int, SdsSymbol *descriptor, SdsSymbol *, int);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl cxx_build_subobject_constructor(SdsTypeHeader *source, SdsSymbol *, SdsSymbol *base_record, int);
-extern void __cdecl append_expression_sequence(SdsExpression **, SdsExpression *);
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern int make_tagged_type(int, int);
+extern unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern unsigned int cxx_copy_stable_object_expression(SdsExpression *);
+extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+extern SdsExpression *copy_expression_tree(unsigned int *);
+extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+extern int has_side_effects(int);
+extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
+extern SdsSymbol *cxx_append_virtual_base_initializers(int, int, SdsSymbol *descriptor, SdsSymbol *, int);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int cxx_build_subobject_constructor(SdsTypeHeader *source, SdsSymbol *, SdsSymbol *base_record, int);
+extern void append_expression_sequence(SdsExpression **, SdsExpression *);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbas[];
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern SdsExpression *__cdecl cxx_build_vtable_initializers(SdsSymbol *, SdsExpression *);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern SdsExpression *cxx_build_vtable_initializers(SdsSymbol *, SdsExpression *);
 extern char str_vbst[];
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
+extern int header_is_function(SdsTypeHeader *type_header);
 extern char str_ivbp[];
-extern int __cdecl cxx_is_constructed_aggregate(SdsTypeHeader *type);
-extern unsigned int __cdecl cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
-SdsExpression *__cdecl cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);
-
-SdsExpression *__cdecl cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode)
+extern int cxx_is_constructed_aggregate(SdsTypeHeader *type);
+extern unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
+extern SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
+SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode)
 {
   SdsExpression *allocation_destination;
   SdsExpression *stabilization_destination;

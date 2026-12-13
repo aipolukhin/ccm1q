@@ -4,14 +4,14 @@
 /* Test the whole node for a descendant with opcode 32. */
 
 
-extern ccm1q_u32 __cdecl ccm1q_node_test(const void *);
-extern ccm1q_u32 __cdecl ccm1q_node_contains32(const void *);
-extern void *__cdecl ccm1q_node_payload(const void *);
+extern ccm1q_u32 ccm1q_node_test(const void *);
+extern ccm1q_u32 ccm1q_node_contains32(const void *);
+extern void *ccm1q_node_payload(const void *);
 
 extern void *ccm1q_selected_record;
-extern void __cdecl ccm1q_prepare_record(void *, ccm1q_i32);
-ccm1q_u32 __cdecl ccm1q_prepare_node_record(void *, const void *);
-ccm1q_u32 __cdecl ccm1q_prepare_node_record(void *input, const void *node)
+extern void ccm1q_prepare_record(void *, ccm1q_i32);
+ccm1q_u32 ccm1q_prepare_node_record(void *, const void *);
+ccm1q_u32 ccm1q_prepare_node_record(void *input, const void *node)
 {
     ccm1q_u8 *record = (ccm1q_u8 *)ccm1q_selected_record;
     ccm1q_u32 result;

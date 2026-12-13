@@ -2,11 +2,9 @@
  * edge from a predecessor dominated by the current block. */
 #include "compiler_abi.h"
 #include "dominator_links.h"
-extern unsigned int __cdecl add_natural_loop(SdsSourceFlowBlock *, SdsSourceFlowBlock *);
-extern int __cdecl block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
-int __cdecl find_back_edges(SdsSourceFlowBlock *first);
-
-int __cdecl find_back_edges(SdsSourceFlowBlock *first)
+extern unsigned int add_natural_loop(SdsSourceFlowBlock *, SdsSourceFlowBlock *);
+extern int block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
+int find_back_edges(SdsSourceFlowBlock *first)
 {
   int result;
   SdsSourceFlowBlock *predecessor;

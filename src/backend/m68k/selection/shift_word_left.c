@@ -1,9 +1,7 @@
 /* Shift the word left and return its original high bit. */
 #include "compiler_abi.h"
 
-int __cdecl shift_word_left(unsigned int *word, int shift_count, unsigned int fill_bits);
-
-int __cdecl shift_word_left(unsigned int *word, int shift_count, unsigned int fill_bits)
+int shift_word_left(unsigned int *word, int shift_count, unsigned int fill_bits)
 {
     unsigned int original = *word;
     if (shift_count < 32)

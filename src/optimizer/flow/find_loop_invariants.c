@@ -2,16 +2,14 @@
 #include "options_file.h"
 extern int invariant_analysis_first_block;
 extern char has_inline_asm;
-extern void __cdecl invariants_over_loops(int);
+extern void invariants_over_loops(int);
 extern int ccm1q_ref_loop_roots;
 extern int lib_printf(const char *const Format, ...);
 extern char str_loop_invariants[];
-extern unsigned int __cdecl dump_block_predecessors(int);
-extern void __cdecl dump_dominators_and_loops(const SdsSourceFlowBlock *);
-extern unsigned int __cdecl dump_blocks(int);
-int __cdecl find_loop_invariants(int first_block);
-
-int __cdecl find_loop_invariants(int first_block)
+extern unsigned int dump_block_predecessors(int);
+extern void dump_dominators_and_loops(const SdsSourceFlowBlock *);
+extern unsigned int dump_blocks(int);
+int find_loop_invariants(int first_block)
 {
   int result;
 

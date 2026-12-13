@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 extern int new_pred_chunk(void);
-void __cdecl add_predecessor(int successor_block, int predecessor_block);
-
-void __cdecl add_predecessor(int successor_block, int predecessor_block)
+void add_predecessor(int successor_block, int predecessor_block)
 {
   int new_chunk;
   int entry_index;

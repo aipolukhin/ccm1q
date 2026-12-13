@@ -2,17 +2,17 @@
 #include "compiler_abi.h"
 #include "scanner_token_source.h"
 
-extern void __cdecl out_align(int alignment);
-extern void __cdecl out_char(int character);
+extern void out_align(int alignment);
+extern void out_char(int character);
 extern int source_getc(void);
-extern int __cdecl src_push(int character);
-extern char __cdecl ccm_raw_template_message(char *message);
+extern int src_push(int character);
+extern char ccm_raw_template_message(char *message);
 extern unsigned char suppress_quoted_newline_diagnostic;
 extern char str_illegal_newline_in_character_or_s[];
 extern char str_empty_character_literal_2[];
-char __cdecl copy_quoted_literal(const ccm1q_scanner_token_view *token, int delimiter, int wide_literal);
+char copy_quoted_literal(const ccm1q_scanner_token_view *token, int delimiter, int wide_literal);
 
-char __cdecl copy_quoted_literal(
+char copy_quoted_literal(
     const ccm1q_scanner_token_view *token, int delimiter, int wide_literal)
 {
     out_align(scanner_token_source_line(token));

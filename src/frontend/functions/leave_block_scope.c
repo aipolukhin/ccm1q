@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 extern int current_block_scope;
 extern int advance_counter(void);
-int __cdecl leave_block_scope(int advance);
-
-int __cdecl leave_block_scope(int advance)
+int leave_block_scope(int advance)
 {
   int result;
 

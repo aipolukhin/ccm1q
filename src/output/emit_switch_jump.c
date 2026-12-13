@@ -3,10 +3,10 @@
 #include "options_file.h"
 extern char *register_names;
 extern short function_pointer_width;
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern int ccm_raw_template_message(char *Source);
 extern char str_switch_range_too_large_for_force[];
-extern int __cdecl fits_signed(int, int);
-extern unsigned char *__cdecl gensym(unsigned int);
+extern int fits_signed(int, int);
+extern unsigned char *gensym(unsigned int);
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_move_pc_3[];
@@ -16,9 +16,7 @@ extern char str_move_pc[];
 extern char str_jmp_pc[];
 extern char ccm1q_ref_text_dc_l[];
 extern char ccm1q_ref_text_dc_w[];
-char *__cdecl emit_switch_jump(unsigned int label, int range, int register_index, char index_size);
-
-char *__cdecl emit_switch_jump(unsigned int label, int range, int register_index, char index_size)
+char *emit_switch_jump(unsigned int label, int range, int register_index, char index_size)
 {
   const char *move_label;
   const char *scaled_label;

@@ -2,11 +2,11 @@
 #include "compiler_abi.h"
 #include "subexpression_analysis.h"
 
-extern void __cdecl subtract_tree_counts(SdsExpression *tree, int decrement);
+extern void subtract_tree_counts(SdsExpression *tree, int decrement);
 
 extern char backend_opcode_class_flags[98];
 
-void __cdecl subtract_tree_counts(SdsExpression *tree, int decrement)
+void subtract_tree_counts(SdsExpression *tree, int decrement)
 {
   if (!tree)
     return;

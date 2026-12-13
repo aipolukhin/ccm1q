@@ -2,7 +2,7 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 extern int next_token(void);
-extern char __cdecl ccm_raw_template_message(char *message);
+extern char ccm_raw_template_message(char *message);
 extern char str_missing_2[];
 extern char str_template_declarations_not_proces[];
 int cxx_skip_unsupported_template(void);

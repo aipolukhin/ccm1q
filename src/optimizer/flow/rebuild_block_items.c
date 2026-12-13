@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int *__cdecl rebuild_block_items(unsigned int *block);
-
-int *__cdecl rebuild_block_items(unsigned int *block)
+int *rebuild_block_items(unsigned int *block)
 {
   int *result;
   int *action_with_item;

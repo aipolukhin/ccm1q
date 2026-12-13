@@ -1,16 +1,14 @@
 /* Counts inherited pure virtual members minus overrides while counting each virtual base only once. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern int __cdecl cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
-extern char __cdecl ccm_template_error(char *message) __attribute__((noreturn));
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int header_is_function(SdsTypeHeader *type_header);
+extern int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
+extern char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_pvcnt[];
-int __cdecl cxx_count_inherited_pure_virtuals(SdsSymbol *class_record, SdsSymbol **visited, int *count);
-
-int __cdecl cxx_count_inherited_pure_virtuals(SdsSymbol *class_record, SdsSymbol **visited, int *count)
+int cxx_count_inherited_pure_virtuals(SdsSymbol *class_record, SdsSymbol **visited, int *count)
 {
   int pure_virtual_count;
   SdsSymbol *cursor;

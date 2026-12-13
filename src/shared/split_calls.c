@@ -1,16 +1,14 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl split_conditional_values(int **, int *, void *, int, int *);
-extern int __cdecl ccm_template_error(char *Source);
+extern unsigned int split_conditional_values(int **, int *, void *, int, int *);
+extern int ccm_template_error(char *Source);
 extern char str_split_calls_1_bad_action[];
 extern char str_split_calls_1[];
 extern char str_split_calls_1_bad_action_3[];
 extern char str_split_calls_1_3[];
-extern unsigned int __cdecl split_calls_in_tree(int **, int *, int);
+extern unsigned int split_calls_in_tree(int **, int *, int);
 extern char str_split_calls_bad_action[];
 extern char str_split_calls[];
-int __cdecl split_calls(int *block);
-
-int __cdecl split_calls(int *block)
+int split_calls(int *block)
 {
   int expression_calls_split;
   int exit_calls_split;

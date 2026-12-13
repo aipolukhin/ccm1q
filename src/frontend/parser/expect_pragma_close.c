@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern unsigned int __cdecl ccm_scan_token(unsigned char *, int);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern unsigned int ccm_scan_token(unsigned char *, int);
+extern int ccm_raw_template_message(char *Source);
 extern char str_extra_tokens_on_pragma_line[];
 extern char str_invalid_pragma_argument[];
-short expect_pragma_close();
-
 short expect_pragma_close()
 {
   short close_code;

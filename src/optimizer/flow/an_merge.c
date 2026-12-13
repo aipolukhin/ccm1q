@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_an_merge_unknown_action[];
-int __cdecl an_merge(int start_action);
-
-int __cdecl an_merge(int start_action)
+int an_merge(int start_action)
 {
   int result;
   int merge_action;

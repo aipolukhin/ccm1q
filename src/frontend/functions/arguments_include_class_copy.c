@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-int __cdecl arguments_include_class_copy(int expression_address);
-
-int __cdecl arguments_include_class_copy(int expression_address)
+int arguments_include_class_copy(int expression_address)
 {
   const SdsExpression *expression = (const SdsExpression *)expression_address;
   int right_flagged;

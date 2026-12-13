@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned int __cdecl arguments_include_class_copy(unsigned int);
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern unsigned int __cdecl float_classes_allowed(int, int, int);
-int __cdecl find_argument_sequence(int expression_address, unsigned char *conflict);
-
-int __cdecl find_argument_sequence(int expression_address, unsigned char *conflict)
+extern unsigned int arguments_include_class_copy(unsigned int);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern unsigned int float_classes_allowed(int, int, int);
+int find_argument_sequence(int expression_address, unsigned char *conflict)
 {
   SdsExpression *expression = (SdsExpression *)expression_address;
   unsigned char discarded_conflict;

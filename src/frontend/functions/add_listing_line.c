@@ -2,12 +2,10 @@
 #include "ir_action_codes.h"
 extern int current_block;
 extern int last_listing_line_number;
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern int __cdecl insert_action_before_tail(unsigned int *, int, unsigned short);
+extern SdsAction **alloc_action(SdsAction **output);
+extern int insert_action_before_tail(unsigned int *, int, unsigned short);
 extern int last_action_kind;
-SdsAction *__cdecl add_listing_line(unsigned int line_number);
-
-SdsAction *__cdecl add_listing_line(unsigned int line_number)
+SdsAction *add_listing_line(unsigned int line_number)
 {
   if ( last_action_kind == 9 )
   {

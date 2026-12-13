@@ -3,26 +3,24 @@
 #include "ir_data_actions.h"
 #include "nominal_record_fields.h"
 #include "compiler_operators.h"
-extern char *__cdecl backend_save_operand_text(char *Source);
+extern char *backend_save_operand_text(char *Source);
 extern char identifier_text;
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char str_init_2[];
-extern char __cdecl cxx_append_identifier_component(char *name_component);
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
+extern char cxx_append_identifier_component(char *name_component);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern SdsSymbol *ccm1q_ref_symbol_out;
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern SdsTypeHeader shift_count_type;
 extern int ccm_new_internal_name_id();
-extern unsigned char *__cdecl gensym(unsigned int);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int __cdecl type_alignment(SdsTypeHeader *type_header);
-extern void __cdecl ccm_restore_diagnostic_text(char *Destination, char *Source);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern SdsExpression *__cdecl make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
-SdsExpression *__cdecl cxx_make_static_initializer_guard(SdsSymbol *object_record);
-
-SdsExpression *__cdecl cxx_make_static_initializer_guard(SdsSymbol *object_record)
+extern unsigned char *gensym(unsigned int);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern int type_alignment(SdsTypeHeader *type_header);
+extern void ccm_restore_diagnostic_text(char *Destination, char *Source);
+extern SdsExpression *make_int_constant(unsigned int);
+extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *object_record)
 {
   unsigned int guard_alignment;
   SdsExpression *guard_expression;

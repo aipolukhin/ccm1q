@@ -1,21 +1,21 @@
 /* Adds the virtual-base start marker, records each virtual base once and allocates its object offset. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_vbst[];
 extern int allocation_size;
 extern SdsSymbol *cxx_current_class;
 extern char str_vboa[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern unsigned int __cdecl cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
-extern int __cdecl cxx_needs_virtual_base_offset_slot(const SdsSymbol *);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern unsigned int cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
+extern int cxx_needs_virtual_base_offset_slot(const SdsSymbol *);
 extern char str_vbas[];
-extern int __cdecl cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
-void __cdecl cxx_place_virtual_base_members(SdsSymbol *root_class, SdsSymbol **visited, int *count);
+extern int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
+void cxx_place_virtual_base_members(SdsSymbol *root_class, SdsSymbol **visited, int *count);
 
-void __cdecl cxx_place_virtual_base_members(
+void cxx_place_virtual_base_members(
         SdsSymbol *root_class,
         SdsSymbol **visited,
         int *count)

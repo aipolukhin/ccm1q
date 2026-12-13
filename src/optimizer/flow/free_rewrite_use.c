@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern int *__cdecl free_objdef(int owner, int record_index);
+extern int *free_objdef(int owner, int record_index);
 extern SdsSourceRewriteUse *rewrite_use_free_list;
-SdsSourceRewriteUse *__cdecl free_rewrite_use(SdsSourceRewriteUse *use);
-
-SdsSourceRewriteUse *__cdecl free_rewrite_use(SdsSourceRewriteUse *use)
+SdsSourceRewriteUse *free_rewrite_use(SdsSourceRewriteUse *use)
 {
   int index;
   int index_count;

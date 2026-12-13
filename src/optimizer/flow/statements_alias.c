@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern int __cdecl chkalias(int, int);
-int __cdecl statements_alias(int first_item, int second_item);
-
-int __cdecl statements_alias(int first_item, int second_item)
+extern int chkalias(int, int);
+int statements_alias(int first_item, int second_item)
 {
   int second_alias_class;
   int *second_reference;

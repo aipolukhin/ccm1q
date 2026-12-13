@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern int __cdecl bv_test(unsigned int *, unsigned int);
-extern int __cdecl list_contains(unsigned int *, int);
+extern int bv_test(unsigned int *, unsigned int);
+extern int list_contains(unsigned int *, int);
 extern int ccm1q_ref_membership;
-int __cdecl successor_has_bit(int block_address, unsigned int membership_index);
-
-int __cdecl successor_has_bit(int block_address, unsigned int membership_index)
+int successor_has_bit(int block_address, unsigned int membership_index)
 {
   SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
   int target_count;

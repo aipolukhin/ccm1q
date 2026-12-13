@@ -342,9 +342,9 @@ struct _iobuf
   char *_tmpfname;
 };
 
-typedef int (__cdecl *_CoreCrtNonSecureSearchSortCompareFunction)(const void *, const void *);
+typedef int (*_CoreCrtNonSecureSearchSortCompareFunction)(const void *, const void *);
 
-typedef void (__cdecl *_crt_signal_t)(int);
+typedef void (*_crt_signal_t)(int);
 
 typedef int __time32_t;
 

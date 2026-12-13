@@ -3,14 +3,14 @@
 #include "ir_action_codes.h"
 extern int home_frames_off;
 extern int statement_kinds_seen;
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern size_t __cdecl lib_strlen(const char *Str);
-extern int *__cdecl allocate_action_bytes(int *, short);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
-extern int __cdecl insert_action_before_tail(unsigned int *, int, unsigned short);
+extern SdsAction **alloc_action(SdsAction **output);
+extern size_t lib_strlen(const char *Str);
+extern int *allocate_action_bytes(int *, short);
+extern char *lib_strcpy(char *Destination, const char *Source);
+extern int insert_action_before_tail(unsigned int *, int, unsigned short);
 extern int current_block;
 
-SdsAction *__cdecl add_data_address(unsigned int section, unsigned int size_bytes, unsigned int type_code, char *address_text)
+SdsAction *add_data_address(unsigned int section, unsigned int size_bytes, unsigned int type_code, char *address_text)
 {
   short text_length;
   SdsAction *action;

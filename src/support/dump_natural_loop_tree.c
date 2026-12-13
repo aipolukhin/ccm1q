@@ -1,7 +1,7 @@
 /* Print each loop, then its children and siblings in tree order. */
 #include "compiler_abi.h"
 extern int lib_fprintf(FILE *, const char *, ...);
-extern int __cdecl print_loop_block(FILE *, const SdsSourceFlowBlock *, char);
+extern int print_loop_block(FILE *, const SdsSourceFlowBlock *, char);
 
 typedef struct SdsDumpLoopChunk {
     const struct SdsDumpLoopChunk *next;
@@ -22,10 +22,10 @@ typedef struct SdsDumpLoop {
 
 _Static_assert(__builtin_offsetof(SdsDumpLoop, header_flags) == 24, "loop header flags offset");
 _Static_assert(__builtin_offsetof(SdsDumpLoopChunk, flags) == 104, "loop member flags offset");
-void __cdecl dump_natural_loop_tree(FILE *, const SdsDumpLoop *);
+void dump_natural_loop_tree(FILE *, const SdsDumpLoop *);
 
 /* O(l + m) time for l loops and m members, O(d) stack for nesting depth d. */
-void __cdecl dump_natural_loop_tree(FILE *stream, const SdsDumpLoop *first_loop)
+void dump_natural_loop_tree(FILE *stream, const SdsDumpLoop *first_loop)
 {
     for (const SdsDumpLoop *loop = first_loop; loop; loop = loop->sibling) {
         lib_fprintf(stream, "%4u", loop->level);

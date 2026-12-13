@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_chkalias_tcb[];
 extern unsigned int shift_count_type_class;
 extern unsigned int char_type_class;
 extern char str_chkalias[];
-int __cdecl chkalias(int first_class, int second_class);
-
-int __cdecl chkalias(int first_class, int second_class)
+int chkalias(int first_class, int second_class)
 {
   int result;
 

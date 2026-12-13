@@ -6,28 +6,28 @@
 
 typedef struct SdsExpression SdsExpression;
 
-extern ccm1q_expression_view *__cdecl parse_unary(int parse_flags, ccm1q_u8 *pending_indirection);
-extern ccm1q_expression_view *__cdecl parse_nested(int minimum_precedence, int parse_flags);
-extern ccm1q_expression_view *__cdecl apply_pending_indirection(ccm1q_expression_view *node, ccm1q_u8 *pending_indirection);
-extern ccm1q_expression_view *__cdecl make_assignment(int opcode, ccm1q_expression_view *left, ccm1q_expression_view *right);
-extern ccm1q_expression_view *__cdecl make_binary_expression(int opcode, ccm1q_expression_view *left, ccm1q_expression_view *right);
-extern ccm1q_expression_view *__cdecl make_conditional(ccm1q_expression_view *first, ccm1q_expression_view *second, ccm1q_expression_view *third);
-extern ccm1q_expression_view *__cdecl make_logical_not(ccm1q_expression_view *node);
-extern ccm1q_expression_view *__cdecl make_int_constant(int value);
-extern SdsExpression *__cdecl make_member_access(SdsExpression *object, SdsExpression *member_pointer, int through_pointer);
-extern unsigned int __cdecl filter_operator_token(int minimum_precedence);
-extern int __cdecl next_token(void);
-extern int __cdecl unget_token(void);
-extern int __cdecl cxx_resolve_binary_operator(int, SdsExpression **, unsigned char *, SdsExpression **);
-extern void __cdecl cxx_convert_condition(SdsExpression **, char);
-extern int __cdecl expect_token(int token);
+extern ccm1q_expression_view *parse_unary(int parse_flags, ccm1q_u8 *pending_indirection);
+extern ccm1q_expression_view *parse_nested(int minimum_precedence, int parse_flags);
+extern ccm1q_expression_view *apply_pending_indirection(ccm1q_expression_view *node, ccm1q_u8 *pending_indirection);
+extern ccm1q_expression_view *make_assignment(int opcode, ccm1q_expression_view *left, ccm1q_expression_view *right);
+extern ccm1q_expression_view *make_binary_expression(int opcode, ccm1q_expression_view *left, ccm1q_expression_view *right);
+extern ccm1q_expression_view *make_conditional(ccm1q_expression_view *first, ccm1q_expression_view *second, ccm1q_expression_view *third);
+extern ccm1q_expression_view *make_logical_not(ccm1q_expression_view *node);
+extern ccm1q_expression_view *make_int_constant(int value);
+extern SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_pointer, int through_pointer);
+extern unsigned int filter_operator_token(int minimum_precedence);
+extern int next_token(void);
+extern int unget_token(void);
+extern int cxx_resolve_binary_operator(int, SdsExpression **, unsigned char *, SdsExpression **);
+extern void cxx_convert_condition(SdsExpression **, char);
+extern int expect_token(int token);
 
 extern ccm1q_u8 no_effect_reported;
 extern ccm1q_u32 cxx_nested_expression_depth;
 
-ccm1q_expression_view *__cdecl parse_operator(
+ccm1q_expression_view *parse_operator(
     int minimum_precedence, int parse_flags, ccm1q_u8 *pending_indirection);
-ccm1q_expression_view *__cdecl parse_operator(
+ccm1q_expression_view *parse_operator(
     int minimum_precedence, int parse_flags, ccm1q_u8 *pending_indirection)
 {
     ccm1q_expression_view *left;

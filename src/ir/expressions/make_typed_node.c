@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
-extern SdsExpression **__cdecl node_allocate(SdsExpression **output);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-SdsExpression *__cdecl make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
+extern SdsExpression **node_allocate(SdsExpression **output);
+extern int copy_words8(unsigned int *, unsigned int *);
+SdsExpression *make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
 
-SdsExpression *__cdecl make_typed_node(
+SdsExpression *make_typed_node(
         int opcode,
         SdsExpression *left,
         SdsExpression *right,

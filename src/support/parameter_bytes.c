@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
-int __cdecl parameter_bytes(SdsSymbol *descriptor);
-
-int __cdecl parameter_bytes(SdsSymbol *descriptor)
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
+int parameter_bytes(SdsSymbol *descriptor)
 {
   SdsTypeHeader type_header;
   SdsSymbol *record;

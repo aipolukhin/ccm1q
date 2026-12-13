@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 extern int invariant_queue;
-extern int __cdecl list_contains(unsigned int *, int);
+extern int list_contains(unsigned int *, int);
 extern int ccm1q_ref_membership;
-extern int __cdecl bv_test(unsigned int *, unsigned int);
-int __cdecl uses_covered(int definition);
-
-int __cdecl uses_covered(int definition)
+extern int bv_test(unsigned int *, unsigned int);
+int uses_covered(int definition)
 {
   int current_invariant;
   int *reaching_definition;

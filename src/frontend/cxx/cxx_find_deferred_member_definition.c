@@ -2,14 +2,12 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
 extern char cxx_deferred_destructor_name[];
-extern char *__cdecl lib_strcpy(char *destination, const char *source);
-extern int __cdecl lib_strcmp(const char *left, const char *right);
-extern size_t __cdecl lib_strlen(const char *text);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
-SdsSymbol *__cdecl cxx_find_deferred_member_definition(SdsSymbol *owner, SdsSymbol *function_record);
-
-SdsSymbol *__cdecl cxx_find_deferred_member_definition(SdsSymbol *owner, SdsSymbol *function_record)
+extern char *lib_strcpy(char *destination, const char *source);
+extern int lib_strcmp(const char *left, const char *right);
+extern size_t lib_strlen(const char *text);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
+SdsSymbol *cxx_find_deferred_member_definition(SdsSymbol *owner, SdsSymbol *function_record)
 {
     char spelling[256];
     lib_strcpy(spelling, function_record->name);

@@ -6,9 +6,7 @@ extern char float_rules_flag;
 extern char index_scratch_rule;
 extern char register_rule_d0_override;
 extern char *result_rule_override;
-SdsInstructionRule *__cdecl backend_select_arm_result_rule(int type_class, int *requires_nonregister_path);
-
-SdsInstructionRule *__cdecl backend_select_arm_result_rule(int type_class, int *requires_nonregister_path)
+SdsInstructionRule *backend_select_arm_result_rule(int type_class, int *requires_nonregister_path)
 {
   *requires_nonregister_path = 0;
   switch ( type_class )

@@ -2,12 +2,10 @@
 #include "ir_action_codes.h"
 extern int home_frames_off;
 extern int statement_kinds_seen;
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern int __cdecl insert_action_before_tail(unsigned int *, int, unsigned short);
+extern SdsAction **alloc_action(SdsAction **output);
+extern int insert_action_before_tail(unsigned int *, int, unsigned short);
 extern int current_block;
-SdsAction *__cdecl add_data_float(unsigned int space_kind, unsigned int *value_words, unsigned int size_bytes);
-
-SdsAction *__cdecl add_data_float(unsigned int space_kind, unsigned int *value_words, unsigned int size_bytes)
+SdsAction *add_data_float(unsigned int space_kind, unsigned int *value_words, unsigned int size_bytes)
 {
   unsigned int second_word;
   SdsAction *action;

@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
 extern unsigned int statement_count;
-extern SdsEventHandleRecord *__cdecl get_act_handle(unsigned int event_index);
-SdsAction **__cdecl set_record_event(SdsAction **record, SdsAction *event_index);
+extern SdsEventHandleRecord *get_act_handle(unsigned int event_index);
+SdsAction **set_record_event(SdsAction **record, SdsAction *event_index);
 
-SdsAction **__cdecl set_record_event(
+SdsAction **set_record_event(
         SdsAction **record,
         SdsAction *event_index)
 {

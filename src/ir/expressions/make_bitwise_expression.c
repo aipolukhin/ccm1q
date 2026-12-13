@@ -2,18 +2,16 @@
  * return zero. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned char *__cdecl decay_operand(unsigned char *);
-extern SdsExpression *__cdecl make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int __cdecl report_error_with_text(char *Format, int);
+extern unsigned char *decay_operand(unsigned char *);
+extern SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_or;
 extern char str_op_xor;
 extern char str_op_and;
-extern int __cdecl make_int_constant(int);
-SdsExpression *__cdecl make_bitwise_expression(int opcode, SdsTypeHeader *left_operand, SdsTypeHeader *right_operand);
-
-SdsExpression *__cdecl make_bitwise_expression(int opcode, SdsTypeHeader *left_operand, SdsTypeHeader *right_operand)
+extern int make_int_constant(int);
+SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *left_operand, SdsTypeHeader *right_operand)
 {
   SdsExpression *decayed_left;
   SdsExpression *decayed_right;

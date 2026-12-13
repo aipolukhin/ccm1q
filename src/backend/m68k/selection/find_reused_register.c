@@ -4,19 +4,17 @@ extern SdsReuseEntry *reuse_entries;
 extern char crunching_stack_pop;
 extern char reuse_address_nodes;
 extern int compare_saw_volatile;
-extern int __cdecl claim_reused_register(unsigned int, short, int);
+extern int claim_reused_register(unsigned int, short, int);
 extern unsigned int register_masks[24];
 extern int registers_taken;
 extern unsigned int ccm_busy_register_mask;
-extern int __cdecl ccm_same_expression(int, int);
-extern int __cdecl tree_uses_register_mask(SdsExpression *node, int);
+extern int ccm_same_expression(int, int);
+extern int tree_uses_register_mask(SdsExpression *node, int);
 extern SdsTypeHeader *codegen_expression_root;
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern void __cdecl claim_reused_registers_in_tree(unsigned int, int, int, int);
-int __cdecl find_reused_register(unsigned int searched_expression, int skip_search, int lookup_mode, int context_opcode, int operand_in_place);
-
-int __cdecl find_reused_register(unsigned int searched_expression, int skip_search, int lookup_mode, int context_opcode, int operand_in_place)
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern void claim_reused_registers_in_tree(unsigned int, int, int, int);
+int find_reused_register(unsigned int searched_expression, int skip_search, int lookup_mode, int context_opcode, int operand_in_place)
 {
   int result;
   SdsReuseEntry *rebased_entry;

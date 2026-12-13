@@ -3,19 +3,17 @@
 #include "ir_action_codes.h"
 extern int lib_printf(const char *const Format, ...);
 extern char str_inserting_expression_in_bb_iexp[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char bb_iexp_an_trace_end[];
-extern int __cdecl dump_expression_node(int);
-extern int __cdecl push_diagnostic_position(int);
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern int __cdecl return_third(int, int, int);
-extern unsigned int *__cdecl new_item(int, int);
-extern int __cdecl insert_action_before(int, int, unsigned int *, unsigned short);
+extern int dump_expression_node(int);
+extern int push_diagnostic_position(int);
+extern SdsAction **alloc_action(SdsAction **output);
+extern int return_third(int, int, int);
+extern unsigned int *new_item(int, int);
+extern int insert_action_before(int, int, unsigned int *, unsigned short);
 extern int pop_diagnostic_position();
-SdsAction *__cdecl bb_iexp_an(int block, int anchor_action, int expression);
-
-SdsAction *__cdecl bb_iexp_an(int block, int anchor_action, int expression)
+SdsAction *bb_iexp_an(int block, int anchor_action, int expression)
 {
   SdsAction *expression_action;
   int *anchor_diagnostic_position;

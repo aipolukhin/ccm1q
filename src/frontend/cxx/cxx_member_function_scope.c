@@ -3,18 +3,16 @@
 #include "symbol_kinds.h"
 extern int name_lookup_cache[];
 extern char identifier_text;
-extern SdsSymbol *__cdecl cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
-extern SdsSymbol *__cdecl cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
+extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern int nominal_record_unflagged(void);
 extern int cxx_explicit_scope;
 extern char member_storage_class;
 extern int cxx_scope_qualifier;
 extern int cxx_operator_symbol;
 extern SdsSymbol *cxx_current_class;
-SdsSymbol *__cdecl cxx_member_function_scope(const SdsDerivationEntry *derivations, int entry_count);
-
-SdsSymbol *__cdecl cxx_member_function_scope(const SdsDerivationEntry *derivations, int entry_count)
+SdsSymbol *cxx_member_function_scope(const SdsDerivationEntry *derivations, int entry_count)
 {
   if ( entry_count )
   {

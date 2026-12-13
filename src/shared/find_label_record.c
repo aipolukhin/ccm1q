@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
 extern int label_list;
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
-extern unsigned int __cdecl allocate_label_record(int *);
-extern size_t __cdecl lib_strlen(const char *Str);
-extern unsigned int __cdecl allocate_action_bytes(char **, size_t);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
-int __cdecl find_label_record(char *name);
-
-int __cdecl find_label_record(char *name)
+extern int lib_strcmp(const char *Str1, const char *Str2);
+extern unsigned int allocate_label_record(int *);
+extern size_t lib_strlen(const char *Str);
+extern unsigned int allocate_action_bytes(char **, size_t);
+extern char *lib_strcpy(char *Destination, const char *Source);
+int find_label_record(char *name)
 {
   size_t name_length;
   char *name_copy;

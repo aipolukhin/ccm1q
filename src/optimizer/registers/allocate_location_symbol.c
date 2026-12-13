@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl bufd_ptrs(void *, int);
+extern unsigned int bufd_ptrs(void *, int);
 extern void *symbol_pool;
-int *__cdecl allocate_location_symbol(int *result_slot);
-
-int *__cdecl allocate_location_symbol(int *result_slot)
+int *allocate_location_symbol(int *result_slot)
 {
   int symbol;
 

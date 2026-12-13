@@ -2,15 +2,13 @@
 #include "options_file.h"
 extern int lib_printf(const char *const Format, ...);
 extern char str_allocating[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_reg[];
 extern char *register_names;
 extern char str_offset[];
-extern int __cdecl append_allocation(int);
-int __cdecl record_allocation(int binding, char binding_class, int binding_value);
-
-int __cdecl record_allocation(int binding, char binding_class, int binding_value)
+extern int append_allocation(int);
+int record_allocation(int binding, char binding_class, int binding_value)
 {
   int result;
 

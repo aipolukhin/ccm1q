@@ -1,13 +1,11 @@
 /* Appends enclosing classes recursively, then writes the class pointer to a 16-entry scope list with a signed count and entries at offset 4. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern char __cdecl ccm_raw_template_message(char *Source);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern char ccm_raw_template_message(char *Source);
 extern char str_maximum_number_of_class_qualifie[];
-void *__cdecl cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
-
-void *__cdecl cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record)
+void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record)
 {
   short *scope_count = lookup_state;
   SdsSymbol **scopes = (SdsSymbol **)((char *)lookup_state + 4);

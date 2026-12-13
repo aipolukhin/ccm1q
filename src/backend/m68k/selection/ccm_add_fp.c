@@ -1,8 +1,8 @@
 /* Add two encoded floating values. A zero input returns the other operand's words
  * directly. */
 #include "record16.h"
-int __cdecl ccm_add_fp(U32 *,const U32 *,const U32 *);
-int __cdecl ccm_add_fp(U32 *out,const U32 *a,const U32 *b)
+int ccm_add_fp(U32 *,const U32 *,const U32 *);
+int ccm_add_fp(U32 *out,const U32 *a,const U32 *b)
 {
  Record16 left,right,scratch;
  U32 result;

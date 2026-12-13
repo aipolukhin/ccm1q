@@ -3,15 +3,13 @@
 extern const SdsTargetEntry target_table[];
 extern char target_family_filter;
 extern const unsigned short target_family_masks[TARGET_FAMILY_COUNT];
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char target_name_buffer;
-extern char *__cdecl lib_strcat(char *Destination, const char *Source);
+extern char *lib_strcat(char *Destination, const char *Source);
 extern char target_name_path_separator[];
 extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_0x_unknown_target_magic[];
-char *__cdecl target_name_text(unsigned short magic);
-
-char *__cdecl target_name_text(unsigned short magic)
+char *target_name_text(unsigned short magic)
 {
   const SdsTargetEntry *processor;
   const SdsTargetEntry *option;

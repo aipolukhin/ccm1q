@@ -2,10 +2,8 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 extern int next_token();
-extern int __cdecl cxx_read_type_start(int *token_in_out);
-int __cdecl cxx_scan_declarator_brackets(void);
-
-int __cdecl cxx_scan_declarator_brackets(void)
+extern int cxx_read_type_start(int *token_in_out);
+int cxx_scan_declarator_brackets(void)
 {
   int token_in_out;
 

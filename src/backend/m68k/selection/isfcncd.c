@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl ccm_template_error(char *Source);
+extern int header_is_function(SdsTypeHeader *type_header);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int ccm_template_error(char *Source);
 extern char str_isfcncd_no_barg[];
-int __cdecl isfcncd(SdsTypeHeader *type_header);
-
-int __cdecl isfcncd(SdsTypeHeader *type_header)
+int isfcncd(SdsTypeHeader *type_header)
 {
   unsigned int descriptor;
 

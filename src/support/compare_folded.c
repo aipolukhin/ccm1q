@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl compare_folded(unsigned char *left_text, char *right_text);
-
-int __cdecl compare_folded(unsigned char *left_text, char *right_text)
+int compare_folded(unsigned char *left_text, char *right_text)
 {
   int right_folded;
   int left_folded;

@@ -1,28 +1,26 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern unsigned char *__cdecl decay_operand(unsigned char *);
-extern int __cdecl arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern unsigned int __cdecl types_assignable(SdsTypeHeader *, SdsTypeHeader *, int);
-extern int __cdecl cxx_conditional_operands_are_void(SdsExpression **left, SdsExpression **right);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern unsigned char *decay_operand(unsigned char *);
+extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern unsigned int types_assignable(SdsTypeHeader *, SdsTypeHeader *, int);
+extern int cxx_conditional_operands_are_void(SdsExpression **left, SdsExpression **right);
+extern int ccm_raw_template_message(char *Source);
 extern char str_different_structure_types_at[];
-extern int __cdecl make_int_constant(int);
+extern int make_int_constant(int);
 extern char str_pointers_have_different_types_at[];
 extern char str_member_pointers_have_different_t[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern char str_invalid_type_combination_at[];
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-extern int __cdecl derivation_has_kind16(SdsTypeHeader *type_header);
-extern int __cdecl type_base_code(unsigned char *);
-extern int __cdecl header_is_void(unsigned char *);
-extern int __cdecl make_logical_not(unsigned char *);
-extern int __cdecl make_ternary_node(char, int, int, int, int);
-SdsExpression *__cdecl make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
-
-SdsExpression *__cdecl make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value)
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern int header_is_pointer(SdsTypeHeader *type_header);
+extern int derivation_has_kind16(SdsTypeHeader *type_header);
+extern int type_base_code(unsigned char *);
+extern int header_is_void(unsigned char *);
+extern int make_logical_not(unsigned char *);
+extern int make_ternary_node(char, int, int, int, int);
+SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value)
 {
   unsigned char *negated_condition;
   int swapped_condition;

@@ -1,15 +1,15 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
 #include "options_file.h"
-extern int __cdecl fits_signed(int, int);
-extern int __cdecl restore_registers(int);
+extern int fits_signed(int, int);
+extern int restore_registers(int);
 extern int registers_taken;
-extern int __cdecl lib_fputc(int Character, FILE *Stream);
+extern int lib_fputc(int Character, FILE *Stream);
 extern FILE *asm_output;
 extern int allocation_size;
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char str_unlk_a6[];
-extern char *__cdecl format_number(char *Destination, unsigned int, int);
+extern char *format_number(char *Destination, unsigned int, int);
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_lea_a7_a7_3[];
 extern char str_addq_l_a7[];
@@ -17,7 +17,7 @@ extern char str_add_l_a7[];
 extern int current_function_symbol;
 extern char str_rte[];
 extern char str_rtd[];
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_endfrm[];
 extern char str_endfrm_bad_ret[];
 extern char str_move_l_a7_a0[];
@@ -28,9 +28,7 @@ extern char str_add_l_a7_3[];
 extern char str_stk_0[];
 extern char str_jmp_a0[];
 extern char str_rts[];
-int __cdecl endfrm(int needs_frame_link, int is_interrupt, int callee_pop_bytes, int return_kind);
-
-int __cdecl endfrm(int needs_frame_link, int is_interrupt, int callee_pop_bytes, int return_kind)
+int endfrm(int needs_frame_link, int is_interrupt, int callee_pop_bytes, int return_kind)
 {
   int result;
   bool use_rtd;

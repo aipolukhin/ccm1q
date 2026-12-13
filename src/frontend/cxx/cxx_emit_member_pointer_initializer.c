@@ -2,14 +2,12 @@
 #include "compiler_abi.h"
 extern int initializer_space_kind;
 extern char str_mptrinit[];
-extern unsigned int __cdecl copy_words8(unsigned int *destination, const unsigned int *source);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
-extern char __cdecl ccm_template_error(char *message) __attribute__((noreturn));
-extern void *__cdecl cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset);
-void *__cdecl cxx_emit_member_pointer_initializer(SdsExpression *value, SdsTypeHeader *type_header);
-
-void *__cdecl cxx_emit_member_pointer_initializer(SdsExpression *value, SdsTypeHeader *type_header)
+extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
+extern char ccm_template_error(char *message) __attribute__((noreturn));
+extern void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset);
+void *cxx_emit_member_pointer_initializer(SdsExpression *value, SdsTypeHeader *type_header)
 {
     SdsTypeHeader saved_type;
     copy_words8((unsigned int *)&saved_type, (const unsigned int *)&value->type_header);

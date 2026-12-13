@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
-int __cdecl count_virtual_pool_bytes(const SdsVirtualPoolOptions *pools);
-
-int __cdecl count_virtual_pool_bytes(const SdsVirtualPoolOptions *pools)
+int count_virtual_pool_bytes(const SdsVirtualPoolOptions *pools)
 {
   unsigned int bytes = 0;
 

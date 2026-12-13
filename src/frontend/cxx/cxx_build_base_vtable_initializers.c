@@ -1,16 +1,16 @@
 /* Walks base subobjects, avoiding duplicate virtual bases, and appends needed table pointer assignments. */
 #include "compiler_abi.h"
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern size_t __cdecl lib_strlen(const char *Str);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern size_t lib_strlen(const char *Str);
 extern char identifier_text[256];
-extern char *__cdecl cxx_class_name_text(SdsSymbol *class_record);
-extern char __cdecl cxx_append_identifier_component(char *name_component);
-extern int __cdecl cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
-extern int __cdecl cxx_append_vtable_initializer(SdsSymbol *, SdsSymbol *, SdsSymbol *, SdsExpression *, SdsExpression **);
-SdsSymbol *__cdecl cxx_build_base_vtable_initializers(SdsSymbol *table_owner, SdsSymbol *base_cursor, SdsExpression *object_expression, SdsExpression **assignments, SdsSymbol **visited, int *count);
+extern char *cxx_class_name_text(SdsSymbol *class_record);
+extern char cxx_append_identifier_component(char *name_component);
+extern int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
+extern int cxx_append_vtable_initializer(SdsSymbol *, SdsSymbol *, SdsSymbol *, SdsExpression *, SdsExpression **);
+SdsSymbol *cxx_build_base_vtable_initializers(SdsSymbol *table_owner, SdsSymbol *base_cursor, SdsExpression *object_expression, SdsExpression **assignments, SdsSymbol **visited, int *count);
 
-SdsSymbol *__cdecl cxx_build_base_vtable_initializers(
+SdsSymbol *cxx_build_base_vtable_initializers(
         SdsSymbol *table_owner,
         SdsSymbol *base_cursor,
         SdsExpression *object_expression,

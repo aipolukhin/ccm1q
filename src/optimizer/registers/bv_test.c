@@ -1,13 +1,13 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_bv_test[];
 extern int ccm1q_ref_bit_masks_storage[32];
-int __cdecl bv_test(unsigned int *vector, unsigned int bit);
+int bv_test(unsigned int *vector, unsigned int bit);
 
  
 
 
-int __cdecl bv_test_with_word_index(unsigned int *vector, unsigned int bit, int *chunk_word_index)
+int bv_test_with_word_index(unsigned int *vector, unsigned int bit, int *chunk_word_index)
 {
   int word_index;
   unsigned int *chunk;
@@ -29,7 +29,7 @@ int __cdecl bv_test_with_word_index(unsigned int *vector, unsigned int bit, int 
   return (chunk[word_index + 2] & ccm1q_ref_bit_masks_storage[bit & 0x1F]) != 0;
 }
 
-int __cdecl bv_test(unsigned int *vector, unsigned int bit)
+int bv_test(unsigned int *vector, unsigned int bit)
 {
   return bv_test_with_word_index(vector, bit, 0);
 }

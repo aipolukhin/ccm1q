@@ -3,16 +3,14 @@
 #include "cxx_parse_state.h"
 extern int cxx_saved_member_positions[16];
 extern SdsNameListBlock *cxx_class_scopes[16];
-extern SdsNameListBlock *__cdecl reverse_symbol_list_blocks(SdsNameListBlock *head);
+extern SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 extern SdsSymbol *cxx_function_record;
-extern int __cdecl cxx_copy_lookup_state(void *, const void *);
+extern int cxx_copy_lookup_state(void *, const void *);
 extern SdsClassLookupState cxx_class_depth;
-extern void __cdecl cxx_complete_class_default_arguments(SdsSymbol *);
-extern void __cdecl cxx_emit_class_inline_bodies(SdsSymbol *);
+extern void cxx_complete_class_default_arguments(SdsSymbol *);
+extern void cxx_emit_class_inline_bodies(SdsSymbol *);
 extern SdsSymbol *cxx_current_class;
-SdsSymbol *__cdecl cxx_complete_class_members(SdsSymbol *class_record);
-
-SdsSymbol *__cdecl cxx_complete_class_members(SdsSymbol *class_record)
+SdsSymbol *cxx_complete_class_members(SdsSymbol *class_record)
 {
   for ( int depth = 0; depth < 16; ++depth )
   {

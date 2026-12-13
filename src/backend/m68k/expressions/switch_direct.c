@@ -1,22 +1,20 @@
 #include "compiler_abi.h"
-extern int __cdecl switch_prepare(int, unsigned int *, unsigned int *, unsigned int *);
+extern int switch_prepare(int, unsigned int *, unsigned int *, unsigned int *);
 extern int ccm_new_internal_name_id();
-extern char *__cdecl t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span);
-extern int __cdecl select_section(int);
-extern int __cdecl put_internal_label_line(unsigned int);
-extern unsigned char *__cdecl gensym(unsigned int);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span);
+extern int select_section(int);
+extern int put_internal_label_line(unsigned int);
+extern unsigned char *gensym(unsigned int);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
-extern int __cdecl emit_default_entry(const char *, const char *, unsigned int);
-extern int __cdecl emit_case_entry(const char *, const char *, int, int);
-extern void __cdecl emit_jump_to_label(int, unsigned int, char *Source);
+extern int emit_default_entry(const char *, const char *, unsigned int);
+extern int emit_case_entry(const char *, const char *, int, int);
+extern void emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char str_default[];
-extern int __cdecl falls_into(unsigned int *, int);
-void __cdecl switch_direct(int case_table, int switch_action, unsigned int *range);
-
-void __cdecl switch_direct(int case_table, int switch_action, unsigned int *range)
+extern int falls_into(unsigned int *, int);
+void switch_direct(int case_table, int switch_action, unsigned int *range)
 {
   const char *label_text;
   int take_entry;

@@ -2,29 +2,27 @@
 #include "switch_strategy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern int __cdecl switch_range(int, unsigned int *);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl falls_into(unsigned int *, int);
+extern int switch_range(int, unsigned int *);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int falls_into(unsigned int *, int);
 extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_case_0x[];
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern SdsExpression *__cdecl make_typed_constant(unsigned int, unsigned int *);
-extern SdsExpression *__cdecl make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 extern unsigned int int_type_header[2];
-extern int __cdecl emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
+extern int emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char str_default[];
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char case_comment_indent[];
 extern FILE *asm_output;
 extern char case_comment_end[];
 extern char str_cases_0x_to_0x[];
 extern char cases_comment_indent[];
 extern char cases_comment_end[];
-extern int __cdecl emit_jump_to_label(int, unsigned int, char *Source);
+extern int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
-int __cdecl switch_linears(unsigned int case_table, unsigned int *switch_action, unsigned int *range);
-
-int __cdecl switch_linears(unsigned int case_table, unsigned int *switch_action, unsigned int *range)
+int switch_linears(unsigned int case_table, unsigned int *switch_action, unsigned int *range)
 {
   int result;
   int next_first;

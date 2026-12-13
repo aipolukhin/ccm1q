@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern char unnamed_incomplete_type_text;
 
 enum { SDS_TAG_HAS_NAME = 0x40 };
-extern unsigned int __cdecl describe_type_text(SdsTypeHeader *);
-extern int __cdecl report_error_with_two_texts(char *Format, int, int);
+extern unsigned int describe_type_text(SdsTypeHeader *);
+extern int report_error_with_two_texts(char *Format, int, int);
 extern char str_not_completely_defined[];
-SdsTypeDescriptor *__cdecl complete_struct_descriptor(SdsTypeHeader *type_header);
-
-SdsTypeDescriptor *__cdecl complete_struct_descriptor(SdsTypeHeader *type_header)
+SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header)
 {
   int type_name;
   unsigned char *descriptor_name;

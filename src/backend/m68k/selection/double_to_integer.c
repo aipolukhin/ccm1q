@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 #include "float_record.h"
-extern int __cdecl ccm_decode_fp(int, int);
-unsigned int __cdecl double_to_integer(unsigned int *destination, const unsigned int *words);
-
-unsigned int __cdecl double_to_integer(unsigned int *destination, const unsigned int *words)
+extern int ccm_decode_fp(int, int);
+unsigned int double_to_integer(unsigned int *destination, const unsigned int *words)
 {
   unsigned int result;
   SdsFloatRecord unpacked = {0};

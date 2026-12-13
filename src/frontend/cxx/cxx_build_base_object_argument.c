@@ -1,15 +1,15 @@
 /* Adjusts an object expression to the selected base, including the indirect offset through a virtual base pointer. */
 #include "compiler_abi.h"
-extern int __cdecl cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
-extern char __cdecl ccm_template_error(char *message) __attribute__((noreturn));
+extern int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
+extern char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_cxxfbcl[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern ccm1q_expression_view *__cdecl cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *);
-ccm1q_expression_view *__cdecl cxx_build_base_object_argument(SdsExpression *first, SdsSymbol *derived_class, SdsSymbol *base_record);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern SdsExpression *make_indirection(SdsExpression *);
+ccm1q_expression_view *cxx_build_base_object_argument(SdsExpression *first, SdsSymbol *derived_class, SdsSymbol *base_record);
 
-ccm1q_expression_view *__cdecl cxx_build_base_object_argument(
+ccm1q_expression_view *cxx_build_base_object_argument(
         SdsExpression *first,
         SdsSymbol *derived_class,
         SdsSymbol *base_record)

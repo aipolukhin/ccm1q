@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 extern int allocation_size;
 extern int registers_taken;
-extern int __cdecl set_ian_asn(int, int, int);
+extern int set_ian_asn(int, int, int);
 extern unsigned int scratch_registers_used;
-long long __cdecl record_statement_allocation(long long context_pair, void *source_context, unsigned int previous_committed_mask);
-
-long long __cdecl record_statement_allocation(long long context_pair, void *source_context, unsigned int previous_committed_mask)
+long long record_statement_allocation(long long context_pair, void *source_context, unsigned int previous_committed_mask)
 {
   if ( allocation_size < (int)context_pair )
     CCM1Q_LOW_U32(context_pair) = allocation_size;

@@ -2,25 +2,25 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 
-extern void __cdecl flush_bit_fields(SdsSymbol **first_member, int *byte_count,
+extern void flush_bit_fields(SdsSymbol **first_member, int *byte_count,
                                        signed char *used_bits, int allocation_mode);
 extern short int_type_width;
-extern unsigned int *__cdecl allocate_derivation_table(unsigned int *derivation_table_out, int entry_count);
-extern int __cdecl set_derivation(int header, int entry, int kind, int payload);
+extern unsigned int *allocate_derivation_table(unsigned int *derivation_table_out, int entry_count);
+extern int set_derivation(int header, int entry, int kind, int payload);
 extern char identifier_text;
-extern int __cdecl add_member_symbol(SdsSymbol *owner_record, SdsTypeHeader *member_type,
+extern int add_member_symbol(SdsSymbol *owner_record, SdsTypeHeader *member_type,
                                      int member_flags);
-extern int __cdecl type_alignment(SdsTypeHeader *type_header);
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *symbol_out, char *name,
+extern int type_alignment(SdsTypeHeader *type_header);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *name,
                                                     char symbol_class, int hash_it);
 extern char anonymous_bit_field_alignment_marker[];
 extern char anonymous_c_bit_field_alignment_name[8];
 extern int nominal_record_unflagged();
-void __cdecl declare_bit_field(SdsSymbol **first_member, int *byte_count, signed char *used_bits,
+void declare_bit_field(SdsSymbol **first_member, int *byte_count, signed char *used_bits,
                                 int allocation_mode, SdsSymbol *owner_record,
                                 SdsTypeHeader *member_type, int width, int member_flags);
 
-void __cdecl declare_bit_field(SdsSymbol **first_member, int *byte_count, signed char *used_bits,
+void declare_bit_field(SdsSymbol **first_member, int *byte_count, signed char *used_bits,
                                 int allocation_mode, SdsSymbol *owner_record,
                                 SdsTypeHeader *member_type, int width, int member_flags)
 {

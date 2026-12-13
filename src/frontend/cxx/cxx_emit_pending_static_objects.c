@@ -8,23 +8,23 @@ extern int cxx_virtual_cast_group_count;
 extern int cxx_active_thunk_kind;
 extern SdsSymbol *cxx_active_thunk_original_method;
 extern char identifier_text[256];
-extern char *__cdecl lib_strcpy(char *destination, const char *source);
-extern unsigned char *__cdecl ccm_symbol_text(int symbol);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int __cdecl type_alignment(SdsTypeHeader *type_header);
-extern SdsAction *__cdecl add_data_int(unsigned int space, unsigned int value, unsigned int width);
-extern char __cdecl cxx_emit_deferred_definition(SdsSymbol *function_record);
-extern int __cdecl get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
-extern SdsDerivationEntry *__cdecl cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size);
-extern char __cdecl cxx_compile_synthesized_function(int create_temporary_definition, int mark_definition, SdsSymbol *function_record, SdsDerivationEntry *formal_derivation, int (__cdecl *emit_body)(int));
-extern int __cdecl cxx_emit_virtual_cast_thunk(int parse_flags);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-SdsNameListBlock *__cdecl cxx_emit_pending_static_objects(SdsNameListBlock **head);
+extern char *lib_strcpy(char *destination, const char *source);
+extern unsigned char *ccm_symbol_text(int symbol);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern int type_alignment(SdsTypeHeader *type_header);
+extern SdsAction *add_data_int(unsigned int space, unsigned int value, unsigned int width);
+extern char cxx_emit_deferred_definition(SdsSymbol *function_record);
+extern int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
+extern SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size);
+extern char cxx_compile_synthesized_function(int create_temporary_definition, int mark_definition, SdsSymbol *function_record, SdsDerivationEntry *formal_derivation, int (*emit_body)(int));
+extern int cxx_emit_virtual_cast_thunk(int parse_flags);
+extern int header_is_function(SdsTypeHeader *type_header);
+SdsNameListBlock *cxx_emit_pending_static_objects(SdsNameListBlock **head);
 
 static SdsVirtualCastThunkGroup *queued_thunk_group(SdsSymbol *record);
 static int emit_referenced_thunks(SdsSymbol *record);
 
-SdsNameListBlock *__cdecl cxx_emit_pending_static_objects(SdsNameListBlock **head)
+SdsNameListBlock *cxx_emit_pending_static_objects(SdsNameListBlock **head)
 {
     SdsNameListBlock *block = *head;
     do {

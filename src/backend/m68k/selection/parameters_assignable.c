@@ -2,18 +2,16 @@
  * true without walking the parameters. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char ccm1q_ref_text_this_12[];
 extern char ccm1q_ref_text_this_13[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern int __cdecl types_assignable(unsigned int *, unsigned int *, int);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern int types_assignable(unsigned int *, unsigned int *, int);
 extern char ccm1q_ref_text_this_14[];
-int __cdecl parameters_assignable(SdsSymbol *target_cursor, SdsSymbol *source_cursor, int mode);
-
-int __cdecl parameters_assignable(SdsSymbol *target_cursor, SdsSymbol *source_cursor, int mode)
+int parameters_assignable(SdsSymbol *target_cursor, SdsSymbol *source_cursor, int mode)
 {
   SdsTypeHeader source;
   SdsTypeHeader type_header;

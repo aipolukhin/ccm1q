@@ -3,10 +3,8 @@
 
 
 
-extern unsigned int __cdecl item_tree(int);
-int __cdecl block_tests_symbol(int block, int tested_owner, int definition, int caller_comparison_word);
-
-int __cdecl block_tests_symbol(int block, int tested_owner, int definition, int caller_comparison_word)
+extern unsigned int item_tree(int);
+int block_tests_symbol(int block, int tested_owner, int definition, int caller_comparison_word)
 {
   int assignment_source_owner;
   int branch_expression;

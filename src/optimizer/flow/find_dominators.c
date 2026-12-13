@@ -1,17 +1,15 @@
 #include "compiler_abi.h"
-extern int __cdecl block_ordinal(int);
+extern int block_ordinal(int);
 extern unsigned int block_set_bits;
-extern unsigned int __cdecl padded_size_b(int);
+extern unsigned int padded_size_b(int);
 extern int block_ordinal_count;
-extern SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
-extern unsigned int __cdecl bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern void __cdecl bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void __cdecl bv_and(unsigned int *, int *);
-extern int __cdecl bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-extern int __cdecl free_bitmap(SdsBitmapChunk *bitmap);
-int __cdecl find_dominators(unsigned int *first_block);
-
-int __cdecl find_dominators(unsigned int *first_block)
+extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern void bv_and(unsigned int *, int *);
+extern int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
+extern int free_bitmap(SdsBitmapChunk *bitmap);
+int find_dominators(unsigned int *first_block)
 {
   int predecessor_index;
   int predecessor_count;

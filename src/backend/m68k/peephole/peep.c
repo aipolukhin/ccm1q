@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 #include "driver_regions.h"
-extern size_t __cdecl lib_strlen(const char *Str);
+extern size_t lib_strlen(const char *Str);
 extern char *region_directive;
 extern int peep_reset(void);
 extern char peep_pending_label;
@@ -8,36 +8,34 @@ extern char peep_pending_text;
 extern int poll_break();
 extern int poll_break_counter;
 extern char peep_input_line[256];
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_peep_comment_start[];
 extern char str_peep_comment_end[];
 extern char str_peep_compiler_comments[];
-extern int __cdecl lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
+extern int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char str_compiler_comment_line[];
 extern char str_compiler_comment_end[];
 extern char str_compiler_comment_start[];
 extern int peep_flush_pending_label(void);
-extern int __cdecl peeplab(char *Source, size_t Count);
-extern int __cdecl lib_flsbuf(int Ch, FILE *File);
+extern int peeplab(char *Source, size_t Count);
+extern int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
-extern int __cdecl lib_fgetc(FILE *Stream);
-extern int __cdecl check_output_stream(int);
-extern unsigned int __cdecl peep_subst_registers(char *);
+extern int lib_fgetc(FILE *Stream);
+extern int check_output_stream(int);
+extern unsigned int peep_subst_registers(char *);
 extern char str_peeper[];
-extern int __cdecl lib_filbuf(FILE *File);
-extern int __cdecl peepcmts(char *Source);
-extern unsigned int __cdecl peepcmtc(char);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern int lib_filbuf(FILE *File);
+extern int peepcmts(char *Source);
+extern unsigned int peepcmtc(char);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char str_empty[4];
-extern char *__cdecl lib_strchr(const char *Str, int Val);
+extern char *lib_strchr(const char *Str, int Val);
 extern char shift_registers;
-extern int __cdecl peepins(char *Source, char *Str1);
-extern char *__cdecl lib_fgets(char *Buffer, int MaxCount, FILE *Stream);
+extern int peepins(char *Source, char *Str1);
+extern char *lib_fgets(char *Buffer, int MaxCount, FILE *Stream);
 extern int peep_flush_pending_text(void);
 extern int peep_finish();
-int __cdecl peep(FILE *assembly_input);
-
-int __cdecl peep(FILE *assembly_input)
+int peep(FILE *assembly_input)
 {
   char *flushed_char;
   char label_not_held;

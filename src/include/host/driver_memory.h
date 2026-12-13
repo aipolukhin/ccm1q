@@ -3,14 +3,14 @@
 
 #include "memory_options.h"
 
-void __cdecl read_memory_option(int letter, char *text);
+void read_memory_option(int letter, char *text);
 
-extern long __cdecl lib_strtol(const char *, char **, int);
-extern int *__cdecl power_of_two(int);
-extern int __cdecl parse_memory_bytes(const char *, char **, int);
-extern int __cdecl count_virtual_pool_bytes(const SdsVirtualPoolOptions *);
-extern void __cdecl resize_virtual_pool_options(int);
-extern void __cdecl read_option_list(int, char *, const SdsMultiOptionGroup *);
+extern long lib_strtol(const char *, char **, int);
+extern int *power_of_two(int);
+extern int parse_memory_bytes(const char *, char **, int);
+extern int count_virtual_pool_bytes(const SdsVirtualPoolOptions *);
+extern void resize_virtual_pool_options(int);
+extern void read_option_list(int, char *, const SdsMultiOptionGroup *);
 
 extern SdsVirtualPoolOptions *virtual_pool_options;
 extern SdsVirtualPoolOptions fixed_virtual_pool_options[];

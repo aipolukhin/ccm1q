@@ -1,16 +1,14 @@
 #include "compiler_abi.h"
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern void __cdecl fcnargmrg(SdsTypeHeader *type_header, SdsTypeHeader *);
-extern unsigned int __cdecl parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
-extern unsigned int __cdecl ccm_header_mode_word(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern unsigned int __cdecl unset_or_equal(SdsTypeDescriptor *, SdsTypeDescriptor *);
-int __cdecl types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
-
-int __cdecl types_assignable(unsigned int *target_header, unsigned int *source_header, int mode)
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern void fcnargmrg(SdsTypeHeader *type_header, SdsTypeHeader *);
+extern unsigned int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
+extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern unsigned int unset_or_equal(SdsTypeDescriptor *, SdsTypeDescriptor *);
+int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode)
 {
   int result;
   SdsTypeDescriptor *source_member_owner;

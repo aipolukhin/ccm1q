@@ -2,14 +2,12 @@
 #include "compiler_abi.h"
 #include "scanner_text.h"
 
-extern unsigned int *__cdecl allocate_sized_block(int size, unsigned int *slot);
+extern unsigned int *allocate_sized_block(int size, unsigned int *slot);
 extern SdsTokenTextFragment *last_token_text_cell;
-extern char *__cdecl lib_strcpy(char *destination, const char *source);
+extern char *lib_strcpy(char *destination, const char *source);
 extern char token_spill_buffer[252];
 extern int using_token_spill_buffer;
-char __cdecl spill_token_text(char byte);
-
-char __cdecl spill_token_text(char byte)
+char spill_token_text(char byte)
 {
     *token_text_cursor = '\0';
     if (using_token_spill_buffer)

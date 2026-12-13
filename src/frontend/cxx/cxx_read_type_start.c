@@ -3,19 +3,17 @@
 #include "cxx_parse_state.h"
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
-extern int __cdecl cxx_copy_lookup_state(void *destination, const void *source);
+extern int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 extern int next_token();
 extern char *copy_token_name();
 extern int cxx_lookahead_name_copied;
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
-extern SdsSymbol *__cdecl cxx_find_lookahead_type(int, SdsClassLookupState *);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
+extern SdsSymbol *cxx_find_lookahead_type(int, SdsClassLookupState *);
 extern int unget_token();
 extern char cxx_builtin_type_tokens[9];
-int __cdecl cxx_read_type_start(int *token_in_out);
-
-int __cdecl cxx_read_type_start(int *token_in_out)
+int cxx_read_type_start(int *token_in_out)
 {
   int resolved_access;
   SdsClassLookupState scope_search;

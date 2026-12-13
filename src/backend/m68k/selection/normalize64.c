@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl leading_zeros64(unsigned int, int);
-extern int __cdecl sds_shift_left(int, int *, int, int);
-int __cdecl normalize64(int high_part, int *low_part);
-
-int __cdecl normalize64(int high_part, int *low_part)
+extern unsigned int leading_zeros64(unsigned int, int);
+extern int sds_shift_left(int, int *, int, int);
+int normalize64(int high_part, int *low_part)
 {
   int zeros;
 

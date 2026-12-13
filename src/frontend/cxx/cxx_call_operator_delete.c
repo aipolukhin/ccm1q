@@ -2,45 +2,43 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_operator_delete_2[];
-extern char __cdecl cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
-extern char __cdecl cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl make_typed_constant(unsigned int, unsigned int *);
+extern char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
+extern char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 extern SdsTypeHeader *sizeof_result_type;
-extern int __cdecl cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-extern SdsExpression *__cdecl make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
+extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
-extern void *__cdecl cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *);
-extern SdsExpression *__cdecl make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern SdsExpression *__cdecl cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
+extern void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
+extern SdsExpression *copy_expression_tree(unsigned int *);
+extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+extern SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
 extern SdsSymbol *diagnostic_function_symbol;
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern SdsExpression *make_int_constant(unsigned int);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader void_type_header;
-extern SdsExpression *__cdecl bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
-extern SdsExpression *__cdecl make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
-extern int __cdecl ccm_find_internal_symbol(char);
+extern SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
+extern SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
+extern int ccm_find_internal_symbol(char);
 extern short push_numbered_scope();
-extern SdsFunctionDescriptor *__cdecl cxx_begin_function_descriptor(int use_scope_mode);
-extern int __cdecl cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
+extern SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
+extern int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
 extern SdsTypeHeader cxx_void_pointer_type;
 extern char operator_delete_pointer_argument_name[4];
-extern void __cdecl cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
+extern void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
 extern void advance_counter();
-extern int *__cdecl allocate_derivation_table(int *, short);
-extern int __cdecl set_derivation_at(int, int, int, int);
+extern int *allocate_derivation_table(int *, short);
+extern int set_derivation_at(int, int, int, int);
 extern SdsTypeHeader operator_delete_function_type;
-extern unsigned int __cdecl mark_parameters(SdsTypeHeader *type_header);
-extern int __cdecl declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
-extern int __cdecl cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
-SdsExpression *__cdecl cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor);
-
-SdsExpression *__cdecl cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor)
+extern unsigned int mark_parameters(SdsTypeHeader *type_header);
+extern int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
+extern int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
+SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor)
 {
   int member_in_class;
   SdsExpression *zero_constant;

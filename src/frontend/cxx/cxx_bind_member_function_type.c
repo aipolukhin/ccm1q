@@ -2,20 +2,18 @@
  * function type with a new parameter scope and an implicit this argument. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *);
 extern int push_numbered_scope(void);
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *, char *, char, int);
-extern int __cdecl make_tagged_type(int, int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **, SdsSymbol **);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
+extern int make_tagged_type(int, int);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
 extern void __stdcall advance_counter(void);
-extern void *__cdecl copy_type_derivations(SdsTypeHeader *, int, int);
-extern int __cdecl set_derivation_at(int, int, int, int);
+extern void *copy_type_derivations(SdsTypeHeader *, int, int);
+extern int set_derivation_at(int, int, int, int);
 extern char implicit_this_name[];
 extern char copied_parameter_name[];
-void __cdecl cxx_bind_member_function_type(SdsTypeHeader *type, SdsSymbol *owner);
-
-void __cdecl cxx_bind_member_function_type(SdsTypeHeader *type, SdsSymbol *owner)
+void cxx_bind_member_function_type(SdsTypeHeader *type, SdsSymbol *owner)
 {
     SdsSymbol *parameter = (SdsSymbol *)ccm_function_descriptor(type);
     SdsSymbol *scope_start;

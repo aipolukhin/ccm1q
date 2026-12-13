@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
-extern SdsSymbol *__cdecl cxx_find_type_name(SdsClassLookupState *, int, int *);
+extern SdsSymbol *cxx_find_type_name(SdsClassLookupState *, int, int *);
 extern SdsClassLookupState cxx_access_scope_names;
 extern int cxx_access_scope_kind;
-extern int __cdecl ccm_find_internal_symbol(char);
-int __cdecl find_typedef_symbol(int scope_prefixed);
-
-int __cdecl find_typedef_symbol(int scope_prefixed)
+extern int ccm_find_internal_symbol(char);
+int find_typedef_symbol(int scope_prefixed)
 {
   int typedef_address;
 

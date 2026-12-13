@@ -1,38 +1,36 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern unsigned int *__cdecl find_block_predecessors(unsigned int *first_block);
+extern unsigned int *find_block_predecessors(unsigned int *first_block);
 extern int poll_break();
 extern int poll_break_counter;
-extern int *__cdecl allocate_tail_merge_group(int *pool_mark);
+extern int *allocate_tail_merge_group(int *pool_mark);
 extern int tail_match_groups;
 extern int tail_match_svstk;
 extern int lib_printf(const char *const Format, ...);
 extern char str_opt_tail_finding_matches[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char tail_merge_candidates_trace_end[];
-extern int __cdecl lib_fflush(FILE *Stream);
-extern void *__cdecl find_extent(void *, int, int);
-extern int __cdecl record_tail_match(unsigned int *);
+extern int lib_fflush(FILE *Stream);
+extern void *find_extent(void *, int, int);
+extern int record_tail_match(unsigned int *);
 extern char str_opt_tail_pre_merging[];
 extern int tail_merged_flag;
-extern int __cdecl split_tail(int, int);
+extern int split_tail(int, int);
 extern char str_opt_tail_new_branch_point[];
 extern char tail_split_branch_arrow[];
 extern char tail_split_branch_separator[];
 extern char tail_split_trace_end[];
-extern int __cdecl redirect_tail(int, int, int);
+extern int redirect_tail(int, int, int);
 extern char str_opt_tail_using_new_branch_point[];
 extern char tail_redirect_branch_separator[];
 extern char tail_redirect_branch_arrow[];
 extern char tail_redirect_trace_end[];
 extern char str_opt_tail_post_merging_changes[];
-extern unsigned int __cdecl dump_blocks(unsigned int *);
-extern int __cdecl vfree(char *, unsigned int);
+extern unsigned int dump_blocks(unsigned int *);
+extern int vfree(char *, unsigned int);
 extern void *ccm1q_ref_tail_merge_pool;
-int __cdecl opt_tail(unsigned int *first_block);
-
-int __cdecl opt_tail(unsigned int *first_block)
+int opt_tail(unsigned int *first_block)
 {
   unsigned char extent_buffer[32];
   int unmatchable_exit;

@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl insert_action_at_head(int block, unsigned int *action, unsigned short block_flags);
-
-int __cdecl insert_action_at_head(int block, unsigned int *action, unsigned short block_flags)
+int insert_action_at_head(int block, unsigned int *action, unsigned short block_flags)
 {
   int old_head;
 

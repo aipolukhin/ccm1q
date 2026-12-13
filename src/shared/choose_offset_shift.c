@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 extern char shift_cost_rows;
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern unsigned int __cdecl offset_pair_width(int, int, int, unsigned int);
-extern unsigned int __cdecl first_minimum_of_five(int, int, int, int, int);
-int __cdecl choose_offset_shift(int operand, unsigned int *first_sum, unsigned int *second_sum, int row, int second_pair, int fixed, unsigned int *chosen);
-
-int __cdecl choose_offset_shift(int operand, unsigned int *first_sum, unsigned int *second_sum, int row, int second_pair, int fixed, unsigned int *chosen)
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern unsigned int offset_pair_width(int, int, int, unsigned int);
+extern unsigned int first_minimum_of_five(int, int, int, int, int);
+int choose_offset_shift(int operand, unsigned int *first_sum, unsigned int *second_sum, int row, int second_pair, int fixed, unsigned int *chosen)
 {
   int upper_bound;
   int pair_first;

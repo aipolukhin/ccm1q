@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 extern unsigned int register_masks[24];
-extern int __cdecl backend_materialize_expression(int, int);
+extern int backend_materialize_expression(int, int);
 extern int conflict_register_mask;
-int __cdecl ccm_spill_if_conflicting(int node, int mode);
-
-int __cdecl ccm_spill_if_conflicting(int node, int mode)
+int ccm_spill_if_conflicting(int node, int mode)
 {
   int node_register_mask;
 

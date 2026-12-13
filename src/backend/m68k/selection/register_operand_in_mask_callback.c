@@ -3,9 +3,7 @@
 extern int register_mask_used;
 extern unsigned int register_masks[24];
 extern int wanted_register_mask;
-void __cdecl register_operand_in_mask_callback(SdsExpression *node);
-
-void __cdecl register_operand_in_mask_callback(SdsExpression *node)
+void register_operand_in_mask_callback(SdsExpression *node)
 {
   unsigned int operand;
 

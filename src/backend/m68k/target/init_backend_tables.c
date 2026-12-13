@@ -24,25 +24,23 @@ extern unsigned int long_type_header[2];
 extern char unsigned_int_type_header;
 extern unsigned int int_type_header[2];
 extern int size_type;
-extern SdsTypeHeader *__cdecl integer_type_of_size(int object_size, int signed_requested);
+extern SdsTypeHeader *integer_type_of_size(int object_size, int signed_requested);
 extern char size_type_signed;
 extern char byte_order_flag;
 extern int byte_order_word;
 extern int init_target_description();
-extern int __cdecl set_rule_mode(int);
+extern int set_rule_mode(int);
 extern int char_kind_code;
-extern int __cdecl report_fatal_error(char *Source);
+extern int report_fatal_error(char *Source);
 extern char str_invalid_global_register_request[];
 extern int reserved_registers;
 extern unsigned int scratch_registers;
 extern int reserved_register_mask;
 extern unsigned int shift_count_type_class;
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
+extern int backend_type_class(SdsTypeHeader *type_header);
 extern SdsTypeHeader shift_count_type;
 extern SdsTypeHeader signed_char_type_header;
 extern unsigned int char_type_class;
-unsigned int init_backend_tables();
-
 unsigned int init_backend_tables()
 {
   unsigned int result;

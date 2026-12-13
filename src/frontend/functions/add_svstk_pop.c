@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern int __cdecl insert_action_before(int, int, unsigned int *, unsigned short);
-SdsAction *__cdecl add_svstk_pop(int block, int before_action);
-
-SdsAction *__cdecl add_svstk_pop(int block, int before_action)
+extern SdsAction **alloc_action(SdsAction **output);
+extern int insert_action_before(int, int, unsigned int *, unsigned short);
+SdsAction *add_svstk_pop(int block, int before_action)
 {
   SdsAction *output;
 

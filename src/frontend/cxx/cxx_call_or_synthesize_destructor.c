@@ -1,21 +1,21 @@
 /* Builds a call to a declared destructor or a generated destructor sequence. */
 #include "compiler_abi.h"
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_find_class_destructor(SdsSymbol *class_record);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern SdsExpression *__cdecl cxx_resolve_member_call_arguments(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int, unsigned int *);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+extern SdsExpression *make_int_constant(unsigned int);
+extern SdsExpression *cxx_resolve_member_call_arguments(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int, unsigned int *);
 extern SdsSymbol *diagnostic_function_symbol;
-extern SdsExpression *__cdecl bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
-extern SdsExpression *__cdecl cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
-extern int __cdecl ccm_template_error(char *Source);
+extern SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
+extern SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
+extern int ccm_template_error(char *Source);
 extern char str_dtdobj[];
-extern int __cdecl check_const_assignments(int);
-extern SdsExpression *__cdecl effects_of(int);
-SdsExpression *__cdecl cxx_call_or_synthesize_destructor(SdsExpression *object_expression, SdsTypeHeader *type_header, unsigned int destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
+extern int check_const_assignments(int);
+extern SdsExpression *effects_of(int);
+SdsExpression *cxx_call_or_synthesize_destructor(SdsExpression *object_expression, SdsTypeHeader *type_header, unsigned int destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 
-SdsExpression *__cdecl cxx_call_or_synthesize_destructor(
+SdsExpression *cxx_call_or_synthesize_destructor(
         SdsExpression *object_expression,
         SdsTypeHeader *type_header,
         unsigned int destructor_flags,

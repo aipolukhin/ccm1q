@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl ccm_is_address_register_id(int register_id);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-extern int __cdecl leaf_operand_class(SdsExpression *node, void **payload_output);
-extern int __cdecl ccm_header_is_floating(unsigned char *);
-int __cdecl simple_address_operand(SdsExpression *node);
-
-int __cdecl simple_address_operand(SdsExpression *node)
+extern int ccm_is_address_register_id(int register_id);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern int header_is_pointer(SdsTypeHeader *type_header);
+extern int leaf_operand_class(SdsExpression *node, void **payload_output);
+extern int ccm_header_is_floating(unsigned char *);
+int simple_address_operand(SdsExpression *node)
 {
   SdsExpression *left_operand;
   SdsExpression *right_operand;

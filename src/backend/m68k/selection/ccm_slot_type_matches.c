@@ -3,12 +3,10 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 extern SdsReuseEntry *reuse_entries;
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type);
-extern int __cdecl backend_type_class(SdsTypeHeader *type);
-extern int __cdecl class_size_bytes(unsigned int type_class);
-int __cdecl ccm_slot_type_matches(int register_id, SdsExpression *slot_expression);
-
-int __cdecl ccm_slot_type_matches(int register_id, SdsExpression *slot_expression)
+extern int ccm_header_is_integer(SdsTypeHeader *type);
+extern int backend_type_class(SdsTypeHeader *type);
+extern int class_size_bytes(unsigned int type_class);
+int ccm_slot_type_matches(int register_id, SdsExpression *slot_expression)
 {
   SdsReuseEntry *entry = reuse_entries;
   while ( entry && entry->register_id != register_id )

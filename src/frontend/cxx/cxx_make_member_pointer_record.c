@@ -1,22 +1,22 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern int *__cdecl new_scoped_symbol(int *, char *, char);
+extern int *new_scoped_symbol(int *, char *, char);
 extern char cxx_member_pointer_record_name[];
 extern short push_new_scope(void);
-extern char *__cdecl lib_strcpy(char *, const char *);
+extern char *lib_strcpy(char *, const char *);
 extern char identifier_text;
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl add_member_symbol(SdsSymbol *, SdsTypeHeader *, int)
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int)
 ;
-extern int __cdecl allocate_member_offset(int *, SdsTypeHeader *, int, void **);
+extern int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
 extern void advance_scope_stack(void);
-extern int *__cdecl ccm_create_internal_symbol(int *, char *, char, int);
+extern int *ccm_create_internal_symbol(int *, char *, char, int);
 extern char cxx_member_pointer_end_name[];
-extern int *__cdecl allocate_derivation_table(int *, short);
-SdsDerivationEntry *__cdecl cxx_make_member_pointer_record(
+extern int *allocate_derivation_table(int *, short);
+SdsDerivationEntry *cxx_make_member_pointer_record(
     SdsTypeHeader *const *, const char *const *, int);
 
-SdsDerivationEntry *__cdecl cxx_make_member_pointer_record(
+SdsDerivationEntry *cxx_make_member_pointer_record(
     SdsTypeHeader *const *field_types, const char *const *field_names, int field_count)
 {
   int record_address;

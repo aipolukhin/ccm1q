@@ -1,13 +1,11 @@
 /* Copies an implicit object expression after checking it is safe to evaluate again. */
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int __cdecl has_side_effects(int);
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *);
-extern char __cdecl ccm_template_error(char *message) __attribute__((noreturn));
+extern int has_side_effects(int);
+extern SdsExpression *copy_expression_tree(unsigned int *);
+extern char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_cpythis[];
-SdsExpression *__cdecl cxx_copy_stable_object_expression(unsigned int *object_expression);
-
-SdsExpression *__cdecl cxx_copy_stable_object_expression(unsigned int *object_expression)
+SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression)
 {
   int has_effects;
   char saved_option;

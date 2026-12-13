@@ -3,12 +3,10 @@
 #include "nominal_record_fields.h"
 #include "symbol_kinds.h"
 extern const unsigned short *scope_stack_top;
-extern int __cdecl lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
+extern int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern unsigned short symbol_length_limit;
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-SdsSymbol *__cdecl cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
-
-SdsSymbol *__cdecl cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags)
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags)
 {
   const unsigned short *scope_entry;
   SdsSymbol *candidate_symbol;

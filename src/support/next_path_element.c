@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern char *__cdecl lib_strchr(const char *Str, int Val);
-extern size_t __cdecl lib_strlen(const char *Str);
-const char **__cdecl next_path_element(const char **cursor, const char **element, size_t *element_length);
-
-const char **__cdecl next_path_element(const char **cursor, const char **element, size_t *element_length)
+extern char *lib_strchr(const char *Str, int Val);
+extern size_t lib_strlen(const char *Str);
+const char **next_path_element(const char **cursor, const char **element, size_t *element_length)
 {
   char *separator;
 

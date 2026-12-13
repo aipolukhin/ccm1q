@@ -5,19 +5,17 @@
 
 extern int lib_printf(const char *const format, ...);
 extern char str_adjust_ppnodes_begin[];
-extern SdsPendingAddressIncrement *__cdecl reset_counter_once(int reset);
-extern SdsSourceRewriteUse *__cdecl find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-extern int __cdecl item_tree(int item);
-extern int __cdecl find_single_occurrence(SdsExpression *node, int expression);
+extern SdsPendingAddressIncrement *reset_counter_once(int reset);
+extern SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
+extern int item_tree(int item);
+extern int find_single_occurrence(SdsExpression *node, int expression);
 extern char str_adjusting_old[];
-extern int __cdecl print_hex_word(FILE *stream, int word);
+extern int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char str_to_new[];
 extern char adjust_ppnodes_trace_end[];
 extern char str_adjust_ppnodes_done[];
-int __cdecl adjust_ppnodes(SdsSourceStatement *old_item, SdsSourceStatement *new_item);
-
-int __cdecl adjust_ppnodes(SdsSourceStatement *old_item, SdsSourceStatement *new_item)
+int adjust_ppnodes(SdsSourceStatement *old_item, SdsSourceStatement *new_item)
 {
   if (compiler_options.dump_function_passes)
     lib_printf(str_adjust_ppnodes_begin);

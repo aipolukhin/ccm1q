@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
-extern SdsExpression *__cdecl cxx_resolve_member_call_arguments(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags, unsigned int *result_flags);
-SdsExpression *__cdecl cxx_resolve_member_call(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags);
+extern SdsExpression *cxx_resolve_member_call_arguments(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags, unsigned int *result_flags);
+SdsExpression *cxx_resolve_member_call(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags);
 
-SdsExpression *__cdecl cxx_resolve_member_call(
+SdsExpression *cxx_resolve_member_call(
                 SdsSymbol **selected_symbol,
                 SdsTypeHeader *callee_type,
                 SdsExpression *argument_tree,

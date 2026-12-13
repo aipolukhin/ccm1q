@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
 #include "switch_strategy.h"
-extern int __cdecl switch_range(int, unsigned int *);
-extern int __cdecl falls_into(unsigned int *, int);
-extern int __cdecl emit_jump_to_label(int, unsigned int, char *Source);
+extern int switch_range(int, unsigned int *);
+extern int falls_into(unsigned int *, int);
+extern int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char str_default[];
-int __cdecl switch_binary(unsigned int switch_info, unsigned int *switch_node, unsigned int *range_info);
-
-int __cdecl switch_binary(unsigned int switch_info, unsigned int *switch_node, unsigned int *range_info)
+int switch_binary(unsigned int switch_info, unsigned int *switch_node, unsigned int *range_info)
 {
   int result;
   SdsSwitchCaseIterator first_case;

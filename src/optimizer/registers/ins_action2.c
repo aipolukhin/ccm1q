@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_ins_action2_end_of_list[];
 extern char str_ins_action2_unknown_action_3[];
 extern char str_ins_action2_unknown_action[];
-int __cdecl ins_action2(SdsBasicBlock *owner, SdsEventHandleRecord *handle, SdsAction *action, unsigned short owner_flags);
+int ins_action2(SdsBasicBlock *owner, SdsEventHandleRecord *handle, SdsAction *action, unsigned short owner_flags);
 
-int __cdecl ins_action2(
+int ins_action2(
         SdsBasicBlock *owner,
         SdsEventHandleRecord *handle,
         SdsAction *action,

@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern void __cdecl set_jump_target(int, int);
+extern void set_jump_target(int, int);
 extern int current_block;
-extern int __cdecl cxx_resolve_goto_scope_mark(const void *label_record, const void *pending_goto, int statement_flags);
-int __cdecl define_label_here(int label_record, int statement_flags);
-
-int __cdecl define_label_here(int label_record, int statement_flags)
+extern int cxx_resolve_goto_scope_mark(const void *label_record, const void *pending_goto, int statement_flags);
+int define_label_here(int label_record, int statement_flags)
 {
   unsigned int *pending_goto;
 

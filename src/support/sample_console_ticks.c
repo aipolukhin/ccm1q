@@ -3,9 +3,7 @@
 #include "compiler_abi.h"
 
 extern SdsCrtTimeb32 console_time_sample;
-extern int __cdecl crt_ftime(SdsCrtTimeb32 *sample);
-int sample_console_ticks(void);
-
+extern int crt_ftime(SdsCrtTimeb32 *sample);
 int sample_console_ticks(void)
 {
     crt_ftime(&console_time_sample);

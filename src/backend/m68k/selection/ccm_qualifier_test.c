@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int __cdecl ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 
-int __cdecl ccm_qualifier_test(
+int ccm_qualifier_test(
         SdsTypeHeader *type_header,
         unsigned int qualifier_mask,
         unsigned int derived_kind_mask)

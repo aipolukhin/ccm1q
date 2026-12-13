@@ -3,15 +3,13 @@ extern int ccm1q_ref_source_position_stack_storage[];
 extern int ccm1q_ref_source_position_depth_storage;
 extern int ccm1q_ref_current_character_line_storage;
 extern int ccm1q_ref_current_source_line_storage;
-extern int __cdecl lib_filbuf(FILE *File);
+extern int lib_filbuf(FILE *File);
 extern FILE *physical_source_stream;
 extern int source_at_line_start;
-extern int __cdecl lib_ungetc(int Character, FILE *Stream);
-extern int __cdecl ccm_pragma_warning(char *Source);
+extern int lib_ungetc(int Character, FILE *Stream);
+extern int ccm_pragma_warning(char *Source);
 extern char ccm1q_ref_text_missing_newline[];
-extern int __cdecl src_push(int);
-int source_getc();
-
+extern int src_push(int);
 int source_getc()
 {
   int character;

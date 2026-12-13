@@ -3,9 +3,7 @@ extern short char_type_width;
 extern short short_type_width;
 extern short int_type_width;
 extern short long_type_width;
-int __cdecl integer_class_of_size(int object_size);
-
-int __cdecl integer_class_of_size(int object_size)
+int integer_class_of_size(int object_size)
 {
   if ( char_type_width == object_size )
     return 2;

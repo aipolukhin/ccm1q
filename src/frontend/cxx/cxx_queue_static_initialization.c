@@ -3,25 +3,25 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 extern unsigned int initializer_offset;
-extern SdsExpression *__cdecl make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 extern SdsSymbol *initializer_symbol;
-extern SdsExpression *__cdecl make_address_of_function(int);
-extern ccm1q_expression_view *__cdecl cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *);
-extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
-extern SdsExpression *__cdecl cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
+extern SdsExpression *make_address_of_function(int);
+extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+extern SdsExpression *make_indirection(SdsExpression *);
+extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+extern SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
 extern int cxx_temporaries_pending;
 extern int initializer_has_code;
-extern SdsNameListBlock *__cdecl append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *initializer_pending_count;
-extern void __cdecl redirect_static_initializer_actions(int action_kind);
+extern void redirect_static_initializer_actions(int action_kind);
 extern int initializer_space_kind;
 extern SdsNameListBlock *cxx_static_constructor_list;
 extern int initializer_not_file_scope;
 
-void __cdecl cxx_queue_static_initialization(SdsTypeHeader *initializer_type, SdsExpression *initializer_value);
+void cxx_queue_static_initialization(SdsTypeHeader *initializer_type, SdsExpression *initializer_value);
 
-void __cdecl cxx_queue_static_initialization(
+void cxx_queue_static_initialization(
     SdsTypeHeader *initializer_type, SdsExpression *initializer_value)
 {
     SdsDerivationEntry *symbol = (SdsDerivationEntry *)initializer_symbol;

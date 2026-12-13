@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int __cdecl vfree(char *, unsigned int);
+extern int vfree(char *, unsigned int);
 extern void *ccm1q_ref_pool;
-extern unsigned int __cdecl clear_word_pair(void *);
+extern unsigned int clear_word_pair(void *);
 extern unsigned int ccm1q_ref_block_handle_chunks[2];
 extern int block_ordinal_count;
 extern unsigned int block_set_bits;
@@ -20,9 +20,7 @@ extern unsigned int ccm1q_ref_lifetime_handle_chunks[2];
 extern int ccm1q_ref_lifetime_ordinal_count_storage;
 extern SdsSourceScopeOwner *scope_owner_list;
 extern int ccm1q_ref_owner_ordinal_limit_storage;
-unsigned int __cdecl reset_analysis_state();
-
-unsigned int __cdecl reset_analysis_state()
+unsigned int reset_analysis_state()
 {
   unsigned int result;
 

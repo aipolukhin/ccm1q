@@ -5,7 +5,7 @@
 #include "driver_options.h"
 #include "driver_regions.h"
 
-extern int __cdecl init_diagnostics(char *program_name);
+extern int init_diagnostics(char *program_name);
 extern int close_all_handles(void);
 extern unsigned char *clear_operand_text_slots(void);
 extern int init_digit_values(void);
@@ -14,7 +14,7 @@ extern char default_program_name[];
 extern char usage_message[];
 extern const char *report_program_name;
 
-_Noreturn int __cdecl sds_main(int argc, char **argv, char **envp)
+_Noreturn int sds_main(int argc, char **argv, char **envp)
 {
     error_count = 0;
     total_error_count = 0;

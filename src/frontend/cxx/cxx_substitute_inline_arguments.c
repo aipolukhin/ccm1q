@@ -3,12 +3,10 @@
 #include "compiler_operators.h"
 extern int poll_break(void);
 extern int poll_break_counter;
-extern int __cdecl find_flagged_symbol(int, int, int);
-extern unsigned short *__cdecl copy_expression_tree(unsigned int *);
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
-SdsExpression *__cdecl cxx_substitute_inline_arguments(SdsExpression *expression, SdsSymbol *const *formals, SdsExpression *const *arguments, int argument_count, int *replaced);
-
-SdsExpression *__cdecl cxx_substitute_inline_arguments(SdsExpression *expression, SdsSymbol *const *formals, SdsExpression *const *arguments, int argument_count, int *replaced)
+extern int find_flagged_symbol(int, int, int);
+extern unsigned short *copy_expression_tree(unsigned int *);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSymbol *const *formals, SdsExpression *const *arguments, int argument_count, int *replaced)
 {
   if ( (unsigned int)++poll_break_counter >= 10 )
     poll_break();

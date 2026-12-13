@@ -1,15 +1,13 @@
 /* Clones the member-pointer operand and gives it the leading field type of its function or data member-pointer representation. The eventual callers discard EAX. */
 #include "compiler_abi.h"
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader cxx_member_function_pointer_address_type;
 extern SdsTypeHeader cxx_member_data_pointer_offset_type;
-extern int __cdecl derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern int copy_words8(unsigned int *, unsigned int *);
 
-void __cdecl cxx_lower_member_pointer_condition(SdsExpression **operand_slot);
-
-void __cdecl cxx_lower_member_pointer_condition(SdsExpression **operand_slot)
+void cxx_lower_member_pointer_condition(SdsExpression **operand_slot)
 {
     SdsTypeHeader *storage_type;
     if (derivation_kind_at(&(*operand_slot)->type_header, 1) == 2)

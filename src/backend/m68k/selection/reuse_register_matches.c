@@ -2,13 +2,11 @@
 extern SdsReuseEntry *reuse_entries;
 extern unsigned int register_masks[24];
 extern unsigned int ccm_busy_register_mask;
-extern int __cdecl ccm_same_expression(int, int);
+extern int ccm_same_expression(int, int);
 extern int compare_saw_volatile;
-extern unsigned int __cdecl tree_uses_register_mask(int, unsigned int);
+extern unsigned int tree_uses_register_mask(int, unsigned int);
 extern SdsTypeHeader *codegen_expression_root;
-int __cdecl reuse_register_matches(int node, int wanted_register);
-
-int __cdecl reuse_register_matches(int node, int wanted_register)
+int reuse_register_matches(int node, int wanted_register)
 {
   int entry;
   int entry_link;

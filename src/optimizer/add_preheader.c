@@ -6,30 +6,28 @@
 extern int new_block();
 extern int lib_printf(const char *const Format, ...);
 extern char str_not_adding_preheader_to_very_fir[];
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_add_preheader_1[];
-extern int __cdecl list_contains(unsigned int *, int);
-extern void __cdecl sub_pred(int, int);
-extern void __cdecl add_predecessor(int, int);
-extern int __cdecl add_predecessors(int, int);
-extern int __cdecl rpl_succ(int, int, int);
+extern int list_contains(unsigned int *, int);
+extern void sub_pred(int, int);
+extern void add_predecessor(int, int);
+extern int add_predecessors(int, int);
+extern int rpl_succ(int, int, int);
 extern char str_add_preheader_2[];
 extern unsigned int block_set_bits;
 extern int block_ordinal_count;
-extern int __cdecl block_ordinal(int);
-extern SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
-extern void __cdecl bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern unsigned int __cdecl bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+extern int block_ordinal(int);
+extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
+extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 extern SdsSourceFlowBlock *dominator_root_head;
 extern char str_add_preheader[];
-extern void __cdecl mark_tree_bit(int, unsigned int bit_index);
+extern void mark_tree_bit(int, unsigned int bit_index);
 extern unsigned int definition_set_bits;
-extern void __cdecl bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 extern unsigned int membership_set_bits;
-extern unsigned int *__cdecl add_member(int, int, char);
-int __cdecl add_preheader(int *first_block, int *loop_record);
-
-int __cdecl add_preheader(int *first_block, int *loop_record)
+extern unsigned int *add_member(int, int, char);
+int add_preheader(int *first_block, int *loop_record)
 {
   int outer_header;
   int in_index;

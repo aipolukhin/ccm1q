@@ -13,9 +13,9 @@ typedef struct SdsDumpSourceRecord {
 
 _Static_assert(__builtin_offsetof(SdsDumpSourceRecord, index) == 0x18, "record index offset");
 _Static_assert(__builtin_offsetof(SdsDumpSourceRecord, invariance) == 0x48, "record invariance offset");
-int __cdecl print_action_source_record(FILE *, const SdsDumpSourceRecord *);
+int print_action_source_record(FILE *, const SdsDumpSourceRecord *);
 
-int __cdecl print_action_source_record(FILE *stream, const SdsDumpSourceRecord *source_record)
+int print_action_source_record(FILE *stream, const SdsDumpSourceRecord *source_record)
 {
     static const char *const invariance_names[] = { "UNK", "POSS", "YES", "NO", "YESP", "MOVE" };
     if (!source_record)

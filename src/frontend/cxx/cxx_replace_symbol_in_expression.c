@@ -3,10 +3,8 @@
 #include "compiler_operators.h"
 extern int poll_break(void);
 extern int poll_break_counter;
-extern unsigned short *__cdecl copy_expression_tree(unsigned int *);
-SdsExpression *__cdecl cxx_replace_symbol_in_expression(SdsExpression *expression, const SdsSymbol *symbol, SdsExpression *replacement, int *replaced);
-
-SdsExpression *__cdecl cxx_replace_symbol_in_expression(SdsExpression *expression, const SdsSymbol *symbol, SdsExpression *replacement, int *replaced)
+extern unsigned short *copy_expression_tree(unsigned int *);
+SdsExpression *cxx_replace_symbol_in_expression(SdsExpression *expression, const SdsSymbol *symbol, SdsExpression *replacement, int *replaced)
 {
   if ( (unsigned int)++poll_break_counter >= 10 )
     poll_break();

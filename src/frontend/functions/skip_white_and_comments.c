@@ -3,20 +3,18 @@
 #include "scanner_tokens.h"
 extern int source_getc();
 extern int line_comments_allowed();
-extern int __cdecl src_push(int);
+extern int src_push(int);
 extern int lib_mb_cur_max;
 extern char *lib_pctype;
-extern int __cdecl lib_isctype(int C, int Type);
+extern int lib_isctype(int C, int Type);
 extern int diagnostic_position;
 extern int source_char_line();
-extern int __cdecl ccm_pragma_warning(char *Source);
+extern int ccm_pragma_warning(char *Source);
 extern const char nested_comment_warning;
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern int ccm_raw_template_message(char *Source);
 extern char str_comment_not_terminated[];
 extern int newline_seen;
-short __cdecl skip_white_and_comments(int unused, int first_char, int stop_at_newline);
-
-short __cdecl skip_white_and_comments(int unused, int first_char, int stop_at_newline)
+short skip_white_and_comments(int unused, int first_char, int stop_at_newline)
 {
   int state;
   int lookahead;

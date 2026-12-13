@@ -2,9 +2,7 @@
 #include "memory_options.h"
 extern SdsVirtualPoolOptions *virtual_pool_options;
 extern SdsVirtualPoolOptions fixed_virtual_pool_options[];
-void __cdecl resize_virtual_pool_options(int exponent);
-
-void __cdecl resize_virtual_pool_options(int exponent)
+void resize_virtual_pool_options(int exponent)
 {
   SdsVirtualPoolOptions *pool = virtual_pool_options;
 

@@ -3,12 +3,10 @@
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_cpytrklist[];
-extern SdsReuseEntry *__cdecl copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list);
+extern SdsReuseEntry *copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list);
 extern SdsReuseEntry *reuse_entries;
-extern int *__cdecl allocate_block8(int *);
-SdsReuseSnapshot *__cdecl save_reuse_list();
-
-SdsReuseSnapshot *__cdecl save_reuse_list()
+extern int *allocate_block8(int *);
+SdsReuseSnapshot *save_reuse_list()
 {
   int saved_reference_count;
   SdsReuseSnapshot *allocated_snapshot;

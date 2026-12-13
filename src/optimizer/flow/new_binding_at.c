@@ -1,13 +1,13 @@
 #include "compiler_abi.h"
-extern SdsSourceBinding *__cdecl new_owner_binding(SdsSourceScopeOwner *owner);
+extern SdsSourceBinding *new_owner_binding(SdsSourceScopeOwner *owner);
 extern unsigned int secondary_occurrence_scale;
 extern unsigned int primary_occurrence_scale;
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern unsigned int __cdecl ccm_header_grouping_key(SdsTypeHeader *type_header);
-extern SdsSourceBinding *__cdecl binding_at_or_new(SdsSourceScopeOwner *owner, unsigned int raw_context, int list_selector);
-SdsSourceBinding *__cdecl new_binding_at(SdsSourceScopeOwner *owner, unsigned int position, int selector);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern unsigned int ccm_header_grouping_key(SdsTypeHeader *type_header);
+extern SdsSourceBinding *binding_at_or_new(SdsSourceScopeOwner *owner, unsigned int raw_context, int list_selector);
+SdsSourceBinding *new_binding_at(SdsSourceScopeOwner *owner, unsigned int position, int selector);
 
-SdsSourceBinding *__cdecl new_binding_at(
+SdsSourceBinding *new_binding_at(
         SdsSourceScopeOwner *owner,
         unsigned int position,
         int selector)

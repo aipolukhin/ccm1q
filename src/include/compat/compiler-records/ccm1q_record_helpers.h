@@ -19,7 +19,7 @@ static void *ccm_copy_bytes_forward(void *destination, const void *source, unsig
 
 
 #define CCM1Q_SPLIT_U64(high, low, value) do { \
-    unsigned __int64 ccm1q_pair_value_once = (unsigned __int64)(value); \
+    unsigned long long ccm1q_pair_value_once = (unsigned long long)(value); \
     (low) = (unsigned int)ccm1q_pair_value_once; \
     (high) = (unsigned int)(ccm1q_pair_value_once >> 32); \
 } while (0)

@@ -1,36 +1,34 @@
 /* Finds a class constructor or synthesizes one and constructs the vector initialization expression. */
 #include "compiler_abi.h"
-extern unsigned int __cdecl cxx_underlying_class_descriptor(SdsTypeHeader *);
-extern SdsSymbol *__cdecl first_constructor_record(SdsSymbol *descriptor);
-extern char __cdecl cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-extern SdsSymbol *__cdecl cxx_find_virtual_base_list(SdsSymbol *class_record);
+extern unsigned int cxx_underlying_class_descriptor(SdsTypeHeader *);
+extern SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
+extern char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
+extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 extern char identifier_text;
-extern int __cdecl cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-extern SdsSymbol *__cdecl cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
-extern char *__cdecl cxx_class_name_text(SdsSymbol *class_record);
-extern char __cdecl report_error_with_text(char *Format, int);
+extern int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
+extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
+extern char *cxx_class_name_text(SdsSymbol *class_record);
+extern char report_error_with_text(char *Format, int);
 extern char str_no_default_constructor_defined_f[];
-extern char __cdecl cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
-extern int __cdecl make_tagged_type(int, int);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsSymbol *__cdecl cxx_find_virtual_cast_thunk(SdsSymbol *, int);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern unsigned int __cdecl cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, unsigned int);
-extern SdsSymbol *__cdecl cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *);
-extern SdsExpression *__cdecl cxx_prepend_call_argument(unsigned int, unsigned int);
-extern unsigned int __cdecl cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
-extern SdsExpression *__cdecl make_typed_constant(unsigned int, unsigned int *);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl cxx_type_needs_destruction(SdsTypeHeader *input_type);
-extern unsigned int __cdecl cxx_copy_stable_object_expression(SdsExpression *);
+extern char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
+extern int make_tagged_type(int, int);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *, int);
+extern SdsExpression *make_int_constant(unsigned int);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern unsigned int cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, unsigned int);
+extern SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
+extern SdsExpression *copy_expression_tree(unsigned int *);
+extern SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
+extern unsigned int cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
+extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int cxx_type_needs_destruction(SdsTypeHeader *input_type);
+extern unsigned int cxx_copy_stable_object_expression(SdsExpression *);
 extern SdsTypeHeader *sizeof_result_type;
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern unsigned int __cdecl cxx_build_vector_new_delete_call(unsigned int, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *, int);
-int __cdecl cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeader *type_header, int construction_mode, unsigned int existing_arguments);
-
-int __cdecl cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeader *type_header, int construction_mode, unsigned int existing_arguments)
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern unsigned int cxx_build_vector_new_delete_call(unsigned int, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *, int);
+int cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeader *type_header, int construction_mode, unsigned int existing_arguments)
 {
   char *class_name;
   SdsExpression *null_constant;

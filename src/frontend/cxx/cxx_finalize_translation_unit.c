@@ -5,51 +5,49 @@
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 extern SdsNameListBlock *cxx_referenced_static_functions;
-extern char __cdecl report_error_with_text(char *Format, int);
+extern char report_error_with_text(char *Format, int);
 extern char str_static_function_not_defined[];
 extern char saved_warning_suppression;
 extern char suppress_warnings;
 extern char saved_info_suppression;
 extern char suppress_info;
 extern SdsNameListBlock *cxx_deferred_definitions;
-extern void __cdecl cxx_finalize_virtual_tables(SdsSymbol *, int);
+extern void cxx_finalize_virtual_tables(SdsSymbol *, int);
 extern SdsNameListBlock *cxx_deferred_virtual_thunks;
-extern int __cdecl cxx_emit_this_adjustment_thunk(SdsSymbol *);
-extern SdsNameListBlock *__cdecl reverse_symbol_list_blocks(SdsNameListBlock *head);
+extern int cxx_emit_this_adjustment_thunk(SdsSymbol *);
+extern SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 extern SdsNameListBlock *cxx_virtual_call_classes;
 extern int cxx_virtual_call_thunk_class;
-extern int __cdecl make_tagged_type(int, int);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int make_tagged_type(int, int);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 extern int cxx_virtual_call_thunk_member;
-extern SdsDerivationEntry *__cdecl cxx_make_thunk_parameter_table(SdsTypeHeader *, int, short);
-extern int __cdecl get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
+extern SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *, int, short);
+extern int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 extern SdsNameListBlock *cxx_virtual_call_symbols;
 extern int cxx_virtual_call_thunk_count;
-extern char __cdecl cxx_compile_synthesized_function(int, int, SdsSymbol *, SdsDerivationEntry *, int (__cdecl *)(int));
-extern int __cdecl cxx_emit_virtual_call_thunk(int);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
+extern char cxx_compile_synthesized_function(int, int, SdsSymbol *, SdsDerivationEntry *, int (*)(int));
+extern int cxx_emit_virtual_call_thunk(int);
+extern int header_is_function(SdsTypeHeader *type_header);
 extern SdsNameListBlock *cxx_static_constructor_list;
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_init[];
 extern int ccm_new_internal_name_id();
-extern SdsDerivationEntry *__cdecl cxx_default_function_derivation_table();
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern SdsDerivationEntry *cxx_default_function_derivation_table();
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char str_module_initializer_prefix[];
-extern unsigned char *__cdecl ccm_symbol_text(int);
-extern char *__cdecl lib_strcat(char *Destination, const char *Source);
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern int __cdecl cxx_emit_module_initializers(int);
+extern unsigned char *ccm_symbol_text(int);
+extern char *lib_strcat(char *Destination, const char *Source);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern int cxx_emit_module_initializers(int);
 extern char str_exit[];
 extern char str_module_destructor_prefix[];
-extern int __cdecl cxx_emit_module_destructors(int);
+extern int cxx_emit_module_destructors(int);
 extern SdsNameListBlock *cxx_static_destructor_list;
-extern SdsNameListBlock *__cdecl cxx_emit_pending_static_objects(SdsNameListBlock **head);
+extern SdsNameListBlock *cxx_emit_pending_static_objects(SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_static_initializers;
 extern int error_count;
-void __cdecl cxx_finalize_translation_unit(void);
-
-void __cdecl cxx_finalize_translation_unit(void)
+void cxx_finalize_translation_unit(void)
 {
   SdsSymbol *compiler_list_entry;
   const char *initializer_link_name;

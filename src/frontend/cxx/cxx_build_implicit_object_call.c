@@ -1,13 +1,13 @@
 /* Builds the callee node, resolves the member call arguments and emits the call. */
 #include "compiler_abi.h"
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *__cdecl cxx_resolve_member_call_arguments(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int, unsigned int *);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+extern SdsExpression *cxx_resolve_member_call_arguments(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int, unsigned int *);
 extern SdsSymbol *diagnostic_function_symbol;
-extern SdsExpression *__cdecl bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
-SdsExpression *__cdecl cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
+extern SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
+SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
 
-SdsExpression *__cdecl cxx_build_implicit_object_call(
+SdsExpression *cxx_build_implicit_object_call(
         SdsSymbol *method_record,
         SdsExpression *object_expression,
         SdsExpression *argument_tree,

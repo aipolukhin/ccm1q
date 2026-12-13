@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern int __cdecl leading_zero_count(int);
-int __cdecl leading_zeros64(int high_word, int low_word);
-
-int __cdecl leading_zeros64(int high_word, int low_word)
+extern int leading_zero_count(int);
+int leading_zeros64(int high_word, int low_word)
 {
   if ( high_word )
     return leading_zero_count(high_word);

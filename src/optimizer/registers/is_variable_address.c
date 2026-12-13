@@ -1,8 +1,6 @@
 /* VAR, ADD(CONST, VAR) or ADD(VAR, CONST); marks the entry +8 |= 0x800000 */
 #include "compiler_abi.h"
-int __cdecl is_variable_address(int node, unsigned int *entry_out);
-
-int __cdecl is_variable_address(int node, unsigned int *entry_out)
+int is_variable_address(int node, unsigned int *entry_out)
 {
   int variable;
 

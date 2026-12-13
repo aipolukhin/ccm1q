@@ -1,15 +1,13 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern int __cdecl type_base_code(unsigned char *);
-extern int __cdecl enum_kind_code(SdsTypeHeader *type_header);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
+extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+extern int type_base_code(unsigned char *);
+extern int enum_kind_code(SdsTypeHeader *type_header);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
 extern int register_part_layout[];
 extern int low_bit_masks[34];
-extern int __cdecl type_alignment(SdsTypeHeader *type_header);
-int __cdecl low_part_offset(SdsTypeHeader *narrow_type, SdsTypeHeader *wide_type);
-
-int __cdecl low_part_offset(SdsTypeHeader *narrow_type, SdsTypeHeader *wide_type)
+extern int type_alignment(SdsTypeHeader *type_header);
+int low_part_offset(SdsTypeHeader *narrow_type, SdsTypeHeader *wide_type)
 {
   int layout;
   int narrow_width;

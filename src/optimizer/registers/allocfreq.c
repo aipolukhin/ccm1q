@@ -3,18 +3,16 @@
 extern SdsSourceBinding *ccm1q_cost_head;
 extern int poll_break();
 extern int poll_break_counter;
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_allocfreq_null_sn[];
-extern int __cdecl alloc_param(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
+extern int alloc_param(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
 extern char str_allocfreq_savings_0[];
-extern int __cdecl weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
-extern int __cdecl cost_threshold(int signed_kind, int signed_marker);
-extern SdsSourceBinding *__cdecl cost_order_lower(SdsSourceBinding *binding);
-extern int __cdecl alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char *already_placed);
-extern int __cdecl alloc_locvar(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
-int __cdecl allocfreq(unsigned int ignored_argument, signed char already_placed);
-
-int __cdecl allocfreq(unsigned int ignored_argument, signed char already_placed)
+extern int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
+extern int cost_threshold(int signed_kind, int signed_marker);
+extern SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding);
+extern int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char *already_placed);
+extern int alloc_locvar(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
+int allocfreq(unsigned int ignored_argument, signed char already_placed)
 {
   int result;
   int weighted_score;

@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-unsigned int *__cdecl insert_tail_match(int group, unsigned int *match);
-
-unsigned int *__cdecl insert_tail_match(int group, unsigned int *match)
+unsigned int *insert_tail_match(int group, unsigned int *match)
 {
   unsigned int *scan;
   unsigned int match_count;

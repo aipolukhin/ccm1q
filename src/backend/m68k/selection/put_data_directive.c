@@ -1,14 +1,12 @@
 /* DB/DW/DL directive for sizes 1/2/4 to asm_output */
 #include "compiler_abi.h"
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *dc_b_directive;
 extern FILE *asm_output;
 extern char *dc_w_directive;
 extern char *dc_l_directive;
-extern int __cdecl check_output_stream(int);
-int __cdecl put_data_directive(int size_bytes);
-
-int __cdecl put_data_directive(int size_bytes)
+extern int check_output_stream(int);
+int put_data_directive(int size_bytes)
 {
   switch ( size_bytes )
   {

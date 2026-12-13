@@ -3,13 +3,11 @@
 #include "symbol_kinds.h"
 #include "compiler_operators.h"
 extern SdsSymbol *current_function_symbol;
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
+extern int lib_strcmp(const char *Str1, const char *Str2);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
 extern int current_block_scope;
-void __cdecl cxx_rebind_initializer_symbols(SdsExpression *expression);
-
-void __cdecl cxx_rebind_initializer_symbols(SdsExpression *expression)
+void cxx_rebind_initializer_symbols(SdsExpression *expression)
 {
   int symbol_address;
   unsigned int *replacement_words;

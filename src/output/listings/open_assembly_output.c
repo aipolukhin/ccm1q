@@ -1,18 +1,18 @@
 #include "compiler_abi.h"
 #include "driver_diagnostics.h"
-extern void __cdecl __noreturn rt_quick_exit(int status);
+extern void __noreturn rt_quick_exit(int status);
 extern char *output_file_name;
-extern int __cdecl derive_output_name(char *Str, char *Source);
+extern int derive_output_name(char *Str, char *Source);
 extern char output_base_name;
 extern char assembly_suffix_text[];
-extern char *__cdecl path_basename(char *Str);
+extern char *path_basename(char *Str);
 extern char str_file_name_conflict[];
 extern FILE *final_output;
 extern FILE debug_output_file;
-extern FILE *__cdecl lib_fopen(const char *FileName, const char *Mode);
+extern FILE *lib_fopen(const char *FileName, const char *Mode);
 extern char write_mode_text[];
-extern unsigned int __cdecl report_output_open_failure(char *Source);
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern unsigned int report_output_open_failure(char *Source);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char standard_stream_name[];
 extern FILE *asm_output;
 #ifdef CCM1Q_TRACE
@@ -20,14 +20,12 @@ extern void ccm_trace_register_assembly(const void *stream);
 #endif
 extern int emit_target_options(void);
 extern int emit_source_records(void);
-extern int __cdecl lib_flsbuf(int Ch, FILE *File);
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int lib_flsbuf(int Ch, FILE *File);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *header_lines[];
 extern int header_line_count;
 extern char *assembler_options_text;
-extern int __cdecl check_output_stream(int);
-int open_assembly_output();
-
+extern int check_output_stream(int);
 int open_assembly_output()
 {
   char *base_name;

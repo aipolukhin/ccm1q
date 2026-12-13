@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
-extern SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
+extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
-extern void __cdecl bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern unsigned int __cdecl bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern int __cdecl free_bitmap(SdsBitmapChunk *bitmap);
-extern int __cdecl bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-int __cdecl bit_exclusive(int source_block, unsigned int bit_index, int target_block);
-
-int __cdecl bit_exclusive(int source_block, unsigned int bit_index, int target_block)
+extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+extern int free_bitmap(SdsBitmapChunk *bitmap);
+extern int bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+int bit_exclusive(int source_block, unsigned int bit_index, int target_block)
 {
   SdsBitmapChunk *destination;
 

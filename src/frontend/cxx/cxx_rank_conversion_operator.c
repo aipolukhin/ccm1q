@@ -4,13 +4,11 @@ extern SdsTypeHeader conversion_target_type;
 extern SdsTypeHeader conversion_best_result_type;
 extern int conversion_kind;
 extern int conversion_class_test;
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *parameter_type, SdsExpression *argument);
-extern int __cdecl cxx_compare_base_conversion_types(SdsTypeHeader *candidate, SdsTypeHeader *target, SdsTypeHeader *previous, int rank_from_source);
-extern unsigned int __cdecl copy_words8(unsigned int *destination, const unsigned int *source);
-int __cdecl cxx_rank_conversion_operator(SdsSymbol *conversion_operator);
-
-int __cdecl cxx_rank_conversion_operator(SdsSymbol *conversion_operator)
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *parameter_type, SdsExpression *argument);
+extern int cxx_compare_base_conversion_types(SdsTypeHeader *candidate, SdsTypeHeader *target, SdsTypeHeader *previous, int rank_from_source);
+extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+int cxx_rank_conversion_operator(SdsSymbol *conversion_operator)
 {
     SdsTypeHeader result_type;
     ccm_header_base_step(&conversion_operator->type_header, &result_type);

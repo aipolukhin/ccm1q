@@ -1,9 +1,7 @@
 /* Read one cell of the invariant uses table. */
 #include "compiler_abi.h"
-extern int __cdecl dump_object_in_scope(const SdsSourceScopeOwner *, unsigned int);
-unsigned char __cdecl count_invariant_uses(const SdsEventHandleRecord *event, const SdsSourceScopeOwner *owner);
-
-unsigned char __cdecl count_invariant_uses(const SdsEventHandleRecord *event, const SdsSourceScopeOwner *owner)
+extern int dump_object_in_scope(const SdsSourceScopeOwner *, unsigned int);
+unsigned char count_invariant_uses(const SdsEventHandleRecord *event, const SdsSourceScopeOwner *owner)
 {
     if (!dump_object_in_scope(owner, event->scope_event_index))
         return 255;

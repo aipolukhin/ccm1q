@@ -3,25 +3,23 @@
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern int __cdecl cxx_copy_lookup_state(void *destination, const void *source);
+extern int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
-extern int __cdecl cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
-extern int __cdecl cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
-extern char __cdecl cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
+extern int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
+extern int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
+extern char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 extern char identifier_text;
 extern SdsSymbol *cxx_access_symbol;
 extern SdsTypeHeader *cxx_access_class;
 extern int cxx_access_flags;
-extern char __cdecl cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
+extern char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 extern int nominal_record_unflagged();
-extern int __cdecl ccm_find_internal_symbol(char);
+extern int ccm_find_internal_symbol(char);
 extern const unsigned short *scope_stack_top;
-extern int __cdecl lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
+extern int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern unsigned short symbol_length_limit;
-extern SdsSymbol *__cdecl cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
-SdsSymbol *__cdecl cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_global_scope, int *qualification_out);
-
-SdsSymbol *__cdecl cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_global_scope, int *qualification_out)
+extern SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
+SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_global_scope, int *qualification_out)
 {
   int resolved_access;
   int matched_scope_name;

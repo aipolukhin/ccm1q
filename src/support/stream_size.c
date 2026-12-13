@@ -1,11 +1,9 @@
 /* Measure the stream at its end and restore its previous position. */
 #include "compiler_abi.h"
 
-extern int __cdecl lib_ftell(FILE *stream);
-extern int __cdecl lib_fseek(FILE *stream, int offset, int origin);
-int __cdecl stream_size(FILE *stream);
-
-int __cdecl stream_size(FILE *stream)
+extern int lib_ftell(FILE *stream);
+extern int lib_fseek(FILE *stream, int offset, int origin);
+int stream_size(FILE *stream)
 {
     enum { CRT_SEEK_SET = 0, CRT_SEEK_END = 2 };
     int original_offset = lib_ftell(stream);

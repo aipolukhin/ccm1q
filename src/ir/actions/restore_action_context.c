@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_restore_action_context[];
 extern int last_action_kind;
 extern int last_listing_line_number;
-int __cdecl restore_action_context(int block, int *saved_context);
-
-int __cdecl restore_action_context(int block, int *saved_context)
+int restore_action_context(int block, int *saved_context)
 {
   int line_number;
   int saved_tail;

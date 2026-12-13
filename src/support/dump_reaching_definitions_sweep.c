@@ -1,11 +1,9 @@
 /* Print reaching definitions for each 32-bit group of the block sets. */
 #include "compiler_abi.h"
 extern int lib_printf(const char *, ...);
-extern unsigned int __cdecl bitmap_group_word(const SdsBitmapChunk *, unsigned int);
+extern unsigned int bitmap_group_word(const SdsBitmapChunk *, unsigned int);
 extern unsigned int definition_set_bits;
-unsigned int __cdecl dump_reaching_definitions_sweep(const SdsSourceFlowBlock *first_block, int sweep);
-
-unsigned int __cdecl dump_reaching_definitions_sweep(const SdsSourceFlowBlock *first_block, int sweep)
+unsigned int dump_reaching_definitions_sweep(const SdsSourceFlowBlock *first_block, int sweep)
 {
     lib_printf("\n\n****************\nPass %d - RD analysis\n****************\n", sweep);
     const unsigned int group_count = (definition_set_bits >> 5) + 1;

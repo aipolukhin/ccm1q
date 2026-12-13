@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern SdsSpillBookkeeping **__cdecl allocate_spill_record(SdsSpillBookkeeping **output);
-extern SdsSpillBookkeeping *__cdecl spill_list_push(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
+extern SdsSpillBookkeeping **allocate_spill_record(SdsSpillBookkeeping **output);
+extern SdsSpillBookkeeping *spill_list_push(SdsSpillBookkeeping *record, SdsSpillBookkeeping **head);
 extern SdsSpillBookkeeping *spill_closed_records;
-SdsSpillBookkeeping *__cdecl new_closed_spill(int stack_offset, int stack_delta);
-
-SdsSpillBookkeeping *__cdecl new_closed_spill(int stack_offset, int stack_delta)
+SdsSpillBookkeeping *new_closed_spill(int stack_offset, int stack_delta)
 {
   SdsSpillBookkeeping *output;
   SdsSpillBookkeeping *spill_record;

@@ -1,21 +1,19 @@
  
 
 #include "compiler_abi.h"
-extern SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
+extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
-extern void __cdecl bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void __cdecl bv_and(unsigned int *, int *);
-extern int __cdecl bv_next_set(unsigned int *, int);
-extern int __cdecl free_bitmap(SdsBitmapChunk *bitmap);
-extern SdsSourceRelatedRecord *__cdecl get_def_handle(unsigned int event_index);
-extern int __cdecl ccm_template_error(char *Source);
+extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern void bv_and(unsigned int *, int *);
+extern int bv_next_set(unsigned int *, int);
+extern int free_bitmap(SdsBitmapChunk *bitmap);
+extern SdsSourceRelatedRecord *get_def_handle(unsigned int event_index);
+extern int ccm_template_error(char *Source);
 extern char str_scan_defs[];
-extern int __cdecl list_contains(unsigned int *, int);
+extern int list_contains(unsigned int *, int);
 extern int ccm1q_ref_membership;
 extern char str_scan_defs_2[];
-int __cdecl scan_defs(int item, int owner);
-
-int __cdecl scan_defs(int item, int owner)
+int scan_defs(int item, int owner)
 {
   SdsSourceRelatedRecord *definition;
   int classification;

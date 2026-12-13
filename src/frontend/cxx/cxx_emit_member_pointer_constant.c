@@ -4,21 +4,19 @@
 extern SdsTypeHeader cxx_member_function_pointer_virtual_base_type;
 extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 extern char member_pointer_address_prefix[];
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern char *__cdecl lib_strcpy(char *destination, const char *source);
-extern char *__cdecl lib_strcat(char *destination, const char *source);
-extern unsigned char *__cdecl ccm_symbol_text(int symbol);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern SdsAction *__cdecl add_data_pad(unsigned int space, unsigned int width);
-extern SdsAction *__cdecl add_data_int(unsigned int space, unsigned int value, unsigned int width);
-void *__cdecl cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset);
-
-void *__cdecl cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset)
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int header_is_function(SdsTypeHeader *type_header);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern char *lib_strcpy(char *destination, const char *source);
+extern char *lib_strcat(char *destination, const char *source);
+extern unsigned char *ccm_symbol_text(int symbol);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern SdsAction *add_data_pad(unsigned int space, unsigned int width);
+extern SdsAction *add_data_int(unsigned int space, unsigned int value, unsigned int width);
+void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset)
 {
     SdsTypeDescriptor *owner = struct_descriptor(pointer_type);
     SdsTypeHeader member_type;

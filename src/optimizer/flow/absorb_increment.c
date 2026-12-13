@@ -5,32 +5,32 @@
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 
-extern int __cdecl chkalias(int first, int second);
-extern int __cdecl item_tree(int item);
-extern int __cdecl find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner,
+extern int chkalias(int first, int second);
+extern int item_tree(int item);
+extern int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner,
                                     SdsExpression **result, int byte_width);
-extern int __cdecl copy_words8(void *destination, const void *source);
-extern int __cdecl make_typed_constant(int value, const SdsTypeHeader *type);
-extern SdsExpression *__cdecl copy_expression_tree(SdsExpression *expression);
-extern SdsExpression *__cdecl make_node(unsigned char opcode, unsigned int left, unsigned int right, SdsTypeHeader *type);
-extern void __cdecl copy_words48(SdsExpression *destination, const SdsExpression *source);
+extern int copy_words8(void *destination, const void *source);
+extern int make_typed_constant(int value, const SdsTypeHeader *type);
+extern SdsExpression *copy_expression_tree(SdsExpression *expression);
+extern SdsExpression *make_node(unsigned char opcode, unsigned int left, unsigned int right, SdsTypeHeader *type);
+extern void copy_words48(SdsExpression *destination, const SdsExpression *source);
 extern int lib_printf(const char *const format, ...);
 extern char str_ignoring_expression_regular_ac[];
-extern int __cdecl print_hex_word(FILE *stream, int word);
+extern int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char absorbed_regular_increment_trace_end[];
-extern int __cdecl find_obj_an(int block, int action);
-extern void __cdecl lv_repair_action(int item);
-extern int __cdecl is_flagged_variable_indirection(int expression);
-extern int __cdecl find_single_occurrence(SdsExpression *node, int expression);
-extern SdsPendingAddressIncrement **__cdecl allocate_pending_address_increment(SdsPendingAddressIncrement **slot);
-extern SdsPendingAddressIncrement *__cdecl append_pending_address_increment(SdsPendingAddressIncrement *increment);
+extern int find_obj_an(int block, int action);
+extern void lv_repair_action(int item);
+extern int is_flagged_variable_indirection(int expression);
+extern int find_single_occurrence(SdsExpression *node, int expression);
+extern SdsPendingAddressIncrement **allocate_pending_address_increment(SdsPendingAddressIncrement **slot);
+extern SdsPendingAddressIncrement *append_pending_address_increment(SdsPendingAddressIncrement *increment);
 extern char str_ignoring_expression_post_pre_a[];
 extern char absorbed_address_increment_trace_end[];
-int __cdecl absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceScopeOwner *owner,
+int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceScopeOwner *owner,
                              int step, int backward, SdsExpression *step_tree);
 
-int __cdecl absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceScopeOwner *owner,
+int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceScopeOwner *owner,
                              int step, int backward, SdsExpression *step_tree)
 {
   SdsSourceStatement *other = backward ? item->previous : item->next;

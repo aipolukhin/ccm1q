@@ -2,25 +2,23 @@
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern char __cdecl ccm_template_error(char *message) __attribute__((noreturn));
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_mkvcthk[];
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char *const cxx_virtual_cast_thunk_name_table[5];
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
 extern int ccm_new_internal_name_id();
-extern int __cdecl get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
+extern int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 extern SdsNameListBlock *cxx_virtual_cast_thunk_groups;
 extern int cxx_virtual_cast_group_count;
-extern int *__cdecl allocate_derivation_table(int *, short);
-extern SdsNameListBlock *__cdecl append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+extern int *allocate_derivation_table(int *, short);
+extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_static_objects;
 extern SdsNameListBlock *cxx_static_initializers;
 extern char str_mkvcthk_2[];
-SdsSymbol *__cdecl cxx_create_virtual_cast_thunk(SdsTypeHeader *source, int thunk_kind, SdsSymbol *method_to_call);
-
-SdsSymbol *__cdecl cxx_create_virtual_cast_thunk(SdsTypeHeader *source, int thunk_kind, SdsSymbol *method_to_call)
+SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *source, int thunk_kind, SdsSymbol *method_to_call)
 {
   SdsTypeHeader class_type;
   ccm_header_base_step(source, &class_type);

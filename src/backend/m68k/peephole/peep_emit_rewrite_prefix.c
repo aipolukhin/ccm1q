@@ -1,17 +1,17 @@
 #include "compiler_abi.h"
 #include "peephole_state.h"
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char peep_window_move_w_line[256];
 extern FILE *asm_output;
 extern PeepholeStage peephole_after_word_move;
 extern PeepholeStage peephole_after_move_and_increment;
 extern PeepholeStage peephole_after_test_of_move_destination;
 extern char peep_label_dangling;
-extern unsigned int __cdecl peep_put_label_field(char *);
+extern unsigned int peep_put_label_field(char *);
 extern char peep_window_subq_line[256];
 extern PeepholeStage peephole_after_word_decrement;
 extern PeepholeStage peephole_after_compare_of_decrement;
-extern int __cdecl lib_fputc(int Character, FILE *Stream);
+extern int lib_fputc(int Character, FILE *Stream);
 extern char peephole_move_decrement_pattern[];
 extern PeepholeStage peephole_after_move_of_decrement;
 extern PeepholeStage peephole_after_increment_of_move_destination;
@@ -21,8 +21,6 @@ extern char peep_window_move_l_pair_line[256];
 extern PeepholeStage peephole_after_long_register_move;
 extern PeepholeStage peephole_after_compare_of_increment;
 extern enum PeepholeState peephole_state;
-int peep_emit_rewrite_prefix();
-
 int peep_emit_rewrite_prefix()
 {
   int label_after_word_move;

@@ -5,17 +5,15 @@ extern char str_rputs[];
 /* The forward and reverse passes share these two original 0x400-byte halves. */
 extern char rputs_workspace[0x800];
 extern char rputs_pending[0x400];
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
-extern char *__cdecl lib_strchr(const char *Str, int Val);
-extern int __cdecl ccm_copy_backward(char *destination, const char *source);
-extern char *__cdecl ccm_find_char_backward(char *, char);
-extern int __cdecl select_section(int);
-extern int __cdecl lib_flsbuf(int Ch, FILE *File);
-extern int __cdecl check_output_stream(int);
-extern int __cdecl flush_stream(FILE *Stream);
-int __cdecl rputs(const char *rputs_text, FILE *stream);
-
-int __cdecl rputs(const char *rputs_text, FILE *stream)
+extern char *lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strchr(const char *Str, int Val);
+extern int ccm_copy_backward(char *destination, const char *source);
+extern char *ccm_find_char_backward(char *, char);
+extern int select_section(int);
+extern int lib_flsbuf(int Ch, FILE *File);
+extern int check_output_stream(int);
+extern int flush_stream(FILE *Stream);
+int rputs(const char *rputs_text, FILE *stream)
 {
   int result;
   const char *read_at;

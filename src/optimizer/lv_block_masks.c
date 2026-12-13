@@ -1,15 +1,15 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern void __cdecl bv_clear(SdsBitmapChunk *destination);
-extern SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
+extern void bv_clear(SdsBitmapChunk *destination);
+extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int membership_set_bits;
-extern void __cdecl statement_owner_masks(SdsSourceStatement *statement, SdsBitmapChunk *first_accumulated_mask, SdsBitmapChunk *second_accumulated_mask);
-extern void __cdecl bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void __cdecl bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern void __cdecl bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-unsigned int __cdecl lv_block_masks(SdsSourceFlowBlock *block, SdsBitmapChunk *first_accumulated_mask, SdsBitmapChunk *second_accumulated_mask, SdsBitmapChunk *work_mask);
+extern void statement_owner_masks(SdsSourceStatement *statement, SdsBitmapChunk *first_accumulated_mask, SdsBitmapChunk *second_accumulated_mask);
+extern void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+extern void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
+unsigned int lv_block_masks(SdsSourceFlowBlock *block, SdsBitmapChunk *first_accumulated_mask, SdsBitmapChunk *second_accumulated_mask, SdsBitmapChunk *work_mask);
 
-unsigned int __cdecl lv_block_masks(
+unsigned int lv_block_masks(
         SdsSourceFlowBlock *block,
         SdsBitmapChunk *first_accumulated_mask,
         SdsBitmapChunk *second_accumulated_mask,

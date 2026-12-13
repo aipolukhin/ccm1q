@@ -1,15 +1,15 @@
 /* Compares the relative class base distances for two argument conversion types. */
 #include "compiler_abi.h"
-extern int __cdecl derivation_has_kind16(SdsTypeHeader *type_header);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl cxx_base_class_distance(SdsSymbol *, const SdsSymbol *);
-extern int __cdecl class_object_or_reference(SdsTypeHeader *type_header, int);
-int __cdecl cxx_compare_base_conversion_types(SdsTypeHeader *type_header, SdsTypeHeader *source, SdsTypeHeader *best_conversion_type, int rank_from_source);
+extern int derivation_has_kind16(SdsTypeHeader *type_header);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int header_is_pointer(SdsTypeHeader *type_header);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern int cxx_base_class_distance(SdsSymbol *, const SdsSymbol *);
+extern int class_object_or_reference(SdsTypeHeader *type_header, int);
+int cxx_compare_base_conversion_types(SdsTypeHeader *type_header, SdsTypeHeader *source, SdsTypeHeader *best_conversion_type, int rank_from_source);
 
-int __cdecl cxx_compare_base_conversion_types(
+int cxx_compare_base_conversion_types(
         SdsTypeHeader *type_header,
         SdsTypeHeader *source,
         SdsTypeHeader *best_conversion_type,

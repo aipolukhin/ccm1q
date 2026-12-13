@@ -1,29 +1,27 @@
 /* Constructs the helper declaration if needed, emits the original unsupported conversion diagnostic and returns a zero node. Both callers supply four stack slots that the original does not read. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_cast_mptr[];
-extern int __cdecl ccm_find_internal_symbol(char);
+extern int ccm_find_internal_symbol(char);
 extern short push_numbered_scope();
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char member_pointer_destination_argument_name[4];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char member_pointer_source_argument_name[4];
 extern char member_pointer_adjustment_argument_name[4];
 extern void advance_counter();
-extern int __cdecl cxx_encode_formal_byte_count(int byte_count);
-extern int *__cdecl allocate_derivation_table(int *, short);
-extern int __cdecl set_derivation_at(int, int, int, int);
+extern int cxx_encode_formal_byte_count(int byte_count);
+extern int *allocate_derivation_table(int *, short);
+extern int set_derivation_at(int, int, int, int);
 extern SdsTypeHeader member_pointer_helper_function_type;
-extern int __cdecl declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
-extern char __cdecl ccm_raw_template_message(char *Source);
+extern int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
+extern char ccm_raw_template_message(char *Source);
 extern char str_member_pointer_conversion_not_im[];
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-SdsExpression *__cdecl cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *temporary, SdsSymbol *source_class, SdsSymbol *target_class, SdsTypeHeader *storage_type);
-
-SdsExpression *__cdecl cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *temporary, SdsSymbol *source_class, SdsSymbol *target_class, SdsTypeHeader *storage_type)
+extern SdsExpression *make_int_constant(unsigned int);
+SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *temporary, SdsSymbol *source_class, SdsSymbol *target_class, SdsTypeHeader *storage_type)
 {
 
   /* The caller passes the conversion context in four slots. The original

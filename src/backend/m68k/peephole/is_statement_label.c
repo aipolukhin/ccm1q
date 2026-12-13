@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl is_statement_label(unsigned char *text, int length);
-
-int __cdecl is_statement_label(unsigned char *text, int length)
+int is_statement_label(unsigned char *text, int length)
 {
   int position;
 

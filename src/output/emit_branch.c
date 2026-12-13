@@ -1,15 +1,13 @@
 #include "compiler_abi.h"
 extern char branch_always_name[];
 extern char *branch_condition_names;
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char branch_prefix[];
 extern FILE *asm_output;
 extern char fp_branch_prefix[];
-extern int __cdecl lib_fputc(int Character, FILE *Stream);
-extern int __cdecl put_label_line(char *Buffer);
-void __cdecl emit_branch(int condition, char *label);
-
-void __cdecl emit_branch(int condition, char *label)
+extern int lib_fputc(int Character, FILE *Stream);
+extern int put_label_line(char *Buffer);
+void emit_branch(int condition, char *label)
 {
   char *condition_name;
 

@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 extern SdsReuseEntry *reuse_entries;
-extern int __cdecl reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
-void __cdecl invalidate_dependency_mask(unsigned int invalidated_mask);
-
-void __cdecl invalidate_dependency_mask(unsigned int invalidated_mask)
+extern int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
+void invalidate_dependency_mask(unsigned int invalidated_mask)
 {
   SdsReuseEntry *next;
   SdsReuseEntry *entry;

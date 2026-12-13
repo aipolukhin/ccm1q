@@ -1,12 +1,12 @@
 /* Traverses base paths and inserts one pointer member for each previously unseen virtual base. */
 #include "compiler_abi.h"
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_insert_virtual_pointer_member(SdsSymbol *, SdsSymbol *, int *);
-extern int __cdecl cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
-void __cdecl cxx_insert_virtual_base_pointer_members(SdsSymbol *root_class, SdsSymbol **visited, int *count, SdsSymbol **insertion_point, int *pointer_bytes);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_insert_virtual_pointer_member(SdsSymbol *, SdsSymbol *, int *);
+extern int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
+void cxx_insert_virtual_base_pointer_members(SdsSymbol *root_class, SdsSymbol **visited, int *count, SdsSymbol **insertion_point, int *pointer_bytes);
 
-void __cdecl cxx_insert_virtual_base_pointer_members(
+void cxx_insert_virtual_base_pointer_members(
         SdsSymbol *root_class,
         SdsSymbol **visited,
         int *count,

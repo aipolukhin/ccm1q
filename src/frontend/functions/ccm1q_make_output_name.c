@@ -7,11 +7,9 @@ extern int lib_sprintf(char *destination, const char *format, ...);
 extern char temporary_basename[16];
 extern char temporary_name_format[];
 extern char temporary_process_digits[8];
-extern char *__cdecl join_path(char *directory, char *path);
+extern char *join_path(char *directory, char *path);
 extern char *temporary_directory;
-char *__cdecl ccm1q_make_output_name(const char *prefix);
-
-char *__cdecl ccm1q_make_output_name(const char *prefix)
+char *ccm1q_make_output_name(const char *prefix)
 {
     if (!temporary_prefix_ready)
         set_temporary_prefix();

@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
-unsigned int __cdecl fold_pointer_constant(unsigned int *constant_word, int source_type_class, int target_size);
-
-unsigned int __cdecl fold_pointer_constant(unsigned int *constant_word, int source_type_class, int target_size)
+extern unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
+unsigned int fold_pointer_constant(unsigned int *constant_word, int source_type_class, int target_size)
 {
   unsigned int result;
   int class_bytes;

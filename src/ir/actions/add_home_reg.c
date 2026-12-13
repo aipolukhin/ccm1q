@@ -1,15 +1,13 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern size_t __cdecl lib_strlen(const char *Str);
-extern int *__cdecl allocate_action_bytes(int *, short);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
-extern int __cdecl insert_action_at_head(int, unsigned int *, unsigned short);
+extern SdsAction **alloc_action(SdsAction **output);
+extern size_t lib_strlen(const char *Str);
+extern int *allocate_action_bytes(int *, short);
+extern char *lib_strcpy(char *Destination, const char *Source);
+extern int insert_action_at_head(int, unsigned int *, unsigned short);
 extern int current_block;
-extern int __cdecl insert_action_before_tail(unsigned int *, int, unsigned short);
-SdsAction *__cdecl add_home_reg(unsigned int home_register, char *home_name);
-
-SdsAction *__cdecl add_home_reg(unsigned int home_register, char *home_name)
+extern int insert_action_before_tail(unsigned int *, int, unsigned short);
+SdsAction *add_home_reg(unsigned int home_register, char *home_name)
 {
   short name_length;
   SdsAction *home_action;

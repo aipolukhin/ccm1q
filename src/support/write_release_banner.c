@@ -14,8 +14,6 @@ extern const char *release_date;
 extern const char release_with_date[];
 extern const char release_without_date[];
 extern int (*release_banner_hook)(void);
-int write_release_banner(void);
-
 int write_release_banner(void)
 {
     write_paged_message_list(release_notices, 0, 0);

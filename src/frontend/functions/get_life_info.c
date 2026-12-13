@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
-extern SdsSourceBinding *__cdecl find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
-extern int __cdecl ccm_template_error(char *Source);
+extern SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
+extern int ccm_template_error(char *Source);
 extern char str_get_life_info[];
 extern char str_get_life_info_2[];
 extern unsigned int statement_count;
-SdsSourceBinding *__cdecl get_life_info(unsigned int *life_info, int **event_list, unsigned int bitmap_position, SdsSourceScopeOwner *owner, int *start_event);
+SdsSourceBinding *get_life_info(unsigned int *life_info, int **event_list, unsigned int bitmap_position, SdsSourceScopeOwner *owner, int *start_event);
 
-SdsSourceBinding *__cdecl get_life_info(
+SdsSourceBinding *get_life_info(
         unsigned int *life_info,
         int **event_list,
         unsigned int bitmap_position,

@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
-extern void __cdecl sub_pred(int, int);
-extern int __cdecl add_predecessors(int, int);
-extern int __cdecl remove_code(int, int);
-extern void __cdecl move_labels(int, int, int, int);
-extern void __cdecl set_jump_target(int, int);
-extern void __cdecl add_predecessor(int, int);
-extern int __cdecl bbc_hascode(int);
-int __cdecl redirect_tail(int block, int merge_action, int branch_block);
-
-int __cdecl redirect_tail(int block, int merge_action, int branch_block)
+extern void sub_pred(int, int);
+extern int add_predecessors(int, int);
+extern int remove_code(int, int);
+extern void move_labels(int, int, int, int);
+extern void set_jump_target(int, int);
+extern void add_predecessor(int, int);
+extern int bbc_hascode(int);
+int redirect_tail(int block, int merge_action, int branch_block)
 {
   int result;
   int old_target;

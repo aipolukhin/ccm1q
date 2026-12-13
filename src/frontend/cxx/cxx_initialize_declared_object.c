@@ -2,43 +2,41 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
 extern SdsSymbol *cxx_current_class;
 extern SdsClassLookupState name_lookup_cache;
 extern int cxx_explicit_scope;
-extern SdsTypeDescriptor *__cdecl cxx_underlying_class_descriptor(unsigned int *original_type);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl base_type_is_array(SdsTypeHeader *);
-extern SdsExpression *__cdecl make_variable_node(int);
-extern SdsExpression *__cdecl make_address_of(SdsExpression *);
-extern SdsExpression *__cdecl make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *__cdecl make_address_of_function(int);
-extern SdsTypeHeader *__cdecl clear_qualifiers(SdsTypeHeader *type_header, char, int);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern SdsSymbol *__cdecl first_constructor_record(SdsSymbol *descriptor);
-extern char __cdecl cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-extern int __cdecl cxx_default_construct_array(int destination_object, SdsTypeHeader *array_type, int construction_mode);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern SdsExpression *__cdecl cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
-extern int __cdecl cxx_has_virtual_base(SdsSymbol *class_or_base);
-extern SdsExpression *__cdecl cxx_call_with_implicit_object(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree);
-extern int __cdecl check_const_assignments(int);
-extern SdsExpression *__cdecl effects_of(int);
-extern SdsExpression *__cdecl cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);
+extern SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern int base_type_is_array(SdsTypeHeader *);
+extern SdsExpression *make_variable_node(int);
+extern SdsExpression *make_address_of(SdsExpression *);
+extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+extern SdsExpression *make_address_of_function(int);
+extern SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+extern SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
+extern char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
+extern int cxx_default_construct_array(int destination_object, SdsTypeHeader *array_type, int construction_mode);
+extern SdsExpression *make_int_constant(unsigned int);
+extern SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
+extern int cxx_has_virtual_base(SdsSymbol *class_or_base);
+extern SdsExpression *cxx_call_with_implicit_object(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree);
+extern int check_const_assignments(int);
+extern SdsExpression *effects_of(int);
+extern SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);
 extern SdsNameListBlock *initializer_pending_count;
-extern SdsAction *__cdecl add_or_note_expression(int);
-extern SdsNameListBlock *__cdecl append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+extern SdsAction *add_or_note_expression(int);
+extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_static_constructor_list;
 extern SdsSymbol *initializer_symbol;
 extern int initializer_aggregate;
 extern void finish_initializer();
-extern int __cdecl cxx_queue_declared_object_destructor(SdsSymbol *, int);
-extern int __cdecl cxx_is_constructed_aggregate(SdsTypeHeader *type);
-extern unsigned int __cdecl cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
-int __cdecl cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind);
-
-int __cdecl cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
+extern int cxx_queue_declared_object_destructor(SdsSymbol *, int);
+extern int cxx_is_constructed_aggregate(SdsTypeHeader *type);
+extern unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
+int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
 {
   int cleanup_result;
   SdsExpression *variable_node;

@@ -1,12 +1,10 @@
 /* Checks for a conditional lvalue with compatible value operands using the qualifier of the reference target. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-extern int __cdecl types_assignable(unsigned int *, unsigned int *, int);
-extern SdsExpression *__cdecl cxx_find_indirection_operand(const SdsExpression *);
-int __cdecl cxx_conditional_binds_reference(const SdsExpression *expression, SdsTypeHeader *referent_type);
-
-int __cdecl cxx_conditional_binds_reference(const SdsExpression *expression, SdsTypeHeader *referent_type)
+extern int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
+extern int types_assignable(unsigned int *, unsigned int *, int);
+extern SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
+int cxx_conditional_binds_reference(const SdsExpression *expression, SdsTypeHeader *referent_type)
 {
   const int comparison_mode = ccm_qualifier_test(referent_type, 0x40, 1) ? 16 : 1;
   if ( expression->opcode != EXPR_CONDITIONAL )

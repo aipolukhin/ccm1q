@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 extern int allocation_list_tail;
 extern int allocation_list_head;
-int __cdecl append_allocation(int binding);
-
-int __cdecl append_allocation(int binding)
+int append_allocation(int binding)
 {
   *(unsigned int *)(binding + 16) = 0;
   if ( allocation_list_tail )

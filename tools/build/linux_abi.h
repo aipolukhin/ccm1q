@@ -1,10 +1,6 @@
 #ifndef CCM_LINUX_ABI_H
 #define CCM_LINUX_ABI_H
-#define __cdecl __attribute__((cdecl))
 #define __stdcall __attribute__((stdcall))
-#define __fastcall __attribute__((fastcall))
-#define __thiscall __attribute__((thiscall))
-#define __unaligned
 _Static_assert(sizeof(void*)==4 && sizeof(long)==4,"ILP32 required");
 _Static_assert(sizeof(long double)==8,"Win32 long double required");
 

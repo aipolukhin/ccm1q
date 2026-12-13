@@ -1,7 +1,7 @@
 /* Save input behavior and optionally install the console break
  * hook. Both callers discard the return register. */
 #include "compiler_abi.h"
-typedef void (__cdecl *ConsoleBreakHook)(int);
+typedef void (*ConsoleBreakHook)(int);
 extern ConsoleBreakHook install_poll_hook(ConsoleBreakHook);
 extern void handle_console_break(int);
 extern ConsoleBreakHook previous_console_hook;
@@ -13,8 +13,6 @@ extern char saved_console_hook_flags[24];
 extern char console_backspace_key;
 extern char console_escape_key;
 extern char console_cancel_key;
-void push_console_input_state(char allow_failure, int install_hook);
-
 void push_console_input_state(char allow_failure, int install_hook)
 {
     int slot = console_state_depth < 3 ? console_state_depth : 2;

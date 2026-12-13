@@ -1,10 +1,8 @@
 /* Recursively checks class bases for the virtual-table marker. */
 #include "compiler_abi.h"
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-int __cdecl cxx_base_has_virtual_table_mark(SdsSymbol *record);
-
-int __cdecl cxx_base_has_virtual_table_mark(SdsSymbol *record)
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int cxx_base_has_virtual_table_mark(SdsSymbol *record)
 {
   SdsSymbol *base_type;
 

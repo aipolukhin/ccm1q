@@ -2,11 +2,9 @@
 #include "compiler_abi.h"
 
 extern SdsReuseEntry *reuse_entries;
-extern int __cdecl reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
+extern int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
 extern unsigned int register_masks[24];
-void __cdecl backend_invalidate_register_mask(unsigned int invalidated_mask);
-
-void __cdecl backend_invalidate_register_mask(unsigned int invalidated_mask)
+void backend_invalidate_register_mask(unsigned int invalidated_mask)
 {
     SdsReuseEntry *successor;
     for (SdsReuseEntry *entry = reuse_entries; entry; entry = successor)

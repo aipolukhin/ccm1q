@@ -2,17 +2,15 @@
  * current directory. Allocate for results that need more than the shared
  * path buffer including separator and terminator space. */
 #include "compiler_abi.h"
-extern int __cdecl drive_letter_number(char *path, int require_bare_drive);
-extern char *__cdecl lib_getdcwd(int drive, char *buffer, int size);
-extern size_t __cdecl lib_strlen(const char *Str);
-extern int __cdecl lib_getdrive(void);
-extern void *__cdecl checked_malloc(size_t Size);
-extern char *__cdecl lib_strncpy(char *Destination, const char *Source, size_t Count);
+extern int drive_letter_number(char *path, int require_bare_drive);
+extern char *lib_getdcwd(int drive, char *buffer, int size);
+extern size_t lib_strlen(const char *Str);
+extern int lib_getdrive(void);
+extern void *checked_malloc(size_t Size);
+extern char *lib_strncpy(char *Destination, const char *Source, size_t Count);
 extern char joined_path_buffer[1032];
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
-char *__cdecl join_drive_path(char *prefix, size_t prefix_length, char *path);
-
-char *__cdecl join_drive_path(char *prefix, size_t prefix_length, char *path)
+extern char *lib_strcpy(char *Destination, const char *Source);
+char *join_drive_path(char *prefix, size_t prefix_length, char *path)
 {
   int drive;
   size_t bytes_needed;

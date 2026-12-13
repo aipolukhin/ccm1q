@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl integer_kind_code(SdsTypeHeader *type_header);
-extern unsigned int __cdecl fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
+extern int integer_kind_code(SdsTypeHeader *type_header);
+extern unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
 extern short ccm_type_widths[];
-extern void __cdecl round_node_float_constant(SdsExpression *node);
-extern int __cdecl ccm_header_is_floating(unsigned char *);
-void __cdecl normalize_constant(SdsExpression *node);
-
-void __cdecl normalize_constant(SdsExpression *node)
+extern void round_node_float_constant(SdsExpression *node);
+extern int ccm_header_is_floating(unsigned char *);
+void normalize_constant(SdsExpression *node)
 {
   int integer_kind;
 

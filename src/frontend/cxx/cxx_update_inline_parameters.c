@@ -2,16 +2,14 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **, SdsSymbol **);
-extern char __cdecl ccm_template_error(char *);
+extern SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
+extern char ccm_template_error(char *);
 extern char str_cxxinlargs[];
-extern int __cdecl get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
+extern int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern const SdsNameListBlock *cxx_inline_fragments;
 extern int cxx_saved_inline_count;
-extern void __cdecl cxx_remap_inline_parameter_nodes(SdsExpression *, SdsSymbol *const *, SdsSymbol *const *, int);
-void __cdecl cxx_update_inline_parameters(int inline_index, SdsSymbol *old_parameters, SdsSymbol *new_parameters);
-
-void __cdecl cxx_update_inline_parameters(int inline_index, SdsSymbol *old_parameters, SdsSymbol *new_parameters)
+extern void cxx_remap_inline_parameter_nodes(SdsExpression *, SdsSymbol *const *, SdsSymbol *const *, int);
+void cxx_update_inline_parameters(int inline_index, SdsSymbol *old_parameters, SdsSymbol *new_parameters)
 {
   SdsSymbol *old_slots[8];
   SdsSymbol *new_slots[8];

@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
+extern int block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
 extern SdsSourceFlowBlock *dominator_root_head;
-SdsSourceFlowBlock *__cdecl common_relation_ancestor(SdsSourceFlowBlock *first, SdsSourceFlowBlock *second);
+SdsSourceFlowBlock *common_relation_ancestor(SdsSourceFlowBlock *first, SdsSourceFlowBlock *second);
 
-SdsSourceFlowBlock *__cdecl common_relation_ancestor(
+SdsSourceFlowBlock *common_relation_ancestor(
         SdsSourceFlowBlock *first,
         SdsSourceFlowBlock *second)
 {

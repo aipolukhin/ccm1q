@@ -1,7 +1,7 @@
 #ifndef CCM1Q_PRAGMA_DIRECTIVES_H
 #define CCM1Q_PRAGMA_DIRECTIVES_H
 
-typedef short (__cdecl *PragmaHandler)(void);
+typedef short (*PragmaHandler)(void);
 
 typedef struct PragmaDirective {
     const char *spelling;

@@ -1,15 +1,13 @@
 #include "compiler_abi.h"
 extern int allocation_size;
-extern int __cdecl backend_type_size_bytes(unsigned char *);
-extern int __cdecl type_alignment(unsigned char *);
+extern int backend_type_size_bytes(unsigned char *);
+extern int type_alignment(unsigned char *);
 extern int stack_alignment;
-extern SdsAction *__cdecl add_home_frame(int offset, const char *home_name);
+extern SdsAction *add_home_frame(int offset, const char *home_name);
 extern char home_frames_wanted;
 extern FILE *asm_output;
 extern int home_frames_off;
-int __cdecl allocate_frame_slot(unsigned char *slot_type, char *home_name);
-
-int __cdecl allocate_frame_slot(unsigned char *slot_type, char *home_name)
+int allocate_frame_slot(unsigned char *slot_type, char *home_name)
 {
   int alignment;
   int alignment_mask;

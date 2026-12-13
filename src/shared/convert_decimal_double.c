@@ -1,15 +1,13 @@
 #include "compiler_abi.h"
-extern unsigned int *__cdecl zero_double_words(unsigned int *);
-extern int __cdecl scale_by_power_of_ten(int, int, int);
-extern int __cdecl ccm_multiply_fp(int, int, int);
+extern unsigned int *zero_double_words(unsigned int *);
+extern int scale_by_power_of_ten(int, int, int);
+extern int ccm_multiply_fp(int, int, int);
 extern char double_ten;
-extern int __cdecl ccm_add_fp(unsigned int *, unsigned int *, unsigned int *);
+extern int ccm_add_fp(unsigned int *, unsigned int *, unsigned int *);
 extern unsigned int decimal_digit_double_words[10][2];
-extern unsigned int __cdecl negate_fp(unsigned int *, unsigned int *);
-extern int __cdecl nonzero(unsigned int *);
-int __cdecl convert_decimal_double(unsigned int *result_double, char **text_cursor, int characters_left);
-
-int __cdecl convert_decimal_double(unsigned int *result_double, char **text_cursor, int characters_left)
+extern unsigned int negate_fp(unsigned int *, unsigned int *);
+extern int nonzero(unsigned int *);
+int convert_decimal_double(unsigned int *result_double, char **text_cursor, int characters_left)
 {
   int decimal_exponent;
   int digits_exponent;

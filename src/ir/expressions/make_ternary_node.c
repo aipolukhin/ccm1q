@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern SdsExpression **__cdecl node_allocate(SdsExpression **output);
-extern unsigned int __cdecl copy_words8(unsigned int *, int);
-int __cdecl make_ternary_node(char opcode, int left_word, int right_word, int third_word, int result_type);
-
-int __cdecl make_ternary_node(char opcode, int left_word, int right_word, int third_word, int result_type)
+extern SdsExpression **node_allocate(SdsExpression **output);
+extern unsigned int copy_words8(unsigned int *, int);
+int make_ternary_node(char opcode, int left_word, int right_word, int third_word, int result_type)
 {
   SdsExpression *allocated_node;
   SdsExpression *node;

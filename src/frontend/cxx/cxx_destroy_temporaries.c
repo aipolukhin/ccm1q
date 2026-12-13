@@ -3,30 +3,28 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 extern SdsNameListBlock *cxx_expression_destructor_records;
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *);
-extern SdsExpression *__cdecl make_variable_node(int);
-extern SdsSymbol *__cdecl cxx_find_class_destructor(SdsSymbol *);
-extern char __cdecl cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern int __cdecl cxx_copy_stable_object_expression(int);
-extern SdsExpression *__cdecl cxx_build_implicit_object_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int *);
-extern int __cdecl check_const_assignments(int);
-extern int __cdecl effects_of(int);
-extern SdsExpression *__cdecl cxx_synthesize_destructor(SdsSymbol *, SdsExpression *, char, int, unsigned int *);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
+extern SdsExpression *make_variable_node(int);
+extern SdsSymbol *cxx_find_class_destructor(SdsSymbol *);
+extern char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
+extern SdsExpression *make_int_constant(unsigned int);
+extern int cxx_copy_stable_object_expression(int);
+extern SdsExpression *cxx_build_implicit_object_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int *);
+extern int check_const_assignments(int);
+extern int effects_of(int);
+extern SdsExpression *cxx_synthesize_destructor(SdsSymbol *, SdsExpression *, char, int, unsigned int *);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 extern SdsTypeHeader void_type_header;
-extern SdsExpression *__cdecl make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
-extern SdsSymbol *__cdecl cxx_find_temporary_companion(const SdsSymbol *);
-extern int __cdecl make_indirection(unsigned char *);
-extern SdsExpression *__cdecl make_assignment(int, unsigned char *, SdsExpression *);
-extern void __cdecl append_expression_sequence(SdsExpression **, SdsExpression *);
+extern SdsExpression *make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
+extern SdsSymbol *cxx_find_temporary_companion(const SdsSymbol *);
+extern int make_indirection(unsigned char *);
+extern SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
+extern void append_expression_sequence(SdsExpression **, SdsExpression *);
 extern int cxx_temporaries_pending;
-extern int __cdecl make_comma_expression(int, unsigned char *, unsigned char *);
-extern int __cdecl make_temporary(SdsTypeHeader *);
-extern unsigned short *__cdecl copy_expression_tree(unsigned int *);
-SdsExpression *__cdecl cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
-
-SdsExpression *__cdecl cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value)
+extern int make_comma_expression(int, unsigned char *, unsigned char *);
+extern int make_temporary(SdsTypeHeader *);
+extern unsigned short *copy_expression_tree(unsigned int *);
+SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value)
 {
   SdsExpression *guard_initializers = 0;
   SdsExpression *destructions = 0;

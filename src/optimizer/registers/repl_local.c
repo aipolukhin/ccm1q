@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_repl_local[];
-extern size_t __cdecl lib_strlen(const char *Str);
-extern unsigned int __cdecl allocate_action_bytes(int, size_t);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
-char *__cdecl repl_local(int action);
-
-char *__cdecl repl_local(int action)
+extern size_t lib_strlen(const char *Str);
+extern unsigned int allocate_action_bytes(int, size_t);
+extern char *lib_strcpy(char *Destination, const char *Source);
+char *repl_local(int action)
 {
   size_t name_length;
   int variable;

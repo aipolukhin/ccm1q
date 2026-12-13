@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern SdsSourceBinding *__cdecl find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
-int __cdecl home_unused_by_sources(int statement, int use, SdsSourceScopeOwner *owner, int home_kind, int home_location);
-
-int __cdecl home_unused_by_sources(int statement, int use, SdsSourceScopeOwner *owner, int home_kind, int home_location)
+extern SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
+int home_unused_by_sources(int statement, int use, SdsSourceScopeOwner *owner, int home_kind, int home_location)
 {
   int source_index;
   int **source_chunk;

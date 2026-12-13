@@ -3,47 +3,45 @@
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 extern SdsClassLookupState name_lookup_cache;
-extern char __cdecl ccm_raw_template_message(char *Source);
+extern char ccm_raw_template_message(char *Source);
 extern char str_constructor_destructor_cannot_ha[];
 extern char identifier_text[256];
-extern void *__cdecl copy_type_derivations(SdsTypeHeader *type_header, int, int);
-extern int __cdecl set_derivation(int, int, int, int);
-extern int __cdecl set_derivation_at(int, int, int, int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern void *copy_type_derivations(SdsTypeHeader *type_header, int, int);
+extern int set_derivation(int, int, int, int);
+extern int set_derivation_at(int, int, int, int);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern int cxx_lookup_pending;
 extern char str_constructor_destructor_must_be_f[];
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
+extern int header_is_function(SdsTypeHeader *type_header);
 extern char str_illegal_use_of_complement_operat[];
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
-extern SdsSymbol *__cdecl cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
-extern char __cdecl cxx_append_identifier_component(char *name_component);
-extern char __cdecl cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
+extern int lib_strcmp(const char *Str1, const char *Str2);
+extern SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
+extern char cxx_append_identifier_component(char *name_component);
+extern char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
 extern char str_conversion_function_cannot_have_a[];
-extern int __cdecl cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
+extern int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 extern char str_operator_applies_only_to_funct[];
 extern char str_conversion_function_cannot_have_r[];
 extern int cxx_scope_qualifier;
 extern int cxx_operator_symbol;
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char ccm1q_ref_text_this_1[];
-extern SdsSymbol *__cdecl cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
-extern SdsNameListBlock *__cdecl append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+extern SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
+extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_deferred_definitions;
-extern unsigned int __cdecl ccm_header_mode_word(SdsTypeHeader *type_header);
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern int __cdecl base_type_is_array(SdsTypeHeader *);
-extern char __cdecl report_error_with_text(char *Format, int);
+extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern int base_type_is_array(SdsTypeHeader *);
+extern char report_error_with_text(char *Format, int);
 extern char str_type_mismatch_on[];
-extern int __cdecl types_assignable(unsigned int *, unsigned int *, int);
+extern int types_assignable(unsigned int *, unsigned int *, int);
 extern char str_not_static_or_function_memb[];
 extern char str_invalid_storage_class_for_member_2[];
 extern char str_static_members_can_be_defined_on[];
 extern char str_undefined_member[];
-SdsSymbol *__cdecl cxx_member_definition(int scope_kind, int explicit_storage_class, int explicit_type_seen, SdsTypeHeader *function_type, unsigned char *defining_inline);
-
-SdsSymbol *__cdecl cxx_member_definition(int scope_kind, int explicit_storage_class, int explicit_type_seen, SdsTypeHeader *function_type, unsigned char *defining_inline)
+SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int explicit_type_seen, SdsTypeHeader *function_type, unsigned char *defining_inline)
 {
   SdsTypeHeader type_header;
   int byte_count;

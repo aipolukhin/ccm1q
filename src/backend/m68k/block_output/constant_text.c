@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
 extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_flt[];
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern int header_is_pointer(SdsTypeHeader *type_header);
 extern char ccm1q_ref_text_ld[];
-extern char *__cdecl format_number(char *Destination, unsigned int, int);
-char *__cdecl constant_text(char *text_out, SdsTypeHeader *type_header, int plain_format);
-
-char *__cdecl constant_text(char *text_out, SdsTypeHeader *type_header, int plain_format)
+extern char *format_number(char *Destination, unsigned int, int);
+char *constant_text(char *text_out, SdsTypeHeader *type_header, int plain_format)
 {
   int signed_value;
 

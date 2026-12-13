@@ -3,10 +3,8 @@ extern char default_asm_symbol_delimiters[];
 extern char asm_symbol_close;
 extern char asm_symbol_open;
 extern char asm_symbol_escape;
-extern size_t __cdecl lib_strlen(const char *Str);
-int __cdecl set_asm_symbol_delimiters(char *text);
-
-int __cdecl set_asm_symbol_delimiters(char *text)
+extern size_t lib_strlen(const char *Str);
+int set_asm_symbol_delimiters(char *text)
 {
   int result;
 

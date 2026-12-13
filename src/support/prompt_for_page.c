@@ -16,8 +16,6 @@ extern int lib_atoi(const char *);
 extern const char pager_prompt[];
 extern const char pager_clear_prompt[];
 extern const char pager_help[];
-int prompt_for_page(int *lines);
-
 int prompt_for_page(int *lines)
 {
     if (!lib_isatty(lib_fileno(&pager_stdin)) || !lib_isatty(lib_fileno(&pager_stdout))) {

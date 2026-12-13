@@ -1,16 +1,14 @@
 /* Formats the base type and qualifiers used in a conversion operator name. */
 #include "compiler_abi.h"
-extern void __cdecl cxx_append_conversion_spelling(char *, const char *);
+extern void cxx_append_conversion_spelling(char *, const char *);
 extern char str_const[];
 extern char str_volatile[];
 extern char str_signed_2[];
 extern char str_unsigned[];
 extern char *const cxx_conversion_base_type_spellings[9];
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern char *__cdecl cxx_class_name_text(SdsSymbol *class_record);
-void __cdecl cxx_spell_conversion_base_type(char *spelling, SdsTypeHeader *type_header);
-
-void __cdecl cxx_spell_conversion_base_type(char *spelling, SdsTypeHeader *type_header)
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern char *cxx_class_name_text(SdsSymbol *class_record);
+void cxx_spell_conversion_base_type(char *spelling, SdsTypeHeader *type_header)
 {
   SdsTypeDescriptor *class_descriptor;
   char *class_name;

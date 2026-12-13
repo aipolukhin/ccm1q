@@ -1,20 +1,18 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern int __cdecl refind_item_objects(void *, SdsExpression *);
-extern int *__cdecl note_asm_operands(void *, int *);
-extern int __cdecl ccm_template_error(char *Source);
+extern int refind_item_objects(void *, SdsExpression *);
+extern int *note_asm_operands(void *, int *);
+extern int ccm_template_error(char *Source);
 extern char str_find_obj_an[];
-extern int __cdecl clear_use_list(int);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int clear_use_list(int);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern void __cdecl note_variable_use(void *current_context, void *source_record);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern void note_variable_use(void *current_context, void *source_record);
 extern unsigned int alias_definition_index_limit;
 extern unsigned int definition_count;
 extern char str_find_obj_an_bad_action[];
-int __cdecl find_obj_an(int action_block, int objects_action);
-
-int __cdecl find_obj_an(int action_block, int objects_action)
+int find_obj_an(int action_block, int objects_action)
 {
   SdsSymbol **parameter_slot;
   SdsSymbol *cursor;

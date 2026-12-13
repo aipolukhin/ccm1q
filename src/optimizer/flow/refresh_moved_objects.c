@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern int __cdecl adjust_ppnodes(SdsSourceStatement *old_item, SdsSourceStatement *new_item);
-extern int __cdecl find_obj_an(int, int);
-extern unsigned int __cdecl lv_repair_action(int);
-int __cdecl refresh_moved_objects(int action_block, int old_item, int *moved_item);
-
-int __cdecl refresh_moved_objects(int action_block, int old_item, int *moved_item)
+extern int adjust_ppnodes(SdsSourceStatement *old_item, SdsSourceStatement *new_item);
+extern int find_obj_an(int, int);
+extern unsigned int lv_repair_action(int);
+int refresh_moved_objects(int action_block, int old_item, int *moved_item)
 {
   adjust_ppnodes((SdsSourceStatement *)old_item, (SdsSourceStatement *)moved_item);
   find_obj_an(action_block, moved_item[4]);

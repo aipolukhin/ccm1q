@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-
-SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start)
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start)
 {
   *cursor = *start;
 find_next_member:

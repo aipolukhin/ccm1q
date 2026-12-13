@@ -1,10 +1,8 @@
 /* Finds the offset stored for a virtual base in the class base-member sequence. */
 #include "compiler_abi.h"
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-int __cdecl cxx_virtual_base_offset(SdsSymbol *record, SdsSymbol *base_record);
-
-int __cdecl cxx_virtual_base_offset(SdsSymbol *record, SdsSymbol *base_record)
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+int cxx_virtual_base_offset(SdsSymbol *record, SdsSymbol *base_record)
 {
   SdsSymbol *nested_base_type;
   int nested_offset;

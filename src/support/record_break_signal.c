@@ -7,8 +7,6 @@ extern int poll_hook_argument;
 extern char poll_hook_immediate;
 extern int poll_break_counter;
 extern int poll_break(void);
-void record_break_signal(int signal_number);
-
 void record_break_signal(int signal_number)
 {
     lib_signal(signal_number, record_break_signal);

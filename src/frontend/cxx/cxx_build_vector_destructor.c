@@ -1,22 +1,20 @@
 /* Finds or synthesizes the class destructor and constructs the vector destruction expression. */
 #include "compiler_abi.h"
-extern SdsTypeDescriptor *__cdecl cxx_underlying_class_descriptor(unsigned int *);
-extern int __cdecl make_tagged_type(int, int);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsSymbol *__cdecl cxx_find_class_destructor(SdsSymbol *class_record);
-extern SdsSymbol *__cdecl cxx_find_virtual_cast_thunk(SdsSymbol *, int);
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *__cdecl cxx_copy_stable_object_expression(unsigned int *);
-extern SdsExpression *__cdecl cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
-extern SdsSymbol *__cdecl cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl make_typed_constant(unsigned int, unsigned int *);
+extern SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *);
+extern int make_tagged_type(int, int);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
+extern SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *, int);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern SdsExpression *cxx_copy_stable_object_expression(unsigned int *);
+extern SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
+extern SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 extern SdsTypeHeader *sizeof_result_type;
-extern unsigned int __cdecl cxx_build_vector_new_delete_call(int, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *, int);
-int __cdecl cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags);
-
-int __cdecl cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags)
+extern unsigned int cxx_build_vector_new_delete_call(int, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *, int);
+int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags)
 {
   SdsExpression *object_probe_copy;
   SdsExpression *stable_probe_address;

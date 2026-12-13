@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 extern int lib_mb_cur_max;
 extern char *lib_pctype;
-extern int __cdecl lib_isctype(int C, int Type);
+extern int lib_isctype(int C, int Type);
 extern char ccm_digit_values[256];
-unsigned int __cdecl token_decimal_value(int token_address, unsigned int limit);
-
-unsigned int __cdecl token_decimal_value(int token_address, unsigned int limit)
+unsigned int token_decimal_value(int token_address, unsigned int limit)
 {
   int digit;
   unsigned int *continuation;

@@ -4,11 +4,11 @@
 #include "driver_options.h"
 #include "driver_registers.h"
 
-extern char *__cdecl lib_strchr(const char *text, int character);
-extern size_t __cdecl lib_strlen(const char *text);
-extern int __cdecl compare_folded_n(unsigned char *left, char *right, int count);
-extern int __cdecl init_base_register_node(int register_index);
-extern int __cdecl init_const_base_register_node(int register_index);
+extern char *lib_strchr(const char *text, int character);
+extern size_t lib_strlen(const char *text);
+extern int compare_folded_n(unsigned char *left, char *right, int count);
+extern int init_base_register_node(int register_index);
+extern int init_const_base_register_node(int register_index);
 
 extern const char *target_register_names[];
 extern unsigned int target_register_masks[TARGET_REGISTER_COUNT];
@@ -20,7 +20,7 @@ extern char const_data_frame_name[];
 extern char data_frame_name[];
 extern char const_frame_name[];
 
-int __cdecl reserve_register_option(int option, char *text)
+int reserve_register_option(int option, char *text)
 {
     int slot = 0;
     while (reserved_register_specs[slot].register_index >= 0) {

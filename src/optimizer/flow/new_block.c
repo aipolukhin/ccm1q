@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 extern void reset_listing_action_state();
-extern unsigned int __cdecl allocate_flow_block(int *);
-extern SdsAction *__cdecl init_block_tail(int);
-int new_block();
-
+extern unsigned int allocate_flow_block(int *);
+extern SdsAction *init_block_tail(int);
 int new_block()
 {
   int block;

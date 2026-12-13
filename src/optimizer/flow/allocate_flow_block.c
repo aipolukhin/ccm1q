@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl bufd_ptrs(void *, int);
+extern unsigned int bufd_ptrs(void *, int);
 extern void *ccm1q_ref_block_part_pool;
-extern unsigned int __cdecl clear_quad_block(unsigned int *);
-extern unsigned int __cdecl clear_quad(unsigned int *);
-unsigned int *__cdecl allocate_flow_block(unsigned int *output_slot);
-
-unsigned int *__cdecl allocate_flow_block(unsigned int *output_slot)
+extern unsigned int clear_quad_block(unsigned int *);
+extern unsigned int clear_quad(unsigned int *);
+unsigned int *allocate_flow_block(unsigned int *output_slot)
 {
   unsigned int *block;
 

@@ -22,15 +22,15 @@ typedef struct SdsSwitchCaseIterator {
 _Static_assert(sizeof(SdsSwitchCaseIterator) == 16, "switch case iterator size");
 _Static_assert(__builtin_offsetof(SdsSwitchCaseChunk, entries) == 8, "switch case chunk header size");
 
-SdsSwitchCaseIterator *__cdecl make_chunk_iterator(SdsSwitchCaseIterator *result,
+SdsSwitchCaseIterator *make_chunk_iterator(SdsSwitchCaseIterator *result,
     unsigned int table, unsigned int case_index);
-SdsSwitchCaseIterator *__cdecl next_chunk_iterator(SdsSwitchCaseIterator *result,
+SdsSwitchCaseIterator *next_chunk_iterator(SdsSwitchCaseIterator *result,
     const SdsSwitchCaseIterator *iterator);
-SdsSwitchCaseIterator *__cdecl previous_chunk_iterator(SdsSwitchCaseIterator *result,
+SdsSwitchCaseIterator *previous_chunk_iterator(SdsSwitchCaseIterator *result,
     const SdsSwitchCaseIterator *iterator);
-int __cdecl switch_case_value(const SdsSwitchCaseIterator *iterator);
-int __cdecl switch_case_target(const SdsSwitchCaseIterator *iterator);
-int __cdecl emit_binary_tree(unsigned int switch_info, const void *selector,
+int switch_case_value(const SdsSwitchCaseIterator *iterator);
+int switch_case_target(const SdsSwitchCaseIterator *iterator);
+int emit_binary_tree(unsigned int switch_info, const void *selector,
     SdsSwitchCaseIterator low, SdsSwitchCaseIterator high, int default_label,
     unsigned int low_bound, unsigned int high_bound, int shift);
 
@@ -53,18 +53,18 @@ enum {
  * and use the argument words starting at 0x1c for both calls.
  */
 typedef union SdsSwitchCostRoutine {
-  unsigned int (__cdecl *linearu)(int, int, unsigned int *, unsigned int *, int *);
-  int (__cdecl *direct)(unsigned int *, int, unsigned int *, unsigned int *, int);
-  unsigned int (__cdecl *linears)(unsigned int, int, unsigned int *, unsigned int *, int *);
-  unsigned int *(__cdecl *binary)(unsigned int, int, unsigned int *, unsigned int *, int *);
-  unsigned int (__cdecl *search_direct)(unsigned int *, int, unsigned int *, unsigned int *, int);
+  unsigned int (*linearu)(int, int, unsigned int *, unsigned int *, int *);
+  int (*direct)(unsigned int *, int, unsigned int *, unsigned int *, int);
+  unsigned int (*linears)(unsigned int, int, unsigned int *, unsigned int *, int *);
+  unsigned int *(*binary)(unsigned int, int, unsigned int *, unsigned int *, int *);
+  unsigned int (*search_direct)(unsigned int *, int, unsigned int *, unsigned int *, int);
 } SdsSwitchCostRoutine;
 
 typedef union SdsSwitchEmitRoutine {
-  void (__cdecl *linearu)(int, unsigned int *, unsigned int *);
-  void (__cdecl *direct)(int, int, unsigned int *);
-  int (__cdecl *with_result)(unsigned int, unsigned int *, unsigned int *);
-  int (__cdecl *search_direct)(unsigned int *, unsigned int *, unsigned int *);
+  void (*linearu)(int, unsigned int *, unsigned int *);
+  void (*direct)(int, int, unsigned int *);
+  int (*with_result)(unsigned int, unsigned int *, unsigned int *);
+  int (*search_direct)(unsigned int *, unsigned int *, unsigned int *);
 } SdsSwitchEmitRoutine;
 
 typedef struct SdsSwitchStrategy {

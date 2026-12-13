@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern SdsSourceUseRecord *__cdecl add_alias_class_use(void *current_context, unsigned int alias_class);
+extern SdsSourceUseRecord *add_alias_class_use(void *current_context, unsigned int alias_class);
 extern void *current_use_context;
-extern void __cdecl set_expression_use(SdsExpression *expression_or_null, void *source_use);
-int __cdecl note_alias_implicit_definition(unsigned int alias_class, SdsExpression *expression);
-
-int __cdecl note_alias_implicit_definition(unsigned int alias_class, SdsExpression *expression)
+extern void set_expression_use(SdsExpression *expression_or_null, void *source_use);
+int note_alias_implicit_definition(unsigned int alias_class, SdsExpression *expression)
 {
   int result;
   SdsSourceUseRecord *source_use;

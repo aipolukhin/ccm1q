@@ -2,11 +2,9 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 
-extern char __cdecl tok_begin(char *cursor, const SdsTokenTextFragment *next_cell, char quote);
-extern int __cdecl tok_chr(char *end_flag, char *overflow_flag);
-int __cdecl copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
-
-int __cdecl copy_string_token(SdsScannedTokenText *token, char *output, int capacity)
+extern char tok_begin(char *cursor, const SdsTokenTextFragment *next_cell, char quote);
+extern int tok_chr(char *end_flag, char *overflow_flag);
+int copy_string_token(SdsScannedTokenText *token, char *output, int capacity)
 {
     char end_flag = 0;
     char overflow_flag;

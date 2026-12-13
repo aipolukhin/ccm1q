@@ -1,20 +1,18 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern void __cdecl reset_expression_rewrite_state(int);
+extern void reset_expression_rewrite_state(int);
 extern int lib_printf(const char *const Format, ...);
 extern char str_bbl_ebcc_bn[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_en[];
 extern char bbl_ebcc_trace_end[];
-extern int __cdecl dump_expression_node(int);
+extern int dump_expression_node(int);
 extern int current_block;
-extern int __cdecl bb_ebcc(ccm1q_expression_view *);
-extern int __cdecl ccm_template_error(char *Source);
+extern int bb_ebcc(ccm1q_expression_view *);
+extern int ccm_template_error(char *Source);
 extern char str_bbl_ebcc[];
-int __cdecl bbl_ebcc(int branch_block, ccm1q_expression_view *condition, unsigned int *block_after);
-
-int __cdecl bbl_ebcc(int branch_block, ccm1q_expression_view *condition, unsigned int *block_after)
+int bbl_ebcc(int branch_block, ccm1q_expression_view *condition, unsigned int *block_after)
 {
   int saved_block;
   int true_jump;

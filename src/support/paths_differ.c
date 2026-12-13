@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 extern char fold_path_case;
-extern int __cdecl ascii_lower(int);
-int __cdecl paths_differ(unsigned char *first_path, unsigned char *second_path);
-
-int __cdecl paths_differ(unsigned char *first_path, unsigned char *second_path)
+extern int ascii_lower(int);
+int paths_differ(unsigned char *first_path, unsigned char *second_path)
 {
   int first_folded;
 

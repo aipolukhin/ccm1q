@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl add_type_base_word(int header, int words, short bits, int base_word);
-
-int __cdecl add_type_base_word(int header, int words, short bits, int base_word)
+int add_type_base_word(int header, int words, short bits, int base_word)
 {
   int low_words;
   int high_words;

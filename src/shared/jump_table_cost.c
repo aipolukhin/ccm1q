@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern int __cdecl choose_narrow_shift(int, unsigned int *, unsigned int *, unsigned char **, int, int *);
-unsigned int __cdecl jump_table_cost(int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen);
-
-unsigned int __cdecl jump_table_cost(int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen)
+extern int choose_narrow_shift(int, unsigned int *, unsigned int *, unsigned char **, int, int *);
+unsigned int jump_table_cost(int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen)
 {
   unsigned int result;
   unsigned char *row;

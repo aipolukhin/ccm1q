@@ -2,20 +2,18 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern unsigned int __cdecl encode_class_name(SdsTypeDescriptor *, int, int, int);
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_header_mode_word(SdsTypeHeader *type_header);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern unsigned int encode_class_name(SdsTypeDescriptor *, int, int, int);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char ccm1q_ref_text_this_7[];
-int __cdecl encode_argument_types(SdsSymbol *function_record, int buffer_address, int cursor_offset, int buffer_size, int require_formals);
-
-int __cdecl encode_argument_types(SdsSymbol *function_record, int buffer_address, int cursor_offset, int buffer_size, int require_formals)
+int encode_argument_types(SdsSymbol *function_record, int buffer_address, int cursor_offset, int buffer_size, int require_formals)
 {
   SdsTypeDescriptor *underlying_class;
   signed int array_extent_bytes;

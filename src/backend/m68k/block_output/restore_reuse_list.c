@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 extern SdsReuseEntry *reuse_entries;
-extern SdsReuseEntry *__cdecl reuse_entry_free(SdsReuseEntry *entry);
-extern SdsReuseEntry *__cdecl copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list);
-extern int __cdecl ccm_template_error(char *Source);
+extern SdsReuseEntry *reuse_entry_free(SdsReuseEntry *entry);
+extern SdsReuseEntry *copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list);
+extern int ccm_template_error(char *Source);
 extern char str_settrklist[];
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
@@ -11,11 +11,9 @@ extern char str_settrklist_theass_regs_0x[];
 extern int registers_taken;
 extern char str_settrklist_r_rdmem_use[];
 extern char *register_names;
-extern void __cdecl dump_assembly_expression(const SdsExpression *);
-extern int __cdecl flush_stream(FILE *Stream);
-int __cdecl restore_reuse_list(SdsReuseSnapshot *snapshot);
-
-int __cdecl restore_reuse_list(SdsReuseSnapshot *snapshot)
+extern void dump_assembly_expression(const SdsExpression *);
+extern int flush_stream(FILE *Stream);
+int restore_reuse_list(SdsReuseSnapshot *snapshot)
 {
   int result;
   SdsReuseEntry *next;

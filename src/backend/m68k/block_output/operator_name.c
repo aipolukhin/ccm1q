@@ -10,11 +10,9 @@ extern char str_ecast[];
 extern char negate_in_place_operator_text[];
 extern char complement_in_place_operator_text[];
 extern char str_ecasteq[];
-extern char *__cdecl hex_byte_text(char *buffer, int byte_value);
+extern char *hex_byte_text(char *buffer, int byte_value);
 extern char operator_hex_buffer[24];
-char *__cdecl operator_name(int operator_opcode, int node_flags, int operator_variant);
-
-char *__cdecl operator_name(int operator_opcode, int node_flags, int operator_variant)
+char *operator_name(int operator_opcode, int node_flags, int operator_variant)
 {
   char *name;
 

@@ -2,16 +2,14 @@
 #include "options_file.h"
 extern int lib_printf(const char *const Format, ...);
 extern char str_is_fold_inter[];
-extern int __cdecl dump_expression_node(int);
-extern int __cdecl is_flagged_variable_indirection(int);
-extern int __cdecl assigns_memory_result(int);
-extern int __cdecl bv_test(unsigned int *, unsigned int);
-extern int __cdecl find_single_occurrence(SdsExpression *node, int);
-extern int __cdecl chkalias(int, int);
-extern int __cdecl actions_between_have_kind2(int, int);
-int __cdecl is_fold_inter(int fold_block, int definition_item, int assignment_node, int *fold_target);
-
-int __cdecl is_fold_inter(int fold_block, int definition_item, int assignment_node, int *fold_target)
+extern int dump_expression_node(int);
+extern int is_flagged_variable_indirection(int);
+extern int assigns_memory_result(int);
+extern int bv_test(unsigned int *, unsigned int);
+extern int find_single_occurrence(SdsExpression *node, int);
+extern int chkalias(int, int);
+extern int actions_between_have_kind2(int, int);
+int is_fold_inter(int fold_block, int definition_item, int assignment_node, int *fold_target)
 {
   unsigned int *plain_reference;
   int definition_alias_class;

@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern int __cdecl queue_by_def_class(int);
-int __cdecl requeue_def_class_one(int flow_block);
-
-int __cdecl requeue_def_class_one(int flow_block)
+extern int queue_by_def_class(int);
+int requeue_def_class_one(int flow_block)
 {
   int result;
   int statement_record;

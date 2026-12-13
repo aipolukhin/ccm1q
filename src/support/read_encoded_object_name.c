@@ -2,10 +2,10 @@
  * are stored most significant first, and omitted tail words represent zeros. */
 #include "compiler_abi.h"
 
-extern int __cdecl encoded_word_count(const SdsObjectRecordHeader *header, const unsigned int *words);
-int __cdecl read_encoded_object_name(const SdsObjectRecordHeader *header, const unsigned int *words, unsigned char *name);
+extern int encoded_word_count(const SdsObjectRecordHeader *header, const unsigned int *words);
+int read_encoded_object_name(const SdsObjectRecordHeader *header, const unsigned int *words, unsigned char *name);
 
-int __cdecl read_encoded_object_name(const SdsObjectRecordHeader *header,
+int read_encoded_object_name(const SdsObjectRecordHeader *header,
     const unsigned int *words, unsigned char *name)
 {
     enum { HAS_ENCODED_NAME = 0x8000 };

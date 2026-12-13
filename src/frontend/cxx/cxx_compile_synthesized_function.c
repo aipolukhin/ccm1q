@@ -1,16 +1,14 @@
 /* Creates an optional temporary definition, prepares the global function context and compiles the generated body through its callback. */
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *, char *, char, int);
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
 extern SdsSymbol *current_function_symbol;
 extern SdsSymbol *cxx_function_record;
-extern char __cdecl dofunc(SdsTypeHeader *, int, int (__cdecl *)(int));
-char __cdecl cxx_compile_synthesized_function(int create_temporary_definition, int mark_definition, SdsSymbol *function_record, SdsDerivationEntry *formal_derivation, int (__cdecl *emit_body)(int));
-
-char __cdecl cxx_compile_synthesized_function(int create_temporary_definition, int mark_definition, SdsSymbol *function_record, SdsDerivationEntry *formal_derivation, int (__cdecl *emit_body)(int))
+extern char dofunc(SdsTypeHeader *, int, int (*)(int));
+char cxx_compile_synthesized_function(int create_temporary_definition, int mark_definition, SdsSymbol *function_record, SdsDerivationEntry *formal_derivation, int (*emit_body)(int))
 {
   SdsSymbol *temporary_symbol;
   SdsTypeHeader function_type;

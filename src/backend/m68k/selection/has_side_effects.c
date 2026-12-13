@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl ispvol(int);
-extern int __cdecl ccm1q_table_failure(char *Format, int);
+extern int ispvol(int);
+extern int ccm1q_table_failure(char *Format, int);
 extern char str_has_effects[];
-int __cdecl has_side_effects(int tree);
-
-int __cdecl has_side_effects(int tree)
+int has_side_effects(int tree)
 {
   const SdsExpression *node = (const SdsExpression *)tree;
   int visited_opcode;

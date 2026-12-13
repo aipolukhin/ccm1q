@@ -1,14 +1,12 @@
 /* Searches constructor overloads for one callable with no explicit arguments and reports the matched constructor access. */
 #include "compiler_abi.h"
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl first_constructor_record(SdsSymbol *descriptor);
-extern SdsSymbol *__cdecl cxx_find_virtual_base_list(SdsSymbol *descriptor);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
+extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *descriptor);
 extern char identifier_text;
-extern int __cdecl cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-extern SdsSymbol *__cdecl cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
-int __cdecl cxx_default_constructor_missing(SdsTypeHeader *class_type, int *access_out);
-
-int __cdecl cxx_default_constructor_missing(SdsTypeHeader *class_type, int *access_out)
+extern int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
+extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
+int cxx_default_constructor_missing(SdsTypeHeader *class_type, int *access_out)
 {
   int encoded_parameter_count;
   int marked_parameters;

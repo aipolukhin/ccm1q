@@ -2,35 +2,35 @@
  * variant at +0x28 retains the nominal variable when the load is materialized. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_repl_freq_bad_auto_exp[];
-extern void __cdecl get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
-extern SdsEventHandleRecord *__cdecl get_act_handle(unsigned int event_index);
+extern void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
+extern SdsEventHandleRecord *get_act_handle(unsigned int event_index);
 extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_action_index_lineno_na[];
-extern char __cdecl report_internal_error_with_two_texts(const char *format, const char *first, const char *second);
+extern char report_internal_error_with_two_texts(const char *format, const char *first, const char *second);
 extern char str_repl_auto_subvariant_not_alloc[];
 extern char str_action_index_name[];
 extern char str_repl_auto_variant_not_allocate[];
 extern char str_repl_auto_bad_class[];
 extern char str_repl_freq_bad_ent[];
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
+extern int backend_type_class(SdsTypeHeader *type_header);
 extern char str_repl_freq_bad_offset[];
-extern int __cdecl class_size_bytes(unsigned int type_class);
+extern int class_size_bytes(unsigned int type_class);
 extern int register_part_layout[];
 extern char str_repl_auto_bad_optimization[];
-extern int __cdecl make_register_node(int, unsigned int *);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern void __cdecl copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
-extern SdsSourceRewriteUse *__cdecl find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
+extern int make_register_node(int, unsigned int *);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+extern SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
 extern char str_bad_objref_list[];
-extern int __cdecl ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
+extern int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
 extern char auto_load_flags;
-extern int __cdecl frame_off(int, int);
-extern int __cdecl is_variable_address(int, unsigned int *);
-void __cdecl repl_auto(unsigned int event_index, SdsExpression *load_parent, SdsExpression *address_node, int allow_direct);
+extern int frame_off(int, int);
+extern int is_variable_address(int, unsigned int *);
+void repl_auto(unsigned int event_index, SdsExpression *load_parent, SdsExpression *address_node, int allow_direct);
 
-void __cdecl repl_auto(
+void repl_auto(
         unsigned int event_index,
         SdsExpression *load_parent,
         SdsExpression *address_node,

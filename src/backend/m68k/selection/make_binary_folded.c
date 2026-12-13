@@ -1,27 +1,25 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned int __cdecl ccm_add_fp(unsigned int *, unsigned int *, SdsDerivationEntry **);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_multiply_fp(unsigned int *, unsigned int *, SdsDerivationEntry **);
-extern void __cdecl normalize_constant(SdsExpression *node);
-extern int __cdecl integer_kind_code(SdsTypeHeader *type_header);
-extern int __cdecl fits_kind(int, int, int);
+extern unsigned int ccm_add_fp(unsigned int *, unsigned int *, SdsDerivationEntry **);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern unsigned int ccm_multiply_fp(unsigned int *, unsigned int *, SdsDerivationEntry **);
+extern void normalize_constant(SdsExpression *node);
+extern int integer_kind_code(SdsTypeHeader *type_header);
+extern int fits_kind(int, int, int);
 extern short ccm_type_widths[];
 extern int low_bit_masks[34];
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern unsigned int __cdecl make_complement(SdsExpression *node);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern unsigned int __cdecl make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern int __cdecl nonzero(unsigned int *);
-extern int __cdecl ccm_header_is_floating(unsigned char *);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern unsigned int make_complement(SdsExpression *node);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern unsigned int make_comma_expression(int, SdsExpression *, SdsExpression *);
+extern int nonzero(unsigned int *);
+extern int ccm_header_is_floating(unsigned char *);
 extern int add_constant_first_threshold;
 extern char keep_single_bit_constant_second;
-extern int __cdecl is_single_bit_in(int, int, int);
-extern int __cdecl make_node(char, int, int, int);
-SdsExpression *__cdecl make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second);
-
-SdsExpression *__cdecl make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second)
+extern int is_single_bit_in(int, int, int);
+extern int make_node(char, int, int, int);
+SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second)
 {
   SdsExpression *complemented_first;
   SdsExpression *converted_inner_constant;

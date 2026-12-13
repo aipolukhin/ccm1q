@@ -3,17 +3,15 @@
 extern char *cxx_active_class_name_buffer;
 extern char cxx_name_buffer_a[256];
 extern char cxx_name_buffer_b[256];
-extern void *__cdecl cxx_push_class_scope(void *, SdsSymbol *);
-extern size_t __cdecl lib_strlen(const char *Str);
-extern char *__cdecl lib_strncat(char *Destination, const char *Source, size_t Count);
+extern void *cxx_push_class_scope(void *, SdsSymbol *);
+extern size_t lib_strlen(const char *Str);
+extern char *lib_strncat(char *Destination, const char *Source, size_t Count);
 extern char identifier_text;
-extern char __cdecl ccm_raw_template_message(char *Source);
+extern char ccm_raw_template_message(char *Source);
 extern char str_qualified_name_exceeds_255_chara_3[];
-extern char *__cdecl lib_strcat(char *Destination, const char *Source);
+extern char *lib_strcat(char *Destination, const char *Source);
 extern char str_class_scope_separator[];
-char *__cdecl cxx_class_name_text(SdsSymbol *class_record);
-
-char *__cdecl cxx_class_name_text(SdsSymbol *class_record)
+char *cxx_class_name_text(SdsSymbol *class_record)
 {
   int component_index;
   size_t available;

@@ -1,13 +1,11 @@
 /* Looks up a name in a class and selects the overload that matches the input function parameter types. */
 #include "compiler_abi.h"
-extern SdsSymbol *__cdecl cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
-extern int __cdecl cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *type_header, int, int);
-extern SdsSymbol *__cdecl cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
-SdsSymbol *__cdecl cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
-
-SdsSymbol *__cdecl cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type)
+extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
+extern int header_is_function(SdsTypeHeader *type_header);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+extern int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *type_header, int, int);
+extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
+SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type)
 {
   SdsTypeHeader requested_copy;
   SdsSymbol *overload;

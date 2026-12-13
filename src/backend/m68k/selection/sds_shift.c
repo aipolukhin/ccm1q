@@ -1,8 +1,6 @@
 /* Right-shift two words and return the original low bit. */
 #include "compiler_abi.h"
-int __cdecl sds_shift(unsigned int *high_part, int *low_part, int shift_count, int fill);
-
-int __cdecl sds_shift(unsigned int *high_part, int *low_part, int shift_count, int fill)
+int sds_shift(unsigned int *high_part, int *low_part, int shift_count, int fill)
 {
   int low_bit;
 

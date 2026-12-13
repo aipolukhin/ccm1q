@@ -24,6 +24,6 @@ typedef struct PeepholeStage {
 
 _Static_assert(__builtin_offsetof(PeepholeStage, label) == 512, "peephole label position");
 
-int __cdecl peep_put_stage(PeepholeStage *stage, int newline_before, int newline_after);
+int peep_put_stage(PeepholeStage *stage, int newline_before, int newline_after);
 
 #endif

@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_bbc_hascode_unknown_action[];
-int __cdecl bbc_hascode(int block);
-
-int __cdecl bbc_hascode(int block)
+int bbc_hascode(int block)
 {
   int *action;
   int has_code;

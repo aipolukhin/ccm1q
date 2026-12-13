@@ -1,16 +1,14 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern SdsExpression *__cdecl decay_operand(SdsExpression *source);
-extern int __cdecl arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int __cdecl report_error_with_text(char *Format, int);
+extern SdsExpression *decay_operand(SdsExpression *source);
+extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_unary_plus[];
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-SdsExpression *__cdecl make_unary_plus(SdsExpression *node);
-
-SdsExpression *__cdecl make_unary_plus(SdsExpression *node)
+extern SdsExpression *make_int_constant(unsigned int);
+extern int header_is_pointer(SdsTypeHeader *type_header);
+SdsExpression *make_unary_plus(SdsExpression *node)
 {
   SdsTypeHeader target_type;
   SdsTypeHeader *type_header;

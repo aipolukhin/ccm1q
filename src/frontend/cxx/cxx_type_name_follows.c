@@ -5,12 +5,10 @@
 
 extern int peek_token(void);
 extern int next_token(void);
-extern char *__cdecl cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *saved);
-extern void __cdecl cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *saved);
-extern int __cdecl cxx_read_type_start(int *token_in_out);
-int __cdecl cxx_type_name_follows(void);
-
-int __cdecl cxx_type_name_follows(void)
+extern char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *saved);
+extern void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *saved);
+extern int cxx_read_type_start(int *token_in_out);
+int cxx_type_name_follows(void)
 {
     /* The original table at cxx_cast_start_tokens puts starts requiring name and
        declarator lookahead in the first eleven positions. */

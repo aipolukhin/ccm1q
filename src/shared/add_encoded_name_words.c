@@ -1,13 +1,13 @@
 /* Store the length and packed bytes of an optional object name. */
 #include "compiler_abi.h"
 
-extern int __cdecl encoded_word_count(const SdsObjectRecordHeader *header,
+extern int encoded_word_count(const SdsObjectRecordHeader *header,
                                         const unsigned int *words);
-int __cdecl add_encoded_name_words(SdsObjectRecordHeader *header, unsigned int *words,
+int add_encoded_name_words(SdsObjectRecordHeader *header, unsigned int *words,
                                     const unsigned char *name, int length);
 
 /* O(n + m) time for n name bytes and m stored words, with O(1) extra space. */
-int __cdecl add_encoded_name_words(SdsObjectRecordHeader *header, unsigned int *words,
+int add_encoded_name_words(SdsObjectRecordHeader *header, unsigned int *words,
                                     const unsigned char *name, int length)
 {
     enum { RECORD_WORD_LIMIT = 64, HAS_ENCODED_NAME = 0x8000 };

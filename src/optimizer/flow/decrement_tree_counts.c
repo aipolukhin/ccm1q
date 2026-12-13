@@ -2,9 +2,7 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-void __cdecl decrement_tree_counts(unsigned int *loop_words);
-
-void __cdecl decrement_tree_counts(unsigned int *loop_words)
+void decrement_tree_counts(unsigned int *loop_words)
 {
     for (SdsLoopRecord *loop = (SdsLoopRecord *)loop_words; loop; loop = loop->next_sibling)
     {

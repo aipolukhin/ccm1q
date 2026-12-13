@@ -2,24 +2,22 @@
  * target. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned char *__cdecl decay_operand(unsigned char *);
-extern int __cdecl arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern unsigned char *decay_operand(unsigned char *);
+extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader shift_count_type;
-extern int __cdecl make_node(char, int, int, int);
-extern int __cdecl report_warning_with_value(char *Format, int);
+extern int make_node(char, int, int, int);
+extern int report_warning_with_value(char *Format, int);
 extern char str_shift_amount_should_be_between_0[];
 extern int low_bit_masks[34];
-extern void __cdecl normalize_constant(SdsExpression *node);
-extern int __cdecl report_error_with_text(char *Format, int);
+extern void normalize_constant(SdsExpression *node);
+extern int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_lshift;
 extern char str_op_rshift;
-extern int __cdecl make_int_constant(int);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-int __cdecl make_shift_expression(int shift_opcode, SdsTypeHeader *value_operand, SdsTypeHeader *count_operand);
-
-int __cdecl make_shift_expression(int shift_opcode, SdsTypeHeader *value_operand, SdsTypeHeader *count_operand)
+extern int make_int_constant(int);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+int make_shift_expression(int shift_opcode, SdsTypeHeader *value_operand, SdsTypeHeader *count_operand)
 {
   SdsTypeHeader promoted_type;
   SdsExpression *count_node;

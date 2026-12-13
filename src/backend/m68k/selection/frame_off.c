@@ -1,15 +1,13 @@
 #include "compiler_abi.h"
 extern char frame_pointer_mode;
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
+extern SdsExpression *backend_copy_expression_node(const void *);
 extern SdsExpression stack_pointer_node;
-extern SdsExpression *__cdecl make_member_offset_constant(unsigned int, SdsTypeHeader *source);
-extern SdsExpression *__cdecl make_addition_expression(SdsExpression *first, SdsExpression *second);
+extern SdsExpression *make_member_offset_constant(unsigned int, SdsTypeHeader *source);
+extern SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 extern SdsExpression frame_pointer_node;
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_frame_off[];
-SdsExpression *__cdecl frame_off(unsigned int member_offset, SdsTypeHeader *offset_type);
-
-SdsExpression *__cdecl frame_off(unsigned int member_offset, SdsTypeHeader *offset_type)
+SdsExpression *frame_off(unsigned int member_offset, SdsTypeHeader *offset_type)
 {
   SdsExpression *unset_base;
   SdsExpression *stack_base;

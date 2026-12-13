@@ -1,8 +1,6 @@
 /* Decode a binary64 value into the internal floating-point record. */
 #include "compiler_abi.h"
-int __cdecl ccm_decode_fp(int record, int words);
-
-int __cdecl ccm_decode_fp(int record, int words)
+int ccm_decode_fp(int record, int words)
 {
   int result;
 

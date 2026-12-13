@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_noside[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern void __cdecl copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
-void __cdecl strip_operators(ccm1q_expression_view *expression);
-
-void __cdecl strip_operators(ccm1q_expression_view *expression)
+extern int copy_words8(unsigned int *, unsigned int *);
+extern void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
+void strip_operators(ccm1q_expression_view *expression)
 {
   ccm1q_type_header_view saved_type;
   ccm1q_expression_view *destination;

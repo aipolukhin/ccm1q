@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_bad_block_exit[];
-void __cdecl mark_reachable(unsigned int *block_address);
-
-void __cdecl mark_reachable(unsigned int *block_address)
+void mark_reachable(unsigned int *block_address)
 {
   SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
   unsigned int case_index;

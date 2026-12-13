@@ -15,9 +15,7 @@ extern char *set_long_bits_16_to_23_rule_slot;
 extern char set_long_bits_16_to_23_rule;
 extern char *set_long_bits_24_to_31_rule_slot;
 extern char set_long_bits_24_to_31_rule;
-void __cdecl rule_mode_tables_c(int mode);
-
-void __cdecl rule_mode_tables_c(int mode)
+void rule_mode_tables_c(int mode)
 {
   if ( mode )
     ccm1q_ref_or_assign_rules_table = &or_assign_byte_alternate_rule;

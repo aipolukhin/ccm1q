@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_sub_pred[];
 extern char str_sub_pred_not_found[];
-void __cdecl sub_pred(int block_address, int predecessor_address);
-
-void __cdecl sub_pred(int block_address, int predecessor_address)
+void sub_pred(int block_address, int predecessor_address)
 {
   int entry_index;
   int *chunk;

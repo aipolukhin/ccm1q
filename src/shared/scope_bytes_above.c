@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 extern int block_nesting_depth;
 extern short scope_frame_bytes[64];
-int __cdecl scope_bytes_above(int scope_depth);
-
-int __cdecl scope_bytes_above(int scope_depth)
+int scope_bytes_above(int scope_depth)
 {
   int frame_bytes;
 

@@ -1,27 +1,25 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern int __cdecl fold_constant_node(const SdsExpression *node);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl header_is_void(unsigned char *);
-extern int __cdecl derivation_has_kind8(SdsTypeHeader *type_header);
+extern int fold_constant_node(const SdsExpression *node);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int header_is_void(unsigned char *);
+extern int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char no_pointer_scaling;
-extern SdsExpression *__cdecl make_assignment(int, unsigned char *, SdsExpression *node);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern void __cdecl copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
-extern int __cdecl is_reference_expression(int);
-extern SdsExpression *__cdecl make_conditional(unsigned char *, SdsExpression *node, SdsExpression *);
-extern SdsExpression *__cdecl make_binary_expression(int, SdsExpression *first, SdsExpression *second);
-extern SdsExpression *__cdecl make_comparison_expression(int, SdsExpression *, SdsExpression *node);
-extern int __cdecl ccm_template_error(char *Source);
+extern SdsExpression *make_assignment(int, unsigned char *, SdsExpression *node);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+extern int is_reference_expression(int);
+extern SdsExpression *make_conditional(unsigned char *, SdsExpression *node, SdsExpression *);
+extern SdsExpression *make_binary_expression(int, SdsExpression *first, SdsExpression *second);
+extern SdsExpression *make_comparison_expression(int, SdsExpression *, SdsExpression *node);
+extern int ccm_template_error(char *Source);
 extern char str_eval_en_unknown_binary_op[];
-extern SdsExpression *__cdecl make_negate(SdsExpression *node);
-extern SdsExpression *__cdecl make_complement(SdsExpression *node);
-extern int __cdecl make_logical_not(unsigned char *);
+extern SdsExpression *make_negate(SdsExpression *node);
+extern SdsExpression *make_complement(SdsExpression *node);
+extern int make_logical_not(unsigned char *);
 extern char str_eval_en_unknown_unary_op[];
-int __cdecl eval_en(int folded_expression);
-
-int __cdecl eval_en(int folded_expression)
+int eval_en(int folded_expression)
 {
   int result;
   unsigned char *inner_not;

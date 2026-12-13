@@ -5,8 +5,6 @@ extern int console_pending_byte;
 extern int init_console_input(void);
 extern HANDLE console_input;
 extern int rt_console_event_available(int);
-int console_key_hit(void);
-
 int console_key_hit(void)
 {
     if (console_pending_byte != -1)

@@ -5,12 +5,10 @@
 extern const unsigned short *scope_stack_top;
 extern SdsClassLookupState cxx_class_depth;
 extern int nominal_record_unflagged(void);
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *, char *, char, int);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char identifier_text;
-extern int __cdecl ccm_install_internal_symbol(int, int);
-SdsSymbol *__cdecl cxx_new_nested_tag(char record_class);
-
-SdsSymbol *__cdecl cxx_new_nested_tag(char record_class)
+extern int ccm_install_internal_symbol(int, int);
+SdsSymbol *cxx_new_nested_tag(char record_class)
 {
   const unsigned short *scope = scope_stack_top;
   if ( nominal_record_unflagged() && cxx_class_depth.depth )

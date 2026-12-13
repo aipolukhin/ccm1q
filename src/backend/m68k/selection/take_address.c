@@ -1,17 +1,15 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern int __cdecl type_base_code(unsigned char *);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern int type_base_code(unsigned char *);
+extern int ccm_raw_template_message(char *Source);
 extern char str_cannot_take_address_of_field[];
-extern int __cdecl make_int_constant(int);
+extern int make_int_constant(int);
 extern char str_cannot_take_address_of_register[];
-extern int __cdecl cxx_note_addressed_symbol(SdsExpression *, int);
-extern SdsExpression *__cdecl make_address_node(SdsTypeHeader *source);
+extern int cxx_note_addressed_symbol(SdsExpression *, int);
+extern SdsExpression *make_address_node(SdsTypeHeader *source);
 extern char str_invalid_operand_to_take_address_o[];
-SdsExpression *__cdecl take_address(int operand_address);
-
-SdsExpression *__cdecl take_address(int operand_address)
+SdsExpression *take_address(int operand_address)
 {
   int left_term;
   int right_term;

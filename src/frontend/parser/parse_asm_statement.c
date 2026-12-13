@@ -1,34 +1,32 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern unsigned int __cdecl expect_token(int);
-extern unsigned int __cdecl new_asm_text_record(char);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern unsigned int expect_token(int);
+extern unsigned int new_asm_text_record(char);
+extern int ccm_raw_template_message(char *Source);
 extern char str_missing_string[];
 extern int next_token();
-extern int __cdecl unget_token(void);
+extern int unget_token(void);
 extern void begin_char_constant(void);
-extern int __cdecl next_char_constant_char(unsigned char *);
-extern unsigned int __cdecl append_asm_text_char(unsigned int, char);
+extern int next_char_constant_char(unsigned char *);
+extern unsigned int append_asm_text_char(unsigned int, char);
 extern char asm_symbol_escape;
 extern char asm_symbol_open;
-extern char *__cdecl backend_save_operand_text(char *Source);
+extern char *backend_save_operand_text(char *Source);
 extern char identifier_text[256];
 extern char asm_symbol_close;
 extern char identifier_extra_char;
 extern int lib_mb_cur_max;
 extern char *lib_pctype;
-extern int __cdecl lib_isctype(int C, int Type);
-extern int __cdecl ccm_find_internal_symbol(char);
-extern unsigned int __cdecl split_asm_text_record(unsigned int, int);
-extern int __cdecl report_error_with_text(char *Format, int);
+extern int lib_isctype(int C, int Type);
+extern int ccm_find_internal_symbol(char);
+extern unsigned int split_asm_text_record(unsigned int, int);
+extern int report_error_with_text(char *Format, int);
 extern char str_undeclared_symbol[];
-extern void __cdecl ccm_restore_diagnostic_text(char *Destination, char *Source);
-extern unsigned int __cdecl terminate_counted_text(unsigned int);
-extern SdsAction *__cdecl add_asm_action(int, unsigned int, unsigned int);
+extern void ccm_restore_diagnostic_text(char *Destination, char *Source);
+extern unsigned int terminate_counted_text(unsigned int);
+extern SdsAction *add_asm_action(int, unsigned int, unsigned int);
 extern int current_block;
-int __cdecl parse_asm_statement(char kind, int no_action);
-
-int __cdecl parse_asm_statement(char kind, int no_action)
+int parse_asm_statement(char kind, int no_action)
 {
   int identifier_continue_class;
   int identifier_start_class;

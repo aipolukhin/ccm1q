@@ -1,23 +1,21 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern SdsSourceRewriteUse *__cdecl find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-extern int __cdecl ccm_template_diagnostic(char *Format, int);
+extern SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
+extern int ccm_template_diagnostic(char *Format, int);
 extern char str_uninitialized_intermediate[];
-extern int __cdecl push_diagnostic_position(int);
-extern int __cdecl report_warning_with_text(char *Format, int);
+extern int push_diagnostic_position(int);
+extern int report_warning_with_text(char *Format, int);
 extern char use_before_definition_warning;
 extern int pop_diagnostic_position();
 extern int warning_enabled(int, const char *, ...);
-extern int __cdecl ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
-extern SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
+extern int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
+extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
-extern unsigned int __cdecl bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern SdsSourceBinding *__cdecl merge_record_binding(SdsSourceScopeOwner *owner, unsigned int statement_index, const SdsBitmapChunk *incoming_owner_mask);
-extern SdsSourceBinding *__cdecl set_objref_life(void *context, void *owner_identity, SdsSourceBinding *selected_binding);
-extern SdsSourceBinding *__cdecl statement_binding(SdsSourceScopeOwner *owner, unsigned int statement_index);
-SdsSourceRewriteUse *__cdecl bind_use_life(unsigned int *context_handle, SdsSourceScopeOwner *owner_identity);
-
-SdsSourceRewriteUse *__cdecl bind_use_life(unsigned int *context_handle, SdsSourceScopeOwner *owner_identity)
+extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+extern SdsSourceBinding *merge_record_binding(SdsSourceScopeOwner *owner, unsigned int statement_index, const SdsBitmapChunk *incoming_owner_mask);
+extern SdsSourceBinding *set_objref_life(void *context, void *owner_identity, SdsSourceBinding *selected_binding);
+extern SdsSourceBinding *statement_binding(SdsSourceScopeOwner *owner, unsigned int statement_index);
+SdsSourceRewriteUse *bind_use_life(unsigned int *context_handle, SdsSourceScopeOwner *owner_identity)
 {
   SdsSourceRewriteUse *result;
   int index_at;

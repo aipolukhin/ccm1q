@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned char *__cdecl gensym(unsigned int);
-unsigned char *__cdecl gensym_stmt(unsigned int label_index);
-
-unsigned char *__cdecl gensym_stmt(unsigned int label_index)
+extern unsigned char *gensym(unsigned int);
+unsigned char *gensym_stmt(unsigned int label_index)
 {
   unsigned char *octal_digits;
 

@@ -1,20 +1,18 @@
 /* Resolves operator() and diagnoses a competing conversion to a function pointer for the same object. */
 #include "compiler_abi.h"
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl is_struct_or_union_type(const SdsTypeHeader *source_type);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
 extern int cxx_operator_conversion_mask;
-extern int __cdecl cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
-extern int __cdecl cxx_rank_operator_conversion(SdsSymbol *conversion_member);
-extern char *__cdecl cxx_class_name_text(SdsSymbol *class_record);
-extern char __cdecl report_error_with_text(char *Format, int);
+extern int cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
+extern int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
+extern char *cxx_class_name_text(SdsSymbol *class_record);
+extern char report_error_with_text(char *Format, int);
 extern char str_operator_conversion_ambiguity_fo[];
 
-int __cdecl cxx_call_operator(SdsExpression **callee_slot, unsigned char *callee_reference);
-
-int __cdecl cxx_call_operator(SdsExpression **callee_slot, unsigned char *callee_reference)
+int cxx_call_operator(SdsExpression **callee_slot, unsigned char *callee_reference)
 {
     SdsTypeHeader callee_type;
     SdsTypeHeader *declared_type = &(*callee_slot)->type_header;

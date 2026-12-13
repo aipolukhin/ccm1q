@@ -13,25 +13,23 @@ extern int previous_token_line;
 extern int current_token_line;
 extern int lib_mb_cur_max;
 extern char *lib_pctype;
-extern int __cdecl lib_isctype(int C, int Type);
-extern int __cdecl copy_white_and_comments(int first_character);
-extern short __cdecl skip_white_and_comments(int, int C, int);
+extern int lib_isctype(int C, int Type);
+extern int copy_white_and_comments(int first_character);
+extern short skip_white_and_comments(int, int C, int);
 extern int line_comments_allowed();
-extern int __cdecl src_push(int);
+extern int src_push(int);
 extern int newline_seen;
-extern int __cdecl scan_quoted_literal(int, int, int);
-extern char __cdecl copy_quoted_literal(const ccm1q_scanner_token_view *token, int delimiter, int wide_literal);
+extern int scan_quoted_literal(int, int, int);
+extern char copy_quoted_literal(const ccm1q_scanner_token_view *token, int delimiter, int wide_literal);
 extern char identifier_extra_char;
-extern short __cdecl scan_number_token(int, char C);
-extern int __cdecl copy_number_text(const ccm1q_scanner_token_view *token, int first_character);
+extern short scan_number_token(int, char C);
+extern int copy_number_text(const ccm1q_scanner_token_view *token, int first_character);
 extern char scanning_header_name;
 extern int dialect_option();
-extern void __cdecl out_token(unsigned int *token);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern void out_token(unsigned int *token);
+extern int ccm_raw_template_message(char *Source);
 extern char str_illegal_newline_in_header_file_n[];
-short __cdecl ccm_scan_token(unsigned int *token, int mode);
-
-short __cdecl ccm_scan_token(unsigned int *token, int mode)
+short ccm_scan_token(unsigned int *token, int mode)
 {
   SdsScannedTokenText *record = (SdsScannedTokenText *)token;
   int line;

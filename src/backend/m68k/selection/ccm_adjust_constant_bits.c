@@ -1,10 +1,8 @@
 /* Sign-extend a byte or halfword bit pattern according to the type. */
 #include "compiler_abi.h"
-extern int __cdecl backend_type_class(unsigned char *constant_word);
-extern unsigned int __cdecl class_size_bytes(int);
-unsigned int __cdecl ccm_adjust_constant_bits(int constant_word, unsigned char *type_header);
-
-unsigned int __cdecl ccm_adjust_constant_bits(int constant_word, unsigned char *type_header)
+extern int backend_type_class(unsigned char *constant_word);
+extern unsigned int class_size_bytes(int);
+unsigned int ccm_adjust_constant_bits(int constant_word, unsigned char *type_header)
 {
   int type_class;
   int width_bytes;

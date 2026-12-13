@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern int __cdecl select_section(int);
-extern unsigned int __cdecl put_stmt_label_line(int);
-extern unsigned int __cdecl put_internal_label_line(int);
-int __cdecl emit_pending_label(int current_label, int pending, int statement_label);
-
-int __cdecl emit_pending_label(int current_label, int pending, int statement_label)
+extern int select_section(int);
+extern unsigned int put_stmt_label_line(int);
+extern unsigned int put_internal_label_line(int);
+int emit_pending_label(int current_label, int pending, int statement_label)
 {
   if ( pending && pending != current_label )
   {

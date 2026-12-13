@@ -1,11 +1,11 @@
 /* Count the words occupied by the encoded object type. */
 #include "compiler_abi.h"
 
-int __cdecl encoded_word_count(const SdsObjectRecordHeader *header,
+int encoded_word_count(const SdsObjectRecordHeader *header,
                                  const unsigned int *words);
 
 /* O(n) time for n present words and O(1) additional space. */
-int __cdecl encoded_word_count(const SdsObjectRecordHeader *header, const unsigned int *words)
+int encoded_word_count(const SdsObjectRecordHeader *header, const unsigned int *words)
 {
     unsigned int flags = header->encoding_flags;
     unsigned int low_mode = (flags >> 8) & 7;

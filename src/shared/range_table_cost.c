@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl choose_offset_shift(int, unsigned int *, unsigned int *, unsigned int **, bool, int, int);
-int __cdecl range_table_cost(unsigned int *table, int operand, unsigned int *second_sum, unsigned int *first_sum, int chosen);
-
-int __cdecl range_table_cost(unsigned int *table, int operand, unsigned int *second_sum, unsigned int *first_sum, int chosen)
+extern unsigned int choose_offset_shift(int, unsigned int *, unsigned int *, unsigned int **, bool, int, int);
+int range_table_cost(unsigned int *table, int operand, unsigned int *second_sum, unsigned int *first_sum, int chosen)
 {
   unsigned int smaller_span;
   int result;

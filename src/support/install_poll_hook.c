@@ -1,19 +1,19 @@
 #include "compiler_abi.h"
-extern void (__cdecl *poll_hook)(int);
-extern void __cdecl record_break_signal(int);
-extern _crt_signal_t __cdecl lib_signal(int Signal, _crt_signal_t Function);
+extern void (*poll_hook)(int);
+extern void record_break_signal(int);
+extern _crt_signal_t lib_signal(int Signal, _crt_signal_t Function);
 extern int signal_list;
 extern char signal_restore;
 extern int poll_hook_pending;
-void (__cdecl *__cdecl install_poll_hook(void (__cdecl *hook)(int)))(int);
+void (*install_poll_hook(void (*hook)(int)))(int);
 
-void (__cdecl *__cdecl install_poll_hook(void (__cdecl *hook)(int)))(int)
+void (*install_poll_hook(void (*hook)(int)))(int)
 {
   int i;
-  void (__cdecl *previous_handler)(int);
-  void (__cdecl *handler)(int);
+  void (*previous_handler)(int);
+  void (*handler)(int);
 
-  previous_handler = (void (__cdecl *)(int))poll_hook;
+  previous_handler = (void (*)(int))poll_hook;
   if ( (unsigned int)hook > 1 )
     handler = record_break_signal;
   else
@@ -25,13 +25,13 @@ void (__cdecl *__cdecl install_poll_hook(void (__cdecl *hook)(int)))(int)
       if ( *(&signal_list + i) == 2 )
       {
         previous_handler = lib_signal(*(&signal_list + i), handler);
-        if ( previous_handler == (void (__cdecl *)(int))1 )
+        if ( previous_handler == (void (*)(int))1 )
         {
           previous_handler = 0;
         }
         else if ( previous_handler == record_break_signal )
         {
-          previous_handler = (void (__cdecl *)(int))poll_hook;
+          previous_handler = (void (*)(int))poll_hook;
         }
       }
       else if ( lib_signal(*(&signal_list + i), handler) == (_crt_signal_t)1 && signal_restore )

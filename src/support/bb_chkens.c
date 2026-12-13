@@ -15,19 +15,17 @@ typedef struct {
 
 _Static_assert(__builtin_offsetof(BlockExitView, exit_expression) == 48, "compiler block exit offset");
 
-extern void __cdecl bb_clnens(SdsAction *actions);
-extern void __cdecl reset_expression_rewrite_state(int expression);
-extern char __cdecl ccm_template_error(char *message);
-extern int __cdecl push_diagnostic_position(int position);
-extern int __cdecl set_diagnostic_position(int position);
-extern int __cdecl pop_diagnostic_position(void);
-extern unsigned int __cdecl return_third(unsigned int block, unsigned int action, unsigned int expression);
+extern void bb_clnens(SdsAction *actions);
+extern void reset_expression_rewrite_state(int expression);
+extern char ccm_template_error(char *message);
+extern int push_diagnostic_position(int position);
+extern int set_diagnostic_position(int position);
+extern int pop_diagnostic_position(void);
+extern unsigned int return_third(unsigned int block, unsigned int action, unsigned int expression);
 extern char unknown_exit_before[];
 extern char unknown_action[];
 extern char unknown_exit_after[];
-int __cdecl bb_chkens(SdsBasicBlock *first_block);
-
-int __cdecl bb_chkens(SdsBasicBlock *first_block)
+int bb_chkens(SdsBasicBlock *first_block)
 {
   for (SdsBasicBlock *block = first_block; block; block = block->next)
   {

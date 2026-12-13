@@ -2,17 +2,15 @@
 extern FILE *asm_output;
 extern FILE *final_output;
 extern char ccm1q_output_pending;
-extern int __cdecl flush_stream(FILE *Stream);
+extern int flush_stream(FILE *Stream);
 extern FILE *ccm1q_active_stream;
-extern int __cdecl lib_fseek(FILE *Stream, int Offset, int Origin);
-extern int __cdecl peep(FILE *File);
-extern int __cdecl stream_close_checked(FILE *Stream);
+extern int lib_fseek(FILE *Stream, int Offset, int Origin);
+extern int peep(FILE *File);
+extern int stream_close_checked(FILE *Stream);
 extern char keep_output_flag;
-extern char *__cdecl ccm1q_make_output_name(const char *);
+extern char *ccm1q_make_output_name(const char *);
 extern char source_temporary_tag[];
-extern int __cdecl lib_unlink(const char *filename);
-int run_code_peepholer();
-
+extern int lib_unlink(const char *filename);
 int run_code_peepholer()
 {
   int result;

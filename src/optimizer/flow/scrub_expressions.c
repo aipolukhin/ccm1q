@@ -4,14 +4,12 @@
 #include "address_increments.h"
 #include "ir_action_codes.h"
 
-extern SdsPendingAddressIncrement *__cdecl reset_counter_once(int reset);
-extern SdsSourceScopeOwner *__cdecl indexed_address_scale(SdsExpression *expression, bool *nonnegative, int *step_out);
-extern int __cdecl absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceScopeOwner *owner,
+extern SdsPendingAddressIncrement *reset_counter_once(int reset);
+extern SdsSourceScopeOwner *indexed_address_scale(SdsExpression *expression, bool *nonnegative, int *step_out);
+extern int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceScopeOwner *owner,
                                     int step, int backward, SdsExpression *step_tree);
-extern int __cdecl lv_repair_block(int block);
-int __cdecl scrub_expressions(SdsBasicBlock *first_block);
-
-int __cdecl scrub_expressions(SdsBasicBlock *first_block)
+extern int lv_repair_block(int block);
+int scrub_expressions(SdsBasicBlock *first_block)
 {
   int any_absorbed = 0;
   if (!compiler_options.optimize_expressions)

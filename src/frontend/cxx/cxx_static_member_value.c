@@ -3,12 +3,10 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 extern SdsClassLookupState name_lookup_cache;
-extern SdsExpression **__cdecl node_allocate(SdsExpression **output);
-extern int __cdecl cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
-extern unsigned int __cdecl copy_words8(unsigned int *destination, const unsigned int *source);
-SdsExpression *__cdecl cxx_static_member_value(SdsSymbol *member);
-
-SdsExpression *__cdecl cxx_static_member_value(SdsSymbol *member)
+extern SdsExpression **node_allocate(SdsExpression **output);
+extern int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
+extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+SdsExpression *cxx_static_member_value(SdsSymbol *member)
 {
     SdsExpression *address;
     SdsExpression *slot = *node_allocate(&address);

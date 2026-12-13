@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-unsigned int __cdecl mark_parameters(SdsTypeHeader *type_header);
-
-unsigned int __cdecl mark_parameters(SdsTypeHeader *type_header)
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+unsigned int mark_parameters(SdsTypeHeader *type_header)
 {
   unsigned int result;
   SdsSymbol *parameter_record;

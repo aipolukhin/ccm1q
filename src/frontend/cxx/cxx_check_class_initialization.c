@@ -3,30 +3,28 @@
 #include "symbol_kinds.h"
 extern char str_requires_constructor[];
 extern char str_must_be_initialized[];
-extern SdsSymbol *__cdecl cxx_find_virtual_base_list(SdsSymbol *descriptor);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern char __cdecl report_error_with_two_texts(char *Format, int, int);
+extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *descriptor);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern char report_error_with_two_texts(char *Format, int, int);
 extern char str_virtual_base[];
-extern int __cdecl cxx_default_constructor_missing(SdsTypeHeader *type_header, int *);
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern int cxx_default_constructor_missing(SdsTypeHeader *type_header, int *);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbas[];
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
 extern char str_base_class[];
 extern char str_vbst[];
 extern char str_member_class_object[];
-extern char __cdecl report_error_with_text(char *Format, int);
+extern char report_error_with_text(char *Format, int);
 extern char str_constructor_for_member_inac[];
 extern char str_const_member[];
 extern char str_reference_member[];
-extern int __cdecl derivation_has_kind8(SdsTypeHeader *type_header);
-extern int __cdecl ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern int __cdecl cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
+extern int derivation_has_kind8(SdsTypeHeader *type_header);
+extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+extern int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 extern char str_ivbp[];
-extern SdsSymbol *__cdecl first_constructor_record(SdsSymbol *descriptor);
-SdsSymbol *__cdecl cxx_check_class_initialization(SdsSymbol *class_record, int completing_class);
-
-SdsSymbol *__cdecl cxx_check_class_initialization(SdsSymbol *class_record, int completing_class)
+extern SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
+SdsSymbol *cxx_check_class_initialization(SdsSymbol *class_record, int completing_class)
 {
   SdsSymbol *result;
   char *requirement_text;

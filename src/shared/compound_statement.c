@@ -5,32 +5,30 @@ extern int local_frame_bytes;
 extern int block_nesting_depth;
 extern short scope_initializer_counts[64];
 extern short scope_frame_bytes[64];
-extern int __cdecl cxx_queue_parameter_destructors(void);
-extern int __cdecl expect_token(int);
+extern int cxx_queue_parameter_destructors(void);
+extern int expect_token(int);
 extern SdsAction *add_scope_begin();
-extern unsigned int __cdecl place_new_label(int);
+extern unsigned int place_new_label(int);
 extern int current_block;
 extern int bb_beg();
-extern int __cdecl declaration_statement(int, int);
+extern int declaration_statement(int, int);
 extern void cxx_begin_constructor_body(void);
 extern int cxx_function_record;
 extern void cxx_begin_destructor_body(void);
 extern int peek_token();
-extern unsigned int __cdecl statement(int);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern unsigned int statement(int);
+extern int ccm_raw_template_message(char *Source);
 extern char str_no_closing_brace_before_end_of_s[];
-extern void __cdecl cxx_emit_scope_destructors(int);
+extern void cxx_emit_scope_destructors(int);
 extern SdsAction *add_scope_end();
-extern int __cdecl new_label_symbol(int);
-extern SdsAction *__cdecl add_label_action(unsigned int *, unsigned int);
-extern int __cdecl is_empty_jump_block(int);
-extern int __cdecl is_empty_void_return_block(int);
-extern int __cdecl falls_into(unsigned int *, int);
-extern int __cdecl block_is_empty(int);
-extern int __cdecl block_has_label_action(int);
-int __cdecl compound_statement(int parse_flags);
-
-int __cdecl compound_statement(int parse_flags)
+extern int new_label_symbol(int);
+extern SdsAction *add_label_action(unsigned int *, unsigned int);
+extern int is_empty_jump_block(int);
+extern int is_empty_void_return_block(int);
+extern int falls_into(unsigned int *, int);
+extern int block_is_empty(int);
+extern int block_has_label_action(int);
+int compound_statement(int parse_flags)
 {
   unsigned int end_label;
   int saved_frame_bytes;

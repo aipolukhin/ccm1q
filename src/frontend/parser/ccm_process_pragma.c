@@ -2,13 +2,13 @@
 #include "scanner_text.h"
 #include "scanner_tokens.h"
 
-extern short __cdecl ccm_scan_token(unsigned int *, int);
-extern int __cdecl lib_strcmp(const char *, const char *);
-extern int __cdecl ccm_pragma_warning(char *);
+extern short ccm_scan_token(unsigned int *, int);
+extern int lib_strcmp(const char *, const char *);
+extern int ccm_pragma_warning(char *);
 extern char ignored_pragma_message[];
 
 /* A directive name is compared against the inline part of the scanner text. */
-int __cdecl ccm_process_pragma(void)
+int ccm_process_pragma(void)
 {
     unsigned int buffer[SCANNER_TOKEN_BYTES / sizeof(unsigned int)];
     SdsScannedTokenText *token = (SdsScannedTokenText *)buffer;

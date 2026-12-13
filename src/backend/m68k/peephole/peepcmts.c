@@ -11,15 +11,13 @@ extern PeepholeStage peephole_after_increment_of_move_destination;
 extern PeepholeStage peephole_after_move_to_address_register;
 extern PeepholeStage peephole_after_move_from_address_register;
 extern PeepholeStage peephole_after_long_register_move;
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_peepcmts_bad_state[];
 extern enum PeepholeState peephole_state;
-extern size_t __cdecl lib_strlen(const char *Str);
-extern int __cdecl peep_abort_window(int);
-extern char *__cdecl lib_strcat(char *Destination, const char *Source);
-int __cdecl peepcmts(char *comment);
-
-int __cdecl peepcmts(char *comment)
+extern size_t lib_strlen(const char *Str);
+extern int peep_abort_window(int);
+extern char *lib_strcat(char *Destination, const char *Source);
+int peepcmts(char *comment)
 {
   size_t held_length;
   PeepholeStage *stage;

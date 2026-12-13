@@ -1,21 +1,19 @@
 /* Walks base classes once, recognizes matching virtual methods, and reports virtual and pure-override flags. */
 #include "compiler_abi.h"
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl cxx_visit_base_once(SdsSymbol *, SdsSymbol **, int *);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int cxx_visit_base_once(SdsSymbol *, SdsSymbol **, int *);
 extern char cxx_base_override_marks[];
-extern SdsSymbol *__cdecl cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
-extern int __cdecl cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
-extern char __cdecl report_error_with_text(char *Format, int);
+extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
+extern int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
+extern char report_error_with_text(char *Format, int);
 extern char str_function_differs_from_virtu[];
 extern int cxx_base_flags;
-extern SdsSymbol *__cdecl cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
-extern char __cdecl report_warning_with_text(char *Format, int);
+extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
+extern char report_warning_with_text(char *Format, int);
 extern char str_may_hide_virtual_function;
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-int __cdecl cxx_scan_virtual_overrides(SdsSymbol *base_cursor, SdsTypeHeader *requested_type, int *override_flags, SdsSymbol **visited_bases, int *visited_count);
-
-int __cdecl cxx_scan_virtual_overrides(SdsSymbol *base_cursor, SdsTypeHeader *requested_type, int *override_flags, SdsSymbol **visited_bases, int *visited_count)
+extern int header_is_function(SdsTypeHeader *type_header);
+int cxx_scan_virtual_overrides(SdsSymbol *base_cursor, SdsTypeHeader *requested_type, int *override_flags, SdsSymbol **visited_bases, int *visited_count)
 {
   int visited_index;
   int comparison;

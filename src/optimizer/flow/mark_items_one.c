@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl mark_items_one(int block);
-
-int __cdecl mark_items_one(int block)
+int mark_items_one(int block)
 {
   int result;
   int statement;

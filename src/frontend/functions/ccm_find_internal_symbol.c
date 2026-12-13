@@ -4,13 +4,11 @@
 
 extern char identifier_text;
 extern ccm1q_symbol_view *identifier_buckets[256];
-extern int __cdecl identifier_hash(const char *identifier);
+extern int identifier_hash(const char *identifier);
 extern SdsScopeEntry *scope_stack_top;
-extern int __cdecl lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
+extern int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern unsigned short symbol_length_limit;
-int __cdecl ccm_find_internal_symbol(char lookup_flags);
-
-int __cdecl ccm_find_internal_symbol(char lookup_flags)
+int ccm_find_internal_symbol(char lookup_flags)
 {
     enum {
         LOOKUP_TAG = 1, STOP_BELOW_LOOKUP_FLOOR = 4,

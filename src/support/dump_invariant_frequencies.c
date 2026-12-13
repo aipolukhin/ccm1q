@@ -1,17 +1,17 @@
 /* Print invariant frequencies in ten-event groups. */
 #include "compiler_abi.h"
 extern int lib_fprintf(FILE *, const char *, ...);
-extern int __cdecl lib_fflush(FILE *);
-extern SdsEventHandleRecord *__cdecl get_act_handle(unsigned int);
-extern const char *__cdecl format_source_object_name(const SdsSourceScopeOwner *, char *);
+extern int lib_fflush(FILE *);
+extern SdsEventHandleRecord *get_act_handle(unsigned int);
+extern const char *format_source_object_name(const SdsSourceScopeOwner *, char *);
 extern FILE debug_output_file;
 extern unsigned int statement_count;
 extern SdsSourceScopeOwner *scope_owner_list;
-extern char *__cdecl format_frequency_count(unsigned char, char *);
-extern unsigned char __cdecl count_invariant_uses(const SdsEventHandleRecord *, const SdsSourceScopeOwner *);
-int __cdecl dump_invariant_frequencies(const SdsSourceFlowBlock *);
+extern char *format_frequency_count(unsigned char, char *);
+extern unsigned char count_invariant_uses(const SdsEventHandleRecord *, const SdsSourceScopeOwner *);
+int dump_invariant_frequencies(const SdsSourceFlowBlock *);
 
-int __cdecl dump_invariant_frequencies(const SdsSourceFlowBlock *first_block)
+int dump_invariant_frequencies(const SdsSourceFlowBlock *first_block)
 {
     FILE *stream = &debug_output_file;
     lib_fprintf(stream, "\n*********************\nInvariant Frequencies\n*********************\n");

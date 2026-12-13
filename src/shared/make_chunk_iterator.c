@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
 #include "switch_strategy.h"
 
-extern int __cdecl ccm_template_error(char *message);
+extern int ccm_template_error(char *message);
 extern char str_chmake[];
 
-SdsSwitchCaseIterator *__cdecl make_chunk_iterator(SdsSwitchCaseIterator *result,
+SdsSwitchCaseIterator *make_chunk_iterator(SdsSwitchCaseIterator *result,
     unsigned int table, unsigned int case_index)
 {
   unsigned int index_in_chunk = case_index;

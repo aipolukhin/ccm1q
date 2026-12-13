@@ -11,16 +11,14 @@ extern PeepholeStage peephole_after_increment_of_move_destination;
 extern PeepholeStage peephole_after_move_to_address_register;
 extern PeepholeStage peephole_after_move_from_address_register;
 extern PeepholeStage peephole_after_long_register_move;
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_peeplab_bad_state[];
 extern enum PeepholeState peephole_state;
-extern unsigned int __cdecl peep_abort_window(bool);
+extern unsigned int peep_abort_window(bool);
 extern char str_peeplab[];
-extern char *__cdecl lib_strncpy(char *Destination, const char *Source, size_t Count);
-extern int __cdecl is_statement_label(unsigned char *, int);
-int __cdecl peeplab(char *label_text, size_t length);
-
-int __cdecl peeplab(char *label_text, size_t length)
+extern char *lib_strncpy(char *Destination, const char *Source, size_t Count);
+extern int is_statement_label(unsigned char *, int);
+int peeplab(char *label_text, size_t length)
 {
   PeepholeStage *stage;
   int label_open;

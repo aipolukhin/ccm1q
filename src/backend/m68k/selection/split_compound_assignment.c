@@ -1,18 +1,16 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned int __cdecl header_is_bit_field(unsigned int *);
-extern unsigned int __cdecl header_is_arithmetic(int);
-extern unsigned int __cdecl header_is_pointer(unsigned int *);
-extern unsigned int __cdecl backend_type_class(unsigned int *);
+extern unsigned int header_is_bit_field(unsigned int *);
+extern unsigned int header_is_arithmetic(int);
+extern unsigned int header_is_pointer(unsigned int *);
+extern unsigned int backend_type_class(unsigned int *);
 extern char backend_normalized_opcodes[];
-extern int __cdecl backend_clone_expression_form(int, int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern unsigned int __cdecl make_binary_expression(int, int, int);
-extern unsigned int __cdecl backend_convert_expression_type(int, unsigned int *);
-extern int __cdecl crunch(int, int, int, int *, int, int *);
-int __cdecl split_compound_assignment(int assign_node);
-
-int __cdecl split_compound_assignment(int assign_node)
+extern int backend_clone_expression_form(int, int);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern unsigned int make_binary_expression(int, int, int);
+extern unsigned int backend_convert_expression_type(int, unsigned int *);
+extern int crunch(int, int, int, int *, int, int *);
+int split_compound_assignment(int assign_node)
 {
   int right_class;
   int operation_node;

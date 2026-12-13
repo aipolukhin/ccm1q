@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_remove_life[];
-int __cdecl remove_life(unsigned int *list, unsigned int *life);
-
-int __cdecl remove_life(unsigned int *list, unsigned int *life)
+int remove_life(unsigned int *list, unsigned int *life)
 {
   unsigned int *cell;
   unsigned int *link_cell;

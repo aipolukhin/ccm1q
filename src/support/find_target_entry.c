@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
 extern char *target_table;
-extern unsigned int __cdecl compare_folded_n(char *, char *, int);
+extern unsigned int compare_folded_n(char *, char *, int);
 extern char ccm1q_ref_text_m32r_0[];
-extern size_t __cdecl lib_strlen(const char *Str);
-extern unsigned int __cdecl ascii_lower(unsigned int);
+extern size_t lib_strlen(const char *Str);
+extern unsigned int ascii_lower(unsigned int);
 extern char target_family_filter;
-int __cdecl find_target_entry(char *name);
-
-int __cdecl find_target_entry(char *name)
+int find_target_entry(char *name)
 {
   int folded_char;
   char *part_end;

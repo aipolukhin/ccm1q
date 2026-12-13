@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl derivation_entry_count(SdsTypeHeader *type_header);
-
-int __cdecl derivation_entry_count(SdsTypeHeader *type_header)
+int derivation_entry_count(SdsTypeHeader *type_header)
 {
   int is_aggregate;
   int derivation_count;

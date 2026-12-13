@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_is_mem_exit[];
 extern char str_is_mem_exit_2[];
-int __cdecl is_mem_exit(int block);
-
-int __cdecl is_mem_exit(int block)
+int is_mem_exit(int block)
 {
   int target_index;
   unsigned int *target_chunk;

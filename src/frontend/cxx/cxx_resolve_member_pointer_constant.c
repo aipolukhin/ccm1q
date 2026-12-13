@@ -5,21 +5,19 @@ extern char identifier_text;
 extern char str_mptrcon_1[];
 extern char str_mptrcon[];
 extern SdsSymbol *cxx_current_class;
-extern char *__cdecl lib_strcpy(char *destination, const char *source);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl cxx_find_member_in_class(SdsSymbol *owner, SdsSymbol **member, SdsTypeHeader **path, int *access, char lookup_mode);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern void __cdecl ccm_template_error(char *message) __attribute__((noreturn));
-extern SdsSymbol *__cdecl cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
-extern char __cdecl cxx_report_ambiguous_lookup(int lookup_class, int path, int base_class);
-extern int __cdecl cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base, int *fixed_offset, int *virtual_offset);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method);
-extern void *__cdecl cxx_push_class_scope(void *lookup, SdsSymbol *owner);
-extern SdsSymbol *__cdecl cxx_find_or_declare_qualified_method(SdsSymbol *member, SdsClassLookupState *scope);
-SdsSymbol *__cdecl cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSymbol *expected_owner, int *member_offset, int *virtual_offset);
-
-SdsSymbol *__cdecl cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSymbol *expected_owner, int *member_offset, int *virtual_offset)
+extern char *lib_strcpy(char *destination, const char *source);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern int cxx_find_member_in_class(SdsSymbol *owner, SdsSymbol **member, SdsTypeHeader **path, int *access, char lookup_mode);
+extern int header_is_function(SdsTypeHeader *type_header);
+extern void ccm_template_error(char *message) __attribute__((noreturn));
+extern SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
+extern char cxx_report_ambiguous_lookup(int lookup_class, int path, int base_class);
+extern int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base, int *fixed_offset, int *virtual_offset);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method);
+extern void *cxx_push_class_scope(void *lookup, SdsSymbol *owner);
+extern SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member, SdsClassLookupState *scope);
+SdsSymbol *cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSymbol *expected_owner, int *member_offset, int *virtual_offset)
 {
     SdsSymbol *member = (SdsSymbol *)expression->value_or_left;
     lib_strcpy(&identifier_text, member->name);

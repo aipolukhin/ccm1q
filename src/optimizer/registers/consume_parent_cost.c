@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern int __cdecl weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
-extern int __cdecl cost_threshold(int signed_kind, int signed_marker);
-extern SdsSourceBinding *__cdecl cost_order_lower(SdsSourceBinding *binding);
-void __cdecl consume_parent_cost(SdsSourceBinding *binding, int consumed_first, int consumed_second);
-
-void __cdecl consume_parent_cost(SdsSourceBinding *binding, int consumed_first, int consumed_second)
+extern int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
+extern int cost_threshold(int signed_kind, int signed_marker);
+extern SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding);
+void consume_parent_cost(SdsSourceBinding *binding, int consumed_first, int consumed_second)
 {
   int weighted_score;
   struct SdsSourceBinding *cost_parent_chain;

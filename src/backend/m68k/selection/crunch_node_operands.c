@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "instruction_rules.h"
-extern void __cdecl copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
-void __cdecl crunch_node_operands(SdsExpression *node);
-
-void __cdecl crunch_node_operands(SdsExpression *node)
+extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
+void crunch_node_operands(SdsExpression *node)
 {
   unsigned int negate_type[2];
   ccm1q_expression_view *negated_operand;

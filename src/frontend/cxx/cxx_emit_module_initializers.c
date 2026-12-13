@@ -2,16 +2,14 @@
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 extern SdsAction *add_scope_begin();
-extern unsigned int __cdecl place_new_label(int);
+extern unsigned int place_new_label(int);
 extern SdsNameListBlock *cxx_static_constructor_list;
-extern void __cdecl cxx_rebind_initializer_symbols(SdsExpression *);
+extern void cxx_rebind_initializer_symbols(SdsExpression *);
 extern int function_call_count;
-extern int __cdecl cxx_tree_has_function_call(SdsExpression *);
-extern SdsAction *__cdecl add_statement_expression(int);
+extern int cxx_tree_has_function_call(SdsExpression *);
+extern SdsAction *add_statement_expression(int);
 extern SdsAction *add_scope_end();
-int __cdecl cxx_emit_module_initializers(int mode);
-
-int __cdecl cxx_emit_module_initializers(int mode)
+int cxx_emit_module_initializers(int mode)
 {
   (void)mode;
   SdsNameListBlock *initializer_block;

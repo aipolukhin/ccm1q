@@ -4,9 +4,7 @@
 #include "compiler_abi.h"
 
 extern SdsBasicBlock *current_block;
-SdsAction *__cdecl find_last_block_action_of_kind(int action_kind);
-
-SdsAction *__cdecl find_last_block_action_of_kind(int action_kind)
+SdsAction *find_last_block_action_of_kind(int action_kind)
 {
     SdsAction *last = current_block->last_action;
     if (!last || last->kind == action_kind)

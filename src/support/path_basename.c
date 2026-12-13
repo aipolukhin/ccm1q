@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern char *__cdecl lib_strrchr(const char *Str, int Ch);
-char *__cdecl path_basename(char *path);
-
-char *__cdecl path_basename(char *path)
+extern char *lib_strrchr(const char *Str, int Ch);
+char *path_basename(char *path)
 {
   char *slash;
   char *backslash;

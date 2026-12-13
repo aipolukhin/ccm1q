@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 extern int member_pointer_index;
-int __cdecl add_type_derivation_word(int header, int words, int kind, int derivation_word);
-
-int __cdecl add_type_derivation_word(int header, int words, int kind, int derivation_word)
+int add_type_derivation_word(int header, int words, int kind, int derivation_word)
 {
   int words_taken;
   int low_mode;

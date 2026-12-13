@@ -2,17 +2,17 @@
 #include "symbol_kinds.h"
 extern SdsSymbol *cxx_current_class;
 extern void *cxx_pending_names;
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *);
-extern char *__cdecl lib_strcpy(char *, const char *);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
+extern char *lib_strcpy(char *, const char *);
 extern char identifier_text;
-extern SdsSymbol *__cdecl find_identifier_in_record_list(const void *);
-extern char __cdecl report_error_with_text(char *, int);
+extern SdsSymbol *find_identifier_in_record_list(const void *);
+extern char report_error_with_text(char *, int);
 extern char str_redefined_after_use_in_clas[];
-void __cdecl cxx_declare_nested_type(SdsTypeHeader *, int);
+void cxx_declare_nested_type(SdsTypeHeader *, int);
 
 static int conflicts_with_pending_nested_name(const SdsSymbol *);
 
-void __cdecl cxx_declare_nested_type(SdsTypeHeader *type_header, int declaration_mode)
+void cxx_declare_nested_type(SdsTypeHeader *type_header, int declaration_mode)
 {
   if (!cxx_current_class)
     return;

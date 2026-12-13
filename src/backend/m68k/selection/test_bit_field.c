@@ -1,21 +1,19 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl header_is_bit_field(unsigned char *);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern unsigned char __cdecl bit_field_kind_code(SdsTypeHeader *type_header);
+extern int header_is_bit_field(unsigned char *);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
-extern unsigned int __cdecl ccm_header_mode_word(SdsTypeHeader *type_header);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl make_typed_constant(int, unsigned int *);
+extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int make_typed_constant(int, unsigned int *);
 extern int low_bit_masks[34];
-extern SdsExpression *__cdecl make_bitwise_expression(int opcode, SdsTypeHeader *type_header, SdsTypeHeader *);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int __cdecl make_logical_not(unsigned char *);
-extern void __cdecl copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
-extern int __cdecl crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
-int __cdecl test_bit_field(int test_node, int crunch_flags);
-
-int __cdecl test_bit_field(int test_node, int crunch_flags)
+extern SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *type_header, SdsTypeHeader *);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern int make_logical_not(unsigned char *);
+extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+extern int crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
+int test_bit_field(int test_node, int crunch_flags)
 {
   int container_bits;
   SdsTypeHeader *mask_constant;

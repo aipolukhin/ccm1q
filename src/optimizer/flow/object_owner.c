@@ -1,23 +1,21 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern char __cdecl alias_access_kind(int, SdsTypeHeader *type_header);
-extern int __cdecl base_type_is_array(unsigned char *);
-extern SdsSourceScopeOwner *__cdecl ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
-extern void __cdecl set_owner_access(int, char, unsigned int *, SdsExpression *expression, unsigned int *);
+extern char alias_access_kind(int, SdsTypeHeader *type_header);
+extern int base_type_is_array(unsigned char *);
+extern SdsSourceScopeOwner *ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
+extern void set_owner_access(int, char, unsigned int *, SdsExpression *expression, unsigned int *);
 extern unsigned int operand_cost_by_class[42];
-extern int __cdecl is_variable_address(int, unsigned int *);
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern int __cdecl class_size_bytes(unsigned int type_class);
-extern int __cdecl leaf_operand_class(SdsExpression *node, void **payload_output);
-extern int __cdecl is_opc(int);
-extern int __cdecl operand_cost(SdsExpression *node, void **payload_output, SdsCostPair *cost_output);
-extern int __cdecl weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
+extern int is_variable_address(int, unsigned int *);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern int class_size_bytes(unsigned int type_class);
+extern int leaf_operand_class(SdsExpression *node, void **payload_output);
+extern int is_opc(int);
+extern int operand_cost(SdsExpression *node, void **payload_output, SdsCostPair *cost_output);
+extern int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
 extern int unary_primary_cost_increment;
 extern int unary_secondary_cost_increment;
-unsigned int __cdecl object_owner(SdsExpression *node);
-
-unsigned int __cdecl object_owner(SdsExpression *node)
+unsigned int object_owner(SdsExpression *node)
 {
   unsigned int payload_type_class;
   int right_small;

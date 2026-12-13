@@ -16,29 +16,27 @@ struct SdsTailCallArgument
 };
 #pragma pack(pop)
 extern char has_inline_asm;
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 extern int current_function_symbol;
-extern int __cdecl ccm_same_expression(int, int);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int ccm_same_expression(int, int);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_opt_recur_no_barg[];
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern SdsExpression *__cdecl make_variable_node(int);
-extern int __cdecl count_expression_occurrences(SdsExpression *node, int);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *);
-extern SdsExpression *__cdecl make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *);
-extern SdsExpression *__cdecl convert_argument_to_formal(unsigned int *, int);
-extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
-extern SdsAction *__cdecl add_svstk_push(int, int);
-extern void __cdecl reset_expression_rewrite_state(int);
-extern SdsAction *__cdecl bb_iexp_an(int, int, int);
-extern SdsAction *__cdecl add_svstk_pop(int, int);
-int __cdecl opt_recur(int flow_block, int flow_statement, int call_node);
-
-int __cdecl opt_recur(int flow_block, int flow_statement, int call_node)
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern SdsExpression *make_variable_node(int);
+extern int count_expression_occurrences(SdsExpression *node, int);
+extern SdsExpression *make_indirection(SdsExpression *);
+extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
+extern SdsExpression *copy_expression_tree(unsigned int *);
+extern SdsExpression *convert_argument_to_formal(unsigned int *, int);
+extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+extern SdsAction *add_svstk_push(int, int);
+extern void reset_expression_rewrite_state(int);
+extern SdsAction *bb_iexp_an(int, int, int);
+extern SdsAction *add_svstk_pop(int, int);
+int opt_recur(int flow_block, int flow_statement, int call_node)
 {
   SdsExpression *formal_variable_node;
   SdsExpression *formal_read_node;

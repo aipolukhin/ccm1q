@@ -2,16 +2,16 @@
 #include "options_file.h"
 #include "nominal_record_fields.h"
 #include "switch_strategy.h"
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern SdsInstructionRule *__cdecl switch_rules(int selector_class);
-extern void __cdecl codexp(SdsInstructionRule *, SdsTypeHeader *);
-extern int __cdecl select_section(int);
-extern int __cdecl put_stmt_label_line(unsigned int);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern SdsInstructionRule *switch_rules(int selector_class);
+extern void codexp(SdsInstructionRule *, SdsTypeHeader *);
+extern int select_section(int);
+extern int put_stmt_label_line(unsigned int);
 extern unsigned int register_masks[24];
 extern int registers_taken;
-extern int __cdecl build_case_table(int, int);
-extern int __cdecl trailing_zeros(unsigned int);
+extern int build_case_table(int, int);
+extern int trailing_zeros(unsigned int);
 extern int poll_break();
 extern int poll_break_counter;
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
@@ -20,11 +20,11 @@ extern char str_score_space_time_x[];
 extern char str_smallest_best[];
 extern char ccm1q_ref_text_s_9[];
 extern char str_forced_to[];
-extern int __cdecl report_error_with_text(char *Format, int);
+extern int report_error_with_text(char *Format, int);
 extern char str_cannot_force_switch_to[];
 extern char str_forced_back_to[];
 extern char emit_switch_trace_end[];
-extern void __cdecl invalidate_dependency_mask(unsigned int invalidated_mask);
+extern void invalidate_dependency_mask(unsigned int invalidated_mask);
 extern SdsSwitchStrategy switch_strategies[SWITCH_STRATEGY_COUNT];
 
 static void score_switch_strategy(SdsSwitchStrategy *strategy, unsigned int strategy_index,
@@ -71,9 +71,7 @@ static void emit_switch_strategy(SdsSwitchStrategy *strategy, unsigned int strat
   }
 }
 
-void __cdecl emit_switch(int case_set, int switch_block);
-
-void __cdecl emit_switch(int case_set, int switch_block)
+void emit_switch(int case_set, int switch_block)
 {
   SdsTypeHeader type_header;
   SdsExpression *selector = *(SdsExpression **)(switch_block + 48);

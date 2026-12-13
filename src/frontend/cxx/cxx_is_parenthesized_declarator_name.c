@@ -5,15 +5,13 @@
 #include "cxx_parse_state.h"
 extern char *copy_token_name();
 extern int next_token();
-extern int __cdecl cxx_copy_lookup_state(void *destination, const void *source);
+extern int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
-extern int __cdecl ccm_find_internal_symbol(char);
+extern int ccm_find_internal_symbol(char);
 extern int scope_stack_top;
-extern SdsSymbol *__cdecl cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
-extern void *__cdecl cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *saved);
-int __cdecl cxx_is_parenthesized_declarator_name(SdsDeclaratorLookahead *saved);
-
-int __cdecl cxx_is_parenthesized_declarator_name(SdsDeclaratorLookahead *saved)
+extern SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
+extern void *cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *saved);
+int cxx_is_parenthesized_declarator_name(SdsDeclaratorLookahead *saved)
 {
   int status_out;
   SdsClassLookupState lookup_scope;

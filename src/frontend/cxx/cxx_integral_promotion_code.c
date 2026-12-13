@@ -1,12 +1,10 @@
 /* Returns the scalar promotion code, including the signedness and width of bit-fields. */
 #include "compiler_abi.h"
-extern int __cdecl type_base_code(SdsTypeHeader *);
-extern unsigned char __cdecl bit_field_kind_code(SdsTypeHeader *);
+extern int type_base_code(SdsTypeHeader *);
+extern unsigned char bit_field_kind_code(SdsTypeHeader *);
 extern short ccm_type_widths[];
 extern short int_type_width;
-int __cdecl cxx_integral_promotion_code(SdsTypeHeader *source_type);
-
-int __cdecl cxx_integral_promotion_code(SdsTypeHeader *source_type)
+int cxx_integral_promotion_code(SdsTypeHeader *source_type)
 {
   const int base_code = type_base_code(source_type);
   switch ( base_code )

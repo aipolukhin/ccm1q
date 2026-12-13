@@ -2,12 +2,10 @@
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
-extern SdsNameListBlock *__cdecl append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_static_objects;
 extern SdsNameListBlock *cxx_static_initializers;
-short __cdecl queue_cxx_static_initializer(SdsSymbol *symbol);
-
-short __cdecl queue_cxx_static_initializer(SdsSymbol *symbol)
+short queue_cxx_static_initializer(SdsSymbol *symbol)
 {
   unsigned int flags = symbol->flags & ~0xbb00u;
   if ( (flags & 0xff00u) != 0x4000u )

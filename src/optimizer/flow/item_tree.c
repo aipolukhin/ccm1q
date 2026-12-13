@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl item_tree(int item_address);
-
-int __cdecl item_tree(int item_address)
+int item_tree(int item_address)
 {
   int block_address;
   int action_address;

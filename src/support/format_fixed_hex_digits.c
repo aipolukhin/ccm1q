@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 
 extern char hex_format_buffer[17];
-extern int __cdecl hex_digit(char number);
-char *__cdecl format_fixed_hex_digits(unsigned int value, unsigned int digit_count);
-
-char *__cdecl format_fixed_hex_digits(unsigned int value, unsigned int digit_count)
+extern int hex_digit(char number);
+char *format_fixed_hex_digits(unsigned int value, unsigned int digit_count)
 {
     char *digit = hex_format_buffer + sizeof(hex_format_buffer) - 1;
     *digit = '\0';

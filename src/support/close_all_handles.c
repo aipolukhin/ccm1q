@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-extern int __cdecl lib_close(int FileHandle);
-int close_all_handles();
-
+extern int lib_close(int FileHandle);
 int close_all_handles()
 {
   int result;

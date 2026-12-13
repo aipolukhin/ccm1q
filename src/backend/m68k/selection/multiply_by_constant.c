@@ -1,24 +1,22 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern unsigned int __cdecl backend_type_size_bytes(int);
+extern unsigned int backend_type_size_bytes(int);
 extern int multiply_method_a;
 extern int multiply_method_b;
-extern unsigned int __cdecl make_negate(int);
-extern unsigned int __cdecl copy_expression_tree(int);
-extern unsigned int __cdecl copy_words8(unsigned char *, int);
-extern unsigned int __cdecl make_temporary(unsigned char *);
-extern unsigned int __cdecl make_assignment(int, int, int);
+extern unsigned int make_negate(int);
+extern unsigned int copy_expression_tree(int);
+extern unsigned int copy_words8(unsigned char *, int);
+extern unsigned int make_temporary(unsigned char *);
+extern unsigned int make_assignment(int, int, int);
 extern char temporaries_closed;
-extern unsigned int __cdecl has_side_effects(int);
-extern unsigned int __cdecl make_int_constant(unsigned int);
-extern unsigned int __cdecl make_shift_expression(int, int, int);
-extern unsigned int __cdecl make_addition_expression(int, int);
-extern int __cdecl effects_of(int);
-extern unsigned int __cdecl make_comma_expression(int, int, int);
-int __cdecl multiply_by_constant(int constant_node, int operand);
-
-int __cdecl multiply_by_constant(int constant_node, int operand)
+extern unsigned int has_side_effects(int);
+extern unsigned int make_int_constant(unsigned int);
+extern unsigned int make_shift_expression(int, int, int);
+extern unsigned int make_addition_expression(int, int);
+extern int effects_of(int);
+extern unsigned int make_comma_expression(int, int, int);
+int multiply_by_constant(int constant_node, int operand)
 {
   int result;
   int temporary_copy;

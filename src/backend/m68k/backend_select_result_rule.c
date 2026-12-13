@@ -5,9 +5,7 @@ extern char alternate_result_register_rule;
 extern char float_rules_flag;
 extern char register_rule_d0_override;
 extern char *result_rule_override;
-SdsInstructionRule *__cdecl backend_select_result_rule(int type_class, int *requires_nonregister_path);
-
-SdsInstructionRule *__cdecl backend_select_result_rule(int type_class, int *requires_nonregister_path)
+SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path)
 {
   *requires_nonregister_path = 0;
   if ( type_class == 8 || type_class == 9 )

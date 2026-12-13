@@ -2,14 +2,12 @@
  * without a matching member. Then consume the empty argument list. */
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *);
-extern SdsExpression *__cdecl cxx_synthesize_destructor(SdsSymbol *, SdsExpression *, char, int, unsigned int *);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern int __cdecl expect_token(int);
-SdsExpression *__cdecl cxx_member_fallback(SdsExpression *object);
-
-SdsExpression *__cdecl cxx_member_fallback(SdsExpression *object)
+extern void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
+extern SdsExpression *cxx_synthesize_destructor(SdsSymbol *, SdsExpression *, char, int, unsigned int *);
+extern SdsExpression *make_int_constant(unsigned int);
+extern int expect_token(int);
+SdsExpression *cxx_member_fallback(SdsExpression *object)
 {
     SdsTypeHeader object_type;
     ccm_header_base_step(&object->type_header, &object_type);

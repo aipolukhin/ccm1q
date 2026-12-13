@@ -1,37 +1,35 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern SdsSourceRewriteUse *__cdecl find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-extern int __cdecl item_tree(int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
+extern int item_tree(int);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern char backend_normalized_opcodes[];
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_fold_constants_bad_aop[];
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *);
-extern SdsExpression *__cdecl make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+extern SdsExpression *copy_expression_tree(unsigned int *);
+extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 extern int lib_printf(const char *const Format, ...);
 extern char str_folding_constant_0[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_into[];
 extern char fold_constant_operand_trace_end[];
-extern int __cdecl push_diagnostic_position(int);
-extern int __cdecl eval_en(int);
+extern int push_diagnostic_position(int);
+extern int eval_en(int);
 extern int pop_diagnostic_position();
-extern int __cdecl refind_item_objects(void *, SdsExpression *);
-extern void __cdecl lv_repair_action(int);
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-extern int __cdecl is_foldable_leaf(int);
-extern int __cdecl find_first_same_expression(SdsExpression *node, int);
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern void __cdecl copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+extern int refind_item_objects(void *, SdsExpression *);
+extern void lv_repair_action(int);
+extern int header_is_pointer(SdsTypeHeader *type_header);
+extern int is_foldable_leaf(int);
+extern int find_first_same_expression(SdsExpression *node, int);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 extern char str_folding_constant[];
 extern char str_into_3[];
 extern char fold_constant_result_trace_end[];
-int __cdecl fold_constants(int block, int fold_item, int assignment, unsigned int *changed);
-
-int __cdecl fold_constants(int block, int fold_item, int assignment, unsigned int *changed)
+int fold_constants(int block, int fold_item, int assignment, unsigned int *changed)
 {
   SdsExpression *constant_copy;
   SdsExpression *constant_node_copy;

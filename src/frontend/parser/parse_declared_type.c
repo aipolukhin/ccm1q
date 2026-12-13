@@ -7,20 +7,20 @@
   typedef char frame520_size[(sizeof(ccm_type_rows_frame520)==520)?1:-1];
   typedef char frame_source512[(__builtin_offsetof(ccm_type_rows_frame520,physical.source)==512)?1:-1];
 
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern int cxx_scope_qualifier;
 extern int cxx_lookup_pending;
 extern int cxx_destructor_seen;
-extern void __cdecl parse_declarator(int, unsigned int *, int, int);
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_member_function_scope(const SdsDerivationEntry *, int);
-extern void __cdecl cxx_bind_member_function_type(SdsTypeHeader *, SdsSymbol *);
-extern unsigned int __cdecl unmark_parameters(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern unsigned int __cdecl ccm_header_mode_word(SdsTypeHeader *type_header);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern void parse_declarator(int, unsigned int *, int, int);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_member_function_scope(const SdsDerivationEntry *, int);
+extern void cxx_bind_member_function_type(SdsTypeHeader *, SdsSymbol *);
+extern unsigned int unmark_parameters(SdsTypeHeader *type_header);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+extern int ccm_raw_template_message(char *Source);
 extern char str_type_declaration_nested_too_deep[];
 extern short ccm_type_widths[];
 extern char str_functions_cannot_return_arrays[];
@@ -30,17 +30,15 @@ extern char str_arrays_of_functions_not_allowed[];
 extern char str_array_of_references_not_allowed[];
 extern char str_pointer_to_reference_not_allowed[];
 extern char str_reference_to_reference_not_allow[];
-extern int __cdecl member_function_pointer_bytes(const SdsTypeDescriptor *descriptor);
-extern int __cdecl member_pointer_bytes(SdsTypeDescriptor *descriptor);
+extern int member_function_pointer_bytes(const SdsTypeDescriptor *descriptor);
+extern int member_pointer_bytes(SdsTypeDescriptor *descriptor);
 extern short function_pointer_width;
 extern short data_pointer_width;
-extern int *__cdecl allocate_derivation_table(int *, short);
+extern int *allocate_derivation_table(int *, short);
 extern void *derivation_cache[];
-extern void *__cdecl lib_memcpy(void *, const void *Src, size_t Size);
-extern int __cdecl slot_flag_or_empty(int);
-int __cdecl parse_declared_type(unsigned int *specifier_type, int declared_type, int declarator_flags);
-
-int __cdecl parse_declared_type(unsigned int *specifier_type, int declared_type, int declarator_flags)
+extern void *lib_memcpy(void *, const void *Src, size_t Size);
+extern int slot_flag_or_empty(int);
+int parse_declared_type(unsigned int *specifier_type, int declared_type, int declarator_flags)
 {
   int derivation_kind;
   unsigned int function_descriptor_word;

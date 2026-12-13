@@ -9,7 +9,7 @@ extern int other_diagnostic_count;
 extern int diagnostic_function_name;
 extern char diagnostic_location;
 extern int diagnostic_hook_active;
-extern int (__cdecl *source_position_hook)(unsigned int);
+extern int (*source_position_hook)(unsigned int);
 extern char str_error[];
 extern char str_warning[];
 extern char ccm1q_ref_text_info[];
@@ -17,9 +17,9 @@ extern char str_other[];
 extern char str_internal[];
 extern char *alternate_diagnostic_kind_text;
 extern int flush_stdout();
-extern char __cdecl diagnostic_text_hook(char *Str, int);
+extern char diagnostic_text_hook(char *Str, int);
 extern char diagnostic_stream_start[];
-extern int __cdecl put_stderr_string(char *);
+extern int put_stderr_string(char *);
 extern const char *report_program_name;
 extern char diagnostic_program_name_colon[];
 extern char diagnostic_location_colon[];
@@ -28,20 +28,18 @@ extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char ccm1q_ref_text_d_1[];
 extern char diagnostic_kind_separator[];
 extern char diagnostic_function_name_separator[];
-extern int __cdecl put_stderr_char(int Character);
+extern int put_stderr_char(int Character);
 extern char diagnostic_system_error_separator[];
-extern int __cdecl system_error_text(char *Buffer);
+extern int system_error_text(char *Buffer);
 extern int flush_stderr();
-extern int (__cdecl *resync_hook)(unsigned int);
-extern void (__cdecl *fatal_exit_hook)(void);
+extern int (*resync_hook)(unsigned int);
+extern void (*fatal_exit_hook)(void);
 extern char str_internal_xitfcn[];
-extern void __cdecl __noreturn lib_exit(int Code);
+extern void __noreturn lib_exit(int Code);
 extern char suppress_warnings;
 extern char suppress_info;
 extern int options_warning_mask;
-char __cdecl report_diagnostic(unsigned int flags);
-
-char __cdecl report_diagnostic(unsigned int flags)
+char report_diagnostic(unsigned int flags)
 {
   char position_text[512];
   char class_text[12];

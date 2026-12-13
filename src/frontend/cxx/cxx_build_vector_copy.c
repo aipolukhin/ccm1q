@@ -1,25 +1,23 @@
 /* Selects or creates a class copy helper and builds the vector apply call. */
 #include "compiler_abi.h"
-extern SdsTypeDescriptor *__cdecl cxx_underlying_class_descriptor(unsigned int *original_type);
-extern int __cdecl make_tagged_type(int, int);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsSymbol *__cdecl cxx_find_copy_assignment(SdsSymbol *descriptor);
-extern SdsSymbol *__cdecl cxx_find_copy_constructor(SdsSymbol *descriptor);
-extern SdsSymbol *__cdecl cxx_find_virtual_base_list(SdsSymbol *class_record);
-extern int __cdecl cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-extern SdsSymbol *__cdecl cxx_find_virtual_cast_thunk(SdsSymbol *, int);
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *__cdecl make_address_of_function(int);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *);
-extern SdsExpression *__cdecl cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
-extern SdsSymbol *__cdecl cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
-extern SdsExpression *__cdecl cxx_copy_stable_object_expression(unsigned int *object_expression);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl cxx_build_vector_apply_call(SdsExpression *node, SdsExpression *counterpart, int element_size, int array_bytes, SdsSymbol *symbol, SdsSymbol *class_record);
-SdsExpression *__cdecl cxx_build_vector_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, int assignment_operation);
-
-SdsExpression *__cdecl cxx_build_vector_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, int assignment_operation)
+extern SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type);
+extern int make_tagged_type(int, int);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
+extern SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
+extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
+extern int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
+extern SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *, int);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern SdsExpression *make_address_of_function(int);
+extern SdsExpression *make_indirection(SdsExpression *);
+extern SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
+extern SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
+extern SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern SdsExpression *cxx_build_vector_apply_call(SdsExpression *node, SdsExpression *counterpart, int element_size, int array_bytes, SdsSymbol *symbol, SdsSymbol *class_record);
+SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, int assignment_operation)
 {
   SdsExpression *destination_probe_copy;
   SdsExpression *source_probe_copy;

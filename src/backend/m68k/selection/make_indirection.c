@@ -1,20 +1,18 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern unsigned char *__cdecl decay_operand(unsigned char *);
-extern int __cdecl ccm_header_base_step(int, int);
-extern unsigned int __cdecl make_unary_node(char, unsigned char *, unsigned char *);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern unsigned char *decay_operand(unsigned char *);
+extern int ccm_header_base_step(int, int);
+extern unsigned int make_unary_node(char, unsigned char *, unsigned char *);
+extern int ccm_raw_template_message(char *Source);
 extern char str_cannot_access_zero_sized_object[];
-extern int __cdecl make_int_constant(int);
-extern int __cdecl ccm_derivation_kind(int);
-extern unsigned int __cdecl is_struct_or_union_type(unsigned char *);
-extern int __cdecl sizeof_units(unsigned char *);
+extern int make_int_constant(int);
+extern int ccm_derivation_kind(int);
+extern unsigned int is_struct_or_union_type(unsigned char *);
+extern int sizeof_units(unsigned char *);
 extern char str_need_pointer_operand_for_o_3[];
-extern int __cdecl header_is_pointer(int);
-int __cdecl make_indirection(unsigned char *operand);
-
-int __cdecl make_indirection(unsigned char *operand)
+extern int header_is_pointer(int);
+int make_indirection(unsigned char *operand)
 {
   unsigned char pointee_type[8];
   unsigned char *pointer_header;

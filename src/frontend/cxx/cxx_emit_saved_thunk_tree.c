@@ -2,13 +2,11 @@
 #include "compiler_abi.h"
 extern SdsAction *add_scope_begin();
 extern int function_call_count;
-extern int __cdecl cxx_tree_has_function_call(SdsExpression *);
+extern int cxx_tree_has_function_call(SdsExpression *);
 extern SdsExpression *cxx_saved_adjustment_expression;
-extern SdsAction *__cdecl add_statement_expression(int);
+extern SdsAction *add_statement_expression(int);
 extern SdsAction *add_scope_end();
-int __cdecl cxx_emit_saved_thunk_tree(int mode);
-
-int __cdecl cxx_emit_saved_thunk_tree(int mode)
+int cxx_emit_saved_thunk_tree(int mode)
 {
   (void)mode;
   add_scope_begin();

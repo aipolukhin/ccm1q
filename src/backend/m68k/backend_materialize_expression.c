@@ -3,27 +3,25 @@
  * node variants use this word for context. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern int allocation_size;
-extern int __cdecl allocate_frame_slot(unsigned char *, char *Source);
-extern int __cdecl frame_off(int, int);
-extern int __cdecl make_indirection(unsigned char *);
-extern void __cdecl copy_words48(void *, const void *);
-extern SdsSpillBookkeeping *__cdecl new_closed_spill(int stack_offset, int stack_delta);
-extern SdsSpillBookkeeping *__cdecl new_open_spill();
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern int __cdecl make_node(char, int, int, int);
-extern int __cdecl select_section(int);
-extern int __cdecl begin_drop_region();
-extern int __cdecl crunch(int, int, int, int *, int, int *);
-extern int __cdecl end_drop_region();
-extern int __cdecl spill_record_set(SdsSpillBookkeeping *record, int before_position, int after_position, int stack_offset, int stack_delta);
-extern unsigned int __cdecl ccm_release_register(int);
+extern int allocate_frame_slot(unsigned char *, char *Source);
+extern int frame_off(int, int);
+extern int make_indirection(unsigned char *);
+extern void copy_words48(void *, const void *);
+extern SdsSpillBookkeeping *new_closed_spill(int stack_offset, int stack_delta);
+extern SdsSpillBookkeeping *new_open_spill();
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern int make_node(char, int, int, int);
+extern int select_section(int);
+extern int begin_drop_region();
+extern int crunch(int, int, int, int *, int, int *);
+extern int end_drop_region();
+extern int spill_record_set(SdsSpillBookkeeping *record, int before_position, int after_position, int stack_offset, int stack_delta);
+extern unsigned int ccm_release_register(int);
 extern unsigned int register_masks[24];
 extern int registers_taken;
-void __cdecl backend_materialize_expression(SdsExpression *node, int mode);
-
-void __cdecl backend_materialize_expression(SdsExpression *node, int mode)
+void backend_materialize_expression(SdsExpression *node, int mode)
 {
   unsigned char *frame_address;
   int drop_end_position;

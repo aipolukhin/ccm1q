@@ -1,11 +1,11 @@
 /* Compare a bounded prefix with ASCII folding and signed character ordering. */
 #include "compiler_abi.h"
 
-extern int __cdecl ascii_lower(int character);
-int __cdecl compare_folded_n(unsigned char *left, char *right, int count);
+extern int ascii_lower(int character);
+int compare_folded_n(unsigned char *left, char *right, int count);
 
 /* O(n) time for at most n compared characters and O(1) extra space. */
-int __cdecl compare_folded_n(unsigned char *left, char *right, int count)
+int compare_folded_n(unsigned char *left, char *right, int count)
 {
     while (count--)
     {

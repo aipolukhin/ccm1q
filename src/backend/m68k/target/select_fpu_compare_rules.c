@@ -13,8 +13,6 @@ extern int test_value_rules_19;
 extern char fcmp_s_test_value_rule;
 extern int test_value_rules_20;
 extern char fcmp_d_test_value_rule;
-void select_fpu_compare_rules();
-
 void select_fpu_compare_rules()
 {
   test_value_rules_14 = &ftst_x_test_value_rule;

@@ -2,26 +2,24 @@
  * operands allow it. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned int __cdecl decay_operand(int);
-extern unsigned int __cdecl arithmetic_conversion_code(int, int);
-extern unsigned int __cdecl backend_convert_expression_type(int, unsigned char *);
-extern unsigned int __cdecl multiply_by_constant(int, int);
-extern unsigned int __cdecl ccm_header_is_integer(unsigned char *);
+extern unsigned int decay_operand(int);
+extern unsigned int arithmetic_conversion_code(int, int);
+extern unsigned int backend_convert_expression_type(int, unsigned char *);
+extern unsigned int multiply_by_constant(int, int);
+extern unsigned int ccm_header_is_integer(unsigned char *);
 extern char *mul_bytes_rules;
 extern char *mul_words_rules;
 extern short ccm_type_widths[];
-extern unsigned int __cdecl integer_kind_code(int);
-extern unsigned int __cdecl fits_kind(unsigned int, int, bool);
+extern unsigned int integer_kind_code(int);
+extern unsigned int fits_kind(unsigned int, int, bool);
 extern int integer_kind_list[5];
-extern int __cdecl make_node(char, int, int, int);
-extern int __cdecl make_binary_converted(int, int, int);
-extern int __cdecl report_error_with_text(char *Format, int);
+extern int make_node(char, int, int, int);
+extern int make_binary_converted(int, int, int);
+extern int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_mul[];
-extern unsigned int __cdecl make_int_constant(unsigned int);
-int __cdecl make_multiplication_expression(int left_operand, int right_operand);
-
-int __cdecl make_multiplication_expression(int left_operand, int right_operand)
+extern unsigned int make_int_constant(unsigned int);
+int make_multiplication_expression(int left_operand, int right_operand)
 {
   int converted_right_constant;
   int converted_left_constant;

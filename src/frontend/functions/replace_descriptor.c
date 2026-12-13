@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern unsigned int __cdecl set_derivation_at(SdsTypeHeader *, unsigned int, unsigned int, int);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int *__cdecl replace_descriptor(int *symbols, int new_descriptor, int old_descriptor);
-
-int *__cdecl replace_descriptor(int *symbols, int new_descriptor, int old_descriptor)
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern unsigned int set_derivation_at(SdsTypeHeader *, unsigned int, unsigned int, int);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int *replace_descriptor(int *symbols, int new_descriptor, int old_descriptor)
 {
   int *result;
   SdsTypeHeader type_header;

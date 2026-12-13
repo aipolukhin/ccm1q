@@ -9,7 +9,7 @@ typedef struct {
   unsigned char reserved;
 } SdsVirtualPoolOptions;
 
-typedef void (__cdecl *SdsVirtualPoolLimitHandler)(void);
+typedef void (*SdsVirtualPoolLimitHandler)(void);
 
 /* vopen builds this 40-byte descriptor. Each group points to one buffer-pointer
  * array. current_slot identifies a buffer in that group's array. */
@@ -61,7 +61,7 @@ typedef struct {
   char assignment_separator;
   char append_prefix;
   char list_separator;
-  char *(__cdecl *find_separator)(char *);
+  char *(*find_separator)(char *);
   SdsMultiOptionEntry *entries;
 } SdsMultiOptionGroup;
 

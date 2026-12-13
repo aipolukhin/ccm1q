@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_derivation_kind(int);
-int __cdecl type_base_code(unsigned char *header_bytes);
-
-int __cdecl type_base_code(unsigned char *header_bytes)
+extern int ccm_derivation_kind(int);
+int type_base_code(unsigned char *header_bytes)
 {
   int kind;
 

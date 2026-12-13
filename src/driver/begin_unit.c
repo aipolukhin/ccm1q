@@ -8,9 +8,9 @@ enum { INCLUDE_SOURCE_SYMBOL = 110, PRIMARY_SOURCE_SYMBOL = 112 };
 extern unsigned int unit_symbol;
 extern char labels_used;
 extern char include_unit_flag;
-extern char *__cdecl path_basename(char *path);
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *symbol, char *name, char symbol_class, int hash_it);
-extern char *__cdecl lib_strcpy(char *destination, const char *source);
+extern char *path_basename(char *path);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *symbol, char *name, char symbol_class, int hash_it);
+extern char *lib_strcpy(char *destination, const char *source);
 extern char output_base_name[];
 extern int open_assembly_output(void);
 extern void reset_name_list(void);
@@ -18,14 +18,14 @@ extern int init_mode_stack(void);
 extern int clear_float_constants(void);
 extern int init_frame_register_nodes(void);
 extern void __stdcall set_mode(void);
-extern void __cdecl set_alignment_ceiling(int requested_alignment);
-extern void __cdecl set_alignment_floor(int requested_alignment);
-extern int __cdecl exchange_unit_flag(char unit_flag);
+extern void set_alignment_ceiling(int requested_alignment);
+extern void set_alignment_floor(int requested_alignment);
+extern int exchange_unit_flag(char unit_flag);
 extern int return_label;
 extern int current_function_symbol;
 extern unsigned int ccm_busy_register_mask;
 
-int __cdecl begin_unit(char *source, int include_mode)
+int begin_unit(char *source, int include_mode)
 {
     unit_symbol = 0;
     labels_used = 0;

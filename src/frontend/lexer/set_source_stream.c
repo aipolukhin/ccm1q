@@ -2,9 +2,7 @@
 extern FILE *physical_source_stream;
 extern int ccm1q_ref_current_source_line_storage;
 extern int source_at_line_start;
-int __cdecl set_source_stream(FILE *stream, int first_line);
-
-int __cdecl set_source_stream(FILE *stream, int first_line)
+int set_source_stream(FILE *stream, int first_line)
 {
   int result;
 

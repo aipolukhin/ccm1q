@@ -1,18 +1,16 @@
 #include "compiler_abi.h"
-extern int *__cdecl allocate_natural_loop(int *);
+extern int *allocate_natural_loop(int *);
 extern int ccm1q_ref_member_worklist_storage;
-extern int __cdecl add_member_listed(int, int, int);
-extern int __cdecl dissolve_loop(int, int);
-extern int __cdecl has_unmarked_member(int);
-extern int __cdecl same_word_0c(int, int);
-extern int __cdecl all_members_listed(int, int);
+extern int add_member_listed(int, int, int);
+extern int dissolve_loop(int, int);
+extern int has_unmarked_member(int);
+extern int same_word_0c(int, int);
+extern int all_members_listed(int, int);
 extern int last_natural_loop;
 extern int ccm1q_ref_loop_roots;
-extern int __cdecl is_mem_exit(int);
-extern int __cdecl keep_deepest_block(int, int);
-unsigned int *__cdecl add_natural_loop(int header_block, int back_block);
-
-unsigned int *__cdecl add_natural_loop(int header_block, int back_block)
+extern int is_mem_exit(int);
+extern int keep_deepest_block(int, int);
+unsigned int *add_natural_loop(int header_block, int back_block)
 {
   unsigned int *result;
   int deep_index;

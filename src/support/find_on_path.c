@@ -1,15 +1,13 @@
 #include "compiler_abi.h"
-extern size_t __cdecl lib_strlen(const char *Str);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
-extern int __cdecl file_accessible(char *FileName, int AccessMode);
-extern unsigned int __cdecl next_path_element(int *, char **, size_t *);
-extern char *__cdecl lib_strncpy(char *Destination, const char *Source, size_t Count);
+extern size_t lib_strlen(const char *Str);
+extern char *lib_strcpy(char *Destination, const char *Source);
+extern int file_accessible(char *FileName, int AccessMode);
+extern unsigned int next_path_element(int *, char **, size_t *);
+extern char *lib_strncpy(char *Destination, const char *Source, size_t Count);
 extern char search_path_directory_separator[];
-extern char *__cdecl lib_strcat(char *Destination, const char *Source);
-extern int __cdecl is_absolute_path(char *Str);
-int __cdecl find_on_path(int access_mode, char *name, int paths, char *found_path, int path_size);
-
-int __cdecl find_on_path(int access_mode, char *name, int paths, char *found_path, int path_size)
+extern char *lib_strcat(char *Destination, const char *Source);
+extern int is_absolute_path(char *Str);
+int find_on_path(int access_mode, char *name, int paths, char *found_path, int path_size)
 {
   int cursor;
   char *element;

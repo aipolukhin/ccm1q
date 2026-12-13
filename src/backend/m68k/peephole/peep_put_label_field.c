@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern int __cdecl lib_fputc(int Character, FILE *Stream);
+extern int lib_fputc(int Character, FILE *Stream);
 extern FILE *asm_output;
 extern char peep_label_dangling;
-int __cdecl peep_put_label_field(unsigned char *line);
-
-int __cdecl peep_put_label_field(unsigned char *line)
+int peep_put_label_field(unsigned char *line)
 {
   unsigned char *cursor;
 

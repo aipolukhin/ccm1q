@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern char *__cdecl path_basename(char *Str);
-extern char *__cdecl lib_strrchr(const char *Str, int Ch);
-extern char *__cdecl lib_strchr(const char *Str, int Val);
-int __cdecl stem_end_offset(char *path);
-
-int __cdecl stem_end_offset(char *path)
+extern char *path_basename(char *Str);
+extern char *lib_strrchr(const char *Str, int Ch);
+extern char *lib_strchr(const char *Str, int Val);
+int stem_end_offset(char *path)
 {
   const char *base_name;
   char *stem_end;

@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 
-extern char __cdecl ccm_template_error(char *message);
+extern char ccm_template_error(char *message);
 extern unsigned int bit_masks[32];
 extern char invalid_bitmap_index[];
-int __cdecl bv_test_set(SdsBitmapChunk *bitmap, unsigned int bit_index);
-
-int __cdecl bv_test_set(SdsBitmapChunk *bitmap, unsigned int bit_index)
+int bv_test_set(SdsBitmapChunk *bitmap, unsigned int bit_index)
 {
   unsigned int word_index = bit_index >> 5;
   while (bitmap && bitmap->word_count <= word_index)

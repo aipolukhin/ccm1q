@@ -2,19 +2,17 @@
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text[256];
-extern char __cdecl cxx_append_identifier_component(char *name_component);
-extern char __cdecl cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
-extern SdsSymbol *__cdecl find_symbol_of_type(unsigned int flags, unsigned int *);
-extern int __cdecl declare_implicit_symbol(SdsTypeHeader *type_header, int, int);
-extern int __cdecl unlink_internal_symbol_from_hash(SdsSymbol *symbol);
-extern short __cdecl cxx_insert_symbol_at_scope(SdsSymbol *, short);
-extern int __cdecl ccm_install_internal_symbol(int, int);
-SdsSymbol *__cdecl cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);
-
-SdsSymbol *__cdecl cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope)
+extern char cxx_append_identifier_component(char *name_component);
+extern char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+extern SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
+extern int declare_implicit_symbol(SdsTypeHeader *type_header, int, int);
+extern int unlink_internal_symbol_from_hash(SdsSymbol *symbol);
+extern short cxx_insert_symbol_at_scope(SdsSymbol *, short);
+extern int ccm_install_internal_symbol(int, int);
+SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope)
 {
   int synthesized_name;
   SdsTypeHeader requested_type;

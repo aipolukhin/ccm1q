@@ -2,12 +2,12 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
-extern int __cdecl backend_type_class(SdsTypeHeader *type);
-extern int __cdecl class_size_bytes(unsigned int type_class);
-int __cdecl find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner,
+extern int backend_type_class(SdsTypeHeader *type);
+extern int class_size_bytes(unsigned int type_class);
+int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner,
                              SdsExpression **result, int byte_width);
 
-int __cdecl find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner,
+int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner,
                              SdsExpression **result, int byte_width)
 {
   if (!expression)

@@ -1,16 +1,16 @@
 /* Finds the requested method across base paths and identifies ambiguous overrides. */
 #include "compiler_abi.h"
-extern SdsSymbol *__cdecl cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
-extern char __cdecl ccm_template_error(char *Source);
+extern SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
+extern char ccm_template_error(char *Source);
 extern char str_vlookup[];
-extern int __cdecl cxx_class_base_relationship(int target_class, SdsSymbol *base_scan);
+extern int cxx_class_base_relationship(int target_class, SdsSymbol *base_scan);
 extern int cxx_conflicting_base_path;
-int __cdecl cxx_resolve_virtual_override(SdsSymbol *lookup_class, SdsSymbol **matching_method, SdsSymbol **matching_base, SdsTypeHeader *requested_type, SdsSymbol **visited_bases, int visited_count);
+int cxx_resolve_virtual_override(SdsSymbol *lookup_class, SdsSymbol **matching_method, SdsSymbol **matching_base, SdsTypeHeader *requested_type, SdsSymbol **visited_bases, int visited_count);
 
-int __cdecl cxx_resolve_virtual_override(
+int cxx_resolve_virtual_override(
         SdsSymbol *lookup_class,
         SdsSymbol **matching_method,
         SdsSymbol **matching_base,

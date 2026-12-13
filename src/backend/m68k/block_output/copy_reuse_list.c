@@ -3,11 +3,9 @@
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_copytlist[];
-extern SdsReuseEntry *__cdecl reuse_entry_allocate(void);
-extern SdsReuseEntry *__cdecl reuse_list_push(SdsReuseEntry **head, SdsReuseEntry *entry);
-SdsReuseEntry *__cdecl copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list);
-
-SdsReuseEntry *__cdecl copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list)
+extern SdsReuseEntry *reuse_entry_allocate(void);
+extern SdsReuseEntry *reuse_list_push(SdsReuseEntry **head, SdsReuseEntry *entry);
+SdsReuseEntry *copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list)
 {
   SdsReuseEntry *copy_entry;
   const SdsReuseEntry *source_entry;

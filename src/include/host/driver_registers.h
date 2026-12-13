@@ -10,7 +10,7 @@ typedef struct {
 
 extern ReservedRegister reserved_register_specs[REGISTER_RESERVATION_LIMIT + 1];
 
-int __cdecl lib_strcmp(const char *left, const char *right);
-int __cdecl global_register_number(const char *variable_name);
+int lib_strcmp(const char *left, const char *right);
+int global_register_number(const char *variable_name);
 
 #endif

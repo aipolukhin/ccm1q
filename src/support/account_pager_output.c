@@ -15,8 +15,6 @@ extern int page_lines_remaining;
 extern int reset_page_length;
 extern void (*pager_quit_callback)(void);
 
-int account_pager_output(const char *text, int extra_lines, int require_stderr_terminal);
-
 int account_pager_output(const char *text, int extra_lines, int require_stderr_terminal)
 {
     ++poll_break_counter;

@@ -1,28 +1,26 @@
 /* Builds a synthesized body for construction, destruction, copy construction or assignment. */
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern SdsExpression *__cdecl make_variable_node(int);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern SdsExpression *make_variable_node(int);
+extern SdsExpression *make_indirection(SdsExpression *);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern int scope_stack_top;
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern unsigned int __cdecl cxx_has_virtual_base(SdsSymbol *record);
-extern SdsExpression *__cdecl cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, int);
-extern SdsExpression *__cdecl cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
-extern unsigned int __cdecl cxx_reference_to_pointer_type(SdsExpression *, SdsExpression *);
-extern SdsExpression *__cdecl cxx_prepend_call_argument(unsigned int, unsigned int);
-extern SdsExpression *__cdecl cxx_call_with_implicit_object(SdsSymbol *, SdsExpression *, SdsExpression *);
-extern int __cdecl check_const_assignments(int);
-extern SdsExpression *__cdecl effects_of(int);
-extern SdsExpression *__cdecl cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
-extern char __cdecl ccm_template_error(char *message) __attribute__((noreturn));
+extern SdsExpression *make_int_constant(unsigned int);
+extern unsigned int cxx_has_virtual_base(SdsSymbol *record);
+extern SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, int);
+extern SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
+extern unsigned int cxx_reference_to_pointer_type(SdsExpression *, SdsExpression *);
+extern SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
+extern SdsExpression *cxx_call_with_implicit_object(SdsSymbol *, SdsExpression *, SdsExpression *);
+extern int check_const_assignments(int);
+extern SdsExpression *effects_of(int);
+extern SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
+extern char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_dovcthk[];
-SdsExpression *__cdecl cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int thunk_kind, int original_method);
-
-SdsExpression *__cdecl cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int thunk_kind, int original_method)
+SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int thunk_kind, int original_method)
 {
   SdsExpression *object_parameter;
   int method_call;

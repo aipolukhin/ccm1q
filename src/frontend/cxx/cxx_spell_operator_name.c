@@ -2,13 +2,13 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 extern int cxx_conversion_spelling_diagnosed;
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
-extern void __cdecl cxx_spell_conversion_declarator(char *, SdsTypeHeader *);
-extern void __cdecl cxx_spell_conversion_base_type(char *Destination, SdsTypeHeader *type_header);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+extern void cxx_spell_conversion_declarator(char *, SdsTypeHeader *);
+extern void cxx_spell_conversion_base_type(char *Destination, SdsTypeHeader *type_header);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_cxx_operator_conversion_prefix[];
-extern char __cdecl cxx_append_identifier_component(char *name_component);
+extern char cxx_append_identifier_component(char *name_component);
 extern char str_cxx_operator_less_than[];
 extern char str_cxx_operator_greater_than[];
 extern char str_cxx_operator_plus[];
@@ -49,12 +49,10 @@ extern char str_cxx_operator_right_shift_assign[];
 extern char str_cxx_operator_arrow_star[];
 extern char str_cxx_operator_delete[];
 extern char str_cxx_operator_new[];
-extern char __cdecl ccm_template_error(char *message) __attribute__((noreturn));
+extern char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_opname[];
 extern char str_cxx_operator_prefix[];
-void __cdecl cxx_spell_operator_name(int operator_token, const SdsTypeHeader *conversion_type);
-
-void __cdecl cxx_spell_operator_name(int operator_token, const SdsTypeHeader *conversion_type)
+void cxx_spell_operator_name(int operator_token, const SdsTypeHeader *conversion_type)
 {
   char *operator_spelling;
   SdsTypeHeader type_copy;

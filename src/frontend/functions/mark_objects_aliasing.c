@@ -3,11 +3,11 @@
 #include "subexpression_analysis.h"
 
 extern SdsSubexpression *subexpression_head;
-extern int __cdecl mark_objects_aliasing(int alias_class);
+extern int mark_objects_aliasing(int alias_class);
 
-extern int __cdecl chkalias(int first, int second);
+extern int chkalias(int first, int second);
 
-int __cdecl mark_objects_aliasing(int alias_class)
+int mark_objects_aliasing(int alias_class)
 {
   for (SdsSubexpression *candidate = subexpression_head; candidate; candidate = candidate->next)
   {

@@ -1,20 +1,18 @@
 #include "compiler_abi.h"
-extern int __cdecl convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
-extern int __cdecl is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_make_object_temporary(SdsTypeHeader *);
-extern SdsExpression *__cdecl make_variable_node(int);
-extern SdsExpression *__cdecl cxx_copy_construct(SdsExpression *, SdsExpression *);
-extern SdsExpression *__cdecl cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);
-extern int __cdecl cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
-extern char *__cdecl cxx_class_name_text(SdsSymbol *);
-extern unsigned int __cdecl diagnostic_context_text(int);
-extern char __cdecl report_error_with_two_texts(char *Format, int, int);
+extern int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
+extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
+extern SdsExpression *make_variable_node(int);
+extern SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
+extern SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);
+extern int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
+extern char *cxx_class_name_text(SdsSymbol *);
+extern unsigned int diagnostic_context_text(int);
+extern char report_error_with_two_texts(char *Format, int, int);
 extern char str_constructor_conversion_ambigui[];
-int __cdecl convert_struct_value(SdsTypeHeader *type_header, const SdsTypeHeader **value_slot, int context);
-
-int __cdecl convert_struct_value(SdsTypeHeader *type_header, const SdsTypeHeader **value_slot, int context)
+int convert_struct_value(SdsTypeHeader *type_header, const SdsTypeHeader **value_slot, int context)
 {
   SdsTypeDescriptor *target_descriptor;
   SdsExpression *variable_node;

@@ -1,13 +1,13 @@
 /* Append trailing object words after the encoded type and optional name. */
 #include "compiler_abi.h"
 
-extern int __cdecl encoded_record_words(const SdsObjectRecordHeader *header,
+extern int encoded_record_words(const SdsObjectRecordHeader *header,
                                          const unsigned int *words);
-int __cdecl append_record_words(SdsObjectRecordHeader *header, unsigned int *words,
+int append_record_words(SdsObjectRecordHeader *header, unsigned int *words,
                                 const unsigned int *extra_words, int extra_count);
 
 /* O(p + n) time for p padding and n appended words, with O(1) extra space. */
-int __cdecl append_record_words(SdsObjectRecordHeader *header, unsigned int *words,
+int append_record_words(SdsObjectRecordHeader *header, unsigned int *words,
                                 const unsigned int *extra_words, int extra_count)
 {
     enum { RECORD_WORD_LIMIT = 64 };

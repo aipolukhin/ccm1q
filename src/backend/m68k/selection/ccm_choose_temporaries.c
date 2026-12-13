@@ -1,14 +1,14 @@
 /* Select legal temporary registers for the requested rules, including eligible busy
  * registers. Return -1 on failure. */
 #include "compiler_abi.h"
-extern int __cdecl ccm_missing_template_diagnostic(char *Format, int);
+extern int ccm_missing_template_diagnostic(char *Format, int);
 extern char str_tmpselect_0x[];
 extern unsigned int register_masks[24];
 extern unsigned int ccm_busy_register_mask;
 extern int registers_taken;
-int __cdecl ccm_choose_temporaries(SdsInstructionRule ***slots, unsigned int excluded_mask, SdsInstructionRule **output, int capacity);
+int ccm_choose_temporaries(SdsInstructionRule ***slots, unsigned int excluded_mask, SdsInstructionRule **output, int capacity);
 
-int __cdecl ccm_choose_temporaries(
+int ccm_choose_temporaries(
         SdsInstructionRule ***slots,
         unsigned int excluded_mask,
         SdsInstructionRule **output,

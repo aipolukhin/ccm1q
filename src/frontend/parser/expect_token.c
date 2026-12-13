@@ -2,11 +2,9 @@
 #include "scanner_tokens.h"
 extern int next_token();
 extern int unget_token();
-extern int __cdecl report_error_with_value(char *Format, int);
+extern int report_error_with_value(char *Format, int);
 extern char str_missing[];
-int __cdecl expect_token(int expected);
-
-int __cdecl expect_token(int expected)
+int expect_token(int expected)
 {
   int result;
   char character;

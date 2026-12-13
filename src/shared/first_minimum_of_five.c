@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl first_minimum_of_five(int value_1, int value_2, int value_3, int value_4, int value_5);
-
-int __cdecl first_minimum_of_five(int value_1, int value_2, int value_3, int value_4, int value_5)
+int first_minimum_of_five(int value_1, int value_2, int value_3, int value_4, int value_5)
 {
   if ( value_2 >= value_1 && value_3 >= value_1 && value_4 >= value_1 && value_5 >= value_1 )
     return 1;

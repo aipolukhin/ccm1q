@@ -3,39 +3,37 @@
 #include "nominal_record_fields.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern int scope_stack_top;
-extern SdsSymbol *__cdecl find_symbol_of_type(unsigned int flags, unsigned int *);
-extern int __cdecl ccm_template_error(char *Source);
+extern SdsSymbol *find_symbol_of_type(unsigned int flags, unsigned int *);
+extern int ccm_template_error(char *Source);
 extern char str_dovfthk[];
 extern char str_this_adj[];
-extern int __cdecl ccm_find_internal_symbol(char);
+extern int ccm_find_internal_symbol(char);
 extern short push_numbered_scope();
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_adjustment_helper_first_parameter[4];
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
 extern SdsTypeHeader *sizeof_result_type;
-extern int __cdecl allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
+extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_adjustment_helper_second_parameter[8];
-extern SdsDerivationEntry *__cdecl cxx_default_function_derivation_table();
+extern SdsDerivationEntry *cxx_default_function_derivation_table();
 extern void advance_counter();
-extern int *__cdecl allocate_derivation_table(int *, short);
-extern unsigned int __cdecl mark_parameters(SdsTypeHeader *type_header);
-extern int __cdecl declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern SdsExpression *__cdecl make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern SdsExpression *__cdecl convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
-extern int __cdecl parameter_bytes(SdsSymbol *);
+extern int *allocate_derivation_table(int *, short);
+extern unsigned int mark_parameters(SdsTypeHeader *type_header);
+extern int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
+extern SdsExpression *make_int_constant(unsigned int);
+extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+extern SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
+extern int parameter_bytes(SdsSymbol *);
 extern SdsExpression *cxx_saved_adjustment_expression;
-extern SdsExpression *__cdecl make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
-extern char __cdecl cxx_compile_synthesized_function(int, int, SdsSymbol *, SdsDerivationEntry *, int (__cdecl *)(int));
-extern int __cdecl cxx_emit_saved_thunk_tree(int);
-int __cdecl cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record);
-
-int __cdecl cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
+extern SdsExpression *make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
+extern char cxx_compile_synthesized_function(int, int, SdsSymbol *, SdsDerivationEntry *, int (*)(int));
+extern int cxx_emit_saved_thunk_tree(int);
+int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
 {
   SdsExpression *adjustment_constant;
   SdsSymbol *helper_formals;

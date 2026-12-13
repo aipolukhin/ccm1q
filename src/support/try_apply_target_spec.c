@@ -9,13 +9,11 @@ extern const unsigned short target_family_masks[TARGET_FAMILY_COUNT];
 extern short target_magic;
 extern int target_index_word;
 extern char m32r_target_prefix[];
-extern int __cdecl compare_folded_n(unsigned char *left, char *right, int count);
-extern int __cdecl find_target_entry(char *name);
-extern int __cdecl trgt_init(short magic, int index);
-extern char *__cdecl lib_strchr(const char *text, int character);
-int __cdecl try_apply_target_spec(char *text, int replace_family_options);
-
-int __cdecl try_apply_target_spec(char *text, int replace_family_options)
+extern int compare_folded_n(unsigned char *left, char *right, int count);
+extern int find_target_entry(char *name);
+extern int trgt_init(short magic, int index);
+extern char *lib_strchr(const char *text, int character);
+int try_apply_target_spec(char *text, int replace_family_options)
 {
     unsigned short processor_bits = 0;
     unsigned short option_bits = 0;

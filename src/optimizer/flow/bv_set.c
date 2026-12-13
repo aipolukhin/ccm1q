@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_bv_set[];
 extern int ccm1q_ref_bit_masks_storage[32];
-unsigned int __cdecl bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-
-unsigned int __cdecl bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value)
+unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value)
 {
   unsigned int result;
   int bit_mask;

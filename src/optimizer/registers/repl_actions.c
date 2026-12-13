@@ -2,21 +2,19 @@
 #include "ir_action_codes.h"
 extern int poll_break();
 extern int poll_break_counter;
-extern void __cdecl repl_tree(unsigned int event_index, SdsExpression *load_parent, int allow_direct);
-extern char *__cdecl repl_local(int);
-extern void __cdecl repl_param(SdsAction *parameter_context);
-extern int __cdecl ccm_template_error(char *Source);
+extern void repl_tree(unsigned int event_index, SdsExpression *load_parent, int allow_direct);
+extern char *repl_local(int);
+extern void repl_param(SdsAction *parameter_context);
+extern int ccm_template_error(char *Source);
 extern char str_unknown_action_3[];
 extern int registers_taken;
 extern int allocation_size;
-extern long long __cdecl get_ian_asn(void *source_context);
-extern int __cdecl allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
+extern long long get_ian_asn(void *source_context);
+extern int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
 extern SdsTypeHeader return_type;
-extern ccm1q_expression_view *__cdecl frame_off(unsigned int, SdsTypeHeader *);
-extern int __cdecl set_ian_asn(int, int, int);
-int *__cdecl repl_actions(int *blocks);
-
-int *__cdecl repl_actions(int *blocks)
+extern ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
+extern int set_ian_asn(int, int, int);
+int *repl_actions(int *blocks)
 {
   int *result;
   unsigned int frame_result_offset;

@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_gensym_0_label_index[];
 extern char gensym_text_end;
-unsigned char *__cdecl gensym(unsigned int number);
-
-unsigned char *__cdecl gensym(unsigned int number)
+unsigned char *gensym(unsigned int number)
 {
   unsigned int rest;
   unsigned char *digit_at;

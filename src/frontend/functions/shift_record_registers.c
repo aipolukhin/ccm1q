@@ -11,11 +11,11 @@ typedef struct SdsRegisterStorageRecord {
 _Static_assert(__builtin_offsetof(SdsRegisterStorageRecord, location_word) == 4, "register location word");
 _Static_assert(__builtin_offsetof(SdsRegisterStorageRecord, record_class) == 20, "register record class");
 
-extern int __cdecl shift_register(int register_index);
-int __cdecl shift_record_registers(SdsSymbol *record);
+extern int shift_register(int register_index);
+int shift_record_registers(SdsSymbol *record);
 
 /* O(n) time for n location pieces and O(1) extra space. */
-int __cdecl shift_record_registers(SdsSymbol *record)
+int shift_record_registers(SdsSymbol *record)
 {
     enum { REGISTER_HOME = 97, LOCATION_PIECE = 81, REGISTER_LOCATION = 1 };
     const unsigned int location_mask = 0x0fffffffu;

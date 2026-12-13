@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl is_struct_or_union_type(const SdsTypeHeader *source_type);
-
-int __cdecl is_struct_or_union_type(const SdsTypeHeader *source_type)
+int is_struct_or_union_type(const SdsTypeHeader *source_type)
 {
   int result;
   int base_kind;

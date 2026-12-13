@@ -2,13 +2,11 @@
 extern int ccm1q_flow_ordinal;
 extern SdsSourceFlowBlock *ccm1q_flow_tail;
 extern SdsSourceFlowBlock *ccm1q_flow_head;
-extern void __cdecl flow_order_dfs(struct SdsSourceFlowBlock *);
-extern struct SdsSourceFlowBlock *__cdecl ccm1q_flow_append(struct SdsSourceFlowBlock *);
-extern int __cdecl ccm_template_error(char *Source);
+extern void flow_order_dfs(struct SdsSourceFlowBlock *);
+extern struct SdsSourceFlowBlock *ccm1q_flow_append(struct SdsSourceFlowBlock *);
+extern int ccm_template_error(char *Source);
 extern char str_find_dfst[];
-struct SdsSourceFlowBlock *__cdecl find_dfst(struct SdsSourceFlowBlock *first_block);
-
-struct SdsSourceFlowBlock *__cdecl find_dfst(struct SdsSourceFlowBlock *first_block)
+struct SdsSourceFlowBlock *find_dfst(struct SdsSourceFlowBlock *first_block)
 {
   struct SdsSourceFlowBlock *result;
   struct SdsSourceFlowBlock *i;

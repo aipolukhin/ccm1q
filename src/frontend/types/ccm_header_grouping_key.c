@@ -1,14 +1,12 @@
 /* Return the cached mask of register rules for the given backend type class. */
 #include "compiler_abi.h"
 #include "instruction_rules.h"
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
+extern int backend_type_class(SdsTypeHeader *type_header);
 extern int register_grouping_key_by_class[32];
 extern SdsInstructionRule *register_rules[REGISTER_RULE_LIST_CAPACITY];
 extern unsigned int register_masks[24];
 extern char register_grouping_keys_initialized;
-unsigned int __cdecl ccm_header_grouping_key(SdsTypeHeader *type_header);
-
-unsigned int __cdecl ccm_header_grouping_key(SdsTypeHeader *type_header)
+unsigned int ccm_header_grouping_key(SdsTypeHeader *type_header)
 {
   SdsInstructionRule **rule;
   int matching_register_mask;

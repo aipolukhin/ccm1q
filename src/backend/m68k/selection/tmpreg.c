@@ -1,16 +1,14 @@
 #include "compiler_abi.h"
 extern unsigned int register_masks[24];
 extern int conflict_register_mask;
-extern void __cdecl ccm_walk_temporary_register_nodes(int, void (__cdecl *)(int, int), int);
+extern void ccm_walk_temporary_register_nodes(int, void (*)(int, int), int);
 extern SdsTypeHeader *codegen_expression_root;
-extern void __cdecl ccm_spill_if_conflicting(int, int);
-extern int __cdecl ccm_template_error(char *Source);
+extern void ccm_spill_if_conflicting(int, int);
+extern int ccm_template_error(char *Source);
 extern char str_tmpreg[];
 extern unsigned int ccm_busy_register_mask;
 extern unsigned int scratch_registers_used;
-int __cdecl tmpreg(SdsInstructionRule *record, int allow_busy_special);
-
-int __cdecl tmpreg(SdsInstructionRule *record, int allow_busy_special)
+int tmpreg(SdsInstructionRule *record, int allow_busy_special)
 {
   unsigned int claimed_register_mask;
 

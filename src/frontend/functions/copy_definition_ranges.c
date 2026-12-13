@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-unsigned int *__cdecl copy_definition_ranges(unsigned int *first_block);
-
-unsigned int *__cdecl copy_definition_ranges(unsigned int *first_block)
+unsigned int *copy_definition_ranges(unsigned int *first_block)
 {
   unsigned int *next_block;
   unsigned int *definition_item;

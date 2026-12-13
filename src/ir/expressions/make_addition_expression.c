@@ -1,30 +1,28 @@
 /* Build addition. For a pointer and an integer, scale the integer by the element size. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned char *__cdecl decay_operand(unsigned char *);
-extern int __cdecl arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *__cdecl make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
-extern unsigned int __cdecl header_is_byte_pointer(SdsTypeHeader *type_header);
-extern SdsTypeHeader *__cdecl integer_type_like(SdsTypeHeader *type_header, int signed_requested);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern unsigned char *decay_operand(unsigned char *);
+extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
+extern unsigned int header_is_byte_pointer(SdsTypeHeader *type_header);
+extern SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern int size_type;
-extern void __cdecl normalize_constant(SdsExpression *node);
-extern SdsExpression *__cdecl convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int __cdecl make_typed_constant(int, unsigned int *);
-extern int __cdecl make_multiplication_expression(int, int);
+extern void normalize_constant(SdsExpression *node);
+extern SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern int make_typed_constant(int, unsigned int *);
+extern int make_multiplication_expression(int, int);
 extern char no_pointer_scaling;
-extern int __cdecl report_error_with_text(char *Format, int);
+extern int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_add[];
-extern int __cdecl make_int_constant(int);
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-SdsExpression *__cdecl make_addition_expression(SdsExpression *first, SdsExpression *second);
-
-SdsExpression *__cdecl make_addition_expression(SdsExpression *first, SdsExpression *second)
+extern int make_int_constant(int);
+extern int header_is_pointer(SdsTypeHeader *type_header);
+SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second)
 {
   SdsExpression *byte_address;
   SdsExpression *byte_offset_sum;

@@ -10,8 +10,6 @@ extern int select_fpu_condition_value_extension_rule(void);
 extern int select_divide_assign_alternative(void);
 extern int select_remainder_assign_alternative(void);
 extern int select_fbcc_condition_rules(void);
-short select_arithmetic_and_condition_rules();
-
 short select_arithmetic_and_condition_rules()
 {
   short result;

@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
-extern int __cdecl bv_test(unsigned int *, unsigned int);
-SdsSourceBinding *__cdecl find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
+extern int bv_test(unsigned int *, unsigned int);
+SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
 
-SdsSourceBinding *__cdecl find_binding_at(
+SdsSourceBinding *find_binding_at(
         SdsSourceScopeOwner *owner,
         unsigned int bitmap_position,
         int list_selector)

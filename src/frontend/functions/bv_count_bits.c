@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl bv_count_bits(unsigned int *chunk);
-
-int __cdecl bv_count_bits(unsigned int *chunk)
+int bv_count_bits(unsigned int *chunk)
 {
   int bits_left;
   unsigned int word;

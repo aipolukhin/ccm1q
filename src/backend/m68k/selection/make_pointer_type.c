@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl derivation_entry_count(SdsTypeHeader *type_header);
-extern unsigned int *__cdecl allocate_derivation_table(unsigned int *, int);
-extern int __cdecl set_derivation(int, int, int, int);
-extern void *__cdecl copy_derivations(void *, void *Src, int);
-void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-
-void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination)
+extern int derivation_entry_count(SdsTypeHeader *type_header);
+extern unsigned int *allocate_derivation_table(unsigned int *, int);
+extern int set_derivation(int, int, int, int);
+extern void *copy_derivations(void *, void *Src, int);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination)
 {
   int needs_descriptor_entry;
   int source_entry_count;

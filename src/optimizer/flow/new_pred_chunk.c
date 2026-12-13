@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 extern int pred_chunk_free_list;
-extern unsigned int *__cdecl allocate_block28_3c(unsigned int *);
-int new_pred_chunk();
-
+extern unsigned int *allocate_block28_3c(unsigned int *);
 int new_pred_chunk()
 {
   int chunk_address;

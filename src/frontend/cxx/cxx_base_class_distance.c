@@ -1,10 +1,8 @@
 /* Returns the number of edges on the first discovered path from a class to a requested ancestor, or zero. */
 #include "compiler_abi.h"
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-int __cdecl cxx_base_class_distance(SdsSymbol *base_cursor, const SdsSymbol *requested_base);
-
-int __cdecl cxx_base_class_distance(SdsSymbol *base_cursor, const SdsSymbol *requested_base)
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+int cxx_base_class_distance(SdsSymbol *base_cursor, const SdsSymbol *requested_base)
 {
   int nested_distance;
   const SdsSymbol *base_type;

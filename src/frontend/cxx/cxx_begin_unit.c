@@ -18,11 +18,9 @@ extern int cxx_virtual_call_symbols;
 extern int cxx_anonymous_member_paths;
 extern SdsDerivationEntry *cxx_default_function_derivations;
 extern int cxx_pending_names;
-extern unsigned int __cdecl cxx_init_member_pointer_types(void);
-extern int __cdecl cxx_declare_builtin_operator_new(void);
-void __cdecl cxx_begin_unit(void);
-
-void __cdecl cxx_begin_unit(void)
+extern unsigned int cxx_init_member_pointer_types(void);
+extern int cxx_declare_builtin_operator_new(void);
+void cxx_begin_unit(void)
 {
   cxx_deferred_definitions = 0;
   cxx_static_constructor_list = 0;

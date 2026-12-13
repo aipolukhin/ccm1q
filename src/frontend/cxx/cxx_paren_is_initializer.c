@@ -2,22 +2,20 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
-extern char *__cdecl cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *);
+extern char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *);
 extern int next_token();
 extern char *copy_token_name();
 extern int peek_token();
-extern void __cdecl cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *);
-extern int __cdecl cxx_is_noninitializer_prefix(int);
-extern int __cdecl cxx_read_type_start(int *);
-extern void *__cdecl cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *);
-extern int __cdecl cxx_copy_lookup_state(void *destination, const void *source);
+extern void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *);
+extern int cxx_is_noninitializer_prefix(int);
+extern int cxx_read_type_start(int *);
+extern void *cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *);
+extern int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 extern SdsClassLookupState name_lookup_cache;
 extern int cxx_explicit_scope;
 extern int cxx_lookahead_name_copied;
-int __cdecl cxx_paren_is_initializer(void);
-
-int __cdecl cxx_paren_is_initializer(void)
+int cxx_paren_is_initializer(void)
 {
   int is_initializer;
   int following_token;

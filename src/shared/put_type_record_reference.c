@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
-extern int __cdecl lib_flsbuf(int Ch, FILE *File);
+extern int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
-extern int __cdecl check_output_stream(int);
+extern int check_output_stream(int);
 extern int ccm_new_internal_name_id();
-extern int __cdecl put_stmt_label(unsigned int);
-extern int __cdecl put_internal_label(unsigned int);
-int __cdecl put_type_record_reference(int record_address);
-
-int __cdecl put_type_record_reference(int record_address)
+extern int put_stmt_label(unsigned int);
+extern int put_internal_label(unsigned int);
+int put_type_record_reference(int record_address)
 {
   int label_record;
 

@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-void __cdecl copy_first_child_links(unsigned int *node);
-
-void __cdecl copy_first_child_links(unsigned int *node)
+void copy_first_child_links(unsigned int *node)
 {
   while ( node )
   {

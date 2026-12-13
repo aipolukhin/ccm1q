@@ -1,17 +1,17 @@
 /* Walks direct bases and compiler-created virtual base records to append virtual base pointer initializers. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern void __cdecl cxx_append_virtual_base_pointer_assignment(SdsExpression **, int, SdsSymbol *, unsigned int *, unsigned int);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern void cxx_append_virtual_base_pointer_assignment(SdsExpression **, int, SdsSymbol *, unsigned int *, unsigned int);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_ivbp[];
-extern SdsSymbol *__cdecl cxx_find_virtual_base_list(SdsSymbol *class_record);
+extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 extern char str_vbas[];
-SdsSymbol *__cdecl cxx_append_virtual_base_initializers(int initializer_chain, int object_expression, SdsSymbol *descriptor, SdsSymbol *current_base, int base_offset);
+SdsSymbol *cxx_append_virtual_base_initializers(int initializer_chain, int object_expression, SdsSymbol *descriptor, SdsSymbol *current_base, int base_offset);
 
-SdsSymbol *__cdecl cxx_append_virtual_base_initializers(
+SdsSymbol *cxx_append_virtual_base_initializers(
         int initializer_chain,
         int object_expression,
         SdsSymbol *descriptor,

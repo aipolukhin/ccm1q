@@ -3,12 +3,10 @@
 #include "compiler_abi.h"
 extern int owner_ordinal_count;
 extern int owner_ordinal_limit;
-extern int __cdecl append_index_entry(unsigned int *, int);
+extern int append_index_entry(unsigned int *, int);
 extern unsigned int owner_ordinal_table[2];
 extern SdsSourceScopeOwner *scope_owner_list;
-int __cdecl ccm_assign_owner_ordinal(SdsSourceScopeOwner *owner);
-
-int __cdecl ccm_assign_owner_ordinal(SdsSourceScopeOwner *owner)
+int ccm_assign_owner_ordinal(SdsSourceScopeOwner *owner)
 {
   if ( owner->ordinal != -1 )
     return owner->ordinal;

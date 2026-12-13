@@ -1,27 +1,25 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 extern ccm1q_symbol_view *internal_symbol_head;
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern char __cdecl ccm_template_error(char *Source);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern char ccm_template_error(char *Source);
 extern char str_tosssym_no_barg2[];
-extern int __cdecl report_warning_with_text(char *Format, int);
+extern int report_warning_with_text(char *Format, int);
 extern char unknown_function_argument_size_warning;
-extern int __cdecl descriptor_count_applies(unsigned int flags_and_parameter_count);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern char *__cdecl format_number(char *Destination, unsigned int, int);
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int descriptor_count_applies(unsigned int flags_and_parameter_count);
+extern int header_is_function(SdsTypeHeader *type_header);
+extern char *format_number(char *Destination, unsigned int, int);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char str_fref[];
 extern FILE *asm_output;
-extern int __cdecl put_label(char *Buffer);
+extern int put_label(char *Buffer);
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char ccm1q_ref_text_s_10[];
 extern char str_tosssym_no_barg[];
 extern char str_tosssym_bad_barg[];
-extern unsigned int __cdecl unmark_parameters(SdsTypeHeader *type_header);
+extern unsigned int unmark_parameters(SdsTypeHeader *type_header);
 extern char str_tosssym[];
-unsigned int *__cdecl tosssym(void);
-
-unsigned int *__cdecl tosssym(void)
+unsigned int *tosssym(void)
 {
     ccm1q_symbol_view *next;
     for (ccm1q_symbol_view *symbol = internal_symbol_head; symbol; symbol = next)

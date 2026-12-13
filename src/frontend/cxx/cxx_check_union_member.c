@@ -1,11 +1,11 @@
 /* Diagnose class operations that a union member would need. */
 #include "compiler_abi.h"
-extern char *__cdecl backend_save_operand_text(char *);
-extern void __cdecl ccm_restore_diagnostic_text(char *, char *);
-extern int __cdecl cxx_class_has_constructor(const SdsTypeHeader *);
-extern int __cdecl cxx_type_needs_destruction(SdsTypeHeader *);
-extern int __cdecl cxx_subobject_requires_copy_assignment(const SdsTypeHeader *);
-extern char __cdecl report_error_with_text(const char *, int);
+extern char *backend_save_operand_text(char *);
+extern void ccm_restore_diagnostic_text(char *, char *);
+extern int cxx_class_has_constructor(const SdsTypeHeader *);
+extern int cxx_type_needs_destruction(SdsTypeHeader *);
+extern int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *);
+extern char report_error_with_text(const char *, int);
 extern char identifier_text;
 extern SdsSymbol *cxx_user_assignment_operator;
 static const char str_union_member_constructor[] =
@@ -14,9 +14,7 @@ static const char str_union_member_destructor[] =
     "union member '%s' is class with destructor";
 static const char str_union_member_assignment[] =
     "union member '%s' is class with assignment operator";
-void __cdecl cxx_check_union_member(SdsTypeHeader *member_type);
-
-void __cdecl cxx_check_union_member(SdsTypeHeader *member_type)
+void cxx_check_union_member(SdsTypeHeader *member_type)
 {
     char *saved_member_name = backend_save_operand_text(&identifier_text);
     cxx_user_assignment_operator = 0;

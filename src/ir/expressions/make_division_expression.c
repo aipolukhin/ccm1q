@@ -1,26 +1,24 @@
 /* Build division and use a shift sequence for eligible power-of-two divisors. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsExpression *__cdecl decay_operand(SdsExpression *source);
-extern int __cdecl arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int __cdecl nonzero(unsigned int *);
-extern int __cdecl ccm_divide_fp(unsigned int *, int, int);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern void __cdecl normalize_constant(SdsExpression *node);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern SdsExpression *decay_operand(SdsExpression *source);
+extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern int nonzero(unsigned int *);
+extern int ccm_divide_fp(unsigned int *, int, int);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern void normalize_constant(SdsExpression *node);
+extern int ccm_raw_template_message(char *Source);
 extern char str_cannot_divide_by_zero[];
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern int *__cdecl power_of_two(int);
-extern SdsExpression *__cdecl make_shift_expression(int, SdsExpression *type_header, SdsExpression *);
-extern SdsExpression *__cdecl make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-extern int __cdecl report_error_with_text(char *Format, int);
+extern SdsExpression *make_int_constant(unsigned int);
+extern int *power_of_two(int);
+extern SdsExpression *make_shift_expression(int, SdsExpression *type_header, SdsExpression *);
+extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+extern int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_div[];
-SdsExpression *__cdecl make_division_expression(SdsExpression *dividend_operand, SdsExpression *divisor_operand, int exact_division);
-
-SdsExpression *__cdecl make_division_expression(SdsExpression *dividend_operand, SdsExpression *divisor_operand, int exact_division)
+SdsExpression *make_division_expression(SdsExpression *dividend_operand, SdsExpression *divisor_operand, int exact_division)
 {
   SdsExpression *shift_count;
   int divisor_value;

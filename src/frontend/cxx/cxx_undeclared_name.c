@@ -7,14 +7,12 @@ extern char str_undeclared_symbol[];
 extern char identifier_text;
 extern int cxx_explicit_scope;
 extern SdsClassLookupState name_lookup_cache;
-extern char __cdecl report_error_with_text(char *format, int reported_text);
+extern char report_error_with_text(char *format, int reported_text);
 extern int peek_token(void);
 extern int cxx_unknown_formal_derivation(void);
-extern int __cdecl declare_implicit_symbol(SdsTypeHeader *type_header, int parse_flags, int storage);
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *symbol_out, char *identifier, char symbol_class, int hash_it);
-SdsSymbol *__cdecl cxx_undeclared_name(int allow_implicit_declaration, unsigned char parse_flags);
-
-SdsSymbol *__cdecl cxx_undeclared_name(int allow_implicit_declaration, unsigned char parse_flags)
+extern int declare_implicit_symbol(SdsTypeHeader *type_header, int parse_flags, int storage);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *identifier, char symbol_class, int hash_it);
+SdsSymbol *cxx_undeclared_name(int allow_implicit_declaration, unsigned char parse_flags)
 {
     SdsTypeHeader recovery_type;
     report_error_with_text(str_undeclared_symbol, (int)&identifier_text);

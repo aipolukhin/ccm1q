@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern char *__cdecl hex_digits(unsigned int, int);
-char *__cdecl hex_text(unsigned int number);
-
-char *__cdecl hex_text(unsigned int number)
+extern char *hex_digits(unsigned int, int);
+char *hex_text(unsigned int number)
 {
   char *digit_at;
 

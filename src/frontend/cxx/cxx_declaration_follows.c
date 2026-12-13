@@ -2,22 +2,20 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
-extern int __cdecl cxx_copy_lookup_state(void *destination, const void *source);
+extern int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
-extern SdsSymbol *__cdecl cxx_find_lookahead_type(int flags, SdsClassLookupState *lookup_state);
-extern char *__cdecl cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *saved);
+extern SdsSymbol *cxx_find_lookahead_type(int flags, SdsClassLookupState *lookup_state);
+extern char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *saved);
 extern int next_token();
-extern int __cdecl cxx_scan_declarator_tokens(int);
-extern int __cdecl cxx_is_parenthesized_declarator_name(SdsDeclaratorLookahead *saved);
-extern void __cdecl cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *saved);
+extern int cxx_scan_declarator_tokens(int);
+extern int cxx_is_parenthesized_declarator_name(SdsDeclaratorLookahead *saved);
+extern void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *saved);
 extern SdsClassLookupState name_lookup_cache;
 extern int cxx_lookahead_name_copied;
 extern int peek_token();
-extern int __cdecl cxx_is_noninitializer_prefix(int token);
-extern int __cdecl cxx_read_type_start(int *token_in_out);
-int __cdecl cxx_declaration_follows(int identifier_already_read, int next_token_code);
-
-int __cdecl cxx_declaration_follows(int identifier_already_read, int next_token_code)
+extern int cxx_is_noninitializer_prefix(int token);
+extern int cxx_read_type_start(int *token_in_out);
+int cxx_declaration_follows(int identifier_already_read, int next_token_code)
 {
   int known_type_result;
   int inferred_type_result;

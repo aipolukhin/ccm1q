@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern unsigned int *__cdecl allocate_mode_stack_cell(unsigned int *);
+extern unsigned int *allocate_mode_stack_cell(unsigned int *);
 extern int mode_stack_top;
-int init_mode_stack();
-
 int init_mode_stack()
 {
   int frame_address;

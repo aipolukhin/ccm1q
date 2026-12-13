@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl find_flagged_symbol(int node, int symbol_out, int flags_mask);
-
-int __cdecl find_flagged_symbol(int node, int symbol_out, int flags_mask)
+int find_flagged_symbol(int node, int symbol_out, int flags_mask)
 {
   int inner_symbol;
   int node_view;

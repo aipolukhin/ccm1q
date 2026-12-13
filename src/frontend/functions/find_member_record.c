@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char identifier_text;
 extern unsigned short symbol_length_limit;
-SdsSymbol *__cdecl find_member_record(SdsSymbol *cursor);
-
-SdsSymbol *__cdecl find_member_record(SdsSymbol *cursor)
+SdsSymbol *find_member_record(SdsSymbol *cursor)
 {
   SdsSymbol *member_record;
 

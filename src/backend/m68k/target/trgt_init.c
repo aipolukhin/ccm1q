@@ -2,23 +2,23 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
 
-int __cdecl merge_target_option_bits(SdsTargetProfile *profile, const SdsTargetProfileEntry *option,
+int merge_target_option_bits(SdsTargetProfile *profile, const SdsTargetProfileEntry *option,
                                      unsigned short matched_bits);
 
 extern const SdsTargetProfileEntry target_processor_table[];
 extern const SdsTargetProfileEntry target_option_table[];
 extern const SdsTargetEntry target_table[];
 extern unsigned char target_family_filter;
-extern char __cdecl ccm_template_error(char *message);
+extern char ccm_template_error(char *message);
 extern char str_missing_default_profile[];
 extern char str_missing_target_index[];
 extern unsigned short target_magic;
 extern int target_index_word;
-int __cdecl trgt_init(unsigned short magic, int target_index);
+int trgt_init(unsigned short magic, int target_index);
 
 /* O(P + O + T) time and O(1) space for P processor selectors, O option
  * selectors, and T entries in the target name table. */
-int __cdecl trgt_init(unsigned short magic, int target_index)
+int trgt_init(unsigned short magic, int target_index)
 {
     unsigned short processor_magic = magic & TARGET_MAGIC_PROCESSOR_MASK;
     const SdsTargetProfileEntry *processor = target_processor_table;

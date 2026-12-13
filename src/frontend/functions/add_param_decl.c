@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern int __cdecl insert_action_before_tail(unsigned int *, int, unsigned short);
+extern SdsAction **alloc_action(SdsAction **output);
+extern int insert_action_before_tail(unsigned int *, int, unsigned short);
 extern int current_block;
-SdsAction *__cdecl add_param_decl(unsigned int parameter_symbol, int parameter_slot);
-
-SdsAction *__cdecl add_param_decl(unsigned int parameter_symbol, int parameter_slot)
+SdsAction *add_param_decl(unsigned int parameter_symbol, int parameter_slot)
 {
   SdsAction *parameter_action;
   SdsAction *output;

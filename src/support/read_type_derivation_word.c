@@ -3,11 +3,11 @@
 #include "compiler_abi.h"
 
 extern unsigned int member_pointer_index;
-int __cdecl read_type_derivation_word(const SdsObjectRecordHeader *header, const unsigned int *words, int derivation_index, unsigned int *value);
+int read_type_derivation_word(const SdsObjectRecordHeader *header, const unsigned int *words, int derivation_index, unsigned int *value);
 
 static int derivation_word_count(unsigned int kind);
 
-int __cdecl read_type_derivation_word(const SdsObjectRecordHeader *header,
+int read_type_derivation_word(const SdsObjectRecordHeader *header,
     const unsigned int *words, int derivation_index, unsigned int *value)
 {
     enum { KIND_MASK = 7, FIRST_KIND_SHIFT = 8, SECOND_KIND_SHIFT = 11,

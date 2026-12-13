@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern void *__cdecl runtime_malloc(size_t Size);
+extern void *runtime_malloc(size_t Size);
 extern int runtime_list_tail_address;
 extern void *runtime_list_head;
-int __cdecl runtime_add_cell(int value);
-
-int __cdecl runtime_add_cell(int value)
+int runtime_add_cell(int value)
 {
   unsigned int *cell;
 

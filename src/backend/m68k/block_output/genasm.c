@@ -4,25 +4,23 @@
 extern char *a6_offset_forms;
 extern char *a7_offset_forms;
 extern char frame_pointer_mode;
-extern unsigned int __cdecl genasm_put_raw(char *, unsigned char *, unsigned char *, char);
-extern void __cdecl get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
+extern unsigned int genasm_put_raw(char *, unsigned char *, unsigned char *, char);
+extern void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
 extern char asm_base_label_prefix[];
-extern unsigned char *__cdecl gensym(unsigned int);
-extern char *__cdecl format_number(char *Destination, unsigned int, int);
+extern unsigned char *gensym(unsigned int);
+extern char *format_number(char *Destination, unsigned int, int);
 extern char asm_negative_offset_sign[];
 extern int ccm_adjusted_negative_constant;
-extern char *__cdecl ccm_register_text(unsigned char);
-extern int __cdecl ccm_template_error(char *Source);
+extern char *ccm_register_text(unsigned char);
+extern int ccm_template_error(char *Source);
 extern char str_genasm_bad_symbol[];
 extern char str_genasm_bad_type[];
-extern int __cdecl lib_flsbuf(int Ch, FILE *File);
+extern int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char asm_marker_line_end[];
-extern int __cdecl check_output_stream(int);
-int __cdecl genasm(int *pieces, unsigned int event_index);
-
-int __cdecl genasm(int *pieces, unsigned int event_index)
+extern int check_output_stream(int);
+int genasm(int *pieces, unsigned int event_index)
 {
   char *register_name;
   unsigned char *gensym_text;

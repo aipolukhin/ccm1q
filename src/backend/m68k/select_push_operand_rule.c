@@ -7,9 +7,7 @@ extern unsigned int scratch_registers_used;
 extern unsigned int scratch_registers;
 extern unsigned int reserved_registers;
 extern unsigned int blocked_registers;
-SdsInstructionRule *__cdecl select_push_operand_rule(void);
-
-SdsInstructionRule *__cdecl select_push_operand_rule(void)
+SdsInstructionRule *select_push_operand_rule(void)
 {
   /* Jump-table scores indexed by scratch, previously used and currently free. */
   static const unsigned char priority[] = {1, 2, 5, 6, 5, 7, 5, 8};

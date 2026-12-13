@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_an_exp_unknown_action[];
-int __cdecl an_exp(int start_action);
-
-int __cdecl an_exp(int start_action)
+int an_exp(int start_action)
 {
   int result;
   int previous_action;

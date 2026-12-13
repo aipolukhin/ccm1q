@@ -2,21 +2,19 @@
 #include "options_file.h"
 extern char clone_memory_class;
 extern int clone_dependency_mask;
-extern SdsExpression *__cdecl backend_clone_expression_form(unsigned int *, int);
+extern SdsExpression *backend_clone_expression_form(unsigned int *, int);
 extern int lib_printf(const char *const Format, ...);
 extern char str_trkreg_r_en[];
 extern char *register_names;
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_dupflg_eind_regs[];
-extern int __cdecl dump_expression_node(int);
-extern SdsReuseEntry *__cdecl reuse_entry_allocate(void);
-extern SdsReuseEntry *__cdecl reuse_list_push(SdsReuseEntry **head, SdsReuseEntry *entry);
+extern int dump_expression_node(int);
+extern SdsReuseEntry *reuse_entry_allocate(void);
+extern SdsReuseEntry *reuse_list_push(SdsReuseEntry **head, SdsReuseEntry *entry);
 extern SdsReuseEntry *reuse_entries;
-extern int __cdecl find_register_node(SdsExpression *node, int);
-SdsExpression *__cdecl trkreg(int tracked_register, SdsExpression *tracked_expression, int duplicate, char entry_memory_class, SdsExpression *entry_dependency_mask);
-
-SdsExpression *__cdecl trkreg(int tracked_register, SdsExpression *tracked_expression, int duplicate, char entry_memory_class, SdsExpression *entry_dependency_mask)
+extern int find_register_node(SdsExpression *node, int);
+SdsExpression *trkreg(int tracked_register, SdsExpression *tracked_expression, int duplicate, char entry_memory_class, SdsExpression *entry_dependency_mask)
 {
   SdsExpression *result;
   SdsReuseEntry *new_entry;

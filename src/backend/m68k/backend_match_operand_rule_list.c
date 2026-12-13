@@ -13,34 +13,34 @@ extern int backend_pending_node_bits;
 extern int backend_pending_rule_bits;
 extern int backend_operand_mask;
 extern int backend_pending_score_bits;
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern int __cdecl backend_query_type_selector(SdsTypeHeader *type_header);
-extern char *__cdecl lib_strchr(const char *Str, int type_selector);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern int backend_query_type_selector(SdsTypeHeader *type_header);
+extern char *lib_strchr(const char *Str, int type_selector);
 extern unsigned int backend_register_masks[24];
 extern unsigned int ccm_busy_register_mask;
-extern int __cdecl ccm_count_tree_nodes(SdsExpression *node);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-extern int __cdecl ccm_frame_offset_fit_allowed(int);
-extern int __cdecl chkcon(int, int, SdsTypeHeader *);
-extern unsigned int __cdecl backend_expand_rule_template(SdsInstructionRule *record, SdsExpression *node, unsigned int excluded_mask, char *left_buffer, char *right_buffer);
+extern int ccm_count_tree_nodes(SdsExpression *node);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern int header_is_pointer(SdsTypeHeader *type_header);
+extern int ccm_frame_offset_fit_allowed(int);
+extern int chkcon(int, int, SdsTypeHeader *);
+extern unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpression *node, unsigned int excluded_mask, char *left_buffer, char *right_buffer);
 extern char *backend_operand_text;
 extern char ccm_output_storage;
 extern unsigned int backend_operand_header_words[2];
-extern int __cdecl ccm_header_is_floating(unsigned char *);
-extern int __cdecl chkfcon(unsigned int *, int);
-extern int __cdecl ccm1q_table_failure(char *Format, int);
+extern int ccm_header_is_floating(unsigned char *);
+extern int chkfcon(unsigned int *, int);
+extern int ccm1q_table_failure(char *Format, int);
 extern char str_modes[];
 extern int backend_auxiliary_rule_bits;
 extern int backend_auxiliary_operand_mask;
 extern int backend_auxiliary_score_bits;
-extern char *__cdecl backend_save_operand_text(char *Source);
-extern void __cdecl backend_release_operand_text(int);
+extern char *backend_save_operand_text(char *Source);
+extern void backend_release_operand_text(int);
 extern SdsTypeHeader ccm_left_header;
 extern SdsTypeHeader ccm_right_header;
-int __cdecl backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int flags);
+int backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int flags);
 
-int __cdecl backend_match_operand_rule_list(
+int backend_match_operand_rule_list(
         SdsInstructionRule **records,
         SdsExpression *node,
         unsigned int operand_mask,

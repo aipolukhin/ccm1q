@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
 #include "peephole_state.h"
 extern char peep_label_dangling;
-extern int __cdecl lib_fputc(int Character, FILE *Stream);
+extern int lib_fputc(int Character, FILE *Stream);
 extern FILE *asm_output;
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char peep_window_move_w_line[256];
 extern PeepholeStage peephole_after_word_move;
 extern char peephole_word_increment_pattern[];
@@ -27,9 +27,7 @@ extern PeepholeStage peephole_after_move_from_address_register;
 extern char peep_window_move_l_pair_line[256];
 extern PeepholeStage peephole_after_long_register_move;
 extern enum PeepholeState peephole_state;
-int __cdecl peep_abort_window(int newline_after_last);
-
-int __cdecl peep_abort_window(int newline_after_last)
+int peep_abort_window(int newline_after_last)
 {
   int label_open;
   char was_dangling;

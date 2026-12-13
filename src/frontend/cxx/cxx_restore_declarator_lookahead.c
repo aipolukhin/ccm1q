@@ -1,16 +1,14 @@
 /* Discards temporary symbols and restores the replay cursor, recorder and identifier state after lookahead. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern SdsSymbol *__cdecl discard_lookahead_symbols(SdsSymbol *);
+extern SdsSymbol *discard_lookahead_symbols(SdsSymbol *);
 extern SdsSymbol *internal_symbol_tail;
 extern SdsTokenReplay *token_replay_list;
 extern char position_saved;
 extern SdsTokenReplay *token_recording_stream;
-extern void __cdecl ccm_restore_diagnostic_text(char *, char *);
+extern void ccm_restore_diagnostic_text(char *, char *);
 extern char identifier_text;
-void __cdecl cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *saved);
-
-void __cdecl cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *saved)
+void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *saved)
 {
   if ( saved->symbol_tail != internal_symbol_tail )
     discard_lookahead_symbols(saved->symbol_tail);

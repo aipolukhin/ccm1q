@@ -1,9 +1,7 @@
 /* Read an indexed derivation payload with the original count limit, first-entry marker, and negative direct-table index encoding. */
 #include "compiler_abi.h"
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-unsigned int __cdecl derivation_payload_at(SdsTypeHeader *type_header, int index);
-
-unsigned int __cdecl derivation_payload_at(SdsTypeHeader *type_header, int index)
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+unsigned int derivation_payload_at(SdsTypeHeader *type_header, int index)
 {
     if (type_header->derivation_count <= index)
         return 0;

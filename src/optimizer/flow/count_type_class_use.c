@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern int __cdecl note_alias_read(unsigned int alias_class, SdsExpression *expression);
-SdsExpression *__cdecl count_type_class_use(SdsExpression *type_header);
-
-SdsExpression *__cdecl count_type_class_use(SdsExpression *type_header)
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern int note_alias_read(unsigned int alias_class, SdsExpression *expression);
+SdsExpression *count_type_class_use(SdsExpression *type_header)
 {
   unsigned int type_class;
   SdsExpression *result;

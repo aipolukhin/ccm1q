@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern int *__cdecl rebuild_block_items(unsigned int *);
-unsigned int *__cdecl rebuild_items(unsigned int *first_block);
-
-unsigned int *__cdecl rebuild_items(unsigned int *first_block)
+extern int *rebuild_block_items(unsigned int *);
+unsigned int *rebuild_items(unsigned int *first_block)
 {
   unsigned int *result;
   unsigned int *block;

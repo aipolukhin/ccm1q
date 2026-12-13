@@ -2,10 +2,10 @@
 #include "compiler_abi.h"
 
 extern unsigned short symbol_length_limit;
-int __cdecl identifier_hash(const char *identifier);
+int identifier_hash(const char *identifier);
 
 /* O(n) time over the inspected prefix and O(1) additional space. */
-int __cdecl identifier_hash(const char *identifier)
+int identifier_hash(const char *identifier)
 {
     unsigned short prefix_limit = symbol_length_limit;
     unsigned short length = 0;

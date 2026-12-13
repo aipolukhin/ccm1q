@@ -2,11 +2,11 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-extern int __cdecl add_member_marked(int loop_address, int block_address, char member_flags);
-int __cdecl take_and_add_member(int loop_address, int block_address, char member_flags,
+extern int add_member_marked(int loop_address, int block_address, char member_flags);
+int take_and_add_member(int loop_address, int block_address, char member_flags,
                                unsigned int *head_membership);
 
-int __cdecl take_and_add_member(int loop_address, int block_address, char member_flags, unsigned int *head_membership)
+int take_and_add_member(int loop_address, int block_address, char member_flags, unsigned int *head_membership)
 {
     SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
     const SdsLoopMembership *membership = (const SdsLoopMembership *)head_membership;

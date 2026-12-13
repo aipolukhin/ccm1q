@@ -1,14 +1,14 @@
 /* Set a representable argument count or diagnose a conflict with an established
  * descriptor. */
 #include "compiler_abi.h"
-extern int __cdecl report_error_with_text(char *Format, int);
+extern int report_error_with_text(char *Format, int);
 extern char differing_function_argument_size_warning;
-extern int __cdecl report_warning_with_text(char *Format, int);
-extern unsigned int __cdecl descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
-extern int __cdecl descriptor_count_applies(unsigned int flags_and_parameter_count);
-void __cdecl ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
+extern int report_warning_with_text(char *Format, int);
+extern unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
+extern int descriptor_count_applies(unsigned int flags_and_parameter_count);
+void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
 
-void __cdecl ccm_set_descriptor_count(
+void ccm_set_descriptor_count(
         SdsFunctionDescriptor *descriptor,
         int requested_count,
         const char *diagnostic_context,

@@ -4,50 +4,50 @@
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern SdsSymbol *__cdecl cxx_find_vtable_pointer(SdsSymbol *descriptor);
-extern int __cdecl cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern char __cdecl ccm_template_error(char *);
+extern SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
+extern int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern char ccm_template_error(char *);
 extern char str_vt_gen[];
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsDerivationEntry *__cdecl cxx_default_function_derivation_table();
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_find_unmarked_nonpure_virtual(SdsSymbol *);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsDerivationEntry *cxx_default_function_derivation_table();
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text[256];
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
-extern char *__cdecl cxx_class_name_text(SdsSymbol *class_record);
-extern char __cdecl report_error_with_two_texts(char *Format, int, int);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+extern char *cxx_class_name_text(SdsSymbol *class_record);
+extern char report_error_with_two_texts(char *Format, int, int);
 extern char str_virtual_function_is_amb[];
-extern int __cdecl cxx_resolve_virtual_override(SdsSymbol *lookup_class, SdsSymbol **, SdsSymbol **, SdsTypeHeader *requested_type, SdsSymbol **, int);
+extern int cxx_resolve_virtual_override(SdsSymbol *lookup_class, SdsSymbol **, SdsSymbol **, SdsTypeHeader *requested_type, SdsSymbol **, int);
 extern char str_vt_gen_2[];
-extern size_t __cdecl lib_strlen(const char *Str);
-extern char __cdecl cxx_append_identifier_component(char *name_component);
+extern size_t lib_strlen(const char *Str);
+extern char cxx_append_identifier_component(char *name_component);
 extern char str_vtbl[];
-extern SdsSymbol *__cdecl cxx_get_or_declare_vtable_symbol(SdsSymbol *, int, const SdsTypeHeader *);
-extern unsigned char *__cdecl gensym(unsigned int);
-extern int __cdecl type_alignment(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *, int, const SdsTypeHeader *);
+extern unsigned char *gensym(unsigned int);
+extern int type_alignment(SdsTypeHeader *type_header);
 extern char str_vtable_pure_entry_prefix[];
 extern int cxx_get_pure_virtual_handler(void);
-extern unsigned char *__cdecl ccm_symbol_text(int);
-extern char *__cdecl lib_strcat(char *Destination, const char *Source);
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern int __cdecl cxx_base_offset(SdsSymbol *, SdsSymbol *, int *, int *);
-extern void *__cdecl cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
+extern unsigned char *ccm_symbol_text(int);
+extern char *lib_strcat(char *Destination, const char *Source);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern int cxx_base_offset(SdsSymbol *, SdsSymbol *, int *, int *);
+extern void *cxx_push_class_scope(void *lookup_state, SdsSymbol *class_record);
 extern int scope_stack_top;
-extern SdsSymbol *__cdecl cxx_find_or_declare_qualified_method(SdsSymbol *, SdsClassLookupState *);
+extern SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *, SdsClassLookupState *);
 extern char str_vt_gen2[];
-extern SdsNameListBlock *__cdecl append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_static_initializers;
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *, char *, char, int);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern int ccm_new_internal_name_id();
 extern SdsNameListBlock *cxx_deferred_virtual_thunks;
 extern char str_vtable_function_entry_prefix[];
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-int __cdecl cxx_emit_virtual_table_entries(SdsSymbol *table_owner, SdsSymbol *record, SdsSymbol *base, SdsSymbol **visited, int *count, int emit_entries);
+extern int header_is_function(SdsTypeHeader *type_header);
+int cxx_emit_virtual_table_entries(SdsSymbol *table_owner, SdsSymbol *record, SdsSymbol *base, SdsSymbol **visited, int *count, int emit_entries);
 
-int __cdecl cxx_emit_virtual_table_entries(
+int cxx_emit_virtual_table_entries(
         SdsSymbol *table_owner,
         SdsSymbol *record,
         SdsSymbol *base,

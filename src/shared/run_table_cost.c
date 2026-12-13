@@ -2,10 +2,8 @@
 #include "switch_strategy.h"
 
 
-extern int __cdecl choose_narrow_shift(int, unsigned int *, unsigned int *, unsigned char **, int, int *);
-unsigned int __cdecl run_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen);
-
-unsigned int __cdecl run_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen)
+extern int choose_narrow_shift(int, unsigned int *, unsigned int *, unsigned char **, int, int *);
+unsigned int run_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen)
 {
   SdsSwitchCaseIterator current;
   SdsSwitchCaseIterator next;

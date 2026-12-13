@@ -1,18 +1,16 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern int ccm_raw_template_message(char *Source);
 extern char str_invalid_void_parameter[];
-extern int __cdecl header_is_void(unsigned char *);
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern unsigned int __cdecl copy_type_derivations(SdsTypeHeader *type_header, SdsTypeHeader *, unsigned int);
-extern int __cdecl set_derivation(int, int, int, int);
-extern int __cdecl cxx_is_abstract_class(SdsTypeHeader *, int);
+extern int header_is_void(unsigned char *);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern unsigned int copy_type_derivations(SdsTypeHeader *type_header, SdsTypeHeader *, unsigned int);
+extern int set_derivation(int, int, int, int);
+extern int cxx_is_abstract_class(SdsTypeHeader *, int);
 extern char str_cannot_instantiate_abstract_clas[];
-int __cdecl adjust_parameter_type(SdsTypeHeader *type_header);
-
-int __cdecl adjust_parameter_type(SdsTypeHeader *type_header)
+int adjust_parameter_type(SdsTypeHeader *type_header)
 {
   int result;
   int parameter_derivation;

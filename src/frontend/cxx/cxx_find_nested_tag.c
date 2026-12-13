@@ -1,16 +1,16 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern int __cdecl lib_strncmp(const char *, const char *, size_t);
+extern int lib_strncmp(const char *, const char *, size_t);
 extern char identifier_text;
 extern unsigned short symbol_length_limit;
-extern SdsSymbol **__cdecl next_parameter_record(
+extern SdsSymbol **next_parameter_record(
     SdsSymbol **, SdsSymbol **);
-extern SdsSymbol **__cdecl next_member_record(
+extern SdsSymbol **next_member_record(
     SdsSymbol **, SdsSymbol **);
-SdsSymbol *__cdecl cxx_find_nested_tag(SdsSymbol *, char)
+SdsSymbol *cxx_find_nested_tag(SdsSymbol *, char)
 ;
 
-SdsSymbol *__cdecl cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode)
+SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode)
 {
   SdsSymbol *matching_tag = 0;
 

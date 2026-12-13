@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl single_use_reference(unsigned int *item);
-
-int __cdecl single_use_reference(unsigned int *item)
+int single_use_reference(unsigned int *item)
 {
   int *reference;
   int *only_use;

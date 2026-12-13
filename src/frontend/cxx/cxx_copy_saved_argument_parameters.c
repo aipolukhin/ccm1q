@@ -3,17 +3,15 @@
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 extern int internal_symbol_tail;
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern int current_block_scope;
-extern SdsNameListBlock *__cdecl append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_expression_destructor_records;
 extern int cxx_temporaries_pending;
-extern int __cdecl cxx_type_needs_destruction(SdsTypeHeader *input_type);
-int __cdecl cxx_copy_saved_argument_parameters(SdsSymbol *saved_formals);
-
-int __cdecl cxx_copy_saved_argument_parameters(SdsSymbol *saved_formals)
+extern int cxx_type_needs_destruction(SdsTypeHeader *input_type);
+int cxx_copy_saved_argument_parameters(SdsSymbol *saved_formals)
 {
   SdsSymbol *symbol;
   int previous_symbol_tail;

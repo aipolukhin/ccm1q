@@ -3,20 +3,18 @@
 extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_t[];
 extern int temporaries_count;
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_mkinter[];
 extern char temporaries_closed;
 extern int function_block_scope;
 extern int current_block_scope;
 extern int internal_symbol_tail;
 extern int return_label;
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
-extern SdsTypeHeader *__cdecl clear_qualifiers(SdsTypeHeader *type_header, char, int);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
+extern SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern int current_function_symbol;
-int __cdecl mkinter(const SdsTypeHeader *source_header);
-
-int __cdecl mkinter(const SdsTypeHeader *source_header)
+int mkinter(const SdsTypeHeader *source_header)
 {
   int *function_first;
   char temporary_name[20];

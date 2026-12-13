@@ -2,16 +2,14 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
-extern int __cdecl type_alignment(SdsTypeHeader *type_header);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern int type_alignment(SdsTypeHeader *type_header);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbst[];
-int __cdecl cxx_allocate_virtual_member_offset(int *next_offset, SdsTypeHeader *type_header);
-
-int __cdecl cxx_allocate_virtual_member_offset(int *next_offset, SdsTypeHeader *type_header)
+int cxx_allocate_virtual_member_offset(int *next_offset, SdsTypeHeader *type_header)
 {
   SdsSymbol *class_record;
   int occupied_bytes;

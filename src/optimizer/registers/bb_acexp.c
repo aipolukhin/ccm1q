@@ -1,13 +1,13 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern SdsEventHandleRecord *__cdecl get_act_handle(unsigned int event_index);
-extern int __cdecl ccm_template_error(char *Source);
+extern SdsEventHandleRecord *get_act_handle(unsigned int event_index);
+extern int ccm_template_error(char *Source);
 extern char str_bb_acexp[];
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern int __cdecl ins_action2(SdsBasicBlock *owner, SdsEventHandleRecord *handle, SdsAction *action, unsigned short owner_flags);
-SdsAction *__cdecl bb_acexp(unsigned int event_index, SdsExpression *expression, unsigned int sequence);
+extern SdsAction **alloc_action(SdsAction **output);
+extern int ins_action2(SdsBasicBlock *owner, SdsEventHandleRecord *handle, SdsAction *action, unsigned short owner_flags);
+SdsAction *bb_acexp(unsigned int event_index, SdsExpression *expression, unsigned int sequence);
 
-SdsAction *__cdecl bb_acexp(
+SdsAction *bb_acexp(
         unsigned int event_index,
         SdsExpression *expression,
         unsigned int sequence)

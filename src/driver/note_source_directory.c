@@ -6,14 +6,14 @@
 
 enum { DIRECTORY_SYMBOL_CLASS = 101, DIRECTORY_SYMBOL_LIMIT = 200 };
 
-extern char *__cdecl lib_strncpy(char *destination, const char *source, size_t count);
-extern int __cdecl basename_offset(char *path);
+extern char *lib_strncpy(char *destination, const char *source, size_t count);
+extern int basename_offset(char *path);
 extern char srcpath_directory[1028];
-extern char *__cdecl join_path(char *directory, char *path);
-extern int __cdecl is_absolute_path(char *path);
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *symbol, char *name, char symbol_class, int hash_it);
+extern char *join_path(char *directory, char *path);
+extern int is_absolute_path(char *path);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *symbol, char *name, char symbol_class, int hash_it);
 
-int __cdecl note_source_directory(char *source)
+int note_source_directory(char *source)
 {
     if (!compiler_options.emit_debug_info) {
         return 0;

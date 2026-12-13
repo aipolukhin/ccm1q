@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 extern int ccm1q_index_chunks;
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_get_ian_asn[];
 extern unsigned int scratch_registers;
-long long __cdecl get_ian_asn(void *source_context);
-
-long long __cdecl get_ian_asn(void *source_context)
+long long get_ian_asn(void *source_context)
 {
   long long result; // rax
   unsigned int index;

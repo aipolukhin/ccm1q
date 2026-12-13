@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "peephole_state.h"
 #include "options_file.h"
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char peephole_word_increment_pattern[];
 extern enum PeepholeState peephole_state;
 extern PeepholeStage peephole_after_move_and_increment;
@@ -10,13 +10,13 @@ extern char peephole_compare_increment_pattern[];
 extern PeepholeStage peephole_after_compare_of_increment;
 extern PeepholeStage peephole_after_test_of_move_destination;
 extern int peep_emit_rewrite_prefix(void);
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char peep_rewrite_text[];
 extern FILE *asm_output;
-extern int __cdecl lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
+extern int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char str_beq[];
 extern int ccm_new_internal_name_id();
-extern int __cdecl put_internal_label_line(unsigned int);
+extern int put_internal_label_line(unsigned int);
 extern char str_bra[];
 extern char str_bne_3[];
 extern char peephole_compare_decrement_pattern[];
@@ -32,8 +32,8 @@ extern char peephole_long_test_replacement[];
 extern char peephole_reverse_long_move_pattern[];
 extern PeepholeStage peephole_after_long_register_move;
 extern char peep_label_dangling;
-extern int __cdecl peeplab(char *Source, size_t Count);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern int peeplab(char *Source, size_t Count);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char peep_window_move_w_line[256];
 extern PeepholeStage peephole_after_word_move;
 extern char str_subq_w_1_d[];
@@ -49,9 +49,7 @@ extern PeepholeStage peephole_after_move_to_address_register;
 extern char str_move_l_d_3[];
 extern char peep_move_l_comma_d[];
 extern char peep_window_move_l_pair_line[256];
-char __cdecl peepins(char *line, char *instruction);
-
-char __cdecl peepins(char *line, char *instruction)
+char peepins(char *line, char *instruction)
 {
   int last_value;
   unsigned int internal_label;

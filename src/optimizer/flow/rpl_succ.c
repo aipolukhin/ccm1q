@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_rpl_succ[];
 extern char str_rpl_succ2[];
 extern char str_rpl_succ3[];
 extern char str_rpl_succ4[];
-int __cdecl rpl_succ(int block, int old_successor, int new_successor);
-
-int __cdecl rpl_succ(int block, int old_successor, int new_successor)
+int rpl_succ(int block, int old_successor, int new_successor)
 {
   int entry_count;
   int entry_index;

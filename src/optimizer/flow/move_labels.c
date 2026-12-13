@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern int __cdecl bb_aire(int, int);
-extern unsigned int *__cdecl unlink_action(int, int *);
-void __cdecl move_labels(int dest_block, int source_block, int from_action, int drop_user);
-
-void __cdecl move_labels(int dest_block, int source_block, int from_action, int drop_user)
+extern int bb_aire(int, int);
+extern unsigned int *unlink_action(int, int *);
+void move_labels(int dest_block, int source_block, int from_action, int drop_user)
 {
   int label;
   int next_action;

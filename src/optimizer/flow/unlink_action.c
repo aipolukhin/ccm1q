@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-unsigned int *__cdecl unlink_action(int block, int *action);
-
-unsigned int *__cdecl unlink_action(int block, int *action)
+unsigned int *unlink_action(int block, int *action)
 {
   SdsBasicBlock *owner = (SdsBasicBlock *)block;
   SdsAction *entry = (SdsAction *)action;

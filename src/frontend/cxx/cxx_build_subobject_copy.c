@@ -1,29 +1,29 @@
 /* Computes corresponding subobject addresses for a copy and dispatches to the scalar or vector copy builder. */
 #include "compiler_abi.h"
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsTypeDescriptor *__cdecl complete_struct_descriptor(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
-extern int __cdecl ccm_template_error(char *Source);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
+extern int ccm_template_error(char *Source);
 extern char str_cpysub[];
-extern int __cdecl cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbas[];
 extern char str_cpysub_2[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsTypeHeader *__cdecl clear_qualifiers(SdsTypeHeader *type_header, char, int);
-extern int __cdecl ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern unsigned int __cdecl cxx_copy_stable_object_expression(int);
-extern ccm1q_expression_view *__cdecl cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *);
-extern SdsExpression *__cdecl cxx_member_address(SdsExpression *);
-extern SdsExpression *__cdecl cxx_build_vector_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, int assignment_operation);
-extern SdsExpression *__cdecl cxx_call_or_synthesize_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, unsigned int copy_flags, int assignment_operation, int access_checked);
-extern int __cdecl base_type_is_array(SdsTypeHeader *);
-int __cdecl cxx_build_subobject_copy(SdsTypeHeader *source, SdsExpression *first, SdsSymbol *subobject_record, SdsSymbol *base_record, int copy_flags, int assignment_operation);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
+extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern unsigned int cxx_copy_stable_object_expression(int);
+extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+extern SdsExpression *make_indirection(SdsExpression *);
+extern SdsExpression *cxx_member_address(SdsExpression *);
+extern SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, int assignment_operation);
+extern SdsExpression *cxx_call_or_synthesize_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, unsigned int copy_flags, int assignment_operation, int access_checked);
+extern int base_type_is_array(SdsTypeHeader *);
+int cxx_build_subobject_copy(SdsTypeHeader *source, SdsExpression *first, SdsSymbol *subobject_record, SdsSymbol *base_record, int copy_flags, int assignment_operation);
 
-int __cdecl cxx_build_subobject_copy(
+int cxx_build_subobject_copy(
         SdsTypeHeader *source,
         SdsExpression *first,
         SdsSymbol *subobject_record,

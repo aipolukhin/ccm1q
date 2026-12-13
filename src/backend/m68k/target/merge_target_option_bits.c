@@ -2,10 +2,10 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
 
-int __cdecl merge_target_option_bits(SdsTargetProfile *profile, const SdsTargetProfileEntry *option,
+int merge_target_option_bits(SdsTargetProfile *profile, const SdsTargetProfileEntry *option,
                                      unsigned short matched_bits);
 
-int __cdecl merge_target_option_bits(SdsTargetProfile *profile, const SdsTargetProfileEntry *option,
+int merge_target_option_bits(SdsTargetProfile *profile, const SdsTargetProfileEntry *option,
                                      unsigned short matched_bits)
 {
     profile->magic |= matched_bits;

@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern unsigned int *__cdecl new_item(int, int);
-extern unsigned int __cdecl insert_action_before_tail(int, SdsAction *, unsigned int);
-int __cdecl add_entry_action(int entry_block);
-
-int __cdecl add_entry_action(int entry_block)
+extern SdsAction **alloc_action(SdsAction **output);
+extern unsigned int *new_item(int, int);
+extern unsigned int insert_action_before_tail(int, SdsAction *, unsigned int);
+int add_entry_action(int entry_block)
 {
   SdsAction *entry_action;
   SdsAction *output;

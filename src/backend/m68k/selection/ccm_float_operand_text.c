@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl ccm_narrow_float_encoding(unsigned int *, int);
+extern unsigned int ccm_narrow_float_encoding(unsigned int *, int);
 extern char float_operand_text;
-extern char *__cdecl hex_digits(unsigned int, int);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *hex_digits(unsigned int, int);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char float_operand_digits[23];
-char *__cdecl ccm_float_operand_text(unsigned int *constant_words, int constant_class);
-
-char *__cdecl ccm_float_operand_text(unsigned int *constant_words, int constant_class)
+char *ccm_float_operand_text(unsigned int *constant_words, int constant_class)
 {
   char *high_digits;
   char *low_digits;

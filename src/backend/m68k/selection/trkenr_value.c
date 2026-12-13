@@ -1,21 +1,19 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_trkenr[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern SdsReuseEntry *reuse_entries;
-extern int __cdecl types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
+extern int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_trkenr_r_rdmem_used[];
 extern char *register_names;
-extern void __cdecl dump_assembly_expression(const SdsExpression *);
-extern int __cdecl flush_stream(FILE *Stream);
-extern SdsExpression *__cdecl backend_clone_expression_form(unsigned int *, int);
-SdsExpression *__cdecl trkenr_value(int register_node);
-
-SdsExpression *__cdecl trkenr_value(int register_node)
+extern void dump_assembly_expression(const SdsExpression *);
+extern int flush_stream(FILE *Stream);
+extern SdsExpression *backend_clone_expression_form(unsigned int *, int);
+SdsExpression *trkenr_value(int register_node)
 {
   SdsExpression *clone;
   SdsReuseEntry *found_entry;

@@ -4,31 +4,31 @@
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *);
-extern char __cdecl ccm_raw_template_message(const char *);
-extern char __cdecl report_error_with_text(const char *, int);
-extern char __cdecl ccm_template_error(const char *);
-extern int __cdecl allocate_member_offset(int *, SdsTypeHeader *, int, void **);
-extern int __cdecl ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-extern int __cdecl nonzero_object_size_candidate(SdsTypeHeader *);
-extern int __cdecl type_alignment(SdsTypeHeader *);
-extern int __cdecl header_is_function(SdsTypeHeader *);
-extern char *__cdecl lib_strcpy(char *, const char *);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *);
+extern char ccm_raw_template_message(const char *);
+extern char report_error_with_text(const char *, int);
+extern char ccm_template_error(const char *);
+extern int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
+extern int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
+extern int nonzero_object_size_candidate(SdsTypeHeader *);
+extern int type_alignment(SdsTypeHeader *);
+extern int header_is_function(SdsTypeHeader *);
+extern char *lib_strcpy(char *, const char *);
 extern int nominal_record_unflagged(void);
-extern SdsSymbol *__cdecl cxx_find_nested_tag(SdsSymbol *, char);
-extern void __cdecl cxx_declare_nested_type(SdsTypeHeader *, int);
-extern int __cdecl ccm_find_internal_symbol(char);
-extern short __cdecl cxx_insert_symbol_at_scope(SdsSymbol *, short);
-extern unsigned int *__cdecl ccm_create_internal_symbol(unsigned int *, char *, char, int);
-extern SdsNameListBlock *__cdecl append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
-extern SdsAction *__cdecl add_local_decl(unsigned int);
+extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *, char);
+extern void cxx_declare_nested_type(SdsTypeHeader *, int);
+extern int ccm_find_internal_symbol(char);
+extern short cxx_insert_symbol_at_scope(SdsSymbol *, short);
+extern unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
+extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
+extern SdsAction *add_local_decl(unsigned int);
 extern int ccm_new_internal_name_id(void);
-extern unsigned char *__cdecl gensym(unsigned int);
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **, SdsSymbol **);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **, SdsSymbol **);
-extern int __cdecl set_derivation_at(int, int, int, int);
-extern SdsNameListBlock *__cdecl split_symbol_list_at_snapshot(SdsNameListBlock **, SdsNameListBlock *, short);
-extern void __cdecl prepend_symbol_list_blocks(SdsNameListBlock **, SdsNameListBlock *);
+extern unsigned char *gensym(unsigned int);
+extern SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
+extern SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
+extern int set_derivation_at(int, int, int, int);
+extern SdsNameListBlock *split_symbol_list_at_snapshot(SdsNameListBlock **, SdsNameListBlock *, short);
+extern void prepend_symbol_list_blocks(SdsNameListBlock **, SdsNameListBlock *);
 extern SdsClassLookupState cxx_active_lookup;
 extern SdsSymbol *cxx_current_class;
 extern SdsSymbol *internal_symbol_tail;
@@ -42,10 +42,10 @@ extern int allocation_size;
 extern int current_block_scope;
 extern const short *scope_stack_top;
 extern char identifier_text;
-void __cdecl cxx_promote_anonymous_union_members(int, int, SdsTypeHeader *,
+void cxx_promote_anonymous_union_members(int, int, SdsTypeHeader *,
                                                 SdsNameListBlock *const *, const short *);
 
-void __cdecl cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
+void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
                                                 SdsTypeHeader *union_type,
                                                 SdsNameListBlock *const *saved_scopes, const short *saved_counts)
 {

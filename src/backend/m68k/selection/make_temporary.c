@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
-extern unsigned char __cdecl bit_field_kind_code(SdsTypeHeader *type_header);
-extern int __cdecl header_is_bit_field(SdsTypeHeader *type_header);
-extern int __cdecl mkinter(const SdsTypeHeader *source_header);
-extern SdsExpression *__cdecl make_variable_node(int);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *operand);
-SdsExpression *__cdecl make_temporary(SdsTypeHeader *type_header);
-
-SdsExpression *__cdecl make_temporary(SdsTypeHeader *type_header)
+extern unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
+extern int header_is_bit_field(SdsTypeHeader *type_header);
+extern int mkinter(const SdsTypeHeader *source_header);
+extern SdsExpression *make_variable_node(int);
+extern SdsExpression *make_indirection(SdsExpression *operand);
+SdsExpression *make_temporary(SdsTypeHeader *type_header)
 {
   SdsTypeHeader primitive_type = {0};
 

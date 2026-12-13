@@ -2,10 +2,8 @@
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
 extern SdsSymbol *identifier_buckets[256];
-extern int __cdecl identifier_hash(const char *identifier);
-short __cdecl cxx_insert_symbol_at_scope(SdsSymbol *symbol, short insertion_scope);
-
-short __cdecl cxx_insert_symbol_at_scope(SdsSymbol *symbol, short insertion_scope)
+extern int identifier_hash(const char *identifier);
+short cxx_insert_symbol_at_scope(SdsSymbol *symbol, short insertion_scope)
 {
   SdsSymbol **bucket;
 

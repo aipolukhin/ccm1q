@@ -8,9 +8,7 @@ extern char clear_word_assignment_rule;
 extern char *clear_long_assignment_rule_slot;
 extern char move_quick_alternate_assignment_rule;
 extern char clear_long_assignment_rule;
-void __cdecl rule_mode_tables_e(int mode);
-
-void __cdecl rule_mode_tables_e(int mode)
+void rule_mode_tables_e(int mode)
 {
   if ( mode )
     assign_rules = &byte_clear_alternate_assignment_rule;

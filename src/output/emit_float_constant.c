@@ -1,16 +1,14 @@
 /* Emit the encoded floating constant in the selected assembler section. */
 #include "compiler_abi.h"
 
-extern int __cdecl select_section(int section);
-extern int __cdecl put_data_directive(int word_width);
-extern unsigned int __cdecl ccm_narrow_float_encoding(unsigned int *destination, const unsigned int *words);
-extern int __cdecl put_number(unsigned int number);
-extern int __cdecl lib_flsbuf(int character, FILE *stream);
+extern int select_section(int section);
+extern int put_data_directive(int word_width);
+extern unsigned int ccm_narrow_float_encoding(unsigned int *destination, const unsigned int *words);
+extern int put_number(unsigned int number);
+extern int lib_flsbuf(int character, FILE *stream);
 extern FILE *asm_output;
 extern char byte_order_flag;
-void __cdecl emit_float_constant(int section, unsigned int *words, int width);
-
-void __cdecl emit_float_constant(int section, unsigned int *words, int width)
+void emit_float_constant(int section, unsigned int *words, int width)
 {
     select_section(section);
     put_data_directive(4);

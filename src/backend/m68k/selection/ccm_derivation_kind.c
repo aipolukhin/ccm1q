@@ -1,8 +1,6 @@
 /* Read the current derivation kind or decode an inline negative derivation index. */
 #include "compiler_abi.h"
-int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-
-int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header)
+int ccm_derivation_kind(SdsTypeHeader *type_header)
 {
   if ( !type_header->derivation_count )
     return 0;

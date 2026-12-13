@@ -3,22 +3,20 @@
 #include "options_file.h"
 #include "ir_action_codes.h"
 extern int statement_kinds_seen;
-extern char __cdecl ccm_raw_template_message(char *Source);
+extern char ccm_raw_template_message(char *Source);
 extern char str_invalid_static_initializer_2[];
 extern char second_frame_used;
 extern char third_frame_used;
 extern int second_frame_register;
 extern int third_frame_register;
-extern SdsAction *__cdecl find_last_block_action_of_kind(int action_kind);
-extern int __cdecl ccm_template_error(char *Source);
+extern SdsAction *find_last_block_action_of_kind(int action_kind);
+extern int ccm_template_error(char *Source);
 extern char str_bb_chgreg_type[];
 extern int initializer_space_kind;
 extern char str_bb_chgreg[];
 extern int home_frames_off;
 
-void __cdecl redirect_static_initializer_actions(int action_kind);
-
-void __cdecl redirect_static_initializer_actions(int action_kind)
+void redirect_static_initializer_actions(int action_kind)
 {
     if (home_frames_off)
         return;

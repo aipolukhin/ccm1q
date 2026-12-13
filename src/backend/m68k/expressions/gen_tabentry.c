@@ -1,15 +1,13 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_gen_tabentry[];
-extern unsigned char *__cdecl gensym(unsigned int);
+extern unsigned char *gensym(unsigned int);
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_empty_24[];
 extern char str_case_0x[];
 extern char tabentry_line_end[];
-int __cdecl gen_tabentry(int case_table, unsigned int entry_index, const char *directive, const char *table_name);
-
-int __cdecl gen_tabentry(int case_table, unsigned int entry_index, const char *directive, const char *table_name)
+int gen_tabentry(int case_table, unsigned int entry_index, const char *directive, const char *table_name)
 {
   unsigned int *case_pair;
   const char *label_text;

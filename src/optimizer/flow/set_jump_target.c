@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern int __cdecl add_predecessors(int, int);
-void __cdecl set_jump_target(int jump_block, int target_block);
-
-void __cdecl set_jump_target(int jump_block, int target_block)
+extern int add_predecessors(int, int);
+void set_jump_target(int jump_block, int target_block)
 {
   if ( jump_block )
   {

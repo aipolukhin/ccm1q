@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 extern void *current_use_context;
-extern unsigned int __cdecl clear_use_list(void *);
-extern int __cdecl rfind_objects(SdsExpression *type_header, int, int, SdsExpression *, int, int);
-extern void __cdecl dump_indexed_action_details(const SdsSourceStatement *);
-int __cdecl refind_item_objects(void *item_handle, SdsExpression *objects_tree);
-
-int __cdecl refind_item_objects(void *item_handle, SdsExpression *objects_tree)
+extern unsigned int clear_use_list(void *);
+extern int rfind_objects(SdsExpression *type_header, int, int, SdsExpression *, int, int);
+extern void dump_indexed_action_details(const SdsSourceStatement *);
+int refind_item_objects(void *item_handle, SdsExpression *objects_tree)
 {
   int size_sum;
 

@@ -1,11 +1,9 @@
 /* Finds the first virtual member that lacks both the pure flag and symbol flag 0x4000. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-SdsSymbol *__cdecl cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
-
-SdsSymbol *__cdecl cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record)
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int header_is_function(SdsTypeHeader *type_header);
+SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record)
 {
   SdsSymbol *cursor;
 

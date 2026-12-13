@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl set_derivation_at(int header, int entry, int kind, int payload);
-
-int __cdecl set_derivation_at(int header, int entry, int kind, int payload)
+int set_derivation_at(int header, int entry, int kind, int payload)
 {
   unsigned int *entry_words;
 

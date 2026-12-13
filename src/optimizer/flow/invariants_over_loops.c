@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern int __cdecl loop_invariants(int);
-void __cdecl invariants_over_loops(int loop_record);
-
-void __cdecl invariants_over_loops(int loop_record)
+extern int loop_invariants(int);
+void invariants_over_loops(int loop_record)
 {
   if ( loop_record )
   {

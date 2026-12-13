@@ -1,18 +1,16 @@
 #include "compiler_abi.h"
-extern int __cdecl select_section(int);
+extern int select_section(int);
 extern int ccm_new_internal_name_id();
-extern int __cdecl put_internal_label(unsigned int);
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern int put_internal_label(unsigned int);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *align_directive_text;
 extern FILE *asm_output;
-extern int __cdecl lib_flsbuf(int Ch, FILE *File);
+extern int lib_flsbuf(int Ch, FILE *File);
 extern char label_alignment_flush_digits[];
 extern char label_alignment_digits[];
-extern int __cdecl check_output_stream(int);
-extern int __cdecl new_valued_label_symbol(int, int);
-int __cdecl emit_aligned_label(int section, int alignment);
-
-int __cdecl emit_aligned_label(int section, int alignment)
+extern int check_output_stream(int);
+extern int new_valued_label_symbol(int, int);
+int emit_aligned_label(int section, int alignment)
 {
   int result;
   int label_id;

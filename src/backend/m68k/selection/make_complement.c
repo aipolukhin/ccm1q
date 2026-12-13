@@ -1,18 +1,16 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned char *__cdecl decay_operand(unsigned char *);
-extern int __cdecl arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *__cdecl make_unary_node(unsigned char, unsigned int, unsigned int *);
-extern void __cdecl normalize_constant(SdsExpression *node);
-extern int __cdecl report_error_with_text(char *Format, int);
+extern unsigned char *decay_operand(unsigned char *);
+extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
+extern void normalize_constant(SdsExpression *node);
+extern int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char complement_diagnostic_operator[];
-extern int __cdecl make_int_constant(int);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-SdsExpression *__cdecl make_complement(SdsExpression *node);
-
-SdsExpression *__cdecl make_complement(SdsExpression *node)
+extern int make_int_constant(int);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+SdsExpression *make_complement(SdsExpression *node)
 {
   SdsTypeHeader complement_type;
   SdsTypeHeader *operand_type;

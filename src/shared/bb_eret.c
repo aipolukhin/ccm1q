@@ -1,24 +1,22 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsExpression *__cdecl make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *);
-extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
-extern SdsAction *__cdecl add_statement_expression(int);
+extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
+extern SdsExpression *copy_expression_tree(unsigned int *);
+extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+extern SdsAction *add_statement_expression(int);
 extern int current_block;
-extern int __cdecl return_third(int, int, int);
-extern SdsAction *__cdecl append_expression(int, int);
-extern SdsExpression *__cdecl make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern int __cdecl eval_en(ccm1q_expression_view *destination);
-extern int __cdecl remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
-extern int __cdecl hoist_comma_effects(int *, int, int);
-extern int __cdecl ccm_template_error(char *Source);
+extern int return_third(int, int, int);
+extern SdsAction *append_expression(int, int);
+extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+extern int eval_en(ccm1q_expression_view *destination);
+extern int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
+extern int hoist_comma_effects(int *, int, int);
+extern int ccm_template_error(char *Source);
 extern char str_bb_eret_unexpected_side[];
-extern int __cdecl bb_ebcc(ccm1q_expression_view *);
+extern int bb_ebcc(ccm1q_expression_view *);
 extern int bb_beg();
-extern void __cdecl set_jump_target(int, int);
-int __cdecl bb_eret(SdsExpression *return_value);
-
-int __cdecl bb_eret(SdsExpression *return_value)
+extern void set_jump_target(int, int);
+int bb_eret(SdsExpression *return_value)
 {
   SdsExpression *temporary_copy;
   SdsExpression *value_temporary;

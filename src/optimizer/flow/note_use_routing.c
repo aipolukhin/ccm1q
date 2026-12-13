@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern SdsSourceRewriteUse *__cdecl find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
+extern SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
 extern void *current_use_context;
-extern void __cdecl set_expression_use(SdsExpression *expression_or_null, void *source_use);
-void __cdecl note_use_routing(SdsExpression *expression_or_null, void *owner_identity, int suppress_counting);
-
-void __cdecl note_use_routing(SdsExpression *expression_or_null, void *owner_identity, int suppress_counting)
+extern void set_expression_use(SdsExpression *expression_or_null, void *source_use);
+void note_use_routing(SdsExpression *expression_or_null, void *owner_identity, int suppress_counting)
 {
   SdsSourceRewriteUse *source_use;
 

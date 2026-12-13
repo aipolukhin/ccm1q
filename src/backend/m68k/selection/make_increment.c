@@ -1,26 +1,24 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern SdsExpression *__cdecl decay_operand(SdsExpression *source);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl cxx_member_address(SdsExpression *);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *);
-extern int __cdecl ispvol(SdsTypeHeader *source);
-extern int __cdecl has_side_effects(int);
-extern SdsExpression *__cdecl make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *);
-extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern SdsExpression *__cdecl make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern SdsExpression *decay_operand(SdsExpression *source);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *cxx_member_address(SdsExpression *);
+extern SdsExpression *make_indirection(SdsExpression *);
+extern int ispvol(SdsTypeHeader *source);
+extern int has_side_effects(int);
+extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
+extern SdsExpression *copy_expression_tree(unsigned int *);
+extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+extern SdsExpression *make_int_constant(unsigned int);
+extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+extern int ccm_raw_template_message(char *Source);
 extern char str_invalid_operand_for_or[];
-extern int __cdecl header_is_scalar(SdsTypeHeader *type_header);
-extern int __cdecl derivation_has_kind16(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl cxx_find_indirection_operand(const SdsExpression *);
-extern int __cdecl cxx_is_class_conditional(const SdsExpression *);
-SdsExpression *__cdecl make_increment(SdsExpression *operand, int increment_up, int postfix);
-
-SdsExpression *__cdecl make_increment(SdsExpression *operand, int increment_up, int postfix)
+extern int header_is_scalar(SdsTypeHeader *type_header);
+extern int derivation_has_kind16(SdsTypeHeader *type_header);
+extern SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
+extern int cxx_is_class_conditional(const SdsExpression *);
+SdsExpression *make_increment(SdsExpression *operand, int increment_up, int postfix)
 {
   SdsExpression *member_address;
   SdsExpression *address_temporary_copy;

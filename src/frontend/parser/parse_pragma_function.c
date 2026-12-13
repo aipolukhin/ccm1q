@@ -1,16 +1,14 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
 extern short expect_pragma_open();
-extern short __cdecl ccm_scan_token(unsigned int *, int);
-extern unsigned int __cdecl copy_token_text(unsigned int *, unsigned char *, int);
-extern unsigned int __cdecl push_back_token(unsigned int *);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern short ccm_scan_token(unsigned int *, int);
+extern unsigned int copy_token_text(unsigned int *, unsigned char *, int);
+extern unsigned int push_back_token(unsigned int *);
+extern int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_argument[];
-extern unsigned int __cdecl push_stack_mode(unsigned char *);
+extern unsigned int push_stack_mode(unsigned char *);
 extern int pop_stack_mode(void);
 extern short expect_pragma_close();
-short parse_pragma_function();
-
 short parse_pragma_function()
 {
   unsigned char mode_name[256];

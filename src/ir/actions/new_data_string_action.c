@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern unsigned int __cdecl allocate_action_bytes(unsigned int *, int);
-SdsAction *__cdecl new_data_string_action(unsigned int data_space, unsigned int alignment, unsigned int label_number);
-
-SdsAction *__cdecl new_data_string_action(unsigned int data_space, unsigned int alignment, unsigned int label_number)
+extern SdsAction **alloc_action(SdsAction **output);
+extern unsigned int allocate_action_bytes(unsigned int *, int);
+SdsAction *new_data_string_action(unsigned int data_space, unsigned int alignment, unsigned int label_number)
 {
   SdsAction *action;
   SdsAction *output;

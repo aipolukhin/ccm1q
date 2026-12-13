@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl find_reused_register(unsigned int, int, int, int, int);
-void __cdecl claim_reused_registers_in_tree(unsigned int subtree, int skip_search, int parent_opcode, int operand_in_place);
-
-void __cdecl claim_reused_registers_in_tree(unsigned int subtree, int skip_search, int parent_opcode, int operand_in_place)
+extern int find_reused_register(unsigned int, int, int, int, int);
+void claim_reused_registers_in_tree(unsigned int subtree, int skip_search, int parent_opcode, int operand_in_place)
 {
   int subtree_opcode;
 

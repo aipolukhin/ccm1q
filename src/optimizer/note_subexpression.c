@@ -5,15 +5,15 @@
 extern SdsSubexpression *subexpression_head;
 extern SdsSubexpression *subexpression_tail;
 extern SdsSourceStatement *subexpression_item;
-extern SdsSubexpression **__cdecl allocate_subexpression(SdsSubexpression **slot);
-extern SdsSubexpressionOccurrence **__cdecl allocate_subexpression_occurrence(SdsSubexpressionOccurrence **slot);
-extern SdsSubexpressionOccurrence *__cdecl note_subexpression(SdsExpression *expression, int weight);
-extern void __cdecl add_orefs(SdsSubexpression *candidate, SdsExpression *expression);
+extern SdsSubexpression **allocate_subexpression(SdsSubexpression **slot);
+extern SdsSubexpressionOccurrence **allocate_subexpression_occurrence(SdsSubexpressionOccurrence **slot);
+extern SdsSubexpressionOccurrence *note_subexpression(SdsExpression *expression, int weight);
+extern void add_orefs(SdsSubexpression *candidate, SdsExpression *expression);
 
-extern int __cdecl ccm_expression_identity(int expression);
-extern int __cdecl ccm_same_expression(int left, int right);
+extern int ccm_expression_identity(int expression);
+extern int ccm_same_expression(int left, int right);
 
-SdsSubexpressionOccurrence *__cdecl note_subexpression(SdsExpression *expression, int weight)
+SdsSubexpressionOccurrence *note_subexpression(SdsExpression *expression, int weight)
 {
   SdsSubexpression *candidate;
   int identity = ccm_expression_identity((int)expression);

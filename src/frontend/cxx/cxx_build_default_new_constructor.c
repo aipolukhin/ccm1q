@@ -1,19 +1,17 @@
 /* Build the accessible default constructor call for the allocated object, or synthesize the initialization of its subobjects. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl first_constructor_record(SdsSymbol *descriptor);
-extern char __cdecl cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-extern int __cdecl cxx_has_virtual_base(SdsSymbol *class_or_base);
-extern SdsExpression *__cdecl make_int_constant(unsigned int value);
-extern SdsExpression *__cdecl cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
-extern SdsExpression *__cdecl cxx_call_with_implicit_object(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree);
-extern int __cdecl check_const_assignments(int tree);
-extern int __cdecl effects_of(int effects_expression);
-extern SdsExpression *__cdecl cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);
-SdsExpression *__cdecl cxx_build_default_new_constructor(SdsTypeHeader *object_type, SdsExpression *object_address);
-
-SdsExpression *__cdecl cxx_build_default_new_constructor(SdsTypeHeader *object_type, SdsExpression *object_address)
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
+extern char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
+extern int cxx_has_virtual_base(SdsSymbol *class_or_base);
+extern SdsExpression *make_int_constant(unsigned int value);
+extern SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
+extern SdsExpression *cxx_call_with_implicit_object(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree);
+extern int check_const_assignments(int tree);
+extern int effects_of(int effects_expression);
+extern SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);
+SdsExpression *cxx_build_default_new_constructor(SdsTypeHeader *object_type, SdsExpression *object_address)
 {
     SdsSymbol *owner = (SdsSymbol *)struct_descriptor(object_type);
     SdsSymbol *constructor = first_constructor_record(owner);

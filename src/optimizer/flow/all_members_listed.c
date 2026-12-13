@@ -2,10 +2,8 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-extern int __cdecl list_contains(unsigned int *membership, int block_address);
-int __cdecl all_members_listed(unsigned int *membership, int loop_address);
-
-int __cdecl all_members_listed(unsigned int *membership, int loop_address)
+extern int list_contains(unsigned int *membership, int block_address);
+int all_members_listed(unsigned int *membership, int loop_address)
 {
     const SdsLoopRecord *loop = (const SdsLoopRecord *)loop_address;
     if (!list_contains(membership, (int)loop->entry_block))

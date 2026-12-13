@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl parse_postfix_expression(int, unsigned char *, unsigned int);
-extern int __cdecl make_indirection(unsigned char *);
-int __cdecl parse_postfix_value(int parse_flags);
-
-int __cdecl parse_postfix_value(int parse_flags)
+extern unsigned int parse_postfix_expression(int, unsigned char *, unsigned int);
+extern int make_indirection(unsigned char *);
+int parse_postfix_value(int parse_flags)
 {
   unsigned char *node;
   unsigned char pending[4];

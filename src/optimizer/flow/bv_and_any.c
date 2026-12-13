@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_bv_and_svect_3[];
 extern char str_bv_and_count_3[];
 extern char str_bv_and_dvect_3[];
-int __cdecl bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-
-int __cdecl bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source)
+int bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source)
 {
   unsigned int word_index;
   int has_nonzero_word;

@@ -2,16 +2,14 @@
 #include "options_file.h"
 extern int lib_printf(const char *const Format, ...);
 extern char str_bbl_split_bn[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_an[];
 extern char bbl_split_trace_end[];
-extern int __cdecl bbl_beg(int);
-extern int *__cdecl rebuild_block_items(unsigned int *original_block);
-extern int __cdecl bbc_hascode(int original_block);
-int __cdecl bbl_split(int original_block, int first_moved_action);
-
-int __cdecl bbl_split(int original_block, int first_moved_action)
+extern int bbl_beg(int);
+extern int *rebuild_block_items(unsigned int *original_block);
+extern int bbc_hascode(int original_block);
+int bbl_split(int original_block, int first_moved_action)
 {
   unsigned int *last_kept_action;
   int split_block;

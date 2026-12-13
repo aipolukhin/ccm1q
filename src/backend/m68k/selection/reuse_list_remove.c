@@ -4,12 +4,10 @@ extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_removing_r_rdmem_used[];
 extern char *register_names;
-extern void __cdecl dump_assembly_expression(const SdsExpression *);
-extern int __cdecl flush_stream(FILE *Stream);
-extern SdsReuseEntry *__cdecl reuse_entry_free(SdsReuseEntry *entry);
-int __cdecl reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
-
-int __cdecl reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry)
+extern void dump_assembly_expression(const SdsExpression *);
+extern int flush_stream(FILE *Stream);
+extern SdsReuseEntry *reuse_entry_free(SdsReuseEntry *entry);
+int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry)
 {
   struct SdsReuseEntry *next;
   struct SdsReuseEntry *previous;

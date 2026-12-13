@@ -4,19 +4,17 @@ extern int poll_break();
 extern int poll_break_counter;
 extern SdsTokenReplay *replayed_token_list;
 extern SdsTokenReplay *token_replay_list;
-extern int __cdecl read_replayed_token(SdsTokenReplay *);
+extern int read_replayed_token(SdsTokenReplay *);
 extern int previous_token_position;
 extern int token_position;
 extern int diagnostic_position;
 extern char position_saved;
 extern int get_token(void);
-extern unsigned int __cdecl listing_source_line(unsigned int);
+extern unsigned int listing_source_line(unsigned int);
 extern int scanned_token;
-extern SdsSavedToken *__cdecl record_scanned_token(SdsTokenReplay *, int);
+extern SdsSavedToken *record_scanned_token(SdsTokenReplay *, int);
 extern SdsTokenReplay *token_recording_stream;
 extern SdsTokenReplay *recording_stream_at_unget;
-int next_token();
-
 int next_token()
 {
   unsigned short replayed_kind;

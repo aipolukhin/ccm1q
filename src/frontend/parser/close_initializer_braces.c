@@ -2,11 +2,9 @@
 #include "scanner_tokens.h"
 extern int unget_token();
 extern int next_token();
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern int ccm_raw_template_message(char *Source);
 extern char str_too_many_initializers[];
-void __cdecl close_initializer_braces(int open_brace);
-
-void __cdecl close_initializer_braces(int open_brace)
+void close_initializer_braces(int open_brace)
 {
   if ( open_brace )
   {

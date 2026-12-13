@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_rpl_pred[];
 extern char str_rpl_pred_not_found[];
-void __cdecl rpl_pred(int block_address, int *old_predecessor, int *new_predecessor);
-
-void __cdecl rpl_pred(int block_address, int *old_predecessor, int *new_predecessor)
+void rpl_pred(int block_address, int *old_predecessor, int *new_predecessor)
 {
   int entry_index;
   int **chunk;

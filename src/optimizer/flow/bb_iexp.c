@@ -1,19 +1,17 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
+extern SdsAction **alloc_action(SdsAction **output);
 extern int lib_printf(const char *const Format, ...);
 extern char str_adding_expression_in_bb_iexp_to_a[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char bb_iexp_trace_end[];
-extern int __cdecl dump_expression_node(int);
-extern int __cdecl return_third(int, int, int);
-extern unsigned int *__cdecl new_item(int, int);
-extern int __cdecl insert_action_before_tail(unsigned int *, int, unsigned short);
-SdsAction *__cdecl bb_iexp(unsigned int *block, int expression);
-
-SdsAction *__cdecl bb_iexp(unsigned int *block, int expression)
+extern int dump_expression_node(int);
+extern int return_third(int, int, int);
+extern unsigned int *new_item(int, int);
+extern int insert_action_before_tail(unsigned int *, int, unsigned short);
+SdsAction *bb_iexp(unsigned int *block, int expression)
 {
   SdsAction *expression_action;
   SdsAction *output;

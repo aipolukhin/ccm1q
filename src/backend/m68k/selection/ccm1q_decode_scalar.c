@@ -1,9 +1,7 @@
 /* Decode a binary32 value into the internal floating-point record, including infinity
  * and NaN flags. */
 #include "compiler_abi.h"
-int __cdecl ccm1q_decode_scalar(int record, int words);
-
-int __cdecl ccm1q_decode_scalar(int record, int words)
+int ccm1q_decode_scalar(int record, int words)
 {
   int result;
 

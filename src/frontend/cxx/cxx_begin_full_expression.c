@@ -4,9 +4,7 @@
 extern SdsNameListBlock *cxx_expression_destructor_records;
 extern unsigned int cxx_nested_expression_depth;
 extern int cxx_temporaries_pending;
-int __cdecl cxx_begin_full_expression(void);
-
-int __cdecl cxx_begin_full_expression(void)
+int cxx_begin_full_expression(void)
 {
   cxx_expression_destructor_records = 0;
   cxx_nested_expression_depth = 0;

@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int *__cdecl mark_label_flag2(int statement, int block_header);
-
-int *__cdecl mark_label_flag2(int statement, int block_header)
+int *mark_label_flag2(int statement, int block_header)
 {
   int *result;
   int *action;

@@ -7,16 +7,14 @@ extern int reset_scope_stack(void);
 extern int internal_symbol_head;
 extern int internal_symbol_tail;
 extern int identifier_buckets[256];
-extern int __cdecl vfree(char *, unsigned int);
+extern int vfree(char *, unsigned int);
 extern void *symbol_pool;
-extern unsigned int __cdecl bufd_ptrs(void *, int);
+extern unsigned int bufd_ptrs(void *, int);
 extern void *node_pool;
-extern SdsExpression **__cdecl node_allocate(SdsExpression **output);
+extern SdsExpression **node_allocate(SdsExpression **output);
 extern void *ccm1q_ref_type_part_pool;
-extern unsigned int *__cdecl allocate_derivation_table(unsigned int *, int);
+extern unsigned int *allocate_derivation_table(unsigned int *, int);
 extern int clear_derivation_cache();
-int reset_symbol_tables();
-
 int reset_symbol_tables()
 {
   int i;

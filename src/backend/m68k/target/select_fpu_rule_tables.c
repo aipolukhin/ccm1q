@@ -8,8 +8,6 @@ extern void select_fpu_divide_rules();
 extern void select_fpu_negate_rules();
 extern void select_fpu_extend_rules();
 extern void select_fpu_push_rules();
-void select_fpu_rule_tables();
-
 void select_fpu_rule_tables()
 {
   select_fpu_test_rules();

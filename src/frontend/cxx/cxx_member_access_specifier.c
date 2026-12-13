@@ -4,11 +4,9 @@
 extern int peek_token();
 extern int next_token();
 extern int unget_token();
-extern char __cdecl ccm_raw_template_message(char *Source);
+extern char ccm_raw_template_message(char *Source);
 extern char str_missing_colon_after_access_spec[];
-int __cdecl cxx_member_access_specifier(int *current_access);
-
-int __cdecl cxx_member_access_specifier(int *current_access)
+int cxx_member_access_specifier(int *current_access)
 {
   int next_token_code;
   int access_token;

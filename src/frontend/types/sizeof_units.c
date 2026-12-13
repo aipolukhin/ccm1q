@@ -1,17 +1,15 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern unsigned int __cdecl ccm_header_mode_word(SdsTypeHeader *type_header);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern short function_pointer_width;
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl member_function_pointer_bytes(const SdsTypeDescriptor *function_member_owner);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern int member_function_pointer_bytes(const SdsTypeDescriptor *function_member_owner);
 extern short data_pointer_width;
-extern int __cdecl member_pointer_bytes(SdsTypeDescriptor *function_member_owner);
-extern int __cdecl derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern SdsTypeDescriptor *__cdecl complete_struct_descriptor(SdsTypeHeader *type_header);
+extern int member_pointer_bytes(SdsTypeDescriptor *function_member_owner);
+extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
+extern SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
-int __cdecl sizeof_units(SdsTypeHeader *type_header);
-
-int __cdecl sizeof_units(SdsTypeHeader *type_header)
+int sizeof_units(SdsTypeHeader *type_header)
 {
   int derivation_kind;
   int pointer_units;

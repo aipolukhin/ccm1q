@@ -3,9 +3,7 @@
 #include "scanner_tokens.h"
 extern int next_token();
 extern int cxx_scan_declarator_brackets(void);
-int __cdecl cxx_scan_declarator_tokens(int open_parentheses);
-
-int __cdecl cxx_scan_declarator_tokens(int open_parentheses)
+int cxx_scan_declarator_tokens(int open_parentheses)
 {
   int result;
   int bracket_kind;

@@ -2,11 +2,9 @@
 #include "ccm1q_types.h"
 #include "float_record.h"
 
-extern int __cdecl ccm1q_decode_scalar(int record, int words);
-extern unsigned int __cdecl ccm1q_encode_pair(unsigned int *destination, const SdsFloatRecord *record);
-ccm1q_u32 __cdecl ccm1q_convert_scalar_to_pair(void *destination, const void *source);
-
-ccm1q_u32 __cdecl ccm1q_convert_scalar_to_pair(void *destination, const void *source)
+extern int ccm1q_decode_scalar(int record, int words);
+extern unsigned int ccm1q_encode_pair(unsigned int *destination, const SdsFloatRecord *record);
+ccm1q_u32 ccm1q_convert_scalar_to_pair(void *destination, const void *source)
 {
     SdsFloatRecord unpacked = {0};
     ccm1q_decode_scalar((int)&unpacked, (int)source);

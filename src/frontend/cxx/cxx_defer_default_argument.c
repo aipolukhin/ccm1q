@@ -5,17 +5,15 @@
 extern SdsTokenReplay *token_replay_list;
 extern SdsTokenReplay *token_recording_stream;
 extern SdsTokenReplay cxx_deferred_argument_stream;
-extern SdsTokenReplay *__cdecl initialize_token_replay(SdsTokenReplay *stream);
-extern int __cdecl next_token(void);
-extern int __cdecl unget_token(void);
+extern SdsTokenReplay *initialize_token_replay(SdsTokenReplay *stream);
+extern int next_token(void);
+extern int unget_token(void);
 extern int default_argument_count;
-extern SdsNameListBlock *__cdecl append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_default_argument_fragments;
 extern SdsNameListBlock *cxx_default_argument_scope_markers;
 extern int home_frames_off;
-void __cdecl cxx_defer_default_argument(void);
-
-void __cdecl cxx_defer_default_argument(void)
+void cxx_defer_default_argument(void)
 {
   SdsSavedToken *argument_start;
   if ( token_replay_list )

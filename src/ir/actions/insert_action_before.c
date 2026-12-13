@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl insert_action_before(int block, int before_action, unsigned int *action, unsigned short block_flags);
-
-int __cdecl insert_action_before(int block, int before_action, unsigned int *action, unsigned short block_flags)
+int insert_action_before(int block, int before_action, unsigned int *action, unsigned short block_flags)
 {
   *action = before_action;
   action[1] = *(unsigned int *)(before_action + 4);

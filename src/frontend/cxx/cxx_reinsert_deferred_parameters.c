@@ -1,13 +1,11 @@
 /* Reinsert the deferred definition parameter symbols into their saved hash scopes until the parameter-list sentinel. */
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl unlink_internal_symbol_from_hash(SdsSymbol *symbol);
-extern short __cdecl cxx_insert_symbol_at_scope(SdsSymbol *symbol, short insertion_scope);
-int __cdecl cxx_reinsert_deferred_parameters(SdsSymbol *function_record);
-
-int __cdecl cxx_reinsert_deferred_parameters(SdsSymbol *function_record)
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int unlink_internal_symbol_from_hash(SdsSymbol *symbol);
+extern short cxx_insert_symbol_at_scope(SdsSymbol *symbol, short insertion_scope);
+int cxx_reinsert_deferred_parameters(SdsSymbol *function_record)
 {
     SdsSymbol *parameter = (SdsSymbol *)ccm_function_descriptor(&function_record->type_header);
     for (;;) {

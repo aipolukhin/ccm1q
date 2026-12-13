@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 extern int ccm1q_ref_rewrite_use_free_list_storage;
-extern SdsSourceRewriteUse **__cdecl allocate_rewrite_use(SdsSourceRewriteUse **output);
-SdsSourceRewriteUse *__cdecl new_rewrite_use();
-
-SdsSourceRewriteUse *__cdecl new_rewrite_use()
+extern SdsSourceRewriteUse **allocate_rewrite_use(SdsSourceRewriteUse **output);
+SdsSourceRewriteUse *new_rewrite_use()
 {
   SdsSourceRewriteUse *output;
   SdsSourceRewriteUse *record;

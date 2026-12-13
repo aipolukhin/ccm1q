@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 #include "instruction_rules.h"
-extern unsigned int __cdecl backend_type_class(int);
-extern int __cdecl backend_match_operand_rule_list(SdsInstructionRule **, SdsExpression *, unsigned int, int, unsigned int);
-extern unsigned int __cdecl register_class_conversion(int, int);
-int __cdecl register_class_fits(int target_type, int register_node);
-
-int __cdecl register_class_fits(int target_type, int register_node)
+extern unsigned int backend_type_class(int);
+extern int backend_match_operand_rule_list(SdsInstructionRule **, SdsExpression *, unsigned int, int, unsigned int);
+extern unsigned int register_class_conversion(int, int);
+int register_class_fits(int target_type, int register_node)
 {
   int register_class;
   int target_class;

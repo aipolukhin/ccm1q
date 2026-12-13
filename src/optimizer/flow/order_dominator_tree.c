@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 extern SdsSourceFlowBlock *dominator_root_head;
 extern int dominator_root_tail;
-extern int __cdecl build_dom_branch(SdsSourceFlowBlock *);
-SdsSourceFlowBlock *__cdecl order_dominator_tree(int first_block);
-
-SdsSourceFlowBlock *__cdecl order_dominator_tree(int first_block)
+extern int build_dom_branch(SdsSourceFlowBlock *);
+SdsSourceFlowBlock *order_dominator_tree(int first_block)
 {
   int root_block;
   int left_block;

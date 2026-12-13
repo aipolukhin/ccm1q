@@ -4,9 +4,7 @@
 extern SdsTokenReplay *token_replay_list;
 extern char position_saved;
 extern SdsTokenReplay *token_recording_stream;
-void *__cdecl cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *saved);
-
-void *__cdecl cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *saved)
+void *cxx_rewind_lookahead_tokens(const SdsDeclaratorLookahead *saved)
 {
   token_replay_list = saved->replay;
   if ( saved->replay )

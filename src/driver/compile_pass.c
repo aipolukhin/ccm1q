@@ -16,12 +16,12 @@ extern char source_read_mode[];
 extern int reset_token_pool(void);
 extern int reset_symbol_tables(void);
 extern char include_unit_flag;
-extern int __cdecl lib_setjmp3(int *snapshot, int registration_words);
+extern int lib_setjmp3(int *snapshot, int registration_words);
 extern int compile_abort_jump[COMPILER_ABORT_WORDS];
-extern void __cdecl release_source_stacks(int reserved);
+extern void release_source_stacks(int reserved);
 extern int finish_output(void);
 
-void __cdecl compile_pass(int pass_number, char *source_name)
+void compile_pass(int pass_number, char *source_name)
 {
     if (pass_number == COLLECT_INPUTS) {
         if (source_name) {

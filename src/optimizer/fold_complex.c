@@ -1,26 +1,24 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern int __cdecl ccm_same_expression(int, int);
-extern void __cdecl copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
-extern int __cdecl push_diagnostic_position(int);
-extern int __cdecl item_tree(int);
-extern int __cdecl eval_en(int);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern int ccm_same_expression(int, int);
+extern void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
+extern int push_diagnostic_position(int);
+extern int item_tree(int);
+extern int eval_en(int);
 extern int pop_diagnostic_position();
 extern int lib_printf(const char *const Format, ...);
 extern char str_fold_complex_constant_en[];
-extern int __cdecl print_hex_word(FILE *Stream, int);
+extern int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char fold_complex_input_trace_end[];
-extern int *__cdecl mark_label_flag2(int, int);
+extern int *mark_label_flag2(int, int);
 extern char str_fold_complex_en[];
 extern char str_into_folden[];
 extern char fold_complex_result_trace_end[];
-int __cdecl fold_complex(int block, int fold_item, int fold_expression, ccm1q_expression_view *folded_destination, unsigned int *changed);
-
-int __cdecl fold_complex(int block, int fold_item, int fold_expression, ccm1q_expression_view *folded_destination, unsigned int *changed)
+int fold_complex(int block, int fold_item, int fold_expression, ccm1q_expression_view *folded_destination, unsigned int *changed)
 {
   int plain_constant;
   SdsTypeHeader target_type;

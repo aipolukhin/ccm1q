@@ -3,9 +3,7 @@
 
 extern unsigned int scratch_registers;
 extern unsigned int register_masks[24];
-int __cdecl scratch_substitute(int register_index, unsigned int busy_mask);
-
-int __cdecl scratch_substitute(int register_index, unsigned int busy_mask)
+int scratch_substitute(int register_index, unsigned int busy_mask)
 {
     if (!(~busy_mask & scratch_registers) || (unsigned int)register_index >= 24
         || (register_masks[register_index] & scratch_registers))

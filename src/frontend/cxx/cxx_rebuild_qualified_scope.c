@@ -1,15 +1,13 @@
 /* Resolves successive class qualifiers in the saved identifier, leaving the full spelling intact on exit. A space ends qualifier splitting. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
-extern char *__cdecl lib_strcpy(char *, const char *);
-extern SdsSymbol *__cdecl cxx_find_nested_tag(SdsSymbol *, char);
-extern int __cdecl ccm_find_internal_symbol(char);
-extern char __cdecl ccm_template_diagnostic(char *, int);
+extern char *lib_strcpy(char *, const char *);
+extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *, char);
+extern int ccm_find_internal_symbol(char);
+extern char ccm_template_diagnostic(char *, int);
 extern char str_bldmcql[];
 extern char identifier_text[256];
-char *__cdecl cxx_rebuild_qualified_scope(SdsClassLookupState *scope);
-
-char *__cdecl cxx_rebuild_qualified_scope(SdsClassLookupState *scope)
+char *cxx_rebuild_qualified_scope(SdsClassLookupState *scope)
 {
   char qualified_name[256];
   lib_strcpy(qualified_name, identifier_text);

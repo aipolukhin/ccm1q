@@ -11,8 +11,8 @@ typedef struct ccm1q_cost_link_prefix {
 } ccm1q_cost_link_prefix;
 typedef char ccm1q_backlink_offset[(__builtin_offsetof(ccm1q_cost_link_prefix,backlink)==20)?1:-1];
 extern ccm1q_cost_link_prefix *ccm1q_cost_head;
-ccm1q_cost_link_prefix *__cdecl ccm1q_cost_prepend(ccm1q_cost_link_prefix *, ccm1q_cost_link_prefix **);
-ccm1q_cost_link_prefix *__cdecl ccm1q_cost_prepend(ccm1q_cost_link_prefix *link, ccm1q_cost_link_prefix **slot)
+ccm1q_cost_link_prefix *ccm1q_cost_prepend(ccm1q_cost_link_prefix *, ccm1q_cost_link_prefix **);
+ccm1q_cost_link_prefix *ccm1q_cost_prepend(ccm1q_cost_link_prefix *link, ccm1q_cost_link_prefix **slot)
 {
     link->backlink = slot;
     if (slot) {

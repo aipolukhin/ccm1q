@@ -3,16 +3,14 @@
 #include "driver_regions.h"
 #include "scanner_tokens.h"
 extern short expect_pragma_open();
-extern unsigned int __cdecl ccm_scan_token(char *, int);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern unsigned int ccm_scan_token(char *, int);
+extern int ccm_raw_template_message(char *Source);
 extern int set_mode(void);
 extern short expect_pragma_close();
 extern char str_invalid_pragma_argument[];
-extern int __cdecl copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
+extern int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
 extern char str_pragma_region_not_allowed_insi[];
 extern int flush_unit_block(void);
-short pragma_region_name();
-
 short pragma_region_name()
 {
   short open_code;

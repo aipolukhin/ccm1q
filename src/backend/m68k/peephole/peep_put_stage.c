@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
 #include "peephole_state.h"
-extern size_t __cdecl lib_strlen(const char *Str);
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
+extern size_t lib_strlen(const char *Str);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
 extern FILE *asm_output;
-extern int __cdecl lib_fputc(int Character, FILE *Stream);
+extern int lib_fputc(int Character, FILE *Stream);
 
-int __cdecl peep_put_stage(PeepholeStage *stage, int newline_before, int newline_after)
+int peep_put_stage(PeepholeStage *stage, int newline_before, int newline_after)
 {
   int label_state;
   size_t comments_length;

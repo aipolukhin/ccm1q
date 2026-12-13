@@ -3,17 +3,17 @@
 #include "driver_regions.h"
 #include "ir_action_codes.h"
 extern int lib_fprintf(FILE *, const char *, ...);
-extern int __cdecl print_hex_word(FILE *, int);
-extern const char *__cdecl print_dump_flag(FILE *, int, const char *, const char *);
+extern int print_hex_word(FILE *, int);
+extern const char *print_dump_flag(FILE *, int, const char *, const char *);
 struct SdsDumpSourceRecord;
-extern int __cdecl print_action_source_record(FILE *, const struct SdsDumpSourceRecord *);
-extern int __cdecl print_record_allocation(FILE *, const char *, void *);
-extern int __cdecl dump_expression_node(int);
-extern char *__cdecl format_dump_symbol_class(char *, char);
-extern char __cdecl ccm_template_error(const char *);
-int __cdecl dump_block_action(FILE *, const SdsAction *, const SdsBasicBlock *);
+extern int print_action_source_record(FILE *, const struct SdsDumpSourceRecord *);
+extern int print_record_allocation(FILE *, const char *, void *);
+extern int dump_expression_node(int);
+extern char *format_dump_symbol_class(char *, char);
+extern char ccm_template_error(const char *);
+int dump_block_action(FILE *, const SdsAction *, const SdsBasicBlock *);
 
-int __cdecl dump_block_action(FILE *stream, const SdsAction *action,
+int dump_block_action(FILE *stream, const SdsAction *action,
                               const SdsBasicBlock *block)
 {
     lib_fprintf(stream, "\t");

@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 #include "ir_action_codes.h"
-extern SdsAction **__cdecl alloc_action(SdsAction **output);
-extern int __cdecl insert_action_before_tail(unsigned int *, int, unsigned short);
+extern SdsAction **alloc_action(SdsAction **output);
+extern int insert_action_before_tail(unsigned int *, int, unsigned short);
 extern int current_block;
-SdsAction *add_listing_suspend();
-
 SdsAction *add_listing_suspend()
 {
   SdsAction *output;

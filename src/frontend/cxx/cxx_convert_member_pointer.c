@@ -7,26 +7,26 @@ extern char str_single_inheritance[];
 extern char str_virtual_bases[];
 extern char str_cannot_convert_member_pointer_of[];
 extern char str_incompatible_function_pointers_2[];
-extern char *__cdecl diagnostic_context_text(int argument_index);
-extern void __cdecl cxx_check_member_function_address(SdsExpression *function_expression, int argument_index, int address_mode);
-extern int __cdecl derivation_has_kind16(SdsTypeHeader *type_header);
-extern int __cdecl derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
-extern char __cdecl report_error_with_text(char *format, int reported_text);
-extern char __cdecl report_error_with_two_texts(char *format, int first_text, int second_text);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern int __cdecl pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
-extern int __cdecl cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-SdsExpression *__cdecl cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index);
+extern char *diagnostic_context_text(int argument_index);
+extern void cxx_check_member_function_address(SdsExpression *function_expression, int argument_index, int address_mode);
+extern int derivation_has_kind16(SdsTypeHeader *type_header);
+extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
+extern char report_error_with_text(char *format, int reported_text);
+extern char report_error_with_two_texts(char *format, int first_text, int second_text);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+extern int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
+extern int header_is_function(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
+extern int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index);
 
 static int cxx_member_pointer_model(unsigned int class_flags);
 
-SdsExpression *__cdecl cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index)
+SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index)
 {
     SdsTypeHeader *expression_type = &expression->type_header;
     if (types_assignable((unsigned int *)target_type, (unsigned int *)expression_type, 16) ||

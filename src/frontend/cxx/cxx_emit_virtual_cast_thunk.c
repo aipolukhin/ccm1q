@@ -5,14 +5,12 @@ extern int cxx_active_thunk_kind;
 extern SdsSymbol *cxx_active_thunk_original_method;
 extern int function_call_count;
 extern SdsAction *add_scope_begin(void);
-extern SdsExpression *__cdecl cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int thunk_kind, int original_method);
-extern void __cdecl cxx_rebind_initializer_symbols(SdsExpression *expression);
-extern int __cdecl cxx_tree_has_function_call(SdsExpression *expression);
-extern SdsAction *__cdecl add_statement_expression(int statement_tree);
+extern SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int thunk_kind, int original_method);
+extern void cxx_rebind_initializer_symbols(SdsExpression *expression);
+extern int cxx_tree_has_function_call(SdsExpression *expression);
+extern SdsAction *add_statement_expression(int statement_tree);
 extern SdsAction *add_scope_end(void);
-int __cdecl cxx_emit_virtual_cast_thunk(int parse_flags);
-
-int __cdecl cxx_emit_virtual_cast_thunk(int parse_flags)
+int cxx_emit_virtual_cast_thunk(int parse_flags)
 {
     (void)parse_flags;
     add_scope_begin();

@@ -9,8 +9,6 @@ extern int is_absolute_path(char *);
 extern char *join_path(char *, char *);
 extern size_t lib_strlen(const char *);
 extern char *lib_strcpy(char *, const char *);
-char *copy_program_directory(char *destination, size_t capacity);
-
 char *copy_program_directory(char *destination, size_t capacity)
 {
     if (!program_path || !program_base_offset || (int)capacity <= (int)program_base_offset)

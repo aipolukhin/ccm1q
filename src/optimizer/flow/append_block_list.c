@@ -2,9 +2,7 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-int __cdecl append_block_list(unsigned int *list_words, int entry_address);
-
-int __cdecl append_block_list(unsigned int *list_words, int entry_address)
+int append_block_list(unsigned int *list_words, int entry_address)
 {
     SdsFlowList *list = (SdsFlowList *)list_words;
     SdsFlowListEntry *entry = (SdsFlowListEntry *)entry_address;

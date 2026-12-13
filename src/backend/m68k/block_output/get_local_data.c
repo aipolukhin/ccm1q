@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_get_local_data[];
-void __cdecl get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
+void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
 
-void __cdecl get_local_data(
+void get_local_data(
         SdsSourceVariableAnalysis *source_analysis,
         unsigned int event_index,
         signed char *location_class,

@@ -3,9 +3,7 @@ extern int saved_diagnostic_position;
 extern int diagnostic_position_alternate;
 extern int diagnostic_position;
 extern char position_saved;
-int __cdecl set_diagnostic_position(int position);
-
-int __cdecl set_diagnostic_position(int position)
+int set_diagnostic_position(int position)
 {
   int new_position;
 

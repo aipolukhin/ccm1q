@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl keep_deepest_block(int block, int candidate_loop);
-
-int __cdecl keep_deepest_block(int block, int candidate_loop)
+int keep_deepest_block(int block, int candidate_loop)
 {
   int result;
   int current_loop;

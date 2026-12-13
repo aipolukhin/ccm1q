@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "switch_strategy.h"
 
-SdsSwitchCaseIterator *__cdecl next_chunk_iterator(SdsSwitchCaseIterator *result,
+SdsSwitchCaseIterator *next_chunk_iterator(SdsSwitchCaseIterator *result,
     const SdsSwitchCaseIterator *iterator)
 {
   SdsSwitchCaseChunk *chunk = iterator->chunk;

@@ -5,19 +5,17 @@ extern FILE *asm_output;
 extern char str_move_w_d0_2[];
 extern char ccm1q_ref_text_r_1[];
 extern int current_function_symbol;
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char str_fmovem_x_a7[];
-extern char *__cdecl lib_strrchr(const char *Str, int Ch);
+extern char *lib_strrchr(const char *Str, int Ch);
 extern int registers_taken;
-extern char *__cdecl lib_strchr(const char *Str, int Val);
-extern int __cdecl format_register_list(char *Destination, int, int, int);
-extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
-extern int __cdecl lib_fputc(int Character, FILE *Stream);
+extern char *lib_strchr(const char *Str, int Val);
+extern int format_register_list(char *Destination, int, int, int);
+extern int lib_fputs(const char *Buffer, FILE *Stream);
+extern int lib_fputc(int Character, FILE *Stream);
 extern char str_movem_l_a7[];
 extern char str_fmovem_x_a7_3[];
-int __cdecl restore_registers(int mask);
-
-int __cdecl restore_registers(int mask)
+int restore_registers(int mask)
 {
   int result;
   char *list_end;

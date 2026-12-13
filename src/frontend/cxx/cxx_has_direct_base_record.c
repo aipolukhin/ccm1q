@@ -1,9 +1,7 @@
 /* Checks for the same base record in the immediate base list. */
 #include "compiler_abi.h"
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-int __cdecl cxx_has_direct_base_record(SdsSymbol *target_base, SdsSymbol *base_scan);
-
-int __cdecl cxx_has_direct_base_record(SdsSymbol *target_base, SdsSymbol *base_scan)
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+int cxx_has_direct_base_record(SdsSymbol *target_base, SdsSymbol *base_scan)
 {
   while ( 1 )
   {

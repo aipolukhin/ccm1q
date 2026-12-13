@@ -3,8 +3,6 @@
 #include "compiler_abi.h"
 extern int write_pager_string(const char *);
 extern int write_pager_byte(int);
-int write_pager_format(const char *format, const char *first, const char *following);
-
 int write_pager_format(const char *format, const char *first, const char *following)
 {
     while (*format) {

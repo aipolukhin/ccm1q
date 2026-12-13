@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
-extern int __cdecl select_section(int);
-extern int __cdecl put_data_directive(int);
-extern unsigned int __cdecl put_number(int);
-extern int __cdecl lib_flsbuf(int Ch, FILE *File);
+extern int select_section(int);
+extern int put_data_directive(int);
+extern unsigned int put_number(int);
+extern int lib_flsbuf(int Ch, FILE *File);
 extern FILE *asm_output;
-FILE *__cdecl emit_data_word(int section, int data_value, int data_size);
-
-FILE *__cdecl emit_data_word(int section, int data_value, int data_size)
+FILE *emit_data_word(int section, int data_value, int data_size)
 {
   FILE *result;
 

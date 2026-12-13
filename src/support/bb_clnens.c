@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
 
-extern void __cdecl reset_expression_rewrite_state(int expression);
-extern char __cdecl ccm_template_error(char *message);
+extern void reset_expression_rewrite_state(int expression);
+extern char ccm_template_error(char *message);
 extern char unknown_action[];
-void __cdecl bb_clnens(SdsAction *first_action);
-
-void __cdecl bb_clnens(SdsAction *first_action)
+void bb_clnens(SdsAction *first_action)
 {
   for (SdsAction *action = first_action; action; action = action->next)
   {

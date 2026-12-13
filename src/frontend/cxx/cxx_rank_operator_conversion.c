@@ -1,16 +1,14 @@
 #include "compiler_abi.h"
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *return_type);
-extern int __cdecl derivation_has_kind8(SdsTypeHeader *type_header);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *return_type);
+extern int derivation_has_kind8(SdsTypeHeader *type_header);
 extern int cxx_operator_conversion_mask;
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-extern int __cdecl is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern int __cdecl derivation_kind_at(SdsTypeHeader *type_header, int index);
-extern int __cdecl derivation_has_kind16(SdsTypeHeader *type_header);
-extern int __cdecl header_is_arithmetic(SdsTypeHeader *type_header);
-int __cdecl cxx_rank_operator_conversion(SdsSymbol *conversion_member);
-
-int __cdecl cxx_rank_operator_conversion(SdsSymbol *conversion_member)
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern int header_is_pointer(SdsTypeHeader *type_header);
+extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
+extern int derivation_kind_at(SdsTypeHeader *type_header, int index);
+extern int derivation_has_kind16(SdsTypeHeader *type_header);
+extern int header_is_arithmetic(SdsTypeHeader *type_header);
+int cxx_rank_operator_conversion(SdsSymbol *conversion_member)
 {
     int returns_reference;
     SdsTypeHeader return_type;

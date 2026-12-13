@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
-extern SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
+extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int membership_set_bits;
 extern SdsSourceScopeOwner *scope_owner_list;
-extern unsigned int __cdecl bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-extern int __cdecl chkalias(int, int);
+extern unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
+extern int chkalias(int, int);
 extern SdsBitmapChunk *alias_class_owner_sets[32];
-SdsBitmapChunk *__cdecl alias_class_owners(unsigned int class_index);
-
-SdsBitmapChunk *__cdecl alias_class_owners(unsigned int class_index)
+SdsBitmapChunk *alias_class_owners(unsigned int class_index)
 {
   SdsSourceScopeOwner *i;
   SdsBitmapChunk *head;

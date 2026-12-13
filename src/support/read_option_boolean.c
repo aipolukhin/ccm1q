@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
 extern char *option_true_spellings[];
 extern char *option_false_spellings[];
-extern int __cdecl compare_folded(unsigned char *, char *);
-extern char __cdecl report_fatal_with_two_values(char *, int, int);
+extern int compare_folded(unsigned char *, char *);
+extern char report_fatal_with_two_values(char *, int, int);
 extern char str_requires_a_boolean_val[];
-int __cdecl read_option_boolean(char *value, int letter, const char *name);
-
-int __cdecl read_option_boolean(char *value, int letter, const char *name)
+int read_option_boolean(char *value, int letter, const char *name)
 {
   if (!value || !*value || (value[0] == '1' && !value[1]))
     return 1;

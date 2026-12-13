@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int *__cdecl take_pending_flag2(int *block);
-
-int *__cdecl take_pending_flag2(int *block)
+int *take_pending_flag2(int *block)
 {
   int *result;
   int *member;

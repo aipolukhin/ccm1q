@@ -5,24 +5,24 @@
 #include "scanner_tokens.h"
 extern int cxx_lookup_pending;
 extern int cxx_explicit_scope;
-extern int __cdecl cxx_copy_lookup_state(void *destination, const void *source);
+extern int cxx_copy_lookup_state(void *destination, const void *source);
 extern SdsClassLookupState cxx_class_depth;
 extern int next_token();
-extern int __cdecl cxx_parse_qualified_destructor_name(int *, SdsClassLookupState *);
+extern int cxx_parse_qualified_destructor_name(int *, SdsClassLookupState *);
 extern char identifier_text[256];
-extern int __cdecl cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
-extern void __cdecl cxx_parse_operator_name(int *, SdsTypeHeader *);
+extern int cxx_lookup_scope_name(void *lookup_state, int *token_out, int lookup_flags);
+extern void cxx_parse_operator_name(int *, SdsTypeHeader *);
 extern int cxx_operator_symbol;
 extern SdsTypeHeader cxx_operator_type;
-extern SdsSymbol *__cdecl cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
-extern int __cdecl cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
-extern char __cdecl cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
-extern int __cdecl ccm_find_internal_symbol(char);
+extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
+extern int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
+extern char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
+extern int ccm_find_internal_symbol(char);
 extern int scope_stack_top;
-extern SdsSymbol *__cdecl cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
-SdsSymbol *__cdecl cxx_lookup_name(int initial_token, int force_unqualified, SdsClassLookupState *lookup_scope, SdsTypeHeader **path_out, int *access_out);
+extern SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, void *lookup_state, char lookup_mode);
+SdsSymbol *cxx_lookup_name(int initial_token, int force_unqualified, SdsClassLookupState *lookup_scope, SdsTypeHeader **path_out, int *access_out);
 
-SdsSymbol *__cdecl cxx_lookup_name(
+SdsSymbol *cxx_lookup_name(
         int initial_token,
         int force_unqualified,
         SdsClassLookupState *lookup_scope,

@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned char *__cdecl gensym_stmt(unsigned int);
-extern int __cdecl put_label(char *Buffer);
-int __cdecl put_stmt_label(unsigned int statement_number);
-
-int __cdecl put_stmt_label(unsigned int statement_number)
+extern unsigned char *gensym_stmt(unsigned int);
+extern int put_label(char *Buffer);
+int put_stmt_label(unsigned int statement_number)
 {
   char *label_text;
 

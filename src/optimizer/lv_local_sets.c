@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
 extern unsigned int membership_set_bits;
-extern unsigned int __cdecl padded_size_c(unsigned int logical_count);
+extern unsigned int padded_size_c(unsigned int logical_count);
 extern unsigned int membership_count;
-extern SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
+extern SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern SdsBitmapChunk *alias_class_owner_sets[32];
-extern unsigned int __cdecl lv_block_masks(SdsSourceFlowBlock *block, SdsBitmapChunk *first_accumulated_mask, SdsBitmapChunk *second_accumulated_mask, SdsBitmapChunk *work_mask);
-unsigned int __cdecl lv_local_sets(SdsSourceFlowBlock *first_block);
-
-unsigned int __cdecl lv_local_sets(SdsSourceFlowBlock *first_block)
+extern unsigned int lv_block_masks(SdsSourceFlowBlock *block, SdsBitmapChunk *first_accumulated_mask, SdsBitmapChunk *second_accumulated_mask, SdsBitmapChunk *work_mask);
+unsigned int lv_local_sets(SdsSourceFlowBlock *first_block)
 {
   unsigned int result;
   SdsSourceFlowBlock *block;

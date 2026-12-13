@@ -1,19 +1,17 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned char *__cdecl decay_operand(unsigned char *);
-extern int __cdecl arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsExpression *__cdecl make_unary_node(unsigned char, unsigned int, unsigned int *);
-extern unsigned int __cdecl negate_fp(unsigned int *, unsigned int *);
-extern int __cdecl ccm_header_is_floating(unsigned char *);
-extern void __cdecl normalize_constant(SdsExpression *node);
-extern int __cdecl report_error_with_text(char *Format, int);
+extern unsigned char *decay_operand(unsigned char *);
+extern int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
+extern unsigned int negate_fp(unsigned int *, unsigned int *);
+extern int ccm_header_is_floating(unsigned char *);
+extern void normalize_constant(SdsExpression *node);
+extern int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_negate[];
-extern int __cdecl make_int_constant(int);
-SdsExpression *__cdecl make_negate(SdsExpression *operand);
-
-SdsExpression *__cdecl make_negate(SdsExpression *operand)
+extern int make_int_constant(int);
+SdsExpression *make_negate(SdsExpression *operand)
 {
   SdsTypeHeader promoted_type;
   SdsExpression *promoted_node;

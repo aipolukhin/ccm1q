@@ -2,23 +2,21 @@
  * subject to tracking mode. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern int __cdecl crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 extern int clone_dependency_mask;
 extern unsigned int register_masks[24];
-extern SdsExpression *__cdecl trkenr_value(int);
+extern SdsExpression *trkenr_value(int);
 extern int registers_taken;
-extern void __cdecl ccm_walk_temporary_register_nodes(int, void (__cdecl *)(int, int), int);
-extern void __cdecl backend_materialize_expression(SdsExpression *node, int mode);
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
+extern void ccm_walk_temporary_register_nodes(int, void (*)(int, int), int);
+extern void backend_materialize_expression(SdsExpression *node, int mode);
+extern int backend_type_class(SdsTypeHeader *type_header);
 extern char clone_memory_class;
-extern unsigned int __cdecl alias_class_merge(int, int);
-extern int __cdecl ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-SdsExpression *__cdecl backend_clone_expression_form(SdsExpression *clone_source, int tracking_mode);
-
-SdsExpression *__cdecl backend_clone_expression_form(SdsExpression *clone_source, int tracking_mode)
+extern unsigned int alias_class_merge(int, int);
+extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tracking_mode)
 {
   SdsExpression *scale_copy;
   char merged_class;
@@ -77,7 +75,7 @@ SdsExpression *__cdecl backend_clone_expression_form(SdsExpression *clone_source
     }
     else
     {
-      ccm_walk_temporary_register_nodes((int)clone_source, (void (__cdecl *)(int, int))backend_materialize_expression, 0);
+      ccm_walk_temporary_register_nodes((int)clone_source, (void (*)(int, int))backend_materialize_expression, 0);
     }
   }
   node_copy = backend_copy_expression_node(clone_source);

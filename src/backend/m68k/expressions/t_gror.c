@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern int __cdecl class_size_bytes(unsigned int type_class);
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern int class_size_bytes(unsigned int type_class);
 extern char *register_names;
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_t_gror_1[];
 extern int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
@@ -11,9 +11,7 @@ extern char str_ro_w[];
 extern char str_swap[];
 extern char str_ro_l[];
 extern char str_t_gror_2[];
-int __cdecl t_gror(SdsTypeHeader *selector_header, int rotate_count);
-
-int __cdecl t_gror(SdsTypeHeader *selector_header, int rotate_count)
+int t_gror(SdsTypeHeader *selector_header, int rotate_count)
 {
   unsigned int selector_class;
   int result;

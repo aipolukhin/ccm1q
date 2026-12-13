@@ -19,7 +19,7 @@ enum M68kTemporaryRequirement {
     TEMPORARY_DISABLED = 255,
 };
 
-struct SdsInstructionRule ***__cdecl temporary_requirements(int selector);
+struct SdsInstructionRule ***temporary_requirements(int selector);
 
 enum M68kConditionValueWidth {
     M68K_CONDITION_VALUE_BYTE,

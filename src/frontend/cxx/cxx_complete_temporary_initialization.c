@@ -1,16 +1,16 @@
 /* Sequences initialization, the optional destructor guard assignment, and the value of the temporary. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern SdsSymbol *__cdecl cxx_find_temporary_companion(const SdsSymbol *temporary);
-extern SdsExpression *__cdecl make_int_constant(unsigned int);
-extern SdsExpression *__cdecl make_variable_node(int);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *);
-extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
-extern SdsExpression *__cdecl make_comma_expression(int, SdsExpression *, SdsExpression *);
+extern SdsSymbol *cxx_find_temporary_companion(const SdsSymbol *temporary);
+extern SdsExpression *make_int_constant(unsigned int);
+extern SdsExpression *make_variable_node(int);
+extern SdsExpression *make_indirection(SdsExpression *);
+extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 
-SdsExpression *__cdecl cxx_complete_temporary_initialization(SdsSymbol *temporary, SdsExpression *initialization);
+SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *temporary, SdsExpression *initialization);
 
-SdsExpression *__cdecl cxx_complete_temporary_initialization(
+SdsExpression *cxx_complete_temporary_initialization(
         SdsSymbol *temporary, SdsExpression *initialization)
 {
     SdsSymbol *lifetime_guard = cxx_find_temporary_companion(temporary);

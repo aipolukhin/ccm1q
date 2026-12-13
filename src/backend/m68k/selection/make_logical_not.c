@@ -1,19 +1,17 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
-extern unsigned char *__cdecl decay_operand(unsigned char *);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern void __cdecl cxx_lower_member_pointer_condition(SdsExpression **);
-extern int __cdecl derivation_has_kind16(int);
-extern unsigned int __cdecl make_unary_node(char, unsigned char *, void *);
+extern unsigned char *decay_operand(unsigned char *);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern void cxx_lower_member_pointer_condition(SdsExpression **);
+extern int derivation_has_kind16(int);
+extern unsigned int make_unary_node(char, unsigned char *, void *);
 extern unsigned int int_type_header[2];
-extern unsigned int __cdecl constant_is_nonzero(unsigned char *);
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern unsigned int constant_is_nonzero(unsigned char *);
+extern int ccm_raw_template_message(char *Source);
 extern char str_cannot_test_non_scalar_type[];
-extern int __cdecl make_int_constant(int);
-extern unsigned int __cdecl header_is_scalar(unsigned char *);
-int __cdecl make_logical_not(unsigned char *operand);
-
-int __cdecl make_logical_not(unsigned char *operand)
+extern int make_int_constant(int);
+extern unsigned int header_is_scalar(unsigned char *);
+int make_logical_not(unsigned char *operand)
 {
   int constant_nonzero;
   unsigned int *negated_comma_right;

@@ -4,9 +4,7 @@
 
 extern SdsPendingAddressIncrement *pending_address_increments;
 extern char pending_increments_initialized;
-SdsPendingAddressIncrement *__cdecl reset_counter_once(int reset);
-
-SdsPendingAddressIncrement *__cdecl reset_counter_once(int reset)
+SdsPendingAddressIncrement *reset_counter_once(int reset)
 {
   if (reset || !pending_increments_initialized)
   {

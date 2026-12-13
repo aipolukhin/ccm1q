@@ -4,35 +4,33 @@
 #include "symbol_kinds.h"
 extern SdsClassLookupState cxx_class_depth;
 extern SdsSymbol *cxx_current_class;
-extern SdsSymbol *__cdecl cxx_next_nested_class(SdsSymbol *, SdsSymbol *);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern SdsSymbol *cxx_next_nested_class(SdsSymbol *, SdsSymbol *);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern SdsTokenReplay *token_replay_list;
 extern SdsTokenReplay cxx_saved_member_replay;
-extern int __cdecl get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
+extern int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern SdsNameListBlock *cxx_default_argument_fragments;
 extern int default_argument_count;
 extern char position_saved;
-extern int __cdecl cxx_parse_default_argument(SdsSymbol *, int);
-extern int __cdecl cxx_type_has_outermost_scope(SdsSymbol *, const SdsClassLookupState *);
-extern int __cdecl is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl sizeof_units(SdsTypeHeader *type_header);
-extern int __cdecl allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
-extern void __cdecl ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
+extern int cxx_parse_default_argument(SdsSymbol *, int);
+extern int cxx_type_has_outermost_scope(SdsSymbol *, const SdsClassLookupState *);
+extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern int sizeof_units(SdsTypeHeader *type_header);
+extern int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
+extern void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
 extern char str_member_layout_context[4];
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-extern void __cdecl cxx_merge_function_defaults(SdsSymbol *owning_class, SdsTypeHeader *type_header);
-extern int __cdecl declare_implicit_symbol(SdsTypeHeader *type_header, int, int);
-extern int __cdecl cxx_copy_lookup_state(void *destination, const void *source);
-extern char *__cdecl cxx_rebuild_qualified_scope(SdsClassLookupState *);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-void __cdecl cxx_complete_class_default_arguments(SdsSymbol *class_record);
-
-void __cdecl cxx_complete_class_default_arguments(SdsSymbol *class_record)
+extern void cxx_merge_function_defaults(SdsSymbol *owning_class, SdsTypeHeader *type_header);
+extern int declare_implicit_symbol(SdsTypeHeader *type_header, int, int);
+extern int cxx_copy_lookup_state(void *destination, const void *source);
+extern char *cxx_rebuild_qualified_scope(SdsClassLookupState *);
+extern int header_is_function(SdsTypeHeader *type_header);
+void cxx_complete_class_default_arguments(SdsSymbol *class_record)
 {
   SdsTypeHeader friend_type;
   SdsClassLookupState saved_class_lookup;

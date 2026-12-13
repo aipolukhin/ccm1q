@@ -1,18 +1,16 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int __cdecl ccm_find_internal_symbol(char);
+extern int ccm_find_internal_symbol(char);
 extern int scope_stack_top;
 extern int cxx_class_depth[];
-extern int __cdecl lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
+extern int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char identifier_text;
 extern unsigned short symbol_length_limit;
-extern SdsSymbol *__cdecl cxx_find_nested_tag(SdsSymbol *cursor, char);
+extern SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
 extern int nominal_record_unflagged();
-extern int __cdecl find_typedef_symbol(int);
-int __cdecl find_declared_symbol(int type_token, int storage_class);
-
-int __cdecl find_declared_symbol(int type_token, int storage_class)
+extern int find_typedef_symbol(int);
+int find_declared_symbol(int type_token, int storage_class)
 {
   int tag_address;
   int nested_tag_address;

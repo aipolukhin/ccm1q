@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl test_and_mark_binding(int binding);
-
-int __cdecl test_and_mark_binding(int binding)
+int test_and_mark_binding(int binding)
 {
   int bit_before;
 

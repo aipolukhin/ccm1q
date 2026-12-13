@@ -4,12 +4,12 @@
 #include "compiler_abi.h"
 extern int lib_fprintf(FILE *, const char *, ...);
 struct SdsDumpLoop;
-extern void __cdecl dump_natural_loop_tree(FILE *, const struct SdsDumpLoop *);
+extern void dump_natural_loop_tree(FILE *, const struct SdsDumpLoop *);
 extern const struct SdsDumpLoop *loop_roots;
 extern FILE debug_output_file;
-void __cdecl dump_dominators_and_loops(const SdsSourceFlowBlock *);
+void dump_dominators_and_loops(const SdsSourceFlowBlock *);
 
-void __cdecl dump_dominators_and_loops(const SdsSourceFlowBlock *first_block)
+void dump_dominators_and_loops(const SdsSourceFlowBlock *first_block)
 {
     FILE *stream = &debug_output_file;
     lib_fprintf(stream, "\n\n*********************************************************\n"

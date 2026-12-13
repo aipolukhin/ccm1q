@@ -1,19 +1,17 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern int __cdecl ccm_template_error(char *Source);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern int ccm_template_error(char *Source);
 extern char str_fcnargtyp_no_barg1[];
 extern char str_fcnargtyp_no_barg2[];
-extern int __cdecl descriptor_class_code(int);
+extern int descriptor_class_code(int);
 extern char str_fcnargtyp_xxxcbp[];
-extern void __cdecl ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
+extern void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
 extern char identifier_text;
-extern unsigned int __cdecl parameter_bytes(SdsFunctionDescriptor *);
-extern int __cdecl report_error_with_text(char *Format, int);
+extern unsigned int parameter_bytes(SdsFunctionDescriptor *);
+extern int report_error_with_text(char *Format, int);
 extern char differing_function_argument_size_warning;
 extern char str_fcnargtyp_bad_category[];
-SdsTypeHeader *__cdecl fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *second_header);
-
-SdsTypeHeader *__cdecl fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *second_header)
+SdsTypeHeader *fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *second_header)
 {
   int case_code;
   SdsTypeHeader *result;

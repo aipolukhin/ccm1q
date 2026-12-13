@@ -1,9 +1,7 @@
 #include "compiler_abi.h"
 #include "instruction_rules.h"
 extern SdsInstructionRule *register_rules[REGISTER_RULE_LIST_CAPACITY];
-int __cdecl rule_register_supports(int wanted_register, char type_class);
-
-int __cdecl rule_register_supports(int wanted_register, char type_class)
+int rule_register_supports(int wanted_register, char type_class)
 {
   SdsInstructionRule **rule;
 

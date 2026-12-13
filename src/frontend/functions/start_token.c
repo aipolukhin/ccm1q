@@ -5,9 +5,7 @@
 extern int newline_seen;
 extern SdsTokenTextFragment *last_token_text_cell;
 extern int using_token_spill_buffer;
-SdsScannedTokenText *__cdecl start_token(SdsScannedTokenText *token, int line);
-
-SdsScannedTokenText *__cdecl start_token(SdsScannedTokenText *token, int line)
+SdsScannedTokenText *start_token(SdsScannedTokenText *token, int line)
 {
     token->position = line;
     token->starts_line = newline_seen != 0;

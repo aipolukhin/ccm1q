@@ -1,16 +1,14 @@
 /* Formats the parameter list for a function derivation within a conversion operator name. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern void __cdecl cxx_spell_conversion_declarator(char *Source, SdsTypeHeader *type_header);
-extern void __cdecl cxx_spell_conversion_base_type(char *Destination, SdsTypeHeader *type_header);
-extern void __cdecl cxx_append_conversion_spelling(char *, const char *);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern void cxx_spell_conversion_declarator(char *Source, SdsTypeHeader *type_header);
+extern void cxx_spell_conversion_base_type(char *Destination, SdsTypeHeader *type_header);
+extern void cxx_append_conversion_spelling(char *, const char *);
 extern char str_cxx_conversion_parameter_separator[];
 extern char str_cxx_conversion_parameter_list_close[];
-void __cdecl cxx_spell_conversion_formals(char *parameter_list, SdsSymbol *cursor);
-
-void __cdecl cxx_spell_conversion_formals(char *parameter_list, SdsSymbol *cursor)
+void cxx_spell_conversion_formals(char *parameter_list, SdsSymbol *cursor)
 {
   int i;
   SdsTypeHeader parameter_type;

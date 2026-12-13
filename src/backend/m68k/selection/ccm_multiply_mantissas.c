@@ -1,14 +1,14 @@
 /* Keep the high two words of the unsigned mantissa product. */
 #include "compiler_abi.h"
 
-extern unsigned int __cdecl multiply32(unsigned int *product_high, unsigned int *product_low,
+extern unsigned int multiply32(unsigned int *product_high, unsigned int *product_low,
                                        const unsigned int *factor, const unsigned int *other_factor);
-extern int __cdecl add32_carry(unsigned int *sum, const unsigned int *addend);
-int __cdecl ccm_multiply_mantissas(unsigned int *product_high, unsigned int *product_low,
+extern int add32_carry(unsigned int *sum, const unsigned int *addend);
+int ccm_multiply_mantissas(unsigned int *product_high, unsigned int *product_low,
     const unsigned int *left_high, const unsigned int *left_low,
     const unsigned int *right_high, const unsigned int *right_low);
 
-int __cdecl ccm_multiply_mantissas(unsigned int *product_high, unsigned int *product_low,
+int ccm_multiply_mantissas(unsigned int *product_high, unsigned int *product_low,
     const unsigned int *left_high, const unsigned int *left_low,
     const unsigned int *right_high, const unsigned int *right_low)
 {

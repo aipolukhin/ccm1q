@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
 
-extern int __cdecl lib_printf(const char *format, ...);
-extern int __cdecl lib_fflush(FILE *stream);
+extern int lib_printf(const char *format, ...);
+extern int lib_fflush(FILE *stream);
 extern FILE diagnostic_stdout;
-extern long __cdecl phase_clock(void);
+extern long phase_clock(void);
 extern long phase_start_time;
-long __cdecl phase_begin(const char *format, const char *name);
-
-long __cdecl phase_begin(const char *format, const char *name)
+long phase_begin(const char *format, const char *name)
 {
   lib_printf(format, name);
   lib_fflush(&diagnostic_stdout);

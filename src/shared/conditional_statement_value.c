@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
-extern SdsExpression *__cdecl make_logical_not(SdsExpression *);
-extern int __cdecl bb_ebcc(int);
+extern SdsExpression *make_logical_not(SdsExpression *);
+extern int bb_ebcc(int);
 extern int bb_beg();
-extern SdsAction *__cdecl add_statement_expression(int);
-extern int __cdecl ccm1q_record_existing(int);
+extern SdsAction *add_statement_expression(int);
+extern int ccm1q_record_existing(int);
 extern int current_block;
-extern void __cdecl set_jump_target(int, int);
-void __cdecl conditional_statement_value(int conditional_tree);
-
-void __cdecl conditional_statement_value(int conditional_tree)
+extern void set_jump_target(int, int);
+void conditional_statement_value(int conditional_tree)
 {
   SdsExpression *negated_test;
   int false_jump;

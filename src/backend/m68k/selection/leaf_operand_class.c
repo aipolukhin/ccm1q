@@ -1,20 +1,18 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern int __cdecl header_is_pointer(SdsTypeHeader *type_header);
-extern int __cdecl ccm_header_is_integer(SdsTypeHeader *type_header);
-extern int __cdecl fits_unsigned(int, int);
-extern int __cdecl fits_signed(int, int);
-extern int __cdecl ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
+extern int header_is_pointer(SdsTypeHeader *type_header);
+extern int ccm_header_is_integer(SdsTypeHeader *type_header);
+extern int fits_unsigned(int, int);
+extern int fits_signed(int, int);
+extern int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
 extern int frame_register;
 extern char second_frame_used;
 extern int second_frame_register;
 extern char third_frame_used;
 extern int third_frame_register;
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-int __cdecl leaf_operand_class(SdsExpression *node, void **payload_output);
-
-int __cdecl leaf_operand_class(SdsExpression *node, void **payload_output)
+extern int backend_type_class(SdsTypeHeader *type_header);
+int leaf_operand_class(SdsExpression *node, void **payload_output)
 {
   int result;
   int type_class;
@@ -39,7 +37,7 @@ int __cdecl leaf_operand_class(SdsExpression *node, void **payload_output)
         result = -1;
       }
       else if ( ccm_header_is_integer(&node->type_header)
-             && ((int (__cdecl *)(int, int))((char *)fits_unsigned
+             && ((int (*)(int, int))((char *)fits_unsigned
                                             + (((char *)fits_signed
                                               - (char *)fits_unsigned)
                                              & (((node->type_header.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) != 0) - 1))))(

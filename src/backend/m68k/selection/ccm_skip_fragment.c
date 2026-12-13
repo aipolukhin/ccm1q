@@ -1,11 +1,9 @@
 /* Seek a dollar marker, consuming its selector if one is requested. */
 #include "compiler_abi.h"
 
-extern char *__cdecl lib_strchr(const char *text, int character);
-extern size_t __cdecl lib_strlen(const char *text);
-unsigned char *__cdecl ccm_skip_fragment(unsigned char *text, int selector);
-
-unsigned char *__cdecl ccm_skip_fragment(unsigned char *text, int selector)
+extern char *lib_strchr(const char *text, int character);
+extern size_t lib_strlen(const char *text);
+unsigned char *ccm_skip_fragment(unsigned char *text, int selector)
 {
   char *cursor = (char *)text;
   char *marker;

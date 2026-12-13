@@ -10,13 +10,11 @@ extern char str_specified_tmptr_multiple_but_t[];
 extern char str_pointer_to_member_of_incomplete_c[];
 extern char str_try_using_tmptr_single_or_tmpt[];
 extern int nominal_record_unflagged(void);
-extern int __cdecl cxx_has_virtual_base(SdsSymbol *class_or_base);
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern char __cdecl report_error_with_text(char *format, int reported_text);
-extern int __cdecl ccm_pragma_warning(char *message);
-void __cdecl cxx_incomplete_member_pointer(SdsSymbol *owner);
-
-void __cdecl cxx_incomplete_member_pointer(SdsSymbol *owner)
+extern int cxx_has_virtual_base(SdsSymbol *class_or_base);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern char report_error_with_text(char *format, int reported_text);
+extern int ccm_pragma_warning(char *message);
+void cxx_incomplete_member_pointer(SdsSymbol *owner)
 {
     int definition_open = 0;
     if (nominal_record_unflagged()) {

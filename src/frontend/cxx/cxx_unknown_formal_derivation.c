@@ -2,13 +2,11 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
 extern short push_numbered_scope();
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern void advance_counter();
-extern int *__cdecl allocate_derivation_table(int *, short);
+extern int *allocate_derivation_table(int *, short);
 extern int ccm1q_ref_derivation_table_out;
 extern int unknown_formal_derivation_initialized;
-int cxx_unknown_formal_derivation(void);
-
 int cxx_unknown_formal_derivation(void)
 {
   int formal_derivation;

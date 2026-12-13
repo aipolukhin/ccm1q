@@ -4,14 +4,12 @@
 
 extern const int fp_rounding_direction;
 extern const int fp_rounding_precision;
-extern int __cdecl normalize64(int high_part, int *low_part);
-extern unsigned int __cdecl ccm1q_encode_pair(unsigned int *destination, const SdsFloatRecord *record);
-extern int __cdecl sds_shift(unsigned int *high_part, int *low_part, int shift_count, int fill);
-extern int __cdecl add64(unsigned int *high_part, unsigned int *low_part,
+extern int normalize64(int high_part, int *low_part);
+extern unsigned int ccm1q_encode_pair(unsigned int *destination, const SdsFloatRecord *record);
+extern int sds_shift(unsigned int *high_part, int *low_part, int shift_count, int fill);
+extern int add64(unsigned int *high_part, unsigned int *low_part,
                           unsigned int *addend_high, unsigned int *addend_low);
-int __cdecl ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record);
-
-int __cdecl ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record)
+int ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record)
 {
     enum { MIN_EXPONENT = -1022, MAX_EXPONENT = 1023 };
     int single_mantissa = fp_rounding_precision == SDS_ROUND_SINGLE_MANTISSA;

@@ -1,11 +1,11 @@
 /* Print each type-code or object-use record of an indexed action. */
 #include "compiler_abi.h"
 extern int lib_printf(const char *, ...);
-extern int __cdecl print_hex_word(FILE *, int);
+extern int print_hex_word(FILE *, int);
 extern FILE debug_output_file;
-void __cdecl dump_indexed_action_details(const SdsSourceStatement *);
+void dump_indexed_action_details(const SdsSourceStatement *);
 
-void __cdecl dump_indexed_action_details(const SdsSourceStatement *statement)
+void dump_indexed_action_details(const SdsSourceStatement *statement)
 {
     lib_printf("Indexed Action Details: ian=");
     print_hex_word(&debug_output_file, (int)statement);

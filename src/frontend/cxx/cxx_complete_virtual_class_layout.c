@@ -5,41 +5,39 @@
 #include "symbol_kinds.h"
 extern int cxx_base_classes;
 extern int cxx_base_flags;
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern SdsSymbol *__cdecl cxx_insert_virtual_pointer_member(SdsSymbol *, SdsSymbol *, int *);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern SdsNameListBlock *__cdecl append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern SdsSymbol *cxx_insert_virtual_pointer_member(SdsSymbol *, SdsSymbol *, int *);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_deferred_definitions;
-extern SdsSymbol *__cdecl cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
-extern void __cdecl cxx_collect_virtual_base_types(SdsSymbol *, SdsSymbol **, int *);
-extern void __cdecl cxx_insert_virtual_base_pointer_members(SdsSymbol *, SdsSymbol **, int *, SdsSymbol **, int *);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl type_alignment(SdsTypeHeader *type_header);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern SdsSymbol *__cdecl cxx_find_copy_assignment(SdsSymbol *descriptor);
-extern int __cdecl make_tagged_type(int, int);
-extern SdsDerivationEntry *__cdecl cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size);
-extern int __cdecl set_derivation(int, int, int, int);
-extern int __cdecl set_derivation_at(int, int, int, int);
-extern unsigned int __cdecl mark_parameters(SdsTypeHeader *type_header);
-extern int *__cdecl ccm_create_internal_symbol(int *, char *Source, char, int);
+extern SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
+extern void cxx_collect_virtual_base_types(SdsSymbol *, SdsSymbol **, int *);
+extern void cxx_insert_virtual_base_pointer_members(SdsSymbol *, SdsSymbol **, int *, SdsSymbol **, int *);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int type_alignment(SdsTypeHeader *type_header);
+extern int header_is_function(SdsTypeHeader *type_header);
+extern SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
+extern int make_tagged_type(int, int);
+extern SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size);
+extern int set_derivation(int, int, int, int);
+extern int set_derivation_at(int, int, int, int);
+extern unsigned int mark_parameters(SdsTypeHeader *type_header);
+extern int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_operator_2[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsSymbol **__cdecl next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl cxx_subobjects_can_copy_const(SdsSymbol *class_record, int assignment_operation);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int cxx_subobjects_can_copy_const(SdsSymbol *class_record, int assignment_operation);
 extern SdsNameListBlock *cxx_pending_names_count[17];
 extern SdsClassLookupState cxx_class_depth;
 extern int home_frames_off;
-extern unsigned int __cdecl cxx_class_requires_copy_assignment(SdsSymbol *descriptor);
+extern unsigned int cxx_class_requires_copy_assignment(SdsSymbol *descriptor);
 extern int allocation_size;
-extern void __cdecl cxx_place_virtual_base_members(SdsSymbol *, SdsSymbol **, int *);
-extern char __cdecl report_error_with_text(char *Format, int);
+extern void cxx_place_virtual_base_members(SdsSymbol *, SdsSymbol **, int *);
+extern char report_error_with_text(char *Format, int);
 extern char str_specified_tmptr_single_but_tmp[];
 extern char str_specified_tmptr_single_but_tmp_2[];
 extern char str_specified_tmptr_multiple_but_t_2[];
-void __cdecl cxx_complete_virtual_class_layout(SdsSymbol *defining_class);
-
-void __cdecl cxx_complete_virtual_class_layout(SdsSymbol *defining_class)
+void cxx_complete_virtual_class_layout(SdsSymbol *defining_class)
 {
   int scratch_count;
   SdsSymbol *record;

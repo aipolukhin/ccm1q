@@ -1,19 +1,17 @@
 #include "compiler_abi.h"
 extern short char_type_width;
-extern SdsAction *__cdecl new_data_string_action(unsigned int, unsigned int, unsigned int);
+extern SdsAction *new_data_string_action(unsigned int, unsigned int, unsigned int);
 extern void begin_char_constant(void);
-extern int __cdecl next_char_constant_char(unsigned char *);
-extern unsigned int __cdecl fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
-extern int __cdecl insert_action_before_tail(unsigned int *, int, unsigned short);
+extern int next_char_constant_char(unsigned char *);
+extern unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
+extern int insert_action_before_tail(unsigned int *, int, unsigned short);
 extern int current_block;
-extern char *__cdecl format_number(char *Destination, unsigned int, int);
-extern size_t __cdecl lib_strlen(const char *Str);
+extern char *format_number(char *Destination, unsigned int, int);
+extern size_t lib_strlen(const char *Str);
 extern int lib_mb_cur_max;
 extern char *lib_pctype;
-extern int __cdecl lib_isctype(int C, int Type);
-unsigned int __cdecl emit_string_data(int data_space, int alignment, int label_number, unsigned int byte_limit);
-
-unsigned int __cdecl emit_string_data(int data_space, int alignment, int label_number, unsigned int byte_limit)
+extern int lib_isctype(int C, int Type);
+unsigned int emit_string_data(int data_space, int alignment, int label_number, unsigned int byte_limit)
 {
   int character_class;
   size_t number_length;

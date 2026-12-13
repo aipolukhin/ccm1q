@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
-extern char *__cdecl path_basename(char *Str);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
+extern char *path_basename(char *Str);
+extern char *lib_strcpy(char *Destination, const char *Source);
 extern char derived_output_name[52];
-extern int __cdecl stem_end_offset(char *);
-extern char *__cdecl lib_strcat(char *Destination, const char *Source);
-extern unsigned int __cdecl paths_differ(char *, char *);
-char *__cdecl derive_output_name(char *input_name, char *suffix);
-
-char *__cdecl derive_output_name(char *input_name, char *suffix)
+extern int stem_end_offset(char *);
+extern char *lib_strcat(char *Destination, const char *Source);
+extern unsigned int paths_differ(char *, char *);
+char *derive_output_name(char *input_name, char *suffix)
 {
   char *input_base;
   char *input_base_again;

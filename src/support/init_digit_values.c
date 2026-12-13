@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
 extern char ccm_digit_values[256];
-int init_digit_values();
-
 int init_digit_values()
 {
   int result;

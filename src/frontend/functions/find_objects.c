@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int __cdecl find_obj_an(int, int);
+extern int find_obj_an(int, int);
 extern int dump_source_objects(void);
-int __cdecl find_objects(unsigned int *first_block_words);
-
-int __cdecl find_objects(unsigned int *first_block_words)
+int find_objects(unsigned int *first_block_words)
 {
   SdsSourceStatement *statement;
   int statement_cost;

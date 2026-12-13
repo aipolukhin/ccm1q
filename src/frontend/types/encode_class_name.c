@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
-extern size_t __cdecl lib_strlen(const char *Str);
-extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
-int __cdecl encode_class_name(int symbol, int name_buffer, int position, int buffer_size);
-
-int __cdecl encode_class_name(int symbol, int name_buffer, int position, int buffer_size)
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
+extern size_t lib_strlen(const char *Str);
+extern char *lib_strcpy(char *Destination, const char *Source);
+int encode_class_name(int symbol, int name_buffer, int position, int buffer_size)
 {
   unsigned int enclosing;
   char *name;

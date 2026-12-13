@@ -1,12 +1,10 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-extern int (__cdecl *reaching_definitions_block_filter)(unsigned int);
-extern unsigned int __cdecl rd_solve();
-extern unsigned int __cdecl records_forward(SdsSourceFlowBlock *block);
-extern unsigned int __cdecl ccm1q_ref_dump_reaching_definitions_actions(SdsSourceFlowBlock *);
-unsigned int __cdecl rd_propagate(SdsSourceFlowBlock *first_block);
-
-unsigned int __cdecl rd_propagate(SdsSourceFlowBlock *first_block)
+extern int (*reaching_definitions_block_filter)(unsigned int);
+extern unsigned int rd_solve();
+extern unsigned int records_forward(SdsSourceFlowBlock *block);
+extern unsigned int ccm1q_ref_dump_reaching_definitions_actions(SdsSourceFlowBlock *);
+unsigned int rd_propagate(SdsSourceFlowBlock *first_block)
 {
   unsigned int result;
   SdsSourceFlowBlock *block;

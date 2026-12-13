@@ -2,13 +2,11 @@
 #include "compiler_operators.h"
 extern int poll_break(void);
 extern int poll_break_counter;
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern int __cdecl header_is_pointer(int);
-extern unsigned int __cdecl ispvol(unsigned int *);
-extern int __cdecl ccm_qualifier_test(unsigned char *, int, int);
-int __cdecl reads_volatile(int tree);
-
-int __cdecl reads_volatile(int tree)
+extern int copy_words8(unsigned int *, unsigned int *);
+extern int header_is_pointer(int);
+extern unsigned int ispvol(unsigned int *);
+extern int ccm_qualifier_test(unsigned char *, int, int);
+int reads_volatile(int tree)
 {
   unsigned int pointed_type[2];
   int visited_opcode;

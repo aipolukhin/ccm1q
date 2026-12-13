@@ -1,11 +1,9 @@
 /* Map a type header and its derivation to the selector used by backend rules. */
 #include "compiler_abi.h"
 #include "instruction_rules.h"
-extern unsigned int __cdecl backend_type_size_bytes(int);
-extern unsigned int __cdecl type_alignment(int);
-int __cdecl backend_query_type_selector(int selector_type);
-
-int __cdecl backend_query_type_selector(int selector_type)
+extern unsigned int backend_type_size_bytes(int);
+extern unsigned int type_alignment(int);
+int backend_query_type_selector(int selector_type)
 {
   int selector_size;
 

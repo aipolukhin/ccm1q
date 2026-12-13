@@ -28,9 +28,9 @@ extern SdsScannedTokenText *current_token;
 extern char *token_text_cursor;
 extern int token_text_room;
 
-SdsScannedTokenText *__cdecl start_token(SdsScannedTokenText *token, int line);
-char *__cdecl finish_token_text(short code);
-char __cdecl spill_token_text(char byte);
+SdsScannedTokenText *start_token(SdsScannedTokenText *token, int line);
+char *finish_token_text(short code);
+char spill_token_text(char byte);
 
 static inline void append_token_text_byte(char byte)
 {

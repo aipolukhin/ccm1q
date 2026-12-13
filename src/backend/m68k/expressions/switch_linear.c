@@ -1,22 +1,20 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "compiler_operators.h"
-extern int __cdecl switch_range(int, unsigned int *);
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern SdsExpression *__cdecl make_typed_constant(unsigned int, unsigned int *);
-extern SdsExpression *__cdecl make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+extern int switch_range(int, unsigned int *);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern SdsExpression *backend_copy_expression_node(const void *);
+extern SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+extern SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 extern unsigned int int_type_header[2];
 extern int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_case_0x[];
-extern void __cdecl emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
-extern void __cdecl emit_jump_to_label(int, unsigned int, char *Source);
+extern void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
+extern void emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char str_default[];
-extern int __cdecl falls_into(unsigned int *, int);
-void __cdecl switch_linear(int case_table, unsigned int *switch_action, unsigned int *range);
-
-void __cdecl switch_linear(int case_table, unsigned int *switch_action, unsigned int *range)
+extern int falls_into(unsigned int *, int);
+void switch_linear(int case_table, unsigned int *switch_action, unsigned int *range)
 {
   SdsExpression *case_constant;
   unsigned int rest_start;

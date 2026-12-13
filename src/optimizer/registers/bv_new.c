@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl allocate_bitmap(SdsBitmapChunk **, int);
-SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones);
-
-SdsBitmapChunk *__cdecl bv_new(unsigned int bit_extent, int fill_ones)
+extern unsigned int allocate_bitmap(SdsBitmapChunk **, int);
+SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones)
 {
   int chunk_words;
   SdsBitmapChunk *chunk;

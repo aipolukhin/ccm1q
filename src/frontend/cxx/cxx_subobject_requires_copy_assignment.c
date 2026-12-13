@@ -1,20 +1,18 @@
 /* Checks an aggregate, its bases and its members for assignment that needs a synthesized class copy operation. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
-extern unsigned int __cdecl copy_words8(unsigned int *, const unsigned int *);
-extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern int __cdecl ccm_derivation_kind(SdsTypeHeader *type_header);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
+extern unsigned int copy_words8(unsigned int *, const unsigned int *);
+extern void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern int ccm_derivation_kind(SdsTypeHeader *type_header);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern SdsSymbol *cxx_user_assignment_operator;
-extern SdsSymbol *__cdecl cxx_find_copy_assignment(SdsSymbol *descriptor);
-extern SdsSymbol *__cdecl cxx_find_virtual_base_list(SdsSymbol *class_record);
-extern SdsSymbol *__cdecl cxx_find_vtable_pointer(SdsSymbol *descriptor);
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl is_struct_or_union_type(const SdsTypeHeader *source_type);
-int __cdecl cxx_subobject_requires_copy_assignment(const SdsTypeHeader *declared_type);
-
-int __cdecl cxx_subobject_requires_copy_assignment(const SdsTypeHeader *declared_type)
+extern SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
+extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
+extern SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
+int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *declared_type)
 {
   SdsTypeHeader type_header;
   SdsSymbol *descriptor;

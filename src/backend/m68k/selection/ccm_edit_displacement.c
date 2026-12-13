@@ -1,17 +1,17 @@
 /* Insert the displacement before a register operand or its delimiter. */
 #include "compiler_abi.h"
 
-extern char *__cdecl format_number(char *destination, unsigned int number, int is_signed);
+extern char *format_number(char *destination, unsigned int number, int is_signed);
 extern unsigned char register_count;
-extern size_t __cdecl lib_strlen(const char *text);
-extern char __cdecl ccm_template_error(char *message);
+extern size_t lib_strlen(const char *text);
+extern char ccm_template_error(char *message);
 extern char str_offmode[];
-extern char *__cdecl lib_strncpy(char *destination, const char *source, size_t count);
+extern char *lib_strncpy(char *destination, const char *source, size_t count);
 extern void *rt_memmove(void *destination, const void *source, size_t count);
-char *__cdecl ccm_edit_displacement(unsigned int displacement_bits, char *operand_begin, char **operand_end,
+char *ccm_edit_displacement(unsigned int displacement_bits, char *operand_begin, char **operand_end,
                                    unsigned int limit_address);
 
-char *__cdecl ccm_edit_displacement(unsigned int displacement_bits, char *operand_begin, char **operand_end,
+char *ccm_edit_displacement(unsigned int displacement_bits, char *operand_begin, char **operand_end,
                                    unsigned int limit_address)
 {
   char displacement_text[16];

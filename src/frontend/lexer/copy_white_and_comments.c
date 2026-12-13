@@ -1,15 +1,15 @@
 /* Copies source spacing and comments with the original five scanner states, newline handling and nested and unterminated comment diagnostics. */
 #include "compiler_abi.h"
 
-extern void __cdecl out_spaces(void);
-extern void __cdecl out_char(int character);
+extern void out_spaces(void);
+extern void out_char(int character);
 extern int source_getc(void);
 extern int source_char_line(void);
-extern int __cdecl src_push(int character);
+extern int src_push(int character);
 extern int line_comments_allowed(void);
-extern char __cdecl ccm_raw_template_message(char *message);
-extern int __cdecl ccm_pragma_warning(char *message);
-extern int __cdecl lib_isctype(int character, int flags);
+extern char ccm_raw_template_message(char *message);
+extern int ccm_pragma_warning(char *message);
+extern int lib_isctype(int character, int flags);
 extern int lib_mb_cur_max;
 extern const unsigned short *lib_pctype;
 extern int diagnostic_position;
@@ -18,9 +18,7 @@ extern char copy_source_spacing;
 extern char copy_source_comments;
 extern char str_comment_not_terminated[];
 extern char nested_comment_warning;
-int __cdecl copy_white_and_comments(int first_character);
-
-int __cdecl copy_white_and_comments(int first_character)
+int copy_white_and_comments(int first_character)
 {
     enum {
         WHITESPACE, BLOCK_COMMENT, COMMENT_SLASH, COMMENT_STAR, LINE_COMMENT

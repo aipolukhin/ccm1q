@@ -1,7 +1,5 @@
 #include "compiler_abi.h"
-int __cdecl set_tagged_word(int event_address, char location_kind, int location_value);
-
-int __cdecl set_tagged_word(int event_address, char location_kind, int location_value)
+int set_tagged_word(int event_address, char location_kind, int location_value)
 {
   int result;
 

@@ -3,8 +3,6 @@
 #include "cxx_parse_state.h"
 extern SdsSymbol *cxx_current_class;
 extern SdsClassLookupState name_lookup_cache;
-int cxx_qualifier_allowed(void);
-
 int cxx_qualifier_allowed(void)
 {
     const int depth = name_lookup_cache.depth;

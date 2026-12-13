@@ -2,9 +2,7 @@
 #include "scanner_text.h"
 #include "scanner_tokens.h"
 
-short __cdecl make_token_with_text(SdsScannedTokenText *token, short code, const char *text);
-
-short __cdecl make_token_with_text(SdsScannedTokenText *token, short code, const char *text)
+short make_token_with_text(SdsScannedTokenText *token, short code, const char *text)
 {
     start_token(token, 0);
 

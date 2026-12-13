@@ -7,24 +7,22 @@ extern const unsigned char cxx_simple_cast_type_kinds[];
 extern char str_too_many_arguments_for_simple_ty[];
 extern int next_token(void);
 extern int unget_token(void);
-extern unsigned int __cdecl copy_words8(unsigned int *destination, const unsigned int *source);
-extern int __cdecl make_tagged_type(int type_header, int descriptor);
-extern SdsExpression *__cdecl parse_expression(int parser_flags);
-extern SdsExpression *__cdecl decay_operand(SdsExpression *operand);
-extern int __cdecl expect_token(int token);
-extern int __cdecl cxx_argument_tree_count(const SdsExpression *arguments);
-extern int __cdecl is_struct_or_union_type(const SdsTypeHeader *source_type);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern SdsSymbol *__cdecl cxx_make_object_temporary(SdsTypeHeader *object_type);
-extern SdsExpression *__cdecl make_variable_node(int symbol_entry);
-extern SdsTypeDescriptor *__cdecl struct_descriptor(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
-extern SdsExpression *__cdecl make_int_constant(unsigned int value);
-extern SdsExpression *__cdecl cxx_complete_temporary_initialization(SdsSymbol *temporary, SdsExpression *initialization);
-extern char __cdecl ccm_raw_template_message(char *message);
-int __cdecl cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_name, int parser_flags);
-
-int __cdecl cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_name, int parser_flags)
+extern unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
+extern int make_tagged_type(int type_header, int descriptor);
+extern SdsExpression *parse_expression(int parser_flags);
+extern SdsExpression *decay_operand(SdsExpression *operand);
+extern int expect_token(int token);
+extern int cxx_argument_tree_count(const SdsExpression *arguments);
+extern int is_struct_or_union_type(const SdsTypeHeader *source_type);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type);
+extern SdsExpression *make_variable_node(int symbol_entry);
+extern SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
+extern SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
+extern SdsExpression *make_int_constant(unsigned int value);
+extern SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *temporary, SdsExpression *initialization);
+extern char ccm_raw_template_message(char *message);
+int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_name, int parser_flags)
 {
     enum { TOKEN_OPEN_PAREN = 13, TOKEN_CLOSE_PAREN = 14, TOKEN_IDENTIFIER = 57 };
 

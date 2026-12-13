@@ -2,53 +2,53 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern char *__cdecl cxx_class_name_text(SdsSymbol *class_record);
-extern char __cdecl report_error_with_two_texts(char *Format, int, int);
+extern char *cxx_class_name_text(SdsSymbol *class_record);
+extern char report_error_with_two_texts(char *Format, int, int);
 extern char str_can_t_generate_for_const[];
 extern char str_assignment_operator[];
 extern char str_copy_constructor[];
-extern int __cdecl ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-extern int __cdecl cxx_subobjects_can_copy_const(SdsSymbol *, int);
-extern int __cdecl make_tagged_type(int, int);
-extern unsigned int __cdecl cxx_allocate_single_object(SdsTypeHeader *type_header);
-extern void __cdecl make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsExpression *__cdecl make_temporary(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern unsigned int __cdecl cxx_copy_stable_object_expression(SdsExpression *);
-extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
-extern SdsExpression *__cdecl copy_expression_tree(unsigned int *);
-extern int __cdecl has_side_effects(int);
-extern SdsExpression *__cdecl cxx_member_address(SdsExpression *);
-extern SdsExpression *__cdecl make_indirection(SdsExpression *);
-extern SdsSymbol *__cdecl cxx_find_virtual_base_list(SdsSymbol *class_record);
-extern SdsSymbol *__cdecl cxx_append_virtual_base_initializers(int, int, SdsSymbol *descriptor, SdsSymbol *, int);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern unsigned int __cdecl cxx_build_subobject_copy(SdsTypeHeader *source, SdsExpression *first, SdsSymbol *, SdsSymbol *base_record, unsigned int, int);
-extern void __cdecl append_expression_sequence(SdsExpression **, SdsExpression *);
-extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
+extern int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
+extern int cxx_subobjects_can_copy_const(SdsSymbol *, int);
+extern int make_tagged_type(int, int);
+extern unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
+extern void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+extern SdsExpression *make_temporary(SdsTypeHeader *type_header);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern unsigned int cxx_copy_stable_object_expression(SdsExpression *);
+extern SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
+extern SdsExpression *copy_expression_tree(unsigned int *);
+extern int has_side_effects(int);
+extern SdsExpression *cxx_member_address(SdsExpression *);
+extern SdsExpression *make_indirection(SdsExpression *);
+extern SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
+extern SdsSymbol *cxx_append_virtual_base_initializers(int, int, SdsSymbol *descriptor, SdsSymbol *, int);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern unsigned int cxx_build_subobject_copy(SdsTypeHeader *source, SdsExpression *first, SdsSymbol *, SdsSymbol *base_record, unsigned int, int);
+extern void append_expression_sequence(SdsExpression **, SdsExpression *);
+extern int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbas[];
-extern SdsSymbol *__cdecl next_base_class_record(SdsSymbol *record);
-extern SdsExpression *__cdecl cxx_build_vtable_initializers(SdsSymbol *, SdsExpression *);
+extern SdsSymbol *next_base_class_record(SdsSymbol *record);
+extern SdsExpression *cxx_build_vtable_initializers(SdsSymbol *, SdsExpression *);
 extern char str_vbst[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
+extern int copy_words8(unsigned int *, unsigned int *);
 extern int copy_operation_synthesis_state;
 extern char str_can_t_generate_for_member[];
 extern char str_assignment_operator_2[];
 extern char str_copy_constructor_2[];
-extern int __cdecl cxx_is_constructed_aggregate(SdsTypeHeader *type);
-extern unsigned int __cdecl cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
-extern unsigned int __cdecl cxx_reference_to_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-extern int __cdecl derivation_has_kind8(SdsTypeHeader *type_header);
-extern ccm1q_expression_view *__cdecl cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-extern int __cdecl check_const_assignments(int);
-extern int __cdecl base_type_is_array(SdsTypeHeader *);
-extern unsigned int __cdecl cxx_build_reference_member_copy(SdsTypeHeader *, SdsExpression *node, SdsExpression *);
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
-extern SdsExpression *__cdecl make_comma_expression(int, SdsExpression *, SdsExpression *);
-extern SdsExpression *__cdecl make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
-SdsExpression *__cdecl cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *destination_object, SdsExpression *source_object, int copy_flags, int assignment_operation);
+extern int cxx_is_constructed_aggregate(SdsTypeHeader *type);
+extern unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
+extern unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
+extern int derivation_has_kind8(SdsTypeHeader *type_header);
+extern ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+extern int check_const_assignments(int);
+extern int base_type_is_array(SdsTypeHeader *);
+extern unsigned int cxx_build_reference_member_copy(SdsTypeHeader *, SdsExpression *node, SdsExpression *);
+extern int header_is_function(SdsTypeHeader *type_header);
+extern SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
+extern SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
+SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *destination_object, SdsExpression *source_object, int copy_flags, int assignment_operation);
 
-SdsExpression *__cdecl cxx_synthesize_copy_operation(
+SdsExpression *cxx_synthesize_copy_operation(
         SdsSymbol *descriptor,
         SdsExpression *destination_object,
         SdsExpression *source_object,

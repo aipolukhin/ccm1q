@@ -1,17 +1,15 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 extern int registers_taken;
-extern long long __cdecl avail_asn(void *selection_bitmap, int reset_event_flags);
-extern int __cdecl record_allocation(int, char, int);
+extern long long avail_asn(void *selection_bitmap, int reset_event_flags);
+extern int record_allocation(int, char, int);
 extern unsigned int register_masks[24];
 extern int allocation_size;
-extern int __cdecl backend_type_class(SdsTypeHeader *type_header);
-extern int __cdecl allocate_rule_register(char, int, char *Source);
-extern int __cdecl mark_register_lives(int, int);
-extern int __cdecl alloc_reg_scope(int);
-int __cdecl alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSourceBinding *binding);
-
-int __cdecl alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSourceBinding *binding)
+extern int backend_type_class(SdsTypeHeader *type_header);
+extern int allocate_rule_register(char, int, char *Source);
+extern int mark_register_lives(int, int);
+extern int alloc_reg_scope(int);
+int alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSourceBinding *binding)
 {
   char type_class;
   struct SdsSourceBinding *alias_recorded;

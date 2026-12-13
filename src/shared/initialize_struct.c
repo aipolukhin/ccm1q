@@ -3,46 +3,44 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-extern int __cdecl ccm_template_error(char *Source);
+extern int ccm_template_error(char *Source);
 extern char str_initstr[];
-extern int __cdecl type_base_code(unsigned char *);
+extern int type_base_code(unsigned char *);
 extern int accept_left_brace();
-extern void __cdecl initialize_scalar(SdsTypeHeader *);
-extern SdsTypeDescriptor *__cdecl complete_struct_descriptor(SdsTypeHeader *type_header);
-extern SdsAction *__cdecl add_data_int(unsigned int, unsigned int, unsigned int);
+extern void initialize_scalar(SdsTypeHeader *);
+extern SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
+extern SdsAction *add_data_int(unsigned int, unsigned int, unsigned int);
 extern int initializer_space_kind;
-extern unsigned int __cdecl add_data_pad(int, int);
+extern unsigned int add_data_pad(int, int);
 extern char str_initstr_bckwrd[];
-extern int __cdecl copy_words8(unsigned int *, unsigned int *);
-extern unsigned char __cdecl bit_field_kind_code(SdsTypeHeader *type_header);
+extern int copy_words8(unsigned int *, unsigned int *);
+extern unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
-extern SdsExpression **__cdecl node_allocate(SdsExpression **output);
+extern SdsExpression **node_allocate(SdsExpression **output);
 extern SdsExpression *parse_initializer_element();
-extern int __cdecl ccm_raw_template_message(char *Source);
+extern int ccm_raw_template_message(char *Source);
 extern char str_field_initializer_must_be_consta[];
-extern int __cdecl make_int_constant(int);
-extern SdsExpression *__cdecl backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-extern unsigned int __cdecl ccm_header_mode_word(SdsTypeHeader *type_header);
-extern unsigned int __cdecl fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
-extern int __cdecl vfree(char *, unsigned int);
+extern int make_int_constant(int);
+extern SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+extern unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
+extern unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
+extern int vfree(char *, unsigned int);
 extern void *node_pool;
-extern unsigned int __cdecl describe_type_text(SdsTypeHeader *);
-extern int __cdecl report_error_with_text(char *Format, int);
+extern unsigned int describe_type_text(SdsTypeHeader *);
+extern int report_error_with_text(char *Format, int);
 extern char str_unknown_dimension_of_array_in[];
-extern int __cdecl layout_initializer_type(SdsTypeHeader *type_header);
-extern int __cdecl backend_type_size_bytes(SdsTypeHeader *type_header);
-extern int __cdecl header_is_bit_field(unsigned char *);
-extern SdsSymbol **__cdecl next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-extern int __cdecl expect_token(int);
+extern int layout_initializer_type(SdsTypeHeader *type_header);
+extern int backend_type_size_bytes(SdsTypeHeader *type_header);
+extern int header_is_bit_field(unsigned char *);
+extern SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
+extern int expect_token(int);
 extern int peek_token();
-extern int __cdecl header_is_function(SdsTypeHeader *type_header);
+extern int header_is_function(SdsTypeHeader *type_header);
 extern char str_initstr_field[];
-extern void __cdecl close_initializer_braces(int);
-extern int __cdecl types_assignable(unsigned int *, unsigned int *, int);
+extern void close_initializer_braces(int);
+extern int types_assignable(unsigned int *, unsigned int *, int);
 extern int initializer_symbol;
-void __cdecl initialize_struct(SdsTypeHeader *struct_type);
-
-void __cdecl initialize_struct(SdsTypeHeader *struct_type)
+void initialize_struct(SdsTypeHeader *struct_type)
 {
   int type_text;
   int member_bytes;
