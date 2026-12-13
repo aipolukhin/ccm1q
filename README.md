@@ -14,16 +14,18 @@ sudo apt install --no-install-recommends clang-14 gcc-multilib binutils python3 
 make -j4 build test
 ```
 
-The executable is `build/ccm1q`. Try it with the bundled CPU32 profile
+The compiler is `build/ccm1q`. Try it with the default CPU32 profile
 using the [first compilation example](docs/guide.md#compile-a-file). For
-your own inputs, pass an options file followed by the preprocessed source.
+your own inputs, generate an options file and pass it before the
+preprocessed source.
 
 ```sh
+build/ccm1q-options -o options.bin --target 32 --set int_width=4
 build/ccm1q options.bin input.i
 ```
 
 The options file selects the target, dialect, and output filenames.
-[C and C++ support](docs/languages.md).
+[Options file guide and field reference](docs/options.md) · [C and C++ support](docs/languages.md).
 
 ## Install
 
@@ -31,7 +33,8 @@ The options file selects the target, dialect, and output filenames.
 make install PREFIX="$HOME/.local"
 ```
 
-Add `$HOME/.local/bin` to your `PATH` to run `ccm1q` by name.
+Add `$HOME/.local/bin` to your `PATH` to run `ccm1q` and
+`ccm1q-options` by name.
 [Build settings and packaging](docs/toolchain.md).
 
 ## Verify
@@ -52,6 +55,7 @@ inputs, driver options, and source listings. [Test commands](docs/testing.md).
 | [`src/runtime/linux`](src/runtime/linux) | Linux host runtime |
 | [`src/shared`](src/shared) and [`src/support`](src/support) | Routines used by multiple passes, allocation, and diagnostics helpers |
 | [`tools/build`](tools/build) | Build scripts and their configuration |
+| [`tools/options`](tools/options) | Options file generator and field definitions |
 | [`tests`](tests) | Test runner and fixtures |
 
 [Source provenance](NOTICE.md).

@@ -7,18 +7,19 @@ executable for Linux. [Toolchain setup](toolchain.md).
 
 ## Compile a file
 
-Run the following from the project root after `make build`. It copies the
-bundled CPU32 profile and writes the input and assembly in a temporary
+Run the following from the project root after `make build`. It generates
+the CPU32 profile and writes the input and assembly in a temporary
 directory.
 
 ```sh
 (
 set -eu
 compiler="$PWD/build/ccm1q"
+options="$PWD/build/ccm1q-options"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
-cp tests/fixtures/cpu32-options.bin "$work/options.bin"
 cd "$work"
+"$options" -o options.bin
 
 cat > input.i <<'EOF'
 int increment(int value)
@@ -37,67 +38,32 @@ The bundled profile selects CPU32, four-byte `int`, and eight-byte
 selected target and type sizes. The source in the example defines the
 external symbol `_increment` in `SECTION code`.
 
-With the installed command on your `PATH`, set `compiler=ccm1q` in the
-same example. [Install the command](toolchain.md#install-the-command).
+With the installed commands on your `PATH`, set `compiler=ccm1q` and
+`options=ccm1q-options` in the same example. [Install the commands](toolchain.md#install-the-command).
 
 Set `CCM1Q_TRACE_PATH` to an output path to record the assembly lines as
 JSON. An unset or empty value disables the trace. Each assembly byte maps
 to the Unicode code point with the same value. After decoding a line's
 `text` field, encode it as Latin-1 to recover the recorded bytes.
 
-For preprocessed C++ input, set the source dialect byte to `1` in your
-options file. This byte selects the dialect regardless of the input
-filename extension. [Language coverage and examples](languages.md).
+For preprocessed C++ input, generate the profile with `--set dialect=c++`.
+The options file selects the dialect regardless of the input filename
+extension. [Language coverage and examples](languages.md).
 
 ## Options file
 
-The compiler takes the options filename first and at least one source
-filename after it. Use one translation unit per invocation when you want
-separate assembly files. The first 128 bytes of the options file form a
-binary header. Start with the bundled profile and edit the fields you need.
-[Default options file](../tests/fixtures/cpu32-options.bin).
+Generate a profile with `ccm1q-options` or use an existing compatible
+binary options file. The compiler takes this file before the source
+filenames. For separate assembly files, compile each translation unit
+with its own output filename.
 
-| Header offset | Field | Values |
-| --- | --- | --- |
-| `0x08` | Maximum symbol length | Little-endian 16-bit value. Zero keeps the default. Values of 255 or greater are clamped to 254. |
-| `0x44` | Target `int` size | `2` or `4` bytes. |
-| `0x50` | Source dialect | `0` for C and `1` for C++. |
-| `0x7c` | Format signature | Four bytes `12 15 37 13` in file order. |
-
-Three NUL-terminated strings follow the header, in this order.
-
-1. Assembly output filename. For a single input, an empty name derives the
-   output from that input with the `.s` extension.
-2. Listing filename. Use an empty string for assembly-only compilation.
-3. Target specification. The bundled profile uses `32` for CPU32.
-
-The remaining bytes are optional records. Each consists of a one-byte
-letter followed by a NUL-terminated argument. A final NUL byte ends the
-record list. `l` has an empty argument and requests home-frame information.
-`a` inserts assembly header text, such as an assembler comment. `L` maps a
-section name, for example `code=extra_code`.
-
-This example shows the complete suffix for CPU32 assembly output. Use it
-after the binary header.
-
-```python
-options_after_header = b'input.s\0\0' + b'32\0' + b'l\0\0'
+```sh
+ccm1q-options --list
+ccm1q-options -o options.bin --target 32 --assembly result.s --set int_width=2
+ccm1q options.bin input.i
 ```
 
-| Target string | Target reported in emitted assembly |
-| --- | --- |
-| `00` | 68000 |
-| `10` | 68010 |
-| `20` | 68020 |
-| `20/81` | 68020 with 68881 |
-| `30` | 68030 |
-| `32` | CPU32 |
-| `40` | 68040 |
-| `60` | 68060 |
-| `MCF5102` | MCF5102 |
-
-The table records targets on which the guide's sample function compiled
-and emitted the indicated target header.
+[Generator usage, binary layout and additional records](options.md) · [All header fields](options-reference.md).
 
 ## Target data and calls
 

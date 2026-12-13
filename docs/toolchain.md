@@ -18,19 +18,21 @@ sudo apt install --no-install-recommends clang-14 gcc-multilib binutils python3 
 make -j4 build test
 ```
 
-The executable is `build/ccm1q` and requires the system's i386 loader and
-glibc. Set `JOBS` to control compilation concurrency. When overriding
-`BUILD_DIR`, use the same value for `build`, `test`, `smoke`, and
-`install`.
+The compiler is `build/ccm1q` and requires the system's i386 loader and
+glibc. The native options generator is `build/ccm1q-options`. You can
+build the generator on its own with `make options` and set `CC` to select
+its C compiler. Set `JOBS` to control compiler build concurrency. Set
+`BUILD_DIR` to the same value for `build`, `options`, `test`, `smoke`,
+and `install`.
 
 ## Install the command
 
-`make install` builds the compiler and installs the executable as
-`$(PREFIX)/bin/ccm1q`. The default prefix is `/usr/local`. For a per-user
-installation, use `make install PREFIX="$HOME/.local"` and place that
+`make install` builds both programs and installs `ccm1q` and
+`ccm1q-options` in `$(PREFIX)/bin`. The default prefix is `/usr/local`.
+For a per-user installation, use `make install PREFIX="$HOME/.local"` and place that
 directory's `bin` on your `PATH`. Packaging can set `DESTDIR` to stage the
-installation under a temporary root. The build directory contains the
-executable and `report.json`.
+installation under a temporary root. The build directory contains both
+executables and the compiler's `report.json`. [Options generator guide](options.md).
 
 ## Pinned builds
 

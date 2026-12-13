@@ -1,0 +1,203 @@
+/* Options in file order. Defaults reproduce the bundled CPU32 profile. */
+FIELD(suppressed_info_classes, UNSIGNED, 0,
+    "Mask of optional diagnostic classes to hide. Bit n selects class n. Global diagnostic suppression still applies.")
+FIELD(info_as_error_classes, UNSIGNED, 0,
+    "Mask of optional diagnostic classes promoted to errors. Bit n selects class n and also enables checks that consult the class mask.")
+FIELD(symbol_length, UNSIGNED, 0,
+    "Maximum external symbol name length. Zero keeps the compiler default. Values above 254 are clamped to 254.")
+FIELD(lifetime_weight_scale, UNSIGNED, 2,
+    "Multiplier on the lifetime weight used by register and data-flow analysis. The compiler uses the field as an unsigned 16-bit value.")
+FIELD(primary_cost_scale, UNSIGNED, 2,
+    "Multiplier for the first cost term in weighted backend cost calculations. The compiler uses the field as an unsigned 16-bit value.")
+FIELD(scope_owner_limit, UNSIGNED, 0,
+    "Upper bound for scope-owner storage used by flow analysis. Zero leaves the compiler's normal sizing in effect.")
+FIELD(multiply_32bit_term_limit, UNSIGNED, 0,
+    "Term limit when replacing 32-bit multiplication by a constant with adds, subtracts and shifts. Zero uses the target rule. 65535 sets the effective limit to zero.")
+FIELD(multiply_narrow_term_limit, UNSIGNED, 0,
+    "Term limit for the same multiplication rewrite at narrower widths. Zero uses the target rule. 65535 sets the effective limit to zero.")
+FIELD(suppress_warnings, FLAG, 0,
+    "Suppresses regular warning messages and sets the w flag in the assembly header.")
+FIELD(suppress_info, FLAG, 0,
+    "Suppresses optional informational diagnostics and sets the i flag in the assembly header.")
+FIELD(use_long_branches, FLAG, 0,
+    "Selects the long-branch policy where the target and pointer model allow it. It also affects which branch patterns the peephole pass can rewrite.")
+FIELD(list_symbol_definitions_only, FLAG, 0,
+    "Changes the source listing to the symbol-definition mode used by listing label handling.")
+FIELD(strict_c_syntax, FLAG, 0,
+    "Enables stricter C syntax handling in the source reader and parser.")
+FIELD(additional_warning_level, FLAG, 0,
+    "Forces extra checks such as missing prototypes, implicit int returns and unused symbols. Individual classes can also enable the checks.")
+FIELD(pc_relative_functions, FLAG, 0,
+    "Uses PC-relative addressing for function references where the target backend supports it.")
+FIELD(pc_relative_constants, FLAG, 0,
+    "Uses PC-relative addressing for constants. The driver also enables PC-relative function references.")
+FIELD(skip_expression_codegen, FLAG, 0,
+    "Skips instruction generation for expressions and switch dispatch while leaving the corresponding parse and analysis passes available.")
+FIELD(skip_code_and_symbol_output, FLAG, 0,
+    "Suppresses normal code and symbol output and turns on skip_expression_codegen.")
+FIELD(disable_virtual_pool_disk, FLAG, 1,
+    "Disables backing the compiler's virtual memory pools with disk files. The driver applies this flag after processing memory records.")
+FIELD(initial_instruction_rule_mode, UNSIGNED, 0,
+    "Initial instruction-selection table mode. Zero selects the standard tables. A nonzero value selects the alternate rule mode.")
+FIELD(force_listing_source_updates, FLAG, 0,
+    "Forces source position updates in the listing, including when a source directive refers to a known file.")
+FIELD(emit_underscore_option, FLAG, 0,
+    "Adds the underscore flag to the assembly .OPTION record.")
+FIELD(plain_char_unsigned, FLAG, 0,
+    "Makes unqualified char unsigned in the target type system.")
+FIELD(use_stdin_source_name, FLAG, 0,
+    "Uses the stdin name in the affected compilation-unit symbol record. The compiler still takes the source filename on its command line.")
+FIELD(allocate_registers_by_cost, FLAG, 2,
+    "Allows cost-based promotion of locals and parameters into registers.")
+FIELD(code_size_preference, SIGNED, -1,
+    "Uses both terms of the weighted cost model for negative values, only the second term for zero, and only the first term for positive values. A nonzero value selects the smallest switch strategy.")
+FIELD(omit_frame_pointer, FLAG, 2,
+    "Allows omitting the frame pointer for functions whose frame and calling convention permit it.")
+FIELD(fold_branches, FLAG, 2,
+    "Enables branch folding in code and switch output.")
+FIELD(defer_small_stack_pops, FLAG, 2,
+    "Accumulates small stack adjustments that would otherwise be emitted immediately.")
+FIELD(allocate_registers_by_frequency, FLAG, 2,
+    "Enables frequency-based register allocation using estimated reference counts.")
+FIELD(restrict_invalidation_to_aliasing_types, FLAG, 2,
+    "Restricts invalidation of recorded memory values to types that can alias the write.")
+FIELD(promote_expressions_to_registers, FLAG, 2,
+    "Allows eligible operands and expressions to be promoted into available registers.")
+FIELD(disable_switch_frequency_order, FLAG, 2,
+    "Disables frequency-based case ordering when selecting a switch strategy.")
+FIELD(extended_branch_folding, FLAG, 2,
+    "Adds further rewrite rules when branch folding is enabled.")
+FIELD(merge_common_block_tails, FLAG, 2,
+    "Enables merging identical instruction tails of basic blocks.")
+FIELD(honor_volatile_qualifiers, FLAG, 2,
+    "Prevents optimizations that assume volatile objects can be treated as ordinary loads or stores.")
+FIELD(track_scope_lifetimes, FLAG, 2,
+    "Tracks variable lifetimes by scope. This feeds analyses and, with debugging enabled, lifetime records in the output.")
+FIELD(emit_debug_info, FLAG, 1,
+    "Emits source and symbol debug records in the assembly stream.")
+FIELD(emit_debug_labels, FLAG, 0,
+    "Requests debug labels during the output passes.")
+FIELD(limit_debug_info, FLAG, 0,
+    "Restricts the debug records emitted for source lines and symbols.")
+FIELD(keep_output_on_error, FLAG, 0,
+    "Keeps output files after compilation errors and sets the k flag in the assembly header.")
+FIELD(word_align_aggregates, FLAG, 0,
+    "Uses word alignment for affected aggregate members and layouts where the backend would otherwise raise alignment.")
+FIELD(trace_instruction_selection, FLAG, 0,
+    "Prints instruction selection and register-rule diagnostics from the backend.")
+FIELD(dump_flow_optimization, FLAG, 0,
+    "Prints control-flow optimizer diagnostics and block information.")
+FIELD(disable_direct_switch_tables, FLAG, 0,
+    "Removes direct jump-table strategies from switch selection.")
+FIELD(report_switch_strategy_scores, FLAG, 0,
+    "Prints the calculated costs and selected strategy for switches.")
+FIELD(encode_formal_argument_sizes, FLAG, 0,
+    "Enables formal argument size encoding in function descriptors and establishes the default scope mode for it.")
+FIELD(shift_registers_in_leaf_functions, FLAG, 2,
+    "Allows eligible register assignments to shift in leaf functions without calls, inline assembly or interrupt handling.")
+FIELD(force_d0_result_rule, FLAG, 0,
+    "Selects the explicit D0 result rule when initializing target instruction rules.")
+FIELD(continue_after_error_limit, FLAG, 0,
+    "Keeps compiling after the usual resynchronization limit of 128 errors.")
+FIELD(omit_formal_parameter_byte_count, FLAG, 0,
+    "Omits the formal parameter byte count from the affected object/debug record.")
+FIELD(char_width, UNSIGNED, 1,
+    "Target char width in bytes. This also sets the width of the alternate char kind.")
+FIELD(enum_width, UNSIGNED, 1,
+    "Initial target enum allocation width in bytes. Enumerator values and enum rules can require a wider representation.")
+FIELD(short_width, UNSIGNED, 2,
+    "Target short width in bytes.")
+FIELD(int_width, UNSIGNED, 4,
+    "Target int width in bytes. The bundled C tests exercise 2 and 4.")
+FIELD(long_width, UNSIGNED, 4,
+    "Target long width in bytes.")
+FIELD(float_width, UNSIGNED, 4,
+    "Target float width in bytes.")
+FIELD(double_width, UNSIGNED, 8,
+    "Target double width in bytes.")
+FIELD(long_double_width, UNSIGNED, 8,
+    "Target long double width in bytes.")
+FIELD(function_pointer_width, UNSIGNED, 4,
+    "Target function pointer width in bytes. This participates in branch and call selection.")
+FIELD(data_pointer_width, UNSIGNED, 4,
+    "Target data pointer width in bytes.")
+FIELD(size_result_width, UNSIGNED, 4,
+    "When this exceeds int_width, sizeof uses unsigned long and pointer differences use long. Otherwise they use the corresponding int types.")
+FIELD(object_size_type_width, UNSIGNED, 2,
+    "Width in bytes used to select the integer type for object sizes.")
+FIELD(far_call_mode, UNSIGNED, 2,
+    "Selects the far-call addressing form. Mode 2 takes the word-form path. Other values take the long-form path, subject to target and function pointer settings.")
+FIELD(dialect, DIALECT, 0,
+    "Selects C (0 or c) or C++ (1 or c++). The filename extension does not determine the parser.")
+FIELD(skip_scope_lifetimes_with_inline_asm, FLAG, 0,
+    "Skips scope lifetime processing for functions containing inline assembly.")
+FIELD(dump_branch_folding, FLAG, 0,
+    "Prints branch-folding diagnostics during function compilation.")
+FIELD(force_additive_constant_products, FLAG, 0,
+    "Prefers the additive form of an eligible constant multiplication rewrite.")
+FIELD(force_subtractive_constant_products, FLAG, 0,
+    "Prefers the subtractive form of an eligible constant multiplication rewrite. The additive flag has precedence if both are enabled.")
+FIELD(disable_effective_address_push, FLAG, 0,
+    "Disables the effective-address push shortcut in instruction selection.")
+FIELD(refresh_block_tail_context, FLAG, 0,
+    "Refreshes the block-tail optimizer context when initializing the tail.")
+FIELD(suppress_duplicate_expression_diagnostic, FLAG, 0,
+    "Suppresses the duplicate-expression diagnostic checked when the compilation unit finishes.")
+FIELD(warn_on_eqmark, FLAG, 0,
+    "Enables the warning for a conditional operator used in an integer expression during instruction selection.")
+FIELD(remove_dead_code_during_flow_analysis, FLAG, 0,
+    "Removes dead code during the control-flow analysis pass.")
+FIELD(omit_debug_lifetimes, FLAG, 0,
+    "Omits lifetime records from debug output even when scope lifetimes and debug information are enabled.")
+FIELD(dump_function_passes, FLAG, 0,
+    "Prints the intermediate states and progress of function and basic-block passes.")
+FIELD(trace_lifetime_extension, FLAG, 0,
+    "Prints diagnostics about lifetime extension and register lifetime processing.")
+FIELD(flush_each_assembly_line, FLAG, 0,
+    "Flushes the assembly stream after each emitted line.")
+FIELD(dump_expression_rewrites, FLAG, 0,
+    "Prints diagnostic dumps of expression and action rewrites.")
+FIELD(report_pool_sizes, FLAG, 0,
+    "Reports the compiler's pool and space usage.")
+FIELD(allow_wide_literal_operands, FLAG, 0,
+    "Allows wide literal operands in the backend leaf classification where supported.")
+FIELD(save_postfix_results_in_temporaries, FLAG, 0,
+    "Uses temporaries to save value results of postfix increment and decrement where required by the expression rewrite.")
+FIELD(trace_register_value_reuse, FLAG, 0,
+    "Reports register reuse and value-invalidation decisions.")
+FIELD(report_phase_timing, FLAG, 0,
+    "Reports timings for the compiler phases.")
+FIELD(pc_relative_writable_data, FLAG, 0,
+    "Uses PC-relative references for writable data where the target supports it.")
+FIELD(optimize_expressions, FLAG, 2,
+    "Enables expression folding, simplification and eligible dead-expression elimination.")
+FIELD(discarded_code_warning_level, FLAG, 0,
+    "Forces warnings for unused expression values and unreachable code. Class masks can also enable individual warnings.")
+FIELD(emit_function_trailer, FLAG, 0,
+    "Emits the optional assembly trailer at the end of each compiled function.")
+FIELD(function_trailer_lines, UNSIGNED, 0,
+    "Overrides the trailer line count. Zero uses the compiler default. Use values 1 through 127 for a positive override.")
+FIELD(record_d0_at_entry_and_exit, FLAG, 0,
+    "Adds D0-related records during the function entry save and exit restore handling.")
+FIELD(emit_return_and_end_labels, FLAG, 0,
+    "Emits labels for return and end positions of functions.")
+FIELD(use_fixed_frame_layout, FLAG, 0,
+    "Selects fixed frame layout with the corresponding frame setup and register save and restore forms.")
+FIELD(analyze_loop_invariants, FLAG, 2,
+    "Enables loop-invariant analysis.")
+FIELD(allocation_padding_percent, SIGNED, 0,
+    "Signed percentage applied by the padded allocation-size calculations. Zero uses ordinary sizing.")
+FIELD(eliminate_local_common_subexpressions, FLAG, 2,
+    "Enables local common subexpression elimination.")
+FIELD(allow_inline_parameter_layout, FLAG, 2,
+    "Allows the special inline parameter layout for eligible C++ calls.")
+FIELD(eliminate_tail_recursion, FLAG, 2,
+    "Enables tail recursion elimination in eligible functions without inline assembly.")
+FIELD(warn_on_deferred_inline, FLAG, 0,
+    "Enables diagnostics for deferred C++ inline definitions and calls.")
+FIELD(member_pointer_model, MEMBER_MODEL, 1,
+    "Selects C++ pointer-to-member representation. The named modes are infer (1), single (2), multiple (3) and virtual (4).")
+FIELD(encode_member_pointer_representation, FLAG, 0,
+    "Encodes the C++ pointer-to-member representation in the relevant emitted type record.")
+FIELD(select_volatile_instruction_rules, FLAG, 2,
+    "Uses the separate, more restrictive instruction-selection rules for eligible volatile operands.")

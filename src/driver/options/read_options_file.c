@@ -30,7 +30,6 @@ extern char symbol_length_set;
 
 short read_options_file(char *path)
 {
-    const uint32_t signature = 0x13371512;
     options_stream = ccm1q_open_output(path, options_read_mode);
     size_t file_size = (size_t)stream_size(options_stream);
     if (file_size == (size_t)-1 || file_size < sizeof(compiler_options)) {
@@ -46,7 +45,7 @@ short read_options_file(char *path)
         return 0;
     }
     close_stream_slot(&options_stream);
-    if (compiler_options.signature != signature) {
+    if (compiler_options.signature != OPTIONS_FILE_SIGNATURE) {
         report_fatal_error(invalid_options_file);
         return 0;
     }
