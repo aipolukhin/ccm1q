@@ -1,36 +1,30 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
 int *first_live_use(unsigned int *);
-int ccm_template_error(char *Source);
+int ccm_template_error(char *source);
 extern char str_live_at_exit[];
-extern int current_invariant_loop;
+extern SdsLoopRecord *current_invariant_loop;
 int successor_has_bit(int, unsigned int);
+
 int live_at_exit(unsigned int *live_record)
 {
-  int exit_index;
-  unsigned int *exit_chunk;
-  int loop_record;
-  int *live_use;
-  int live;
-  unsigned int membership_bit;
-
-  live_use = first_live_use(live_record);
-  if ( !live_use )
+  const SdsSourceUseRecord *use = (const SdsSourceUseRecord *)first_live_use(live_record);
+  if ( !use )
     ccm_template_error(str_live_at_exit);
-  membership_bit = *(unsigned int *)(live_use[4] + 32);
-  if ( membership_bit == -1 )
+  const SdsSourceScopeOwner *owner = use->owner_identity;
+  unsigned int membership_index = owner->membership_index;
+  if ( membership_index == (unsigned int)-1 )
     return 1;
-  live = 0;
-  loop_record = current_invariant_loop;
-  if ( (*(unsigned char *)(current_invariant_loop + 24) & 2) != 0 )
-    live = successor_has_bit(*(unsigned int *)(current_invariant_loop + 12), membership_bit);
-  for ( exit_chunk = *(unsigned int **)(loop_record + 16); !live && exit_chunk; exit_chunk = (unsigned int *)*exit_chunk )
-  {
-    for ( exit_index = 0; (signed int)exit_chunk[1] > (signed int)exit_index; ++exit_index )
-    {
-      if ( (*((unsigned char *)exit_chunk + exit_index + 104) & 2) != 0 )
-        live |= successor_has_bit(exit_chunk[exit_index + 2], membership_bit);
-    }
-  }
+
+  int live = 0;
+  SdsLoopRecord *loop = current_invariant_loop;
+  if ( loop->entry_flags & SDS_LOOP_MEMBER_HAS_EXIT )
+    live = successor_has_bit((int)loop->entry_block, membership_index);
+  for ( SdsLoopMembers *exits = loop->members; !live && exits; exits = exits->next )
+    for ( unsigned int index = 0; index < exits->count; ++index )
+      if ( exits->flags[index] & SDS_LOOP_MEMBER_HAS_EXIT )
+        live |= successor_has_bit((int)exits->blocks[index], membership_index);
+
   return live;
 }

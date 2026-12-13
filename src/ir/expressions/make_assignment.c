@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-#include "compiler_operators.h"
+#include "expression_operands.h"
+#include "symbol_kinds.h"
 
 unsigned char *decay_operand(unsigned char *);
-int copy_words8(unsigned int *, unsigned int *);
 int ccm_raw_template_message(char *Source);
 extern char str_incompatible_type_right_side_i[];
 int make_int_constant(int);
@@ -41,7 +41,7 @@ int ccm_header_is_integer(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int make_typed_constant(int, unsigned int *);
-int make_multiplication_expression(int, int);
+SdsExpression *make_multiplication_expression(SdsExpression *, SdsExpression *);
 extern char no_pointer_scaling;
 int nonzero(unsigned int *);
 extern char str_op_assign_mod[];
@@ -79,11 +79,11 @@ SdsExpression *make_assignment(int assignment_opcode, unsigned char *raw_left_op
   SdsExpression *zero_constant;
   SdsExpression *product_node;
   char left_opcode;
-  SdsTypeHeader *nested_assign_left;
-  SdsTypeHeader *nested_left_address;
+  SdsExpression *nested_assign_left;
+  SdsExpression *nested_left_address;
   SdsTypeHeader *right_left_child;
   int right_opcode;
-  unsigned int nested_assign_right;
+  SdsExpression *nested_assign_right;
   int right_right_child;
   SdsTypeHeader *pointer_integer_type;
   unsigned int right_constant_value;
@@ -94,32 +94,32 @@ SdsExpression *make_assignment(int assignment_opcode, unsigned char *raw_left_op
   unsigned int *power_decomposition;
   int width_mask;
   SdsExpression *right_node;
-  SdsTypeHeader *left_operand;
+  SdsExpression *left_operand;
   SdsExpression *right_operand;
 
-  left_operand = (SdsTypeHeader *)decay_operand(raw_left_operand);
+  left_operand = (SdsExpression *)decay_operand(raw_left_operand);
   right_operand = (SdsExpression *)decay_operand(raw_right_operand);
   right_node = right_operand;
-  copy_words8(&left_type, left_operand);
-  copy_words8(&right_type, right_node);
+  left_type = left_operand->type_header;
+  right_type = right_node->type_header;
   if ( header_is_void(&right_type) )
   {
     ccm_raw_template_message(str_incompatible_type_right_side_i);
     return (SdsExpression *)make_int_constant(0);
   }
-  if ( CCM1Q_LOW_U8(left_operand[1].derivation_index) != 19
-    && CCM1Q_LOW_U8(left_operand[1].derivation_index) != 10
+  if ( left_operand->opcode != EXPR_INDIRECTION
+    && left_operand->opcode != EXPR_REGISTER
     && (!compiler_options.dialect || !cxx_find_indirection_operand((const SdsExpression *)left_operand) && !cxx_is_class_conditional((const SdsExpression *)left_operand)) )
   {
     ccm_raw_template_message(str_invalid_left_side_for_assignment);
     return (SdsExpression *)make_int_constant(0);
   }
-  if ( compiler_options.dialect && assignment_opcode != EXPR_ASSIGN && type_base_code(&left_type) == 9 )
+  if ( compiler_options.dialect && assignment_opcode != EXPR_ASSIGN && type_base_code(&left_type.kind_qualifiers) == CCM1Q_TYPE_KIND_ENUM )
     ccm_raw_template_message(str_no_conversion_to_enumeration_typ);
-  if ( CCM1Q_LOW_U8(left_operand[1].derivation_index) == 96 || CCM1Q_LOW_U8(left_operand[1].derivation_index) == 97 )
+  if ( left_operand->opcode == EXPR_CONDITIONAL || left_operand->opcode == EXPR_CONDITIONAL_EFFECTS )
   {
-    conditional_address = (unsigned char *)cxx_member_address((SdsExpression *)left_operand);
-    left_operand = (SdsTypeHeader *)make_indirection(conditional_address);
+    conditional_address = (unsigned char *)cxx_member_address(left_operand);
+    left_operand = (SdsExpression *)make_indirection(conditional_address);
   }
   switch ( assignment_opcode )
   {
@@ -130,27 +130,27 @@ SdsExpression *make_assignment(int assignment_opcode, unsigned char *raw_left_op
       if ( !compiler_options.dialect )
         goto inspect_right_expression;
       if ( derivation_has_kind16(&left_type) )
-        return (SdsExpression *)cxx_assign_member_pointer((SdsExpression *)left_operand, right_operand, &left_type);
+        return (SdsExpression *)cxx_assign_member_pointer(left_operand, right_operand, &left_type);
       right_node = right_operand;
-      nested_assign_left = (SdsTypeHeader *)right_operand->value_or_left;
-      nested_assign_right = right_operand->high_word_or_right;
+      nested_assign_left = (SdsExpression *)right_operand->value_or_left;
+      nested_assign_right = (SdsExpression *)right_operand->high_word_or_right;
       if ( right_operand->opcode == EXPR_ASSIGN )
       {
         if ( cxx_is_class_temporary((const SdsExpression *)&right_operand->type_header) )
         {
-          if ( (backend_opcode_class_flags[*(char *)(nested_assign_right + 10)] & EXPR_CLASS_CALL) != 0
-            && CCM1Q_LOW_U8(nested_assign_left[1].derivation_index) == 19 )
+          if ( (backend_opcode_class_flags[(signed char)nested_assign_right->opcode] & EXPR_CLASS_CALL) != 0
+            && nested_assign_left->opcode == EXPR_INDIRECTION )
           {
-            if ( is_struct_or_union_type(nested_assign_left) )
+            if ( is_struct_or_union_type(&nested_assign_left->type_header) )
             {
-              if ( !cxx_type_needs_destruction(nested_assign_left) )
+              if ( !cxx_type_needs_destruction(&nested_assign_left->type_header) )
               {
-                nested_left_address = (SdsTypeHeader *)nested_assign_left[3].derivation_table;
-                if ( CCM1Q_LOW_U8(nested_left_address[1].derivation_index) == 9
-                  && (nested_left_address[3].derivation_table[1].kind_or_flags & 0x400000) != 0 )
+                nested_left_address = (SdsExpression *)nested_assign_left->value_or_left;
+                if ( nested_left_address->opcode == EXPR_VARIABLE
+                  && (((const SdsSymbol *)nested_left_address->value_or_left)->flags & SDS_SYMBOL_TEMPORARY) != 0 )
                 {
-                  copy_words8((unsigned int *)nested_assign_right, right_operand);
-                  right_operand = (SdsExpression *)nested_assign_right;
+                  nested_assign_right->type_header = right_operand->type_header;
+                  right_operand = nested_assign_right;
                 }
               }
             }
@@ -227,15 +227,15 @@ normalize_matching_binary_assignment:
           if ( right_node->opcode != EXPR_CONSTANT || (right_node->flags & 8) != 0 || right_node->value_or_left )
           {
             right_node = right_operand;
-            copy_words8(right_operand, pointer_integer_type);
+            right_operand->type_header = *pointer_integer_type;
             normalize_constant(right_node);
-            copy_words8(left_operand, &right_type);
+            left_operand->type_header = right_type;
             return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&right_type);
           }
           else
           {
-            copy_words8(left_operand, &right_type);
-            return (SdsExpression *)left_operand;
+            left_operand->type_header = right_type;
+            return left_operand;
           }
         }
         if ( !ccm_header_is_integer(&right_type) )
@@ -245,13 +245,13 @@ report_invalid_additive_assignment:
           return (SdsExpression *)make_int_constant(0);
         }
         if ( right_node->opcode == EXPR_CONSTANT && (right_node->flags & 8) == 0 && !right_node->value_or_left )
-          return (SdsExpression *)left_operand;
+          return left_operand;
         ccm_header_base_step(&left_type, &common_type);
         if ( !no_pointer_scaling )
         {
           element_size_bytes = backend_type_size_bytes(&common_type);
           element_size_constant = make_typed_constant(element_size_bytes, pointer_integer_type);
-          scaled_offset_node = (SdsExpression *)make_multiplication_expression((int)right_operand, element_size_constant);
+          scaled_offset_node = make_multiplication_expression(right_operand, (SdsExpression *)element_size_constant);
           right_operand = backend_convert_expression_type(scaled_offset_node, pointer_integer_type);
         }
         return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
@@ -264,7 +264,7 @@ report_invalid_additive_assignment:
       if ( ccm_header_is_integer(&common_type) )
       {
         if ( !right_node->value_or_left )
-          return (SdsExpression *)left_operand;
+          return left_operand;
 build_additive_assignment:
         if ( ccm_header_is_integer(&common_type) )
           right_operand = backend_convert_expression_type(right_operand, &left_type);
@@ -272,7 +272,7 @@ build_additive_assignment:
       }
       if ( nonzero(&right_node->value_or_left) )
         goto build_additive_assignment;
-      return (SdsExpression *)left_operand;
+      return left_operand;
     case '6':
     case '7':
       goto select_arithmetic_conversion;
@@ -323,14 +323,14 @@ report_division_by_zero:
         {
           if ( assignment_opcode == EXPR_MULTIPLY_ASSIGN )
           {
-            left_opcode = left_operand[1].derivation_index;
+            left_opcode = (signed char)left_operand->opcode;
             if ( !has_side_effects((int)left_operand)
-              && (left_opcode != EXPR_INDIRECTION || (backend_opcode_class_flags[CCM1Q_SIGNED_BYTE_2(left_operand[3].derivation_table[1].kind_or_flags)] & 0x10) != 0)
+              && (left_opcode != EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)((const SdsExpression *)left_operand->value_or_left)->opcode] & EXPR_CLASS_LEAF) != 0)
               && (left_opcode == EXPR_INDIRECTION || (backend_opcode_class_flags[left_opcode] & EXPR_CLASS_LEAF) != 0) )
             {
-              product_left_copy = copy_expression_tree(left_operand);
-              product_node = (SdsExpression *)make_multiplication_expression((int)product_left_copy, (int)right_operand);
-              assigned_left_copy = copy_expression_tree(left_operand);
+              product_left_copy = copy_expression_tree((unsigned int *)left_operand);
+              product_node = make_multiplication_expression((SdsExpression *)product_left_copy, right_operand);
+              assigned_left_copy = copy_expression_tree((unsigned int *)left_operand);
               return (SdsExpression *)make_assignment(EXPR_ASSIGN, assigned_left_copy, product_node);
             }
             if ( left_opcode == EXPR_INDIRECTION )
@@ -339,7 +339,7 @@ report_division_by_zero:
               if ( !*power_decomposition && !power_decomposition[1] )
               {
                 multiply_shift_count = (SdsExpression *)make_int_constant(power_decomposition[3]);
-                return (SdsExpression *)make_assignment(EXPR_SHIFT_LEFT_ASSIGN, left_operand, multiply_shift_count);
+                return (SdsExpression *)make_assignment(EXPR_SHIFT_LEFT_ASSIGN, (unsigned char *)left_operand, multiply_shift_count);
               }
             }
           }
@@ -351,19 +351,19 @@ report_division_by_zero:
               if ( assignment_opcode == EXPR_REMAINDER_ASSIGN )
               {
                 modulo_mask_constant = (SdsExpression *)make_typed_constant(power_decomposition[2] - 1, &common_type);
-                return (SdsExpression *)make_assignment(EXPR_AND_ASSIGN, left_operand, modulo_mask_constant);
+                return (SdsExpression *)make_assignment(EXPR_AND_ASSIGN, (unsigned char *)left_operand, modulo_mask_constant);
               }
               else
               {
                 divide_shift_count = (SdsExpression *)make_int_constant(power_decomposition[3]);
-                return (SdsExpression *)make_assignment(EXPR_SHIFT_RIGHT_ASSIGN, left_operand, divide_shift_count);
+                return (SdsExpression *)make_assignment(EXPR_SHIFT_RIGHT_ASSIGN, (unsigned char *)left_operand, divide_shift_count);
               }
             }
           }
           return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
         }
         if ( assignment_opcode != EXPR_REMAINDER_ASSIGN )
-          return (SdsExpression *)left_operand;
+          return left_operand;
       }
       else
       {
@@ -374,7 +374,7 @@ report_division_by_zero:
       }
 replace_product_with_zero_assignment:
       zero_constant = (SdsExpression *)make_int_constant(0);
-      return (SdsExpression *)make_assignment(EXPR_ASSIGN, left_operand, zero_constant);
+      return (SdsExpression *)make_assignment(EXPR_ASSIGN, (unsigned char *)left_operand, zero_constant);
     case 'C':
     case 'D':
       if ( !ccm_header_is_integer(&left_type) || !ccm_header_is_integer(&right_type) )
@@ -386,7 +386,7 @@ replace_product_with_zero_assignment:
       right_node = right_operand;
       if ( right_operand->opcode != EXPR_CONSTANT || (right_node->flags & 8) != 0 || right_node->value_or_left )
         return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
-      return (SdsExpression *)left_operand;
+      return left_operand;
     case 'E':
     case 'F':
     case 'G':
@@ -413,9 +413,9 @@ replace_product_with_zero_assignment:
       if ( !right_node->value_or_left )
       {
         if ( assignment_opcode == EXPR_OR_ASSIGN || assignment_opcode == EXPR_XOR_ASSIGN )
-          return (SdsExpression *)left_operand;
+          return left_operand;
         else
-          return (SdsExpression *)make_assignment(EXPR_ASSIGN, left_operand, right_operand);
+          return (SdsExpression *)make_assignment(EXPR_ASSIGN, (unsigned char *)left_operand, right_operand);
       }
       if ( assignment_opcode == EXPR_AND_ASSIGN )
       {
@@ -424,7 +424,7 @@ replace_product_with_zero_assignment:
           left_width_bits *= 8;
         width_mask = low_bit_masks[left_width_bits];
         if ( (width_mask & right_node->value_or_left) == width_mask )
-          return (SdsExpression *)left_operand;
+          return left_operand;
       }
       return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
     default:

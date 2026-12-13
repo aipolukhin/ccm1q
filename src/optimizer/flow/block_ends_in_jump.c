@@ -1,6 +1,8 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 
-int block_ends_in_jump(int block)
+int block_ends_in_jump(int block_address)
 {
-  return *(unsigned char *)(block + 36) == 2 || *(unsigned char *)(block + 36) == 7;
+  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
+  return block->branch_kind == SDS_BRANCH_JUMP || block->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION;
 }

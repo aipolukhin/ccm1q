@@ -1,6 +1,7 @@
 
 
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
@@ -12,7 +13,7 @@ SdsSourceRelatedRecord *get_def_handle(unsigned int event_index);
 int ccm_template_error(char *Source);
 extern char str_scan_defs[];
 int list_contains(unsigned int *, int);
-extern int current_invariant_loop;
+extern SdsLoopRecord *current_invariant_loop;
 extern char str_scan_defs_2[];
 int scan_defs(int item, int owner)
 {

@@ -40,7 +40,7 @@ SdsSourceLocationRecord *allocate_location_symbol(void);
 SdsSourceLocationRecord *add_sclife(SdsSourceVariableAnalysis *variable, int location_kind,
                                   int location_bits, unsigned int event_index, int record_label);
 
-enum { SDS_LOOP_MEMBERS_PER_CHUNK = 24 };
+enum { SDS_LOOP_MEMBERS_PER_CHUNK = 24, SDS_LOOP_MEMBER_HAS_EXIT = 2 };
 
 enum {
     SDS_IDENTITY_HASH_MODULUS = 251,
@@ -92,6 +92,32 @@ typedef struct SdsFlowListEntry {
     struct SdsFlowListEntry *next;
     struct SdsFlowListEntry *previous;
 } SdsFlowListEntry;
+
+enum SdsInvariantState {
+    SDS_INVARIANT_UNCLASSIFIED,
+    SDS_INVARIANT_WAITING,
+    SDS_INVARIANT_CANDIDATE,
+    SDS_INVARIANT_FIXED,
+    SDS_INVARIANT_SOLE_DEFINITION,
+    SDS_INVARIANT_QUEUED
+};
+
+typedef struct SdsInvariantWorkItem {
+    SdsSourceStatement statement;
+    struct SdsInvariantWorkItem *next;
+    struct SdsInvariantWorkItem *previous;
+    unsigned char state;
+    unsigned char reserved[3];
+} SdsInvariantWorkItem;
+
+_Static_assert(__builtin_offsetof(SdsInvariantWorkItem, next) == 64 &&
+               __builtin_offsetof(SdsInvariantWorkItem, state) == 72 &&
+               sizeof(SdsInvariantWorkItem) == 76, "loop invariant work item layout");
+
+void mark_items_one(SdsSourceFlowBlock *block);
+void requeue_def_class_one(SdsSourceFlowBlock *block);
+int queue_by_def_class(SdsInvariantWorkItem *item);
+void loop_invariants(SdsLoopRecord *loop);
 
 typedef struct SdsFlowList {
     SdsFlowListEntry *head;

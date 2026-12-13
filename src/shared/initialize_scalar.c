@@ -2,12 +2,11 @@
 #include "memory_options.h"
 #include "options_file.h"
 #include "ir_data_actions.h"
-#include "compiler_operators.h"
+#include "expression_operands.h"
 
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsExpression **node_allocate(SdsExpression **output);
 int parse_initializer_element(void);
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 unsigned char *decay_operand(unsigned char *);
@@ -16,7 +15,7 @@ SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *
 int type_base_code(unsigned char *);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int cxx_record_const_value(SdsTypeHeader *, unsigned int);
-unsigned int add_data_float(int, SdsDerivationEntry **, unsigned int);
+SdsAction *add_data_float(unsigned int, unsigned int *, unsigned int);
 extern int initializer_space_kind;
 int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsAction *add_data_int(unsigned int, unsigned int, unsigned int);
@@ -52,17 +51,17 @@ void initialize_scalar(SdsTypeHeader *declared_type)
   unsigned int offset_word;
   int base_case;
   unsigned int size_bytes;
-  SdsDerivationEntry *frame_operand;
+  const SdsExpression *frame_operand;
   SdsExpression *node_mark;
   SdsExpression *value_node;
   SdsTypeHeader type_header;
-  SdsTypeHeader *value_header;
+  SdsExpression *static_value;
   char address_text[288];
 
   size_bytes = backend_type_size_bytes(declared_type);
   node_allocate(&node_mark);
   value_node = (SdsExpression *)parse_initializer_element();
-  copy_words8(&type_header, declared_type);
+  type_header = *declared_type;
   if ( derivation_has_kind8(declared_type) )
   {
     value_node = (SdsExpression *)cxx_initialize_reference(declared_type, value_node, -1);
@@ -75,8 +74,8 @@ void initialize_scalar(SdsTypeHeader *declared_type)
   value_node = convert_for_assignment(&type_header, value_node, 0);
   if ( !value_node )
     goto release_initializer_nodes;
-  value_header = &value_node->type_header;
-  if ( value_node->opcode == EXPR_CONSTANT && (*(unsigned short *)&value_header[1].kind_qualifiers & 8) == 0 )
+  static_value = value_node;
+  if ( expression_is_literal(value_node) )
   {
     base_case = type_base_code(&type_header) - 2;
     switch ( base_case )
@@ -88,7 +87,7 @@ void initialize_scalar(SdsTypeHeader *declared_type)
       case 7:
         if ( !compiler_options.dialect
           || !ccm_qualifier_test(&type_header, 0x40u, 1u)
-          || !cxx_record_const_value(&type_header, (unsigned int)value_header[3].derivation_table) )
+          || !cxx_record_const_value(&type_header, static_value->value_or_left) )
         {
           goto emit_integral_initializer;
         }
@@ -96,13 +95,13 @@ void initialize_scalar(SdsTypeHeader *declared_type)
       case 4:
       case 5:
       case 6:
-        add_data_float(initializer_space_kind, &value_header[3].derivation_table, size_bytes);
+        add_data_float(initializer_space_kind, &static_value->value_or_left, size_bytes);
         break;
       case 254:
 emit_integral_initializer:
         if ( derivation_has_kind16(&type_header) )
           goto emit_member_pointer_initializer;
-        add_data_int(initializer_space_kind, (unsigned int)value_header[3].derivation_table, size_bytes);
+        add_data_int(initializer_space_kind, static_value->value_or_left, size_bytes);
         break;
       default:
         ccm_raw_template_message(str_invalid_type_for_initialization);
@@ -110,7 +109,7 @@ emit_integral_initializer:
     }
     goto release_initializer_nodes;
   }
-  if ( CCM1Q_LOW_U8(value_header[1].derivation_index) == 12 )
+  if ( static_value->opcode == EXPR_SYMBOL )
   {
 emit_zero_initializer:
     if ( derivation_has_kind16(&type_header) )
@@ -121,34 +120,34 @@ emit_member_pointer_initializer:
     else
     {
       lib_strcpy(address_text, scalar_initializer_label_prefix);
-      symbol_text = ccm_symbol_text((int)value_header[3].derivation_table);
+      symbol_text = ccm_symbol_text((int)static_value->value_or_left);
       lib_strcat(address_text, symbol_text);
-      if ( *(int *)&value_header[4].kind_qualifiers > 0 )
+      if ( (int)static_value->high_word_or_right > 0 )
         lib_strcat(address_text, scalar_initializer_offset_sign);
-      if ( *(unsigned int *)&value_header[4].kind_qualifiers )
+      if ( static_value->high_word_or_right )
       {
-        offset_word = *(unsigned int *)&value_header[4].kind_qualifiers;
+        offset_word = static_value->high_word_or_right;
         text_end = lib_strchr(address_text, 0);
         format_number(text_end, offset_word, 1);
       }
-      type_class = backend_type_class(value_header);
+      type_class = backend_type_class(&static_value->type_header);
       add_data_address(initializer_space_kind, size_bytes, type_class, address_text);
     }
     goto release_initializer_nodes;
   }
   if ( !compiler_options.dialect )
   {
-    if ( CCM1Q_LOW_U8(value_header[1].derivation_index) == 13
+    if ( static_value->opcode == EXPR_PC_RELATIVE_SYMBOL
       || (third_frame_used || second_frame_used)
-      && CCM1Q_LOW_U8(value_header[1].derivation_index) == 72
-      && (frame_operand = value_header[3].derivation_table, CCM1Q_BYTE_2(frame_operand[1].kind_or_flags) == 10)
-      && (third_frame_used && frame_operand[3].polymorphic_payload == third_frame_register
-       || second_frame_used && frame_operand[3].polymorphic_payload == second_frame_register)
-      && (value_header = *(SdsTypeHeader **)&value_header[4].kind_qualifiers,
-          CCM1Q_LOW_U8(value_header[1].derivation_index) == 12)
-      || CCM1Q_LOW_U8(value_header[1].derivation_index) == 25
-      && (value_header = (SdsTypeHeader *)value_header[3].derivation_table,
-          CCM1Q_LOW_U8(value_header[1].derivation_index) == 12) )
+      && static_value->opcode == EXPR_ADD
+      && (frame_operand = (const SdsExpression *)static_value->value_or_left, frame_operand->opcode == EXPR_REGISTER)
+      && (third_frame_used && frame_operand->value_or_left == third_frame_register
+       || second_frame_used && frame_operand->value_or_left == second_frame_register)
+      && (static_value = (SdsExpression *)static_value->high_word_or_right,
+          static_value->opcode == EXPR_SYMBOL)
+      || static_value->opcode == EXPR_CONVERT
+      && (static_value = (SdsExpression *)static_value->value_or_left,
+          static_value->opcode == EXPR_SYMBOL) )
     {
       report_message_0x12(str_cannot_compute_initializer_at_co);
       goto emit_zero_initializer;
@@ -160,7 +159,7 @@ release_initializer_nodes:
     return;
   }
   value_node = (SdsExpression *)check_const_assignments((int)value_node);
-  if ( derivation_has_kind16(&type_header) && value_node->opcode == EXPR_CONVERT && *(unsigned char *)(value_node->value_or_left + 10) == 12 )
+  if ( derivation_has_kind16(&type_header) && value_node->opcode == EXPR_CONVERT && ((const SdsExpression *)value_node->value_or_left)->opcode == EXPR_SYMBOL )
   {
     cxx_emit_member_pointer_initializer(value_node, &type_header);
     return;

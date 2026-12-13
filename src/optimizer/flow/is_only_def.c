@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
 unsigned int first_live_use(int);
 int ccm_template_error(char *Source);
 extern char str_is_only_def[];
 int list_contains(unsigned int *, int);
-extern int current_invariant_loop;
+extern SdsLoopRecord *current_invariant_loop;
 extern char str_is_only_def_2[];
 unsigned int bit_exclusive(int, unsigned int bit_index, unsigned int);
 int is_only_def(int item)
@@ -26,5 +27,5 @@ int is_only_def(int item)
   index_chunk = *(unsigned int *)(definition_use + 28);
   if ( !index_chunk || *(unsigned int *)(index_chunk + 4) != 1 )
     ccm_template_error(str_is_only_def_2);
-  return bit_exclusive(definition_owner, *(unsigned int *)(index_chunk + 8), *(unsigned int *)(current_invariant_loop + 12)) != 0;
+  return bit_exclusive(definition_owner, *(unsigned int *)(index_chunk + 8), (int)current_invariant_loop->entry_block) != 0;
 }

@@ -1,75 +1,79 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 
 int ccm_template_error(char *Source);
 extern char str_rpl_succ[];
 extern char str_rpl_succ2[];
 extern char str_rpl_succ3[];
 extern char str_rpl_succ4[];
-int rpl_succ(int block, int old_successor, int new_successor)
+int rpl_succ(int block_address, int old_address, int new_address)
 {
+  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
+  SdsSourceFlowBlock *old_successor = (SdsSourceFlowBlock *)old_address;
+  SdsSourceFlowBlock *new_successor = (SdsSourceFlowBlock *)new_address;
   int entry_count;
   int entry_index;
   bool replaced;
-  unsigned int *chunk;
-  int old_target;
-  int switch_target;
-  int entry;
+  SdsSwitchCaseChunk *chunk;
+  SdsSourceFlowBlock *old_target;
+  SdsSourceFlowBlock *switch_target;
+  SdsSourceFlowBlock *entry;
 
-  switch ( *(unsigned char *)(block + 36) )
+  switch ( block->branch_kind )
   {
-    case 0:
+    case SDS_BRANCH_NONE:
       return 0;
-    case 1:
-      if ( *(unsigned int *)block != new_successor )
+    case SDS_BRANCH_FALL_THROUGH:
+      if ( block->next != new_successor )
         ccm_template_error(str_rpl_succ);
       return 0;
-    case 2:
-    case 4:
-    case 6:
-    case 7:
-      old_target = *(unsigned int *)(block + 40);
+    case SDS_BRANCH_JUMP:
+    case SDS_BRANCH_RETURN_VALUE:
+    case SDS_BRANCH_RETURN_MEMORY:
+    case SDS_BRANCH_JUMP_WITH_CONDITION:
+      old_target = block->branch_target;
       if ( old_target != old_successor && old_target != new_successor )
         ccm_template_error(str_rpl_succ2);
-      *(unsigned int *)(block + 40) = new_successor;
+      block->branch_target = new_successor;
       return 1;
-    case 3:
-      if ( *(unsigned int *)(block + 40) == old_successor )
+    case SDS_BRANCH_CONDITIONAL:
+      if ( block->branch_target == old_successor )
       {
-        *(unsigned int *)(block + 40) = new_successor;
+        block->branch_target = new_successor;
         return 1;
       }
       else
       {
-        if ( *(unsigned int *)block == old_successor )
+        if ( block->next == old_successor )
         {
-          *(unsigned int *)block = new_successor;
+          block->next = new_successor;
         }
-        else if ( *(unsigned int *)block != new_successor )
+        else if ( block->next != new_successor )
         {
           ccm_template_error(str_rpl_succ3);
         }
         return 0;
       }
-    case 5:
-      switch_target = *(unsigned int *)(block + 40);
+    case SDS_BRANCH_SWITCH:
+      switch_target = block->branch_target;
       if ( switch_target == old_successor )
       {
-        *(unsigned int *)(block + 40) = new_successor;
+        block->branch_target = new_successor;
         replaced = 1;
       }
       else
       {
         replaced = switch_target == new_successor;
       }
-      for ( chunk = *(unsigned int **)(*(unsigned int *)(block + 52) + 4); chunk; chunk = (unsigned int *)*chunk )
+      for ( chunk = block->case_table->targets; chunk; chunk = chunk->next )
       {
-        entry_count = chunk[1];
+        entry_count = chunk->count;
         for ( entry_index = 0; entry_count > entry_index; ++entry_index )
         {
-          entry = chunk[2 * entry_index + 3];
+          entry = chunk->entries[entry_index].target_block;
           if ( entry == old_successor )
           {
-            chunk[2 * entry_index + 3] = new_successor;
+            chunk->entries[entry_index].target_block = new_successor;
             replaced = 1;
           }
           else if ( entry == new_successor )

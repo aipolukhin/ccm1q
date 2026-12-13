@@ -1,16 +1,12 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
-int mark_items_one(int block)
+void mark_items_one(SdsSourceFlowBlock *block)
 {
-  int result;
-  int statement;
-
-  result = *(unsigned int *)(block + 24);
-  for ( statement = result; statement; statement = result )
+  for ( SdsSourceStatement *statement = block->first_statement; statement; statement = statement->next )
   {
-    if ( *(unsigned char *)(statement + 72) != 3 )
-      *(unsigned char *)(statement + 72) = 1;
-    result = *(unsigned int *)(statement + 4);
+    SdsInvariantWorkItem *item = (SdsInvariantWorkItem *)statement;
+    if ( item->state != SDS_INVARIANT_FIXED )
+      item->state = SDS_INVARIANT_WAITING;
   }
-  return result;
 }

@@ -4,7 +4,7 @@
 int *allocate_natural_loop(int *);
 extern int loop_member_worklist;
 int add_member_listed(int, int, int);
-int dissolve_loop(int, int);
+void dissolve_loop(SdsLoopRecord *parent, SdsLoopRecord *loop);
 int has_unmarked_member(int);
 int loops_share_entry(const SdsLoopRecord *, const SdsLoopRecord *);
 int all_members_listed(int, int);
@@ -55,7 +55,7 @@ unsigned int *add_natural_loop(int header_block, int back_block)
   {
     next_loop = (unsigned int *)*header_loop;
     if ( has_unmarked_member((int)header_loop) )
-      dissolve_loop((int)new_loop, (int)header_loop);
+      dissolve_loop(new_loop, header_loop);
     else
       ++header_loop[5];
   }

@@ -1,17 +1,12 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
-int queue_by_def_class(int);
-int requeue_def_class_one(int flow_block)
+void requeue_def_class_one(SdsSourceFlowBlock *block)
 {
-  int result;
-  int statement_record;
-
-  result = *(unsigned int *)(flow_block + 24);
-  for ( statement_record = result; statement_record; statement_record = result )
+  for ( SdsSourceStatement *statement = block->first_statement; statement; statement = statement->next )
   {
-    if ( *(unsigned char *)(statement_record + 72) == 1 )
-      queue_by_def_class(statement_record);
-    result = *(unsigned int *)(statement_record + 4);
+    SdsInvariantWorkItem *item = (SdsInvariantWorkItem *)statement;
+    if ( item->state == SDS_INVARIANT_WAITING )
+      queue_by_def_class(item);
   }
-  return result;
 }

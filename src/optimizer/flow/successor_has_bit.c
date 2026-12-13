@@ -1,9 +1,10 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "ir_action_codes.h"
 
 int bv_test(unsigned int *, unsigned int);
 int list_contains(unsigned int *, int);
-extern int current_invariant_loop;
+extern SdsLoopRecord *current_invariant_loop;
 int successor_has_bit(int block_address, unsigned int membership_index)
 {
   SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;

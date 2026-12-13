@@ -1,13 +1,13 @@
 /* Dispatch a binary expression to its comma, arithmetic, shift, bitwise or comparison
  * constructor. */
 #include "ccm1q_types.h"
-#include "compiler_operators.h"
+#include "expression_operands.h"
 /* A node begins with its type header. */
 ccm1q_expression_view *make_comma_expression(ccm1q_i32, ccm1q_expression_view *, ccm1q_expression_view *);
 ccm1q_expression_view *make_bitwise_expression(ccm1q_i32, ccm1q_type_header_view *, ccm1q_type_header_view *);
 ccm1q_expression_view *make_shift_expression(ccm1q_i32, ccm1q_type_header_view *, ccm1q_type_header_view *);
 ccm1q_expression_view *make_addition_expression(ccm1q_expression_view *, ccm1q_expression_view *);
-ccm1q_expression_view *make_multiplication_expression(ccm1q_expression_view *, ccm1q_expression_view *);
+SdsExpression *make_multiplication_expression(SdsExpression *, SdsExpression *);
 ccm1q_expression_view *make_comparison_expression(ccm1q_i32, ccm1q_expression_view *, ccm1q_expression_view *);
 ccm1q_expression_view *make_division_expression(ccm1q_expression_view *, ccm1q_expression_view *, ccm1q_i32);
 ccm1q_expression_view *make_remainder_expression(ccm1q_type_header_view *, ccm1q_type_header_view *);
@@ -25,7 +25,7 @@ ccm1q_expression_view *make_binary_expression(ccm1q_i32 opcode, ccm1q_expression
     case EXPR_SUBTRACT:
         return make_subtraction_expression(first, second);
     case EXPR_MULTIPLY:
-        return make_multiplication_expression(first, second);
+        return (ccm1q_expression_view *)make_multiplication_expression((SdsExpression *)first, (SdsExpression *)second);
     case EXPR_DIVIDE:
         return make_division_expression(first, second, 0);
     case EXPR_REMAINDER:

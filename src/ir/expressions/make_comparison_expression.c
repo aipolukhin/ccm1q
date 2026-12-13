@@ -2,7 +2,7 @@
  * preserving operand effects. */
 #include "compiler_abi.h"
 #include "options_file.h"
-#include "compiler_operators.h"
+#include "expression_operands.h"
 
 unsigned char *decay_operand(unsigned char *);
 int copy_words8(unsigned int *, unsigned int *);
@@ -22,7 +22,7 @@ extern char str_unsigned_4[];
 extern unsigned int int_type_header[2];
 SdsExpression *make_comma_expression(int, unsigned char *, unsigned char *);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-int ccm_compare_fp(int, int);
+int ccm_compare_fp(const unsigned int *, const unsigned int *);
 int ccm_header_is_integer(SdsTypeHeader *type_header);
 int nonzero(unsigned int *);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
@@ -46,21 +46,19 @@ SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *
   SdsTypeHeader left_type;
   int left_integer_kind;
   SdsTypeHeader *address_integer_type;
-  SdsDerivationEntry *unsigned_right_value;
+  unsigned int unsigned_right_value;
   SdsExpression *left_node;
-  SdsDerivationEntry *right_value;
+  int right_value;
   unsigned int unsigned_left_value;
   SdsTypeHeader common_type;
   int folded_result;
   int left_value;
-  SdsTypeHeader *right_header;
 
   left_operand = (SdsExpression *)decay_operand(left_operand);
   right_operand = (SdsExpression *)decay_operand(right_operand);
   left_node = left_operand;
-  right_header = &right_operand->type_header;
-  copy_words8(&left_type, left_operand);
-  copy_words8(&right_type, right_header);
+  left_type = left_operand->type_header;
+  right_type = right_operand->type_header;
   common_type.kind_qualifiers = arithmetic_conversion_code(&left_type, &right_type);
   if ( common_type.kind_qualifiers )
   {
@@ -71,17 +69,15 @@ SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *
       right_integer_kind = integer_kind_code(&right_type);
       if ( right_integer_kind )
       {
-        if ( left_node->opcode == EXPR_CONSTANT || CCM1Q_LOW_U8(right_header[1].derivation_index) == 8 )
+        if ( left_node->opcode == EXPR_CONSTANT || right_operand->opcode == EXPR_CONSTANT )
         {
-          if ( left_node->opcode != EXPR_CONSTANT
-            || (left_node->flags & 8) != 0
-            || CCM1Q_LOW_U8(right_header[1].derivation_index) == 8 && (*(unsigned short *)&right_header[1].kind_qualifiers & 8) == 0 )
+          if ( !expression_is_literal(left_node)
+            || expression_is_literal(right_operand) )
           {
-            if ( (left_node->opcode != EXPR_CONSTANT || (left_node->flags & 8) != 0)
-              && CCM1Q_LOW_U8(right_header[1].derivation_index) == 8
-              && (*(unsigned short *)&right_header[1].kind_qualifiers & 8) == 0 )
+            if ( (!expression_is_literal(left_node))
+              && expression_is_literal(right_operand) )
             {
-              narrow_comparison_type(&common_type, (int)right_header[3].derivation_table, (right_integer_kind & 0x20) == 0, left_integer_kind);
+              narrow_comparison_type(&common_type, (int)right_operand->value_or_left, (right_integer_kind & 0x20) == 0, left_integer_kind);
             }
           }
           else
@@ -106,17 +102,15 @@ SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *
     }
     if ( comparison_opcode != EXPR_EQUAL && comparison_opcode != EXPR_NOT_EQUAL )
       goto convert_comparison_operands;
-    if ( left_node->opcode == EXPR_CONSTANT && (left_node->flags & 8) == 0 )
+    if ( expression_is_literal(left_node) )
     {
       constant_swap_operand = left_operand;
       left_operand = right_operand;
       right_operand = constant_swap_operand;
     }
-    right_header = &right_operand->type_header;
-    if ( right_operand->opcode == EXPR_CONSTANT
-      && (*(unsigned short *)&right_header[1].kind_qualifiers & 8) == 0
+    if ( expression_is_literal(right_operand)
       && header_is_bit_field(left_operand)
-      && right_header[3].derivation_table == (SdsDerivationEntry *)1
+      && right_operand->value_or_left == 1
       && backend_type_size_bytes(&left_operand->type_header) == 1 )
     {
       left_operand = (SdsExpression *)make_logical_not(left_operand);
@@ -124,11 +118,10 @@ SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *
         return (SdsExpression *)make_logical_not(left_operand);
       return left_operand;
     }
-    if ( CCM1Q_LOW_U8(right_header[1].derivation_index) == 8
-      && (*(unsigned short *)&right_header[1].kind_qualifiers & 8) == 0
-      && (!ccm_header_is_integer(right_header)
-        ? (right_constant_is_zero = !nonzero(&right_header[3].derivation_table))
-        : (right_constant_is_zero = right_header[3].derivation_table == 0),
+    if ( expression_is_literal(right_operand)
+      && (!ccm_header_is_integer(&right_operand->type_header)
+        ? (right_constant_is_zero = !nonzero(&right_operand->value_or_left))
+        : (right_constant_is_zero = right_operand->value_or_left == 0),
           right_constant_is_zero) )
     {
       left_operand = (SdsExpression *)make_logical_not(left_operand);
@@ -142,13 +135,11 @@ convert_comparison_operands:
       left_operand = backend_convert_expression_type(left_operand, &common_type);
       right_operand = backend_convert_expression_type(right_operand, &common_type);
       left_node = left_operand;
-      right_header = &right_operand->type_header;
       if ( (common_type.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) != 0
-        && (comparison_opcode == EXPR_GREATER && left_node->opcode == EXPR_CONSTANT && (left_node->flags & 8) == 0 && !left_node->value_or_left
+        && (comparison_opcode == EXPR_GREATER && expression_is_literal(left_node) && !left_node->value_or_left
          || comparison_opcode == EXPR_LESS
-         && CCM1Q_LOW_U8(right_header[1].derivation_index) == 8
-         && (*(unsigned short *)&right_header[1].kind_qualifiers & 8) == 0
-         && !right_header[3].derivation_table) )
+         && expression_is_literal(right_operand)
+         && !right_operand->value_or_left) )
       {
         report_format_0x12(str_variable_being_compared_to_ou, (int)str_unsigned_4);
         if ( comparison_opcode == EXPR_GREATER )
@@ -160,10 +151,8 @@ convert_comparison_operands:
         copy_words8(right_operand, int_type_header);
         return make_comma_expression(EXPR_COMMA, left_operand, right_operand);
       }
-      else if ( left_node->opcode != EXPR_CONSTANT
-             || (left_node->flags & 8) != 0
-             || CCM1Q_LOW_U8(right_header[1].derivation_index) != 8
-             || (*(unsigned short *)&right_header[1].kind_qualifiers & 8) != 0 )
+      else if ( !expression_is_literal(left_node)
+             || !expression_is_literal(right_operand) )
       {
         return make_node(comparison_opcode, (unsigned int)left_operand, (unsigned int)right_operand, int_type_header);
       }
@@ -172,17 +161,17 @@ convert_comparison_operands:
         if ( ccm_header_is_integer(&common_type) )
         {
           left_value = left_node->value_or_left;
-          right_value = right_header[3].derivation_table;
+          right_value = right_operand->value_or_left;
         }
         else
         {
-          left_value = ccm_compare_fp((int)&left_node->value_or_left, (int)&right_header[3].derivation_table);
+          left_value = ccm_compare_fp(&left_node->value_or_left, &right_operand->value_or_left);
           right_value = 0;
         }
         folded_result = 0;
         if ( comparison_opcode == EXPR_EQUAL || comparison_opcode == EXPR_NOT_EQUAL )
         {
-          if ( right_value == (SdsDerivationEntry *)left_value )
+          if ( right_value == left_value )
             folded_result = 1;
           if ( comparison_opcode == EXPR_NOT_EQUAL )
             folded_result = !folded_result;
@@ -194,16 +183,16 @@ convert_comparison_operands:
           switch ( comparison_opcode )
           {
             case EXPR_LESS:
-              folded_result = (unsigned int)unsigned_right_value > unsigned_left_value;
+              folded_result = unsigned_right_value > unsigned_left_value;
               break;
             case EXPR_GREATER:
-              folded_result = (unsigned int)unsigned_right_value < unsigned_left_value;
+              folded_result = unsigned_right_value < unsigned_left_value;
               break;
             case EXPR_LESS_EQUAL:
-              folded_result = (unsigned int)unsigned_right_value >= unsigned_left_value;
+              folded_result = unsigned_right_value >= unsigned_left_value;
               break;
             case EXPR_GREATER_EQUAL:
-              folded_result = (unsigned int)unsigned_right_value <= unsigned_left_value;
+              folded_result = unsigned_right_value <= unsigned_left_value;
               break;
             default:
               break;
@@ -214,16 +203,16 @@ convert_comparison_operands:
           switch ( comparison_opcode )
           {
             case EXPR_LESS:
-              folded_result = (int)right_value > left_value;
+              folded_result = right_value > left_value;
               break;
             case EXPR_GREATER:
-              folded_result = (int)right_value < left_value;
+              folded_result = right_value < left_value;
               break;
             case EXPR_LESS_EQUAL:
-              folded_result = (int)right_value >= left_value;
+              folded_result = right_value >= left_value;
               break;
             case EXPR_GREATER_EQUAL:
-              folded_result = (int)right_value <= left_value;
+              folded_result = right_value <= left_value;
               break;
             default:
               break;
@@ -251,7 +240,7 @@ convert_comparison_operands:
     }
     else if ( ccm_header_is_integer(&left_type) )
     {
-      if ( left_node->opcode != EXPR_CONSTANT || (left_node->flags & 8) != 0 || left_node->value_or_left )
+      if ( !expression_is_literal(left_node) || left_node->value_or_left )
         report_message_0x12(str_comparing_pointer_to_integer);
     }
     else
@@ -264,17 +253,15 @@ convert_comparison_operands:
       address_integer_type = integer_type_like(&right_type, 0);
       if ( common_type.kind_qualifiers && !types_assignable(&common_type, &right_type, 4) )
       {
-        if ( (left_node = left_operand, right_header = &right_operand->type_header, comparison_opcode != EXPR_EQUAL) && comparison_opcode != EXPR_NOT_EQUAL
+        if ( (left_node = left_operand, comparison_opcode != EXPR_EQUAL) && comparison_opcode != EXPR_NOT_EQUAL
           || (left_type.derivation_count != 1
            || (left_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) != CCM1Q_TYPE_KIND_VOID
-           || left_node->opcode != EXPR_CONSTANT
-           || (left_node->flags & 8) != 0
+           || !expression_is_literal(left_node)
            || left_node->value_or_left)
           && (right_type.derivation_count != 1
            || (right_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) != CCM1Q_TYPE_KIND_VOID
-           || CCM1Q_LOW_U8(right_header[1].derivation_index) != 8
-           || (*(unsigned short *)&right_header[1].kind_qualifiers & 8) != 0
-           || right_header[3].derivation_table) )
+           || !expression_is_literal(right_operand)
+           || right_operand->value_or_left) )
         {
           report_message_0x12(str_comparing_different_pointer_type);
         }
@@ -283,8 +270,7 @@ convert_comparison_operands:
     }
     else if ( ccm_header_is_integer(&right_type) )
     {
-      right_header = &right_operand->type_header;
-      if ( right_operand->opcode != EXPR_CONSTANT || (*(unsigned short *)&right_header[1].kind_qualifiers & 8) != 0 || right_header[3].derivation_table )
+      if ( !expression_is_literal(right_operand) || right_operand->value_or_left )
         report_message_0x12(str_comparing_pointer_to_integer);
     }
     else
@@ -292,6 +278,6 @@ convert_comparison_operands:
       ccm_raw_template_message(str_invalid_types_for_compare);
       right_operand = (SdsExpression *)make_int_constant(0);
     }
-    return (SdsExpression *)make_comparison_expression(comparison_opcode, (int)left_operand, (int)right_operand);
+    return (SdsExpression *)make_comparison_expression(comparison_opcode, left_operand, right_operand);
   }
 }

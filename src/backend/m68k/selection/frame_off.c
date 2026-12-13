@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
 
 extern char frame_pointer_mode;
 SdsExpression *backend_copy_expression_node(const void *);
@@ -23,7 +24,7 @@ SdsExpression *frame_off(unsigned int member_offset, SdsTypeHeader *offset_type)
   {
     stack_base = backend_copy_expression_node(&stack_pointer_node);
     stack_offset = make_member_offset_constant(member_offset, offset_type);
-    stack_offset->flags |= 8u;
+    stack_offset->flags |= EXPR_STACK_OFFSET;
     return make_addition_expression(stack_base, stack_offset);
   }
   if ( frame_pointer_mode == 3 )

@@ -1,31 +1,34 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
+#include "symbol_kinds.h"
 
 unsigned int *unlink_action(int, int *);
-int drop_label_actions(int block)
+int drop_label_actions(int block_address)
 {
-  int result;
-  int label_symbol;
-  int next_action;
-  int action;
+  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
+  SdsAction *result;
+  SdsSymbol *label_symbol;
+  SdsAction *next_action;
+  SdsAction *action;
 
-  result = *(unsigned int *)(block + 16);
+  result = block->first_action;
   for ( action = result; action; action = next_action )
   {
-    next_action = *(unsigned int *)action;
-    if ( *(unsigned char *)(action + 21) == 5 )
+    next_action = action->next;
+    if ( action->kind == SDS_ACTION_SOURCE_LABEL )
     {
-      label_symbol = *(unsigned int *)(action + 24);
-      if ( *(unsigned char *)(label_symbol + 20) == 20 )
+      label_symbol = action->source_label;
+      if ( label_symbol->record_class == SDS_SYMBOL_USER_LABEL )
       {
-        *(unsigned int *)(label_symbol + 8) |= 8u;
-        unlink_action(block, (int *)action);
+        label_symbol->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
+        unlink_action(block_address, (int *)action);
       }
       else
       {
-        *(unsigned short *)(label_symbol + 18) = 0;
+        label_symbol->saved_token_position = 0;
       }
     }
     result = next_action;
   }
-  return result;
+  return (int)result;
 }

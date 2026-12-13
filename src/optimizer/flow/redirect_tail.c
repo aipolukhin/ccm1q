@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 
 void sub_pred(int, int);
 int add_predecessors(int, int);
@@ -7,28 +8,29 @@ void move_labels(int, int, int, int);
 void set_jump_target(int, int);
 void add_predecessor(int, int);
 int bbc_hascode(int);
-int redirect_tail(int block, int merge_action, int branch_block)
+int redirect_tail(int block_address, int merge_action, int branch_block)
 {
+  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
   int result;
-  int old_target;
+  SdsSourceFlowBlock *old_target;
 
-  if ( *(unsigned char *)(block + 36) == 1 )
+  if ( block->branch_kind == SDS_BRANCH_FALL_THROUGH )
   {
-    sub_pred(*(unsigned int *)block, block);
+    sub_pred((int)block->next, block_address);
   }
   else
   {
-    old_target = *(unsigned int *)(block + 40);
-    add_predecessors(old_target, -1);
-    sub_pred(old_target, block);
+    old_target = block->branch_target;
+    add_predecessors((int)old_target, -1);
+    sub_pred((int)old_target, block_address);
   }
-  remove_code(block, merge_action);
-  move_labels(branch_block, block, merge_action, 0);
-  *(unsigned char *)(block + 36) = 2;
-  set_jump_target(block, branch_block);
-  add_predecessor(branch_block, block);
-  bbc_hascode(block);
-  result = *(unsigned int *)block;
-  *(unsigned int *)(*(unsigned int *)block + 4) |= 0x20000u;
+  remove_code(block_address, merge_action);
+  move_labels(branch_block, block_address, merge_action, 0);
+  block->branch_kind = SDS_BRANCH_JUMP;
+  set_jump_target(block_address, branch_block);
+  add_predecessor(branch_block, block_address);
+  bbc_hascode(block_address);
+  result = (int)block->next;
+  block->next->flags |= SDS_BLOCK_SYNC_STACK_AFTER_JUMP;
   return result;
 }

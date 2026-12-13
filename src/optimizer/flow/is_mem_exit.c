@@ -1,49 +1,51 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 
 int ccm_template_error(char *Source);
 extern char str_is_mem_exit[];
 extern char str_is_mem_exit_2[];
-int is_mem_exit(int block)
+int is_mem_exit(int block_address)
 {
+  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
   int target_index;
-  unsigned int *target_chunk;
+  SdsSwitchCaseChunk *target_chunk;
 
-  switch ( *(unsigned char *)(block + 36) )
+  switch ( block->branch_kind )
   {
-    case 0:
+    case SDS_BRANCH_NONE:
       ccm_template_error(str_is_mem_exit);
       return 0;
-    case 1:
-      if ( !*(unsigned int *)block )
+    case SDS_BRANCH_FALL_THROUGH:
+      if ( !block->next )
       {
         ccm_template_error(str_is_mem_exit_2);
         return 0;
       }
-      return (*(unsigned char *)(*(unsigned int *)block + 5) & 4) == 0;
-    case 2:
-    case 4:
-    case 6:
-    case 7:
-      return (*(unsigned char *)(*(unsigned int *)(block + 40) + 5) & 4) == 0;
-    case 3:
-      return (*(unsigned char *)(*(unsigned int *)(block + 40) + 5) & 4) == 0
-          || *(unsigned int *)block && (*(unsigned char *)(*(unsigned int *)block + 5) & 4) == 0;
-    case 5:
-      if ( (*(unsigned char *)(*(unsigned int *)(block + 40) + 5) & 4) == 0 )
+      return (block->next->flags & SDS_BLOCK_MARKED_LOOP_MEMBER) == 0;
+    case SDS_BRANCH_JUMP:
+    case SDS_BRANCH_RETURN_VALUE:
+    case SDS_BRANCH_RETURN_MEMORY:
+    case SDS_BRANCH_JUMP_WITH_CONDITION:
+      return (block->branch_target->flags & SDS_BLOCK_MARKED_LOOP_MEMBER) == 0;
+    case SDS_BRANCH_CONDITIONAL:
+      return (block->branch_target->flags & SDS_BLOCK_MARKED_LOOP_MEMBER) == 0
+          || block->next && (block->next->flags & SDS_BLOCK_MARKED_LOOP_MEMBER) == 0;
+    case SDS_BRANCH_SWITCH:
+      if ( (block->branch_target->flags & SDS_BLOCK_MARKED_LOOP_MEMBER) == 0 )
         return 1;
-      target_chunk = *(unsigned int **)(*(unsigned int *)(block + 52) + 4);
+      target_chunk = block->case_table->targets;
       break;
     default:
       return 0;
   }
   while ( target_chunk )
   {
-    for ( target_index = 0; (signed int)target_chunk[1] > (signed int)target_index; ++target_index )
+    for ( target_index = 0; (int)target_chunk->count > target_index; ++target_index )
     {
-      if ( (*(unsigned char *)(target_chunk[2 * target_index + 3] + 5) & 4) == 0 )
+      if ( (target_chunk->entries[target_index].target_block->flags & SDS_BLOCK_MARKED_LOOP_MEMBER) == 0 )
         return 1;
     }
-    target_chunk = (unsigned int *)*target_chunk;
+    target_chunk = target_chunk->next;
   }
   return 0;
 }

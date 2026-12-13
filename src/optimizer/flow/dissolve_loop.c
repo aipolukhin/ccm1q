@@ -1,64 +1,44 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
-unsigned int *take_and_add_member(int, int, char, unsigned int *);
+int take_and_add_member(int loop, int block, char member_flags, unsigned int *head_membership);
 void decrement_tree_counts(unsigned int *);
-extern int last_natural_loop;
-extern int loop_roots;
-int dissolve_loop(int parent_record, int loop_record)
-{
-  int result;
-  int member_index;
-  int member_count;
-  unsigned int *member_chunk;
-  int predecessor_loop;
-  unsigned int *last_child;
-  int sibling_walk;
+extern SdsLoopRecord *last_natural_loop;
+extern SdsLoopRecord *loop_roots;
 
-  take_and_add_member(parent_record, *(unsigned int *)(loop_record + 12), *(unsigned char *)(loop_record + 24), (unsigned int *)loop_record);
-  for ( member_chunk = *(unsigned int **)(loop_record + 16); member_chunk; member_chunk = (unsigned int *)*member_chunk )
-  {
-    member_count = member_chunk[1];
-    for ( member_index = 0; member_count > member_index; ++member_index )
-      take_and_add_member(parent_record, member_chunk[member_index + 2], *((unsigned char *)member_chunk + member_index + 104), (unsigned int *)loop_record);
-  }
-  decrement_tree_counts(*(unsigned int **)(loop_record + 8));
-  for ( last_child = *(unsigned int **)(loop_record + 8); last_child && last_child[1]; last_child = (unsigned int *)last_child[1] )
-    ;
+void dissolve_loop(SdsLoopRecord *parent, SdsLoopRecord *loop)
+{
+  take_and_add_member((int)parent, (int)loop->entry_block, loop->entry_flags, (unsigned int *)loop);
+  for ( SdsLoopMembers *members = loop->members; members; members = members->next )
+    for ( unsigned int index = 0; index < members->count; ++index )
+      take_and_add_member((int)parent, (int)members->blocks[index], members->flags[index], (unsigned int *)loop);
+
+  decrement_tree_counts((unsigned int *)loop->first_child);
+  SdsLoopRecord *last_child = loop->first_child;
+  while ( last_child && last_child->next_sibling )
+    last_child = last_child->next_sibling;
   if ( last_child )
   {
-    last_child[1] = *(unsigned int *)(loop_record + 4);
-    *last_child = *(unsigned int *)loop_record;
-    *(unsigned int *)(loop_record + 4) = *(unsigned int *)(loop_record + 8);
-    if ( last_natural_loop == loop_record )
-      last_natural_loop = (int)last_child;
+    last_child->next_sibling = loop->next_sibling;
+    last_child->parent = loop->parent;
+    loop->next_sibling = loop->first_child;
+    if ( last_natural_loop == loop )
+      last_natural_loop = last_child;
   }
-  predecessor_loop = 0;
-  if ( *(unsigned int *)(loop_record + 20) == 1 )
-    sibling_walk = loop_roots;
+
+  SdsLoopRecord **head = loop->pending_count == 1 ? &loop_roots : &loop->parent->first_child;
+  SdsLoopRecord *predecessor = 0;
+  SdsLoopRecord *sibling = *head;
+  while ( sibling != loop )
+  {
+    predecessor = sibling;
+    sibling = sibling->next_sibling;
+  }
+  if ( predecessor )
+    predecessor->next_sibling = loop->next_sibling;
   else
-    sibling_walk = *(unsigned int *)(*(unsigned int *)loop_record + 8);
-  while ( sibling_walk != loop_record )
-  {
-    predecessor_loop = sibling_walk;
-    sibling_walk = *(unsigned int *)(sibling_walk + 4);
-  }
-  if ( predecessor_loop )
-  {
-    *(unsigned int *)(predecessor_loop + 4) = *(unsigned int *)(loop_record + 4);
-  }
-  else if ( *(unsigned int *)(loop_record + 20) == 1 )
-  {
-    loop_roots = *(unsigned int *)(loop_record + 4);
-  }
-  else
-  {
-    *(unsigned int *)(*(unsigned int *)loop_record + 8) = *(unsigned int *)(loop_record + 4);
-  }
-  result = loop_record;
-  if ( last_natural_loop == loop_record )
-  {
-    last_natural_loop = predecessor_loop;
-    return predecessor_loop;
-  }
-  return result;
+    *head = loop->next_sibling;
+
+  if ( last_natural_loop == loop )
+    last_natural_loop = predecessor;
 }

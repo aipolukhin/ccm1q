@@ -10430,7 +10430,7 @@ static uint32_t invariant_analysis_first_block_storage CCM1Q_DATA_AT(invariant_a
 CCM1Q_ZERO_SPAN(4);
 static uint8_t loop_definitions_worklist_storage[8] CCM1Q_DATA_AT(loop_definitions_worklist_storage) = {0};
 static uint8_t temporary_invariant_queue_storage[8] CCM1Q_DATA_AT(temporary_invariant_queue_storage) = {0};
-static uint32_t current_invariant_loop CCM1Q_DATA_AT(current_invariant_loop) = 0;
+static SdsLoopRecord *current_invariant_loop CCM1Q_DATA_AT(current_invariant_loop) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint8_t invariant_queue_storage[8] CCM1Q_DATA_AT(invariant_queue_storage) = {0};
 static uint8_t invariant_candidate_list[8] CCM1Q_DATA_AT(invariant_candidate_list) = {0};

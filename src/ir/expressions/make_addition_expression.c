@@ -1,6 +1,6 @@
 /* Build addition. For a pointer and an integer, scale the integer by the element size. */
 #include "compiler_abi.h"
-#include "compiler_operators.h"
+#include "expression_operands.h"
 
 unsigned char *decay_operand(unsigned char *);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
@@ -16,7 +16,7 @@ int ccm_header_is_integer(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int make_typed_constant(int, unsigned int *);
-int make_multiplication_expression(int, int);
+SdsExpression *make_multiplication_expression(SdsExpression *, SdsExpression *);
 extern char no_pointer_scaling;
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
@@ -68,24 +68,22 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
     {
       byte_pointer_int_type = integer_type_like(&left_node->type_header, 1);
       copy_words8(&result_type, right_type);
-      if ( CCM1Q_LOW_U8(right_type[1].derivation_index) == 12 )
+      if ( right_node->opcode == EXPR_SYMBOL )
         offset_type = (SdsTypeHeader *)size_type;
       else
         offset_type = byte_pointer_int_type;
       right_type = &right_node->type_header;
       copy_words8(right_node, offset_type);
-      normalize_constant((SdsExpression *)right_type);
+      normalize_constant(right_node);
       if ( (left_node->opcode == EXPR_SYMBOL || left_node->opcode == EXPR_PC_RELATIVE_SYMBOL)
-        && CCM1Q_LOW_U8(right_type[1].derivation_index) == 8
-        && (*(unsigned short *)&right_type[1].kind_qualifiers & 8) == 0 )
+        && expression_is_literal(right_node) )
       {
         left_node->high_word_or_right += right_node->value_or_left;
         copy_words8(left_node, &result_type);
         return left_node;
       }
-      else if ( CCM1Q_LOW_U8(right_type[1].derivation_index) != 8
-             || (*(unsigned short *)&right_type[1].kind_qualifiers & 8) != 0
-             || right_type[3].derivation_table )
+      else if ( !expression_is_literal(right_node)
+             || right_node->value_or_left )
       {
         byte_address = convert_for_address(left_node, byte_pointer_int_type);
         byte_offset_sum = make_addition_expression(byte_address, right_node);
@@ -115,12 +113,11 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
         {
           pointee_size = backend_type_size_bytes(&result_type);
           scale_constant = make_typed_constant(pointee_size, pointer_int_type);
-          right_node = (SdsExpression *)make_multiplication_expression((int)right_node, scale_constant);
+          right_node = make_multiplication_expression(right_node, (SdsExpression *)scale_constant);
         }
         right_type = &right_node->type_header;
         if ( (left_node->opcode == EXPR_SYMBOL || left_node->opcode == EXPR_PC_RELATIVE_SYMBOL)
-          && CCM1Q_LOW_U8(right_type[1].derivation_index) == 8
-          && (*(unsigned short *)&right_type[1].kind_qualifiers & 8) == 0 )
+          && expression_is_literal(right_node) )
         {
           left_node->high_word_or_right += right_node->value_or_left;
           return left_node;

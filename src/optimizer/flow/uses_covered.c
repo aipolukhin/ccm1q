@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
 extern int invariant_queue;
 int list_contains(unsigned int *, int);
-extern int current_invariant_loop;
+extern SdsLoopRecord *current_invariant_loop;
 int bv_test(unsigned int *, unsigned int);
 int uses_covered(int definition)
 {
