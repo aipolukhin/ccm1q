@@ -15,9 +15,9 @@ extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
 extern char *align_directive_text;
 extern FILE *asm_output;
 extern int __cdecl lib_flsbuf(int Ch, FILE *File);
-extern char str_012345678_15[];
+extern char switch_alignment_flush_digits[];
 extern int function_alignment;
-extern char str_012345678_13[];
+extern char switch_alignment_digits[];
 extern int __cdecl falls_into(unsigned int *, int);
 extern int __cdecl emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
@@ -204,9 +204,9 @@ int __cdecl switch_sdirect(unsigned int *case_table, unsigned int *switch_action
     {
       lib_fputs(align_directive_text, asm_output);
       if ( --asm_output->_cnt < 0 )
-        lib_flsbuf(str_012345678_15[function_alignment], asm_output);
+        lib_flsbuf(switch_alignment_flush_digits[function_alignment], asm_output);
       else
-        *asm_output->_ptr++ = str_012345678_13[function_alignment];
+        *asm_output->_ptr++ = switch_alignment_digits[function_alignment];
       if ( --asm_output->_cnt < 0 )
       {
         return lib_flsbuf(10, asm_output);

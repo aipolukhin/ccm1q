@@ -17,8 +17,6 @@
 --defsym=ccm_link_make_logical_not=make_logical_not
 --defsym=ccm_link_make_indirection=make_indirection
 --defsym=ccm_link_init_clock=ccm_link_init_clock_3
---defsym=ccm_link_storage=ccm_link_startup_exception_filter
---defsym=ccm_link_storage_3=ccm_link_startup_exception_handler
 --defsym=ccm_link_lib_getenv=rt_getenv
 --defsym=ccm_link_lib_fprintf=rt_fprintf
 --defsym=ccm_link_lib_memcpy=rt_memmove
@@ -141,7 +139,7 @@
 --defsym=header_line_count=ccm_link_header_line_count
 --defsym=assembly_header_lines=ccm_link_header_lines
 --defsym=too_many_header_lines=ccm_link_text_too_many_a_options
---defsym=invalid_options_file=ccm_link_ccm1q_anchor_3
+--defsym=invalid_options_file=ccm_link_bad_options_file_text
 --defsym=option_cursor=ccm_link_option_cursor_storage
 --defsym=virtual_pool_options=ccm_link_virtual_pool_options
 --defsym=fixed_virtual_pool_options=ccm_link_fixed_virtual_pool_options

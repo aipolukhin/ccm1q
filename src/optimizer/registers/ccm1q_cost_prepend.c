@@ -6,7 +6,7 @@
  * a predecessor's zero-offset next cell, identical to its object address. */
 typedef struct ccm1q_cost_link_prefix {
     struct ccm1q_cost_link_prefix *next;
-    ccm1q_u8 unknown_04[16];
+    ccm1q_u8 binding_payload[16];
     struct ccm1q_cost_link_prefix **backlink;
 } ccm1q_cost_link_prefix;
 typedef char ccm1q_backlink_offset[(__builtin_offsetof(ccm1q_cost_link_prefix,backlink)==20)?1:-1];

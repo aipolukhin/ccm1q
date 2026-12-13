@@ -1,5 +1,5 @@
-/* Private ILP32 compatibility candidate. Corpus qualification is mandatory.
- * Compiler code uses a 32-bit stream record; only this layer uses glibc FILE. */
+/* Linux host runtime. Compiler stream records use the i386 layout. This
+ * layer translates their operations to glibc. */
 #define _GNU_SOURCE
 /* Query host metadata and time past 2038 before narrowing to the CRT ABI. */
 #define _FILE_OFFSET_BITS 64
@@ -31,6 +31,7 @@
 #include <sys/stat.h>
 #include <search.h>
 #include <time.h>
+#include "crt_data.h"
 #include "linux_console_tables.h"
 #include "linux_seh_abi.h"
 #include "linux_time32_abi.h"
@@ -73,7 +74,7 @@ static CrtDescriptor descriptors[CRT_DESCRIPTOR_LIMIT];
 extern unsigned int descriptor_limit __asm__("ccm_link_u_number");
 static uint32_t occupied_descriptors[CRT_DESCRIPTOR_LIMIT / CRT_DESCRIPTOR_BLOCK];
 static uint64_t full_descriptor_blocks;
-extern WinFile **windows_streams __asm__("ccm_link_state_148");
+extern WinFile **windows_streams __asm__("ccm_link_windows_streams");
 extern size_t crt_stream_count __asm__("ccm_link_count");
 
 static void init_descriptor_input(CrtDescriptor *descriptor)
@@ -116,8 +117,8 @@ extern WinFile crt_initial_streams[CRT_INITIAL_STREAMS] __asm__("ccm_link_pager_
 extern int sds_main(int argc, char **argv, char **envp);
 extern int native_errno __asm__("ccm_link_lib_errno");   /* (the MSVC runtime's errno, DAT_lib_errno) */
 extern int native_doserrno __asm__("ccm_link_crt_doserrno"); /* Win32 error number */
-extern int native_buffer_allocations __asm__("ccm_link_state_20");
-extern char *native_stdio_buffers[2] __asm__("ccm_link_storage_644");
+extern int native_buffer_allocations __asm__("ccm_link_native_buffer_allocations");
+extern char *native_stdio_buffers[2] __asm__("ccm_link_native_stdio_buffers");
 /* Translate the errno values whose Win32 CRT numbers differ from glibc. */
 static int msvc_errno(int host_errno)
 {
@@ -201,7 +202,7 @@ WinFile *rt_getstream(void)
  * modifiers stop parsing. They leave the flags accumulated so far intact. */
 WinFile *rt_openfile(const char *name, const char *mode, int sharing, WinFile *stream)
 {
-    extern int default_commit_mode __asm__("ccm_link_state_42");
+    extern int default_commit_mode __asm__("ccm_link_default_commit_mode");
     int stream_flags = default_commit_mode;
     int flags;
     switch (*mode) {
@@ -1105,10 +1106,10 @@ rt_unsigned_remainder64(unsigned long long dividend, unsigned long long divisor)
 
 /* The original CRT packs a character class in the low nibble and a
  * transition in the high nibble of each byte in this read-only table. */
-extern const unsigned char crt_format_table[89] __asm__("ccm_link_byte_table_5");
+extern const unsigned char crt_format_table[89] __asm__("ccm_link_crt_format_table");
 extern const uint16_t *native_ctype_table __asm__("ccm_link_lib_pctype");
-extern const char *crt_null_text __asm__("ccm_link_link_address_219");
-extern const uint16_t *crt_null_wide_text __asm__("ccm_link_link_address_221");
+extern const char *crt_null_text __asm__("ccm_link_crt_null_text");
+extern const uint16_t *crt_null_wide_text __asm__("ccm_link_crt_null_wide_text");
 
 _Noreturn void rt_fptrap(void);
 
@@ -1964,20 +1965,6 @@ enum {
     MULTIBYTE_LEAD = 4,
     MULTIBYTE_TRAIL = 8,
     BYTE_VALUE_COUNT = 256
-};
-
-/* Microsoft's byte-type table reserves slot zero for EOF. Each case-fold
- * record contains two inclusive 16-bit character ranges and their deltas. */
-struct multibyte_case_range {
-    uint16_t first;
-    uint16_t last;
-    uint16_t lowercase_delta;
-};
-
-struct msvc_code_page {
-    uint32_t page;
-    struct multibyte_case_range lowercase[2];
-    unsigned char byte_ranges[4][8];
 };
 
 extern unsigned char multibyte_types[BYTE_VALUE_COUNT + 1] __asm__("ccm_link_multibyte_types");
@@ -4254,8 +4241,8 @@ static int open_dos_parent(char *host_path, char **leaf, unsigned int *error)
 
 extern int crt_argc __asm__("ccm_link_argc");
 extern unsigned char **crt_argv __asm__("ccm_link_argv");
-extern const unsigned char *crt_command_line __asm__("ccm_link_state_140");
-extern unsigned char *crt_program_path __asm__("ccm_link_state_24");
+extern const unsigned char *crt_command_line __asm__("ccm_link_crt_command_line");
+extern unsigned char *crt_program_path __asm__("ccm_link_crt_program_path");
 extern unsigned char crt_module_filename[DOS_PATH_CAPACITY] __asm__("ccm_link_command");
 extern CrtWildcardArgument *crt_wildcard_head __asm__("ccm_link_runtime_list_head");
 extern CrtWildcardArgument *crt_wildcard_tail __asm__("ccm_link_runtime_list_tail_address");
@@ -4641,15 +4628,10 @@ enum {
     CRT_MESSAGE_BANNER = 255,
 };
 
-typedef struct {
-    int code;
-    const char *text;
-} CrtErrorMessage;
-
 extern int crt_error_output_mode __asm__("ccm_link_crt_error_output_mode");
 extern int crt_application_type __asm__("ccm_link_crt_application_type");
 extern void (*crt_fatal_exit)(int status) __asm__("ccm_link_crt_fatal_exit");
-extern const CrtErrorMessage crt_error_messages[17] __asm__("ccm_link_value_8");
+extern const CrtErrorMessage crt_error_messages[17] __asm__("ccm_link_crt_error_messages");
 extern void (*crt_message_banner_callback)(void) __asm__("ccm_link_crt_message_banner_callback");
 
 static int crt_errors_use_stderr(void)
@@ -5172,8 +5154,8 @@ static int open_host_file(char *host_path, OpenRequest request, unsigned int *er
  * Make the share decision before any operation that can truncate a file. */
 int rt_sopen(const char *name, int flags, int sharing, ...)
 {
-    extern int default_open_mode __asm__("ccm_link_state_56");
-    extern int creation_mask __asm__("ccm_link_state_22");
+    extern int default_open_mode __asm__("ccm_link_default_open_mode");
+    extern int creation_mask __asm__("ccm_link_creation_mask");
 
     OpenRequest request = {0};
     switch (flags & 3) {
@@ -5558,7 +5540,6 @@ unsigned long rt_strtoul(const char *text, char **end, int radix)
 void *rt_memmove(void *a,const void *b,size_t n){return memmove(a,b,n);}
 _Noreturn void rt_quick_exit(int status);
 
-typedef void (*SignalHandler)(int);
 typedef void (*FloatingSignalHandler)(int, int);
 
 enum {
@@ -5579,26 +5560,7 @@ enum {
 #define CRT_SIGNAL_ERROR ((SignalHandler)-1)
 #define CRT_EXCEPTION_TERMINATE_HANDLER ((SignalHandler)5)
 
-typedef struct CrtExceptionAction {
-    uint32_t status;
-    int signal_number;
-    SignalHandler handler;
-} CrtExceptionAction;
 
-/* The lookups can return the boundary of the action array when a key
- * matches the adjacent index word. These words are retained as data. */
-typedef struct CrtExceptionTable {
-    CrtExceptionAction actions[10];
-    uint32_t first_floating_action;
-    uint32_t floating_action_count;
-    uint32_t action_count;
-    int floating_subcode;
-    const CrtExceptionPointers *exception_pointers;
-} CrtExceptionTable;
-
-_Static_assert(sizeof(CrtExceptionAction) == 12, "CRT exception action");
-_Static_assert(offsetof(CrtExceptionTable, first_floating_action) == 0x78, "CRT exception table");
-_Static_assert(offsetof(CrtExceptionTable, exception_pointers) == 0x88, "CRT exception pointers");
 extern CrtExceptionTable native_exception_table __asm__("ccm_link_crt_exception_actions");
 extern SignalHandler native_interrupt_handler __asm__("ccm_link_crt_interrupt_handler");
 extern SignalHandler native_break_handler __asm__("ccm_link_crt_break_handler");
@@ -5626,11 +5588,11 @@ typedef struct {
 
 static _Thread_local CrtSehRegistration *volatile crt_seh_chain = CRT_SEH_END;
 
-extern const CrtSehScope startup_scope __asm__("ccm_link_record_bytes_4");
-extern const CrtSehScope read_probe_scope __asm__("ccm_link_record_bytes_12");
-extern volatile uintptr_t nlg_destination __asm__("ccm_link_storage_153");
-extern volatile uint32_t nlg_reason __asm__("ccm_link_storage_155");
-extern volatile uintptr_t nlg_frame __asm__("ccm_link_storage_157");
+extern const CrtSehScope startup_scope __asm__("ccm_link_startup_scope");
+extern const CrtSehScope read_probe_scope __asm__("ccm_link_read_probe_scope");
+extern volatile uintptr_t nlg_destination __asm__("ccm_link_nlg_destination");
+extern volatile uint32_t nlg_reason __asm__("ccm_link_nlg_reason");
+extern volatile uintptr_t nlg_frame __asm__("ccm_link_nlg_frame");
 
 /* rt_nlg_notify1/rt_nlg_notify publish the debugger record after obtaining the reason. */
 void __attribute__((force_align_arg_pointer)) rt_record_nlg_event(uintptr_t destination,
@@ -5984,7 +5946,7 @@ int rt_exception_filter(uint32_t status, const CrtExceptionPointers *pointers)
     return CRT_CONTINUE_EXECUTION;
 }
 
-/* rt_startup_exception_filter and rt_startup_exception_handler are the filter and handler in startup's PE scope. */
+/* Match and handle exceptions raised during startup. */
 int rt_startup_exception_filter(CrtSehFrame *frame)
 {
     return rt_exception_filter(frame->exception->record->status, frame->exception);
@@ -6123,17 +6085,16 @@ SignalHandler rt_signal(int signal_number, SignalHandler handler)
     return old;
 }
 
-typedef void (*CrtInitializer)(void);
-extern CrtInitializer crt_optional_initializer __asm__("ccm_link_state_146");
-extern CrtInitializer crt_c_initializers[3] __asm__("ccm_link_first");
-extern CrtInitializer crt_cpp_initializers[1] __asm__("ccm_link_state_2");
-extern CrtInitializer crt_pre_terminators[3] __asm__("ccm_link_state_6");
-extern CrtInitializer crt_terminators[1] __asm__("ccm_link_state_10");
-extern CrtInitializer *crt_exit_callbacks __asm__("ccm_link_state_144");
-extern CrtInitializer *crt_exit_callbacks_end __asm__("ccm_link_state_142");
-extern unsigned char crt_exit_returns __asm__("ccm_link_state_26");
-extern int crt_exit_started __asm__("ccm_link_state_28");
-extern int crt_exit_complete __asm__("ccm_link_state_30");
+extern CrtInitializer crt_optional_initializer __asm__("ccm_link_crt_optional_initializer");
+extern CrtInitializer crt_c_initializers[3] __asm__("ccm_link_crt_c_initializers");
+extern CrtInitializer crt_cpp_initializers[1] __asm__("ccm_link_crt_cpp_initializers");
+extern CrtInitializer crt_pre_terminators[3] __asm__("ccm_link_crt_pre_terminators");
+extern CrtInitializer crt_terminators[1] __asm__("ccm_link_crt_terminators");
+extern CrtInitializer *crt_exit_callbacks __asm__("ccm_link_crt_exit_callbacks");
+extern CrtInitializer *crt_exit_callbacks_end __asm__("ccm_link_crt_exit_callbacks_end");
+extern unsigned char crt_exit_returns __asm__("ccm_link_crt_exit_returns");
+extern int crt_exit_started __asm__("ccm_link_crt_exit_started");
+extern int crt_exit_complete __asm__("ccm_link_crt_exit_complete");
 extern int native_conin __asm__("ccm_link_console_input");
 extern int native_conout __asm__("ccm_link_h_object");
 
@@ -6501,20 +6462,20 @@ int rt_atoi(const char *text)
 }
 
 /* CRT time32 data from the layouts used by rt_ftime and rt_gmtime32. */
-extern int32_t crt_timezone_seconds __asm__("ccm_link_value_12");
-extern int crt_daylight __asm__("ccm_link_value_14");
-extern int32_t crt_daylight_bias __asm__("ccm_link_value_16");
-extern int crt_zone_initialized __asm__("ccm_link_state_54");
-extern int crt_zone_from_os __asm__("ccm_link_state_88");
-extern int32_t crt_dst_start_year __asm__("ccm_link_value_18");
-extern int32_t crt_dst_start_day __asm__("ccm_link_state_46");
-extern int32_t crt_dst_start_ms __asm__("ccm_link_state_48");
-extern int32_t crt_dst_end_year __asm__("ccm_link_value_20");
-extern int32_t crt_dst_end_day __asm__("ccm_link_state_50");
-extern int32_t crt_dst_end_ms __asm__("ccm_link_state_52");
-extern const int crt_regular_month_end[13] __asm__("ccm_link_value_24");
-extern const int crt_leap_month_end[13] __asm__("ccm_link_value_22");
-extern SdsCrtTm32 crt_calendar_buffer __asm__("ccm_link_state_58");
+extern int32_t crt_timezone_seconds __asm__("ccm_link_crt_timezone_seconds");
+extern int crt_daylight __asm__("ccm_link_crt_daylight");
+extern int32_t crt_daylight_bias __asm__("ccm_link_crt_daylight_bias");
+extern int crt_zone_initialized __asm__("ccm_link_crt_zone_initialized");
+extern int crt_zone_from_os __asm__("ccm_link_crt_zone_from_os");
+extern int32_t crt_dst_start_year __asm__("ccm_link_crt_dst_start_year");
+extern int32_t crt_dst_start_day __asm__("ccm_link_crt_dst_start_day");
+extern int32_t crt_dst_start_ms __asm__("ccm_link_crt_dst_start_ms");
+extern int32_t crt_dst_end_year __asm__("ccm_link_crt_dst_end_year");
+extern int32_t crt_dst_end_day __asm__("ccm_link_crt_dst_end_day");
+extern int32_t crt_dst_end_ms __asm__("ccm_link_crt_dst_end_ms");
+extern const int crt_regular_month_end[13] __asm__("ccm_link_crt_regular_month_end");
+extern const int crt_leap_month_end[13] __asm__("ccm_link_crt_leap_month_end");
+extern SdsCrtTm32 crt_calendar_buffer __asm__("ccm_link_crt_calendar_buffer");
 extern SdsCrtTimeb32 crt_clock_epoch __asm__("ccm_link_crt_clock_epoch");
 
 static char crt_standard_name[64] = "PST";

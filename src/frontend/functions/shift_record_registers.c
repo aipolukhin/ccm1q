@@ -4,7 +4,7 @@
 typedef struct SdsRegisterStorageRecord {
     struct SdsRegisterStorageRecord *next;
     unsigned int location_word;
-    unsigned char unknown_08[12];
+    unsigned char location_metadata[12];
     signed char record_class;
 } SdsRegisterStorageRecord;
 

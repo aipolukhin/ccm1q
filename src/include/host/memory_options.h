@@ -1,7 +1,7 @@
 #ifndef CCM1Q_MEMORY_OPTIONS_H
 #define CCM1Q_MEMORY_OPTIONS_H
 
-/* Original pool records at default_pool_options and fixed_pool_options, consumed by vopen. */
+/* Pool configuration read by vopen. */
 typedef struct {
   unsigned short block_size;
   unsigned short buffers_per_set;
@@ -9,7 +9,6 @@ typedef struct {
   unsigned char reserved;
 } SdsVirtualPoolOptions;
 
-/* vopen stores this callback at offset 0x24 in the x86 pool descriptor. */
 typedef void (__cdecl *SdsVirtualPoolLimitHandler)(void);
 
 /* vopen builds this 40-byte descriptor. Each group points to one buffer-pointer
@@ -20,20 +19,20 @@ typedef struct SdsVirtualPool {
   unsigned char buffer_shift;
   unsigned char group_shift;
   unsigned char buffer_index_mask;
-  unsigned char unknown_05;
+  unsigned char index_mask_padding;
   unsigned short buffer_offset_mask;
   unsigned char buffers_per_group;
-  unsigned char unknown_09;
+  unsigned char group_size_padding;
   unsigned short group_capacity;
   unsigned short buffer_bytes;
   unsigned short group_limit_mask;
   unsigned short allocated_groups;
-  unsigned short unknown_12;
+  unsigned short group_cursor_storage;
   unsigned short current_group;
   unsigned short used_bytes;
   unsigned char current_buffer;
   unsigned char cursor_flags;
-  unsigned short unknown_1a;
+  unsigned short cursor_alignment;
   char **current_slot;
   char ***groups;
   SdsVirtualPoolLimitHandler on_limit;
@@ -48,7 +47,7 @@ _Static_assert(sizeof(SdsVirtualPool) == 40
                && __builtin_offsetof(SdsVirtualPool, on_limit) == 0x24, "SDS virtual pool");
 
 
-/* Original option-group table at memory_option_groups and its entries at memory_options. */
+/* Configuration for a group of options with a common syntax. */
 typedef struct {
   char *name;
   void *destination;

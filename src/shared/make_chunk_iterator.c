@@ -1,21 +1,21 @@
 #include "compiler_abi.h"
-extern int __cdecl ccm_template_error(char *Source);
+#include "switch_strategy.h"
+
+extern int __cdecl ccm_template_error(char *message);
 extern char str_chmake[];
-unsigned int *__cdecl make_chunk_iterator(unsigned int *iterator, unsigned int owner, unsigned int index);
 
-unsigned int *__cdecl make_chunk_iterator(unsigned int *iterator, unsigned int owner, unsigned int index)
+SdsSwitchCaseIterator *__cdecl make_chunk_iterator(SdsSwitchCaseIterator *result,
+    unsigned int table, unsigned int case_index)
 {
-  unsigned int whole_index;
-  unsigned int *i;
+  unsigned int index_in_chunk = case_index;
+  SdsSwitchCaseChunk *chunk = *(SdsSwitchCaseChunk **)(table + 44);
 
-  whole_index = index;
-  for ( i = *(unsigned int **)(owner + 44); i && i[1] <= index; i = (unsigned int *)*i )
-    index -= i[1];
-  if ( !i )
+  while (chunk && chunk->count <= index_in_chunk) {
+    index_in_chunk -= chunk->count;
+    chunk = chunk->next;
+  }
+  if (!chunk)
     ccm_template_error(str_chmake);
-  *iterator = whole_index;
-  iterator[1] = (unsigned int)i;
-  iterator[2] = index;
-  iterator[3] = owner;
-  return iterator;
+  *result = (SdsSwitchCaseIterator){case_index, chunk, index_in_chunk, table};
+  return result;
 }

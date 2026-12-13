@@ -65,8 +65,8 @@ extern int __cdecl put_internal_label(unsigned int);
 extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
 extern char *align_directive_text;
 extern int __cdecl lib_flsbuf(int Ch, FILE *File);
-extern char str_012345678_3[];
-extern char str_012345678[];
+extern char string_alignment_flush_digits[];
+extern char string_alignment_digits[];
 extern int __cdecl put_data_directive(int);
 extern short char_type_width;
 extern FILE *__cdecl emit_data_word(int, unsigned int, int);
@@ -565,9 +565,9 @@ finish_pending_label:
               {
                 lib_fputs(align_directive_text, asm_output);
                 if ( --asm_output->_cnt < 0 )
-                  lib_flsbuf(str_012345678_3[current_action->string_alignment], asm_output);
+                  lib_flsbuf(string_alignment_flush_digits[current_action->string_alignment], asm_output);
                 else
-                  *asm_output->_ptr++ = str_012345678[current_action->string_alignment];
+                  *asm_output->_ptr++ = string_alignment_digits[current_action->string_alignment];
               }
               if ( --asm_output->_cnt < 0 )
                 lib_flsbuf(10, asm_output);

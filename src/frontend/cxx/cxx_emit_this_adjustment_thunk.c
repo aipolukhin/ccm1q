@@ -30,7 +30,7 @@ extern SdsExpression *__cdecl make_comma_expression(int, SdsExpression *, SdsExp
 extern SdsExpression *__cdecl convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
 extern int __cdecl parameter_bytes(SdsSymbol *);
 extern SdsExpression *cxx_saved_adjustment_expression;
-extern SdsExpression *__cdecl make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int auxiliary24, SdsTypeHeader *result_type);
+extern SdsExpression *__cdecl make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
 extern char __cdecl cxx_compile_synthesized_function(int, int, SdsSymbol *, SdsDerivationEntry *, int (__cdecl *)(int));
 extern int __cdecl cxx_emit_saved_thunk_tree(int);
 int __cdecl cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record);

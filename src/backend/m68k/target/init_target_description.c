@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
+#include "instruction_rules.h"
 #include "options_file.h"
 extern char *align_directive_text;
 extern char str_align[];
@@ -94,83 +95,31 @@ extern char size_suffix_l_text[];
 extern void disable_pcrel_value_rules();
 extern void disable_pcrel_indirect_rules();
 extern char narrow_8_allowed;
-extern int register_rules[68];
-extern char register_rule_d7;
-extern unsigned int register_rules_1;
-extern char register_rule_d6;
-extern unsigned char ccm1q_anchor_slot_3;
-#define register_rules_2 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_3 + (unsigned int)(4))))
-extern char register_rule_d5;
-extern unsigned char ccm1q_anchor_slot_5;
-#define register_rules_3 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_5 + (unsigned int)(8))))
-extern char register_rule_d4;
-extern unsigned char ccm1q_anchor_slot_7;
-#define register_rules_4 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_7 + (unsigned int)(12))))
-extern char register_rule_d3;
-extern unsigned char ccm1q_anchor_slot_9;
-#define register_rules_5 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_9 + (unsigned int)(16))))
-extern char register_rule_d2;
-extern unsigned char ccm1q_anchor_slot_11;
-#define register_rules_6 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_11 + (unsigned int)(20))))
-extern char register_rule_a5;
-extern unsigned char ccm1q_anchor_slot_13;
-#define register_rules_7 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_13 + (unsigned int)(24))))
-extern char register_rule_a4;
-extern unsigned char ccm1q_anchor_slot_15;
-#define register_rules_8 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_15 + (unsigned int)(28))))
-extern char register_rule_a3;
-extern unsigned char ccm1q_anchor_slot_17;
-#define register_rules_9 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_17 + (unsigned int)(32))))
-extern char register_rule_a2;
-extern unsigned char ccm1q_anchor_slot_19;
-#define register_rules_10 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_19 + (unsigned int)(36))))
-extern char register_rule_a6;
-extern unsigned char ccm1q_anchor_slot_21;
-#define register_rules_11 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_21 + (unsigned int)(40))))
-extern char register_rule_fp7;
-extern unsigned char ccm1q_anchor_slot_23;
-#define register_rules_12 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_23 + (unsigned int)(44))))
-extern char register_rule_fp6;
-extern unsigned char ccm1q_anchor_slot_25;
-#define register_rules_13 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_25 + (unsigned int)(48))))
-extern char register_rule_fp5;
-extern unsigned char ccm1q_anchor_slot_27;
-#define register_rules_14 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_27 + (unsigned int)(52))))
-extern char register_rule_fp4;
-extern unsigned char ccm1q_anchor_slot_29;
-#define register_rules_15 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_29 + (unsigned int)(56))))
-extern char register_rule_fp3;
-extern unsigned char ccm1q_anchor_slot_31;
-#define register_rules_16 (* ((unsigned int *) ((unsigned int)(void *)&ccm1q_anchor_slot_31 + (unsigned int)(60))))
-extern char register_rule_fp2;
+extern SdsInstructionRule *register_rules[REGISTER_RULE_LIST_CAPACITY];
+extern SdsInstructionRule register_rule_d7;
+extern SdsInstructionRule register_rule_d6;
+extern SdsInstructionRule register_rule_d5;
+extern SdsInstructionRule register_rule_d4;
+extern SdsInstructionRule register_rule_d3;
+extern SdsInstructionRule register_rule_d2;
+extern SdsInstructionRule register_rule_a5;
+extern SdsInstructionRule register_rule_a4;
+extern SdsInstructionRule register_rule_a3;
+extern SdsInstructionRule register_rule_a2;
+extern SdsInstructionRule register_rule_a6;
+extern SdsInstructionRule register_rule_fp7;
+extern SdsInstructionRule register_rule_fp6;
+extern SdsInstructionRule register_rule_fp5;
+extern SdsInstructionRule register_rule_fp4;
+extern SdsInstructionRule register_rule_fp3;
+extern SdsInstructionRule register_rule_fp2;
 extern int reserved_registers;
 extern int interrupt_saved_registers;
 extern unsigned int scratch_registers;
 extern unsigned int ccm_internal_stack_adjustment;
 extern int branch_always_code;
 extern int condition_never_code;
-extern int condition_inverse_1;
-extern int condition_inverse_2;
-extern int condition_inverse_3;
-extern int condition_inverse_4;
-extern int condition_inverse_5;
-extern int condition_inverse_6;
-extern int condition_inverse_7;
-extern int condition_inverse_8;
-extern int condition_inverse_9;
-extern int condition_inverse_10;
-extern int condition_inverse_11;
-extern int condition_inverse_12;
-extern int condition_inverse_13;
-extern int condition_inverse_14;
-extern int condition_inverse_15;
-extern int condition_inverse_16;
-extern int condition_inverse_17;
-extern int condition_inverse_18;
-extern int condition_inverse_19;
-extern int condition_inverse_20;
-extern int condition_inverse_21;
-extern int condition_inverse_22;
+extern int condition_code_map[M68K_BRANCH_CODE_COUNT];
 extern char *result_rule_override;
 extern char register_rule_d0_override;
 extern int multiply_method_a;
@@ -182,6 +131,7 @@ int init_target_description()
 {
   char *target_name;
   int rules_end;
+  int branch_code;
 
   align_directive_text = str_align;
   ds_b_directive = str_ds_b;
@@ -284,57 +234,41 @@ int init_target_description()
     }
   }
   narrow_8_allowed = 0;
-  register_rules[0] = (int)&register_rule_d7;
-  register_rules_1 = &register_rule_d6;
-  register_rules_2 = &register_rule_d5;
-  register_rules_3 = &register_rule_d4;
-  register_rules_4 = &register_rule_d3;
-  register_rules_5 = &register_rule_d2;
-  register_rules_6 = &register_rule_a5;
-  register_rules_7 = &register_rule_a4;
-  register_rules_8 = &register_rule_a3;
-  register_rules_9 = &register_rule_a2;
-  register_rules_10 = &register_rule_a6;
-  rules_end = 11;
+  register_rules[0] = &register_rule_d7;
+  register_rules[1] = &register_rule_d6;
+  register_rules[2] = &register_rule_d5;
+  register_rules[3] = &register_rule_d4;
+  register_rules[4] = &register_rule_d3;
+  register_rules[5] = &register_rule_d2;
+  register_rules[6] = &register_rule_a5;
+  register_rules[7] = &register_rule_a4;
+  register_rules[8] = &register_rule_a3;
+  register_rules[9] = &register_rule_a2;
+  register_rules[10] = &register_rule_a6;
+  rules_end = BASE_REGISTER_RULE_COUNT;
   if ( float_rules_flag )
   {
-    register_rules_11 = &register_rule_fp7;
-    register_rules_12 = &register_rule_fp6;
-    register_rules_13 = &register_rule_fp5;
-    register_rules_14 = &register_rule_fp4;
-    register_rules_15 = &register_rule_fp3;
-    register_rules_16 = &register_rule_fp2;
-    rules_end = 17;
+    register_rules[11] = &register_rule_fp7;
+    register_rules[12] = &register_rule_fp6;
+    register_rules[13] = &register_rule_fp5;
+    register_rules[14] = &register_rule_fp4;
+    register_rules[15] = &register_rule_fp3;
+    register_rules[16] = &register_rule_fp2;
+    rules_end += FPU_REGISTER_RULE_COUNT;
   }
   register_rules[rules_end] = 0;
   reserved_registers = 49152;
   interrupt_saved_registers = 771;
   scratch_registers = 197379;
   ccm_internal_stack_adjustment = 0x8000;
-  branch_always_code = 11;
-  condition_never_code = 12;
-  condition_inverse_1 = 2;
-  condition_inverse_2 = 1;
-  condition_inverse_3 = 4;
-  condition_inverse_4 = 3;
-  condition_inverse_5 = 6;
-  condition_inverse_6 = 5;
-  condition_inverse_7 = 8;
-  condition_inverse_8 = 7;
-  condition_inverse_9 = 10;
-  condition_inverse_10 = 9;
-  condition_inverse_11 = 12;
-  condition_inverse_12 = 11;
-  condition_inverse_13 = 14;
-  condition_inverse_14 = 13;
-  condition_inverse_15 = 16;
-  condition_inverse_16 = 15;
-  condition_inverse_17 = 18;
-  condition_inverse_18 = 17;
-  condition_inverse_19 = 20;
-  condition_inverse_20 = 19;
-  condition_inverse_21 = 22;
-  condition_inverse_22 = 21;
+  branch_always_code = M68K_BRANCH_ALWAYS;
+  condition_never_code = M68K_BRANCH_NEVER;
+  /* Each consecutive pair contains a condition and its negation. */
+  for (branch_code = 1; branch_code < M68K_BRANCH_CODE_COUNT; branch_code += 2)
+  {
+    condition_code_map[branch_code] = branch_code + 1;
+    condition_code_map[branch_code + 1] = branch_code;
+  }
   if ( compiler_options.force_d0_result_rule )
     result_rule_override = &register_rule_d0_override;
   if ( compiler_options.code_size_preference == -1 || compiler_options.code_size_preference == 1 )

@@ -32,7 +32,7 @@ typedef struct SdsLoopMembers {
 } SdsLoopMembers;
 
 typedef struct SdsLoopRecord {
-    unsigned int unknown_00;
+    unsigned int loop_header_storage;
     struct SdsLoopRecord *next_sibling;
     struct SdsLoopRecord *first_child;
     SdsSourceFlowBlock *entry_block;
@@ -44,7 +44,7 @@ typedef struct SdsLoopMembership {
     struct SdsLoopMembership *next;
 } SdsLoopMembership;
 
-/* list_contains walks the block membership chain at +0x88. take_and_add_member removes its head. */
+/* Loop membership uses a separate chain for each flow block. */
 _Static_assert(__builtin_offsetof(SdsSourceFlowBlock, loop_membership) == 0x88,
                "loop membership head in a source flow block");
 

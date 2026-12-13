@@ -4,10 +4,10 @@ extern int __cdecl header_is_function(SdsTypeHeader *type_header);
 extern int __cdecl ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 extern unsigned int __cdecl make_symbol_node(int, SdsTypeHeader *source);
 extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern char second_frame_base_node;
+extern SdsExpression second_frame_base_node;
 extern SdsExpression *__cdecl make_addition_expression(SdsExpression *first, SdsExpression *second);
 extern char second_frame_used;
-extern char base_register_node;
+extern SdsExpression base_register_node;
 extern char third_frame_used;
 SdsExpression *__cdecl make_symbol_reference(int symbol, SdsTypeHeader *type_header, int clear_const);
 

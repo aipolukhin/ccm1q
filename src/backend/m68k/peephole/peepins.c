@@ -1,16 +1,14 @@
 #include "compiler_abi.h"
+#include "peephole_state.h"
 #include "options_file.h"
 extern int __cdecl lib_strcmp(const char *Str1, const char *Str2);
-extern char peep_window_text_2[];
-extern int peep_window_state;
-extern char peep_stage_2;
-extern char peep_stage_2_label;
-extern char peep_window_text_3[];
-extern char peep_window_text_6[];
-extern char peep_stage_6;
-extern char peep_stage_6_label;
-extern char peep_stage_3;
-extern char peep_stage_3_label;
+extern char peephole_word_increment_pattern[];
+extern enum PeepholeState peephole_state;
+extern PeepholeStage peephole_after_move_and_increment;
+extern char peephole_word_test_pattern[];
+extern char peephole_compare_increment_pattern[];
+extern PeepholeStage peephole_after_compare_of_increment;
+extern PeepholeStage peephole_after_test_of_move_destination;
 extern int peep_emit_rewrite_prefix(void);
 extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
 extern char peep_rewrite_text[];
@@ -21,45 +19,36 @@ extern int ccm_new_internal_name_id();
 extern int __cdecl put_internal_label_line(unsigned int);
 extern char str_bra[];
 extern char str_bne_3[];
-extern char peep_window_text_5[];
-extern char peep_window_text_7[];
-extern char peep_window_text_8[];
-extern char peep_stage_7;
-extern char peep_stage_7_label;
-extern char peep_stage_5;
-extern char peep_stage_5_label;
-extern char peep_stage_8;
-extern char peep_stage_8_label;
-extern char peep_window_text_11[];
-extern char peep_stage_11;
-extern char peep_stage_11_label;
+extern char peephole_compare_decrement_pattern[];
+extern char peephole_move_decrement_pattern[];
+extern char peephole_increment_destination_pattern[];
+extern PeepholeStage peephole_after_move_of_decrement;
+extern PeepholeStage peephole_after_compare_of_decrement;
+extern PeepholeStage peephole_after_increment_of_move_destination;
+extern char peephole_move_from_address_pattern[];
+extern PeepholeStage peephole_after_move_from_address_register;
 extern char peep_branch_prefix[];
-extern char peep_rewrite_text_11[];
-extern int __cdecl peep_put_stage(char *Str, int, int);
-extern char peep_window_text_20_end[];
-extern char peep_stage_20;
+extern char peephole_long_test_replacement[];
+extern char peephole_reverse_long_move_pattern[];
+extern PeepholeStage peephole_after_long_register_move;
 extern char peep_label_dangling;
 extern int __cdecl peeplab(char *Source, size_t Count);
 extern char *__cdecl lib_strcpy(char *Destination, const char *Source);
 extern char peep_window_move_w_line[256];
-extern char peep_stage_1;
-extern char peep_stage_1_label;
+extern PeepholeStage peephole_after_word_move;
 extern char str_subq_w_1_d[];
 extern char peep_window_subq_line[256];
-extern char peep_stage_4;
-extern char peep_stage_4_label;
+extern PeepholeStage peephole_after_word_decrement;
 extern char str_move_w_d[];
 extern char peep_move_w_comma_d[];
 extern short function_pointer_width;
 extern char str_move_l_d[];
 extern char peep_move_l_comma_a[];
 extern char peep_window_move_l_line[256];
-extern char peep_stage_10;
-extern char peep_stage_10_label;
+extern PeepholeStage peephole_after_move_to_address_register;
 extern char str_move_l_d_3[];
 extern char peep_move_l_comma_d[];
 extern char peep_window_move_l_pair_line[256];
-extern char peep_stage_20_label;
 char __cdecl peepins(char *line, char *instruction);
 
 char __cdecl peepins(char *line, char *instruction)
@@ -67,44 +56,44 @@ char __cdecl peepins(char *line, char *instruction)
   int last_value;
   unsigned int internal_label;
 
-  switch ( peep_window_state )
+  switch ( peephole_state )
   {
-    case 1:
-      last_value = lib_strcmp(instruction, peep_window_text_2);
+    case PEEPHOLE_AFTER_WORD_MOVE:
+      last_value = lib_strcmp(instruction, peephole_word_increment_pattern);
       if ( last_value )
         goto flush_dangling_label;
-      peep_window_state = 2;
-      peep_stage_2 = 0;
-      peep_stage_2_label = 0;
+      peephole_state = PEEPHOLE_AFTER_MOVE_AND_INCREMENT;
+      peephole_after_move_and_increment.comments[0] = 0;
+      peephole_after_move_and_increment.label[0] = 0;
       break;
-    case 2:
-      last_value = lib_strcmp(instruction, peep_window_text_3);
+    case PEEPHOLE_AFTER_MOVE_AND_INCREMENT:
+      last_value = lib_strcmp(instruction, peephole_word_test_pattern);
       if ( last_value )
       {
-        last_value = lib_strcmp(instruction, peep_window_text_6);
+        last_value = lib_strcmp(instruction, peephole_compare_increment_pattern);
         if ( last_value )
           goto flush_dangling_label;
-        peep_window_state = 6;
-        peep_stage_6 = 0;
-        peep_stage_6_label = 0;
+        peephole_state = PEEPHOLE_AFTER_COMPARE_OF_INCREMENT;
+        peephole_after_compare_of_increment.comments[0] = 0;
+        peephole_after_compare_of_increment.label[0] = 0;
       }
       else
       {
-        peep_window_state = 3;
-        peep_stage_3 = 0;
-        peep_stage_3_label = 0;
+        peephole_state = PEEPHOLE_AFTER_TEST_OF_MOVE_DESTINATION;
+        peephole_after_test_of_move_destination.comments[0] = 0;
+        peephole_after_test_of_move_destination.label[0] = 0;
       }
       break;
-    case 3:
-    case 5:
-    case 6:
-    case 8:
+    case PEEPHOLE_AFTER_TEST_OF_MOVE_DESTINATION:
+    case PEEPHOLE_AFTER_COMPARE_OF_DECREMENT:
+    case PEEPHOLE_AFTER_COMPARE_OF_INCREMENT:
+    case PEEPHOLE_AFTER_INCREMENT_OF_MOVE_DESTINATION:
       if ( !lib_strncmp(line, str_bne_3, 5u) )
       {
         peep_emit_rewrite_prefix();
         lib_fputs(peep_rewrite_text, asm_output);
         CCM1Q_LOW_U8(last_value) = lib_fputs(line + 5, asm_output);
-        peep_window_state = 0;
+        peephole_state = PEEPHOLE_IDLE;
       }
       else
       {
@@ -117,60 +106,60 @@ char __cdecl peepins(char *line, char *instruction)
         lib_fputs(str_bra, asm_output);
         lib_fputs(line + 5, asm_output);
         CCM1Q_LOW_U8(last_value) = put_internal_label_line(internal_label);
-        peep_window_state = 0;
+        peephole_state = PEEPHOLE_IDLE;
       }
       break;
-    case 4:
-      last_value = lib_strcmp(instruction, peep_window_text_5);
+    case PEEPHOLE_AFTER_WORD_DECREMENT:
+      last_value = lib_strcmp(instruction, peephole_compare_decrement_pattern);
       if ( last_value )
       {
-        if ( lib_strncmp(instruction, peep_window_text_7, 0xBu) || !instruction[11] || lib_strcmp(instruction + 12, &peep_window_text_7[12]) )
+        if ( lib_strncmp(instruction, peephole_move_decrement_pattern, 0xBu) || !instruction[11] || lib_strcmp(instruction + 12, &peephole_move_decrement_pattern[12]) )
           goto flush_dangling_label;
-        peep_window_state = 7;
-        peep_window_text_8[11] = instruction[11];
-        peep_window_text_7[11] = peep_window_text_8[11];
-        peep_stage_7 = 0;
-        peep_stage_7_label = 0;
-        CCM1Q_LOW_U8(last_value) = peep_window_text_8[11];
+        peephole_state = PEEPHOLE_AFTER_MOVE_OF_DECREMENT;
+        peephole_increment_destination_pattern[11] = instruction[11];
+        peephole_move_decrement_pattern[11] = peephole_increment_destination_pattern[11];
+        peephole_after_move_of_decrement.comments[0] = 0;
+        peephole_after_move_of_decrement.label[0] = 0;
+        CCM1Q_LOW_U8(last_value) = peephole_increment_destination_pattern[11];
       }
       else
       {
-        peep_window_state = 5;
-        peep_stage_5 = 0;
-        peep_stage_5_label = 0;
+        peephole_state = PEEPHOLE_AFTER_COMPARE_OF_DECREMENT;
+        peephole_after_compare_of_decrement.comments[0] = 0;
+        peephole_after_compare_of_decrement.label[0] = 0;
       }
       break;
-    case 7:
-      last_value = lib_strcmp(instruction, peep_window_text_8);
+    case PEEPHOLE_AFTER_MOVE_OF_DECREMENT:
+      last_value = lib_strcmp(instruction, peephole_increment_destination_pattern);
       if ( last_value )
         goto flush_dangling_label;
-      peep_window_state = 8;
-      peep_stage_8 = 0;
-      peep_stage_8_label = 0;
+      peephole_state = PEEPHOLE_AFTER_INCREMENT_OF_MOVE_DESTINATION;
+      peephole_after_increment_of_move_destination.comments[0] = 0;
+      peephole_after_increment_of_move_destination.label[0] = 0;
       break;
-    case 10:
-      last_value = lib_strcmp(instruction, peep_window_text_11);
+    case PEEPHOLE_AFTER_MOVE_TO_ADDRESS_REGISTER:
+      last_value = lib_strcmp(instruction, peephole_move_from_address_pattern);
       if ( last_value )
         goto flush_dangling_label;
-      peep_window_state = 11;
-      peep_stage_11 = 0;
-      peep_stage_11_label = 0;
+      peephole_state = PEEPHOLE_AFTER_MOVE_FROM_ADDRESS_REGISTER;
+      peephole_after_move_from_address_register.comments[0] = 0;
+      peephole_after_move_from_address_register.label[0] = 0;
       break;
-    case 11:
+    case PEEPHOLE_AFTER_MOVE_FROM_ADDRESS_REGISTER:
       if ( lib_strncmp(line, peep_branch_prefix, 2u) || !line[2] || !line[3] || line[4] != 9 )
         goto flush_dangling_label;
       peep_emit_rewrite_prefix();
-      lib_fputs(peep_rewrite_text_11, asm_output);
-      peep_put_stage(&peep_stage_11, 0, 0);
+      lib_fputs(peephole_long_test_replacement, asm_output);
+      peep_put_stage(&peephole_after_move_from_address_register, 0, 0);
       CCM1Q_LOW_U8(last_value) = lib_fputs(line, asm_output);
-      peep_window_state = 0;
+      peephole_state = PEEPHOLE_IDLE;
       break;
-    case 20:
-      if ( lib_strcmp(instruction, peep_window_text_20_end) )
+    case PEEPHOLE_AFTER_LONG_REGISTER_MOVE:
+      if ( lib_strcmp(instruction, peephole_reverse_long_move_pattern) )
         goto flush_dangling_label;
       peep_emit_rewrite_prefix();
-      CCM1Q_LOW_U8(last_value) = peep_put_stage(&peep_stage_20, 0, 0);
-      peep_window_state = 0;
+      CCM1Q_LOW_U8(last_value) = peep_put_stage(&peephole_after_long_register_move, 0, 0);
+      peephole_state = PEEPHOLE_IDLE;
       break;
     default:
 flush_dangling_label:
@@ -186,13 +175,13 @@ flush_dangling_label:
         {
           lib_strcpy(peep_window_move_w_line, line);
           peep_rewrite_text[6] = instruction[8];
-          peep_window_text_6[11] = peep_rewrite_text[6];
-          peep_window_text_2[13] = peep_rewrite_text[6];
+          peephole_compare_increment_pattern[11] = peep_rewrite_text[6];
+          peephole_word_increment_pattern[13] = peep_rewrite_text[6];
           CCM1Q_LOW_U8(last_value) = instruction[11];
-          peep_window_text_3[7] = last_value;
-          peep_stage_1 = 0;
-          peep_stage_1_label = 0;
-          peep_window_state = 1;
+          peephole_word_test_pattern[7] = last_value;
+          peephole_after_word_move.comments[0] = 0;
+          peephole_after_word_move.label[0] = 0;
+          peephole_state = PEEPHOLE_AFTER_WORD_MOVE;
         }
         else
         {
@@ -204,17 +193,17 @@ flush_dangling_label:
             {
               lib_strcpy(peep_window_subq_line, line);
               peep_rewrite_text[6] = instruction[13];
-              peep_window_text_5[11] = peep_rewrite_text[6];
+              peephole_compare_decrement_pattern[11] = peep_rewrite_text[6];
               CCM1Q_LOW_U8(last_value) = instruction[13];
-              peep_window_text_7[8] = last_value;
-              peep_stage_4 = 0;
-              peep_stage_4_label = 0;
-              peep_window_state = 4;
+              peephole_move_decrement_pattern[8] = last_value;
+              peephole_after_word_decrement.comments[0] = 0;
+              peephole_after_word_decrement.label[0] = 0;
+              peephole_state = PEEPHOLE_AFTER_WORD_DECREMENT;
             }
           }
         }
       }
-      if ( !peep_window_state )
+      if ( peephole_state == PEEPHOLE_IDLE )
       {
         last_value = lib_strncmp(instruction, str_move_l_d, 8u);
         if ( !last_value )
@@ -235,13 +224,13 @@ flush_dangling_label:
                   if ( !(unsigned char)last_value )
                   {
                     lib_strcpy(peep_window_move_l_line, line);
-                    peep_window_text_11[11] = instruction[8];
-                    peep_window_text_11[8] = instruction[11];
+                    peephole_move_from_address_pattern[11] = instruction[8];
+                    peephole_move_from_address_pattern[8] = instruction[11];
                     CCM1Q_LOW_U8(last_value) = instruction[8];
-                    peep_rewrite_text_11[8] = last_value;
-                    peep_stage_10 = 0;
-                    peep_stage_10_label = 0;
-                    peep_window_state = 10;
+                    peephole_long_test_replacement[8] = last_value;
+                    peephole_after_move_to_address_register.comments[0] = 0;
+                    peephole_after_move_to_address_register.label[0] = 0;
+                    peephole_state = PEEPHOLE_AFTER_MOVE_TO_ADDRESS_REGISTER;
                   }
                 }
               }
@@ -249,7 +238,7 @@ flush_dangling_label:
           }
         }
       }
-      if ( !peep_window_state )
+      if ( peephole_state == PEEPHOLE_IDLE )
       {
         last_value = lib_strncmp(instruction, str_move_l_d_3, 8u);
         if ( !last_value )
@@ -273,12 +262,12 @@ flush_dangling_label:
                     if ( last_value != instruction[11] )
                     {
                       lib_strcpy(peep_window_move_l_pair_line, line);
-                      peep_window_text_20_end[11] = instruction[8];
+                      peephole_reverse_long_move_pattern[11] = instruction[8];
                       CCM1Q_LOW_U8(last_value) = instruction[11];
-                      peep_window_text_20_end[8] = last_value;
-                      peep_stage_20 = 0;
-                      peep_stage_20_label = 0;
-                      peep_window_state = 20;
+                      peephole_reverse_long_move_pattern[8] = last_value;
+                      peephole_after_long_register_move.comments[0] = 0;
+                      peephole_after_long_register_move.label[0] = 0;
+                      peephole_state = PEEPHOLE_AFTER_LONG_REGISTER_MOVE;
                     }
                   }
                 }
@@ -287,7 +276,7 @@ flush_dangling_label:
           }
         }
       }
-      if ( !peep_window_state )
+      if ( peephole_state == PEEPHOLE_IDLE )
       {
         CCM1Q_LOW_U8(last_value) = lib_fputs(line, asm_output);
         peep_label_dangling = 0;

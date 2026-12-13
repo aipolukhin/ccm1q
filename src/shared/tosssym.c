@@ -6,7 +6,7 @@ extern char __cdecl ccm_template_error(char *Source);
 extern char str_tosssym_no_barg2[];
 extern int __cdecl report_warning_with_text(char *Format, int);
 extern char unknown_function_argument_size_warning;
-extern int __cdecl descriptor_count_applies(unsigned int flags_04);
+extern int __cdecl descriptor_count_applies(unsigned int flags_and_parameter_count);
 extern int __cdecl header_is_function(SdsTypeHeader *type_header);
 extern char *__cdecl format_number(char *Destination, unsigned int, int);
 extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);

@@ -1,7 +1,6 @@
-/* Expand a matched backend rule and reserve its temporaries. Selector 9 can reuse the
- * tracked special temporary. */
+/* Expand a matched backend rule and reserve its temporary registers. */
 #include "ccm1q_types.h"
-#include "compiler_operators.h"
+#include "instruction_rules.h"
 extern ccm1q_u8 ccm_special_temporary_selected;
 extern ccm1q_u8 ccm_special_temporary_mode;
 extern ccm1q_instruction_rule_view ***__cdecl ccm_temporary_lists(int);
@@ -20,9 +19,7 @@ extern char *ccm_left_operand;
 extern char *ccm_right_operand;
 extern char *ccm_output_cursor;
 extern char ccm_output_storage;
-extern int ccm_output_state_44;
-extern int ccm_output_state_40;
-extern int ccm_output_state_3c;
+extern ccm1q_u32 rule_output_scratch[3];
 extern int ccm_internal_name_ids[];
 extern int ccm_temporary_count;
 extern ccm1q_instruction_rule_view **ccm_selected_temporaries;
@@ -48,7 +45,8 @@ ccm1q_u32 __cdecl ccm_expand_rule(ccm1q_instruction_rule_view *record,
 
     ccm_special_temporary_selected=0;
     ccm_special_temporary_mode=0;
-    if(record->temporary_selector && record->temporary_selector!=255 && record->node_opcode!=EXPR_REGISTER) {
+    if(record->temporary_selector != TEMPORARY_NONE &&
+       record->temporary_selector != TEMPORARY_DISABLED && record->node_opcode != EXPR_REGISTER) {
         slot_lists=ccm_temporary_lists(record->temporary_selector);
         if(ccm_special_temporary_mode) {
             ccm_copy_header_words(&slot_header,node);
@@ -78,9 +76,7 @@ ccm1q_u32 __cdecl ccm_expand_rule(ccm1q_instruction_rule_view *record,
     ccm_left_operand=left;
     ccm_right_operand=right;
     ccm_output_cursor=&ccm_output_storage;
-    ccm_output_state_44=0;
-    ccm_output_state_40=0;
-    ccm_output_state_3c=0;
+    __builtin_memset(rule_output_scratch, 0, sizeof(rule_output_scratch));
     ccm_internal_name_ids[0]=0;
     ccm_temporary_count=count;
     ccm_selected_temporaries=choices;

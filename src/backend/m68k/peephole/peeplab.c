@@ -1,18 +1,19 @@
 #include "compiler_abi.h"
-extern char peep_stage_1;
-extern char peep_stage_2;
-extern char peep_stage_3;
-extern char peep_stage_4;
-extern char peep_stage_5;
-extern char peep_stage_6;
-extern char peep_stage_7;
-extern char peep_stage_8;
-extern char peep_stage_10;
-extern char peep_stage_11;
-extern char peep_stage_20;
+#include "peephole_state.h"
+extern PeepholeStage peephole_after_word_move;
+extern PeepholeStage peephole_after_move_and_increment;
+extern PeepholeStage peephole_after_test_of_move_destination;
+extern PeepholeStage peephole_after_word_decrement;
+extern PeepholeStage peephole_after_compare_of_decrement;
+extern PeepholeStage peephole_after_compare_of_increment;
+extern PeepholeStage peephole_after_move_of_decrement;
+extern PeepholeStage peephole_after_increment_of_move_destination;
+extern PeepholeStage peephole_after_move_to_address_register;
+extern PeepholeStage peephole_after_move_from_address_register;
+extern PeepholeStage peephole_after_long_register_move;
 extern int __cdecl ccm_template_error(char *Source);
 extern char str_peeplab_bad_state[];
-extern int peep_window_state;
+extern enum PeepholeState peephole_state;
 extern unsigned int __cdecl peep_abort_window(bool);
 extern char str_peeplab[];
 extern char *__cdecl lib_strncpy(char *Destination, const char *Source, size_t Count);
@@ -21,47 +22,47 @@ int __cdecl peeplab(char *label_text, size_t length);
 
 int __cdecl peeplab(char *label_text, size_t length)
 {
-  char *stage;
+  PeepholeStage *stage;
   int label_open;
 
   if ( label_text && is_statement_label(label_text, length) )
   {
-    switch ( peep_window_state )
+    switch ( peephole_state )
     {
-      case 0:
+      case PEEPHOLE_IDLE:
         goto reset_label_scan;
-      case 1:
-        stage = &peep_stage_1;
+      case PEEPHOLE_AFTER_WORD_MOVE:
+        stage = &peephole_after_word_move;
         break;
-      case 2:
-        stage = &peep_stage_2;
+      case PEEPHOLE_AFTER_MOVE_AND_INCREMENT:
+        stage = &peephole_after_move_and_increment;
         break;
-      case 3:
-        stage = &peep_stage_3;
+      case PEEPHOLE_AFTER_TEST_OF_MOVE_DESTINATION:
+        stage = &peephole_after_test_of_move_destination;
         break;
-      case 4:
-        stage = &peep_stage_4;
+      case PEEPHOLE_AFTER_WORD_DECREMENT:
+        stage = &peephole_after_word_decrement;
         break;
-      case 5:
-        stage = &peep_stage_5;
+      case PEEPHOLE_AFTER_COMPARE_OF_DECREMENT:
+        stage = &peephole_after_compare_of_decrement;
         break;
-      case 6:
-        stage = &peep_stage_6;
+      case PEEPHOLE_AFTER_COMPARE_OF_INCREMENT:
+        stage = &peephole_after_compare_of_increment;
         break;
-      case 7:
-        stage = &peep_stage_7;
+      case PEEPHOLE_AFTER_MOVE_OF_DECREMENT:
+        stage = &peephole_after_move_of_decrement;
         break;
-      case 8:
-        stage = &peep_stage_8;
+      case PEEPHOLE_AFTER_INCREMENT_OF_MOVE_DESTINATION:
+        stage = &peephole_after_increment_of_move_destination;
         break;
-      case 10:
-        stage = &peep_stage_10;
+      case PEEPHOLE_AFTER_MOVE_TO_ADDRESS_REGISTER:
+        stage = &peephole_after_move_to_address_register;
         break;
-      case 11:
-        stage = &peep_stage_11;
+      case PEEPHOLE_AFTER_MOVE_FROM_ADDRESS_REGISTER:
+        stage = &peephole_after_move_from_address_register;
         break;
-      case 20:
-        stage = &peep_stage_20;
+      case PEEPHOLE_AFTER_LONG_REGISTER_MOVE:
+        stage = &peephole_after_long_register_move;
         break;
       default:
         ccm_template_error(str_peeplab_bad_state);
@@ -71,17 +72,17 @@ reset_label_scan:
     }
     if ( stage )
     {
-      if ( stage[512] )
+      if ( stage->label[0] )
       {
         peep_abort_window(1);
         return 1;
       }
       else
       {
-        if ( (int)(length + 1) > 17 )
+        if ( (int)(length + 1) > (int)sizeof(stage->label) )
           ccm_template_error(str_peeplab);
-        lib_strncpy(stage + 512, label_text, length);
-        stage[length + 512] = 0;
+        lib_strncpy(stage->label, label_text, length);
+        stage->label[length] = 0;
         return 0;
       }
     }

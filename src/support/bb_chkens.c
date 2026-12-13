@@ -3,7 +3,7 @@
 
 typedef struct {
   SdsBasicBlock header;
-  unsigned int unknown_2c;
+  unsigned int branch_exit_storage;
   SdsExpression *exit_expression;
 } BlockExitView;
 

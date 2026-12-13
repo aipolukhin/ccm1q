@@ -2,10 +2,9 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
-typedef struct ccm_recur_slot24 ccm_recur_slot24;
-/* 128 */
+typedef struct SdsTailCallArgument SdsTailCallArgument;
 #pragma pack(push, 4)
-struct ccm_recur_slot24
+struct SdsTailCallArgument
 {
   unsigned int formal_record;
   unsigned int formal_variable;
@@ -57,7 +56,7 @@ int __cdecl opt_recur(int flow_block, int flow_statement, int call_node)
   SdsSymbol *function_descriptor;
   SdsSymbol *cursor;
   SdsExpression *argument_effects;
-  ccm_recur_slot24 recursion_slots[16];
+  SdsTailCallArgument recursion_slots[16];
   int formal_count;
   unsigned int argument_list;
   SdsTypeHeader callee_type;

@@ -5,6 +5,22 @@
 
 struct SdsInstructionRule;
 
+enum M68kTemporaryRequirement {
+    TEMPORARY_NONE = 0,
+    TEMPORARY_INTEGER = 1,
+    TEMPORARY_INTEGER_PAIR = 2,
+    TEMPORARY_THREE_COUNT_AND_INDEX = 3,
+    TEMPORARY_TWO_INDEX = 4,
+    TEMPORARY_FOUR_PREFERRED_REGISTERS = 5,
+    TEMPORARY_SUPPLEMENTARY_REGISTER = 6,
+    TEMPORARY_INDEX = 7,
+    TEMPORARY_WIDE_INTEGER = 8,
+    TEMPORARY_SPECIAL_REGISTER = 9,
+    TEMPORARY_DISABLED = 255,
+};
+
+struct SdsInstructionRule ***__cdecl temporary_requirements(int selector);
+
 enum M68kConditionValueWidth {
     M68K_CONDITION_VALUE_BYTE,
     M68K_CONDITION_VALUE_WORD,
@@ -13,6 +29,20 @@ enum M68kConditionValueWidth {
 };
 
 enum { M68K_CONDITION_FPU_FALSE = 13 };
+
+/* Register preferences end in a null entry. The final six candidates need an FPU. */
+enum {
+    BASE_REGISTER_RULE_COUNT = 11,
+    FPU_REGISTER_RULE_COUNT = 6,
+    REGISTER_RULE_LIST_CAPACITY = BASE_REGISTER_RULE_COUNT + FPU_REGISTER_RULE_COUNT + 1
+};
+
+enum {
+    M68K_BRANCH_ALWAYS = 11,
+    M68K_BRANCH_NEVER = 12,
+    M68K_BRANCH_CODE_COUNT = 23
+};
+
 
 
 /* Match an operand with another list at the same expression level. */

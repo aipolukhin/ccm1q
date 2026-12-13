@@ -1,25 +1,19 @@
 #include "compiler_abi.h"
+#include "switch_strategy.h"
 
-/* A table-cost iterator occupies four words. */
- typedef struct ccm_iterator16 { unsigned int index00; unsigned int chunk04; unsigned int relative08; unsigned int owner0c; } ccm_iterator16;
- typedef char iterator_size16[(sizeof(ccm_iterator16)==16)?1:-1];
 
 extern int __cdecl choose_narrow_shift(int, unsigned int *, unsigned int *, unsigned char **, int, int *);
-extern ccm_iterator16 *__cdecl make_chunk_iterator(ccm_iterator16 *,unsigned int,unsigned int);
-extern ccm_iterator16 *__cdecl next_chunk_iterator(ccm_iterator16 *,const ccm_iterator16 *);
-extern int __cdecl chunk_entry_first(const ccm_iterator16 *);
-extern int __cdecl chunk_entry_second(const ccm_iterator16 *);
 extern int *__cdecl power_of_two(int);
 unsigned int *__cdecl packed_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen);
 
 unsigned int *__cdecl packed_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen)
 {
-  ccm_iterator16 current;
-  ccm_iterator16 next;
-  ccm_iterator16 advance_storage;
-  ccm_iterator16 initial_storage;
-  ccm_iterator16 *first_iterator;
-  ccm_iterator16 *following_iterator;
+  SdsSwitchCaseIterator current;
+  SdsSwitchCaseIterator next;
+  SdsSwitchCaseIterator advance_storage;
+  SdsSwitchCaseIterator initial_storage;
+  SdsSwitchCaseIterator *first_iterator;
+  SdsSwitchCaseIterator *following_iterator;
   int next_key;
   int current_key;
   int *entry_count_power;
@@ -41,32 +35,23 @@ unsigned int *__cdecl packed_table_cost(unsigned int table, int operand, unsigne
   if ( entries_left )
   {
     first_iterator = make_chunk_iterator(&initial_storage, table, 0);
-    current.index00 = first_iterator->index00;
-    current.chunk04 = first_iterator->chunk04;
-    current.relative08 = first_iterator->relative08;
-    current.owner0c = first_iterator->owner0c;
+    current = *first_iterator;
   }
   while ( walk_index + 1 < entries )
   {
     following_iterator = next_chunk_iterator(&advance_storage, &current);
-    next.index00 = following_iterator->index00;
-    next.chunk04 = following_iterator->chunk04;
-    next.relative08 = following_iterator->relative08;
-    next.owner0c = following_iterator->owner0c;
-    next_key = chunk_entry_first(&next);
-    current_key = chunk_entry_first(&current);
+    next = *following_iterator;
+    next_key = switch_case_value(&next);
+    current_key = switch_case_value(&current);
     if ( next_key - current_key == 1 << key_shift )
     {
-      current_target = chunk_entry_second(&current);
-      next_target = chunk_entry_second(&next);
+      current_target = switch_case_target(&current);
+      next_target = switch_case_target(&next);
       if ( next_target == current_target && entries_left > 2 )
         --entries_left;
     }
-    current.index00 = next.index00;
-    current.chunk04 = next.chunk04;
-    current.relative08 = next.relative08;
-    current.owner0c = next.owner0c;
-    walk_index = next.index00;
+    current = next;
+    walk_index = next.case_index;
   }
   *second_sum += *((unsigned int *)row + 17) + *((unsigned int *)row + 5) * ((3 * entries_left) >> 1);
   entry_count_power = power_of_two(entries_left);

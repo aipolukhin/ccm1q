@@ -9029,10 +9029,11 @@
       ]
     },
     {
-      "link_key": "tmpneeds",
-      "file": "backend/m68k/selection/tmpneeds.c",
+      "link_key": "temporary_requirements",
+      "file": "backend/m68k/selection/temporary_requirements.c",
       "include_profile": [
-        "nominal-types"
+        "basic-records",
+        "field-access"
       ]
     },
     {
@@ -9573,16 +9574,16 @@
       ]
     },
     {
-      "link_key": "chunk_entry_first",
-      "file": "support/chunk_entry_first.c",
+      "link_key": "switch_case_value",
+      "file": "support/switch_case_value.c",
       "include_profile": [
         "basic-records",
         "field-access"
       ]
     },
     {
-      "link_key": "chunk_entry_second",
-      "file": "support/chunk_entry_second.c",
+      "link_key": "switch_case_target",
+      "file": "support/switch_case_target.c",
       "include_profile": [
         "basic-records",
         "field-access"

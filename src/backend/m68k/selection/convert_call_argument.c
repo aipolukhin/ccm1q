@@ -29,7 +29,7 @@ extern SdsExpression *__cdecl cxx_copy_construct(SdsExpression *, SdsExpression 
 extern int __cdecl make_typed_constant(int, unsigned int *);
 extern unsigned int long_type_header[2];
 extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern char stack_pointer_node;
+extern SdsExpression stack_pointer_node;
 extern unsigned int __cdecl make_assignment(int, unsigned int *, SdsExpression *node);
 extern unsigned int __cdecl make_comma_expression(int, int, SdsExpression *);
 extern SdsExpression *__cdecl make_unary_node(unsigned char, unsigned int, unsigned int *);

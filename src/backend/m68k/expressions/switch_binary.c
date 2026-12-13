@@ -1,7 +1,6 @@
 #include "compiler_abi.h"
+#include "switch_strategy.h"
 extern int __cdecl switch_range(int, unsigned int *);
-extern unsigned int *__cdecl make_chunk_iterator(unsigned int *, unsigned int, unsigned int);
-extern unsigned int __cdecl emit_binary_tree(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, int, unsigned int, int, int);
 extern int __cdecl falls_into(unsigned int *, int);
 extern int __cdecl emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
@@ -10,15 +9,9 @@ int __cdecl switch_binary(unsigned int switch_info, unsigned int *switch_node, u
 
 int __cdecl switch_binary(unsigned int switch_info, unsigned int *switch_node, unsigned int *range_info)
 {
-  unsigned int *first_case;
-  unsigned int *last_case;
   int result;
-  unsigned int last_buffer[4];
-  unsigned int first_buffer[4];
-  unsigned int first_index;
-  unsigned int first_chunk;
-  unsigned int first_relative;
-  unsigned int first_owner;
+  SdsSwitchCaseIterator first_case;
+  SdsSwitchCaseIterator last_case;
   int default_label;
   int range_shift;
 
@@ -26,13 +19,10 @@ int __cdecl switch_binary(unsigned int switch_info, unsigned int *switch_node, u
   default_label = *(unsigned int *)(switch_node[10] + 12);
   if ( *(unsigned int *)(switch_info + 60) )
   {
-    first_case = make_chunk_iterator(first_buffer, switch_info, 0);
-    first_index = *first_case;
-    first_chunk = first_case[1];
-    first_relative = first_case[2];
-    first_owner = first_case[3];
-    last_case = make_chunk_iterator(last_buffer, switch_info, *(unsigned int *)(switch_info + 60) - 1);
-    return emit_binary_tree(switch_info, switch_node[12], first_index, first_chunk, first_relative, first_owner, *last_case, last_case[1], last_case[2], last_case[3], default_label, 0, -1, range_shift);
+    make_chunk_iterator(&first_case, switch_info, 0);
+    make_chunk_iterator(&last_case, switch_info, *(unsigned int *)(switch_info + 60) - 1);
+    return emit_binary_tree(switch_info, (const void *)switch_node[12],
+                            first_case, last_case, default_label, 0, -1, range_shift);
   }
   else
   {

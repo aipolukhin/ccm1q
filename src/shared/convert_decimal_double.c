@@ -4,8 +4,7 @@ extern int __cdecl scale_by_power_of_ten(int, int, int);
 extern int __cdecl ccm_multiply_fp(int, int, int);
 extern char double_ten;
 extern int __cdecl ccm_add_fp(unsigned int *, unsigned int *, unsigned int *);
-extern unsigned char ccm1q_anchor_slot;
-#define digit_doubles_by_character (* ((int (*)[14]) ((unsigned int)(void *)&ccm1q_anchor_slot + (unsigned int)(-56))))
+extern unsigned int decimal_digit_double_words[10][2];
 extern unsigned int __cdecl negate_fp(unsigned int *, unsigned int *);
 extern int __cdecl nonzero(unsigned int *);
 int __cdecl convert_decimal_double(unsigned int *result_double, char **text_cursor, int characters_left);
@@ -66,7 +65,7 @@ int __cdecl convert_decimal_double(unsigned int *result_double, char **text_curs
           pending_zeros = 0;
         }
         ccm_multiply_fp((int)result_double, (int)result_double, (int)&double_ten);
-        ccm_add_fp(result_double, result_double, &digit_doubles_by_character[2 * *scan]);
+        ccm_add_fp(result_double, result_double, decimal_digit_double_words[*scan - '0']);
       }
     }
     else if ( decimal_exponent >= 32750 )
@@ -118,7 +117,7 @@ int __cdecl convert_decimal_double(unsigned int *result_double, char **text_curs
               pending_zeros = 0;
             }
             ccm_multiply_fp((int)result_double, (int)result_double, (int)&double_ten);
-            ccm_add_fp(result_double, result_double, &digit_doubles_by_character[2 * *scan]);
+            ccm_add_fp(result_double, result_double, decimal_digit_double_words[*scan - '0']);
           }
         }
       }

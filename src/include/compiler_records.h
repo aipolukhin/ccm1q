@@ -2,7 +2,6 @@
 #define CCM1Q_COMPILER_RECORDS
 typedef struct CPPEH_RECORD CPPEH_RECORD;
 typedef struct SdsInstructionRuleView SdsInstructionRuleView;
-typedef struct SdsAddressSymbolPayload SdsAddressSymbolPayload;
 typedef struct SdsBitmapChunk SdsBitmapChunk;
 typedef struct SdsReuseSnapshot SdsReuseSnapshot;
 typedef struct SdsAction SdsAction;
@@ -23,12 +22,10 @@ typedef struct SdsSourceBitmapDescriptor SdsSourceBitmapDescriptor;
 typedef struct SdsSourceBitmapPayload SdsSourceBitmapPayload;
 typedef struct SdsSourceBranchTable SdsSourceBranchTable;
 typedef struct SdsSourceBranchTargetChunk SdsSourceBranchTargetChunk;
-typedef struct SdsSourceFlagPayload SdsSourceFlagPayload;
 typedef struct SdsSourceFlowBlock SdsSourceFlowBlock;
 typedef struct SdsSourceLocationRecord SdsSourceLocationRecord;
 typedef struct SdsSourceNeighborChunk SdsSourceNeighborChunk;
 typedef struct SdsSourceOwnerIndexChunk SdsSourceOwnerIndexChunk;
-typedef struct SdsSourceOwnerList SdsSourceOwnerList;
 typedef struct SdsSourceRelatedRecord SdsSourceRelatedRecord;
 typedef struct SdsSourceRewriteUse SdsSourceRewriteUse;
 typedef struct SdsSourceScopeOwner SdsSourceScopeOwner;
@@ -399,7 +396,7 @@ struct SdsInstructionRuleView
   SdsInstructionRuleView **left_rule_list;
   SdsInstructionRuleView **right_rule_list;
   char *template_text;
-  unsigned int field_14_unknown;
+  unsigned int rule_extension;
 };
 
 struct SdsTypeHeader
@@ -421,7 +418,7 @@ struct SdsExpression
   SdsTypeHeader type_header;
   unsigned short flags;
   unsigned char opcode;
-  unsigned char unknown_0b;
+  unsigned char opcode_padding;
   unsigned int rewrite_owner;
   unsigned int pending_effects;
   unsigned int source_use;
@@ -443,13 +440,13 @@ struct SdsInstructionRule
   struct SdsInstructionRule **left_rule_list;
   struct SdsInstructionRule **right_rule_list;
   const char *template_pointer;
-  unsigned int unknown_14;
+  unsigned int rule_extension;
 };
 
 struct SdsMatchResult
 {
   char *expansion;
-  unsigned int unknown_04;
+  unsigned int expansion_storage;
   unsigned int register_mask;
   SdsTypeHeader matched_type;
   SdsExpression *deferred_node;
@@ -464,7 +461,7 @@ struct SdsReuseEntry
   struct SdsReuseEntry *previous;
   short register_id;
   signed char memory_class;
-  unsigned char unknown_0b;
+  unsigned char memory_class_padding;
   SdsExpression *expression;
   unsigned int dependency_mask;
 };
@@ -485,7 +482,7 @@ struct SdsSourceBinding
   SdsBitmapChunk *statement_index_bitmap;
   unsigned char binding_flags;
   signed char cost_kind;
-  unsigned char unknown_32[2];
+  unsigned char cost_kind_padding[2];
   struct SdsSourceBinding *cost_parent_chain;
   int occurrence_count;
   int weighted_occurrence_count;
@@ -502,12 +499,12 @@ struct SdsSourceBinding
 struct SdsSourceScopeOwner
 {
   struct SdsSourceScopeOwner *next_in_source_owner_list;
-  unsigned int unknown_04;
+  unsigned int owner_link_storage;
   struct SdsSourceScopeOwner *next_in_identity_bucket;
   SdsExpression *promotion_expression;
   unsigned int expression_identity;
   unsigned char binding_success_flags;
-  unsigned char unknown_15[3];
+  unsigned char binding_flags_padding[3];
   unsigned int location_event_index;
   unsigned int ordinal;
   unsigned int membership_index;
@@ -515,7 +512,7 @@ struct SdsSourceScopeOwner
   unsigned int memory_alias_class;
   int selected_register;
   signed char source_cost_kind;
-  unsigned char unknown_31[3];
+  unsigned char source_cost_padding[3];
   struct SdsSourceScopeOwner *parent_cost_owner;
   int first_cost_scale;
   int second_cost_scale;
@@ -545,7 +542,7 @@ struct SdsSourceRelatedRecord
   unsigned int saved_context_value;
   void *current_context;
   signed char is_free;
-  unsigned char unknown_15[3];
+  unsigned char free_flag_padding[3];
 };
 
 _Static_assert(__builtin_offsetof(SdsSourceRelatedRecord, saved_context_value) == 0x0c &&
@@ -557,7 +554,7 @@ struct SdsLifetimeMaskBlock
 {
   struct SdsLifetimeMaskBlock *next;
   unsigned short slot_count;
-  unsigned char event_flags_and_unknown_padding[114];
+  unsigned char event_metadata[114];
   int first_slot_stack_offset;
   unsigned int first_slot_mask;
   int second_slot_stack_offset;
@@ -569,16 +566,16 @@ struct SdsSourceVariableAnalysis
   unsigned int storage_value;
   unsigned int flags;
   union {
-    unsigned char unknown_0c[8];
+    unsigned char location_payload[8];
     struct {
       unsigned int generated_label;
-      unsigned char unknown_10[4];
+      unsigned char assembly_symbol_storage[4];
     } assembly_symbol;
   };
   signed char storage_class;
-  unsigned char unknown_15[3];
+  unsigned char storage_class_padding[3];
   SdsTypeHeader type_header;
-  unsigned char unknown_20[8];
+  unsigned char parameter_metadata[8];
   int parameter_offset;
   SdsSourceBitmapDescriptor *lifetime_descriptor;
   char name[1];
@@ -601,7 +598,7 @@ struct SdsTypeDescriptor
   unsigned int size;
   unsigned char tag_flags;
   unsigned char class_flags;
-  unsigned char unknown_0a;
+  unsigned char tag_attribute_storage;
   unsigned char pointer_storage_flags;
   unsigned int generated_label;
   unsigned short lookup_scope;
@@ -680,11 +677,11 @@ struct SdsBasicBlock
   unsigned int emission_label;
   SdsAction *first_action;
   SdsAction *last_action;
-  unsigned char unknown_18[4];
+  unsigned char block_metadata[4];
   void *source_context;
   SdsReuseSnapshot *cache_snapshot;
   unsigned char branch_kind;
-  unsigned char unknown_25[3];
+  unsigned char branch_kind_padding[3];
   struct SdsBasicBlock *target_block;
 };
 
@@ -702,7 +699,7 @@ struct SdsAction
   unsigned int emission_label;
   unsigned char flags;
   unsigned char kind;
-  unsigned char unknown_16[2];
+  unsigned char kind_padding[2];
   unsigned int payload;
   /* The action kind selects the data payload. */
   union {
@@ -754,7 +751,7 @@ struct SdsEventHandleRecord
   struct SdsEventHandleRecord *predecessor;
   struct SdsBasicBlock *owner;
   SdsAction **action_boundary;
-  unsigned int unknown_14;
+  unsigned int event_context_storage;
   unsigned int scope_event_index;
   struct SdsSourceRewriteUse *first_rewrite_use;
 };
@@ -790,37 +787,8 @@ struct SdsEventHandleChunk
 {
   struct SdsEventHandleChunk *next;
   unsigned short count;
-  unsigned short unknown_06;
+  unsigned short count_padding;
   SdsEventHandleRecord *first_entry;
-};
-
-struct SdsAddressSymbolPayload
-{
-  unsigned char unknown_00[8];
-  unsigned char flags_08;
-  unsigned char unknown_09[3];
-  unsigned int nonzero_guard_0c;
-  unsigned char unknown_10[32];
-  signed char special_guard_30;
-};
-
-struct SdsSourceFlagPayload
-{
-  unsigned char unknown_00[8];
-  unsigned int flags_08;
-};
-
-struct SdsSourceOwnerList
-{
-  struct SdsSourceOwnerList *next;
-  unsigned char unknown_04[16];
-  unsigned char flags_14;
-  unsigned char unknown_15[11];
-  unsigned int sentinel_guard_20;
-  SdsSourceFlagPayload *flag_payload_24;
-  unsigned char unknown_28[48];
-  SdsSourceBinding *binding_head_58;
-  SdsSourceBinding *binding_head_5c;
 };
 
 typedef SdsSourceRewriteUse SdsSourceUseRecord;
@@ -832,7 +800,7 @@ struct SdsSourceStatement
   struct SdsSourceStatement *previous;
   void *owner_block;
   void *action_or_context;
-  unsigned int unknown_14;
+  unsigned int statement_context_storage;
   unsigned int statement_index;
   SdsSourceUseRecord *first_use;
   SdsBitmapChunk *reaching_definitions_in;
@@ -849,14 +817,14 @@ struct SdsSourceFlowBlock
 {
   struct SdsSourceFlowBlock *next;
   unsigned int flags;
-  unsigned char unknown_08[16];
+  unsigned char block_prefix_storage[16];
   SdsSourceStatement *first_statement;
   SdsSourceStatement *statement_tail;
-  unsigned int unknown_20;
+  unsigned int branch_context_storage;
   unsigned char branch_kind;
-  unsigned char unknown_25[3];
+  unsigned char branch_kind_padding[3];
   struct SdsSourceFlowBlock *branch_target;
-  unsigned char unknown_2c[8];
+  unsigned char branch_target_storage[8];
   SdsSourceBranchTable *case_table;
   unsigned int block_number;
   unsigned int dominator_index;
@@ -884,7 +852,7 @@ struct SdsSourceFlowBlock
 
 struct SdsSourceBranchTable
 {
-  unsigned int unknown_00;
+  unsigned int case_metadata;
   SdsSourceBranchTargetChunk *targets;
 };
 
@@ -892,7 +860,7 @@ struct SdsSourceNeighborChunk
 {
   struct SdsSourceNeighborChunk *next;
   unsigned short count;
-  unsigned short unknown_06;
+  unsigned short count_padding;
   struct SdsSourceFlowBlock *first_neighbor;
 };
 
@@ -900,7 +868,7 @@ struct SdsSourceBranchTargetChunk
 {
   struct SdsSourceBranchTargetChunk *next;
   int count;
-  unsigned int first_unconsumed_value_08;
+  unsigned int entry_metadata;
   struct SdsSourceFlowBlock *first_target;
 };
 
@@ -927,15 +895,15 @@ struct SdsSourceLocationRecord
 {
   struct SdsSourceLocationRecord *next;
   unsigned int packed_location;
-  unsigned char unknown_08[12];
+  unsigned char location_metadata[12];
   signed char record_class;
-  unsigned char unknown_15[23];
-  unsigned int event_position_2c;
+  unsigned char event_metadata[23];
+  unsigned int event_position;
 };
 
 struct SdsSourceBitmapDescriptor
 {
-  unsigned char unknown_00[16];
+  unsigned char descriptor_prefix[16];
   SdsBitmapChunk *bitmap;
   unsigned int context_count;
 };
@@ -946,9 +914,9 @@ _Static_assert(__builtin_offsetof(SdsSourceBitmapDescriptor, bitmap) == 0x10 &&
 
 struct SdsSourceBitmapPayload
 {
-  unsigned char unknown_00[8];
+  unsigned char record_prefix[8];
   unsigned char source_flags_low;
-  unsigned char unknown_09[35];
+  unsigned char lifetime_metadata[35];
   SdsSourceBitmapDescriptor *lifetime_descriptor;
 };
 

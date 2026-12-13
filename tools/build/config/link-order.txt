@@ -769,7 +769,7 @@ backend_select_arm_result_rule
 chkcon
 ccm_frame_offset_fit_allowed
 chkfcon
-tmpneeds
+temporary_requirements
 ccm_is_address_register_id
 load_hook_false
 is_small_scale
@@ -823,8 +823,8 @@ trailing_zeros
 offset_table_cost
 run_table_cost
 next_chunk_iterator
-chunk_entry_first
-chunk_entry_second
+switch_case_value
+switch_case_target
 make_chunk_iterator
 choose_narrow_shift
 narrow_shifted_width

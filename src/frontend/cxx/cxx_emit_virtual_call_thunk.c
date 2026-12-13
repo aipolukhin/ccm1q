@@ -31,7 +31,7 @@ extern unsigned int __cdecl ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsExpression *__cdecl convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
 extern int __cdecl parameter_bytes(SdsSymbol *);
 extern SdsExpression *__cdecl make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsExpression *__cdecl make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int auxiliary24, SdsTypeHeader *result_type);
+extern SdsExpression *__cdecl make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
 extern SdsAction *__cdecl add_statement_expression(int);
 extern SdsAction *add_scope_end();
 int __cdecl cxx_emit_virtual_call_thunk(int mode);

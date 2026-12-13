@@ -1,14 +1,16 @@
 #include "compiler_abi.h"
-int __cdecl init_operand_record(int record, int record_word);
+#include "compiler_operators.h"
 
-int __cdecl init_operand_record(int record, int record_word)
+int __cdecl init_operand_record(SdsExpression *record, int register_id);
+
+int __cdecl init_operand_record(SdsExpression *record, int register_id)
 {
-  *(unsigned char *)record = 0;
-  *(unsigned char *)(record + 1) = 1;
-  *(unsigned short *)(record + 2) = -4;
-  *(unsigned int *)(record + 12) = 0;
-  *(unsigned int *)(record + 16) = 0;
-  *(unsigned char *)(record + 10) = 10;
-  *(unsigned int *)(record + 28) = record_word;
-  return record_word;
+  record->type_header.kind_qualifiers = 0;
+  record->type_header.derivation_count = 1;
+  record->type_header.derivation_index = -4;
+  record->rewrite_owner = 0;
+  record->pending_effects = 0;
+  record->opcode = EXPR_REGISTER;
+  record->value_or_left = register_id;
+  return register_id;
 }

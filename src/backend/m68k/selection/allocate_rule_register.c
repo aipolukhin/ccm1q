@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
-extern int register_rules[68];
+#include "instruction_rules.h"
+extern SdsInstructionRule *register_rules[REGISTER_RULE_LIST_CAPACITY];
 extern unsigned int register_masks[24];
 extern unsigned int ccm_busy_register_mask;
 extern int registers_taken;
@@ -11,7 +12,7 @@ int __cdecl allocate_rule_register(char type_class, int wanted_register, char *h
 
 int __cdecl allocate_rule_register(char type_class, int wanted_register, char *home_name)
 {
-  int *rule;
+  SdsInstructionRule **rule;
   unsigned int rule_mask;
   int chosen_register;
 
@@ -19,14 +20,14 @@ int __cdecl allocate_rule_register(char type_class, int wanted_register, char *h
   {
     if ( !*rule )
       return -1;
-    if ( (wanted_register < 0 || *(unsigned char *)(*rule + 6) == wanted_register) && (*(unsigned int *)*rule & (1 << type_class)) != 0 )
+    if ( (wanted_register < 0 || (*rule)->opcode_dependent_aux == wanted_register) && ((*rule)->type_class_mask & (1 << type_class)) != 0 )
     {
-      rule_mask = register_masks[*(unsigned char *)(*rule + 6)];
+      rule_mask = register_masks[(*rule)->opcode_dependent_aux];
       if ( ((ccm_busy_register_mask | registers_taken) & rule_mask) == 0 )
         break;
     }
   }
-  chosen_register = *(unsigned char *)(*rule + 6);
+  chosen_register = (*rule)->opcode_dependent_aux;
   if ( home_frames_wanted && asm_output && home_name && !home_frames_off )
     add_home_reg(chosen_register, home_name);
   registers_taken |= rule_mask;

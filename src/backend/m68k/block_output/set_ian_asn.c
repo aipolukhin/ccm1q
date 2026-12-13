@@ -5,7 +5,7 @@
 typedef struct ccm1q_index_chunk_prefix {
     struct ccm1q_index_chunk_prefix *next;
     ccm1q_u16 count;
-    ccm1q_u8 unknown_06[114];
+    ccm1q_u8 chunk_metadata[114];
 } ccm1q_index_chunk_prefix;
 typedef struct ccm1q_index_entry {
     ccm1q_i32 minimum;

@@ -22,7 +22,7 @@ extern void __cdecl ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, 
 extern void __cdecl ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern int __cdecl cxx_expand_inline_call(SdsExpression **, SdsExpression *, SdsTypeHeader *);
 extern int function_call_count;
-extern SdsExpression *__cdecl make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int auxiliary24, SdsTypeHeader *result_type);
+extern SdsExpression *__cdecl make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
 SdsExpression *__cdecl bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 
 SdsExpression *__cdecl bcall(SdsExpression *argument_tree, SdsExpression *callee_node)

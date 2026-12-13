@@ -206,7 +206,7 @@ int __cdecl ccm_normalize_and_lower_node(
   bool track_node_context;
   SdsTypeHeader conversion_type;
   unsigned int class_size_or_flags;
-  backend_saved_words12 saved_context;
+  SavedStackAdjustment saved_context;
   char restore_policy_on_exit;
   SdsTypeHeader *node_or_type_view;
   int requires_nonregister_path;
@@ -771,9 +771,9 @@ int __cdecl ccm_normalize_and_lower_node(
             }
             if ( opcode == EXPR_PUSH_ARGUMENT )
             {
-              saved_context.word00 = pending_stack_pop_bytes;
-              saved_context.word04 = stack_pop_region_begin;
-              saved_context.word08 = stack_pop_region_end;
+              saved_context.byte_count = pending_stack_pop_bytes;
+              saved_context.region_begin = stack_pop_region_begin;
+              saved_context.region_end = stack_pop_region_end;
               backend_begin_saved_codegen_context();
             }
             ccm_normalize_and_lower_node(
@@ -786,9 +786,9 @@ int __cdecl ccm_normalize_and_lower_node(
             if ( opcode == EXPR_PUSH_ARGUMENT )
             {
               backend_end_saved_codegen_context();
-              pending_stack_pop_bytes = saved_context.word00;
-              stack_pop_region_begin = saved_context.word04;
-              stack_pop_region_end = saved_context.word08;
+              pending_stack_pop_bytes = saved_context.byte_count;
+              stack_pop_region_begin = saved_context.region_begin;
+              stack_pop_region_end = saved_context.region_end;
             }
             if ( opcode != EXPR_ASSIGN && (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
               ccm_normalize_and_lower_node(
@@ -851,9 +851,9 @@ int __cdecl ccm_normalize_and_lower_node(
             {
               if ( track_node_context )
                 find_reused_register(snapshot_node.value_or_left, 0, 0, (char)snapshot_node.opcode, 1);
-              saved_context.word00 = pending_stack_pop_bytes;
-              saved_context.word04 = stack_pop_region_begin;
-              saved_context.word08 = stack_pop_region_end;
+              saved_context.byte_count = pending_stack_pop_bytes;
+              saved_context.region_begin = stack_pop_region_begin;
+              saved_context.region_end = stack_pop_region_end;
               backend_begin_saved_codegen_context();
             }
             else if ( selection_flags )
@@ -875,9 +875,9 @@ int __cdecl ccm_normalize_and_lower_node(
             if ( opcode == EXPR_PUSH_ARGUMENT )
             {
               backend_end_saved_codegen_context();
-              pending_stack_pop_bytes = saved_context.word00;
-              stack_pop_region_begin = saved_context.word04;
-              stack_pop_region_end = saved_context.word08;
+              pending_stack_pop_bytes = saved_context.byte_count;
+              stack_pop_region_begin = saved_context.region_begin;
+              stack_pop_region_end = saved_context.region_end;
             }
           }
         }
@@ -1027,15 +1027,15 @@ int __cdecl ccm_normalize_and_lower_node(
             {
               if ( context_opcode == EXPR_ASSIGN && context_operand_slot && *(unsigned char *)(*context_operand_slot + 10) == 19 )
               {
-                saved_context.word00 = pending_stack_pop_bytes;
-                saved_context.word04 = stack_pop_region_begin;
-                saved_context.word08 = stack_pop_region_end;
+                saved_context.byte_count = pending_stack_pop_bytes;
+                saved_context.region_begin = stack_pop_region_begin;
+                saved_context.region_end = stack_pop_region_end;
                 backend_begin_saved_codegen_context();
                 second_operand_node = backend_clone_expression_form(*(ccm1q_expression_view **)(*context_operand_slot + 28), 0);
                 backend_end_saved_codegen_context();
-                pending_stack_pop_bytes = saved_context.word00;
-                stack_pop_region_begin = saved_context.word04;
-                stack_pop_region_end = saved_context.word08;
+                pending_stack_pop_bytes = saved_context.byte_count;
+                stack_pop_region_begin = saved_context.region_begin;
+                stack_pop_region_end = saved_context.region_end;
               }
               else
               {
@@ -1052,9 +1052,9 @@ int __cdecl ccm_normalize_and_lower_node(
         }
         third_or_mode_word = snapshot_node.third_or_mode;
         operand_node = (SdsExpression *)snapshot_node.value_or_left;
-        saved_context.word00 = pending_stack_pop_bytes;
-        saved_context.word04 = stack_pop_region_begin;
-        saved_context.word08 = stack_pop_region_end;
+        saved_context.byte_count = pending_stack_pop_bytes;
+        saved_context.region_begin = stack_pop_region_begin;
+        saved_context.region_end = stack_pop_region_end;
         backend_begin_saved_codegen_context();
         ccm_normalize_and_lower_node(
           operand_node,
@@ -1065,9 +1065,9 @@ int __cdecl ccm_normalize_and_lower_node(
           needs_hidden_result == 0 ? 0 : (int *)&operand_node);
         backend_match_parent_rule_list(backend_parent_rules_by_opcode[opcode], node, 0, 0);
         backend_end_saved_codegen_context();
-        pending_stack_pop_bytes = saved_context.word00;
-        stack_pop_region_begin = saved_context.word04;
-        stack_pop_region_end = saved_context.word08;
+        pending_stack_pop_bytes = saved_context.byte_count;
+        stack_pop_region_begin = saved_context.region_begin;
+        stack_pop_region_end = saved_context.region_end;
         ccm_release_tree_registers((int)operand_node);
         scratch_registers_used |= scratch_registers;
         ccm_note_call_clobbers();
@@ -1238,28 +1238,28 @@ lower_conditional_node:
             branch_label_argument1 = branch_label;
             inverted_condition_opaque1 = negate_in_place(operand_node);
             jump_on_condition((int)inverted_condition_opaque1, branch_label_argument1, str_empty_inverted_jump);
-            saved_context.word00 = pending_stack_pop_bytes;
-            saved_context.word04 = stack_pop_region_begin;
-            saved_context.word08 = stack_pop_region_end;
+            saved_context.byte_count = pending_stack_pop_bytes;
+            saved_context.region_begin = stack_pop_region_begin;
+            saved_context.region_end = stack_pop_region_end;
             backend_begin_saved_codegen_context();
             first_jump_label = jump_pair_first_label((int)jump_pair);
             jump_on_condition((int)second_operand_node, first_jump_label, str_empty_second_operand_jump);
             backend_end_saved_codegen_context();
-            pending_stack_pop_bytes = saved_context.word00;
-            stack_pop_region_begin = saved_context.word04;
-            stack_pop_region_end = saved_context.word08;
+            pending_stack_pop_bytes = saved_context.byte_count;
+            stack_pop_region_begin = saved_context.region_begin;
+            stack_pop_region_end = saved_context.region_end;
             second_jump_label = jump_pair_second_label((int)jump_pair);
             clear_and_jump(branch_always_code, second_jump_label, str_empty_always_jump);
             emit_label_symbol(branch_label, 8);
-            saved_context.word00 = pending_stack_pop_bytes;
-            saved_context.word04 = stack_pop_region_begin;
-            saved_context.word08 = stack_pop_region_end;
+            saved_context.byte_count = pending_stack_pop_bytes;
+            saved_context.region_begin = stack_pop_region_begin;
+            saved_context.region_end = stack_pop_region_end;
             backend_begin_saved_codegen_context();
             second_arm_carrier = test_condition((ccm1q_expression_view *)third_arm_type_view, jump_pair);
             backend_end_saved_codegen_context();
-            pending_stack_pop_bytes = saved_context.word00;
-            stack_pop_region_begin = saved_context.word04;
-            stack_pop_region_end = saved_context.word08;
+            pending_stack_pop_bytes = saved_context.byte_count;
+            stack_pop_region_begin = saved_context.region_begin;
+            stack_pop_region_end = saved_context.region_end;
             node_or_type_view = &node->type_header;
             node->opcode = EXPR_CONDITION_CODES;
             BACKEND_LEFT_CARRIER(node_or_type_view) = second_arm_carrier;
@@ -1272,15 +1272,15 @@ lower_conditional_node:
             else
               selected_jump_label = jump_pair_second_label((int)jump_pair);
             jump_on_condition((int)operand_node, selected_jump_label, str_empty_selected_jump);
-            saved_context.word00 = pending_stack_pop_bytes;
-            saved_context.word04 = stack_pop_region_begin;
-            saved_context.word08 = stack_pop_region_end;
+            saved_context.byte_count = pending_stack_pop_bytes;
+            saved_context.region_begin = stack_pop_region_begin;
+            saved_context.region_end = stack_pop_region_end;
             backend_begin_saved_codegen_context();
             second_arm_carrier = test_condition((ccm1q_expression_view *)third_arm_type_view, jump_pair);
             backend_end_saved_codegen_context();
-            pending_stack_pop_bytes = saved_context.word00;
-            stack_pop_region_begin = saved_context.word04;
-            stack_pop_region_end = saved_context.word08;
+            pending_stack_pop_bytes = saved_context.byte_count;
+            stack_pop_region_begin = saved_context.region_begin;
+            stack_pop_region_end = saved_context.region_end;
             node_or_type_view = &node->type_header;
             node->opcode = EXPR_CONDITION_CODES;
             BACKEND_LEFT_CARRIER(node_or_type_view) = second_arm_carrier;
@@ -1325,9 +1325,9 @@ lower_conditional_node:
       jump_on_condition((int)inverted_condition_opaque2, branch_label_argument2, str_empty_inverted_jump_2);
       if ( second_operand_node )
       {
-        saved_context.word00 = pending_stack_pop_bytes;
-        saved_context.word04 = stack_pop_region_begin;
-        saved_context.word08 = stack_pop_region_end;
+        saved_context.byte_count = pending_stack_pop_bytes;
+        saved_context.region_begin = stack_pop_region_begin;
+        saved_context.region_end = stack_pop_region_end;
         backend_begin_saved_codegen_context();
         if ( opcode != EXPR_CONDITIONAL || header_is_void(second_operand_node) )
         {
@@ -1351,9 +1351,9 @@ lower_conditional_node:
         if ( third_arm_type_view )
           ccm_release_tree_registers((int)second_operand_node);
         backend_end_saved_codegen_context();
-        pending_stack_pop_bytes = saved_context.word00;
-        stack_pop_region_begin = saved_context.word04;
-        stack_pop_region_end = saved_context.word08;
+        pending_stack_pop_bytes = saved_context.byte_count;
+        stack_pop_region_begin = saved_context.region_begin;
+        stack_pop_region_end = saved_context.region_end;
       }
       false_value_node = make_int_constant(0);
       node_or_type_view = &node->type_header;
@@ -1364,9 +1364,9 @@ lower_conditional_node:
       emit_label_symbol(branch_label, 8);
       if ( third_arm_type_view )
       {
-        saved_context.word00 = pending_stack_pop_bytes;
-        saved_context.word04 = stack_pop_region_begin;
-        saved_context.word08 = stack_pop_region_end;
+        saved_context.byte_count = pending_stack_pop_bytes;
+        saved_context.region_begin = stack_pop_region_begin;
+        saved_context.region_end = stack_pop_region_end;
         backend_begin_saved_codegen_context();
         if ( opcode != EXPR_CONDITIONAL || header_is_void(third_arm_type_view) )
         {
@@ -1394,9 +1394,9 @@ lower_conditional_node:
           }
         }
         backend_end_saved_codegen_context();
-        pending_stack_pop_bytes = saved_context.word00;
-        stack_pop_region_begin = saved_context.word04;
-        stack_pop_region_end = saved_context.word08;
+        pending_stack_pop_bytes = saved_context.byte_count;
+        stack_pop_region_begin = saved_context.region_begin;
+        stack_pop_region_end = saved_context.region_end;
       }
       if ( opcode == EXPR_CONDITIONAL )
       {

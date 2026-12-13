@@ -1,6 +1,39 @@
 #ifndef CCM1Q_SWITCH_STRATEGY_H
 #define CCM1Q_SWITCH_STRATEGY_H
 
+typedef struct SdsSwitchCase {
+  int value;
+  int target;
+} SdsSwitchCase;
+
+typedef struct SdsSwitchCaseChunk {
+  struct SdsSwitchCaseChunk *next;
+  unsigned int count;
+  SdsSwitchCase entries[];
+} SdsSwitchCaseChunk;
+
+typedef struct SdsSwitchCaseIterator {
+  unsigned int case_index;
+  SdsSwitchCaseChunk *chunk;
+  unsigned int index_in_chunk;
+  unsigned int table;
+} SdsSwitchCaseIterator;
+
+_Static_assert(sizeof(SdsSwitchCaseIterator) == 16, "switch case iterator size");
+_Static_assert(__builtin_offsetof(SdsSwitchCaseChunk, entries) == 8, "switch case chunk header size");
+
+SdsSwitchCaseIterator *__cdecl make_chunk_iterator(SdsSwitchCaseIterator *result,
+    unsigned int table, unsigned int case_index);
+SdsSwitchCaseIterator *__cdecl next_chunk_iterator(SdsSwitchCaseIterator *result,
+    const SdsSwitchCaseIterator *iterator);
+SdsSwitchCaseIterator *__cdecl previous_chunk_iterator(SdsSwitchCaseIterator *result,
+    const SdsSwitchCaseIterator *iterator);
+int __cdecl switch_case_value(const SdsSwitchCaseIterator *iterator);
+int __cdecl switch_case_target(const SdsSwitchCaseIterator *iterator);
+int __cdecl emit_binary_tree(unsigned int switch_info, const void *selector,
+    SdsSwitchCaseIterator low, SdsSwitchCaseIterator high, int default_label,
+    unsigned int low_bound, unsigned int high_bound, int shift);
+
 enum SdsSwitchStrategyKind {
   SWITCH_LINEARU,
   SWITCH_DIRECT,

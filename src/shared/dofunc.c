@@ -99,7 +99,7 @@ extern int __cdecl put_internal_label_line(unsigned int);
 extern char str_dofunc_no_barg2[];
 extern unsigned int __cdecl descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
 extern void __cdecl ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
-extern int __cdecl descriptor_count_applies(unsigned int flags_04);
+extern int __cdecl descriptor_count_applies(unsigned int flags_and_parameter_count);
 extern int __cdecl report_format2_0x1b(char *Format, int, int);
 extern char str_without_prototype;
 extern char str_definition_2[];

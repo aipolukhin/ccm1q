@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
-extern unsigned int __cdecl init_operand_record(void *, int);
-extern char stack_pointer_node;
-extern char frame_pointer_node;
+extern int __cdecl init_operand_record(SdsExpression *record, int register_id);
+extern SdsExpression stack_pointer_node;
+extern SdsExpression frame_pointer_node;
 int init_frame_register_nodes();
 
 int init_frame_register_nodes()

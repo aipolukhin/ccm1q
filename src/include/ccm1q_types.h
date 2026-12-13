@@ -56,10 +56,10 @@ typedef struct ccm1q_expression_view {
     ccm1q_type_header_view type_header;
     ccm1q_u16 flags;
     ccm1q_u8 opcode;
-    ccm1q_u8 unknown_0b;
+    ccm1q_u8 opcode_padding;
     ccm1q_u32 source_or_rewrite;
-    union { ccm1q_u32 pending_effects; ccm1q_u32 unknown_10; };
-    union { ccm1q_u32 source_use; ccm1q_u32 unknown_14; };
+    ccm1q_u32 pending_effects;
+    ccm1q_u32 source_use;
     struct SdsSubexpressionOccurrence *subexpression_occurrence;
     ccm1q_u32 value_or_left;
     ccm1q_u32 high_word_or_right;
@@ -71,27 +71,27 @@ typedef struct ccm1q_expression_view {
 typedef struct ccm1q_action_view {
     struct ccm1q_action_view *next;
     struct ccm1q_action_view *previous;
-    ccm1q_u32 unknown_08;
+    ccm1q_u32 inherited_action_word;
     struct SdsSourceStatement *source_statement;
     ccm1q_u32 emission_label;
     ccm1q_u8 flags;
     ccm1q_u8 kind;
-    ccm1q_u8 unknown_16[2];
+    ccm1q_u8 kind_padding[2];
     ccm1q_u32 payload;
-    ccm1q_u32 unknown_1c;
+    ccm1q_u32 action_value;
     ccm1q_u32 sequence_or_payload;
-    ccm1q_u32 unknown_24;
-    ccm1q_u32 unknown_28;
+    ccm1q_u32 data_text_address_or_size;
+    ccm1q_u32 space_name_address;
 } ccm1q_action_view;
 
 typedef struct ccm1q_scope_owner_view {
     struct ccm1q_scope_owner_view *next;
-    ccm1q_u32 unknown_04;
+    ccm1q_u32 owner_link_storage;
     struct ccm1q_scope_owner_view *identity_next;
     ccm1q_expression_view *promotion_expression;
     ccm1q_u32 expression_identity;
     ccm1q_u8 binding_flags;
-    ccm1q_u8 unknown_15[3];
+    ccm1q_u8 binding_flags_padding[3];
     ccm1q_u32 event_index;
     ccm1q_u32 ordinal;
     ccm1q_u32 membership;
@@ -99,7 +99,7 @@ typedef struct ccm1q_scope_owner_view {
     ccm1q_u32 guarded_alias_class;
     ccm1q_i32 selected_register;
     ccm1q_i8 source_cost_kind;
-    ccm1q_u8 unknown_31[3];
+    ccm1q_u8 source_cost_padding[3];
     struct ccm1q_scope_owner_view *cost_parent;
     ccm1q_i32 first_cost_scale;
     ccm1q_i32 second_cost_scale;
@@ -114,8 +114,7 @@ typedef struct ccm1q_scope_owner_view {
     ccm1q_u32 reserved_binding_state;
 } ccm1q_scope_owner_view;
 
-/* Scanner token view and semantic symbol view have separate identities.
- * A captured 56-byte scanner window does not prove an allocation size. */
+/* The scanner stores token metadata and its spelling together. */
 typedef struct ccm1q_scanner_token_view {
     ccm1q_u16 token_code;
     ccm1q_u16 spelling_length;
@@ -128,15 +127,15 @@ typedef struct ccm1q_symbol_view {
     void *next;
     ccm1q_u32 payload;
     ccm1q_u32 flags;
-    ccm1q_u8 unknown_0c[4];
+    ccm1q_u8 declaration_storage[4];
     ccm1q_u16 scope_id;
     ccm1q_u16 auxiliary;
     ccm1q_i8 record_class;
     ccm1q_u8 context_tag;
-    ccm1q_u8 unknown_16[2];
+    ccm1q_u8 linkage_storage[2];
     ccm1q_type_header_view type_header;
     struct ccm1q_symbol_view *hash_next;
-    ccm1q_u8 unknown_24[8];
+    ccm1q_u8 symbol_context_storage[8];
     ccm1q_u32 declaration_context;
     char name[1];
 } ccm1q_symbol_view;
@@ -150,20 +149,8 @@ typedef struct ccm1q_instruction_rule_view {
     struct ccm1q_instruction_rule_view **left_rules;
     struct ccm1q_instruction_rule_view **right_rules;
     const char *template_text;
-    ccm1q_u32 unknown_14;
+    ccm1q_u32 rule_extension;
 } ccm1q_instruction_rule_view;
-
-/* File header read from the first command-line argument. The file can
- * contain bytes after this 128-byte header. */
-typedef struct ccm1q_options_header {
-    ccm1q_u8 unknown_00[0x50];
-    ccm1q_u8 policy_50;
-    ccm1q_u8 unknown_51[0x11];
-    ccm1q_u8 option_62;
-    ccm1q_u8 unknown_63[0x19];
-    ccm1q_u32 magic;
-} ccm1q_options_header;
-enum { CCM1Q_OPTIONS_MAGIC = 0x13371512 };
 
 #define CCM1Q_OFFSETOF(type, field) __builtin_offsetof(type, field)
 typedef char ccm1q_type_header_size_check[(sizeof(ccm1q_type_header_view) == 8) ? 1 : -1];
@@ -171,11 +158,9 @@ typedef char ccm1q_node_size_check[(sizeof(ccm1q_expression_view) == 48) ? 1 : -
 typedef char ccm1q_action_size_check[(sizeof(ccm1q_action_view) == 44) ? 1 : -1];
 typedef char ccm1q_owner_size_check[(sizeof(ccm1q_scope_owner_view) == 100) ? 1 : -1];
 typedef char ccm1q_rule_size_check[(sizeof(ccm1q_instruction_rule_view) == 24) ? 1 : -1];
-typedef char ccm1q_options_size_check[(sizeof(ccm1q_options_header) == 128) ? 1 : -1];
 typedef char ccm1q_node_opcode_offset_check[(CCM1Q_OFFSETOF(ccm1q_expression_view, opcode) == 0x0a) ? 1 : -1];
 typedef char ccm1q_owner_register_offset_check[(CCM1Q_OFFSETOF(ccm1q_scope_owner_view, selected_register) == 0x2c) ? 1 : -1];
 typedef char ccm1q_rule_arg1_offset_check[(CCM1Q_OFFSETOF(ccm1q_instruction_rule_view, left_rules) == 8) ? 1 : -1];
 typedef char ccm1q_scanner_spelling_offset_check[(CCM1Q_OFFSETOF(ccm1q_scanner_token_view, spelling) == 0x10) ? 1 : -1];
 typedef char ccm1q_symbol_name_offset_check[(CCM1Q_OFFSETOF(ccm1q_symbol_view, name) == 0x30) ? 1 : -1];
-typedef char ccm1q_options_magic_offset_check[(CCM1Q_OFFSETOF(ccm1q_options_header, magic) == 0x7c) ? 1 : -1];
 #endif

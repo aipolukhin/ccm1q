@@ -40,11 +40,10 @@ external symbol `_increment` in `SECTION code`.
 With the installed command on your `PATH`, set `compiler=ccm1q` in the
 same example. [Install the command](toolchain.md#install-the-command).
 
-Set `CCM1Q_TRACE_PATH` to an output path to record JSON Lines tracing.
-An unset or empty value disables the trace. In assembly and template
-strings, each input byte maps to the Unicode code point with the same
-value. After decoding the JSON, encode those strings as Latin-1 to
-recover the recorded bytes.
+Set `CCM1Q_TRACE_PATH` to an output path to record the assembly lines as
+JSON. An unset or empty value disables the trace. Each assembly byte maps
+to the Unicode code point with the same value. After decoding a line's
+`text` field, encode it as Latin-1 to recover the recorded bytes.
 
 For preprocessed C++ input, set the source dialect byte to `1` in your
 options file. This byte selects the dialect regardless of the input

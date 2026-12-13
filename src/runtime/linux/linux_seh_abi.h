@@ -59,7 +59,7 @@ struct CrtJumpBuffer {
 #define CRT_SEH_END ((CrtSehRegistration *)(uintptr_t)-1)
 
 _Static_assert(offsetof(CrtExceptionRecord, information) == 20, "Win32 exception record");
-_Static_assert(sizeof(CrtSehScope) == 12, "PE scope table entry");
+_Static_assert(sizeof(CrtSehScope) == 12, "Win32 scope table entry");
 _Static_assert(sizeof(CrtSehRegistration) == 8, "Win32 exception registration");
 _Static_assert(offsetof(CrtSehFrame, level) - offsetof(CrtSehFrame, registration) == 12,
                "Win32 frame try level");

@@ -1,26 +1,17 @@
 #include "compiler_abi.h"
-unsigned int *__cdecl next_chunk_iterator(unsigned int *next_iterator, unsigned int *iterator);
+#include "switch_strategy.h"
 
-unsigned int *__cdecl next_chunk_iterator(unsigned int *next_iterator, unsigned int *iterator)
+SdsSwitchCaseIterator *__cdecl next_chunk_iterator(SdsSwitchCaseIterator *result,
+    const SdsSwitchCaseIterator *iterator)
 {
-  int chunk;
-  unsigned int relative;
-  int owner;
+  SdsSwitchCaseChunk *chunk = iterator->chunk;
+  unsigned int index_in_chunk = iterator->index_in_chunk + 1;
 
-  relative = iterator[2] + 1;
-  if ( *(unsigned int *)(iterator[1] + 4) > relative )
-  {
-    chunk = iterator[1];
+  if (index_in_chunk >= chunk->count) {
+    chunk = chunk->next;
+    index_in_chunk = 0;
   }
-  else
-  {
-    chunk = *(unsigned int *)iterator[1];
-    relative = 0;
-  }
-  owner = iterator[3];
-  *next_iterator = *iterator + 1;
-  next_iterator[1] = chunk;
-  next_iterator[2] = relative;
-  next_iterator[3] = owner;
-  return next_iterator;
+  *result = (SdsSwitchCaseIterator){iterator->case_index + 1, chunk,
+                                  index_in_chunk, iterator->table};
+  return result;
 }

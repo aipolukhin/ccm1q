@@ -9,7 +9,7 @@ extern int __cdecl begin_drop_region();
 extern int stack_pop_drop_limit;
 extern SdsExpression *__cdecl make_typed_constant(unsigned int, unsigned int *);
 extern SdsExpression *__cdecl backend_copy_expression_node(const void *);
-extern char stack_pointer_node;
+extern SdsExpression stack_pointer_node;
 extern SdsExpression *__cdecl make_assignment(int, SdsExpression *, SdsExpression *node);
 extern SdsTypeHeader *codegen_expression_root;
 extern char crunching_stack_pop;

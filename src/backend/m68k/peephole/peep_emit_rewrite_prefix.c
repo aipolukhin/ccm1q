@@ -1,84 +1,82 @@
 #include "compiler_abi.h"
+#include "peephole_state.h"
 extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
 extern char peep_window_move_w_line[256];
 extern FILE *asm_output;
-extern int __cdecl peep_put_stage(char *Str, int, int);
-extern char peep_stage_1;
-extern char peep_stage_2;
-extern char peep_stage_3;
+extern PeepholeStage peephole_after_word_move;
+extern PeepholeStage peephole_after_move_and_increment;
+extern PeepholeStage peephole_after_test_of_move_destination;
 extern char peep_label_dangling;
 extern unsigned int __cdecl peep_put_label_field(char *);
 extern char peep_window_subq_line[256];
-extern char peep_stage_4;
-extern char peep_stage_5;
+extern PeepholeStage peephole_after_word_decrement;
+extern PeepholeStage peephole_after_compare_of_decrement;
 extern int __cdecl lib_fputc(int Character, FILE *Stream);
-extern char peep_window_text_7[];
-extern char peep_stage_7;
-extern char peep_stage_8;
+extern char peephole_move_decrement_pattern[];
+extern PeepholeStage peephole_after_move_of_decrement;
+extern PeepholeStage peephole_after_increment_of_move_destination;
 extern char peep_window_move_l_line[256];
-extern char peep_stage_10;
+extern PeepholeStage peephole_after_move_to_address_register;
 extern char peep_window_move_l_pair_line[256];
-extern char peep_stage_20;
-extern char peep_stage_6;
-extern int peep_window_state;
+extern PeepholeStage peephole_after_long_register_move;
+extern PeepholeStage peephole_after_compare_of_increment;
+extern enum PeepholeState peephole_state;
 int peep_emit_rewrite_prefix();
 
 int peep_emit_rewrite_prefix()
 {
-  int stage_1_open;
+  int label_after_word_move;
   int result;
   int field_printed;
-  int field_printed_8;
-  int stage_1_open_6;
-  int stage_2_open;
-  int stage_4_open;
-  int stage_7_open;
-  int stage_2_open_6;
+  int decrement_label_printed;
+  int label_after_word_increment;
+  int label_after_word_decrement;
+  int label_after_move_of_decrement;
 
-  if ( peep_window_state == 3 )
+  if ( peephole_state == PEEPHOLE_AFTER_TEST_OF_MOVE_DESTINATION )
   {
     lib_fputs(peep_window_move_w_line, asm_output);
-    stage_1_open = peep_put_stage(&peep_stage_1, 0, 0);
-    stage_2_open = peep_put_stage(&peep_stage_2, stage_1_open, 0);
-    result = peep_put_stage(&peep_stage_3, stage_2_open, 0);
+    label_after_word_move = peep_put_stage(&peephole_after_word_move, 0, 0);
+    label_after_word_increment = peep_put_stage(&peephole_after_move_and_increment, label_after_word_move, 0);
+    result = peep_put_stage(&peephole_after_test_of_move_destination, label_after_word_increment, 0);
     peep_label_dangling = result;
   }
-  else if ( peep_window_state == 5 )
+  else if ( peephole_state == PEEPHOLE_AFTER_COMPARE_OF_DECREMENT )
   {
     field_printed = peep_put_label_field(peep_window_subq_line);
-    stage_4_open = peep_put_stage(&peep_stage_4, field_printed == 1, 0);
-    result = peep_put_stage(&peep_stage_5, stage_4_open, 0);
+    label_after_word_decrement = peep_put_stage(&peephole_after_word_decrement, field_printed == 1, 0);
+    result = peep_put_stage(&peephole_after_compare_of_decrement, label_after_word_decrement, 0);
     peep_label_dangling = result;
   }
-  else if ( peep_window_state == 8 )
+  else if ( peephole_state == PEEPHOLE_AFTER_INCREMENT_OF_MOVE_DESTINATION )
   {
-    field_printed_8 = peep_put_label_field(peep_window_subq_line);
-    peep_put_stage(&peep_stage_4, field_printed_8 == 1, 0);
+    decrement_label_printed = peep_put_label_field(peep_window_subq_line);
+    peep_put_stage(&peephole_after_word_decrement, decrement_label_printed == 1, 0);
     lib_fputc(9, asm_output);
-    lib_fputs(peep_window_text_7, asm_output);
-    stage_7_open = peep_put_stage(&peep_stage_7, 0, 0);
-    result = peep_put_stage(&peep_stage_8, stage_7_open, 0);
+    lib_fputs(peephole_move_decrement_pattern, asm_output);
+    label_after_move_of_decrement = peep_put_stage(&peephole_after_move_of_decrement, 0, 0);
+    result = peep_put_stage(&peephole_after_increment_of_move_destination, label_after_move_of_decrement, 0);
     peep_label_dangling = result;
   }
-  else if ( peep_window_state == 11 )
+  else if ( peephole_state == PEEPHOLE_AFTER_MOVE_FROM_ADDRESS_REGISTER )
   {
     lib_fputs(peep_window_move_l_line, asm_output);
-    result = peep_put_stage(&peep_stage_10, 0, 0);
+    result = peep_put_stage(&peephole_after_move_to_address_register, 0, 0);
     peep_label_dangling = result;
   }
   else
   {
-    if ( peep_window_state == 20 )
+    if ( peephole_state == PEEPHOLE_AFTER_LONG_REGISTER_MOVE )
     {
       lib_fputs(peep_window_move_l_pair_line, asm_output);
-      result = peep_put_stage(&peep_stage_20, 0, 0);
+      result = peep_put_stage(&peephole_after_long_register_move, 0, 0);
     }
     else
     {
       lib_fputs(peep_window_move_w_line, asm_output);
-      stage_1_open_6 = peep_put_stage(&peep_stage_1, 0, 0);
-      stage_2_open_6 = peep_put_stage(&peep_stage_2, stage_1_open_6, 0);
-      result = peep_put_stage(&peep_stage_6, stage_2_open_6, 0);
+      label_after_word_move = peep_put_stage(&peephole_after_word_move, 0, 0);
+      label_after_word_increment = peep_put_stage(&peephole_after_move_and_increment, label_after_word_move, 0);
+      result = peep_put_stage(&peephole_after_compare_of_increment, label_after_word_increment, 0);
     }
     peep_label_dangling = result;
   }

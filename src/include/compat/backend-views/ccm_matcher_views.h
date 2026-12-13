@@ -1,15 +1,13 @@
 #ifndef CCM_MATCHER_VIEWS_H
 #define CCM_MATCHER_VIEWS_H
 #include "ccm_backend_views.h"
-/* Eight-word matcher snapshot. Fields remain bit carriers because the global
- * block and helpers transport pointers and packed scores through DWORD cells.
- * Word04 and some captured-header bytes are not initialized on every path. */
+/* Operand matching saves this copy of the pending result. The expansion
+ * storage and type header are only initialized when a rule supplies them. */
 typedef struct backend_match_state32 {
     ccm1q_u32 operand_text_address;
-    ccm1q_u32 unknown_04;
+    ccm1q_u32 expansion_storage;
     ccm1q_u32 operand_register_mask;
-    ccm1q_u32 header_bits_0c;
-    ccm1q_u32 header_bits_10;
+    ccm1q_type_header_view operand_type;
     ccm1q_u32 matched_node_address;
     ccm1q_u32 matched_rule_address;
     ccm1q_u32 packed_score;

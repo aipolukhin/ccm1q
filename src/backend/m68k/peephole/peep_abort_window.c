@@ -1,32 +1,32 @@
 #include "compiler_abi.h"
+#include "peephole_state.h"
 extern char peep_label_dangling;
 extern int __cdecl lib_fputc(int Character, FILE *Stream);
 extern FILE *asm_output;
 extern int __cdecl lib_fputs(const char *Buffer, FILE *Stream);
 extern char peep_window_move_w_line[256];
-extern int __cdecl peep_put_stage(char *Str, int, int);
-extern char peep_stage_1;
-extern char peep_window_text_2[];
-extern char peep_stage_2;
-extern char peep_window_text_3[];
-extern char peep_stage_3;
+extern PeepholeStage peephole_after_word_move;
+extern char peephole_word_increment_pattern[];
+extern PeepholeStage peephole_after_move_and_increment;
+extern char peephole_word_test_pattern[];
+extern PeepholeStage peephole_after_test_of_move_destination;
 extern char peep_window_subq_line[256];
-extern char peep_stage_4;
-extern char peep_window_text_5[];
-extern char peep_stage_5;
-extern char peep_window_text_6[];
-extern char peep_stage_6;
-extern char peep_window_text_7[];
-extern char peep_stage_7;
-extern char peep_window_text_8[];
-extern char peep_stage_8;
+extern PeepholeStage peephole_after_word_decrement;
+extern char peephole_compare_decrement_pattern[];
+extern PeepholeStage peephole_after_compare_of_decrement;
+extern char peephole_compare_increment_pattern[];
+extern PeepholeStage peephole_after_compare_of_increment;
+extern char peephole_move_decrement_pattern[];
+extern PeepholeStage peephole_after_move_of_decrement;
+extern char peephole_increment_destination_pattern[];
+extern PeepholeStage peephole_after_increment_of_move_destination;
 extern char peep_window_move_l_line[256];
-extern char peep_stage_10;
-extern char peep_window_text_11[];
-extern char peep_stage_11;
+extern PeepholeStage peephole_after_move_to_address_register;
+extern char peephole_move_from_address_pattern[];
+extern PeepholeStage peephole_after_move_from_address_register;
 extern char peep_window_move_l_pair_line[256];
-extern char peep_stage_20;
-extern int peep_window_state;
+extern PeepholeStage peephole_after_long_register_move;
+extern enum PeepholeState peephole_state;
 int __cdecl peep_abort_window(int newline_after_last);
 
 int __cdecl peep_abort_window(int newline_after_last)
@@ -37,89 +37,89 @@ int __cdecl peep_abort_window(int newline_after_last)
   label_open = 0;
   was_dangling = peep_label_dangling;
   peep_label_dangling = 0;
-  switch ( peep_window_state )
+  switch ( peephole_state )
   {
-    case 0:
+    case PEEPHOLE_IDLE:
       if ( was_dangling )
         lib_fputc(10, asm_output);
       break;
-    case 1:
+    case PEEPHOLE_AFTER_WORD_MOVE:
       lib_fputs(peep_window_move_w_line, asm_output);
-      label_open = peep_put_stage(&peep_stage_1, 0, newline_after_last);
+      label_open = peep_put_stage(&peephole_after_word_move, 0, newline_after_last);
       break;
-    case 2:
+    case PEEPHOLE_AFTER_MOVE_AND_INCREMENT:
       lib_fputs(peep_window_move_w_line, asm_output);
-      peep_put_stage(&peep_stage_1, 0, 0);
+      peep_put_stage(&peephole_after_word_move, 0, 0);
       lib_fputc(9, asm_output);
-      lib_fputs(peep_window_text_2, asm_output);
-      label_open = peep_put_stage(&peep_stage_2, 0, newline_after_last);
+      lib_fputs(peephole_word_increment_pattern, asm_output);
+      label_open = peep_put_stage(&peephole_after_move_and_increment, 0, newline_after_last);
       break;
-    case 3:
+    case PEEPHOLE_AFTER_TEST_OF_MOVE_DESTINATION:
       lib_fputs(peep_window_move_w_line, asm_output);
-      peep_put_stage(&peep_stage_1, 0, 0);
+      peep_put_stage(&peephole_after_word_move, 0, 0);
       lib_fputc(9, asm_output);
-      lib_fputs(peep_window_text_2, asm_output);
-      peep_put_stage(&peep_stage_2, 0, 0);
+      lib_fputs(peephole_word_increment_pattern, asm_output);
+      peep_put_stage(&peephole_after_move_and_increment, 0, 0);
       lib_fputc(9, asm_output);
-      lib_fputs(peep_window_text_3, asm_output);
-      label_open = peep_put_stage(&peep_stage_3, 0, newline_after_last);
+      lib_fputs(peephole_word_test_pattern, asm_output);
+      label_open = peep_put_stage(&peephole_after_test_of_move_destination, 0, newline_after_last);
       break;
-    case 4:
+    case PEEPHOLE_AFTER_WORD_DECREMENT:
       lib_fputs(peep_window_subq_line, asm_output);
-      label_open = peep_put_stage(&peep_stage_4, 0, newline_after_last);
+      label_open = peep_put_stage(&peephole_after_word_decrement, 0, newline_after_last);
       break;
-    case 5:
+    case PEEPHOLE_AFTER_COMPARE_OF_DECREMENT:
       lib_fputs(peep_window_subq_line, asm_output);
-      peep_put_stage(&peep_stage_4, 0, 0);
+      peep_put_stage(&peephole_after_word_decrement, 0, 0);
       lib_fputc(9, asm_output);
-      lib_fputs(peep_window_text_5, asm_output);
-      label_open = peep_put_stage(&peep_stage_5, 0, newline_after_last);
+      lib_fputs(peephole_compare_decrement_pattern, asm_output);
+      label_open = peep_put_stage(&peephole_after_compare_of_decrement, 0, newline_after_last);
       break;
-    case 6:
+    case PEEPHOLE_AFTER_COMPARE_OF_INCREMENT:
       lib_fputs(peep_window_move_w_line, asm_output);
-      peep_put_stage(&peep_stage_1, 0, 0);
+      peep_put_stage(&peephole_after_word_move, 0, 0);
       lib_fputc(9, asm_output);
-      lib_fputs(peep_window_text_2, asm_output);
-      peep_put_stage(&peep_stage_2, 0, 0);
+      lib_fputs(peephole_word_increment_pattern, asm_output);
+      peep_put_stage(&peephole_after_move_and_increment, 0, 0);
       lib_fputc(9, asm_output);
-      lib_fputs(peep_window_text_6, asm_output);
-      label_open = peep_put_stage(&peep_stage_6, 0, newline_after_last);
+      lib_fputs(peephole_compare_increment_pattern, asm_output);
+      label_open = peep_put_stage(&peephole_after_compare_of_increment, 0, newline_after_last);
       break;
-    case 7:
+    case PEEPHOLE_AFTER_MOVE_OF_DECREMENT:
       lib_fputs(peep_window_subq_line, asm_output);
-      peep_put_stage(&peep_stage_4, 0, 0);
+      peep_put_stage(&peephole_after_word_decrement, 0, 0);
       lib_fputc(9, asm_output);
-      lib_fputs(peep_window_text_7, asm_output);
-      label_open = peep_put_stage(&peep_stage_7, 0, newline_after_last);
+      lib_fputs(peephole_move_decrement_pattern, asm_output);
+      label_open = peep_put_stage(&peephole_after_move_of_decrement, 0, newline_after_last);
       break;
-    case 8:
+    case PEEPHOLE_AFTER_INCREMENT_OF_MOVE_DESTINATION:
       lib_fputs(peep_window_subq_line, asm_output);
-      peep_put_stage(&peep_stage_4, 0, 0);
+      peep_put_stage(&peephole_after_word_decrement, 0, 0);
       lib_fputc(9, asm_output);
-      lib_fputs(peep_window_text_7, asm_output);
-      peep_put_stage(&peep_stage_7, 0, 0);
+      lib_fputs(peephole_move_decrement_pattern, asm_output);
+      peep_put_stage(&peephole_after_move_of_decrement, 0, 0);
       lib_fputc(9, asm_output);
-      lib_fputs(peep_window_text_8, asm_output);
-      label_open = peep_put_stage(&peep_stage_8, 0, newline_after_last);
+      lib_fputs(peephole_increment_destination_pattern, asm_output);
+      label_open = peep_put_stage(&peephole_after_increment_of_move_destination, 0, newline_after_last);
       break;
-    case 10:
+    case PEEPHOLE_AFTER_MOVE_TO_ADDRESS_REGISTER:
       lib_fputs(peep_window_move_l_line, asm_output);
-      label_open = peep_put_stage(&peep_stage_10, 0, newline_after_last);
+      label_open = peep_put_stage(&peephole_after_move_to_address_register, 0, newline_after_last);
       break;
-    case 11:
+    case PEEPHOLE_AFTER_MOVE_FROM_ADDRESS_REGISTER:
       lib_fputs(peep_window_move_l_line, asm_output);
-      peep_put_stage(&peep_stage_10, 0, 0);
+      peep_put_stage(&peephole_after_move_to_address_register, 0, 0);
       lib_fputc(9, asm_output);
-      lib_fputs(peep_window_text_11, asm_output);
-      label_open = peep_put_stage(&peep_stage_11, 0, newline_after_last);
+      lib_fputs(peephole_move_from_address_pattern, asm_output);
+      label_open = peep_put_stage(&peephole_after_move_from_address_register, 0, newline_after_last);
       break;
-    case 20:
+    case PEEPHOLE_AFTER_LONG_REGISTER_MOVE:
       lib_fputs(peep_window_move_l_pair_line, asm_output);
-      label_open = peep_put_stage(&peep_stage_20, 0, newline_after_last);
+      label_open = peep_put_stage(&peephole_after_long_register_move, 0, newline_after_last);
       break;
     default:
       break;
   }
-  peep_window_state = 0;
+  peephole_state = PEEPHOLE_IDLE;
   return label_open;
 }

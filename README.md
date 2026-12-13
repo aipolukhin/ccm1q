@@ -14,16 +14,16 @@ sudo apt install --no-install-recommends clang-14 gcc-multilib binutils python3 
 make -j4 build test
 ```
 
-The executable is `build/ccm1q`. Pass an options file followed by the
-preprocessed source file.
+The executable is `build/ccm1q`. Try it with the bundled CPU32 profile
+using the [first compilation example](docs/guide.md#compile-a-file). For
+your own inputs, pass an options file followed by the preprocessed source.
 
 ```sh
 build/ccm1q options.bin input.i
 ```
 
-The options file selects the target, dialect, and output filenames. The
-first example uses the bundled CPU32 profile.
-[Compile a file](docs/guide.md#compile-a-file) · [C and C++ support](docs/languages.md).
+The options file selects the target, dialect, and output filenames.
+[C and C++ support](docs/languages.md).
 
 ## Install
 

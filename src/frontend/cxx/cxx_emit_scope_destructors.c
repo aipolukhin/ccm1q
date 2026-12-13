@@ -1,4 +1,4 @@
-/* Copies and emits the requested number of saved destructor expressions in reverse scope order. All paths discard the incidental return register. */
+/* Copy and emit the requested destructor expressions in reverse scope order. */
 #include "compiler_abi.h"
 #include "cxx_parse_state.h"
 extern int local_frame_bytes;
