@@ -1,5 +1,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "liveness_actions.h"
+#include "ir_action_codes.h"
 
 int lib_printf(const char *const Format, ...);
 extern char str_lv_repair_action_action[];
@@ -14,65 +16,57 @@ void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 extern unsigned int alias_definition_index_limit;
 void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-void lv_repair_action(int flow_statement)
+void lv_repair_action(SdsSourceStatement *statement)
 {
-  int entry_index;
-  int entry_count;
-  unsigned int *chunk;
-  unsigned int bit_index;
-  const SdsBitmapChunk *owners;
-  int *use_record;
-
-  if ( compiler_options.track_scope_lifetimes )
+  if ( !compiler_options.track_scope_lifetimes )
+    return;
+  if ( compiler_options.dump_function_passes )
   {
-    if ( compiler_options.dump_function_passes )
+    lib_printf(str_lv_repair_action_action);
+    print_hex_word(&debug_output_file, (int)statement->action_or_context);
+    lib_printf(lv_repair_action_trace_end);
+  }
+  if ( statement->live_kill )
+  {
+    bv_clear(statement->live_kill);
+    bv_clear(statement->live_gen);
+  }
+  else
+  {
+    ccm_template_error(str_lv_repair_action);
+  }
+
+  const SdsSourceFlowBlock *block = statement->owner_block;
+  if ( block->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION && block->statement_tail == statement )
+    return;
+
+  for ( const SdsSourceUseRecord *use = statement->first_use; use; use = use->next )
+  {
+    if ( use->alias_class )
     {
-      lib_printf(str_lv_repair_action_action);
-      print_hex_word(&debug_output_file, *(unsigned int *)(flow_statement + 16));
-      lib_printf(lv_repair_action_trace_end);
+      bv_or(statement->live_gen, alias_class_owners(use->alias_class));
+      continue;
     }
-    if ( *(unsigned int *)(flow_statement + 60) )
+
+    const SdsSourceScopeOwner *owner = use->owner_identity;
+    unsigned int bit = owner->membership_index;
+    if ( bit == (unsigned int)-1 )
+      continue;
+    if ( use->use_count != use->use_then_definition_count )
+      bv_set(statement->live_gen, bit, 1);
+    if ( use->definition_count )
     {
-      bv_clear(*(SdsBitmapChunk **)(flow_statement + 60));
-      bv_clear(*(SdsBitmapChunk **)(flow_statement + 56));
-    }
-    else
-    {
-      ccm_template_error(str_lv_repair_action);
-    }
-    if ( *(unsigned char *)(*(unsigned int *)(flow_statement + 12) + 36) != 7 || *(unsigned int *)(*(unsigned int *)(flow_statement + 12) + 28) != flow_statement )
-    {
-      for ( use_record = *(int **)(flow_statement + 28); use_record; use_record = (int *)*use_record )
+      for ( const SdsSourceOwnerIndexChunk *chunk = use->record_indices; chunk; chunk = chunk->next )
       {
-        if ( use_record[3] )
+        const unsigned int *indices = &chunk->first_owner_index;
+        for ( int index = 0; index < chunk->count; ++index )
         {
-          owners = alias_class_owners(use_record[3]);
-          bv_or(*(SdsBitmapChunk **)(flow_statement + 56), owners);
-        }
-        else
-        {
-          bit_index = *(unsigned int *)(use_record[4] + 32);
-          if ( bit_index != -1 )
-          {
-            if ( *((unsigned char *)use_record + 32) != *((unsigned char *)use_record + 34) )
-              bv_set(*(SdsBitmapChunk **)(flow_statement + 56), bit_index, 1);
-            if ( *((unsigned char *)use_record + 33) )
-            {
-              for ( chunk = (unsigned int *)use_record[7]; chunk; chunk = (unsigned int *)*chunk )
-              {
-                entry_count = chunk[1];
-                for ( entry_index = 0; entry_index < entry_count; ++entry_index )
-                {
-                  if ( chunk[entry_index + 2] >= alias_definition_index_limit )
-                    bv_set(*(SdsBitmapChunk **)(flow_statement + 60), bit_index, 1);
-                }
-              }
-              bv_set(*(SdsBitmapChunk **)(flow_statement + 60), bit_index, 1);
-            }
-          }
+          if ( indices[index] >= alias_definition_index_limit )
+            bv_set(statement->live_kill, bit, 1);
         }
       }
-      bv_sub(*(SdsBitmapChunk **)(flow_statement + 60), *(const SdsBitmapChunk **)(flow_statement + 56));
+      bv_set(statement->live_kill, bit, 1);
     }
   }
+  bv_sub(statement->live_kill, statement->live_gen);
 }

@@ -1,13 +1,15 @@
 #include "compiler_abi.h"
+#include "liveness_actions.h"
 
 int adjust_ppnodes(SdsSourceStatement *old_item, SdsSourceStatement *new_item);
-int find_obj_an(int, int);
-unsigned int lv_repair_action(int);
-int refresh_moved_objects(int action_block, int old_item, int *moved_item)
+int find_obj_an(int block, int action);
+
+void refresh_moved_objects(SdsSourceFlowBlock *block, SdsSourceStatement *previous,
+                           SdsSourceStatement *moved)
 {
-  adjust_ppnodes((SdsSourceStatement *)old_item, (SdsSourceStatement *)moved_item);
-  find_obj_an(action_block, moved_item[4]);
-  lv_repair_action(moved_item);
-  find_obj_an(action_block, *(unsigned int *)(old_item + 16));
-  return lv_repair_action(old_item);
+  adjust_ppnodes(previous, moved);
+  find_obj_an((int)block, (int)moved->action_or_context);
+  lv_repair_action(moved);
+  find_obj_an((int)block, (int)previous->action_or_context);
+  lv_repair_action(previous);
 }

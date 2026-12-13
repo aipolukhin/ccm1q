@@ -3,6 +3,7 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 #include "fold_analysis.h"
+#include "liveness_actions.h"
 #include "ir_action_codes.h"
 
 int bbc_hascode(int);
@@ -12,7 +13,6 @@ unsigned int item_tree(int);
 unsigned int fold_constants(unsigned int *, int, int, unsigned int *);
 unsigned int fold_exp(int *, unsigned int *, int);
 unsigned int fold_last(int *, unsigned int *, int);
-unsigned int refresh_moved_objects(int *, unsigned int *, int);
 unsigned int foldable_constant_definition(unsigned int *, int);
 unsigned int fold_intermediate(int *, unsigned int *, int, int, unsigned int *);
 unsigned int can_fold_complex(int *, unsigned int *, int, int *);
@@ -89,7 +89,7 @@ examine_next_block:
             if ( fold_mode )
               copy_statement_allocation(use_item, definition_item);
             else
-              refresh_moved_objects((int *)fold_block, (unsigned int *)definition_item, (int)use_item);
+              refresh_moved_objects(fold_block, definition_item, use_item);
             block_changed |= folded_use;
           }
         }
@@ -116,7 +116,7 @@ examine_next_block:
                 block_changed |= 1u;
                 if ( fold_mode )
                   goto copy_assignment_state;
-                refresh_moved_objects((int *)fold_block, (unsigned int *)definition_item, (int)fold_block->statement_tail);
+                refresh_moved_objects(fold_block, definition_item, fold_block->statement_tail);
               }
               else
               {
@@ -139,7 +139,7 @@ copy_assignment_state:
                     copy_statement_allocation(fold_block->statement_tail, definition_item);
                     continue;
                   }
-                  refresh_moved_objects((int *)fold_block, (unsigned int *)definition_item, (int)fold_block->statement_tail);
+                  refresh_moved_objects(fold_block, definition_item, fold_block->statement_tail);
                 }
               }
             }

@@ -3,10 +3,10 @@
 #include "options_file.h"
 #include "address_increments.h"
 #include "compiler_operators.h"
+#include "ir_action_codes.h"
 
 SdsPendingAddressIncrement *reset_counter_once(int reset);
 SdsExpression *backend_copy_expression_node(const void *);
-void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 int lib_printf(const char *const Format, ...);
 extern char str_postflag_collapse_action_index[];
 int ccm_same_expression(int, int);
@@ -17,137 +17,106 @@ extern char str_preflag_not_last_action_index[];
 int fold_expressions_all(int *, int, unsigned int *);
 int postflag_collapse(int *block_list)
 {
-  int result;
-  const ccm1q_expression_view *assignment_tree;
-  int item_action;
-  ccm1q_expression_view *first;
-  SdsTypeHeader *second;
-  int exit_tree;
-  int exit_block;
-  SdsExpression *occurrence_pattern;
-  ccm1q_expression_view *occurrence;
-  int read_action_tree;
-  SdsExpression *use_tree;
-  const ccm1q_expression_view *increment_read;
-  SdsExpression *read_copy;
-  ccm1q_u32 assigned_read;
-  const ccm1q_expression_view *use_assignment;
-  int read_address;
-  ccm1q_expression_view *read_node;
-  unsigned int *increment_item;
-  unsigned int *neighbour_item;
-  char neighbour_kind;
-  SdsPendingAddressIncrement *pending_increment;
-  int changed_word;
+  int result = compiler_options.optimize_expressions;
+  if ( !result )
+    return result;
 
-  result = compiler_options.optimize_expressions;
-  if ( compiler_options.optimize_expressions )
+  for ( SdsPendingAddressIncrement *pending = reset_counter_once(0); pending; pending = pending->next )
   {
-    for ( pending_increment = reset_counter_once(0); pending_increment; pending_increment = pending_increment->next )
+    if ( !(pending->flags & (SDS_INCREMENT_MATCHED | SDS_INCREMENT_EXPANDED)) )
+      continue;
+    SdsSourceStatement *use = pending->use_item;
+    SdsAction *use_action = use->action_or_context;
+    if ( use_action->kind == SDS_ACTION_COLLAPSED_INCREMENT || use_action->kind == SDS_ACTION_ELIDED_EXPRESSION )
+      continue;
+    int backward = (pending->flags & SDS_INCREMENT_BACKWARD) != 0;
+    SdsSourceStatement *neighbor = backward ? use->previous : use->next;
+    SdsAction *neighbor_action = 0;
+    while ( neighbor )
     {
-      if ( (pending_increment->flags & (SDS_INCREMENT_MATCHED | SDS_INCREMENT_EXPANDED)) != 0 )
+      neighbor_action = neighbor->action_or_context;
+      if ( neighbor_action->kind != SDS_ACTION_COLLAPSED_INCREMENT && neighbor_action->kind != SDS_ACTION_ELIDED_EXPRESSION )
+        break;
+      neighbor = backward ? neighbor->previous : neighbor->next;
+    }
+    if ( !neighbor )
+      continue;
+
+    if ( backward )
+    {
+      if ( neighbor_action->kind != SDS_ACTION_EXPRESSION && neighbor_action->kind != SDS_ACTION_BIND_TEMPORARY
+        && neighbor_action->kind != SDS_ACTION_ASSIGN_PARAMETER )
+        continue;
+      const SdsExpression *assignment = neighbor_action->expression;
+      SdsExpression *read = pending->indirection;
+      const SdsExpression *operand = (const SdsExpression *)read->value_or_left;
+      unsigned int address = operand->value_or_left;
+      if ( pending->flags & SDS_INCREMENT_EXPANDED )
+        address = ((const SdsExpression *)address)->value_or_left;
+      if ( assignment->opcode != EXPR_ASSIGN )
+        continue;
+      const SdsExpression *associated_read = (const SdsExpression *)assignment->value_or_left;
+      if ( associated_read->opcode == EXPR_INDIRECTION && ccm_same_expression(associated_read->value_or_left, address) )
       {
-        increment_item = (unsigned int *)pending_increment->use_item;
-        neighbour_kind = *(unsigned char *)(increment_item[4] + 21);
-        if ( neighbour_kind != 28 && neighbour_kind != 29 )
+        neighbor_action->kind = SDS_ACTION_COLLAPSED_INCREMENT;
+        SdsExpression *previous_read = backend_copy_expression_node(read);
+        *read = *assignment;
+        read->value_or_left = (unsigned int)previous_read;
+        copy_statement_allocation(use, neighbor);
+        if ( compiler_options.dump_function_passes )
+          lib_printf(str_postflag_collapse_action_index, neighbor->statement_index);
+      }
+    }
+    else if ( neighbor_action->kind == SDS_ACTION_BLOCK_TAIL )
+    {
+      SdsSourceFlowBlock *block = neighbor->owner_block;
+      if ( block->branch_kind != SDS_BRANCH_CONDITIONAL || block->branch_expression->opcode != EXPR_LOGICAL_NOT )
+        continue;
+      SdsExpression *first = (SdsExpression *)block->branch_expression->value_or_left;
+      SdsExpression *second = pending->indirection;
+      if ( first->opcode == EXPR_INDIRECTION && same_type_class(&first->type_header, &second->type_header)
+        && ccm_same_expression(first->value_or_left, ((const SdsExpression *)second->value_or_left)->value_or_left) )
+      {
+        use_action = use->action_or_context;
+        const SdsExpression *assignment = use_action->expression;
+        if ( assignment->opcode == EXPR_ASSIGN && (SdsExpression *)assignment->value_or_left == second )
         {
-          neighbour_item = (unsigned int *)((pending_increment->flags & SDS_INCREMENT_BACKWARD) != 0 ? increment_item[2] : increment_item[1]);
-          while ( neighbour_item )
-          {
-            neighbour_kind = *(unsigned char *)(neighbour_item[4] + 21);
-            if ( neighbour_kind != 29 && neighbour_kind != 28 )
-              break;
-            if ( (pending_increment->flags & SDS_INCREMENT_BACKWARD) != 0 )
-              neighbour_item = (unsigned int *)neighbour_item[2];
-            else
-              neighbour_item = (unsigned int *)neighbour_item[1];
-          }
-          if ( neighbour_item && (neighbour_kind == 1 || neighbour_kind == 2 || neighbour_kind == 3 || (pending_increment->flags & SDS_INCREMENT_BACKWARD) == 0 && neighbour_kind == 23) )
-          {
-            if ( (pending_increment->flags & SDS_INCREMENT_BACKWARD) != 0 )
-            {
-              use_assignment = *(const ccm1q_expression_view **)(neighbour_item[4] + 24);
-              read_node = (ccm1q_expression_view *)pending_increment->indirection;
-              read_address = *(unsigned int *)(read_node->value_or_left + 28);
-              if ( (pending_increment->flags & SDS_INCREMENT_EXPANDED) != 0 )
-                read_address = *(unsigned int *)(read_address + 28);
-              if ( use_assignment->opcode == EXPR_ASSIGN )
-              {
-                assigned_read = use_assignment->value_or_left;
-                if ( *(unsigned char *)(assigned_read + 10) == 19 )
-                {
-                  if ( ccm_same_expression(*(unsigned int *)(assigned_read + 28), read_address) )
-                  {
-                    *(unsigned char *)(neighbour_item[4] + 21) = 28;
-                    read_copy = backend_copy_expression_node(read_node);
-                    copy_words48(read_node, use_assignment);
-                    read_node->value_or_left = (ccm1q_u32)read_copy;
-                    copy_statement_allocation((SdsSourceStatement *)pending_increment->use_item, (const SdsSourceStatement *)neighbour_item);
-                    if ( compiler_options.dump_function_passes )
-                      lib_printf(str_postflag_collapse_action_index, neighbour_item[6]);
-                  }
-                }
-              }
-            }
-            else if ( neighbour_kind == 23 )
-            {
-              exit_block = neighbour_item[3];
-              if ( *(unsigned char *)(exit_block + 36) == 3 )
-              {
-                exit_tree = *(unsigned int *)(exit_block + 48);
-                if ( *(unsigned char *)(exit_tree + 10) == 18 )
-                {
-                  second = (SdsTypeHeader *)pending_increment->indirection;
-                  first = *(ccm1q_expression_view **)(exit_tree + 28);
-                  if ( first->opcode == EXPR_INDIRECTION )
-                  {
-                    if ( same_type_class((SdsTypeHeader *)first, second) )
-                    {
-                      if ( ccm_same_expression(first->value_or_left, second[3].derivation_table[3].polymorphic_payload) )
-                      {
-                        item_action = *(unsigned int *)((int)pending_increment->use_item + 16);
-                        assignment_tree = *(const ccm1q_expression_view **)(item_action + 24);
-                        if ( assignment_tree->opcode == EXPR_ASSIGN && (SdsTypeHeader *)assignment_tree->value_or_left == second )
-                        {
-                          *(unsigned char *)(item_action + 21) = 28;
-                          copy_statement_allocation((SdsSourceStatement *)neighbour_item, (const SdsSourceStatement *)pending_increment->use_item);
-                          if ( compiler_options.dump_function_passes )
-                            lib_printf(str_preflag_ba_last_action_index, neighbour_item[6]);
-                          copy_words48(first, assignment_tree);
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-            else
-            {
-              use_tree = *(SdsExpression **)(neighbour_item[4] + 24);
-              increment_read = (const ccm1q_expression_view *)pending_increment->indirection;
-              read_action_tree = *(unsigned int *)(*(unsigned int *)((int)pending_increment->increment_item + 16) + 24);
-              if ( *(unsigned char *)(read_action_tree + 10) == 11 && *(const ccm1q_expression_view **)(read_action_tree + 28) == increment_read )
-              {
-                occurrence_pattern = backend_copy_expression_node(increment_read);
-                occurrence_pattern->value_or_left = (unsigned int)backend_copy_expression_node(*(const void **)(increment_read->value_or_left + 28));
-                occurrence = (ccm1q_expression_view *)find_single_occurrence(use_tree, (int)occurrence_pattern);
-                if ( occurrence )
-                {
-                  copy_words48(occurrence, increment_read);
-                  *(unsigned char *)(*(unsigned int *)((int)pending_increment->increment_item + 16) + 21) = 28;
-                  if ( compiler_options.dump_function_passes )
-                    lib_printf(str_preflag_not_last_action_index, *(unsigned int *)((int)pending_increment->increment_item + 24));
-                  copy_statement_allocation((SdsSourceStatement *)pending_increment->use_item, (const SdsSourceStatement *)pending_increment->increment_item);
-                }
-              }
-            }
-          }
+          use_action->kind = SDS_ACTION_COLLAPSED_INCREMENT;
+          copy_statement_allocation(neighbor, use);
+          if ( compiler_options.dump_function_passes )
+            lib_printf(str_preflag_ba_last_action_index, neighbor->statement_index);
+          *first = *assignment;
         }
       }
     }
-    do
-      result = fold_expressions_all(block_list, 1, &changed_word);
-    while ( result );
+    else if ( neighbor_action->kind == SDS_ACTION_EXPRESSION || neighbor_action->kind == SDS_ACTION_BIND_TEMPORARY
+      || neighbor_action->kind == SDS_ACTION_ASSIGN_PARAMETER )
+    {
+      SdsSourceStatement *increment = pending->increment_item;
+      SdsAction *increment_action = increment->action_or_context;
+      SdsExpression *increment_expression = increment_action->expression;
+      const SdsExpression *read = pending->indirection;
+      if ( increment_expression->opcode == 11 && (const SdsExpression *)increment_expression->value_or_left == read )
+      {
+        SdsExpression *pattern = backend_copy_expression_node(read);
+        const SdsExpression *address = (const SdsExpression *)read->value_or_left;
+        pattern->value_or_left = (unsigned int)backend_copy_expression_node((const SdsExpression *)address->value_or_left);
+        SdsExpression *occurrence = (SdsExpression *)find_single_occurrence(neighbor_action->expression, (int)pattern);
+        if ( occurrence )
+        {
+          *occurrence = *read;
+          increment_action->kind = SDS_ACTION_COLLAPSED_INCREMENT;
+          if ( compiler_options.dump_function_passes )
+            lib_printf(str_preflag_not_last_action_index, increment->statement_index);
+          copy_statement_allocation(use, increment);
+        }
+      }
+    }
   }
+
+  unsigned int changed_word;
+  do
+    result = fold_expressions_all(block_list, 1, &changed_word);
+  while ( result );
   return result;
 }

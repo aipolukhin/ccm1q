@@ -1,10 +1,12 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "branch_folding.h"
+#include "ir_action_codes.h"
+#include "symbol_kinds.h"
 
 unsigned int number_blocks(unsigned int *);
 extern int unreachable_last_line;
 extern int unreachable_first_line;
-unsigned int opt_fold(unsigned int *, int, int);
 int bb_aire(int, int);
 unsigned int no_code_after(int *);
 int block_ends_in_jump(int);
@@ -13,15 +15,25 @@ unsigned int opt_tail(unsigned int *);
 unsigned int *rebuild_items(unsigned int *);
 int fold_branches(unsigned int *first_block, int fold_mode, int tail_pass)
 {
-  int *next_action;
-  unsigned int *previous_action;
-  int *label_action;
-  unsigned int *jump_block;
+  SdsAction *next_action;
+  SdsAction *previous_action;
+  SdsAction *label_action;
+  SdsSourceFlowBlock *jump_block;
   int tail_changed;
-  int jump_target;
+  SdsSourceFlowBlock *jump_target;
   int any_changes;
   int tail_fold_changes;
   int jump_fold_changes;
+  SdsSourceFlowBlock *entry = (SdsSourceFlowBlock *)first_block;
+  const unsigned int redirect_flags = BRANCH_FOLD_JOIN_FALLTHROUGH
+    | BRANCH_FOLD_JUMP_TO_EMPTY_FALLTHROUGH | BRANCH_FOLD_SWITCH_TO_EMPTY_FALLTHROUGH
+    | BRANCH_FOLD_JUMP_THROUGH_EMPTY_JUMP | BRANCH_FOLD_SWITCH_THROUGH_EMPTY_JUMP;
+  const unsigned int final_flags = BRANCH_FOLD_JOIN_FALLTHROUGH | BRANCH_FOLD_INVERT_OVER_JUMP
+    | BRANCH_FOLD_CONDITIONAL_TO_EMPTY_FALLTHROUGH | BRANCH_FOLD_ADJACENT_JUMP
+    | BRANCH_FOLD_ADJACENT_CONDITIONAL | BRANCH_FOLD_CONDITIONAL_THROUGH_EMPTY_JUMP
+    | BRANCH_FOLD_DUPLICATE_ADJACENT_JUMP | BRANCH_FOLD_CONDITIONAL_AND_ADJACENT_JUMP
+    | BRANCH_FOLD_REMOVE_EMPTY_BLOCKS | BRANCH_FOLD_CONSTANT_CONDITIONAL
+    | BRANCH_FOLD_CONSTANT_JUMP_WITH_CONDITION;
 
   any_changes = 0;
   do
@@ -31,41 +43,47 @@ int fold_branches(unsigned int *first_block, int fold_mode, int tail_pass)
     unreachable_last_line = 0;
     unreachable_first_line = 0;
     if ( !fold_mode )
-      any_changes |= opt_fold(first_block, compiler_options.extended_branch_folding == 0 ? 0 : 0x2001, 0);
-    tail_fold_changes = opt_fold(first_block, 4096, fold_mode) | any_changes;
-    jump_fold_changes = opt_fold(first_block, 1586, fold_mode) | tail_fold_changes;
+    {
+      unsigned int initial_flags = compiler_options.extended_branch_folding
+        ? BRANCH_FOLD_UNREACHABLE_LABELS | BRANCH_FOLD_REMOVE_EMPTY_BLOCKS : 0;
+      any_changes |= opt_fold(entry, initial_flags, 0);
+    }
+    tail_fold_changes = opt_fold(entry, BRANCH_FOLD_CONDITIONAL_AND_ADJACENT_JUMP, fold_mode) | any_changes;
+    jump_fold_changes = opt_fold(entry, redirect_flags, fold_mode) | tail_fold_changes;
     if ( !fold_mode )
     {
-      for ( jump_block = first_block; jump_block; jump_block = (unsigned int *)*jump_block )
+      for ( jump_block = entry; jump_block; jump_block = jump_block->next )
       {
         if ( block_ends_in_jump((int)jump_block) )
         {
-          jump_target = jump_block[10];
-          bb_aire(jump_target, (int)jump_block);
-          if ( jump_block != (unsigned int *)jump_target )
+          jump_target = jump_block->branch_target;
+          bb_aire((int)jump_target, (int)jump_block);
+          if ( jump_block != jump_target )
           {
 merge_jump_block_actions:
             previous_action = 0;
-            for ( label_action = (int *)jump_block[4]; label_action; label_action = (int *)*label_action )
+            for ( label_action = jump_block->first_action; label_action; label_action = label_action->next )
             {
-              if ( *((unsigned char *)label_action + 21) == 5 && *(unsigned char *)(label_action[6] + 20) == 20 && no_code_after(label_action) )
+              if ( label_action->kind == SDS_ACTION_SOURCE_LABEL
+                && label_action->source_label->record_class == SDS_SYMBOL_USER_LABEL
+                && no_code_after((int *)label_action) )
               {
-                next_action = (int *)*label_action;
+                next_action = label_action->next;
                 if ( previous_action )
-                  *previous_action = next_action;
+                  previous_action->next = next_action;
                 else
-                  jump_block[4] = next_action;
+                  jump_block->first_action = next_action;
                 if ( next_action )
-                  next_action[1] = (int)previous_action;
+                  next_action->previous = previous_action;
                 else
-                  jump_block[5] = previous_action;
-                *label_action = *(unsigned int *)(jump_target + 16);
-                label_action[1] = 0;
-                if ( *(unsigned int *)(jump_target + 16) )
-                  *(unsigned int *)(*(unsigned int *)(jump_target + 16) + 4) = label_action;
+                  jump_block->last_action = previous_action;
+                label_action->next = jump_target->first_action;
+                label_action->previous = 0;
+                if ( jump_target->first_action )
+                  jump_target->first_action->previous = label_action;
                 else
-                  *(unsigned int *)(jump_target + 20) = label_action;
-                *(unsigned int *)(jump_target + 16) = label_action;
+                  jump_target->last_action = label_action;
+                jump_target->first_action = label_action;
                 goto merge_jump_block_actions;
               }
               previous_action = label_action;
@@ -74,7 +92,8 @@ merge_jump_block_actions:
         }
       }
     }
-    any_changes = opt_fold(first_block, (compiler_options.extended_branch_folding == 0 ? 0 : 0x4000) | 0x1B9CE, fold_mode) | jump_fold_changes;
+    unsigned int unreachable = compiler_options.extended_branch_folding ? BRANCH_FOLD_UNREACHABLE_BLOCKS : 0;
+    any_changes = opt_fold(entry, final_flags | unreachable, fold_mode) | jump_fold_changes;
     if ( unreachable_last_line )
       warn_unreachable_code();
     if ( tail_pass && opt_tail(first_block) )

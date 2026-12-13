@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "liveness_actions.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 #include "options_file.h"
@@ -18,7 +19,6 @@ int print_hex_word(FILE *stream, int);
 extern FILE debug_output_file;
 extern char newline_text[];
 int bbc_hascode(int block);
-void lv_repair_action(int statement);
 int bv_test(unsigned int *, unsigned int);
 int assigns_memory_result(int expression);
 int lv_repair_block(int block);
@@ -124,7 +124,7 @@ int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
         if ( !bbc_hascode((int)block) )
           *block_emptied = 1;
       }
-      lv_repair_action((int)statement);
+      lv_repair_action(statement);
       block_changed = 1;
     }
 

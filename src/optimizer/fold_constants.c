@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "liveness_actions.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
@@ -20,7 +21,6 @@ int push_diagnostic_position(int);
 int eval_en(int);
 int pop_diagnostic_position(void);
 int refind_item_objects(void *, SdsExpression *);
-void lv_repair_action(int);
 int header_is_pointer(SdsTypeHeader *type_header);
 int is_foldable_leaf(int);
 int find_first_same_expression(SdsExpression *node, int);
@@ -113,7 +113,7 @@ int fold_constants(int block, int fold_item, int assignment, unsigned int *chang
                     }
                     pop_diagnostic_position();
                     refind_item_objects(context_handle, (SdsExpression *)tree_node);
-                    lv_repair_action((int)context_handle);
+                    lv_repair_action((SdsSourceStatement *)context_handle);
                     folded = 1;
                   }
                 }
@@ -153,7 +153,7 @@ int fold_constants(int block, int fold_item, int assignment, unsigned int *chang
               *changed = 1;
             pop_diagnostic_position();
             refind_item_objects(context_handle, use_tree);
-            lv_repair_action((int)context_handle);
+            lv_repair_action((SdsSourceStatement *)context_handle);
             folded = 1;
           }
         }
