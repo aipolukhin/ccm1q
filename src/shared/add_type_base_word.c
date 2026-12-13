@@ -1,65 +1,32 @@
 #include "compiler_abi.h"
+#include "object_type_encoding.h"
 
-int add_type_base_word(int header, int words, short bits, int base_word)
+int add_type_base_word(SdsObjectRecordHeader *header, unsigned int *words,
+                       unsigned short kind_qualifiers, unsigned int base_word)
 {
-  int low_words;
-  int high_words;
-  int high_mode;
-  int low_mode;
+  header->encoding_flags |= kind_qualifiers;
+  unsigned int base_kind = kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
+  int extended_modes = (header->encoding_flags & OBJECT_TYPE_EXTENDED_MODES) != 0;
 
-  *(unsigned short *)(header + 10) |= bits;
-  if ( (bits & 0xFu) >= 9 && (bits & 0xFu) <= 0xC || (*(unsigned short *)(header + 10) & 0x4000) != 0 )
+  if ( (base_kind >= 9 && base_kind <= 12) || extended_modes )
   {
-    if ( *(unsigned char *)(header + 2) >= 0x40u )
+    if ( header->word_count >= OBJECT_TYPE_WORD_LIMIT )
       return 0;
-    if ( base_word || (*(unsigned short *)(header + 10) & 0x4000) != 0 )
-      *(unsigned int *)(words + 4 * (unsigned char)(*(unsigned char *)(header + 2))++) = base_word;
+    if ( base_word || extended_modes )
+      words[header->word_count++] = base_word;
   }
   else
   {
-    low_mode = CCM1Q_HIGH_U8(*(unsigned short *)(header + 10)) & 7;
-    high_mode = (*(unsigned short *)(header + 10) >> 11) & 7;
-    if ( high_mode == 2 || high_mode == 3 )
+    unsigned int first_mode = (header->encoding_flags >> OBJECT_TYPE_FIRST_MODE_SHIFT) & OBJECT_TYPE_MODE_MASK;
+    unsigned int second_mode = (header->encoding_flags >> OBJECT_TYPE_SECOND_MODE_SHIFT) & OBJECT_TYPE_MODE_MASK;
+    unsigned int trailing_mode_words = object_type_mode_words(second_mode);
+    if ( trailing_mode_words && !words[header->word_count - 1] )
     {
-      high_words = 1;
+      --header->word_count;
+      trailing_mode_words = 0;
     }
-    else if ( high_mode == 1 )
-    {
-      high_words = 2;
-    }
-    else
-    {
-      high_words = 0;
-    }
-    if ( high_words )
-    {
-      if ( !*(unsigned int *)(words + 4 * *(unsigned char *)(header + 2) - 4) )
-      {
-        --*(unsigned char *)(header + 2);
-        high_mode = 0;
-      }
-    }
-    else
-    {
-      high_mode = 0;
-    }
-    if ( !high_mode )
-    {
-      if ( low_mode == 2 || low_mode == 3 )
-      {
-        low_words = 1;
-      }
-      else if ( low_mode == 1 )
-      {
-        low_words = 2;
-      }
-      else
-      {
-        low_words = 0;
-      }
-      if ( low_words && !*(unsigned int *)(words + 4 * *(unsigned char *)(header + 2) - 4) )
-        --*(unsigned char *)(header + 2);
-    }
+    if ( !trailing_mode_words && object_type_mode_words(first_mode) && !words[header->word_count - 1] )
+      --header->word_count;
   }
   return 1;
 }

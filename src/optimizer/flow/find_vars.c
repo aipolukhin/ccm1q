@@ -5,7 +5,7 @@ extern unsigned int definition_set_bits;
 extern SdsSourceScopeOwner *scope_owner_list;
 int bv_test(unsigned int *, unsigned int);
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-SdsSourceRewriteUse *bind_use_life(unsigned int *context_handle, SdsSourceScopeOwner *owner_identity);
+void bind_use_life(SdsSourceStatement *statement, SdsSourceScopeOwner *owner);
 int bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 SdsSourceBinding *merge_record_binding(SdsSourceScopeOwner *owner, unsigned int statement_index, const SdsBitmapChunk *incoming_owner_mask);
 SdsSourceBinding *set_objref_life(void *context, void *owner_identity, SdsSourceBinding *selected_binding);

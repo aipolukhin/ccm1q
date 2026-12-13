@@ -2,6 +2,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
+#include "object_type_encoding.h"
 
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char global_record_directive[];
@@ -50,9 +51,7 @@ int report_warning_with_two_texts(char *Format, int, int);
 extern char str_could_not_encode_class_name[];
 int encode_member_pointer(const SdsTypeDescriptor *, unsigned char *, int, int);
 extern char str_could_not_encode_member_pointer_f[];
-int add_type_derivation_word(int, int, int, int);
 extern char str_could_not_encode_class_name_3[];
-int add_type_base_word(int, int, short, int);
 int add_encoded_name_words(SdsObjectRecordHeader *, unsigned int *, const unsigned char *, int);
 int derivation_entry_count(SdsTypeHeader *type_header);
 extern int register_mask_flagged;
@@ -299,7 +298,7 @@ enter_nested_object_mode:
         }
       }
     }
-    if ( !add_type_derivation_word((int)&object_header, (int)encoded_words, derivation_kind, derivation_word) )
+    if ( !add_type_derivation_word(&object_header, (unsigned int *)encoded_words, derivation_kind, derivation_word) )
       goto reset_unencoded_type_record;
     ccm_header_base_step(&type_header, &type_header);
   }
@@ -327,7 +326,7 @@ enter_nested_object_mode:
         derivation_word = word_index++ | 0x80000000;
     }
   }
-  if ( !add_type_base_word((int)&object_header, (int)encoded_words, type_header.kind_qualifiers, derivation_word)
+  if ( !add_type_base_word(&object_header, (unsigned int *)encoded_words, type_header.kind_qualifiers, derivation_word)
     || encoded_name_length > 0 && !add_encoded_name_words(&object_header, (unsigned int *)encoded_words,
         (const unsigned char *)&encoded_name_buffer, encoded_name_length) )
   {
@@ -393,7 +392,7 @@ reset_unencoded_type_record:
       lib_flsbuf(',', asm_output);
     else
       *asm_output->_ptr++ = ',';
-    if ( CCM1Q_HIGH_CHAR(encoded_words[word_index]) >= 0 )
+    if ( (signed int)encoded_words[word_index] >= 0 )
     {
       if ( encoded_words[word_index] && ((unsigned int)encoded_words[word_index] & 0x8FFFFFFF) == 0 )
       {

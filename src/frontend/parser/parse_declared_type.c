@@ -116,12 +116,9 @@ int parse_declared_type(unsigned int *specifier_type, int declared_type, int dec
   }
   *(unsigned char *)declared_type = *(unsigned char *)specifier_type;
   element_bytes = ccm_type_widths[*(unsigned char *)specifier_type & 0xF];
-  scratch_index = *(unsigned char *)specifier_type;
-  CCM1Q_LOW_U8(scratch_index) = scratch_index & 0xF;
+  scratch_index = ((const SdsTypeHeader *)specifier_type)->kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
   if ( (unsigned char)scratch_index >= 9u )
   {
-    scratch_index = *(unsigned char *)specifier_type;
-    CCM1Q_LOW_U8(scratch_index) = scratch_index & 0xF;
     if ( (unsigned char)scratch_index <= 0xCu )
     {
       if ( row_count > 64 )

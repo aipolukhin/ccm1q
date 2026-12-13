@@ -55,8 +55,8 @@ SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *
       address_int_type = integer_type_like(&left_node->type_header, 1);
       ccm_header_base_step(&left_node->type_header, &pointee_or_common_type);
       if ( (left_node->opcode == EXPR_SYMBOL || left_node->opcode == EXPR_PC_RELATIVE_SYMBOL)
-        && (CCM1Q_LOW_U8(right_type[1].derivation_index) == 12 || CCM1Q_LOW_U8(right_type[1].derivation_index) == 13)
-        && right_type[3].derivation_table == (SdsDerivationEntry *)left_node->value_or_left )
+        && (right_node->opcode == EXPR_SYMBOL || right_node->opcode == EXPR_PC_RELATIVE_SYMBOL)
+        && right_node->value_or_left == left_node->value_or_left )
       {
         left_node->opcode = EXPR_CONSTANT;
         right_type = &right_node->type_header;
@@ -65,7 +65,7 @@ SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *
         left_node->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_LONG;
         left_node->type_header.derivation_count = 0;
         normalize_constant(left_node);
-        right_type[3].derivation_table = *(SdsDerivationEntry **)&right_type[4].kind_qualifiers;
+        right_node->value_or_left = right_node->high_word_or_right;
         right_type->kind_qualifiers = CCM1Q_TYPE_KIND_LONG;
         right_type->derivation_count = 0;
         normalize_constant((SdsExpression *)right_type);

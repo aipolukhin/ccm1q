@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "dominator_links.h"
 #include "options_file.h"
 
 long phase_begin(const char *format, const char *name);
@@ -31,7 +32,6 @@ unsigned int rd_propagate(SdsSourceFlowBlock *first_block);
 extern char str_finding_dominators[];
 extern char str_empty_dominators;
 int find_dominators(unsigned int *);
-SdsSourceFlowBlock *order_dominator_tree(int);
 extern char str_finding_loops[];
 extern char str_empty_loops;
 unsigned int *find_loops(unsigned int *);
@@ -180,7 +180,7 @@ int analyze_flow(void *first_block)
   if ( compiler_options.report_phase_timing )
     phase_begin(str_finding_dominators, (const char *)&str_empty_dominators);
   find_dominators(first_block);
-  order_dominator_tree((int)first_block);
+  order_dominator_tree((SdsSourceFlowBlock *)first_block);
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( compiler_options.report_phase_timing )

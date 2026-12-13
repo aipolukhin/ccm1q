@@ -4,7 +4,6 @@
 #include "dominator_links.h"
 
 int block_in_relation(const SdsSourceFlowBlock *first, const SdsSourceFlowBlock *second);
-extern int dominator_root_tail;
 int build_dom_branch(SdsSourceFlowBlock *branch_root);
 SdsSourceFlowBlock *attach_dom_block(SdsSourceFlowBlock *first, SdsSourceFlowBlock *second);
 
@@ -13,7 +12,6 @@ SdsSourceFlowBlock *attach_dom_block(
         SdsSourceFlowBlock *second)
 {
   SdsSourceFlowBlock *result;
-  int tail_block;
 
   result = second;
   if ( !second->dominator_depth )
@@ -30,12 +28,11 @@ SdsSourceFlowBlock *attach_dom_block(
     }
     else
     {
-      tail_block = dominator_root_tail;
       second->dominator_depth = 1;
       second->immediate_dominator = 0;
       second->next_dominator_sibling = 0;
-      ((SdsSourceFlowBlock *)tail_block)->next_dominator_sibling = second;
-      dominator_root_tail = (int)second;
+      dominator_root_tail->next_dominator_sibling = second;
+      dominator_root_tail = second;
       second->first_dominator_child = 0;
     }
     return (SdsSourceFlowBlock *)build_dom_branch(second);

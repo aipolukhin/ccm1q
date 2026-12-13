@@ -64,15 +64,15 @@ int make_shift_expression(int shift_opcode, SdsTypeHeader *value_operand, SdsTyp
       }
       if ( shift_opcode == EXPR_SHIFT_LEFT )
       {
-        promoted_value->value_or_left <<= CCM1Q_LOW_U8(count_node->value_or_left);
+        promoted_value->value_or_left <<= (unsigned char)count_node->value_or_left;
       }
       else if ( (promoted_type.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) != 0 || (promoted_value->value_or_left & 0x80000000) == 0 )
       {
-        promoted_value->value_or_left >>= CCM1Q_LOW_U8(count_node->value_or_left);
+        promoted_value->value_or_left >>= (unsigned char)count_node->value_or_left;
       }
       else
       {
-        promoted_value->value_or_left = (signed int)promoted_value->value_or_left >> CCM1Q_LOW_U8(count_node->value_or_left);
+        promoted_value->value_or_left = (signed int)promoted_value->value_or_left >> (unsigned char)count_node->value_or_left;
         promoted_value->value_or_left |= ~low_bit_masks[32 - count_node->value_or_left];
       }
       normalize_constant(promoted_value);

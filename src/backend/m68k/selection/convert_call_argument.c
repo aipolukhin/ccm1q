@@ -99,7 +99,7 @@ SdsExpression *convert_call_argument(
         if ( compiler_options.dialect )
         {
           argument_header = &argument_tree->type_header;
-          if ( (argument_tree->opcode == EXPR_SYMBOL || CCM1Q_LOW_U8(argument_header[1].derivation_index) == 13)
+          if ( (argument_tree->opcode == EXPR_SYMBOL || argument_tree->opcode == EXPR_PC_RELATIVE_SYMBOL)
             && (header_is_pointer(argument_header) || derivation_has_kind16(argument_header))
             && derivation_kind_at(argument_header, 1) == 2 )
           {

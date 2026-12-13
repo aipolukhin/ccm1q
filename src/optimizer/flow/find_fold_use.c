@@ -1,5 +1,8 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "fold_analysis.h"
+#include "compiler_operators.h"
+#include "ir_action_codes.h"
 
 int bv_test(unsigned int *, unsigned int);
 int item_tree(int);
@@ -23,171 +26,171 @@ extern char definition_bits_mismatch_message[];
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
 int chkalias(int, int);
 int free_bitmap(SdsBitmapChunk *bitmap);
-int find_fold_use(unsigned int *definition_item, int *definition_use, SdsSourceRewriteUse **use_out, int live_test)
+enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
+                                   SdsSourceUseRecord *definition_use,
+                                   SdsSourceRewriteUse **use_out, int live_test)
 {
   char fold_kind_again;
-  unsigned int *fold_item_use;
+  SdsSourceUseRecord *fold_item_use;
   char again_kind;
-  unsigned int *again_use;
-  int own_owner;
-  int *definition_other;
+  SdsSourceUseRecord *again_use;
+  void *own_owner;
+  SdsSourceUseRecord *definition_other;
   unsigned int var_index;
   int kept_bit;
   int needed_bit;
   char between_kind;
-  int *between_use;
-  unsigned int *skip_item;
+  SdsSourceUseRecord *between_use;
+  SdsSourceStatement *skip_item;
   char fold_kind;
   char skip_kind;
-  int item_expression;
-  int assigned;
-  unsigned int *owner_identity;
+  SdsExpression *item_expression;
+  SdsExpression *assigned;
+  SdsSourceScopeOwner *owner_identity;
   SdsSourceRewriteUse *fold_use;
-  int *other_use;
-  int own_use;
-  int fold_class;
+  SdsSourceUseRecord *other_use;
+  SdsSourceUseRecord *own_use;
+  enum SdsFoldUseKind fold_class;
   SdsBitmapChunk *live_needed;
-  unsigned int *between;
-  unsigned int *between_again;
-  unsigned int *fold_item;
+  SdsSourceStatement *between;
+  SdsSourceStatement *between_again;
+  SdsSourceStatement *fold_item;
   SdsBitmapChunk *live_kept;
   unsigned int membership;
 
   *use_out = 0;
-  owner_identity = (unsigned int *)definition_use[4];
-  membership = owner_identity[8];
-  if ( !definition_item[12] || membership == -1 || bv_test((unsigned int *)definition_item[12], membership) )
-    return 0;
-  item_expression = item_tree((int)definition_item);
+  owner_identity = definition_use->owner_identity;
+  membership = owner_identity->membership_index;
+  if ( !definition_item->live_in || membership == (unsigned int)-1 || bv_test((unsigned int *)definition_item->live_in, membership) )
+    return SDS_FOLD_USE_REJECTED;
+  item_expression = (SdsExpression *)item_tree((int)definition_item);
   if ( item_expression )
   {
-    if ( *(unsigned char *)(item_expression + 10) == 51 )
+    if ( item_expression->opcode == EXPR_ASSIGN )
     {
-      assigned = *(unsigned int *)(item_expression + 32);
-      if ( *(unsigned char *)(assigned + 10) == 10 && *(unsigned int *)(assigned + 28) == stack_pointer_register )
-        return 0;
+      assigned = (SdsExpression *)item_expression->high_word_or_right;
+      if ( assigned->opcode == EXPR_REGISTER && assigned->value_or_left == (unsigned int)stack_pointer_register )
+        return SDS_FOLD_USE_REJECTED;
     }
   }
-  for ( fold_item = (unsigned int *)definition_item[1]; fold_item; fold_item = (unsigned int *)fold_item[1] )
+  for ( fold_item = definition_item->next; fold_item; fold_item = fold_item->next )
   {
-    fold_kind = *(unsigned char *)(fold_item[4] + 21);
-    if ( fold_kind != 28 && fold_kind != 29 )
+    fold_kind = ((const SdsAction *)fold_item->action_or_context)->kind;
+    if ( fold_kind != SDS_ACTION_COLLAPSED_INCREMENT && fold_kind != SDS_ACTION_ELIDED_EXPRESSION )
     {
       fold_use = find_rewrite_use(fold_item, owner_identity, 0);
       if ( fold_use )
       {
         if ( fold_use->definition_count )
-          return 0;
+          return SDS_FOLD_USE_REJECTED;
         if ( fold_use->use_count == 1 )
         {
-
-
           int caller_comparison_word = (int)fold_use;
-          if ( fold_item[13] && !bv_test_with_word_index((unsigned int *)fold_item[13], membership, &caller_comparison_word) )
+          if ( fold_item->live_out && !bv_test_with_word_index((unsigned int *)fold_item->live_out, membership, &caller_comparison_word) )
           {
-            fold_class = 1;
+            fold_class = SDS_FOLD_ONE_USE;
           }
           else
           {
-            if ( fold_kind != 23 || !block_tests_symbol(fold_item[3], (int)owner_identity,
+            if ( fold_kind != SDS_ACTION_BLOCK_TAIL || !block_tests_symbol((int)fold_item->owner_block, (int)owner_identity,
                                                        (int)definition_item, caller_comparison_word) )
-              return 0;
-            for ( skip_item = (unsigned int *)definition_item[1]; skip_item != fold_item; skip_item = (unsigned int *)skip_item[1] )
+              return SDS_FOLD_USE_REJECTED;
+            for ( skip_item = definition_item->next; skip_item != fold_item; skip_item = skip_item->next )
             {
-              skip_kind = *(unsigned char *)(skip_item[4] + 21);
-              if ( skip_kind != 28 && skip_kind != 29 )
+              skip_kind = ((const SdsAction *)skip_item->action_or_context)->kind;
+              if ( skip_kind != SDS_ACTION_COLLAPSED_INCREMENT && skip_kind != SDS_ACTION_ELIDED_EXPRESSION )
                 break;
             }
             if ( skip_item != fold_item )
-              return 0;
-            fold_class = 4;
+              return SDS_FOLD_USE_REJECTED;
+            fold_class = SDS_FOLD_BRANCH_USE;
           }
           *use_out = fold_use;
           break;
         }
         if ( fold_use->use_count )
-          return 0;
+          return SDS_FOLD_USE_REJECTED;
       }
       if ( *use_out )
         break;
     }
   }
   if ( !*use_out )
-    return 0;
+    return SDS_FOLD_USE_REJECTED;
   if ( actions_between_have_kind2((int)definition_item, (int)fold_item) )
-    return 0;
+    return SDS_FOLD_USE_REJECTED;
   live_needed = 0;
   live_kept = 0;
-  if ( live_test && definition_item[13] )
+  if ( live_test && definition_item->live_out )
   {
     live_needed = bv_new(membership_set_bits, 0);
     live_kept = bv_new(membership_set_bits, 0);
-    for ( other_use = (int *)definition_item[7]; other_use; other_use = (int *)*other_use )
+    for ( other_use = definition_item->first_use; other_use; other_use = other_use->next )
     {
-      if ( other_use != definition_use && !other_use[3] && *(unsigned int *)(other_use[4] + 32) != -1 )
-        bv_set(live_needed, *(unsigned int *)(other_use[4] + 32), 1);
+      if ( other_use != definition_use && !other_use->alias_class && ((const SdsSourceScopeOwner *)other_use->owner_identity)->membership_index != (unsigned int)-1 )
+        bv_set(live_needed, ((const SdsSourceScopeOwner *)other_use->owner_identity)->membership_index, 1);
     }
   }
   else if ( live_test )
   {
-    return 0;
+    return SDS_FOLD_USE_REJECTED;
   }
   between = definition_item;
   while ( between != fold_item )
   {
-    between = (unsigned int *)between[1];
-    between_kind = *(unsigned char *)(between[4] + 21);
-    if ( between_kind != 28 && between_kind != 29 )
+    between = between->next;
+    between_kind = ((const SdsAction *)between->action_or_context)->kind;
+    if ( between_kind != SDS_ACTION_COLLAPSED_INCREMENT && between_kind != SDS_ACTION_ELIDED_EXPRESSION )
     {
       if ( live_test && compiler_options.dump_function_passes )
       {
-        if ( !between[12] )
+        if ( !between->live_in )
         {
           lib_printf(str_rejecting_fold_exp_due_to_no_lv_i);
           print_hex_word(&debug_output_file, (int)between);
           lib_printf(str_fold_use_newline);
-          return 0;
+          return SDS_FOLD_USE_REJECTED;
         }
         bv_cpy(live_kept, live_needed);
-        bv_and(live_kept, (int *)between[12]);
+        bv_and((unsigned int *)live_kept, (int *)between->live_in);
         if ( bv_cmp(live_kept, live_needed) )
         {
           lib_printf(str_rejecting_fold_exp_due_to_variab);
           for ( var_index = 0; var_index < membership_set_bits; ++var_index )
           {
-            needed_bit = bv_test(live_needed, var_index);
-            kept_bit = bv_test(live_kept, var_index);
+            needed_bit = bv_test((unsigned int *)live_needed, var_index);
+            kept_bit = bv_test((unsigned int *)live_kept, var_index);
             if ( kept_bit != needed_bit )
               lib_printf(definition_bits_mismatch_message, var_index, needed_bit, kept_bit);
           }
-          return 0;
+          return SDS_FOLD_USE_REJECTED;
         }
       }
       else if ( live_test )
       {
-        if ( !between[12] )
-          return 0;
+        if ( !between->live_in )
+          return SDS_FOLD_USE_REJECTED;
         bv_cpy(live_kept, live_needed);
-        bv_and(live_kept, (int *)between[12]);
+        bv_and((unsigned int *)live_kept, (int *)between->live_in);
         if ( bv_cmp(live_kept, live_needed) )
-          return 0;
+          return SDS_FOLD_USE_REJECTED;
       }
-      for ( between_use = (int *)between[7]; between_use; between_use = (int *)*between_use )
+      for ( between_use = between->first_use; between_use; between_use = between_use->next )
       {
-        if ( (between_use[3] || *((unsigned char *)between_use + 33)) && (!between_use[3] || *((char *)between_use + 39) + *((char *)between_use + 38)) )
+        if ( (between_use->alias_class || between_use->definition_count) && (!between_use->alias_class || between_use->implicit_alias_definition_count + (signed char)between_use->alias_definition_count) )
         {
-          for ( definition_other = (int *)definition_item[7]; definition_other; definition_other = (int *)*definition_other )
+          for ( definition_other = definition_item->first_use; definition_other; definition_other = definition_other->next )
           {
             if ( definition_other != definition_use )
             {
-              if ( definition_other[3] )
+              if ( definition_other->alias_class )
               {
-                if ( between_use[3] && chkalias(between_use[3], definition_other[3]) )
-                  return 0;
+                if ( between_use->alias_class && chkalias(between_use->alias_class, definition_other->alias_class) )
+                  return SDS_FOLD_USE_REJECTED;
               }
-              else if ( !between_use[3] && definition_other[4] == between_use[4] )
+              else if ( !between_use->alias_class && definition_other->owner_identity == between_use->owner_identity )
               {
-                return 0;
+                return SDS_FOLD_USE_REJECTED;
               }
             }
           }
@@ -197,32 +200,32 @@ int find_fold_use(unsigned int *definition_item, int *definition_use, SdsSourceR
   }
   if ( live_needed )
     free_bitmap(live_needed);
-  for ( own_use = definition_item[7]; own_use; own_use = *(unsigned int *)own_use )
+  for ( own_use = definition_item->first_use; own_use; own_use = own_use->next )
   {
-    if ( (int *)own_use != definition_use && !*(unsigned int *)(own_use + 12) && *(unsigned char *)(own_use + 33) && *(unsigned char *)(own_use + 32) )
+    if ( own_use != definition_use && !own_use->alias_class && own_use->definition_count && own_use->use_count )
     {
-      own_owner = *(unsigned int *)(own_use + 16);
+      own_owner = own_use->owner_identity;
       between_again = definition_item;
       while ( between_again != fold_item )
       {
-        between_again = (unsigned int *)between_again[1];
-        again_kind = *(unsigned char *)(between_again[4] + 21);
-        if ( again_kind != 28 && again_kind != 29 )
+        between_again = between_again->next;
+        again_kind = ((const SdsAction *)between_again->action_or_context)->kind;
+        if ( again_kind != SDS_ACTION_COLLAPSED_INCREMENT && again_kind != SDS_ACTION_ELIDED_EXPRESSION )
         {
-          for ( again_use = (unsigned int *)between_again[7]; again_use; again_use = (unsigned int *)*again_use )
+          for ( again_use = between_again->first_use; again_use; again_use = again_use->next )
           {
-            if ( !again_use[3] && again_use[4] == own_owner )
-              return 0;
+            if ( !again_use->alias_class && again_use->owner_identity == own_owner )
+              return SDS_FOLD_USE_REJECTED;
           }
         }
       }
-      fold_kind_again = *(unsigned char *)(fold_item[4] + 21);
-      if ( fold_kind_again != 28 && fold_kind_again != 29 )
+      fold_kind_again = ((const SdsAction *)fold_item->action_or_context)->kind;
+      if ( fold_kind_again != SDS_ACTION_COLLAPSED_INCREMENT && fold_kind_again != SDS_ACTION_ELIDED_EXPRESSION )
       {
-        for ( fold_item_use = (unsigned int *)fold_item[7]; fold_item_use; fold_item_use = (unsigned int *)*fold_item_use )
+        for ( fold_item_use = fold_item->first_use; fold_item_use; fold_item_use = fold_item_use->next )
         {
-          if ( !fold_item_use[3] && fold_item_use[4] == own_owner )
-            return 0;
+          if ( !fold_item_use->alias_class && fold_item_use->owner_identity == own_owner )
+            return SDS_FOLD_USE_REJECTED;
         }
       }
     }

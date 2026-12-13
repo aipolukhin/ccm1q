@@ -1,45 +1,38 @@
 #include "compiler_abi.h"
+#include "object_type_encoding.h"
 
 extern int member_pointer_index;
-int add_type_derivation_word(int header, int words, int kind, int derivation_word)
-{
-  int words_taken;
-  int low_mode;
 
-  if ( kind == 2 || kind == 3 )
+int add_type_derivation_word(SdsObjectRecordHeader *header, unsigned int *words,
+                             int mode, unsigned int derivation_word)
+{
+  unsigned int first_mode = (header->encoding_flags >> OBJECT_TYPE_FIRST_MODE_SHIFT) & OBJECT_TYPE_MODE_MASK;
+  unsigned int second_mode = (header->encoding_flags >> OBJECT_TYPE_SECOND_MODE_SHIFT) & OBJECT_TYPE_MODE_MASK;
+  unsigned int word_count = object_type_mode_words(mode);
+
+  if ( first_mode && second_mode )
   {
-    words_taken = 1;
-  }
-  else if ( kind == 1 )
-  {
-    words_taken = 2;
-  }
-  else
-  {
-    words_taken = 0;
-  }
-  low_mode = CCM1Q_HIGH_U8(*(unsigned short *)(header + 10)) & 7;
-  if ( low_mode && ((*(unsigned short *)(header + 10) >> 11) & 7) != 0 )
-  {
-    if ( !words_taken )
-      words_taken = 1;
-    if ( words_taken + *(unsigned char *)(header + 2) >= 64 )
+    if ( !word_count )
+      word_count = 1;
+    if ( word_count + header->word_count >= OBJECT_TYPE_WORD_LIMIT )
       return 0;
-    *(unsigned short *)(header + 10) |= 0x4000u;
-    *(unsigned int *)(words + 4 * (unsigned char)(*(unsigned char *)(header + 2))++) = derivation_word | (kind << 28);
-    if ( words_taken > 1 )
-      *(unsigned int *)(words + 4 * (unsigned char)(*(unsigned char *)(header + 2))++) = member_pointer_index | (kind << 28);
-    *(unsigned int *)(words + 4 * *(unsigned char *)(header + 2)) = 0;
+    header->encoding_flags |= OBJECT_TYPE_EXTENDED_MODES;
+    unsigned int mode_word = (unsigned int)mode << OBJECT_TYPE_WORD_MODE_SHIFT;
+    words[header->word_count++] = derivation_word | mode_word;
+    if ( word_count > 1 )
+      words[header->word_count++] = (unsigned int)member_pointer_index | mode_word;
+    words[header->word_count] = 0;
   }
   else
   {
-    *(unsigned short *)(header + 10) |= (unsigned short)kind << (3 * (low_mode != 0) + 8);
-    if ( words_taken )
+    unsigned int shift = first_mode ? OBJECT_TYPE_SECOND_MODE_SHIFT : OBJECT_TYPE_FIRST_MODE_SHIFT;
+    header->encoding_flags |= (unsigned short)mode << shift;
+    if ( word_count )
     {
-      *(unsigned int *)(words + 4 * (unsigned char)(*(unsigned char *)(header + 2))++) = derivation_word;
-      if ( words_taken > 1 )
-        *(unsigned int *)(words + 4 * (unsigned char)(*(unsigned char *)(header + 2))++) = member_pointer_index;
-      *(unsigned int *)(words + 4 * *(unsigned char *)(header + 2)) = 0;
+      words[header->word_count++] = derivation_word;
+      if ( word_count > 1 )
+        words[header->word_count++] = member_pointer_index;
+      words[header->word_count] = 0;
     }
   }
   return 1;

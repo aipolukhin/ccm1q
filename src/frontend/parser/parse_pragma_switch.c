@@ -12,22 +12,22 @@ short expect_pragma_close(void);
 short parse_pragma_switch(void)
 {
   unsigned char scope_word[256];
-  int token_code;
+  short token_code;
   unsigned int token[14];
   unsigned char setting_word[256];
 
-  CCM1Q_LOW_U16(token_code) = expect_pragma_open();
-  if ( (unsigned short)token_code )
+  token_code = expect_pragma_open();
+  if ( token_code )
     return token_code;
-  CCM1Q_LOW_U16(token_code) = ccm_scan_token(token, SCANNER_DIRECTIVE);
-  if ( (unsigned short)token_code == TOKEN_IDENTIFIER )
+  token_code = ccm_scan_token(token, SCANNER_DIRECTIVE);
+  if ( token_code == TOKEN_IDENTIFIER )
   {
     copy_token_text(token, scope_word, 256);
-    CCM1Q_LOW_U16(token_code) = ccm_scan_token(token, SCANNER_DIRECTIVE);
-    if ( (unsigned short)token_code == TOKEN_COMMA )
+    token_code = ccm_scan_token(token, SCANNER_DIRECTIVE);
+    if ( token_code == TOKEN_COMMA )
     {
-      CCM1Q_LOW_U16(token_code) = ccm_scan_token(token, SCANNER_DIRECTIVE);
-      if ( (unsigned short)token_code == TOKEN_IDENTIFIER )
+      token_code = ccm_scan_token(token, SCANNER_DIRECTIVE);
+      if ( token_code == TOKEN_IDENTIFIER )
       {
         copy_token_text(token, setting_word, 256);
         if ( !apply_switch_pragma(scope_word, setting_word) )

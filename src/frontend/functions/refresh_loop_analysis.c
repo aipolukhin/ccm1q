@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "dominator_links.h"
 #include "options_file.h"
 
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
@@ -8,7 +9,6 @@ SdsSourceBinding *binding_at_or_new(SdsSourceScopeOwner *owner, unsigned int raw
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 int bv_test(unsigned int *, unsigned int);
-SdsSourceFlowBlock *order_dominator_tree(int);
 SdsSourceFlowBlock *find_loops(SdsSourceFlowBlock *);
 int dump_variant_lifetimes(const SdsSourceFlowBlock *);
 int dump_invariant_lifetimes(const SdsSourceFlowBlock *);

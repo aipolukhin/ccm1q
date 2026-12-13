@@ -225,10 +225,10 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
     if ( compiler_options.dialect
       && ccm_qualifier_test(&type_header, 0x40u, 1u)
       && ccm_header_is_integer(&type_header)
-      && CCM1Q_LOW_U8(initializer_value[1].derivation_index) == 8
+      && ((const SdsExpression *)initializer_value)->opcode == EXPR_CONSTANT
       && ccm_header_is_integer(initializer_value) )
     {
-      cxx_record_const_value(&type_header, (unsigned int)initializer_value[3].derivation_table);
+      cxx_record_const_value(&type_header, ((const SdsExpression *)initializer_value)->value_or_left);
     }
     return initializer_not_file_scope && initializer_has_code;
   }

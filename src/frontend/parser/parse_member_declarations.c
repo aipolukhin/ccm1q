@@ -134,8 +134,8 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
   short saved_scope_counts[16];
   SdsTypeHeader destination;
   char *saved_operand_text;
-  int member_storage;
-  int inline_flag;
+  unsigned char member_storage;
+  unsigned char inline_flag;
   int member_access_flags;
   int untyped_declarator;
   int saved_base_classes;
@@ -217,8 +217,8 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
     defines_type = parse_type_specifiers(&destination, &member_storage, &inline_flag, 0);
     if ( compiler_options.dialect
       && base_list
-      && !(unsigned char)member_storage
-      && !(unsigned char)inline_flag
+      && !member_storage
+      && !inline_flag
       && (!destination.kind_qualifiers && identifier_pending && cxx_explicit_scope && name_lookup_cache.depth
        || destination.kind_qualifiers && cxx_access_scope_found && cxx_access_scope_kind && cxx_access_scope_names.depth && peek_token() == TOKEN_SEMICOLON) )
     {
@@ -233,7 +233,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
     if ( compiler_options.dialect
       && cxx_access_scope_found
       && !cxx_access_scope_kind
-      && (!(unsigned char)member_storage || (char)member_storage == 89 || (char)member_storage == 126)
+      && (!member_storage || (char)member_storage == 89 || (char)member_storage == 126)
       && peek_token() == TOKEN_LEFT_PAREN
       && !cxx_is_type_after_paren() )
     {
@@ -245,16 +245,16 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
       destination.derivation_count = 0;
       cxx_pop_matching_pending_name((SdsNameListBlock *)cxx_pending_names);
     }
-    if ( !destination.kind_qualifiers && (!(unsigned char)member_storage || (char)member_storage == 126 || (char)member_storage == 115) )
+    if ( !destination.kind_qualifiers && (!member_storage || (char)member_storage == 126 || (char)member_storage == 115) )
     {
       if ( !compiler_options.dialect )
         break;
       untyped_declarator = 1;
     }
-    if ( (unsigned char)member_storage && (!compiler_options.dialect || (char)member_storage != 89 && (char)member_storage != 92 && (char)member_storage != 115 && (char)member_storage != 126) )
+    if ( member_storage && (!compiler_options.dialect || (char)member_storage != 89 && (char)member_storage != 92 && (char)member_storage != 115 && (char)member_storage != 126) )
     {
       ccm_raw_template_message(&str_invalid_storage_class_for_member[(str_members_do_not_take_storage_clas - str_invalid_storage_class_for_member) & ((compiler_options.dialect != 0) - 1)]);
-      CCM1Q_LOW_U8(member_storage) = 0;
+      member_storage = 0;
     }
     member_storage_class = member_storage;
     if ( !destination.kind_qualifiers )
@@ -299,7 +299,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
         cxx_destructor_seen = 1;
         next_token();
       }
-      if ( (unsigned char)member_storage || untyped_declarator || peek_token() != TOKEN_COLON )
+      if ( member_storage || untyped_declarator || peek_token() != TOKEN_COLON )
       {
         if ( untyped_declarator )
         {
@@ -339,7 +339,7 @@ finish_member_type:
           ccm_raw_template_message(str_cannot_instantiate_abstract_clas);
         if ( untyped_declarator )
           ccm_raw_template_message(str_decl_specifier_missing_for_non_f);
-        if ( (unsigned char)inline_flag )
+        if ( inline_flag )
           ccm_raw_template_message(str_inline_applies_only_to_functio);
         if ( cxx_scope_qualifier )
         {
@@ -353,7 +353,7 @@ finish_member_type:
           ccm_raw_template_message(str_friend_applies_only_to_functions);
         if ( (char)member_storage == 89 && allocation_mode == 6 )
         {
-          CCM1Q_LOW_U8(member_storage) = 0;
+          member_storage = 0;
           ccm_raw_template_message(str_union_may_not_have_static_data_m);
         }
         if ( (char)member_storage == 92 )
@@ -463,7 +463,7 @@ finish_member_type:
       if ( (char)member_storage == 126 && allocation_mode == 6 )
       {
         ccm_raw_template_message(str_union_may_not_have_virtual_funct);
-        CCM1Q_LOW_U8(member_storage) = 0;
+        member_storage = 0;
       }
       if ( cxx_declare_member_function(member_storage, inline_flag, &member_type, untyped_declarator, member_access_flags, 1) )
         break;

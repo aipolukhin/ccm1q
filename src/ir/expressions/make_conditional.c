@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 #include "options_file.h"
-#include "compiler_operators.h"
+#include "expression_operands.h"
 
 unsigned char *decay_operand(unsigned char *);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
@@ -78,9 +78,8 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
           return (SdsExpression *)make_int_constant(0);
         }
       }
-      else if ( CCM1Q_LOW_U8(first_value_type[1].derivation_index) == 8
-             && (*(unsigned short *)&first_value_type[1].kind_qualifiers & 8) == 0
-             && !first_value_type[3].derivation_table
+      else if ( expression_is_literal(first_value)
+             && !first_value->value_or_left
              && ccm_header_is_integer(first_value_type)
              && header_is_pointer(second_value_type) )
       {
@@ -89,9 +88,8 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
       }
       else
       {
-        if ( CCM1Q_LOW_U8(second_value_type[1].derivation_index) != 8
-          || (*(unsigned short *)&second_value_type[1].kind_qualifiers & 8) != 0
-          || second_value_type[3].derivation_table
+        if ( !expression_is_literal(second_value)
+          || second_value->value_or_left
           || !ccm_header_is_integer(second_value_type)
           || !header_is_pointer(first_value_type) )
         {
@@ -105,7 +103,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
   }
   negated_condition = (unsigned char *)make_logical_not(decayed_condition);
   tested_condition = make_logical_not(negated_condition);
-  if ( *(unsigned char *)(tested_condition + 10) != 8 || (*(unsigned short *)(tested_condition + 8) & 8) != 0 )
+  if ( !expression_is_literal((const SdsExpression *)tested_condition) )
   {
     copy_words8(&target_type, first_value);
     if ( first_value->opcode == EXPR_CONSTANT || second_value->opcode != EXPR_CONSTANT )

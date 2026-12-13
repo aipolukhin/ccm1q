@@ -1,5 +1,6 @@
 /* Count the words occupied by the encoded object type. */
 #include "compiler_abi.h"
+#include "object_type_encoding.h"
 
 int encoded_word_count(const SdsObjectRecordHeader *header,
                                  const unsigned int *words);
@@ -8,16 +9,14 @@ int encoded_word_count(const SdsObjectRecordHeader *header,
 int encoded_word_count(const SdsObjectRecordHeader *header, const unsigned int *words)
 {
     unsigned int flags = header->encoding_flags;
-    unsigned int low_mode = (flags >> 8) & 7;
-    unsigned int high_mode = (flags >> 11) & 7;
-    int low_mode_words = low_mode == 1 ? 2 : low_mode == 2 || low_mode == 3;
-    int high_mode_words = high_mode == 1 ? 2 : high_mode == 2 || high_mode == 3;
-    int word_total = low_mode_words + high_mode_words;
+    unsigned int first_mode = (flags >> OBJECT_TYPE_FIRST_MODE_SHIFT) & OBJECT_TYPE_MODE_MASK;
+    unsigned int second_mode = (flags >> OBJECT_TYPE_SECOND_MODE_SHIFT) & OBJECT_TYPE_MODE_MASK;
+    int word_total = object_type_mode_words(first_mode) + object_type_mode_words(second_mode);
     unsigned int base_kind = flags & 0x0f;
 
-    if ((base_kind >= 9 && base_kind <= 12) || (flags & 0x4000))
+    if ((base_kind >= 9 && base_kind <= 12) || (flags & OBJECT_TYPE_EXTENDED_MODES))
     {
-        while (word_total < header->word_count && ((words[word_total] >> 28) & 7))
+        while (word_total < header->word_count && ((words[word_total] >> OBJECT_TYPE_WORD_MODE_SHIFT) & OBJECT_TYPE_MODE_MASK))
             ++word_total;
         /* Include the base word even when it was omitted from storage. */
         ++word_total;

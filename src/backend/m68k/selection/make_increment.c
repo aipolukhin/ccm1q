@@ -49,8 +49,8 @@ SdsExpression *make_increment(SdsExpression *operand, int increment_up, int post
   type_header = &lvalue->type_header;
   if ( header_is_scalar(&lvalue->type_header)
     && !derivation_has_kind16(type_header)
-    && (CCM1Q_LOW_U8(type_header[1].derivation_index) == 19
-     || CCM1Q_LOW_U8(type_header[1].derivation_index) == 10
+    && (lvalue->opcode == EXPR_INDIRECTION
+     || lvalue->opcode == EXPR_REGISTER
      || compiler_options.dialect && (cxx_find_indirection_operand((const SdsExpression *)lvalue) || cxx_is_class_conditional((const SdsExpression *)lvalue))) )
   {
     copy_words8(operand_type, type_header);

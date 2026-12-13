@@ -1,5 +1,8 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "fold_analysis.h"
+#include "compiler_operators.h"
+#include "ir_action_codes.h"
 
 int lib_printf(const char *const Format, ...);
 extern char str_is_fold_inter[];
@@ -10,50 +13,49 @@ int bv_test(unsigned int *, unsigned int);
 int find_single_occurrence(SdsExpression *node, int);
 int chkalias(int, int);
 int actions_between_have_kind2(int, int);
-int is_fold_inter(int fold_block, int definition_item, int assignment_node, int *fold_target)
+int is_fold_inter(SdsSourceFlowBlock *fold_block, SdsSourceStatement *definition_item,
+                  SdsExpression *assignment, SdsExpression **fold_target)
 {
-  unsigned int *plain_reference;
-  int definition_alias_class;
-  unsigned int *aliased_reference;
-  int *definition_reference;
-  int assigned_variable;
-  int assigned_indirection;
-
   if ( compiler_options.dump_function_passes )
   {
     lib_printf(str_is_fold_inter);
-    dump_expression_node(assignment_node);
+    dump_expression_node((int)assignment);
   }
-  if ( *(unsigned char *)(assignment_node + 10) != 51 || !is_flagged_variable_indirection(*(unsigned int *)(assignment_node + 28)) || assigns_memory_result(assignment_node) )
+  if ( assignment->opcode != EXPR_ASSIGN
+    || !is_flagged_variable_indirection(assignment->value_or_left)
+    || assigns_memory_result((int)assignment) )
     return 0;
-  assigned_indirection = *(unsigned int *)(assignment_node + 28);
-  assigned_variable = *(unsigned int *)(*(unsigned int *)(assigned_indirection + 28) + 12);
-  if ( !*(unsigned int *)(fold_block + 120) || bv_test(*(unsigned int **)(fold_block + 120), *(unsigned int *)(assigned_variable + 32)) )
+
+  SdsExpression *indirection = (SdsExpression *)assignment->value_or_left;
+  SdsExpression *variable = (SdsExpression *)indirection->value_or_left;
+  const SdsSourceScopeOwner *owner = (const SdsSourceScopeOwner *)variable->rewrite_owner;
+  if ( !fold_block->live_in || bv_test((unsigned int *)fold_block->live_in, owner->membership_index) )
     return 0;
-  if ( *(unsigned char *)(fold_block + 36) != 3 && *(unsigned char *)(fold_block + 36) != 4 )
+  if ( fold_block->branch_kind != SDS_BRANCH_CONDITIONAL && fold_block->branch_kind != SDS_BRANCH_RETURN_VALUE )
     return 0;
-  *fold_target = find_single_occurrence(*(SdsExpression **)(fold_block + 48), assigned_indirection);
+  *fold_target = (SdsExpression *)find_single_occurrence(fold_block->branch_expression, (int)indirection);
   if ( !*fold_target )
     return 0;
-  for ( definition_reference = *(int **)(definition_item + 28); definition_reference; definition_reference = (int *)*definition_reference )
+
+  SdsSourceStatement *branch = fold_block->last_action->source_statement;
+  for ( SdsSourceUseRecord *definition = definition_item->first_use; definition; definition = definition->next )
   {
-    if ( definition_reference[3] && *((unsigned char *)definition_reference + 38) )
+    if ( definition->alias_class && definition->alias_definition_count )
     {
-      definition_alias_class = definition_reference[3];
-      for ( aliased_reference = *(unsigned int **)(*(unsigned int *)(*(unsigned int *)(fold_block + 20) + 12) + 28); aliased_reference; aliased_reference = (unsigned int *)*aliased_reference )
+      for ( SdsSourceUseRecord *use = branch->first_use; use; use = use->next )
       {
-        if ( aliased_reference[3] && chkalias(aliased_reference[3], definition_alias_class) )
+        if ( use->alias_class && chkalias(use->alias_class, definition->alias_class) )
           return 0;
       }
     }
-    else if ( !definition_reference[3] && *((unsigned char *)definition_reference + 33) && definition_reference[4] != assigned_variable )
+    else if ( !definition->alias_class && definition->definition_count && definition->owner_identity != owner )
     {
-      for ( plain_reference = *(unsigned int **)(*(unsigned int *)(*(unsigned int *)(fold_block + 20) + 12) + 28); plain_reference; plain_reference = (unsigned int *)*plain_reference )
+      for ( SdsSourceUseRecord *use = branch->first_use; use; use = use->next )
       {
-        if ( !plain_reference[3] && plain_reference[4] == definition_reference[4] )
+        if ( !use->alias_class && use->owner_identity == definition->owner_identity )
           return 0;
       }
     }
   }
-  return actions_between_have_kind2(definition_item, *(unsigned int *)(*(unsigned int *)(fold_block + 20) + 12)) == 0;
+  return !actions_between_have_kind2((int)definition_item, (int)branch);
 }

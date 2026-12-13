@@ -212,7 +212,7 @@ int ccm_normalize_and_lower_node(
   int requires_nonregister_path;
   SdsTypeHeader source_type;
   int replacement_opcode;
-  int allowed_register_mask;
+  unsigned short allowed_register_mask;
   SdsTypeHeader *third_arm_type_view;
   int join_label;
   SdsInstructionRuleView *result_rule_view;
@@ -527,8 +527,8 @@ int ccm_normalize_and_lower_node(
           {
             prepared_child_rule = rule;
             if ( !rule
-              || (CCM1Q_LOW_U16(allowed_register_mask) = backend_opcode_register_classes[opcode], !(unsigned short)allowed_register_mask)
-              || ((unsigned short)register_type_class_masks[rule->opcode_dependent_aux] & (unsigned short)allowed_register_mask) == 0 )
+              || (allowed_register_mask = backend_opcode_register_classes[opcode], !allowed_register_mask)
+              || ((unsigned short)register_type_class_masks[rule->opcode_dependent_aux] & allowed_register_mask) == 0 )
             {
               prepared_child_rule = 0;
             }
@@ -764,8 +764,8 @@ int ccm_normalize_and_lower_node(
             }
             lhs_wanted_rule = rule;
             if ( !rule
-              || (CCM1Q_LOW_U16(allowed_register_mask) = backend_opcode_register_classes[opcode], !(unsigned short)allowed_register_mask)
-              || ((unsigned short)register_type_class_masks[rule->opcode_dependent_aux] & (unsigned short)allowed_register_mask) == 0 )
+              || (allowed_register_mask = backend_opcode_register_classes[opcode], !allowed_register_mask)
+              || ((unsigned short)register_type_class_masks[rule->opcode_dependent_aux] & allowed_register_mask) == 0 )
             {
               lhs_wanted_rule = 0;
             }

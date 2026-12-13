@@ -10396,7 +10396,7 @@ static uint32_t implicit_derivations_cache CCM1Q_DATA_AT(implicit_derivations_ca
 CCM1Q_ZERO_SPAN(500);
 static uint32_t ccm1q_flow_ordinal CCM1Q_DATA_AT(ccm1q_flow_ordinal) = 0;
 static uint32_t rule_mode CCM1Q_DATA_AT(rule_mode) = 0;
-static uint32_t dominator_root_tail CCM1Q_DATA_AT(dominator_root_tail) = 0;
+static SdsSourceFlowBlock *dominator_root_tail CCM1Q_DATA_AT(dominator_root_tail) = 0;
 static int32_t cxx_parameter_destructor_count CCM1Q_DATA_AT(cxx_parameter_destructor_count) = 0;
 static SdsSourceScopeOwner *identity_hash_buckets[SDS_IDENTITY_HASH_CAPACITY] CCM1Q_DATA_AT(identity_hash_buckets) = {0};
 static uint32_t float_constants_4 CCM1Q_DATA_AT(float_constants_4) = 0;
@@ -10804,7 +10804,7 @@ static int32_t local_frame_bytes CCM1Q_DATA_AT(local_frame_bytes) = 0;
 static uint32_t cxx_parameter_destructors CCM1Q_DATA_AT(cxx_parameter_destructors) = 0;
 static uint32_t cxx_nested_expression_depth CCM1Q_DATA_AT(cxx_nested_expression_depth) = 0;
 static uint32_t cxx_temporaries_pending CCM1Q_DATA_AT(cxx_temporaries_pending) = 0;
-static uint32_t dominator_root_head CCM1Q_DATA_AT(dominator_root_head) = 0;
+static SdsSourceFlowBlock *dominator_root_head CCM1Q_DATA_AT(dominator_root_head) = 0;
 static uint32_t sizeof_result_type CCM1Q_DATA_AT(sizeof_result_type) = 0;
 static uint8_t labels_used CCM1Q_DATA_AT(labels_used) = 0;
 CCM1Q_ZERO_SPAN(1);

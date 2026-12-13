@@ -13,15 +13,15 @@ short expect_pragma_close(void);
 short parse_pragma_function(void)
 {
   unsigned char mode_name[256];
-  int token_code;
+  short token_code;
   unsigned int token[14];
 
   mode_name[0] = 0;
-  CCM1Q_LOW_U16(token_code) = expect_pragma_open();
-  if ( (unsigned short)token_code )
+  token_code = expect_pragma_open();
+  if ( token_code )
     return token_code;
-  CCM1Q_LOW_U16(token_code) = ccm_scan_token(token, SCANNER_DIRECTIVE);
-  if ( (unsigned short)token_code == TOKEN_IDENTIFIER )
+  token_code = ccm_scan_token(token, SCANNER_DIRECTIVE);
+  if ( token_code == TOKEN_IDENTIFIER )
   {
     copy_token_text(token, mode_name, 256);
     ccm_scan_token(token, SCANNER_DIRECTIVE);
