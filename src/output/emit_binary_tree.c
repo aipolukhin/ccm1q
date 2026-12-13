@@ -9,8 +9,7 @@ extern char str_case_0x[];
 int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 SdsExpression *backend_copy_expression_node(const void *);
-int copy_words8(unsigned int *, unsigned int *);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+int make_typed_constant(int value, const SdsTypeHeader *type);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 extern unsigned int int_type_header[2];
 int emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
@@ -22,8 +21,8 @@ int put_internal_label_line(unsigned int);
 extern char str_cases_0x_to_0x[];
 
 int emit_binary_tree(
-        unsigned int switch_info,
-        const void *selector,
+        const SdsSourceBranchTable *table,
+        const SdsExpression *selector,
         SdsSwitchCaseIterator low,
         SdsSwitchCaseIterator high,
         int default_label,
@@ -132,9 +131,9 @@ int emit_binary_tree(
   unsigned int below_high_bound;
   int below_label;
   int above_label;
-  int compare_node;
-  int neighbour_label;
-  int case_entry;
+  SdsExpression *compare_node;
+  const SdsSourceFlowBlock *neighbor_target;
+  const SdsSourceFlowBlock *case_target;
   SdsSwitchCaseIterator above_low_run;
   SdsSwitchCaseIterator above_low_two;
   SdsSwitchCaseIterator above_low_three;
@@ -145,7 +144,7 @@ int emit_binary_tree(
   SdsSwitchCaseIterator above_high_three;
   SdsSwitchCaseIterator below_high_three;
 
-  run_last = *make_chunk_iterator(&middle_buffer, switch_info, (low.case_index + high.case_index) >> 1);
+  run_last = *make_chunk_iterator(&middle_buffer, table, (low.case_index + high.case_index) >> 1);
   for ( run_first = run_last; run_first.case_index > low.case_index; run_first = neighbour )
   {
     neighbour = *previous_chunk_iterator(&previous_buffer, &run_first);
@@ -153,9 +152,9 @@ int emit_binary_tree(
     previous_value = switch_case_value(&neighbour);
     if ( cursor_value - previous_value != 1 << shift )
       break;
-    case_entry = switch_case_target(&run_first);
-    neighbour_label = switch_case_target(&neighbour);
-    if ( neighbour_label != case_entry )
+    case_target = switch_case_target(&run_first);
+    neighbor_target = switch_case_target(&neighbour);
+    if ( neighbor_target != case_target )
       break;
   }
   while ( run_last.case_index < high.case_index )
@@ -165,9 +164,9 @@ int emit_binary_tree(
     run_end_value = switch_case_value(&run_last);
     if ( next_value - run_end_value != 1 << shift )
       break;
-    case_entry = switch_case_target(&run_last);
-    neighbour_label = switch_case_target(&neighbour);
-    if ( neighbour_label != case_entry )
+    case_target = switch_case_target(&run_last);
+    neighbor_target = switch_case_target(&neighbour);
+    if ( neighbor_target != case_target )
       break;
     run_last = neighbour;
   }
@@ -191,16 +190,16 @@ int emit_binary_tree(
     else
       bounds_low_text = low_bound << shift;
     lib_sprintf(comment_text, str_case_0x, bounds_low_text, bounds_high_text);
-    case_entry = switch_case_target(&run_first);
-    return emit_jump_to_label(branch_always_code, *(unsigned int *)(case_entry + 12), comment_text);
+    case_target = switch_case_target(&run_first);
+    return emit_jump_to_label(branch_always_code, case_target->emission_label, comment_text);
   }
   else
   {
-    compare_node = (int)backend_copy_expression_node(selector);
-    copy_words8(&selector_type, (unsigned int *)compare_node);
+    compare_node = backend_copy_expression_node(selector);
+    selector_type = compare_node->type_header;
     compare_value_word = switch_case_value(&run_first);
-    compare_constant = make_typed_constant(compare_value_word >> shift, &selector_type);
-    compare_node = (int)make_node(EXPR_LESS, compare_node, (unsigned int)compare_constant, int_type_header);
+    compare_constant = (SdsExpression *)make_typed_constant(compare_value_word >> shift, &selector_type);
+    compare_node = make_node(EXPR_LESS, (unsigned int)compare_node, (unsigned int)compare_constant, int_type_header);
     below_low_bound = low_bound;
     run_first_for_below = switch_case_value(&run_first);
     below_high_bound = run_first_for_below >> shift;
@@ -223,24 +222,24 @@ int emit_binary_tree(
       switch ( above_kind + has_below )
       {
         case 0:
-          *(unsigned char *)(compare_node + 10) = 87;
-          emit_conditional_branch((SdsTypeHeader *)compare_node, default_label, str_default);
-          case_entry = switch_case_target(&run_first);
-          result = emit_jump_to_label(branch_always_code, *(unsigned int *)(case_entry + 12), comment_text);
+          compare_node->opcode = EXPR_NOT_EQUAL;
+          emit_conditional_branch(&compare_node->type_header, default_label, str_default);
+          case_target = switch_case_target(&run_first);
+          result = emit_jump_to_label(branch_always_code, case_target->emission_label, comment_text);
           break;
         case 1:
           if ( above_high_bound == above_low_bound && (single_check_value_high = switch_case_value(&run_first), single_check_value_high >> shift == above_low_bound) )
           {
-            *(unsigned char *)(compare_node + 10) = 86;
-            case_entry = switch_case_target(&run_first);
-            emit_conditional_branch((SdsTypeHeader *)compare_node, *(unsigned int *)(case_entry + 12), comment_text);
+            compare_node->opcode = EXPR_EQUAL;
+            case_target = switch_case_target(&run_first);
+            emit_conditional_branch(&compare_node->type_header, case_target->emission_label, comment_text);
           }
           else
           {
-            *(unsigned char *)(compare_node + 10) = 89;
-            emit_conditional_branch((SdsTypeHeader *)compare_node, default_label, str_default);
-            case_entry = switch_case_target(&run_first);
-            case_label_high = *(unsigned int *)(case_entry + 12);
+            compare_node->opcode = EXPR_GREATER;
+            emit_conditional_branch(&compare_node->type_header, default_label, str_default);
+            case_target = switch_case_target(&run_first);
+            case_label_high = case_target->emission_label;
             switch_case_value(&run_first);
             type_class_high = backend_type_class(&selector_type);
             branch_code_high = backend_lower_condition_selector(86, type_class_high, &auxiliary_output);
@@ -251,20 +250,20 @@ int emit_binary_tree(
           below_low_bound_one = below_low_bound;
           below_default_one = default_label;
           below_high_one = *previous_chunk_iterator(&below_buffer_one, &run_first);
-          result = emit_binary_tree(switch_info, selector, low, below_high_one, below_default_one, below_low_bound_one, below_high_bound_one, below_shift_one);
+          result = emit_binary_tree(table, selector, low, below_high_one, below_default_one, below_low_bound_one, below_high_bound_one, below_shift_one);
           break;
         case 2:
           if ( below_high_bound == below_low_bound && (single_check_value_low = switch_case_value(&run_first), single_check_value_low >> shift == below_low_bound) )
           {
-            *(unsigned char *)(compare_node + 10) = 86;
-            case_entry = switch_case_target(&run_first);
-            emit_conditional_branch((SdsTypeHeader *)compare_node, *(unsigned int *)(case_entry + 12), comment_text);
+            compare_node->opcode = EXPR_EQUAL;
+            case_target = switch_case_target(&run_first);
+            emit_conditional_branch(&compare_node->type_header, case_target->emission_label, comment_text);
           }
           else
           {
-            emit_conditional_branch((SdsTypeHeader *)compare_node, default_label, str_default);
-            case_entry = switch_case_target(&run_first);
-            case_label_low = *(unsigned int *)(case_entry + 12);
+            emit_conditional_branch(&compare_node->type_header, default_label, str_default);
+            case_target = switch_case_target(&run_first);
+            case_label_low = case_target->emission_label;
             switch_case_value(&run_first);
             type_class_low = backend_type_class(&selector_type);
             branch_code_low = backend_lower_condition_selector(86, type_class_low, &auxiliary_output);
@@ -276,7 +275,7 @@ int emit_binary_tree(
           above_default_two = default_label;
           above_high_two = high;
           above_low_two = *next_chunk_iterator(&above_buffer_two, &run_last);
-          result = emit_binary_tree(switch_info, selector, above_low_two, above_high_two, above_default_two, above_low_bound_two, above_high_bound_two, above_shift_two);
+          result = emit_binary_tree(table, selector, above_low_two, above_high_two, above_default_two, above_low_bound_two, above_high_bound_two, above_shift_two);
           break;
         case 3:
           above_done = 0;
@@ -285,17 +284,17 @@ int emit_binary_tree(
             low_comment_hex = switch_case_value(&low);
             low_comment_value = switch_case_value(&low);
             lib_sprintf(comment_text, str_case_0x, low_comment_value, low_comment_hex);
-            case_entry = switch_case_target(&low);
-            emit_conditional_branch((SdsTypeHeader *)compare_node, *(unsigned int *)(case_entry + 12), comment_text);
+            case_target = switch_case_target(&low);
+            emit_conditional_branch(&compare_node->type_header, case_target->emission_label, comment_text);
           }
           else if ( above_high_bound == above_low_bound )
           {
-            *(unsigned char *)(compare_node + 10) = 89;
+            compare_node->opcode = EXPR_GREATER;
             high_comment_hex = switch_case_value(&high);
             high_comment_value = switch_case_value(&high);
             lib_sprintf(comment_text, str_case_0x, high_comment_value, high_comment_hex);
-            case_entry = switch_case_target(&high);
-            emit_conditional_branch((SdsTypeHeader *)compare_node, *(unsigned int *)(case_entry + 12), comment_text);
+            case_target = switch_case_target(&high);
+            emit_conditional_branch(&compare_node->type_header, case_target->emission_label, comment_text);
             above_done = 1;
           }
           else
@@ -310,13 +309,13 @@ int emit_binary_tree(
             else
               split_low_text = below_low_bound << shift;
             lib_sprintf(comment_text, str_0x_0x, split_low_text, split_high_text);
-            emit_conditional_branch((SdsTypeHeader *)compare_node, below_label, comment_text);
+            emit_conditional_branch(&compare_node->type_header, below_label, comment_text);
           }
           middle_comment_hex = switch_case_value(&run_first);
           middle_comment_value = switch_case_value(&run_first);
           lib_sprintf(comment_text, str_case_0x, middle_comment_value, middle_comment_hex);
-          case_entry = switch_case_target(&run_first);
-          case_label_middle = *(unsigned int *)(case_entry + 12);
+          case_target = switch_case_target(&run_first);
+          case_label_middle = case_target->emission_label;
           switch_case_value(&run_first);
           type_class_middle = backend_type_class(&selector_type);
           branch_code_middle = backend_lower_condition_selector(86, type_class_middle, &auxiliary_output);
@@ -329,7 +328,7 @@ int emit_binary_tree(
             above_default_three = default_label;
             above_high_three = high;
             above_low_three = *next_chunk_iterator(&above_buffer_three, &run_last);
-            emit_binary_tree(switch_info, selector, above_low_three, above_high_three, above_default_three, above_low_bound_three, above_high_bound_three, above_shift_three);
+            emit_binary_tree(table, selector, above_low_three, above_high_three, above_default_three, above_low_bound_three, above_high_bound_three, above_shift_three);
           }
           result = below_low_bound;
           if ( below_high_bound != below_low_bound )
@@ -341,7 +340,7 @@ int emit_binary_tree(
             below_low_bound_three = below_low_bound;
             below_default_three = default_label;
             below_high_three = *previous_chunk_iterator(&below_buffer_three, &run_first);
-            result = emit_binary_tree(switch_info, selector, low, below_high_three, below_default_three, below_low_bound_three, below_high_bound_three, below_shift_three);
+            result = emit_binary_tree(table, selector, low, below_high_three, below_default_three, below_low_bound_three, below_high_bound_three, below_shift_three);
           }
           break;
         default:
@@ -355,8 +354,8 @@ int emit_binary_tree(
       {
         if ( below_high_bound == below_low_bound )
         {
-          case_entry = switch_case_target(&low);
-          below_label = *(unsigned int *)(case_entry + 12);
+          case_target = switch_case_target(&low);
+          below_label = case_target->emission_label;
           low_case_comment_hex = switch_case_value(&low);
           low_case_comment_value = switch_case_value(&low);
           lib_sprintf(comment_text, str_case_0x, low_case_comment_value, low_case_comment_hex);
@@ -378,18 +377,18 @@ int emit_binary_tree(
       }
       run_first_test = switch_case_value(&run_first);
       if ( run_first_test != low_bound )
-        emit_conditional_branch((SdsTypeHeader *)compare_node, below_label, comment_text);
-      compare_node = (int)backend_copy_expression_node(selector);
+        emit_conditional_branch(&compare_node->type_header, below_label, comment_text);
+      compare_node = backend_copy_expression_node(selector);
       run_last_compare_word = switch_case_value(&run_last);
-      run_last_constant = make_typed_constant(run_last_compare_word >> shift, &selector_type);
-      compare_node = (int)make_node(EXPR_GREATER, compare_node, (unsigned int)run_last_constant, int_type_header);
+      run_last_constant = (SdsExpression *)make_typed_constant(run_last_compare_word >> shift, &selector_type);
+      compare_node = make_node(EXPR_GREATER, (unsigned int)compare_node, (unsigned int)run_last_constant, int_type_header);
       lib_strcpy(comment_text, str_default);
       if ( above_kind )
       {
         if ( above_high_bound == above_low_bound )
         {
-          case_entry = switch_case_target(&high);
-          above_label = *(unsigned int *)(case_entry + 12);
+          case_target = switch_case_target(&high);
+          above_label = case_target->emission_label;
           high_case_comment_hex = switch_case_value(&high);
           high_case_comment_value = switch_case_value(&high);
           lib_sprintf(comment_text, str_case_0x, high_case_comment_value, high_case_comment_hex);
@@ -410,20 +409,20 @@ int emit_binary_tree(
         }
         else
         {
-          case_entry = switch_case_target(&run_first);
-          above_label = *(unsigned int *)(case_entry + 12);
+          case_target = switch_case_target(&run_first);
+          above_label = case_target->emission_label;
           range_comment_last_hex = switch_case_value(&run_last);
           range_comment_last = switch_case_value(&run_last);
           range_comment_first_hex = switch_case_value(&run_first);
           range_comment_first = switch_case_value(&run_first);
           lib_sprintf(comment_text, str_cases_0x_to_0x, range_comment_first, range_comment_first_hex, range_comment_last, range_comment_last_hex);
           above_kind = -above_kind;
-          *(unsigned char *)(compare_node + 10) = 90;
+          compare_node->opcode = EXPR_LESS_EQUAL;
         }
       }
       result = switch_case_value(&run_last);
       if ( result != high_bound )
-        result = emit_conditional_branch((SdsTypeHeader *)compare_node, above_label, comment_text);
+        result = emit_conditional_branch(&compare_node->type_header, above_label, comment_text);
       if ( above_kind >= 0 )
       {
         run_jump_comment_last_hex = switch_case_value(&run_last);
@@ -431,8 +430,8 @@ int emit_binary_tree(
         run_jump_comment_first_hex = switch_case_value(&run_first);
         run_jump_comment_first = switch_case_value(&run_first);
         lib_sprintf(comment_text, str_cases_0x_to_0x, run_jump_comment_first, run_jump_comment_first_hex, run_jump_comment_last, run_jump_comment_last_hex);
-        case_entry = switch_case_target(&run_first);
-        result = emit_jump_to_label(branch_always_code, *(unsigned int *)(case_entry + 12), comment_text);
+        case_target = switch_case_target(&run_first);
+        result = emit_jump_to_label(branch_always_code, case_target->emission_label, comment_text);
       }
       if ( has_below )
       {
@@ -442,7 +441,7 @@ int emit_binary_tree(
         below_low_bound_run = below_low_bound;
         below_default_run = default_label;
         below_high_run = *previous_chunk_iterator(&below_buffer_run, &run_first);
-        result = emit_binary_tree(switch_info, selector, low, below_high_run, below_default_run, below_low_bound_run, below_high_bound_run, below_shift_run);
+        result = emit_binary_tree(table, selector, low, below_high_run, below_default_run, below_low_bound_run, below_high_bound_run, below_shift_run);
       }
       if ( above_kind )
       {
@@ -454,7 +453,7 @@ int emit_binary_tree(
         above_default_run = default_label;
         above_high_run = high;
         above_low_run = *next_chunk_iterator(&above_buffer_run, &run_last);
-        return emit_binary_tree(switch_info, selector, above_low_run, above_high_run, above_default_run, above_low_bound_run, above_high_bound_run, above_shift_run);
+        return emit_binary_tree(table, selector, above_low_run, above_high_run, above_default_run, above_low_bound_run, above_high_bound_run, above_shift_run);
       }
     }
   }

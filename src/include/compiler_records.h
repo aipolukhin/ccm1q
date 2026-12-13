@@ -652,6 +652,7 @@ struct SdsSymbol
     unsigned short default_argument_slot;
     unsigned short constructor_initializer_slot;
     unsigned short saved_token_position;
+    unsigned short label_source_position;
     unsigned short virtual_cast_group;
     unsigned short virtual_method_index;
     unsigned short anonymous_union_path;
@@ -744,7 +745,10 @@ struct SdsAction
       unsigned char export_symbol_padding[3];
     };
   };
-  unsigned int sequence_or_payload;
+  union {
+    unsigned int sequence_or_payload;
+    char *home_name;
+  };
   union {
     unsigned int data_text_address;
     unsigned int float_size;

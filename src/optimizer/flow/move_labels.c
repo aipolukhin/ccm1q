@@ -1,75 +1,61 @@
 #include "compiler_abi.h"
+#include "flow_labels.h"
+#include "ir_action_codes.h"
+#include "symbol_kinds.h"
 
-int bb_aire(int, int);
-unsigned int *unlink_action(int, int *);
-void move_labels(int dest_block, int source_block, int from_action, int drop_user)
+int bb_aire(int destination, int source);
+unsigned int *unlink_action(int block, int *action);
+
+void move_labels(SdsSourceFlowBlock *destination, SdsSourceFlowBlock *source,
+                 SdsAction *from_action, int drop_user_labels)
 {
-  int label;
-  int next_action;
-  int *moved_last;
-  int action;
-  int moved_first;
+  if ( !destination || source == destination )
+    return;
+  if ( !from_action )
+    bb_aire((int)destination, (int)source);
 
-  if ( dest_block && source_block != dest_block )
+  SdsAction *moved_head = 0;
+  SdsAction *moved_tail = 0;
+  SdsAction *action = from_action ? from_action : source->first_action;
+  while ( action )
   {
-    if ( !from_action )
-      bb_aire(dest_block, source_block);
-    moved_last = 0;
-    moved_first = 0;
-    if ( from_action )
-      action = from_action;
-    else
-      action = *(unsigned int *)(source_block + 16);
-    while ( action )
+    SdsAction *next = action->next;
+    if ( action->kind == SDS_ACTION_SOURCE_LABEL )
     {
-      next_action = *(unsigned int *)action;
-      if ( *(unsigned char *)(action + 21) == 5 )
+      unlink_action((int)source, (int *)action);
+      action->next = 0;
+      SdsSymbol *label = action->source_label;
+      label->flags |= SDS_SOURCE_LABEL_MOVED;
+      if ( drop_user_labels )
       {
-        unlink_action(source_block, (int *)action);
-        *(unsigned int *)action = 0;
-        label = *(unsigned int *)(action + 24);
-        *(unsigned int *)(label + 8) |= 0x80000u;
-        if ( drop_user )
+        if ( label->record_class == SDS_SYMBOL_USER_LABEL )
         {
-          if ( *(unsigned char *)(label + 20) == 20 )
-          {
-            *(unsigned int *)(label + 8) |= 8u;
-            action = 0;
-          }
-          else
-          {
-            *(unsigned short *)(label + 18) = 0;
-          }
+          label->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
+          action = next;
+          continue;
         }
-        if ( action )
-        {
-          if ( moved_first )
-          {
-            *moved_last = action;
-            *(unsigned int *)(action + 4) = moved_last;
-          }
-          else
-          {
-            moved_first = action;
-            *(unsigned int *)(action + 4) = 0;
-          }
-          moved_last = (int *)action;
-        }
+        label->label_source_position = 0;
       }
-      action = next_action;
-    }
-    if ( moved_first )
-    {
-      if ( *(unsigned int *)(dest_block + 16) )
-      {
-        *moved_last = *(unsigned int *)(dest_block + 16);
-        *(unsigned int *)(*(unsigned int *)(dest_block + 16) + 4) = moved_last;
-      }
+      action->previous = moved_tail;
+      if ( moved_tail )
+        moved_tail->next = action;
       else
-      {
-        *(unsigned int *)(dest_block + 20) = moved_last;
-      }
-      *(unsigned int *)(dest_block + 16) = moved_first;
+        moved_head = action;
+      moved_tail = action;
     }
+    action = next;
+  }
+  if ( moved_head )
+  {
+    if ( destination->first_action )
+    {
+      moved_tail->next = destination->first_action;
+      destination->first_action->previous = moved_tail;
+    }
+    else
+    {
+      destination->last_action = moved_tail;
+    }
+    destination->first_action = moved_head;
   }
 }

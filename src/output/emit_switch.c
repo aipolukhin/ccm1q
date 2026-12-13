@@ -60,11 +60,11 @@ static void emit_switch_strategy(SdsSwitchStrategy *strategy, unsigned int strat
       strategy->emit.linearu(case_set, (unsigned int *)switch_block, (unsigned int *)strategy->arguments);
       break;
     case SWITCH_DIRECT:
-      strategy->emit.direct(case_set, switch_block, (unsigned int *)strategy->arguments);
+      strategy->emit.direct((SdsSourceBranchTable *)case_set, (SdsSourceFlowBlock *)switch_block, (unsigned int *)strategy->arguments);
       break;
     case SWITCH_LINEARS:
     case SWITCH_BINARY:
-      strategy->emit.with_result(case_set, (unsigned int *)switch_block, (unsigned int *)strategy->arguments);
+      strategy->emit.with_result((SdsSourceBranchTable *)case_set, (SdsSourceFlowBlock *)switch_block, (unsigned int *)strategy->arguments);
       break;
     case SWITCH_SEARCH_DIRECT:
       strategy->emit.search_direct((unsigned int *)case_set, (unsigned int *)switch_block, (unsigned int *)strategy->arguments);

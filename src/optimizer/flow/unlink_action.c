@@ -14,6 +14,6 @@ unsigned int *unlink_action(int block, int *action)
   if ( next_action )
     next_action->previous = previous_action;
   else
-    *(unsigned int *)(block + 20) = previous_action;
+    owner->last_action = previous_action;
   return (unsigned int *)previous_action;
 }

@@ -537,24 +537,24 @@ finish_pending_label:
             switch ( current_action->home_kind )
             {
               case SDS_HOME_REGISTER:
-                home_name = (const char *)current_action->sequence_or_payload;
+                home_name = current_action->home_name;
                 home_register_text = ccm_register_text(current_action->home_register);
                 lib_fprintf(asm_output, str_empty_8, shift_registers == 0 ? 9 : 63, home_register_text, home_name);
                 backend_invalidate_register_mask(register_masks[current_action->home_register]);
                 break;
               case SDS_HOME_FRAME:
                 format_number(negative_offset_text, current_action->home_stack_offset, 0);
-                lib_fprintf(asm_output, str_empty_10, *offset_forms, negative_offset_text, offset_forms[1], (const char *)current_action->sequence_or_payload);
+                lib_fprintf(asm_output, str_empty_10, *offset_forms, negative_offset_text, offset_forms[1], current_action->home_name);
                 break;
               case SDS_HOME_ARGUMENT:
                 format_number(positive_offset_text, current_action->home_stack_offset, 0);
-                lib_fprintf(asm_output, str_empty_12, offset_forms[2], positive_offset_text, offset_forms[3], (const char *)current_action->sequence_or_payload);
+                lib_fprintf(asm_output, str_empty_12, offset_forms[2], positive_offset_text, offset_forms[3], current_action->home_name);
                 break;
               case SDS_HOME_UNUSED:
-                lib_fprintf(asm_output, str_unused, (const char *)current_action->sequence_or_payload);
+                lib_fprintf(asm_output, str_unused, current_action->home_name);
                 break;
               case SDS_HOME_DEAD:
-                lib_fprintf(asm_output, str_dead, (const char *)current_action->sequence_or_payload);
+                lib_fprintf(asm_output, str_dead, current_action->home_name);
                 break;
               default:
                 ccm_template_error(str_gen_bad_baat);

@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "flow_labels.h"
 
 int poll_break(void);
 extern int poll_break_counter;
 int is_empty_jump_block(int);
 int is_empty_fall_block(int);
 int add_predecessors(int, int);
-void move_labels(int, int, int, int);
 void set_jump_target(int, int);
 int merge_empty_chain(int start_block)
 {
@@ -38,7 +38,7 @@ int merge_empty_chain(int start_block)
   chain_end = walk;
   clear_walk = start_block;
   add_predecessors(start_block, -1);
-  move_labels(chain_end, start_block, 0, 0);
+  move_labels((SdsSourceFlowBlock *)chain_end, (SdsSourceFlowBlock *)start_block, 0, 0);
   do
   {
     if ( (unsigned int)++poll_break_counter >= 0x32 )
@@ -47,7 +47,7 @@ int merge_empty_chain(int start_block)
     if ( is_empty_fall_block(clear_walk) && *(unsigned int *)clear_walk )
     {
       clear_walk = *(unsigned int *)clear_walk;
-      move_labels(chain_end, clear_walk, 0, 0);
+      move_labels((SdsSourceFlowBlock *)chain_end, (SdsSourceFlowBlock *)clear_walk, 0, 0);
     }
     else if ( is_empty_jump_block(clear_walk) )
     {
@@ -55,7 +55,7 @@ int merge_empty_chain(int start_block)
       add_predecessors(old_target, -1);
       set_jump_target(clear_walk, chain_end);
       clear_walk = old_target;
-      move_labels(chain_end, old_target, 0, 0);
+      move_labels((SdsSourceFlowBlock *)chain_end, (SdsSourceFlowBlock *)old_target, 0, 0);
     }
   }
   while ( (*(unsigned char *)(clear_walk + 5) & 1) != 0 );

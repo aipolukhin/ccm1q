@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_labels.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
 
@@ -10,7 +11,6 @@ extern int poll_break_counter;
 int *rebuild_block_items(unsigned int *);
 int find_block_objects(int);
 SdsExpression *make_logical_not(SdsExpression *);
-void move_labels(int, int, int, int);
 int add_predecessors(int, int);
 int is_empty_jump_block(int);
 int falls_into(unsigned int *, int);
@@ -149,7 +149,7 @@ int opt_fold(int *first_block, int fold_flags, int fold_pass)
               target_block = block[10];
               block[12] = (int)make_logical_not((SdsExpression *)block[12]);
               block[10] = (int)((SdsSourceFlowBlock *)successor_block)->branch_target;
-              move_labels((int)((SdsSourceFlowBlock *)successor_block)->branch_target, successor_block, 0, 0);
+              move_labels(((SdsSourceFlowBlock *)successor_block)->branch_target, (SdsSourceFlowBlock *)successor_block, 0, 0);
               ((SdsSourceFlowBlock *)successor_block)->branch_kind = SDS_BRANCH_FALL_THROUGH;
               ((SdsSourceFlowBlock *)target_block)->flags |= SDS_BLOCK_NO_FALL_THROUGH_ENTRY;
               add_predecessors(target_block, -1);
@@ -400,7 +400,7 @@ int opt_fold(int *first_block, int fold_flags, int fold_pass)
       }
       if ( is_empty_jump_block((int)block) && (int *)block[10] != block )
       {
-        move_labels(block[10], (int)block, 0, fold_flags & 1);
+        move_labels(flow_block->branch_target, flow_block, 0, fold_flags & 1);
         goto redirect_branch_predecessors;
       }
       if ( block_is_empty((int)block) && flow_block->branch_kind == SDS_BRANCH_FALL_THROUGH )

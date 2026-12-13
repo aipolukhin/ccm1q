@@ -19,8 +19,8 @@ unsigned int run_table_cost(unsigned int table, int operand, unsigned int *secon
   unsigned int last_key;
   unsigned int first_key;
   SdsSwitchCaseIterator *following_iterator;
-  int next_target;
-  int current_target;
+  const SdsSourceFlowBlock *next_target;
+  const SdsSourceFlowBlock *current_target;
   const SdsSwitchCostRow *cost;
   unsigned int saving;
   int expected_key;
@@ -39,7 +39,7 @@ unsigned int run_table_cost(unsigned int table, int operand, unsigned int *secon
   {
     expected_key = 0;
     saving = 0;
-    first_iterator = make_chunk_iterator(&initial_storage, table, 0);
+    first_iterator = make_chunk_iterator(&initial_storage, cases, 0);
     current = *first_iterator;
     while ( cases->sorted_case_count - 1 > current.case_index )
     {

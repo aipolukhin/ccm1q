@@ -1427,13 +1427,10 @@ unsigned int jump_table_cost(int table, int operand, unsigned int *second_sum, u
 void switch_linear(int case_table, unsigned int *switch_action, unsigned int *range);
 extern const char ref_text_direct[] __asm__("ccm_link_text_direct");
 int range_table_cost(unsigned int *table, int operand, unsigned int *second_sum, unsigned int *first_sum, int chosen);
-void switch_direct(int case_table, int switch_action, unsigned int *range);
 extern const char ref_text_linears[] __asm__("ccm_link_text_linears");
 unsigned int run_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen);
-int switch_linears(unsigned int case_table, unsigned int *switch_action, unsigned int *range);
 extern const char ref_text_binary[] __asm__("ccm_link_text_binary");
 unsigned int *packed_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen);
-int switch_binary(unsigned int switch_info, unsigned int *switch_action, unsigned int *range);
 extern const char ref_text_sdirect[] __asm__("ccm_link_text_sdirect");
 unsigned int offset_table_cost(unsigned int *table, int operand, unsigned int *second_sum, unsigned int *first_sum, int chosen);
 int switch_sdirect(unsigned int *case_table, unsigned int *switch_action, unsigned int *range);

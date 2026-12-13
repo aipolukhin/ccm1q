@@ -4,12 +4,11 @@
 #include "compiler_operators.h"
 
 int switch_range(int, unsigned int *);
-int copy_words8(unsigned int *, unsigned int *);
 int falls_into(unsigned int *, int);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_case_0x[];
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
+int make_typed_constant(int value, const SdsTypeHeader *type);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 extern unsigned int int_type_header[2];
 int emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
@@ -23,7 +22,7 @@ extern char cases_comment_indent[];
 extern char cases_comment_end[];
 int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
-int switch_linears(unsigned int case_table, unsigned int *switch_action, unsigned int *range)
+int switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch_action, unsigned int *range)
 {
   int result;
   int next_first;
@@ -31,11 +30,11 @@ int switch_linears(unsigned int case_table, unsigned int *switch_action, unsigne
   unsigned int run_first;
   SdsExpression *low_constant;
   unsigned int run_last;
-  int last_target_record;
+  const SdsSourceFlowBlock *last_target_record;
   int run_low_text;
   SdsExpression *run_constant;
   unsigned int single_value;
-  int single_target_record;
+  const SdsSourceFlowBlock *single_target_record;
   SdsExpression *single_constant;
   int run_low_hex;
   unsigned int run_high_text;
@@ -43,15 +42,15 @@ int switch_linears(unsigned int case_table, unsigned int *switch_action, unsigne
   SdsSwitchCaseIterator advance_buffer;
   SdsSwitchCaseIterator next_buffer;
   SdsSwitchCaseIterator start_buffer;
-  int next_record;
-  int cursor_record;
+  const SdsSourceFlowBlock *next_record;
+  const SdsSourceFlowBlock *cursor_record;
   int target_label;
   char comment_text[68];
   unsigned int shifted_value;
   SdsSwitchCaseIterator cursor;
   int default_label;
-  unsigned int *selector;
-  unsigned int selector_type[2];
+  SdsExpression *selector;
+  SdsTypeHeader selector_type;
   SdsSwitchCaseIterator next_cursor;
   SdsSwitchCaseIterator run_start;
   int next_expected;
@@ -59,19 +58,19 @@ int switch_linears(unsigned int case_table, unsigned int *switch_action, unsigne
   int compare_node;
   int value_shift;
 
-  default_label = *(unsigned int *)(switch_action[10] + 12);
-  selector = (unsigned int *)switch_action[12];
-  if ( *(unsigned int *)(case_table + 60) )
+  default_label = switch_action->branch_target->emission_label;
+  selector = switch_action->branch_expression;
+  if ( case_table->sorted_case_count )
   {
     value_shift = switch_range((int)switch_action, range);
-    copy_words8(selector_type, selector);
+    selector_type = selector->type_header;
     next_expected = 0;
     for ( cursor = *make_chunk_iterator(&start_buffer, case_table, 0);
-          *(unsigned int *)(case_table + 60) > cursor.case_index;
+          case_table->sorted_case_count > cursor.case_index;
           cursor = *next_chunk_iterator(&advance_buffer, &cursor) )
     {
       run_start = cursor;
-      while ( *(unsigned int *)(case_table + 60) - 1 > cursor.case_index )
+      while ( case_table->sorted_case_count - 1 > cursor.case_index )
       {
         next_cursor = *next_chunk_iterator(&next_buffer, &cursor);
         next_first = switch_case_value(&next_cursor);
@@ -89,22 +88,22 @@ int switch_linears(unsigned int case_table, unsigned int *switch_action, unsigne
         cursor = run_start;
         single_value = switch_case_value(&cursor);
         shifted_value = single_value >> value_shift;
-        if ( *(unsigned int *)(case_table + 60) - 1 == cursor.case_index && (single_target_record = switch_case_target(&cursor), falls_into(switch_action, single_target_record)) )
+        if ( case_table->sorted_case_count - 1 == cursor.case_index && (single_target_record = switch_case_target(&cursor), falls_into((unsigned int *)switch_action, (int)single_target_record)) )
         {
-          compare_opcode = 87;
+          compare_opcode = EXPR_NOT_EQUAL;
           target_label = default_label;
         }
         else
         {
-          compare_opcode = 86;
+          compare_opcode = EXPR_EQUAL;
           cursor_record = switch_case_target(&cursor);
-          target_label = *(unsigned int *)(cursor_record + 12);
+          target_label = cursor_record->emission_label;
         }
         lib_sprintf(comment_text, str_case_0x, shifted_value << value_shift, shifted_value << value_shift);
         compare_node = (int)backend_copy_expression_node(selector);
-        single_constant = make_typed_constant(shifted_value, selector_type);
+        single_constant = (SdsExpression *)make_typed_constant(shifted_value, &selector_type);
         compare_node = (int)make_node(compare_opcode, compare_node, (unsigned int)single_constant, int_type_header);
-        emit_conditional_branch((SdsTypeHeader *)compare_node, target_label, &str_default[(comment_text - str_default) & ((target_label == default_label) - 1)]);
+        emit_conditional_branch((SdsTypeHeader *)compare_node, target_label, target_label == default_label ? str_default : comment_text);
         if ( target_label == default_label )
         {
           lib_fputs(case_comment_indent, asm_output);
@@ -121,22 +120,22 @@ int switch_linears(unsigned int case_table, unsigned int *switch_action, unsigne
         if ( next_expected != run_first >> value_shift )
         {
           compare_node = (int)backend_copy_expression_node(selector);
-          low_constant = make_typed_constant(shifted_value, selector_type);
+          low_constant = (SdsExpression *)make_typed_constant(shifted_value, &selector_type);
           compare_node = (int)make_node(EXPR_LESS, compare_node, (unsigned int)low_constant, int_type_header);
           emit_conditional_branch((SdsTypeHeader *)compare_node, default_label, str_default);
         }
         run_last = switch_case_value(&cursor);
         shifted_value = run_last >> value_shift;
-        if ( *(unsigned int *)(case_table + 60) - 1 == cursor.case_index && (last_target_record = switch_case_target(&cursor), falls_into(switch_action, last_target_record)) )
+        if ( case_table->sorted_case_count - 1 == cursor.case_index && (last_target_record = switch_case_target(&cursor), falls_into((unsigned int *)switch_action, (int)last_target_record)) )
         {
-          compare_opcode = 89;
+          compare_opcode = EXPR_GREATER;
           target_label = default_label;
         }
         else
         {
-          compare_opcode = 90;
+          compare_opcode = EXPR_LESS_EQUAL;
           cursor_record = switch_case_target(&cursor);
-          target_label = *(unsigned int *)(cursor_record + 12);
+          target_label = cursor_record->emission_label;
         }
         run_high_hex = shifted_value << value_shift;
         run_high_text = shifted_value << value_shift;
@@ -144,9 +143,9 @@ int switch_linears(unsigned int case_table, unsigned int *switch_action, unsigne
         run_low_text = switch_case_value(&run_start);
         lib_sprintf(comment_text, str_cases_0x_to_0x, run_low_text, run_low_hex, run_high_text, run_high_hex);
         compare_node = (int)backend_copy_expression_node(selector);
-        run_constant = make_typed_constant(shifted_value, selector_type);
+        run_constant = (SdsExpression *)make_typed_constant(shifted_value, &selector_type);
         compare_node = (int)make_node(compare_opcode, compare_node, (unsigned int)run_constant, int_type_header);
-        emit_conditional_branch((SdsTypeHeader *)compare_node, target_label, &str_default[(comment_text - str_default) & ((target_label == default_label) - 1)]);
+        emit_conditional_branch((SdsTypeHeader *)compare_node, target_label, target_label == default_label ? str_default : comment_text);
         if ( target_label == default_label )
         {
           lib_fputs(cases_comment_indent, asm_output);
@@ -161,14 +160,14 @@ int switch_linears(unsigned int case_table, unsigned int *switch_action, unsigne
     {
       if ( !compiler_options.fold_branches )
         return emit_jump_to_label(branch_always_code, default_label, str_default);
-      result = falls_into(switch_action, switch_action[10]);
+      result = falls_into((unsigned int *)switch_action, (int)switch_action->branch_target);
       if ( !result )
         return emit_jump_to_label(branch_always_code, default_label, str_default);
     }
   }
   else
   {
-    result = falls_into(switch_action, switch_action[10]);
+    result = falls_into((unsigned int *)switch_action, (int)switch_action->branch_target);
     if ( !result )
       return emit_jump_to_label(branch_always_code, default_label, str_default);
   }

@@ -5,7 +5,7 @@
 int poll_break(void);
 extern int poll_break_counter;
 void repl_tree(unsigned int event_index, SdsExpression *load_parent, int allow_direct);
-char *repl_local(int);
+void repl_local(SdsAction *action);
 void repl_param(SdsAction *parameter_context);
 int ccm_template_error(char *Source);
 extern char str_unknown_action_3[];
@@ -67,7 +67,7 @@ int *repl_actions(int *blocks)
         case SDS_ACTION_RESTORE_CODEGEN_CONTEXT:
           continue;
         case SDS_ACTION_DECLARE_LOCAL:
-          repl_local((int)parameter_context);
+          repl_local(parameter_context);
           break;
         case SDS_ACTION_DECLARE_PARAMETER:
           repl_param(parameter_context);

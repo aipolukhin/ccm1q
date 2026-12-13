@@ -1,42 +1,44 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
+#include "symbol_kinds.h"
 
-int ccm_template_error(char *Source);
+int ccm_template_error(char *message);
 extern char str_repl_local[];
-size_t lib_strlen(const char *Str);
-unsigned int allocate_action_bytes(int, size_t);
-char *lib_strcpy(char *Destination, const char *Source);
-char *repl_local(int action)
-{
-  size_t name_length;
-  int variable;
+size_t lib_strlen(const char *text);
+unsigned int *allocate_action_bytes(unsigned int *output, int byte_count);
+char *lib_strcpy(char *destination, const char *source);
 
-  if ( !*(unsigned int *)(action + 24) )
-    ccm_template_error(str_repl_local);
-  variable = *(unsigned int *)(action + 24);
-  if ( *(unsigned char *)(variable + 20) == 102 && *(unsigned int *)(variable + 4) )
+void repl_local(SdsAction *action)
+{
+  SdsSourceVariableAnalysis *variable = action->parameter;
+  if ( !variable )
   {
-    *(unsigned char *)(action + 21) = 20;
-    return (char *)action;
+    ccm_template_error(str_repl_local);
+    return;
+  }
+  if ( variable->storage_class == SDS_SYMBOL_SPLIT_OBJECT && variable->storage_value )
+  {
+    action->kind = SDS_ACTION_NO_OP;
+    return;
+  }
+
+  action->kind = SDS_ACTION_VARIABLE_HOME;
+  if ( variable->storage_class == SDS_SYMBOL_REGISTER_OBJECT )
+  {
+    action->home_kind = SDS_HOME_REGISTER;
+    action->home_register = variable->storage_value;
+  }
+  else if ( variable->storage_value )
+  {
+    action->home_kind = SDS_HOME_FRAME;
+    action->home_stack_offset = 0u - variable->storage_value;
   }
   else
   {
-    *(unsigned char *)(action + 21) = 10;
-    if ( *(unsigned char *)(variable + 20) == 97 )
-    {
-      *(unsigned int *)(action + 28) = *(unsigned int *)(variable + 4);
-      *(unsigned char *)(action + 24) = 1;
-    }
-    else if ( *(unsigned int *)(variable + 4) )
-    {
-      *(unsigned int *)(action + 28) = -*(unsigned int *)(variable + 4);
-      *(unsigned char *)(action + 24) = 2;
-    }
-    else
-    {
-      *(unsigned char *)(action + 24) = 4;
-    }
-    name_length = lib_strlen((const char *)(variable + 48));
-    allocate_action_bytes(action + 32, name_length + 1);
-    return lib_strcpy(*(char **)(action + 32), (const char *)(variable + 48));
+    action->home_kind = SDS_HOME_UNUSED;
   }
+
+  size_t name_bytes = lib_strlen(variable->name) + 1;
+  allocate_action_bytes(&action->sequence_or_payload, (int)name_bytes);
+  lib_strcpy(action->home_name, variable->name);
 }

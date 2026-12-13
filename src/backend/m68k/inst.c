@@ -4,6 +4,7 @@
 #include "compiler_operators.h"
 #include "options_file.h"
 #include "instruction_rules.h"
+#include "expression_listing.h"
 
 int lib_printf(const char *const Format, ...);
 extern char str_inst_aplist_0x_en[];
@@ -61,7 +62,6 @@ extern char str_inst_data[];
 void strip_operators(ccm1q_expression_view *);
 int report_message_0x29(char *Source);
 extern char str_coding[];
-FILE *side_expression(int, int, FILE *Stream);
 extern FILE error_output_file;
 extern char str_inst_no_match_and_not_crunched[];
 SdsInstructionRule *select_push_operand_rule(void);
@@ -508,7 +508,7 @@ try_next_parent_rule:
   while ( 1 )
   {
     report_message_0x29(str_coding);
-    side_expression((int)node, 0, &error_output_file);
+    side_expression((SdsExpression *)node, 0, &error_output_file);
     ccm_template_error(str_coding);
 consider_normalization_fallback:
     if ( allow_normalization_fallback && (!best_parent_rule || best_parent_rule->node_opcode == EXPR_REGISTER || best_parent_rule->node_opcode == EXPR_PUSH_ARGUMENT && !expression_has_indirection(node)) )

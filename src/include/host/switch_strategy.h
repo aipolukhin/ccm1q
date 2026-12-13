@@ -1,26 +1,33 @@
 #ifndef CCM1Q_SWITCH_STRATEGY_H
 #define CCM1Q_SWITCH_STRATEGY_H
 
+#include "../compiler_records.h"
+
 typedef struct SdsSwitchCaseIterator {
   unsigned int case_index;
   SdsSwitchCaseChunk *chunk;
   unsigned int index_in_chunk;
-  unsigned int table;
+  const SdsSourceBranchTable *table;
 } SdsSwitchCaseIterator;
 
 _Static_assert(sizeof(SdsSwitchCaseIterator) == 16, "switch case iterator size");
 
 SdsSwitchCaseIterator *make_chunk_iterator(SdsSwitchCaseIterator *result,
-    unsigned int table, unsigned int case_index);
+    const SdsSourceBranchTable *table, unsigned int case_index);
 SdsSwitchCaseIterator *next_chunk_iterator(SdsSwitchCaseIterator *result,
     const SdsSwitchCaseIterator *iterator);
 SdsSwitchCaseIterator *previous_chunk_iterator(SdsSwitchCaseIterator *result,
     const SdsSwitchCaseIterator *iterator);
 int switch_case_value(const SdsSwitchCaseIterator *iterator);
-int switch_case_target(const SdsSwitchCaseIterator *iterator);
-int emit_binary_tree(unsigned int switch_info, const void *selector,
+SdsSourceFlowBlock *switch_case_target(const SdsSwitchCaseIterator *iterator);
+int emit_binary_tree(const SdsSourceBranchTable *table, const SdsExpression *selector,
     SdsSwitchCaseIterator low, SdsSwitchCaseIterator high, int default_label,
     unsigned int low_bound, unsigned int high_bound, int shift);
+
+int switch_binary(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, unsigned int *range);
+int switch_linears(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, unsigned int *range);
+void switch_direct(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, unsigned int *range);
+int emit_case_entry(const char *directive, const char *base, const SdsSourceFlowBlock *target, int value);
 
 enum SdsSwitchStrategyKind {
   SWITCH_LINEARU,
@@ -48,8 +55,8 @@ typedef union SdsSwitchCostRoutine {
 
 typedef union SdsSwitchEmitRoutine {
   void (*linearu)(int, unsigned int *, unsigned int *);
-  void (*direct)(int, int, unsigned int *);
-  int (*with_result)(unsigned int, unsigned int *, unsigned int *);
+  void (*direct)(SdsSourceBranchTable *, SdsSourceFlowBlock *, unsigned int *);
+  int (*with_result)(SdsSourceBranchTable *, SdsSourceFlowBlock *, unsigned int *);
   int (*search_direct)(unsigned int *, unsigned int *, unsigned int *);
 } SdsSwitchEmitRoutine;
 

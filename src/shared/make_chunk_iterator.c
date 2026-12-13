@@ -5,10 +5,10 @@ int ccm_template_error(char *message);
 extern char str_chmake[];
 
 SdsSwitchCaseIterator *make_chunk_iterator(SdsSwitchCaseIterator *result,
-    unsigned int table, unsigned int case_index)
+    const SdsSourceBranchTable *table, unsigned int case_index)
 {
   unsigned int index_in_chunk = case_index;
-  SdsSwitchCaseChunk *chunk = *(SdsSwitchCaseChunk **)(table + 44);
+  SdsSwitchCaseChunk *chunk = table->sorted_targets;
 
   while (chunk && chunk->count <= index_in_chunk) {
     index_in_chunk -= chunk->count;

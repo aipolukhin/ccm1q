@@ -20,8 +20,8 @@ unsigned int *packed_table_cost(unsigned int table, int operand, unsigned int *s
   unsigned int walk_index;
   int key_shift;
   unsigned int entries_left;
-  int next_target;
-  int current_target;
+  const SdsSourceFlowBlock *next_target;
+  const SdsSourceFlowBlock *current_target;
 
   const SdsSourceBranchTable *cases = (const SdsSourceBranchTable *)table;
 
@@ -34,7 +34,7 @@ unsigned int *packed_table_cost(unsigned int table, int operand, unsigned int *s
   walk_index = 0;
   if ( entries_left )
   {
-    first_iterator = make_chunk_iterator(&initial_storage, table, 0);
+    first_iterator = make_chunk_iterator(&initial_storage, cases, 0);
     current = *first_iterator;
   }
   while ( walk_index + 1 < entries )

@@ -4,6 +4,7 @@
 #include "ir_action_codes.h"
 #include "compiler_operators.h"
 #include "scanner_tokens.h"
+#include "symbol_kinds.h"
 #include "options_file.h"
 
 int poll_break(void);
@@ -314,7 +315,7 @@ read_label_colon:
           label_entry = *ccm_create_internal_symbol(&label_symbol, &identifier_text, 20, 0);
           *(unsigned int *)(label_entry + 12) = 0;
           *(unsigned int *)(label_entry + 8) &= ~4u;
-          *(unsigned short *)(label_entry + 18) = token_position;
+          ((SdsSymbol *)label_entry)->label_source_position = token_position;
           labels_used = 1;
           add_label_action((unsigned int *)current_block, label_symbol);
         }
@@ -406,7 +407,7 @@ parse_declaration_or_expression:
             if ( body_flags )
               cxx_emit_scope_destructors(body_flags);
             place_new_label(70);
-            label_symbol = new_label_symbol(80);
+            label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
             ccm1q_prepare_record(&break_jumps, label_symbol);
           }
         }
@@ -550,7 +551,7 @@ parse_declaration_or_expression:
             if ( body_flags )
               cxx_emit_scope_destructors(body_flags);
             place_new_label(68);
-            label_symbol = new_label_symbol(80);
+            label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
             ccm1q_prepare_record(&continue_jumps, label_symbol);
           }
         }
@@ -626,7 +627,7 @@ consume_statement_semicolon:
           continue_block = bb_beg();
           patch_jumps((unsigned int *)continue_jumps, continue_block);
           place_new_label(67);
-          label_symbol = new_label_symbol(80);
+          label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
           do_reserved_label->payload = label_symbol;
           do_back_target = branch_block;
           do_test_negated = make_logical_not((SdsExpression *)condition);
@@ -675,7 +676,7 @@ consume_statement_semicolon:
               {
                 add_scope_begin();
                 label_symbol = place_new_label(18);
-                *(unsigned short *)(label_symbol + 18) = 0;
+                ((SdsSymbol *)label_symbol)->label_source_position = 0;
               }
             }
             if ( (statement_flags & 0x200) == 0 )
@@ -761,7 +762,7 @@ consume_statement_semicolon:
         if ( (for_flags & 0x200) == 0 )
         {
           for_continue_label = new_label_symbol(69);
-          for_break_label = new_label_symbol(80);
+          for_break_label = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
         }
         expect_token(TOKEN_RIGHT_PAREN);
         if ( (for_flags & 0x200) == 0 )
@@ -823,7 +824,7 @@ consume_statement_semicolon:
           patch_jumps((unsigned int *)continue_jumps, continue_block);
           add_label_action((unsigned int *)current_block, for_continue_label);
           label_symbol = place_new_label(71);
-          *(unsigned short *)(label_symbol + 18) = 0;
+          ((SdsSymbol *)label_symbol)->label_source_position = 0;
           place_new_label(80);
           if ( increment )
             add_statement_expression((int)increment);
@@ -871,7 +872,7 @@ consume_statement_semicolon:
             }
             add_scope_end();
             label_symbol = place_new_label(19);
-            *(unsigned short *)(label_symbol + 18) = 0;
+            ((SdsSymbol *)label_symbol)->label_source_position = 0;
           }
           restore_jump_list(&break_jumps, saved_break_jumps);
           restore_jump_list(&continue_jumps, saved_continue_jumps);
@@ -890,7 +891,7 @@ consume_statement_semicolon:
           if ( (goto_flags & 0x200) == 0 )
           {
             place_new_label(65);
-            label_symbol = new_label_symbol(80);
+            label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
             close_with_labelled_jump(current_block, label_symbol);
           }
           goto_label_record = find_label_record(&identifier_text);
@@ -1170,7 +1171,7 @@ consume_statement_semicolon:
         switch_table = (int)switch_table_record;
         switch_record = switch_table_record;
         if ( (switch_flags & 0x200) == 0 )
-          switch_record->selector_symbol = (SdsSymbol *)new_label_symbol(43);
+          switch_record->selector_symbol = (SdsSymbol *)new_label_symbol(SDS_SYMBOL_SWITCH_SELECTOR_MARKER);
         switch_record->targets = 0;
         switch_record->last_target_chunk = 0;
         switch_record->combined_case_bits = 0;
@@ -1368,8 +1369,8 @@ consume_statement_semicolon:
         if ( (while_flags & 0x200) == 0 )
         {
           label_symbol = place_new_label(66);
-          *(unsigned short *)(label_symbol + 18) = 0;
-          label_symbol = new_label_symbol(80);
+          ((SdsSymbol *)label_symbol)->label_source_position = 0;
+          label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
           reserved_label->payload = label_symbol;
           restore_jump_list(&break_jumps, saved_break_jumps);
           restore_jump_list(&continue_jumps, saved_continue_jumps);
