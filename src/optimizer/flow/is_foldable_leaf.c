@@ -25,7 +25,7 @@ int is_foldable_leaf(int node_address)
       break;
     case EXPR_VARIABLE:
     case EXPR_SYMBOL:
-    case 0xD:
+    case EXPR_PC_RELATIVE_SYMBOL:
       result = 1;
       break;
     default:

@@ -26,8 +26,6 @@ int uses_covered(int);
 int is_simple_address(int);
 int add_preheader(SdsSourceFlowBlock *, SdsLoopRecord *);
 extern SdsSourceFlowBlock *invariant_analysis_first_block;
-int move_invariant(unsigned int *, unsigned int *);
-int move_invar_temp(unsigned int *, unsigned int *);
 int lv_solve_loop(int, int);
 int rd_solve_loop(int, int);
 unsigned int dump_blocks(int);
@@ -136,10 +134,10 @@ void loop_invariants(SdsLoopRecord *loop)
     return;
 
   for ( SdsInvariantWorkItem *item = (SdsInvariantWorkItem *)invariant_queue.head; item; item = item->next )
-    move_invariant((unsigned int *)preheader, (unsigned int *)item);
+    move_invariant(preheader, &item->statement);
   for ( SdsInvariantWorkItem *item = (SdsInvariantWorkItem *)temporary_invariant_queue.head;
         definition_set_bits > definition_count && item; item = item->next )
-    move_invar_temp((unsigned int *)preheader, (unsigned int *)item);
+    move_invar_temp(preheader, &item->statement);
 
   lv_solve_loop((int)current_invariant_loop, (int)preheader);
   rd_solve_loop((int)current_invariant_loop, (int)preheader);

@@ -51,7 +51,7 @@ preserve_return_value_during_effects:
       return_block->branch_kind = SDS_BRANCH_RETURN_VALUE;
       return_block->branch_expression = (SdsExpression *)return_third(current_block, 0, (int)return_value);
     }
-    return_block->flags |= 8u;
+    return_block->flags |= SDS_BLOCK_ENDED;
     return (int)return_block;
   }
   value_opcode = (char)return_value->opcode;

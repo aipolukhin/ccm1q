@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-void invariants_over_loops(int loop_record)
+void invariants_over_loops(SdsLoopRecord *loop)
 {
-  if ( loop_record )
+  if ( loop )
   {
-    invariants_over_loops(*(unsigned int *)(loop_record + 8));
-    loop_invariants((SdsLoopRecord *)loop_record);
-    invariants_over_loops(*(unsigned int *)(loop_record + 4));
+    invariants_over_loops(loop->first_child);
+    loop_invariants(loop);
+    invariants_over_loops(loop->next_sibling);
   }
 }

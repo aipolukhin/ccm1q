@@ -15,4 +15,19 @@ enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
 int is_fold_inter(SdsSourceFlowBlock *fold_block, SdsSourceStatement *definition_item,
                   SdsExpression *assignment, SdsExpression **fold_target);
 
+int can_fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
+                     SdsExpression *assignment, SdsExpression **operand_out);
+int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *definition_use,
+                   const SdsExpression *assignment, unsigned int *changed);
+int fold_exp(SdsSourceStatement *definition, const SdsSourceUseRecord *use);
+int fold_last(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
+              const SdsSourceUseRecord *use);
+int fold_intermediate(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
+                      SdsExpression *assignment, SdsExpression *destination,
+                      unsigned int *changed);
+int fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
+                 SdsExpression *assignment, SdsExpression *destination,
+                 unsigned int *changed);
+void mark_label_flag2(SdsSourceFlowBlock *block, const SdsSourceStatement *definition);
+
 #endif

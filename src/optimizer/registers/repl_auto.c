@@ -1,8 +1,8 @@
-/* The error path prints the first word of the statement handle as a line number. The load-node
- * variant at +0x28 retains the nominal variable when the load is materialized. */
+/* Resolve the current allocation of an automatic object before loading it. */
 #include "compiler_abi.h"
 #include "object_uses.h"
 #include "compiler_operators.h"
+#include "symbol_kinds.h"
 
 int ccm_template_error(char *Source);
 extern char str_repl_freq_bad_auto_exp[];
@@ -42,7 +42,7 @@ void repl_auto(
   unsigned int read_class;
   SdsEventHandleRecord *event_handle;
   void *address_owner;
-  unsigned int direct_object;
+  SdsSourceScopeOwner *direct_object;
   int read_class_size;
   char part_layout;
   int variable_class_size;
@@ -50,15 +50,12 @@ void repl_auto(
   char name_message[80];
   SdsEventHandleRecord *statement_handle;
   char index_message[80];
-  SdsExpression *direct_node;
-  unsigned int node_object;
-  SdsExpression *direct_candidate;
-  char location_class[4];
+  signed char location_class[4];
   int address_offset;
   SdsExpression *register_node;
   SdsSourceVariableAnalysis *variable;
   int opcode;
-  unsigned int value_or_left;
+  const SdsExpression *offset;
   SdsExpression *node;
   SdsSourceVariableAnalysis *source_variable;
   unsigned int location_value;
@@ -75,18 +72,18 @@ void repl_auto(
     else if ( opcode == EXPR_ADD )
     {
       if ( (node = (SdsExpression *)address_node->high_word_or_right, node->opcode == EXPR_VARIABLE)
-        && (value_or_left = address_node->value_or_left, *(unsigned char *)(value_or_left + 10) == 8)
+        && (offset = (const SdsExpression *)address_node->value_or_left, offset->opcode == EXPR_CONSTANT)
         || (node = (SdsExpression *)address_node->value_or_left, node->opcode == EXPR_VARIABLE)
-        && (value_or_left = address_node->high_word_or_right, *(unsigned char *)(value_or_left + 10) == 8) )
+        && (offset = (const SdsExpression *)address_node->high_word_or_right, offset->opcode == EXPR_CONSTANT) )
       {
         source_variable = (SdsSourceVariableAnalysis *)node->value_or_left;
-        address_offset = *(unsigned int *)(value_or_left + 28);
+        address_offset = offset->value_or_left;
       }
     }
     if ( !source_variable )
       ccm_template_error(str_repl_freq_bad_auto_exp);
     variable = source_variable;
-    if ( source_variable->storage_class == 102 )
+    if ( source_variable->storage_class == SDS_SYMBOL_SPLIT_OBJECT )
     {
       get_local_data(source_variable, event_index, location_class, &location_value);
       if ( !location_class[0] )
@@ -96,14 +93,14 @@ void repl_auto(
         report_internal_error_with_two_texts(str_repl_auto_subvariant_not_alloc, index_message, (const char *)source_variable->name);
       }
     }
-    else if ( variable->storage_class == 97 )
+    else if ( variable->storage_class == SDS_SYMBOL_REGISTER_OBJECT )
     {
-      location_class[0] = 97;
+      location_class[0] = SDS_SYMBOL_REGISTER_OBJECT;
       location_value = variable->storage_value;
     }
-    else if ( variable->storage_class == 96 )
+    else if ( variable->storage_class == SDS_SYMBOL_FRAME_OBJECT )
     {
-      location_class[0] = 96;
+      location_class[0] = SDS_SYMBOL_FRAME_OBJECT;
       location_value = variable->storage_value;
       if ( !location_value )
       {
@@ -116,7 +113,7 @@ void repl_auto(
       ccm_template_error(str_repl_auto_bad_class);
     }
     variable = source_variable;
-    if ( location_class[0] == 97 )
+    if ( location_class[0] == SDS_SYMBOL_REGISTER_OBJECT )
     {
       if ( !load_parent )
         ccm_template_error(str_repl_freq_bad_ent);
@@ -139,7 +136,7 @@ void repl_auto(
         part_layout = register_part_layout[variable_class_size] & 0xF;
         if ( !part_layout && address_offset || part_layout && address_offset + read_class_size != variable_class_size )
           ccm_template_error(str_repl_auto_bad_optimization);
-        node = (SdsExpression *)make_register_node(location_value, &variable->type_header.kind_qualifiers);
+        node = (SdsExpression *)make_register_node(location_value, (unsigned int *)&variable->type_header);
         node = backend_convert_expression_type(node, &load_parent->type_header);
         copy_words48((ccm1q_expression_view *)load_parent, (const ccm1q_expression_view *)node);
       }
@@ -157,7 +154,7 @@ void repl_auto(
         load_parent->flags |= 2u;
         load_parent->loaded_variable = source_variable;
       }
-      if ( !allow_direct || address_offset || (direct_object = address_node->rewrite_owner) == 0 || *(unsigned int *)(direct_object + 44) == -1 )
+      if ( !allow_direct || address_offset || (direct_object = (SdsSourceScopeOwner *)address_node->rewrite_owner) == 0 || direct_object->selected_register == -1 )
       {
         if ( load_parent )
           load_parent->flags |= auto_load_flags;
@@ -167,24 +164,19 @@ void repl_auto(
       else
       {
         address_node->opcode = EXPR_REGISTER;
-        address_node->value_or_left = *(unsigned int *)(direct_object + 44);
+        address_node->value_or_left = direct_object->selected_register;
         address_node->rewrite_owner = 0;
       }
     }
   }
   else if ( allow_direct )
   {
-    direct_candidate = address_node;
-    if ( address_node->rewrite_owner )
+    const SdsSourceScopeOwner *owner = (const SdsSourceScopeOwner *)address_node->rewrite_owner;
+    if ( owner && owner->selected_register != -1 )
     {
-      node_object = direct_candidate->rewrite_owner;
-      if ( *(unsigned int *)(node_object + 44) != -1 )
-      {
-        direct_node = address_node;
-        address_node->opcode = EXPR_REGISTER;
-        direct_node->value_or_left = *(unsigned int *)(node_object + 44);
-        direct_node->rewrite_owner = 0;
-      }
+      address_node->opcode = EXPR_REGISTER;
+      address_node->value_or_left = owner->selected_register;
+      address_node->rewrite_owner = 0;
     }
   }
 }

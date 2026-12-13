@@ -1,9 +1,9 @@
 /* Insert a temporary assignment before redirecting the invariant use. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+#include "flow_lists.h"
 
 int item_tree(int);
-int copy_words8(unsigned int *, unsigned int *);
 extern char temporaries_closed;
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int ccm_template_error(char *Source);
@@ -25,8 +25,7 @@ void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_clear(SdsBitmapChunk *destination);
 int lv_repair_block(int);
 int rd_repair_block(int);
-int move_invariant(unsigned int *, unsigned int *);
-int move_invar_temp(unsigned int *preheader, unsigned int *invariant_item)
+int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item)
 {
   SdsExpression *temporary_lvalue;
   SdsAction *assignment_action;
@@ -39,25 +38,22 @@ int move_invar_temp(unsigned int *preheader, unsigned int *invariant_item)
   SdsBitmapChunk *local_uses;
   SdsBitmapChunk *local_definitions;
   unsigned int high_word_or_right;
-  int *related;
+  SdsSourceRelatedRecord *related;
   SdsBitmapChunk *related_mask;
-  int owner_view;
-  int use_owner;
-  unsigned int *index_chunk;
-  unsigned int *new_use;
+  SdsSourceScopeOwner *use_owner;
+  SdsSourceOwnerIndexChunk *index_chunk;
+  SdsSourceUseRecord *new_use;
   SdsExpression *temporary;
-  unsigned int *temp_item;
+  SdsSourceStatement *temp_item;
   SdsExpression *item_expression;
   SdsTypeHeader item_type;
   unsigned int bit_index;
-  unsigned int *item_view;
   SdsExpression *new_assign;
   unsigned int record_index;
-  unsigned int *use_view;
   char closed_before;
 
   item_expression = (SdsExpression *)item_tree((int)invariant_item);
-  copy_words8(&item_type, item_expression);
+  item_type = item_expression->type_header;
   closed_before = temporaries_closed;
   temporaries_closed = 0;
   temporary = make_temporary(&item_type);
@@ -65,70 +61,64 @@ int move_invar_temp(unsigned int *preheader, unsigned int *invariant_item)
   if ( item_expression->opcode != EXPR_ASSIGN )
     ccm_template_error(str_move_invar_temp);
   high_word_or_right = item_expression->high_word_or_right;
-  temporary_lvalue = copy_expression_tree(temporary);
-  new_assign = make_node(EXPR_ASSIGN, (unsigned int)temporary_lvalue, high_word_or_right, &item_type);
+  temporary_lvalue = copy_expression_tree((unsigned int *)temporary);
+  new_assign = make_node(EXPR_ASSIGN, (unsigned int)temporary_lvalue, high_word_or_right, (unsigned int *)&item_type);
   item_expression->high_word_or_right = (unsigned int)temporary;
   reset_expression_rewrite_state((int)new_assign);
-  assignment_action = bb_iexp_an(invariant_item[3], invariant_item[4], (int)new_assign);
-  assignment_action->inherited_action_word = ((SdsAction *)invariant_item[4])->inherited_action_word;
-  temp_item = (unsigned int *)assignment_action->source_statement;
-  *temp_item = *invariant_item;
-  rebuild_items((unsigned int *)invariant_item[3]);
+  assignment_action = bb_iexp_an((int)invariant_item->owner_block, (int)invariant_item->action_or_context, (int)new_assign);
+  assignment_action->inherited_action_word = ((const SdsAction *)invariant_item->action_or_context)->inherited_action_word;
+  temp_item = assignment_action->source_statement;
+  temp_item->diagnostic_position = invariant_item->diagnostic_position;
+  rebuild_items((unsigned int *)invariant_item->owner_block);
   refind_item_objects(temp_item, new_assign);
   refind_item_objects(invariant_item, item_expression);
-  for ( new_use = (unsigned int *)temp_item[7]; new_use; new_use = (unsigned int *)*use_view )
+  for ( new_use = temp_item->first_use; new_use; new_use = new_use->next )
   {
-    use_view = new_use;
-    if ( !new_use[3] && use_view[4] && use_view[7] )
+    if ( new_use->alias_class || !new_use->owner_identity || !new_use->record_indices )
+      continue;
+
+    index_chunk = new_use->record_indices;
+    if ( index_chunk->next || index_chunk->count != 1 )
+      ccm_template_error(str_move_invar_temp_bad_def_chunk);
+    record_index = index_chunk->first_owner_index;
+    use_owner = new_use->owner_identity;
+    bit_index = use_owner->membership_index;
+    if ( bit_index == (unsigned int)-1 )
+      ccm_template_error(str_move_invar_temp_bad_vndx);
+    if ( use_owner->related_records && !use_owner->related_record_mask )
+      use_owner->related_record_mask = bv_new(definition_set_bits, 0);
+    related_mask = use_owner->related_record_mask;
+    for ( related = use_owner->related_records; related; related = related->next )
     {
-      index_chunk = (unsigned int *)use_view[7];
-      if ( *index_chunk || index_chunk[1] != 1 )
-        ccm_template_error(str_move_invar_temp_bad_def_chunk);
-      record_index = index_chunk[2];
-      bit_index = *(unsigned int *)(use_view[4] + 32);
-      if ( bit_index == -1 )
-        ccm_template_error(str_move_invar_temp_bad_vndx);
-      use_owner = use_view[4];
-      owner_view = use_owner;
-      if ( *(unsigned int *)(use_owner + 80) && !*(unsigned int *)(use_owner + 84) )
-      {
-        owner_view = use_view[4];
-        *(unsigned int *)(use_owner + 84) = bv_new(definition_set_bits, 0);
-      }
-      related_mask = *(SdsBitmapChunk **)(owner_view + 84);
-      for ( related = *(int **)(owner_view + 80); related; related = (int *)*related )
-      {
-        if ( !*((unsigned char *)related + 20) )
-          bv_set(related_mask, related[1], 1);
-      }
-      break;
+      if ( !related->is_free )
+        bv_set(related_mask, related->record_index, 1);
     }
+    break;
   }
   if ( !new_use )
     ccm_template_error(str_move_invar_temp_no_def);
-  item_view = temp_item;
   reaching_definitions_in = bv_new(definition_set_bits, 0);
-  item_view[8] = reaching_definitions_in;
+  temp_item->reaching_definitions_in = reaching_definitions_in;
   reaching_definitions_out = bv_new(definition_set_bits, 0);
-  item_view[9] = reaching_definitions_out;
+  temp_item->reaching_definitions_out = reaching_definitions_out;
   live_variables_in = bv_new(membership_set_bits, 0);
-  item_view[12] = live_variables_in;
+  temp_item->live_in = live_variables_in;
   live_variables_out = bv_new(membership_set_bits, 0);
-  item_view[13] = live_variables_out;
+  temp_item->live_out = live_variables_out;
   generated_definitions = bv_new(definition_set_bits, 0);
-  item_view[10] = generated_definitions;
+  temp_item->generated_definitions = generated_definitions;
   killed_definitions = bv_new(definition_set_bits, 0);
-  item_view[11] = killed_definitions;
+  temp_item->killed_definitions = killed_definitions;
   local_uses = bv_new(membership_set_bits, 0);
-  item_view[14] = local_uses;
+  temp_item->live_gen = local_uses;
   local_definitions = bv_new(membership_set_bits, 0);
-  item_view[15] = local_definitions;
-  bv_cpy((SdsBitmapChunk *)item_view[14], (const SdsBitmapChunk *)invariant_item[14]);
-  bv_clear((SdsBitmapChunk *)invariant_item[14]);
-  bv_set((SdsBitmapChunk *)invariant_item[14], bit_index, 1);
-  bv_set((SdsBitmapChunk *)temp_item[15], bit_index, 1);
-  bv_set((SdsBitmapChunk *)temp_item[10], record_index, 1);
-  lv_repair_block(invariant_item[3]);
-  rd_repair_block(invariant_item[3]);
+  temp_item->live_kill = local_definitions;
+  bv_cpy(temp_item->live_gen, invariant_item->live_gen);
+  bv_clear(invariant_item->live_gen);
+  bv_set(invariant_item->live_gen, bit_index, 1);
+  bv_set(temp_item->live_kill, bit_index, 1);
+  bv_set(temp_item->generated_definitions, record_index, 1);
+  lv_repair_block((int)invariant_item->owner_block);
+  rd_repair_block((int)invariant_item->owner_block);
   return move_invariant(preheader, temp_item);
 }

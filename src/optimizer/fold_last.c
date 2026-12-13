@@ -1,45 +1,43 @@
 #include "compiler_abi.h"
+#include "fold_analysis.h"
+#include "ir_action_codes.h"
 #include "options_file.h"
 
 int item_tree(int);
-int ccm_template_error(char *Source);
+int ccm_template_error(char *message);
 extern char str_fold_last[];
 int find_single_occurrence(SdsExpression *node, int);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
-int *mark_label_flag2(int, int);
-int lib_printf(const char *const Format, ...);
+int lib_printf(const char *format, ...);
 extern char str_fold_last_action[];
-int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char fold_last_trace_separator[];
 extern char str_into_7[];
 extern char fold_last_trace_end[];
-int fold_last(int fold_block, int definition_item, int use_reference)
-{
-  int definition_action;
-  SdsTypeHeader *assignment_node;
-  SdsExpression *use_tree;
-  SdsTypeHeader *target_occurrence;
 
-  assignment_node = (SdsTypeHeader *)item_tree(definition_item);
-  use_tree = (SdsExpression *)item_tree(*(unsigned int *)(use_reference + 4));
-  if ( !assignment_node || !use_tree )
+int fold_last(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
+              const SdsSourceUseRecord *use)
+{
+  SdsExpression *assignment = (SdsExpression *)item_tree((int)definition);
+  SdsExpression *use_tree = (SdsExpression *)item_tree((int)use->context_handle);
+  if (!assignment || !use_tree)
     ccm_template_error(str_fold_last);
-  target_occurrence = (SdsTypeHeader *)find_single_occurrence(use_tree, (int)assignment_node[3].derivation_table);
-  if ( !target_occurrence || !same_type_class(target_occurrence, assignment_node) )
+  SdsExpression *occurrence = (SdsExpression *)find_single_occurrence(use_tree, assignment->value_or_left);
+  if (!occurrence || !same_type_class(&occurrence->type_header, &assignment->type_header))
     return 0;
-  ccm_copy_bytes_forward(target_occurrence, assignment_node, 0x30u);
-  mark_label_flag2(fold_block, definition_item);
-  *(unsigned char *)(*(unsigned int *)(definition_item + 16) + 21) = 29;
-  if ( compiler_options.dump_function_passes )
-  {
-    definition_action = *(unsigned int *)(definition_item + 16);
+
+  ccm_copy_bytes_forward(occurrence, assignment, sizeof(*occurrence));
+  mark_label_flag2(block, definition);
+  SdsAction *action = definition->action_or_context;
+  action->kind = SDS_ACTION_ELIDED_EXPRESSION;
+  if (compiler_options.dump_function_passes) {
     lib_printf(str_fold_last_action);
-    print_hex_word(&debug_output_file, definition_action);
+    print_hex_word(&debug_output_file, (int)action);
     lib_printf(fold_last_trace_separator);
-    print_hex_word(&debug_output_file, (int)assignment_node);
+    print_hex_word(&debug_output_file, (int)assignment);
     lib_printf(str_into_7);
-    print_hex_word(&debug_output_file, (int)target_occurrence);
+    print_hex_word(&debug_output_file, (int)occurrence);
     lib_printf(fold_last_trace_end);
   }
   return 1;

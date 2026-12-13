@@ -9,22 +9,16 @@
 int bbc_hascode(int);
 unsigned int lv_repair_block(int *);
 unsigned int sole_definition_reference(unsigned int *);
-unsigned int item_tree(int);
-unsigned int fold_constants(unsigned int *, int, int, unsigned int *);
-unsigned int fold_exp(int *, unsigned int *, int);
-unsigned int fold_last(int *, unsigned int *, int);
+int item_tree(int);
 unsigned int foldable_constant_definition(unsigned int *, int);
-unsigned int fold_intermediate(int *, unsigned int *, int, int, unsigned int *);
-unsigned int can_fold_complex(int *, unsigned int *, int, int *);
-unsigned int fold_complex(int *, unsigned int *, int, int, unsigned int *);
 int fold_expressions(int *block_list, int fold_mode, unsigned int *changed_word, int allow_uses)
 {
-  int definition_tree;
+  SdsExpression *definition_tree;
   int constants_folded;
   enum SdsFoldUseKind use_kind;
   char next_kind;
   SdsExpression *fold_target;
-  int complex_target;
+  SdsExpression *complex_target;
   SdsSourceStatement *next_item;
   int next_tree;
   SdsSourceUseRecord *use_record;
@@ -64,8 +58,8 @@ examine_next_block:
       {
         if ( foldable_constant_definition((unsigned int *)definition_item, (int)sole_use) )
         {
-          definition_tree = item_tree((int)definition_item);
-          constants_folded = fold_constants((unsigned int *)definition_item, (int)sole_use, definition_tree, changed_word);
+          definition_tree = (SdsExpression *)item_tree((int)definition_item);
+          constants_folded = fold_constants(definition_item, sole_use, definition_tree, changed_word);
           block_changed |= constants_folded;
         }
         else if ( allow_uses )
@@ -73,11 +67,11 @@ examine_next_block:
           use_kind = find_fold_use(definition_item, sole_use, &use_record, fold_mode);
           if ( use_kind == SDS_FOLD_ONE_USE )
           {
-            folded_use = fold_exp((int *)fold_block, (unsigned int *)definition_item, (int)use_record);
+            folded_use = fold_exp(definition_item, use_record);
           }
           else if ( use_kind == SDS_FOLD_BRANCH_USE )
           {
-            folded_use = fold_mode ? fold_last((int *)fold_block, (unsigned int *)definition_item, (int)use_record) : 0;
+            folded_use = fold_mode ? fold_last(fold_block, definition_item, use_record) : 0;
           }
           else
           {
@@ -112,7 +106,7 @@ examine_next_block:
               next_kind = ((const SdsAction *)next_item->action_or_context)->kind;
               if ( next_kind == SDS_ACTION_BLOCK_TAIL && is_fold_inter(fold_block, definition_item, definition_node, &fold_target) )
               {
-                fold_intermediate((int *)fold_block, (unsigned int *)definition_item, (int)definition_node, (int)fold_target, changed_word);
+                fold_intermediate(fold_block, definition_item, definition_node, fold_target, changed_word);
                 block_changed |= 1u;
                 if ( fold_mode )
                   goto copy_assignment_state;
@@ -130,7 +124,9 @@ examine_next_block:
                 }
                 if ( next_item )
                   next_kind = ((const SdsAction *)next_item->action_or_context)->kind;
-                if ( next_kind == SDS_ACTION_BLOCK_TAIL && can_fold_complex((int *)fold_block, (unsigned int *)definition_item, (int)definition_node, &complex_target) && fold_complex((int *)fold_block, (unsigned int *)definition_item, (int)definition_node, complex_target, changed_word) )
+                if ( next_kind == SDS_ACTION_BLOCK_TAIL &&
+                     can_fold_complex(fold_block, definition_item, definition_node, &complex_target) &&
+                     fold_complex(fold_block, definition_item, definition_node, complex_target, changed_word) )
                 {
                   block_changed |= 1u;
                   if ( fold_mode )

@@ -118,6 +118,9 @@ void mark_items_one(SdsSourceFlowBlock *block);
 void requeue_def_class_one(SdsSourceFlowBlock *block);
 int queue_by_def_class(SdsInvariantWorkItem *item);
 void loop_invariants(SdsLoopRecord *loop);
+void invariants_over_loops(SdsLoopRecord *loop);
+int move_invariant(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item);
+int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item);
 
 typedef struct SdsFlowList {
     SdsFlowListEntry *head;

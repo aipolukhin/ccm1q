@@ -1,6 +1,7 @@
-/* The hoisted action inherits word +0x08 from the source item's block. This path copies it
- * without interpreting it. */
+/* Move the action and its definition records into the loop preheader. */
 #include "compiler_abi.h"
+#include "flow_lists.h"
+#include "ir_action_codes.h"
 
 int item_tree(int);
 void reset_expression_rewrite_state(int);
@@ -14,55 +15,58 @@ extern unsigned int definition_set_bits;
 extern unsigned int membership_set_bits;
 int lv_repair_block(int);
 int rd_repair_block(int);
-int move_invariant(unsigned int *preheader, unsigned int *invariant_item)
+int move_invariant(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item)
 {
   SdsAction *new_action;
-  int *definition;
-  unsigned int *index_chunk;
-  unsigned int *use_record;
-  unsigned int *moved_item;
+  SdsSourceRelatedRecord *definition;
+  SdsSourceOwnerIndexChunk *index_chunk;
+  SdsSourceUseRecord *use_record;
+  SdsSourceStatement *moved_item;
   int item_expression;
 
   item_expression = item_tree((int)invariant_item);
   reset_expression_rewrite_state(item_expression);
-  new_action = bb_iexp_an((int)preheader, preheader[5], item_expression);
-  new_action->inherited_action_word = ((SdsAction *)invariant_item[4])->inherited_action_word;
-  moved_item = (unsigned int *)new_action->source_statement;
-  *moved_item = *invariant_item;
-  rebuild_items(preheader);
-  moved_item[7] = invariant_item[7];
-  for ( use_record = (unsigned int *)moved_item[7]; use_record; use_record = (unsigned int *)*use_record )
+  new_action = bb_iexp_an((int)preheader, (int)preheader->last_action, item_expression);
+  new_action->inherited_action_word = ((const SdsAction *)invariant_item->action_or_context)->inherited_action_word;
+  moved_item = new_action->source_statement;
+  moved_item->diagnostic_position = invariant_item->diagnostic_position;
+  rebuild_items((unsigned int *)preheader);
+  moved_item->first_use = invariant_item->first_use;
+  for ( use_record = moved_item->first_use; use_record; use_record = use_record->next )
   {
-    use_record[1] = moved_item;
-    if ( !use_record[3] && use_record[4] && use_record[7] )
+    use_record->context_handle = moved_item;
+    if ( !use_record->alias_class && use_record->owner_identity && use_record->record_indices )
     {
-      index_chunk = (unsigned int *)use_record[7];
-      if ( *index_chunk || index_chunk[1] != 1 )
+      index_chunk = use_record->record_indices;
+      if ( index_chunk->next || index_chunk->count != 1 )
         ccm_template_error(str_move_invariant_bad_def_chunk);
-      for ( definition = *(int **)(use_record[4] + 80); definition && (*((unsigned char *)definition + 20) || definition[1] != index_chunk[2]); definition = (int *)*definition )
+      SdsSourceScopeOwner *owner = use_record->owner_identity;
+      for ( definition = owner->related_records;
+            definition && (definition->is_free || definition->record_index != index_chunk->first_owner_index);
+            definition = definition->next )
         ;
       if ( !definition )
         ccm_template_error(str_move_invariant_bad_def);
-      definition[3] = (int)preheader;
-      definition[4] = (int)moved_item;
+      definition->saved_context_value = (unsigned int)preheader;
+      definition->current_context = moved_item;
     }
   }
-  moved_item[10] = invariant_item[10];
-  moved_item[11] = invariant_item[11];
-  moved_item[14] = invariant_item[14];
-  moved_item[15] = invariant_item[15];
-  invariant_item[10] = bv_new(definition_set_bits, 0);
-  invariant_item[11] = bv_new(definition_set_bits, 0);
-  invariant_item[14] = bv_new(membership_set_bits, 0);
-  invariant_item[15] = bv_new(membership_set_bits, 0);
-  moved_item[8] = bv_new(definition_set_bits, 0);
-  moved_item[9] = bv_new(definition_set_bits, 0);
-  moved_item[12] = bv_new(membership_set_bits, 0);
-  moved_item[13] = bv_new(membership_set_bits, 0);
-  *(unsigned char *)(invariant_item[4] + 21) = 29;
-  invariant_item[7] = 0;
-  lv_repair_block(invariant_item[3]);
+  moved_item->generated_definitions = invariant_item->generated_definitions;
+  moved_item->killed_definitions = invariant_item->killed_definitions;
+  moved_item->live_gen = invariant_item->live_gen;
+  moved_item->live_kill = invariant_item->live_kill;
+  invariant_item->generated_definitions = bv_new(definition_set_bits, 0);
+  invariant_item->killed_definitions = bv_new(definition_set_bits, 0);
+  invariant_item->live_gen = bv_new(membership_set_bits, 0);
+  invariant_item->live_kill = bv_new(membership_set_bits, 0);
+  moved_item->reaching_definitions_in = bv_new(definition_set_bits, 0);
+  moved_item->reaching_definitions_out = bv_new(definition_set_bits, 0);
+  moved_item->live_in = bv_new(membership_set_bits, 0);
+  moved_item->live_out = bv_new(membership_set_bits, 0);
+  ((SdsAction *)invariant_item->action_or_context)->kind = SDS_ACTION_ELIDED_EXPRESSION;
+  invariant_item->first_use = 0;
+  lv_repair_block((int)invariant_item->owner_block);
   lv_repair_block((int)preheader);
-  rd_repair_block(invariant_item[3]);
+  rd_repair_block((int)invariant_item->owner_block);
   return rd_repair_block((int)preheader);
 }

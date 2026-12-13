@@ -1,33 +1,17 @@
 #include "compiler_abi.h"
+#include "fold_analysis.h"
+#include "ir_action_codes.h"
 
-int *mark_label_flag2(int statement, int block_header)
+void mark_label_flag2(SdsSourceFlowBlock *block, const SdsSourceStatement *definition)
 {
-  int *result;
-  int *action;
-
-  result = **(int ***)(block_header + 16);
-  for ( action = result; action; action = (int *)*action )
-  {
-    result = action;
-    if ( *((unsigned char *)action + 21) == 23 )
-      break;
-    if ( *((unsigned char *)action + 21) == 5 )
-    {
-      result = (int *)action[6];
-      if ( *((unsigned short *)result + 9) )
-        break;
-    }
-    result = (int *)*action;
-  }
-  if ( action )
-  {
-    result = action;
-    if ( *((unsigned char *)action + 21) == 5 )
-    {
-      *((unsigned char *)action + 20) |= 2u;
-      *(unsigned int *)(statement + 4) |= 0x10000u;
-      return (int *)statement;
+  const SdsAction *first = definition->action_or_context;
+  for (SdsAction *action = first->next; action; action = action->next) {
+    if (action->kind == SDS_ACTION_BLOCK_TAIL)
+      return;
+    if (action->kind == SDS_ACTION_SOURCE_LABEL && action->source_label->label_source_position) {
+      action->flags |= SDS_ACTION_FOLD;
+      block->flags |= 0x10000u;
+      return;
     }
   }
-  return result;
 }

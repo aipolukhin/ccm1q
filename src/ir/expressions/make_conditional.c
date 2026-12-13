@@ -118,7 +118,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
       return (SdsExpression *)make_ternary_node(EXPR_CONDITIONAL, swapped_condition, (int)swapped_first, (int)swapped_second, (int)&target_type);
     }
   }
-  else if ( *(unsigned int *)(tested_condition + 28) )
+  else if ( ((const SdsExpression *)tested_condition)->value_or_left )
   {
     return first_value;
   }

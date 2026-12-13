@@ -1,65 +1,59 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
 #include "expression_evaluation.h"
+#include "fold_analysis.h"
+#include "ir_action_codes.h"
 #include "options_file.h"
 
 SdsExpression *backend_copy_expression_node(const void *);
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int ccm_same_expression(int, int);
-void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 int push_diagnostic_position(int);
 int item_tree(int);
 int pop_diagnostic_position(void);
-int lib_printf(const char *const Format, ...);
+void copy_words48(unsigned int *destination, const unsigned int *source);
+int lib_printf(const char *format, ...);
 extern char str_fold_complex_constant_en[];
-int print_hex_word(FILE *Stream, int);
+int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char fold_complex_input_trace_end[];
-int *mark_label_flag2(int, int);
 extern char str_fold_complex_en[];
 extern char str_into_folden[];
 extern char fold_complex_result_trace_end[];
-int fold_complex(int block, int fold_item, int fold_expression, ccm1q_expression_view *folded_destination, unsigned int *changed)
-{
-  int plain_constant;
-  SdsTypeHeader target_type;
-  SdsExpression *node;
-  int *source_item;
-  int assigned_value;
 
-  source_item = *(int **)(*(unsigned int *)(block + 20) + 12);
-  if ( *(unsigned char *)(fold_expression + 10) == 51
-    && ((assigned_value = *(unsigned int *)(fold_expression + 32), *(unsigned char *)(assigned_value + 10) != 8) || (*(unsigned short *)(assigned_value + 8) & 8) != 0 ? (plain_constant = 0) : (plain_constant = 1),
-        plain_constant) )
-  {
-    node = backend_copy_expression_node(*(const void **)(fold_expression + 32));
-    copy_words8(&target_type, folded_destination);
+int fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
+                 SdsExpression *assignment, SdsExpression *destination,
+                 unsigned int *changed)
+{
+  SdsSourceStatement *source = block->last_action->source_statement;
+  const SdsExpression *value = assignment->opcode == EXPR_ASSIGN
+      ? (const SdsExpression *)assignment->high_word_or_right : 0;
+  if (value && value->opcode == EXPR_CONSTANT && !(value->flags & 8u)) {
+    SdsExpression *node = backend_copy_expression_node(value);
+    SdsTypeHeader target_type = destination->type_header;
     node = backend_convert_expression_type(node, &target_type);
-    if ( ccm_same_expression((int)folded_destination, (int)node) )
+    if (ccm_same_expression((int)destination, (int)node))
       return 0;
-    copy_words48(folded_destination, (const ccm1q_expression_view *)node);
-    push_diagnostic_position(*source_item);
-    node = (SdsExpression *)item_tree((int)source_item);
-    *changed |= eval_en((SdsExpression *)node);
+    copy_words48((unsigned int *)destination, (const unsigned int *)node);
+    push_diagnostic_position(source->diagnostic_position);
+    node = (SdsExpression *)item_tree((int)source);
+    *changed |= eval_en(node);
     pop_diagnostic_position();
-    if ( compiler_options.dump_function_passes )
-    {
+    if (compiler_options.dump_function_passes) {
       lib_printf(str_fold_complex_constant_en);
-      print_hex_word(&debug_output_file, (int)folded_destination);
+      print_hex_word(&debug_output_file, (int)destination);
       lib_printf(fold_complex_input_trace_end);
     }
-  }
-  else
-  {
-    copy_words48(folded_destination, (const ccm1q_expression_view *)fold_expression);
-    *(unsigned char *)(*(unsigned int *)(fold_item + 16) + 21) = 29;
-    mark_label_flag2(block, fold_item);
-    if ( compiler_options.dump_function_passes )
-    {
+  } else {
+    copy_words48((unsigned int *)destination, (const unsigned int *)assignment);
+    SdsAction *action = definition->action_or_context;
+    action->kind = SDS_ACTION_ELIDED_EXPRESSION;
+    mark_label_flag2(block, definition);
+    if (compiler_options.dump_function_passes) {
       lib_printf(str_fold_complex_en);
-      print_hex_word(&debug_output_file, fold_expression);
+      print_hex_word(&debug_output_file, (int)assignment);
       lib_printf(str_into_folden);
-      print_hex_word(&debug_output_file, (int)folded_destination);
+      print_hex_word(&debug_output_file, (int)destination);
       lib_printf(fold_complex_result_trace_end);
     }
   }

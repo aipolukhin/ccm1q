@@ -20,7 +20,6 @@ extern char str_bb_aen_blk2[];
 extern char str_bb_aen_blk_bad_side[];
 extern char str_bb_aen_blk_2[];
 extern char str_bb_aen_blk_2_bad_side[];
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_logical_not(SdsExpression *);
 int bb_ebcc(int);
 int bb_beg(void);
@@ -35,9 +34,9 @@ SdsAction *bb_aen_blk(int target_block, SdsExpression *statement_tree, int split
   SdsExpression *then_statement;
   SdsExpression *else_statement;
   int false_jump;
-  unsigned int value_type[2];
+  SdsTypeHeader value_type;
   int end_jump;
-  unsigned int conditional_value;
+  SdsExpression *conditional_value;
   SdsExpression *split_off_effects;
   int opcode;
   SdsAction *appended_action;
@@ -92,24 +91,24 @@ SdsAction *bb_aen_blk(int target_block, SdsExpression *statement_tree, int split
     }
     if ( opcode == EXPR_PUSH_ARGUMENT )
     {
-      conditional_value = statement_tree->value_or_left;
-      opcode = *(char *)(conditional_value + 10);
+      conditional_value = (SdsExpression *)statement_tree->value_or_left;
+      opcode = (signed char)conditional_value->opcode;
       if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
       {
         if ( target_block != current_block )
           ccm_template_error(str_bb_aen_blk_2);
         if ( split_off_effects )
           ccm_template_error(str_bb_aen_blk_2_bad_side);
-        copy_words8(value_type, statement_tree);
-        negated_test = make_logical_not(*(SdsExpression **)(conditional_value + 28));
+        value_type = statement_tree->type_header;
+        negated_test = make_logical_not((SdsExpression *)conditional_value->value_or_left);
         false_jump = bb_ebcc((int)negated_test);
         bb_beg();
-        then_statement = make_unary_node(EXPR_PUSH_ARGUMENT, *(unsigned int *)(conditional_value + 32), value_type);
+        then_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->high_word_or_right, (unsigned int *)&value_type);
         add_statement_expression((int)then_statement);
         end_jump = ccm1q_record_existing(current_block);
         bb_beg();
         set_jump_target(false_jump, current_block);
-        else_statement = make_unary_node(EXPR_PUSH_ARGUMENT, *(unsigned int *)(conditional_value + 36), value_type);
+        else_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->flags_or_third, (unsigned int *)&value_type);
         add_statement_expression((int)else_statement);
         bb_beg();
         set_jump_target(end_jump, current_block);
@@ -119,6 +118,6 @@ SdsAction *bb_aen_blk(int target_block, SdsExpression *statement_tree, int split
     appended_action = bb_iexp((unsigned int *)*block_slot, (int)statement_tree);
   }
   if ( split_off_effects )
-    return bb_aen_blk(*block_slot, (int)split_off_effects, 1);
+    return bb_aen_blk(*block_slot, split_off_effects, 1);
   return appended_action;
 }

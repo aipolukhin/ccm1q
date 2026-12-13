@@ -2,6 +2,7 @@
 #include "expression_evaluation.h"
 #include "expression_splitting.h"
 #include "compiler_operators.h"
+#include "ir_action_codes.h"
 
 unsigned short *copy_expression_tree(unsigned int *);
 SdsAction *append_expression(int, int);
@@ -12,25 +13,23 @@ int ccm_template_error(char *Source);
 extern char str_bb_esw_unexpected_side[];
 unsigned int bb_esw_conditional(int, SdsExpression *, int);
 int remove_sides(SdsTypeHeader *, unsigned int *, int, int);
-int copy_words8(unsigned int *, unsigned int *);
 unsigned int make_temporary(SdsTypeHeader *type_header);
 unsigned int make_assignment(int, unsigned short *, SdsExpression *node);
 int return_third(int, int, int);
 unsigned int *bb_esw(int switch_record, SdsExpression *selector)
 {
-  unsigned int *exit_result;
   unsigned short *temporary_copy;
   int saved_with_effects;
-  int branch_value;
+  SdsExpression *branch_value;
   SdsExpression *address_copy;
   SdsTypeHeader value_type;
   int saved_value;
   SdsExpression *value_temporary;
   unsigned int pending_effects;
-  unsigned int comma_tail;
+  SdsExpression *comma_tail;
   SdsExpression *operand_copy;
   int value_opcode;
-  unsigned int *exit_block;
+  SdsSourceFlowBlock *exit_block;
   int split_off_effects;
 
   split_off_effects = 0;
@@ -48,14 +47,14 @@ unsigned int *bb_esw(int switch_record, SdsExpression *selector)
     {
       pending_effects = selector->pending_effects;
       append_expression(current_block, selector->value_or_left);
-      comma_tail = selector->high_word_or_right;
+      comma_tail = (SdsExpression *)selector->high_word_or_right;
       if ( pending_effects )
       {
-        if ( *(unsigned int *)(comma_tail + 16) )
-          pending_effects = make_comma_expression(EXPR_COMMA, *(unsigned int *)(comma_tail + 16), pending_effects);
-        *(unsigned int *)(comma_tail + 16) = pending_effects;
+        if ( comma_tail->pending_effects )
+          pending_effects = make_comma_expression(EXPR_COMMA, comma_tail->pending_effects, pending_effects);
+        comma_tail->pending_effects = pending_effects;
       }
-      return (unsigned int *)bb_esw(switch_record, comma_tail);
+      return bb_esw(switch_record, comma_tail);
     }
     if ( value_opcode == EXPR_CONDITIONAL || value_opcode == EXPR_CONDITIONAL_EFFECTS )
     {
@@ -75,9 +74,9 @@ unsigned int *bb_esw(int switch_record, SdsExpression *selector)
   }
   if ( split_off_effects )
   {
-    copy_words8(&value_type, selector);
+    value_type = selector->type_header;
     value_temporary = (SdsExpression *)make_temporary(&value_type);
-    temporary_copy = copy_expression_tree(value_temporary);
+    temporary_copy = copy_expression_tree((unsigned int *)value_temporary);
     saved_value = make_assignment(EXPR_ASSIGN, temporary_copy, selector);
     saved_with_effects = make_comma_expression(EXPR_COMMA, saved_value, split_off_effects);
     append_expression(current_block, saved_with_effects);
@@ -89,13 +88,12 @@ unsigned int *bb_esw(int switch_record, SdsExpression *selector)
     append_expression(current_block, (int)selector);
     selector = address_copy;
   }
-  exit_block = (unsigned int *)current_block;
-  *(unsigned char *)(current_block + 36) = 5;
-  branch_value = return_third(current_block, 0, (int)selector);
-  exit_block[12] = branch_value;
-  exit_block[13] = switch_record;
-  exit_block[1] |= 8u;
-  exit_result = exit_block;
-  exit_block[10] = 0;
-  return exit_result;
+  exit_block = (SdsSourceFlowBlock *)current_block;
+  exit_block->branch_kind = SDS_BRANCH_SWITCH;
+  branch_value = (SdsExpression *)return_third(current_block, 0, (int)selector);
+  exit_block->branch_expression = branch_value;
+  exit_block->case_table = (SdsSourceBranchTable *)switch_record;
+  exit_block->flags |= SDS_BLOCK_ENDED;
+  exit_block->branch_target = 0;
+  return (unsigned int *)exit_block;
 }
