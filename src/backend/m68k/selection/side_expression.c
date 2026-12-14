@@ -12,7 +12,7 @@ extern char side_expression_label[];
 extern char expression_type_comment_separator[];
 extern char str_side_expression[];
 unsigned int hex_text_slot_b(int);
-int dump_type_line(SdsTypeHeader *type, int indent, FILE *stream, const char *symbol);
+int dump_type_line(SdsExpression *node, int indent, FILE *stream, const char *symbol);
 extern char conditional_type_dump_then[];
 extern char conditional_type_dump_else[];
 unsigned int hex_text_slot_c(unsigned int);
@@ -43,21 +43,21 @@ void side_expression(SdsExpression *tree, int indent, FILE *stream)
   {
     side_expression((SdsExpression *)tree->value_or_left, indent + 2, stream);
     const char *text = (const char *)hex_text_slot_b(opcode);
-    dump_type_line(&tree->type_header, indent, stream, text);
+    dump_type_line(tree, indent, stream, text);
     side_expression((SdsExpression *)tree->high_word_or_right, indent + 2, stream);
     return;
   }
   if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
   {
     side_expression((SdsExpression *)tree->value_or_left, indent + 2, stream);
-    dump_type_line(&tree->type_header, indent, stream, conditional_type_dump_then);
+    dump_type_line(tree, indent, stream, conditional_type_dump_then);
     side_expression((SdsExpression *)tree->high_word_or_right, indent + 2, stream);
-    dump_type_line(&tree->type_header, indent, stream, conditional_type_dump_else);
+    dump_type_line(tree, indent, stream, conditional_type_dump_else);
     side_expression((SdsExpression *)tree->flags_or_third, indent + 2, stream);
     return;
   }
 
-  dump_type_line(&tree->type_header, indent, stream, 0);
+  dump_type_line(tree, indent, stream, 0);
   int unary = (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) != 0;
   char opcode_text[28];
   const char *text = unary ? (const char *)hex_text_slot_c(opcode) : hex_byte_text(opcode_text, opcode);

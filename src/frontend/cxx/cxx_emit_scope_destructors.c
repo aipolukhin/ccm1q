@@ -18,7 +18,7 @@ void cxx_emit_scope_destructors(int cleanup_count)
     if ( !index )
       ccm_template_error(str_cxxdstr);
     unsigned int *saved_destruction = (unsigned int *)get_compiler_list_entry(cxx_parameter_destructors, --index, cxx_parameter_destructor_count, 0);
-    unsigned short *destruction = copy_expression_tree(saved_destruction);
+    SdsExpression *destruction = copy_expression_tree(saved_destruction);
     add_or_note_expression((int)destruction);
   }
 }

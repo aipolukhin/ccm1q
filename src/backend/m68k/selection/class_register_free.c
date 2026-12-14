@@ -1,10 +1,10 @@
-#include "compiler_abi.h"
+#include "declarator_types.h"
 
 extern int allocation_size;
 extern int registers_taken;
-int backend_type_class(unsigned char *);
+int backend_type_class(SdsTypeHeader *type_header);
 int allocate_rule_register(char, int, char *Source);
-int class_register_free(unsigned char *type_header)
+int class_register_free(SdsTypeHeader *type_header)
 {
   char type_class;
   int result;

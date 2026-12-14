@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "label_text.h"
 #include "type_queries.h"
 #include "frontend_scope.h"
@@ -27,7 +28,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_complete_class_members(SdsSymbol *);
 extern int identifier_pending;
 int unget_token(void);
-int parse_declared_type(unsigned int *, int, int);
 int report_syntax_error(char *Source);
 extern char str_skipping_garbage[];
 extern char identifier_text;
@@ -87,7 +87,6 @@ extern int registers_taken;
 int backend_type_class(SdsTypeHeader *type_header);
 extern char str_global_register_of_invalid_type[];
 int allocate_rule_register(char, int, char *Source);
-int class_register_free(unsigned char *);
 SdsAction *add_local_decl(unsigned int);
 int ccm_pragma_warning(char *Source);
 extern char unreachable_statement_warning[];
@@ -230,7 +229,7 @@ read_next_declarator:
     unget_token();
 parse_declarator_from_specifiers:
     storage_class = storage_class_seen[0];
-    declarator_has_arguments = parse_declared_type((unsigned int *)&specifier_type, (int)&type_header, 5);
+    declarator_has_arguments = parse_declared_type(&specifier_type, &type_header, 5);
     if ( no_specifiers && !identifier_text && scope_kind == DECLARATION_FILE_SCOPE )
     {
       report_syntax_error(str_skipping_garbage);
@@ -544,7 +543,7 @@ determine_declaration_storage:
         }
         else
         {
-          if ( class_register_free((unsigned char *)&type_header) == -1 )
+          if ( class_register_free(&type_header) == -1 )
             storage_class = 0;
 check_redefined_symbol:
           existing_symbol = (SdsSymbol *)ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);

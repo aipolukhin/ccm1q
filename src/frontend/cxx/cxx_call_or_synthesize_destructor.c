@@ -29,7 +29,7 @@ SdsExpression *cxx_call_or_synthesize_destructor(
   SdsExpression *argument_tree;
   SdsTypeHeader destructor_type;
   SdsExpression *callee_node;
-  int call_cleanup_flags;
+  unsigned int call_cleanup_flags;
   SdsSymbol *class_record;
   SdsSymbol *class_destructor;
 

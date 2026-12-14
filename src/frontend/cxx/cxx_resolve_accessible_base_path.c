@@ -11,7 +11,7 @@ SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *deriv
   int inherited_ambiguity;
   SdsSymbol *candidate_base;
   int candidate_access;
-  unsigned int base_type;
+  SdsSymbol *base_type;
   SdsSymbol *record;
 
   *access_out = 0;
@@ -24,15 +24,15 @@ SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *deriv
     record = next_base_class_record(record);
     if ( !record )
       break;
-    base_type = ccm_function_descriptor(&record->type_header);
-    if ( requested_base == base_type )
+    base_type = (SdsSymbol *)ccm_function_descriptor(&record->type_header);
+    if ( (SdsSymbol *)requested_base == base_type )
     {
       candidate_base = record;
       candidate_access = 0;
     }
     else
     {
-      candidate_base = (SdsSymbol *)cxx_resolve_accessible_base_path(requested_base, base_type, ambiguous_out, &candidate_access);
+      candidate_base = cxx_resolve_accessible_base_path(requested_base, base_type, ambiguous_out, &candidate_access);
     }
     if ( candidate_base )
     {

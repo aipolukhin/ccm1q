@@ -29,7 +29,6 @@ extern char tail_redirect_branch_arrow[];
 extern char tail_redirect_trace_end[];
 extern char str_opt_tail_post_merging_changes[];
 unsigned int dump_blocks(unsigned int *);
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *tail_merge_pool;
 int opt_tail(unsigned int *first_block)
 {
@@ -168,7 +167,7 @@ int opt_tail(unsigned int *first_block)
         if ( tail_match_groups )
           dump_blocks(first_block);
       }
-      vfree((char *)tail_merge_pool, pool_mark);
+      vfree(tail_merge_pool, pool_mark);
     }
   }
   return changes;

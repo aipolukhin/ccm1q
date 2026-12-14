@@ -23,7 +23,7 @@ int peeplab(char *Source, size_t Count);
 int lib_flsbuf(int Ch, FILE *File);
 int lib_fgetc(FILE *Stream);
 int check_output_stream(int);
-unsigned int peep_subst_registers(char *);
+void peep_subst_registers(char *line);
 extern char str_peeper[];
 int lib_filbuf(FILE *File);
 int peepcmts(char *Source);

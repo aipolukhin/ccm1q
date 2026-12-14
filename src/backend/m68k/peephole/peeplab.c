@@ -18,7 +18,7 @@ extern enum PeepholeState peephole_state;
 unsigned int peep_abort_window(bool);
 extern char str_peeplab[];
 char *lib_strncpy(char *Destination, const char *Source, size_t Count);
-int is_statement_label(unsigned char *, int);
+int is_statement_label(const char *text, int length);
 int peeplab(char *label_text, size_t length)
 {
   PeepholeStage *stage;

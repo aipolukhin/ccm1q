@@ -4505,8 +4505,10 @@
       "link_key": "parse_enum_body",
       "file": "frontend/parser/parse_enum_body.c",
       "include_profile": [
-        "compiler-records"
-      ]
+        "compiler-records",
+        "host"
+      ],
+      "direct": true
     },
     {
       "link_key": "clear_derivation_cache",

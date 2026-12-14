@@ -138,7 +138,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
   }
   if ( !initializer_aggregate )
   {
-    unsigned short *copy = copy_expression_tree((unsigned int *)temporary);
+    SdsExpression *copy = copy_expression_tree(temporary);
     SdsExpression *address = make_address_of_function((int)copy);
     return make_comma_expression(EXPR_COMMA, (unsigned char *)initializer, (unsigned char *)address);
   }

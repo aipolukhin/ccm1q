@@ -48,7 +48,7 @@ SdsSourceBinding *get_life_info(SdsLifeInfo *info, SdsSourceVariableAnalysis *va
                                 SdsSourceLocationRecord *start);
 SdsSourceBinding *slide_life_window(SdsLifeWindow *window, SdsSourceVariableAnalysis *variable,
                                     unsigned int position, SdsSourceScopeOwner *owner);
-void *set_record_event(SdsSourceLocationRecord *record, unsigned int position);
+void set_record_event(SdsSourceLocationRecord *record, unsigned int position);
 SdsSourceLocationRecord *allocate_location_symbol(void);
 SdsSourceLocationRecord *add_sclife(SdsSourceVariableAnalysis *variable, int location_kind,
                                   int location_bits, unsigned int event_index, int record_label);
@@ -162,6 +162,8 @@ _Static_assert(__builtin_offsetof(SdsLoopRecord, members) == 16
                && sizeof(SdsLoopRecord) == 28, "SDS loop record layout");
 _Static_assert(__builtin_offsetof(SdsFlowListEntry, next) == 0x40
                && __builtin_offsetof(SdsFlowListEntry, previous) == 0x44, "SDS flow list links");
+
+int fold_expressions_all(void *first_block, int fold_mode, unsigned int *changed);
 
 typedef int (*SdsFlowBlockFilter)(const SdsSourceFlowBlock *block);
 extern SdsFlowBlockFilter liveness_block_filter;

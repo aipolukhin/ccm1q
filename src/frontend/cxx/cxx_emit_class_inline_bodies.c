@@ -1,5 +1,6 @@
 /* Walks nested classes, replays recorded inline method bodies and records synthesized definitions. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
@@ -32,7 +33,6 @@ extern SdsScopeEntry *scope_stack_top;
 extern int internal_symbol_tail;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern int copy_operation_synthesis_state;
-SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *, int, int);
 extern char anonymous_inline_class_name[];
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsExpression *make_variable_node(int);

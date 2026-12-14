@@ -1,8 +1,8 @@
 /* Finds or synthesizes the class destructor and constructs the vector destruction expression. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 
-SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *);
 int make_tagged_type(int, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
@@ -14,7 +14,7 @@ SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern SdsTypeHeader *sizeof_result_type;
 unsigned int cxx_build_vector_new_delete_call(int, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *, int);
-int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags)
+int cxx_build_vector_destructor(const void *object_expression, SdsTypeHeader *type_header, int destructor_flags)
 {
   SdsExpression *object_probe_copy;
   SdsExpression *stable_probe_address;

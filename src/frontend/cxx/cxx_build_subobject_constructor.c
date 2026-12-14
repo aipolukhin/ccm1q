@@ -1,5 +1,6 @@
 /* Computes the address and type of a base or member subobject, then builds its construction expression. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -12,7 +13,6 @@ extern char str_ctdsub[];
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 unsigned int cxx_default_construct_array(SdsTypeHeader *, SdsTypeHeader *, unsigned int);
-unsigned int cxx_call_or_synthesize_constructor(SdsTypeHeader *, SdsTypeHeader *type_header, int);
 int base_type_is_array(SdsTypeHeader *);
 int cxx_build_subobject_constructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int constructor_mode);
 
@@ -53,5 +53,5 @@ int cxx_build_subobject_constructor(
   if ( base_type_is_array(&destination) )
     return cxx_default_construct_array(subobject_argument, &destination, 0);
   else
-    return cxx_call_or_synthesize_constructor(subobject_argument, &destination, constructor_mode);
+    return (unsigned int)cxx_call_or_synthesize_constructor((SdsExpression *)subobject_argument, &destination, constructor_mode);
 }

@@ -81,11 +81,11 @@ SdsExpression *cxx_build_member_pointer_conversion(
   SdsExpression *direct_conversion_result;
   SdsTypeHeader *storage_type;
   SdsExpression *sequence;
-  unsigned int *operand_address;
+  SdsExpression *operand_address;
   SdsExpression *target_lvalue;
   SdsExpression *store_first_field;
   unsigned int byte_offset;
-  unsigned int *temporary_address;
+  SdsExpression *temporary_address;
   SdsTypeHeader field_pointer_type;
   SdsExpression *virtual_index_test;
   unsigned int *storage_fields;
@@ -113,8 +113,8 @@ SdsExpression *cxx_build_member_pointer_conversion(
     temporary_address = make_address_of_function((int)temporary_copy);
     operand_address = cxx_member_address(operand);
     sequence = 0;
-    cxx_stabilize_member_pointer_address((SdsExpression *)operand_address, &sequence);
-    cxx_stabilize_member_pointer_address((SdsExpression *)temporary_address, &sequence);
+    cxx_stabilize_member_pointer_address(operand_address, &sequence);
+    cxx_stabilize_member_pointer_address(temporary_address, &sequence);
     storage_fields = (unsigned int *)ccm_function_descriptor(storage_type);
     if ( header_is_function(&pointee_type) )
     {

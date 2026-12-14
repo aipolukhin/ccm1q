@@ -1,5 +1,7 @@
 /* Parse an optional placement list, type and initializer for new. Build scalar or vector allocation and any guarded initialization. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
+#include "declarator_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -27,7 +29,6 @@ int cxx_type_name_follows(void);
 SdsExpression *parse_expression(int parser_flags);
 int expect_token(int token);
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_class_out, unsigned char *inline_out, unsigned char *linkage_out);
-int parse_declared_type(SdsTypeHeader *specifier_type, SdsTypeHeader *declared_type, int declarator_flags);
 char ccm_raw_template_message(char *message);
 int base_type_is_array(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
@@ -40,7 +41,6 @@ SdsExpression *make_binary_expression(int operation, SdsExpression *left, SdsExp
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type);
 int cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeader *type_header, int construction_mode, unsigned int existing_arguments);
 SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -104,7 +104,7 @@ SdsExpression *cxx_parse_new_expression(int global_scope)
     if (!base_type_is_array(&object_type))
         return build_class_allocation(&object_type, placement_arguments, initializer, global_scope);
 
-    SdsSymbol *owner = (SdsSymbol *)cxx_underlying_class_descriptor((unsigned int *)&object_type);
+    SdsSymbol *owner = (SdsSymbol *)cxx_underlying_class_descriptor(&object_type);
     if (owner->flags & 0x8000)
         ccm_raw_template_message(str_cannot_instantiate_abstract_clas);
     SdsExpression *result = (SdsExpression *)cxx_build_vector_constructor(size, &object_type, 1, (unsigned int)placement_arguments);

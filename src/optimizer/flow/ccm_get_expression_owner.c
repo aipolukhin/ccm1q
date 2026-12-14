@@ -10,7 +10,6 @@ ccm1q_scope_owner_view *ccm_identity_bucket(ccm1q_u32);
 int ccm_same_expression(ccm1q_expression_view *,ccm1q_expression_view *);
 ccm1q_scope_owner_view **ccm_allocate_owner(ccm1q_scope_owner_view **);
 ccm1q_u32 ccm_assign_owner_ordinal(ccm1q_scope_owner_view *);
-int vfree(void *,void *);
 ccm1q_u32 ccm_assign_owner_membership(ccm1q_scope_owner_view *);
 int ccm_template_error(char *);
 ccm1q_u32 ccm_header_grouping_key(ccm1q_type_header_view *);
@@ -48,7 +47,7 @@ ccm1q_scope_owner_view *ccm_get_expression_owner(
     ccm_allocate_owner(&owner);
     owner->ordinal=ccm_assign_owner_ordinal(owner);
     if(owner->ordinal==0xffffffffu) {
-        vfree(ccm_owner_pool,owner);
+        vfree(ccm_owner_pool,(unsigned int)owner);
         return 0;
     }
     if(flags & 4) owner->membership=ccm_assign_owner_membership(owner);
@@ -89,7 +88,7 @@ ccm1q_scope_owner_view *ccm_get_expression_owner(
     } else {
         owner->register_set_or_grouping_key=ccm_header_grouping_key(&expression->type_header);
         owner->guarded_alias_class=0;
-        owner->promotion_expression=copy_expression_tree(expression);
+        owner->promotion_expression=(ccm1q_expression_view *)copy_expression_tree(expression);
     }
     ccm_insert_identity_owner(owner,identity);
     return owner;

@@ -5,24 +5,18 @@
 extern unsigned int statement_count;
 SdsEventHandleRecord *get_act_handle(unsigned int event_index);
 
-void *set_record_event(SdsSourceLocationRecord *record, unsigned int position)
+void set_record_event(SdsSourceLocationRecord *record, unsigned int position)
 {
   int at_function_end = position == statement_count;
   if (at_function_end)
     position = statement_count - 1;
 
   record->event_position = position;
-  SdsAction **action_boundary = get_act_handle(position)->action_boundary;
-  record->source_label = (unsigned int)action_boundary[4];
+  const SdsAction *action = (const SdsAction *)get_act_handle(position)->action_boundary;
+  record->source_label = action->emission_label;
   record->flags &= ~SDS_SYMBOL_SOURCE_LABEL;
-  void *result = action_boundary;
-  if ((unsigned char)action_boundary[5] & 1) {
+  if (action->flags & SDS_ACTION_DEBUG_SYMBOL)
     record->flags |= SDS_SYMBOL_SOURCE_LABEL;
-    result = record;
-  }
-  if (at_function_end) {
+  if (at_function_end)
     record->flags |= SDS_LOCATION_FUNCTION_END;
-    result = record;
-  }
-  return result;
 }

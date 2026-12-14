@@ -1,5 +1,6 @@
 /* Parse and qualify the constructor initializer list, build base and member initialization expressions, and check remaining subobjects. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -50,7 +51,6 @@ SdsSymbol *cxx_this_symbol(void);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_variable_node(int symbol_entry);
 int derivation_has_kind8(SdsTypeHeader *type_header);
-int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_type);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
@@ -64,7 +64,6 @@ int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_virtual_base_member(SdsSymbol *descriptor, SdsSymbol *base_type);
 char *cxx_class_name_text(SdsSymbol *class_record);
-SdsSymbol *cxx_check_class_initialization(SdsSymbol *class_record, int completing_class);
 void cxx_member_initializers(void);
 
 static void find_initializer_target(int lookup_flags, int *token, SdsSymbol **member, SdsSymbol **base);
@@ -197,7 +196,7 @@ static SdsExpression *build_member_initializer(SdsSymbol *member, SdsExpression 
     SdsTypeHeader member_type;
     copy_type_header(&member_type, &member->type_header);
     if (derivation_has_kind8(&member_type))
-        cxx_reference_to_pointer_type((unsigned int *)&member_type, (int)&member_type);
+        cxx_reference_to_pointer_type(&member_type, &member_type);
     if (ccm_qualifier_test(&member_type, 0xc0, 3))
         clear_qualifiers(&member_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
                          SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);

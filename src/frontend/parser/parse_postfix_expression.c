@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
+#include "declarator_types.h"
 #include "ascii_text.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -68,7 +70,6 @@ extern char listing_open;
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
 extern char str_type_name_invalid_in_expression[];
 int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_name, int parser_flags);
-unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -95,7 +96,6 @@ SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymb
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 unsigned int make_member_offset_constant(int, SdsTypeHeader *source);
 unsigned int make_increment(int, unsigned int, int);
-unsigned int parse_declared_type(SdsTypeHeader *, SdsTypeHeader *, int);
 unsigned int parse_unary_value(int);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 SdsSymbol *cxx_lookup_name(int, int, SdsClassLookupState *, SdsTypeHeader **, int *);

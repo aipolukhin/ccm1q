@@ -1,5 +1,5 @@
 /* Diagnoses uninitialized virtual and direct bases, class-valued members, const members and reference members. A declared constructor satisfies the class-completion check. */
-#include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "symbol_kinds.h"
 
 extern char str_requires_constructor[];
@@ -25,15 +25,14 @@ int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, 
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 extern char str_ivbp[];
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-SdsSymbol *cxx_check_class_initialization(SdsSymbol *class_record, int completing_class)
+void cxx_check_class_initialization(SdsSymbol *class_record, int completing_class)
 {
-  SdsSymbol *result;
   char *requirement_text;
   int constructor_access;
   SdsSymbol *base_class;
   SdsSymbol *member;
 
-  if ( !completing_class || (result = first_constructor_record(class_record), (member = result) == 0) )
+  if ( !completing_class || !first_constructor_record(class_record) )
   {
     if ( completing_class )
       requirement_text = str_requires_constructor;
@@ -77,14 +76,8 @@ SdsSymbol *cxx_check_class_initialization(SdsSymbol *class_record, int completin
     member = class_record;
     while ( 1 )
     {
-      result = (SdsSymbol *)next_member_record(&member, &member);
-      if ( !member )
-        break;
-      result = (SdsSymbol *)member->record_class;
-      if ( result != (SdsSymbol *)'b' )
-        break;
-      result = (SdsSymbol *)lib_strcmp(member->name, str_vbst);
-      if ( !result )
+      next_member_record(&member, &member);
+      if ( !member || member->record_class != SDS_SYMBOL_MEMBER || !lib_strcmp(member->name, str_vbst) )
         break;
       if ( (member->flags & 0x2002000) == 0
         && !member->constructor_initializer_slot
@@ -112,5 +105,4 @@ SdsSymbol *cxx_check_class_initialization(SdsSymbol *class_record, int completin
       }
     }
   }
-  return result;
 }

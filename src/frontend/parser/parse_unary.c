@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -19,7 +20,6 @@ SdsExpression *cxx_parse_new_expression(int global_scope);
 extern char str_type_definition_not_allowed_in_t[];
 unsigned int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned int);
 extern char str_storage_class_invalid_in_type_na[];
-unsigned int parse_declared_type(SdsTypeHeader *, SdsTypeHeader *, int);
 unsigned int parse_expression(int);
 extern int identifier_pending;
 unsigned int expect_token(int);

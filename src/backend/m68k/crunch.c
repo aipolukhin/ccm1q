@@ -101,7 +101,6 @@ void backend_invalidate_register_mask(unsigned int invalidated_mask);
 int rputs(const char *, FILE *File);
 extern char *backend_operand_text;
 SdsExpression *make_int_constant(unsigned int);
-SdsExpression *make_ternary_node(unsigned char, unsigned int, unsigned int, unsigned int, unsigned int *);
 int ccm_new_internal_name_id(void);
 void *negate_in_place(void *);
 void jump_on_condition(int, int, char *Source);
@@ -1196,9 +1195,9 @@ refresh_node_snapshot:
     typed_one_value_node = backend_convert_expression_type(one_value_node, (SdsTypeHeader *)&snapshot_node);
     rewritten_operand = make_ternary_node(
                          opcode,
-                         (unsigned int)rewritten_operand,
-                         (unsigned int)typed_one_value_node,
-                         (unsigned int)typed_zero_value_node,
+                         rewritten_operand,
+                         typed_one_value_node,
+                         typed_zero_value_node,
                          &snapshot_node);
     node_or_type_view = &node->type_header;
     copy_expression_record((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);

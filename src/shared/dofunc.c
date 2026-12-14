@@ -4,6 +4,7 @@
 #include "driver_streams.h"
 #include "type_queries.h"
 #include "flow_blocks.h"
+#include "flow_lists.h"
 #include "record_copy.h"
 #include "expression_splitting.h"
 #include "expression_evaluation.h"
@@ -74,7 +75,7 @@ int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 extern SdsTypeHeader *codegen_expression_root;
 void ccm_spill_all_temporaries(void);
 int bb_beg(void);
-int add_entry_action(unsigned int *);
+int add_entry_action(SdsBasicBlock *block);
 short push_scope_same(short);
 int parse_parameter_declarations(void);
 extern int frame_link_bytes;
@@ -164,7 +165,6 @@ unsigned int dump_invariant_frequencies(SdsBasicBlock *);
 int refresh_loop_analysis(void *source_context);
 extern char str_scrubbing_expressions[];
 int scrub_expressions(SdsBasicBlock *first_block);
-int fold_expressions_all(int *, int, unsigned int *);
 unsigned int copy_definition_ranges(SdsBasicBlock *);
 extern char str_early_code_forced_a_frame_p[];
 extern char str_trying_frame_pointer_elimin[];
@@ -217,7 +217,6 @@ extern FILE *final_output;
 int begin_frame(int);
 extern char str_code_peepholer[];
 int run_code_peepholer(void);
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *node_pool;
 void cxx_emit_local_static_dtors(void);
 char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)(int))
@@ -227,7 +226,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   int return_type_class;
   unsigned int previous_argument_count;
   int argument_context_text;
-  int constructed_object;
+  SdsSymbol *constructed_object;
   SdsExpression *constructed_object_node;
   SdsExpression *constructed_object_value;
   int constructed_type_class;
@@ -245,11 +244,11 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   int trailer_line;
   SdsSourceScopeOwner *scope_owner;
   int frame_mode_bytes;
-  int fold_changes;
+  unsigned int fold_changes;
   char saved_scope_lifetimes;
   SdsSymbol *warned_function_symbol;
   unsigned int previous_flags;
-  unsigned char *formal_records;
+  SdsSymbol *formal_records;
   char *saved_name;
   int argument_bytes;
   int *frame_locals;
@@ -324,7 +323,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   if ( is_interrupt )
   {
     formal_records = function_descriptor->formal_records;
-    if ( !formal_records || formal_records[20] != 115 )
+    if ( !formal_records || formal_records->record_class != SDS_SYMBOL_FORMAL_END )
     {
       report_format_0x12(str_interrupt_function_has_argu, (int)&identifier_text);
       is_interrupt = 0;
@@ -611,7 +610,7 @@ compare_definition_with_declaration:
         if ( cxx_function_record && (cxx_function_record->member_function_flags & SDS_MEMBER_CONSTRUCTOR) != 0 )
         {
           constructed_object = cxx_this_symbol();
-          constructed_object_node = make_variable_node(constructed_object);
+          constructed_object_node = make_variable_node((int)constructed_object);
           constructed_object_value = make_indirection(constructed_object_node);
           bb_eret(constructed_object_value);
         }
@@ -664,12 +663,12 @@ compare_definition_with_declaration:
   if ( compiler_options.dump_branch_folding )
     dump_blocks(first_block);
   tail_merged_flag = 0;
-  fold_branches(first_block, 0, 1);
+  fold_branches((unsigned int *)first_block, 0, 1);
   split_calls((SdsSourceFlowBlock *)first_block);
   if ( compiler_options.dump_branch_folding )
     dump_blocks(first_block);
   tail_merged_flag = 0;
-  fold_branches(first_block, 0, 1);
+  fold_branches((unsigned int *)first_block, 0, 1);
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( compiler_options.dump_function_passes )
@@ -679,7 +678,7 @@ compare_definition_with_declaration:
   }
   if ( compiler_options.report_phase_timing )
     phase_begin(str_finding_objects, current_function_symbol->name);
-  frame_object_bytes += find_objects(first_block);
+  frame_object_bytes += find_objects((unsigned int *)first_block);
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( compiler_options.report_phase_timing )
@@ -715,7 +714,7 @@ compare_definition_with_declaration:
     if ( compiler_options.report_phase_timing )
       phase_begin(str_scrubbing_expressions, current_function_symbol->name);
     scrub_expressions(first_block);
-    fold_expressions_all((int *)first_block, 0, &fold_changes);
+    fold_expressions_all(first_block, 0, &fold_changes);
     copy_definition_ranges(first_block);
     if ( compiler_options.report_phase_timing )
       phase_end();
@@ -951,7 +950,7 @@ compare_definition_with_declaration:
     cxx_emit_pending_static_objects(&cxx_static_objects);
     cxx_static_objects = 0;
   }
-  vfree((char *)node_pool, (unsigned int)memory_mark);
+  vfree(node_pool, (unsigned int)memory_mark);
   if ( compiler_options.dialect && !saved_function_symbol && cxx_local_static_dtors )
   {
     cxx_emit_local_static_dtors();

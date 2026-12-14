@@ -8,7 +8,7 @@ int is_opc(int);
 extern unsigned int operand_cost_by_class[42];
 int operand_cost(SdsExpression *node, void **payload_output, SdsCostPair *cost_output)
 {
-  int *table_pair;
+  unsigned int *table_pair;
   int table_first;
   int table_second;
   int second;

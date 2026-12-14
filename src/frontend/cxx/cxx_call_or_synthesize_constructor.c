@@ -1,5 +1,5 @@
 /* Uses the declared constructor when present and otherwise builds the default constructor body. */
-#include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -10,12 +10,12 @@ char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, Sds
 int check_const_assignments(int);
 unsigned int cxx_synthesize_default_constructor(SdsSymbol *descriptor, int, unsigned int);
 SdsExpression *effects_of(int);
-SdsExpression *cxx_call_or_synthesize_constructor(int object_expression, SdsTypeHeader *type_header, unsigned int constructor_mode)
+SdsExpression *cxx_call_or_synthesize_constructor(SdsExpression *object_expression, SdsTypeHeader *type_header, unsigned int constructor_mode)
 {
   int checked_expression;
   int synthesized_initializer;
   SdsExpression *virtual_base_mode;
-  int constructor_call;
+  SdsExpression *constructor_call;
   SdsSymbol *descriptor;
   SdsSymbol *member_record;
 
@@ -28,11 +28,11 @@ SdsExpression *cxx_call_or_synthesize_constructor(int object_expression, SdsType
       virtual_base_mode = make_int_constant(constructor_mode);
     cxx_check_member_access(member_record, 0, descriptor, 0, 0, 0, 0);
     constructor_call = cxx_call_with_implicit_object(member_record, object_expression, virtual_base_mode);
-    checked_expression = check_const_assignments(constructor_call);
+    checked_expression = check_const_assignments((int)constructor_call);
   }
   else
   {
-    synthesized_initializer = cxx_synthesize_default_constructor(descriptor, object_expression, constructor_mode);
+    synthesized_initializer = cxx_synthesize_default_constructor(descriptor, (int)object_expression, constructor_mode);
     checked_expression = check_const_assignments(synthesized_initializer);
   }
   return effects_of(checked_expression);

@@ -9,7 +9,6 @@ SdsSubexpression **allocate_subexpression(SdsSubexpression **slot);
 int promote_costly_objects(void);
 int replace_common_subexpression(void);
 int scan_block_subexpressions(const SdsSourceFlowBlock *block);
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *tail_merge_pool;
 unsigned int dump_blocks(const SdsBasicBlock *block);
 int local_subexpressions(SdsBasicBlock *first_block)
@@ -33,7 +32,7 @@ int local_subexpressions(SdsBasicBlock *first_block)
       promote_costly_objects();
       block_replacements = replace_common_subexpression();
       total_replacements += block_replacements;
-      vfree((char *)tail_merge_pool, (unsigned int)pool_marker);
+      vfree(tail_merge_pool, (unsigned int)pool_marker);
     }
     result = compiler_options.dump_function_passes;
     if ( compiler_options.dump_function_passes )

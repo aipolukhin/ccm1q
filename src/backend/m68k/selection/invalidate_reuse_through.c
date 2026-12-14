@@ -9,7 +9,6 @@ extern SdsReuseEntry *reuse_entries;
 SdsExpression *backend_copy_expression_node(const void *);
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
 int ccm_same_expression(int, int);
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *node_pool;
 int invalidate_reuse_through(int invalid_through)
 {
@@ -79,7 +78,7 @@ int invalidate_reuse_through(int invalid_through)
       }
     }
     if ( indirection_copy )
-      return vfree((char *)node_pool, (unsigned int)indirection_copy);
+      return vfree(node_pool, (unsigned int)indirection_copy);
   }
   return result;
 }

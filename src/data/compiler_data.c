@@ -9716,7 +9716,7 @@ static uint32_t other_diagnostic_count_storage CCM1Q_DATA_AT(other_diagnostic_co
 static const void * report_program_name CCM1Q_DATA_AT(report_program_name) = diagnostic_name_storage_data;
 static uint8_t show_column CCM1Q_DATA_AT(show_column) = 0;
 CCM1Q_ZERO_SPAN(3);
-static uint32_t diagnostic_function_name_storage CCM1Q_DATA_AT(diagnostic_function_name_storage) = 0;
+static const char *diagnostic_function_name_storage CCM1Q_DATA_AT(diagnostic_function_name_storage) = 0;
 static SourcePositionHook source_position_hook_storage CCM1Q_DATA_AT(source_position_hook_storage) = 0;
 static uint32_t resync_hook CCM1Q_DATA_AT(resync_hook) = 0;
 static uint32_t fatal_exit_hook_storage CCM1Q_DATA_AT(fatal_exit_hook_storage) = 0;

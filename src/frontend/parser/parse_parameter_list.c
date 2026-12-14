@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "type_queries.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
@@ -19,11 +20,9 @@ int ccm_raw_template_message(char *Source);
 extern char str_type_definition_not_allowed_in_t[];
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
 int next_token(void);
-int parse_parameter_type(unsigned int *, int, int);
 int peek_token(void);
 int adjust_parameter_type(SdsTypeHeader *type_header);
 extern char str_invalid_class_for_parameter[];
-int class_register_free(unsigned char *type_header);
 int ccm_find_internal_symbol(char);
 int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
@@ -105,7 +104,7 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
         specifier_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
         specifier_type.derivation_count = 0;
       }
-      parse_parameter_type((unsigned int *)&specifier_type, (int)&parameter_type, 0);
+      parse_parameter_type(&specifier_type, &parameter_type, 0);
     }
     if ( !header_is_void(&parameter_type.kind_qualifiers) )
     {
@@ -114,7 +113,7 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
         adjust_parameter_type(&parameter_type);
         if ( storage_class[0] && storage_class[0] != 84 && (!compiler_options.dialect || storage_class[0] != 66) )
           ccm_raw_template_message(str_invalid_class_for_parameter);
-        if ( storage_class[0] == 84 && class_register_free(&parameter_type.kind_qualifiers) == -1 )
+        if ( storage_class[0] == 84 && class_register_free(&parameter_type) == -1 )
           storage_class[0] = 0;
         if ( identifier_text )
         {
@@ -169,7 +168,7 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
           specifier_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
           specifier_type.derivation_count = 0;
         }
-        parse_parameter_type((unsigned int *)&specifier_type, (int)&parameter_type, 0);
+        parse_parameter_type(&specifier_type, &parameter_type, 0);
       }
     }
   }

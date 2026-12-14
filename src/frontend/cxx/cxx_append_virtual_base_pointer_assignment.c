@@ -1,5 +1,5 @@
 /* Builds and appends the virtual base pointer assignment at the computed subobject offset. */
-#include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -11,7 +11,7 @@ SdsSymbol *cxx_find_virtual_base_member(SdsSymbol *descriptor, SdsSymbol *base_t
 char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_vbp_set[];
 void append_expression_sequence(SdsExpression **, SdsExpression *);
-void cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chain, int object_expression, SdsSymbol *descriptor, unsigned int *virtual_base_type_header, unsigned int byte_offset)
+void cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chain, SdsExpression *object_expression, SdsSymbol *descriptor, const SdsTypeHeader *virtual_base_type_header, unsigned int byte_offset)
 {
   SdsExpression *base_offset_object;
   SdsExpression *offset_argument_pair;
@@ -27,7 +27,7 @@ void cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chai
 
   copy_type_header(&type_header, virtual_base_type_header);
   make_pointer_type(&type_header, &destination);
-  base_offset_object = (SdsExpression *)cxx_copy_stable_object_expression(object_expression);
+  base_offset_object = cxx_copy_stable_object_expression(object_expression);
   offset_argument_pair = (SdsExpression *)cxx_make_offset_argument_pair(base_offset_object, byte_offset, &destination);
   base_pointer_slot = make_indirection(offset_argument_pair);
   virtual_base_type = (SdsSymbol *)ccm_function_descriptor(&type_header);
@@ -35,7 +35,7 @@ void cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chai
   if ( !virtual_base_member )
     ccm_template_error(str_vbp_set);
   member_offset = virtual_base_member->payload;
-  member_offset_object = (SdsExpression *)cxx_copy_stable_object_expression(object_expression);
+  member_offset_object = cxx_copy_stable_object_expression(object_expression);
   base_pointer_value = (SdsExpression *)cxx_make_offset_argument_pair(member_offset_object, member_offset, &type_header);
   pointer_assignment = make_assignment(EXPR_ASSIGN, base_pointer_slot, base_pointer_value);
   append_expression_sequence(initializer_chain, (SdsExpression *)pointer_assignment);

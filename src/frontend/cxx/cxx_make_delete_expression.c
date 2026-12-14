@@ -1,5 +1,6 @@
 /* Qualify the delete operand and select plain operator delete, a deleting destructor or array destruction. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "type_queries.h"
 
 extern int cxx_suppress_lifetime_inlining;
@@ -18,7 +19,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags);
 SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address);
 SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_scope, int array_delete)
 {
@@ -53,7 +53,7 @@ SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_sco
     if (array_delete) {
         while (header_is_pointer(&object_type))
             ccm_header_base_step(&object_type, &object_type);
-        SdsExpression *cleanup = (SdsExpression *)cxx_build_vector_destructor((unsigned int *)operand, &object_type, 1);
+        SdsExpression *cleanup = (SdsExpression *)cxx_build_vector_destructor(operand, &object_type, 1);
         if (!cleanup)
             ccm_template_error(str_cxxdelx);
         return cleanup;

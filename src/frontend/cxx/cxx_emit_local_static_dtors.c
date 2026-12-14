@@ -1,5 +1,6 @@
 /* Queue destructors for local static objects in initialization-list order. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -13,7 +14,6 @@ int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, 
 int make_symbol_value(int symbol, int reference_type, int reference_offset);
 SdsExpression *make_address_of_function(int value);
 int base_type_is_array(SdsTypeHeader *type_header);
-int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsExpression *make_int_constant(unsigned int value);
@@ -41,7 +41,7 @@ void cxx_emit_local_static_dtors(void)
             SdsExpression *object_address = make_address_of_function(object_value);
             SdsExpression *cleanup;
             if (base_type_is_array(&object_type)) {
-                cleanup = (SdsExpression *)cxx_build_vector_destructor((unsigned int *)object_address, &object_type, 0);
+                cleanup = (SdsExpression *)cxx_build_vector_destructor(object_address, &object_type, 0);
             } else {
                 unsigned int cleanup_flags = 0;
                 SdsSymbol *owner = (SdsSymbol *)struct_descriptor(&object_type);

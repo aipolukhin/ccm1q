@@ -1,5 +1,6 @@
 /* Builds constructor expressions for an object declaration and calls the destruction bookkeeping for its scope. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -9,7 +10,6 @@
 extern SdsSymbol *cxx_current_class;
 extern SdsClassLookupState name_lookup_cache;
 extern int cxx_explicit_scope;
-SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int base_type_is_array(SdsTypeHeader *);
 SdsExpression *make_variable_node(int);

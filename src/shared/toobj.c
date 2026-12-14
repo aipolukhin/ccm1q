@@ -35,7 +35,7 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int ccm_template_error(char *Source);
 extern char str_toobj_no_barg[];
 int encode_argument_types(SdsSymbol *, int, int, int, int);
-extern char encoded_name_buffer;
+extern unsigned char encoded_name_buffer;
 char *cxx_function_signature_text(SdsSymbol *);
 int report_format_0x12(char *Format, int);
 extern char str_argument_types_too_long_for_func[];
@@ -88,7 +88,7 @@ int toobj(int symbol, int second_pass)
   int padding_words;
   unsigned int registers_word;
   unsigned int saved_registers_word;
-  int warned_name;
+  const char *warned_name;
   signed int symbol_value;
   SdsTypeHeader destination;
   SdsFunctionDescriptor *encoded_words[128];
@@ -240,14 +240,14 @@ enter_nested_object_mode:
           if ( symbol_class == SDS_SYMBOL_MEMBER && header_is_function(&record->type_header) && (record->member_function_flags & 0x1C) != 0 )
           {
             warned_name = cxx_function_signature_text(record);
-            report_format_0x12(str_argument_types_too_long_for_func, warned_name);
+            report_format_0x12(str_argument_types_too_long_for_func, (int)warned_name);
           }
           else
           {
-            warned_name = (int)record->name;
+            warned_name = record->name;
             report_format_0x12(str_argument_types_too_long_for_func, (int)record->name);
           }
-          report_format_0x12(str_linker_may_not_correctly_resolve, warned_name);
+          report_format_0x12(str_linker_may_not_correctly_resolve, (int)warned_name);
         }
       }
       if ( is_global_record || !compiler_options.emit_debug_info )

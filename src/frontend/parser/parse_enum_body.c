@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include <limits.h>
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -42,17 +43,17 @@ int parse_enum_body(int tag_record)
   char *saved_text;
   int after_member;
   int lookup;
-  SdsTypeHeader *enum_type[2];
-  SdsTypeHeader *value_node;
-  unsigned int *symbol;
-  SdsDerivationEntry *member_value;
-  SdsDerivationEntry *next_value;
+  SdsTypeHeader enum_type;
+  SdsExpression *value_node;
+  SdsSymbol *symbol;
+  int member_value;
+  int next_value;
 
   next_value = 0;
   allocation_size = compiler_options.enum_width;
   if ( peek_token() == TOKEN_RIGHT_BRACE && !compiler_options.dialect )
     ccm_raw_template_message(str_invalid_enum_list);
-  make_tagged_type((int)enum_type, tag_record);
+  make_tagged_type((int)&enum_type, tag_record);
   after_member = 1;
   while ( next_token() == TOKEN_IDENTIFIER )
   {
@@ -61,33 +62,31 @@ int parse_enum_body(int tag_record)
     {
       saved_text = backend_save_operand_text(&identifier_text);
       value_expression = parse_nested(2, 0);
-      lookup = (int)decay_operand(value_expression);
-      value_node = (SdsTypeHeader *)lookup;
-      if ( ((const SdsExpression *)lookup)->opcode == EXPR_CONSTANT && ccm_header_is_integer(value_node) )
-        next_value = value_node[3].derivation_table;
+      value_node = decay_operand(value_expression);
+      if ( value_node->opcode == EXPR_CONSTANT && ccm_header_is_integer(&value_node->type_header) )
+        next_value = (int)value_node->constant_word;
       else
         ccm_raw_template_message(str_invalid_enum_value);
       ccm_restore_diagnostic_text(&identifier_text, saved_text);
     }
     else
     {
-      if ( !fits_signed((int)next_value, 32)
-        || (int)((char *)&next_value[-1].polymorphic_payload + 3) >= (int)next_value )
+      if ( next_value == INT_MIN )
       {
         ccm_raw_template_message(str_enum_values_overflowed);
       }
       unget_token();
     }
     member_value = next_value;
-    next_value = (SdsDerivationEntry *)((char *)next_value + 1);
-    if ( !fits_signed((int)member_value, 8 * int_type_width) )
+    next_value = (int)((unsigned int)next_value + 1u);
+    if ( !fits_signed(member_value, 8 * int_type_width) )
     {
       ccm_raw_template_message(str_invalid_enum_value);
       member_value = 0;
     }
-    if ( !fits_signed((int)member_value, 8) )
+    if ( !fits_signed(member_value, 8) )
     {
-      if ( fits_signed((int)member_value, 16) )
+      if ( fits_signed(member_value, 16) )
       {
         if ( allocation_size < 2 )
           allocation_size = 2;
@@ -107,17 +106,17 @@ int parse_enum_body(int tag_record)
       listing_note_label(&identifier_text, 1);
     if ( nominal_record_unflagged() )
     {
-      symbol = (unsigned int *)*ccm_create_internal_symbol(&lookup, &identifier_text, SDS_SYMBOL_MEMBER, 0);
+      symbol = (SdsSymbol *)*ccm_create_internal_symbol(&lookup, &identifier_text, SDS_SYMBOL_MEMBER, 0);
       if ( member_access_current )
-        symbol[2] |= member_access_current;
+        symbol->flags |= member_access_current;
     }
     else
     {
-      symbol = (unsigned int *)*new_scoped_symbol(&lookup, &identifier_text, SDS_SYMBOL_MEMBER);
+      symbol = (SdsSymbol *)*new_scoped_symbol(&lookup, &identifier_text, SDS_SYMBOL_MEMBER);
     }
-    symbol[1] = member_value;
-    symbol[2] |= 0x400u;
-    copy_type_header(symbol + 6, enum_type);
+    symbol->payload = (unsigned int)member_value;
+    symbol->flags |= SDS_MEMBER_HAS_CONSTANT_VALUE;
+    copy_type_header(&symbol->type_header, &enum_type);
     if ( next_token() != TOKEN_COMMA )
     {
       after_member = 1;

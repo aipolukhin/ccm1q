@@ -35,7 +35,7 @@ int listing_note_label(char *identifier, int is_definition)
   lib_fputs(identifier, listing_stream);
   lib_fputc('\t', listing_stream);
 
-  /* The binary uses the source-position snapshot while it is active. */
+  /* An active source-position snapshot supplies the displayed file name. */
   if ( position_saved )
     display_file_name = saved_name_known ? saved_source_file_name : saved_presumed_name;
   else

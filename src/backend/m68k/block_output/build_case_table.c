@@ -6,7 +6,6 @@ int poll_break(void);
 extern int poll_break_counter;
 void lib_qsort(void *base, size_t count, size_t entry_size,
                _CoreCrtNonSecureSearchSortCompareFunction compare);
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *block_part_pool;
 
 int build_case_table(const SdsSourceFlowBlock *switch_block, SdsSourceBranchTable *cases)
@@ -87,5 +86,5 @@ int build_case_table(const SdsSourceFlowBlock *switch_block, SdsSourceBranchTabl
   }
   if (output)
     output->next = 0;
-  return vfree((char *)block_part_pool, (unsigned int)scratch_mark);
+  return vfree(block_part_pool, (unsigned int)scratch_mark);
 }

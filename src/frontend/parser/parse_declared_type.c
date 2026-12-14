@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "type_queries.h"
 #include "options_file.h"
 
@@ -48,7 +49,7 @@ extern short data_pointer_width;
 extern void *derivation_cache[];
 void *lib_memcpy(void *, const void *Src, size_t Size);
 int slot_flag_or_empty(int);
-int parse_declared_type(unsigned int *specifier_type, int declared_type, int declarator_flags)
+int parse_declared_type(const SdsTypeHeader *specifier, SdsTypeHeader *declared, int declarator_flags)
 {
   int derivation_kind;
   unsigned int function_descriptor_word;
@@ -65,8 +66,6 @@ int parse_declared_type(unsigned int *specifier_type, int declared_type, int dec
   int declarator_rows;
   SdsTypeDescriptor *descriptor;
   SdsDeclaratorWorkspace frame;
-  const SdsTypeHeader *specifier = (const SdsTypeHeader *)specifier_type;
-  SdsTypeHeader *declared = (SdsTypeHeader *)declared_type;
   int row_index;
   int element_bytes;
 

@@ -1,11 +1,11 @@
 /* Normalizes reference call results and materializes class and member-pointer results. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
-int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *backend_copy_expression_node(const void *);
@@ -26,7 +26,7 @@ void cxx_after_call(SdsExpression **result_slot)
 {
     SdsTypeHeader *result_type = &(*result_slot)->type_header;
     if (derivation_has_kind8(result_type)) {
-        cxx_reference_to_pointer_type(&result_type->kind_qualifiers, (int)result_type);
+        cxx_reference_to_pointer_type(result_type, result_type);
         *result_slot = make_indirection(*result_slot);
     } else if (derivation_has_kind16(result_type)) {
         SdsTypeHeader member_type;

@@ -22,9 +22,9 @@ int convert_struct_value(SdsTypeHeader *type_header, const SdsTypeHeader **value
   SdsTypeHeader *value_header;
   int class_name;
   int by_constructor;
-  unsigned int *saved_value;
+  const SdsTypeHeader *saved_value;
   SdsTypeHeader value_type;
-  int ambiguous;
+  unsigned int ambiguous;
   int temporary_symbol;
 
   if ( !is_struct_or_union_type(*value_slot) )
@@ -45,7 +45,7 @@ int convert_struct_value(SdsTypeHeader *type_header, const SdsTypeHeader **value
   if ( cxx_convert_class_value(&value_type, type_header, (SdsExpression **)value_slot) )
   {
     by_constructor = 0;
-    value_slot = (const SdsTypeHeader **)&saved_value;
+    value_slot = &saved_value;
   }
   ambiguous = 0;
   if ( convert_by_constructor(type_header, (unsigned int **)value_slot, by_constructor, context == 0 ? &ambiguous : 0) )

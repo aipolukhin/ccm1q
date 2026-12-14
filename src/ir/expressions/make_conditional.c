@@ -14,17 +14,16 @@ extern char str_pointers_have_different_types_at[];
 extern char str_member_pointers_have_different_t[];
 extern char str_invalid_type_combination_at[];
 int derivation_has_kind16(SdsTypeHeader *type_header);
-int make_ternary_node(char, int, int, int, int);
 SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value)
 {
-  unsigned char *negated_condition;
+  SdsExpression *negated_condition;
   SdsExpression *swapped_condition;
   SdsExpression *swapped_first;
   SdsExpression *swapped_second;
   SdsTypeHeader target_type;
   SdsTypeHeader *second_value_type;
   SdsTypeHeader *first_value_type;
-  unsigned char *decayed_condition;
+  SdsExpression *decayed_condition;
   SdsExpression *tested_condition;
 
   decayed_condition = decay_operand(condition);
@@ -95,21 +94,21 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
       }
     }
   }
-  negated_condition = (unsigned char *)make_logical_not(decayed_condition);
+  negated_condition = make_logical_not(decayed_condition);
   tested_condition = make_logical_not(negated_condition);
   if ( !expression_is_literal(tested_condition) )
   {
     copy_type_header(&target_type, first_value);
     if ( first_value->opcode == EXPR_CONSTANT || second_value->opcode != EXPR_CONSTANT )
     {
-      return (SdsExpression *)make_ternary_node(EXPR_CONDITIONAL, (int)tested_condition, (int)first_value, (int)second_value, (int)&target_type);
+      return make_ternary_node(EXPR_CONDITIONAL, tested_condition, first_value, second_value, &target_type);
     }
     else
     {
       swapped_second = first_value;
       swapped_first = second_value;
       swapped_condition = make_logical_not(tested_condition);
-      return (SdsExpression *)make_ternary_node(EXPR_CONDITIONAL, (int)swapped_condition, (int)swapped_first, (int)swapped_second, (int)&target_type);
+      return make_ternary_node(EXPR_CONDITIONAL, swapped_condition, swapped_first, swapped_second, &target_type);
     }
   }
   else if ( tested_condition->value_or_left )

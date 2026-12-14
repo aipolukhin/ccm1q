@@ -1,5 +1,6 @@
 /* Resolves the subobject offset and selects the scalar or vector destructor expression. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -13,7 +14,6 @@ extern char str_dtsubo[];
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
-unsigned int cxx_build_vector_destructor(SdsExpression *, SdsTypeHeader *type_header, unsigned int);
 unsigned int cxx_call_or_synthesize_destructor(SdsExpression *, SdsTypeHeader *type_header, int, int, int);
 int base_type_is_array(SdsTypeHeader *);
 int cxx_build_subobject_destructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int destructor_flags, int cleanup_flags, int call_existing_destructor);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "statement_allocation.h"
 #include "options_file.h"
 #include "address_increments.h"
@@ -14,7 +15,6 @@ extern char str_preflag_ba_last_action_index[];
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 int find_single_occurrence(SdsExpression *node, int);
 extern char str_preflag_not_last_action_index[];
-int fold_expressions_all(int *, int, unsigned int *);
 int postflag_collapse(int *block_list)
 {
   int result = compiler_options.optimize_expressions;

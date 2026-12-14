@@ -1,8 +1,8 @@
 /* Finds a class constructor or synthesizes one and constructs the vector initialization expression. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 
-unsigned int cxx_underlying_class_descriptor(SdsTypeHeader *);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);

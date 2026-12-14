@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 
 extern char member_storage_class;
-int parse_declared_type(unsigned int *, int, int);
-int parse_parameter_type(unsigned int *specifier_type, int declared_type, int declarator_flags)
+int parse_parameter_type(const SdsTypeHeader *specifier_type, SdsTypeHeader *declared_type, int declarator_flags)
 {
   int result;
   char saved_storage_class;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "label_text.h"
 #include "type_queries.h"
@@ -22,7 +23,6 @@ int peek_token(void);
 int layout_initializer_type(SdsTypeHeader *type_header);
 void finish_initializer(void);
 SdsExpression *make_variable_node(int);
-unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, int);
 SdsExpression *parse_postfix_value(int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int ccm_raw_template_message(char *Source);
@@ -127,7 +127,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
   {
     reference_variable = make_variable_node(declared_symbol);
     initialized_target = (int)make_indirection(reference_variable);
-    cxx_reference_to_pointer_type(&type_header, initialized_target);
+    cxx_reference_to_pointer_type(&type_header, (SdsTypeHeader *)initialized_target);
   }
   else
   {

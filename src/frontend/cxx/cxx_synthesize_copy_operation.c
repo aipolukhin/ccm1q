@@ -1,5 +1,6 @@
 /* Builds memberwise construction or assignment through bases and data members, including virtual base handling. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -20,7 +21,6 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 int has_side_effects(int);
 SdsExpression *cxx_member_address(SdsExpression *);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
-SdsSymbol *cxx_append_virtual_base_initializers(int, int, SdsSymbol *descriptor, SdsSymbol *, int);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 unsigned int cxx_build_subobject_copy(SdsTypeHeader *source, SdsExpression *first, SdsSymbol *, SdsSymbol *base_record, unsigned int, int);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
@@ -35,7 +35,6 @@ extern char str_assignment_operator_2[];
 extern char str_copy_constructor_2[];
 int cxx_is_constructed_aggregate(SdsTypeHeader *type);
 unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
-unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int check_const_assignments(int);
@@ -57,7 +56,7 @@ SdsExpression *cxx_synthesize_copy_operation(
   SdsExpression *stabilize_destination_copy;
   SdsExpression *stabilize_source_copy;
   SdsExpression *stable_destination;
-  int source_address;
+  SdsExpression *source_address;
   SdsExpression *stable_source_address;
   SdsExpression *destination_member;
   SdsExpression *member_assignment;
@@ -132,7 +131,7 @@ SdsExpression *cxx_synthesize_copy_operation(
     if ( cursor )
     {
       if ( !assignment_operation )
-        cxx_append_virtual_base_initializers((int)&copy_sequence, (int)destination_object, descriptor, descriptor, 0);
+        cxx_append_virtual_base_initializers(&copy_sequence, destination_object, descriptor, descriptor, 0);
       while ( 1 )
       {
         next_member_record(&cursor, &cursor);
@@ -202,8 +201,8 @@ append_member_copy:
           member_byte_offset = member->payload;
           stable_destination = (SdsExpression *)cxx_copy_stable_object_expression(destination_object);
           offset_argument_pair = (SdsExpression *)cxx_make_offset_argument_pair(stable_destination, member_byte_offset, &type);
-          source_address = (int)cxx_member_address((SdsExpression *)&source_object->type_header);
-          stable_source_address = (SdsExpression *)cxx_copy_stable_object_expression(source_address);
+          source_address = cxx_member_address((SdsExpression *)&source_object->type_header);
+          stable_source_address = cxx_copy_stable_object_expression(source_address);
           source_member_address = (SdsExpression *)cxx_make_offset_argument_pair(stable_source_address, cursor->payload, &type);
           if ( !base_type_is_array(&cursor->type_header) )
           {

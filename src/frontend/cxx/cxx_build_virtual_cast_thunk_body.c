@@ -1,5 +1,6 @@
 /* Builds a synthesized body for construction, destruction, copy construction or assignment. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
@@ -14,17 +15,16 @@ SdsExpression *make_int_constant(unsigned int);
 unsigned int cxx_has_virtual_base(SdsSymbol *record);
 SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, int);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
-unsigned int cxx_reference_to_pointer_type(SdsExpression *, SdsExpression *);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 int check_const_assignments(int);
 SdsExpression *effects_of(int);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
 char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_dovcthk[];
-SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int thunk_kind, int original_method)
+SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int thunk_kind, SdsSymbol *original_method)
 {
   SdsExpression *object_parameter;
-  int method_call;
+  SdsExpression *method_call;
   int checked_call;
   SdsExpression *source_parameter;
   SdsExpression *virtual_base_flag;
@@ -42,10 +42,10 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int
   object_expression = make_indirection(object_parameter);
   ccm_header_base_step(&cursor->type_header, &destination);
   class_descriptor = struct_descriptor(&destination);
-  if ( cxx_symbol_scope_id(class_descriptor) )
+  if ( class_descriptor->lookup_scope )
   {
     --scope_stack_top;
-    scope_stack_top->scope_number = cxx_symbol_scope_id(class_descriptor);
+    scope_stack_top->scope_number = class_descriptor->lookup_scope;
     scope_stack_top->lookup_floor = 0;
   }
   switch ( thunk_kind )
@@ -58,7 +58,7 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int
           generated_body = make_int_constant(0);
         goto build_method_call;
       }
-      if ( cxx_symbol_scope_id(class_descriptor) )
+      if ( class_descriptor->lookup_scope )
         ++scope_stack_top;
       return cxx_synthesize_default_constructor((SdsSymbol *)class_descriptor, object_expression, 0);
     case 2:
@@ -70,7 +70,7 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int
       source_parameter = make_variable_node((int)cursor);
       generated_body = make_indirection(source_parameter);
       source_reference = generated_body;
-      cxx_reference_to_pointer_type(generated_body, generated_body);
+      cxx_reference_to_pointer_type(&generated_body->type_header, &generated_body->type_header);
       generated_body = make_indirection(generated_body);
       if ( original_method )
       {
@@ -82,7 +82,7 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int
         }
 build_method_call:
         method_call = cxx_call_with_implicit_object(original_method, object_expression, generated_body);
-        checked_call = check_const_assignments(method_call);
+        checked_call = check_const_assignments((int)method_call);
         generated_body = effects_of(checked_call);
       }
       else
@@ -93,7 +93,7 @@ build_method_call:
     default:
       ccm_template_error(str_dovcthk);
 finish_thunk_body:
-      if ( cxx_symbol_scope_id(class_descriptor) )
+      if ( class_descriptor->lookup_scope )
         ++scope_stack_top;
       return generated_body;
   }

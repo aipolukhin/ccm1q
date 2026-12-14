@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
 
 int backend_type_class(SdsTypeHeader *type_header);
-unsigned int hex_text_slot_a(SdsDerivationEntry *);
+char *hex_text_slot_a(int number);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char type_dump_comment_prefix[];
 int print_hex_word(FILE *Stream, int);
@@ -17,28 +18,28 @@ extern char type_dump_separator[];
 extern char type_dump_line_end[];
 extern char empty_type_dump_suffix[4];
 extern char empty_type_dump_name[4];
-int dump_type_line(SdsTypeHeader *type_header, int indent, FILE *stream, const char *symbol_name)
+int dump_type_line(SdsExpression *node, int indent, FILE *stream, const char *symbol_name)
 {
   int type_class;
   char *class_text;
   char *slot_text;
   char line[20];
 
-  type_class = backend_type_class(type_header);
-  class_text = (char *)hex_text_slot_a(type_class);
+  type_class = backend_type_class(&node->type_header);
+  class_text = hex_text_slot_a(type_class);
   lib_fprintf(stream, type_dump_comment_prefix);
-  print_hex_word(stream, (int)type_header);
+  print_hex_word(stream, (int)node);
   lib_strcpy(line, class_text);
-  if ( (*(unsigned short *)&type_header[1].kind_qualifiers & 4) != 0 )
+  if ( (node->flags & EXPR_SAVED_ADDRESS_CONVERSION) != 0 )
   {
     lib_strcat(line, type_dump_open_parenthesis);
-    slot_text = (char *)hex_text_slot_a(type_header[5].derivation_table);
+    slot_text = hex_text_slot_a((int)node->saved_type_class);
     lib_strcat(line, slot_text);
     lib_strcat(line, type_dump_close_parenthesis);
   }
-  if ( ccm_qualifier_test(type_header, 0x40u, 1u) )
+  if ( ccm_qualifier_test(&node->type_header, 0x40u, 1u) )
     lib_strcat(line, type_dump_const_suffix);
-  if ( ccm_qualifier_test(type_header, 0x80u, 2u) )
+  if ( ccm_qualifier_test(&node->type_header, 0x80u, 2u) )
     lib_strcat(line, type_dump_volatile_suffix);
   if ( symbol_name )
     return lib_fprintf(
@@ -48,7 +49,7 @@ int dump_type_line(SdsTypeHeader *type_header, int indent, FILE *stream, const c
              indent + 1,
              type_dump_separator,
              symbol_name,
-             &type_dump_line_end[(empty_type_dump_suffix - type_dump_line_end) & ((symbol_name != 0) - 1)]);
+             type_dump_line_end);
   else
     return lib_fprintf(stream, str_s_3, line, indent + 1, type_dump_separator, empty_type_dump_name, empty_type_dump_suffix);
 }

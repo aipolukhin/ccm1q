@@ -1,5 +1,6 @@
 /* Builds base and member initialization, virtual base pointers and virtual table assignments for a default constructor. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -11,7 +12,6 @@ SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int has_side_effects(int);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
-SdsSymbol *cxx_append_virtual_base_initializers(int, int, SdsSymbol *descriptor, SdsSymbol *, int);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int cxx_build_subobject_constructor(SdsTypeHeader *source, SdsSymbol *, SdsSymbol *base_record, int);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
@@ -72,7 +72,7 @@ SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpr
     cursor = cxx_find_virtual_base_list(descriptor);
     if ( cursor )
     {
-      cxx_append_virtual_base_initializers((int)&initializers, (int)object_expression, descriptor, descriptor, 0);
+      cxx_append_virtual_base_initializers(&initializers, object_expression, descriptor, descriptor, 0);
       while ( 1 )
       {
         next_member_record(&cursor, &cursor);

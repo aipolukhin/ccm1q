@@ -8,9 +8,8 @@ extern char register_substitution_suffix_buffer[256];
 extern int register_shift_map[24];
 size_t lib_strlen(const char *Str);
 extern char register_count;
-char *peep_subst_registers(char *line)
+void peep_subst_registers(char *line)
 {
-  char *result;
   int index;
   int letter_index;
   char *ampersand;
@@ -60,8 +59,6 @@ char *peep_subst_registers(char *line)
       rest = ampersand + 1;
     }
   }
-  result = (char *)moved;
-  if ( moved )
-    return lib_strcpy(written_end, rest);
-  return result;
+  if (moved)
+    lib_strcpy(written_end, rest);
 }

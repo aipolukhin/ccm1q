@@ -39,7 +39,7 @@ SdsExpression *convert_call_argument(
         int *argument_ordinal)
 {
   int too_many_context;
-  unsigned short *temporary_copy;
+  SdsExpression *temporary_copy;
   SdsExpression *stack_pointer_copy;
   SdsExpression *stack_pointer_bytes;
   SdsExpression *adjusted_stack_pointer;
@@ -63,18 +63,18 @@ SdsExpression *convert_call_argument(
   if ( argument_tree->opcode == EXPR_COMMA_KEEP_OPERANDS )
   {
     converted_first = convert_call_argument(
-            (SdsExpression *)argument_header[3].derivation_table,
+            argument_tree->left_operand,
             argument_bytes,
             formal_cursor,
             argument_ordinal);
     converted_rest = convert_call_argument(
-            (SdsExpression *)argument_tree->high_word_or_right,
+            argument_tree->right_operand,
             argument_bytes,
             formal_cursor,
             argument_ordinal);
     argument_header = &argument_tree->type_header;
-    argument_tree->value_or_left = (unsigned int)converted_rest;
-    *(unsigned int *)&argument_header[4].kind_qualifiers = converted_first;
+    argument_tree->left_operand = converted_rest;
+    argument_tree->right_operand = converted_first;
     copy_type_header(argument_header, converted_rest);
   }
   else
@@ -135,7 +135,7 @@ SdsExpression *convert_call_argument(
       make_pointer_type(&signed_char_type_header, &byte_pointer_type);
       argument_temporary = (unsigned int *)make_temporary(&argument_pointer_type);
       temporary_copy = copy_expression_tree(argument_temporary);
-      class_copy = (SdsExpression *)cxx_copy_construct((SdsExpression *)temporary_copy, (SdsExpression *)&argument_tree->type_header);
+      class_copy = cxx_copy_construct(temporary_copy, argument_tree);
       negative_size_constant = make_typed_constant(-argument_size, long_type_header);
       stack_pointer_copy = backend_copy_expression_node(&stack_pointer_node);
       stack_pointer_bytes = backend_convert_expression_type(stack_pointer_copy, &byte_pointer_type);

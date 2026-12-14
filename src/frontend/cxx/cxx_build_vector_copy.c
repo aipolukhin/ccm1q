@@ -1,8 +1,8 @@
 /* Selects or creates a class copy helper and builds the vector apply call. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 
-SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type);
 int make_tagged_type(int, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
@@ -37,7 +37,7 @@ SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpre
   SdsSymbol *declared_copy_method;
   int needs_thunk = 1;
 
-  descriptor = (SdsSymbol *)cxx_underlying_class_descriptor((unsigned int *)type_header);
+  descriptor = (SdsSymbol *)cxx_underlying_class_descriptor(type_header);
   make_tagged_type((int)&target_type, (int)descriptor);
   make_pointer_type(&target_type, &target_type);
   if ( assignment_operation )

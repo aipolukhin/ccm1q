@@ -19,7 +19,7 @@ int encode_argument_types(SdsSymbol *function_record, int buffer_address, int cu
   SdsTypeDescriptor *underlying_class;
   signed int array_extent_bytes;
   SdsTypeDescriptor *member_pointer_class;
-  unsigned int nested_function;
+  SdsSymbol *nested_function;
   char include_array_extent;
   SdsTypeHeader destination;
   int kind_qualifiers;
@@ -136,7 +136,7 @@ int encode_argument_types(SdsSymbol *function_record, int buffer_address, int cu
             }
             else
             {
-              nested_function = ccm_function_descriptor(&source);
+              nested_function = (SdsSymbol *)ccm_function_descriptor(&source);
               cursor_offset = encode_argument_types(nested_function, buffer_address, cursor_offset, buffer_size, require_formals);
               if ( cursor_offset < 0 )
                 return -1;

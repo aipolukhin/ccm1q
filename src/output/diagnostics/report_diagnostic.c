@@ -7,7 +7,7 @@ extern int error_count;
 extern int warning_count;
 extern int optional_warning_count;
 extern int other_diagnostic_count;
-extern int diagnostic_function_name;
+extern const char *diagnostic_function_name;
 extern char diagnostic_location;
 extern int diagnostic_hook_active;
 extern int (*source_position_hook)(unsigned int);

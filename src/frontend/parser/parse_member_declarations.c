@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
+#include "declarator_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -56,7 +58,6 @@ int make_tagged_type(int, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
-int parse_declared_type(unsigned int *, int, int);
 extern char str_qualifier_not_allowed_in_me[];
 int cxx_qualifier_allowed(void);
 int report_syntax_error(char *Source);
@@ -109,7 +110,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 int begin_parameter_scope(SdsSymbol *);
 int cxx_type_needs_destruction(SdsTypeHeader *);
 void cxx_complete_virtual_class_layout(SdsSymbol *);
-SdsSymbol *cxx_check_class_initialization(SdsSymbol *, int);
 extern int cxx_class_pending_names;
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern SdsTypeHeader signed_char_type_header;
@@ -142,7 +142,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
   int aggregate_kind;
   int after_declarator_token;
   int scratch_index;
-  int member_symbol;
+  unsigned int member_symbol;
   SdsTypeHeader member_type;
   SdsSymbol *saved_class_record;
   SdsTypeHeader *type_header;
@@ -309,7 +309,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
             make_pointer_type(&destination, &destination);
           }
         }
-        parse_declared_type(&destination, (int)&member_type, 1);
+        parse_declared_type(&destination, &member_type, 1);
         if ( cxx_explicit_scope && (char)member_storage != 115 && !cxx_qualifier_allowed() )
           ccm_raw_template_message(str_qualifier_not_allowed_in_me);
         if ( !identifier_text )

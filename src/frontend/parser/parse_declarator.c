@@ -45,7 +45,6 @@ extern char str_dimension_too_large[];
 extern char str_dimension_must_be_positive_use_l[];
 extern char str_dimension_must_be_integral_const[];
 extern char str_dimension_must_be_integral[];
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *node_pool;
 int restore_function_name(int);
 SdsSymbol *cxx_member_function_scope(const SdsDerivationEntry *, int);
@@ -343,7 +342,7 @@ parse_array_or_function_suffix:
               ccm_raw_template_message(str_dimension_must_be_integral);
             }
             if ( *row_count || !variable_dimension )
-              vfree((char *)node_pool, (unsigned int)dimension_mark);
+              vfree(node_pool, (unsigned int)dimension_mark);
             restore_function_name((int)&saved_name_state);
             expect_token(TOKEN_RIGHT_BRACKET);
           }

@@ -21,7 +21,7 @@ SdsSymbol *find_conversion_operator(
   SdsSymbol *base_operator;
   SdsSymbol *best_operator;
   SdsSymbol *member;
-  unsigned int base_descriptor;
+  SdsSymbol *base_descriptor;
   SdsSymbol *cursor;
 
   candidate_count = 0;
@@ -63,10 +63,10 @@ SdsSymbol *find_conversion_operator(
       cursor = next_base_class_record(cursor);
       if ( !cursor )
         break;
-      base_descriptor = ccm_function_descriptor(&cursor->type_header);
-      if ( !cxx_visit_base_once((SdsSymbol *)base_descriptor, (SdsSymbol **)access_class, (int *)access_flags) )
+      base_descriptor = (SdsSymbol *)ccm_function_descriptor(&cursor->type_header);
+      if ( !cxx_visit_base_once(base_descriptor, (SdsSymbol **)access_class, (int *)access_flags) )
       {
-        base_operator = (SdsSymbol *)find_conversion_operator(base_descriptor, rank_callback, ambiguous_out, access_class, access_flags);
+        base_operator = find_conversion_operator(base_descriptor, rank_callback, ambiguous_out, access_class, access_flags);
         if ( base_operator )
         {
           if ( !best_operator )

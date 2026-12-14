@@ -79,11 +79,12 @@ static int find_member_in_base_graph(
   int selected_virtual_owner;
   SdsSymbol *record_view;
   SdsSymbol *selected_member;
-  int child_virtual_owner;
+  unsigned int child_virtual_owner;
   SdsSymbol *child_member;
   SdsSymbol *base_record;
   SdsTypeHeader *selected_path;
   SdsSymbol *child_path;
+  SdsTypeHeader *child_path_view;
 
   selected_virtual_owner = 0;
   *member_out = 0;
@@ -123,7 +124,8 @@ static int find_member_in_base_graph(
       break;
     is_virtual_base = (base_record->flags & 0x2000000) >> 25;
     base_class = (SdsSymbol *)ccm_function_descriptor(&base_record->type_header);
-    child_status = find_member_in_base_graph(base_class, is_virtual_base, &child_member, &child_path, &child_access, lookup_mode, &scope_path, &child_virtual_owner, 0);
+    child_status = find_member_in_base_graph(base_class, is_virtual_base, &child_member, &child_path_view, &child_access, lookup_mode, &scope_path, &child_virtual_owner, 0);
+    child_path = (SdsSymbol *)child_path_view;
     if ( child_status >= 0 )
     {
       if ( child_access != -1 && (base_record->flags & 0x1800) != 0 )

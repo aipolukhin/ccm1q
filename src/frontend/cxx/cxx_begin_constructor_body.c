@@ -1,5 +1,6 @@
 /* Emit allocation and ordered virtual-base, direct-base, vtable, and member initialization before the constructor body. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "flow_blocks.h"
 #include "record_copy.h"
@@ -28,7 +29,6 @@ SdsExpression *make_int_constant(unsigned int value);
 int bb_eret(SdsExpression *return_value);
 void set_jump_target(int branch, int target);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
-SdsSymbol *cxx_append_virtual_base_initializers(int initializer_chain, int object_expression, SdsSymbol *descriptor, SdsSymbol *current_base, int base_offset);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *left, const char *right);
 int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
@@ -147,7 +147,7 @@ static SdsExpression *virtual_base_initialization(SdsSymbol *this_symbol, SdsExp
         return 0;
 
     SdsExpression *sequence = 0;
-    cxx_append_virtual_base_initializers((int)&sequence, (int)this_value, cxx_current_class, cxx_current_class, 0);
+    cxx_append_virtual_base_initializers(&sequence, this_value, cxx_current_class, cxx_current_class, 0);
     for (;;) {
         next_member_record(&entry, &entry);
         if (!entry || entry->record_class != SDS_SYMBOL_MEMBER)

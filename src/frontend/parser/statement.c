@@ -95,7 +95,7 @@ extern char str_missing_while_for_do_stateme[];
 SdsExpression *make_int_constant(unsigned int);
 int bb_ebcc(ccm1q_expression_view *);
 SdsAction *add_scope_begin(void);
-extern int internal_symbol_tail;
+extern SdsSymbol *internal_symbol_tail;
 int peek_token(void);
 int ccm1q_record_existing(int);
 SdsSourceFlowBlock *ccm1q_set_node_record(SdsSourceFlowBlock *, SdsExpression *);
@@ -180,7 +180,7 @@ unsigned int statement(int parse_flags)
   unsigned int folded_case_minimum;
   unsigned int folded_case_maximum;
   SdsExpression *case_expression;
-  int constructed_object;
+  SdsSymbol *constructed_object;
   SdsExpression *constructed_object_node;
   SdsExpression *return_expression;
   int return_scope_bytes;
@@ -219,8 +219,8 @@ unsigned int statement(int parse_flags)
   unsigned char saved_switch_state[24];
   SdsSourceBranchTable *switch_table_record;
   SdsSourceBranchTable *switch_record;
-  unsigned int *for_init_label;
-  unsigned int *for_init_tail;
+  SdsSymbol *for_init_label;
+  SdsSymbol *for_init_tail;
   unsigned int for_break_label;
   int for_declares;
   int increment_position;
@@ -659,8 +659,8 @@ consume_statement_semicolon:
             }
             if ( (statement_flags & 0x200) == 0 )
             {
-              for_init_tail = (unsigned int *)internal_symbol_tail;
-              for_init_label = (unsigned int *)place_new_label(40);
+              for_init_tail = internal_symbol_tail;
+              for_init_label = (SdsSymbol *)place_new_label(40);
             }
             if ( declaration_statement((statement_flags & SDS_STATEMENT_UNREACHABLE) == 0 ? 4 : 2, 1) )
             {
@@ -668,12 +668,12 @@ consume_statement_semicolon:
               if ( !loop_body_flag )
                 ++scope_initializer_counts[block_nesting_depth];
             }
-            if ( (statement_flags & 0x200) == 0 && loop_body_flag && (unsigned int *)internal_symbol_tail != for_init_label )
+            if ( (statement_flags & 0x200) == 0 && loop_body_flag && internal_symbol_tail != for_init_label )
             {
-              *for_init_tail = *for_init_label;
-              *(unsigned int *)internal_symbol_tail = for_init_label;
-              *for_init_label = 0;
-              internal_symbol_tail = (int)for_init_label;
+              for_init_tail->next = for_init_label->next;
+              internal_symbol_tail->next = for_init_label;
+              for_init_label->next = 0;
+              internal_symbol_tail = for_init_label;
             }
             if ( (statement_flags & 0x200) == 0 && frame_bytes_before != local_frame_bytes )
               scope_frame_bytes[block_nesting_depth] = local_frame_bytes + scope_frame_bytes[block_nesting_depth] - frame_bytes_before;
@@ -1019,7 +1019,7 @@ consume_statement_semicolon:
               if ( compiler_options.dialect && cxx_function_record && (((const SdsSymbol *)cxx_function_record)->member_function_flags & SDS_MEMBER_CONSTRUCTOR) != 0 )
               {
                 constructed_object = cxx_this_symbol();
-                constructed_object_node = make_variable_node(constructed_object);
+                constructed_object_node = make_variable_node((int)constructed_object);
                 condition = (SdsTypeHeader *)make_indirection(constructed_object_node);
               }
               bb_eret((SdsExpression *)condition);

@@ -1,10 +1,10 @@
 /* Check whether source-variable policy allows lookup and optionally require an
  * available class register. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
-int class_register_free(unsigned char *);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 extern char has_inline_asm;
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
@@ -27,7 +27,7 @@ int ccm_source_lookup(
     else
       policy_blocks_lookup = !compiler_options.allocate_registers_by_cost && (source_variable->flags & (SDS_SYMBOL_TEMPORARY | SDS_SYMBOL_PREFER_REGISTER)) == 0;
     if ( !policy_blocks_lookup && (!require_register_lookup
-      || class_register_free(&source_variable->type_header.kind_qualifiers) != -1) )
+      || class_register_free(&source_variable->type_header) != -1) )
       return true;
   }
   return result;

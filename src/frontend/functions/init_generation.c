@@ -7,7 +7,6 @@
 unsigned int reset_analysis_state(void);
 extern SdsBasicBlock *unit_block;
 SdsAction *init_block_tail(int);
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *block_part_pool;
 extern SdsVirtualPool *action_part_pool;
 extern SdsVirtualPool *index_pool;
@@ -46,19 +45,19 @@ int init_generation(struct SdsBasicBlock *resume_block)
     }
     else if ( unit_block->next == resume_block )
     {
-      vfree((char *)block_part_pool, (unsigned int)resume_block);
+      vfree(block_part_pool, (unsigned int)resume_block);
       if ( action_part_pool != block_part_pool )
-        vfree((char *)action_part_pool, 0);
+        vfree(action_part_pool, 0);
       if ( block_part_pool != index_pool )
-        vfree((char *)index_pool, 0);
+        vfree(index_pool, 0);
       if ( block_part_pool != assignment_pool )
-        vfree((char *)assignment_pool, 0);
-      vfree((char *)predecessor_pool, 0);
-      vfree((char *)bitmap_pool, 0);
-      vfree((char *)loop_pool, 0);
-      vfree((char *)member_pool, 0);
-      vfree((char *)ccm_owner_pool, 0);
-      vfree((char *)object_reference_pool, 0);
+        vfree(assignment_pool, 0);
+      vfree(predecessor_pool, 0);
+      vfree(bitmap_pool, 0);
+      vfree(loop_pool, 0);
+      vfree(member_pool, 0);
+      vfree(ccm_owner_pool, 0);
+      vfree(object_reference_pool, 0);
       reset_state();
       reset_pred_chunk_free_list();
       init_block_tail((int)unit_block);

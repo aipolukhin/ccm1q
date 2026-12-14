@@ -14,7 +14,6 @@ int class_object_or_reference(SdsTypeHeader *type_header, int);
 int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 void *lib_memcpy(void *, const void *Src, size_t Size);
 extern unsigned char selected_call_ranks[CXX_CONVERSION_RANK_BYTES];
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *saved_token_pool;
 char cxx_report_qualified_call_error(SdsSymbol *, char *, SdsTypeHeader *);
 extern char str_call_to_function_is_ambiguo[];

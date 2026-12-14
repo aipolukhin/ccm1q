@@ -1,5 +1,6 @@
 /* Reads an overloaded operator token or conversion type and publishes the synthesized identifier. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "scanner_tokens.h"
 
 int next_token(void);
@@ -7,7 +8,6 @@ int unget_token(void);
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
 char ccm_raw_template_message(char *Source);
 extern char str_storage_class_invalid_in_type_na[];
-int parse_declared_type(unsigned int *, int, int);
 extern char str_conversion_operator_cannot_retur[];
 int header_is_function(SdsTypeHeader *type_header);
 void cxx_spell_operator_name(int, const SdsTypeHeader *);
@@ -86,7 +86,7 @@ void cxx_parse_operator_name(int *operator_token_out, SdsTypeHeader *type_header
       parse_type_specifiers(&parsed_type, storage_specifier, secondary_specifier, 0);
       if ( storage_specifier[0] || secondary_specifier[0] )
         ccm_raw_template_message(str_storage_class_invalid_in_type_na);
-      parse_declared_type(&parsed_type, (int)type_header, 8);
+      parse_declared_type(&parsed_type, type_header, 8);
       if ( header_is_function(type_header) )
         ccm_raw_template_message(str_conversion_operator_cannot_retur);
       operator_token = TOKEN_NONE;

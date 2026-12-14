@@ -34,14 +34,14 @@ int cxx_build_subobject_copy(
   unsigned int virtual_base_class;
   SdsTypeDescriptor *object_class;
   SdsExpression *stable_destination_object;
-  int source_object_address;
+  SdsExpression *source_object_address;
   SdsExpression *stable_source_object_address;
   SdsExpression *source_subobject_address;
   SdsExpression *stable_destination_pointer;
   SdsExpression *offset_argument_pair;
   SdsExpression *destination_virtual_base_pointer;
   SdsExpression *stable_destination_base;
-  int source_base_address;
+  SdsExpression *source_base_address;
   SdsExpression *stable_source_base_address;
   SdsExpression *source_virtual_base_pointer_slot;
   SdsExpression *source_virtual_base_pointer;
@@ -109,8 +109,8 @@ int cxx_build_subobject_copy(
       destination_subobject = (SdsExpression *)cxx_make_offset_argument_pair(stable_destination_base, destination_virtual_base_offset, &destination);
     }
     source_virtual_pointer_offset = virtual_pointer_offset;
-    source_base_address = (int)cxx_member_address((SdsExpression *)&first->type_header);
-    stable_source_base_address = (SdsExpression *)cxx_copy_stable_object_expression(source_base_address);
+    source_base_address = cxx_member_address((SdsExpression *)&first->type_header);
+    stable_source_base_address = cxx_copy_stable_object_expression(source_base_address);
     source_virtual_base_pointer_slot = (SdsExpression *)cxx_make_offset_argument_pair(stable_source_base_address, source_virtual_pointer_offset, &offset_type);
     source_virtual_base_pointer = make_indirection(source_virtual_base_pointer_slot);
     source_virtual_base_address = (SdsExpression *)cxx_make_offset_argument_pair(source_virtual_base_pointer, fixed_offset, &destination);
@@ -122,8 +122,8 @@ int cxx_build_subobject_copy(
     stable_destination_object = (SdsExpression *)cxx_copy_stable_object_expression(source);
     destination_subobject = (SdsExpression *)cxx_make_offset_argument_pair(stable_destination_object, destination_member_offset, &destination);
     source_member_offset = byte_offset;
-    source_object_address = (int)cxx_member_address((SdsExpression *)&first->type_header);
-    stable_source_object_address = (SdsExpression *)cxx_copy_stable_object_expression(source_object_address);
+    source_object_address = cxx_member_address((SdsExpression *)&first->type_header);
+    stable_source_object_address = cxx_copy_stable_object_expression(source_object_address);
     source_subobject_address = (SdsExpression *)cxx_make_offset_argument_pair(stable_source_object_address, source_member_offset, &destination);
     source_subobject = make_indirection(source_subobject_address);
   }

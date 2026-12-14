@@ -2,7 +2,6 @@
 #include "memory_options.h"
 #include "options_file.h"
 
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *index_pool;
 unsigned int clear_word_pair(void *);
 extern int block_ordinal_count;
@@ -20,7 +19,7 @@ unsigned int reset_analysis_state(void)
 {
   unsigned int result;
 
-  vfree((char *)index_pool, 0);
+  vfree(index_pool, 0);
   clear_word_pair(&block_handle_chunks);
   block_ordinal_count = 0;
   block_set_bits = 0;

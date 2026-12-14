@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 #include "scanner_tokens.h"
@@ -7,10 +8,8 @@
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
 int ccm_raw_template_message(char *Source);
 extern char str_type_definition_not_allowed_in_t[];
-int parse_declared_type(unsigned int *, int, int);
 int adjust_parameter_type(SdsTypeHeader *type_header);
 extern char str_invalid_class_for_parameter[];
-int class_register_free(unsigned char *);
 int ccm_find_internal_symbol(char);
 int listing_note_label(char *Buffer, int);
 extern char identifier_text;
@@ -26,7 +25,7 @@ int parse_parameter_declarations(void)
 {
   int result;
   SdsTypeHeader specifier_type;
-  char storage_class[4];
+  unsigned char storage_class[4];
   unsigned char inline_flag[4];
   SdsTypeHeader parameter_type;
   int defines_type;
@@ -60,7 +59,7 @@ int parse_parameter_declarations(void)
     {
       do
       {
-        parse_declared_type(&specifier_type, (int)&parameter_type, 1);
+        parse_declared_type(&specifier_type, &parameter_type, 1);
         adjust_parameter_type(&parameter_type);
         if ( storage_class[0] && storage_class[0] != 84 )
           ccm_raw_template_message(str_invalid_class_for_parameter);

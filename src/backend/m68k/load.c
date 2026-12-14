@@ -23,7 +23,6 @@ extern unsigned int register_masks[24];
 void ccm_walk_temporary_register_nodes(int, void (*)(int, int), int);
 extern SdsTypeHeader *codegen_expression_root;
 void ccm_spill_if_conflicting(int, int);
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *node_pool;
 extern unsigned int ccm_busy_register_mask;
 extern int registers_taken;
@@ -164,7 +163,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
               ccm_copy_bytes_forward(node, node_after_spill, sizeof(SdsExpression));
               old_tree_copy = (int)backend_copy_expression_node(node_before);
               ccm_release_tree_registers(old_tree_copy);
-              vfree((char *)node_pool, old_tree_copy);
+              vfree(node_pool, old_tree_copy);
             }
             registers_taken |= register_masks[loaded_register];
             load_done = load(rule, node, effective_flags | 0x80);
@@ -175,7 +174,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
           {
             released_copy = (int)backend_copy_expression_node(node_before);
             ccm_release_tree_registers(released_copy);
-            vfree((char *)node_pool, released_copy);
+            vfree(node_pool, released_copy);
             return 1;
           }
         }

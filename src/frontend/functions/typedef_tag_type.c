@@ -105,7 +105,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
     if (replacement->record_class == ENUM_TAG)
     {
         if (record->record_class == MEMBER_RECORD)
-            set_derivation_at(&record->type_header, 0, 0, replacement_address);
+            set_derivation_at((SdsTypeHeader *)&record->type_header, 0, 0, replacement_address);
     }
     else if (compiler_options.dialect)
     {
@@ -120,7 +120,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
                 --nesting_depth;
             if (!nesting_depth && (record_class == STRUCT_END || record_class == UNION_END || record_class == RELATED_TYPE)
                 && *(const unsigned char *)&record->type_header)
-                set_derivation_at(&record->type_header, 0, 0, replacement_address);
+                set_derivation_at((SdsTypeHeader *)&record->type_header, 0, 0, replacement_address);
             record = record->next;
         }
     }

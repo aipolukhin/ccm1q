@@ -27,7 +27,6 @@ int make_int_constant(int);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *node_pool;
 unsigned int describe_type_text(SdsTypeHeader *);
 int report_error_with_text(char *Format, int);
@@ -126,7 +125,7 @@ void initialize_struct(SdsTypeHeader *struct_type)
           field_bits = fold_to_width(field_value->value_or_left, bit_width, 0);
           field_shift = 8 * pending_word_bytes - bit_field_mode_offset(field_mode) - bit_width;
           pending_word |= field_bits << field_shift;
-          vfree((char *)node_pool, (unsigned int)node_mark);
+          vfree(node_pool, (unsigned int)node_mark);
         }
         else if ( cursor->name[0] )
         {

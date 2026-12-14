@@ -37,7 +37,7 @@ SdsAction *add_scope_end(void);
 int cxx_emit_virtual_call_thunk(int mode)
 {
   (void)mode;
-  int this_symbol_index;
+  SdsSymbol *this_symbol;
   SdsExpression *this_symbol_node;
   SdsExpression *this_argument_node;
   SdsExpression *offset_pair;
@@ -103,8 +103,8 @@ int cxx_emit_virtual_call_thunk(int mode)
   helper_type.derivation_count = 0;
   virtual_slot_node = make_typed_constant(virtual_slot, &helper_type);
   vtable_argument_offset = vtable_offset;
-  this_symbol_index = cxx_this_symbol();
-  this_symbol_node = make_variable_node(this_symbol_index);
+  this_symbol = cxx_this_symbol();
+  this_symbol_node = make_variable_node((int)this_symbol);
   this_argument_node = make_indirection(this_symbol_node);
   offset_pair = (SdsExpression *)cxx_make_offset_argument_pair(this_argument_node, vtable_argument_offset, &offset_type);
   wrapped_offset_pair = make_indirection(offset_pair);

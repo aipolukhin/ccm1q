@@ -1,5 +1,6 @@
 /* Default-construct the uninitialized tail of a class array, then emit or queue the expression according to storage duration. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -12,7 +13,6 @@ extern unsigned int initializer_offset;
 extern int initializer_not_file_scope;
 extern int initializer_has_code;
 int base_type_is_array(SdsTypeHeader *type_header);
-SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *make_variable_node(int symbol_entry);
@@ -35,7 +35,7 @@ void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int 
     unsigned int offset = initializer_offset;
     SdsSymbol *owner;
     if (base_type_is_array(element_type)) {
-        owner = (SdsSymbol *)cxx_underlying_class_descriptor((unsigned int *)element_type);
+        owner = (SdsSymbol *)cxx_underlying_class_descriptor(element_type);
         offset += ccm_header_mode_word(element_type) - remaining_bytes;
     } else {
         owner = (SdsSymbol *)struct_descriptor(element_type);

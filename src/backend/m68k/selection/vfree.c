@@ -10,9 +10,8 @@ extern char pool_release_context;
 extern char vfree_trace_end[];
 char report_virtual_memory_failure(void);
 
-int vfree(char *space, unsigned int address)
+int vfree(SdsVirtualPool *pool, unsigned int address)
 {
-  SdsVirtualPool *pool = (SdsVirtualPool *)space;
   if ( address )
   {
     unsigned int group_bytes = pool->buffers_per_group * pool->buffer_bytes;

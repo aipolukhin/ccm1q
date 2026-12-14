@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "label_text.h"
 #include "type_queries.h"
 #include "memory_options.h"
@@ -10,7 +11,6 @@ int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsExpression **node_allocate(SdsExpression **output);
 int parse_initializer_element(void);
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
-unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
@@ -36,7 +36,6 @@ extern char second_frame_used;
 extern int third_frame_register;
 extern int second_frame_register;
 extern char str_invalid_static_initializer[];
-int vfree(char *, unsigned int);
 extern SdsVirtualPool *node_pool;
 extern int initializer_aggregate;
 int check_const_assignments(int);
@@ -154,7 +153,7 @@ emit_member_pointer_initializer:
     ccm_raw_template_message(str_invalid_static_initializer);
 release_initializer_nodes:
     if ( !compiler_options.dialect || !initializer_aggregate )
-      vfree((char *)node_pool, (unsigned int)node_mark);
+      vfree(node_pool, (unsigned int)node_mark);
     return;
   }
   value_node = (SdsExpression *)check_const_assignments((int)value_node);
