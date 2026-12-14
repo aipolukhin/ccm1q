@@ -86,6 +86,13 @@ enum M68kConditionValueWidth {
 
 enum { M68K_CONDITION_FPU_FALSE = 13 };
 
+/* Compare nodes enable additional rules with a bit in their condition flags.
+ * The rule uses the same value in its auxiliary byte to require that bit. */
+enum {
+    M68K_COMPARE_ALLOW_MODE_DEPENDENT_RULES = 1u << 0,
+    M68K_COMPARE_RULE_MODE_DEPENDENT = 1
+};
+
 /* Register preferences end in a null entry. The final six candidates need an FPU. */
 enum {
     BASE_REGISTER_RULE_COUNT = 11,

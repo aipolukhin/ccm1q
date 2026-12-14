@@ -5,10 +5,10 @@ extern char byte_clear_alternate_assignment_rule;
 extern char rule_byte_assign_form;
 extern char *clear_word_assignment_rule_slot;
 extern char word_clear_alternate_assignment_rule;
-extern char rule_direct_move_assignment_forms_choice_4;
+extern char clear_word_data_operand_rule;
 extern char *clear_long_assignment_rule_slot;
 extern char move_quick_alternate_assignment_rule;
-extern char rule_direct_move_assignment_forms_choice_11;
+extern char clear_long_data_operand_rule;
 void rule_mode_tables_e(int mode)
 {
   if ( mode )
@@ -18,9 +18,9 @@ void rule_mode_tables_e(int mode)
   if ( mode )
     clear_word_assignment_rule_slot = &word_clear_alternate_assignment_rule;
   else
-    clear_word_assignment_rule_slot = &rule_direct_move_assignment_forms_choice_4;
+    clear_word_assignment_rule_slot = &clear_word_data_operand_rule;
   if ( mode )
     clear_long_assignment_rule_slot = &move_quick_alternate_assignment_rule;
   else
-    clear_long_assignment_rule_slot = &rule_direct_move_assignment_forms_choice_11;
+    clear_long_assignment_rule_slot = &clear_long_data_operand_rule;
 }

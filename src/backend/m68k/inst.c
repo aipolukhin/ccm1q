@@ -182,7 +182,8 @@ int inst(
     operand_match_flags = 0;
   else
     operand_match_flags = 32;
-  restricted_condition_mode = (opcode == EXPR_COMPARE || opcode == EXPR_COMPARE_REGISTER) && (BACKEND_THIRD_WORD(node_or_type_view) & 1) == 0;
+  restricted_condition_mode = (opcode == EXPR_COMPARE || opcode == EXPR_COMPARE_REGISTER)
+      && (BACKEND_THIRD_WORD(node_or_type_view) & M68K_COMPARE_ALLOW_MODE_DEPENDENT_RULES) == 0;
   left_node = (SdsExpression *)BACKEND_LEFT_WORD(node_or_type_view);
   right_node = (SdsExpression *)(ccm1q_u32)BACKEND_RIGHT_WORD(node_or_type_view);
   type_selector = backend_type_class(node_or_type_view);
@@ -235,7 +236,7 @@ int inst(
       break;
     if ( (candidate_rule->type_class_mask & node_type_class_bit) == 0 || type_selector && !lib_strchr(type_selector_sets[candidate_rule->size_set], type_selector) )
       goto try_next_parent_rule;
-    if ( restricted_condition_mode && candidate_rule->opcode_dependent_aux == 1 )
+    if ( restricted_condition_mode && candidate_rule->opcode_dependent_aux == M68K_COMPARE_RULE_MODE_DEPENDENT )
       goto try_next_parent_rule;
     if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
     {

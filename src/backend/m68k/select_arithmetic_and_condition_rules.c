@@ -3,8 +3,8 @@
 
 int select_bit_field_test_rule(void);
 int select_long_multiply_assign_rules(void);
-int select_long_divide_assign_rules(void);
-int select_long_remainder_assign_rules(void);
+void select_long_divide_assign_rules(void);
+void select_long_remainder_assign_rules(void);
 int select_byte_extension_rule(void);
 void __stdcall select_condition_value_extension_rule(void);
 int select_fpu_condition_value_extension_rule(void);

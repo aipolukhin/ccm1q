@@ -162,8 +162,8 @@ try_next_rule:
           || (operand_measure = ccm_count_tree_nodes(node), operand_measure >= record->opcode_dependent_aux) )
         {
           if ( candidate_opcode != EXPR_COMPARE && candidate_opcode != EXPR_COMPARE_REGISTER
-            || ((int)node_snapshot.flags_or_third & 1) != 0
-            || record->opcode_dependent_aux != 1 )
+            || (node_snapshot.flags_or_third & M68K_COMPARE_ALLOW_MODE_DEPENDENT_RULES) != 0
+            || record->opcode_dependent_aux != M68K_COMPARE_RULE_MODE_DEPENDENT )
           {
             break;
           }

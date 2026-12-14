@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
 
 extern char *signed_byte_to_single_float_rule_slot;
-extern char signed_byte_float_conversion_rules_supplementary_forms;
+extern char convert_signed_byte_to_single_float_using_extb_rule;
 extern char *signed_byte_to_wide_float_rule_slot;
-extern char signed_byte_float_conversion_rules_supplementary_forms_2;
+extern char convert_signed_byte_to_wide_float_using_extb_rule;
 void select_signed_byte_float_conversion_rules(void)
 {
-  signed_byte_to_single_float_rule_slot = &signed_byte_float_conversion_rules_supplementary_forms;
-  signed_byte_to_wide_float_rule_slot = &signed_byte_float_conversion_rules_supplementary_forms_2;
+  signed_byte_to_single_float_rule_slot = &convert_signed_byte_to_single_float_using_extb_rule;
+  signed_byte_to_wide_float_rule_slot = &convert_signed_byte_to_wide_float_using_extb_rule;
 }
