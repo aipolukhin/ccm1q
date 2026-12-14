@@ -23,7 +23,7 @@ SdsExpression *make_unary_plus(SdsExpression *node)
   }
   else if ( !compiler_options.dialect || !header_is_pointer(type_header) )
   {
-    report_error_with_text(str_invalid_type_for, (int)str_op_unary_plus);
+    report_error_with_text(str_invalid_type_for, str_op_unary_plus);
     return make_int_constant(0);
   }
   return decayed_node;

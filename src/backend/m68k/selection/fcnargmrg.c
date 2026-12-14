@@ -72,7 +72,7 @@ void fcnargmrg(SdsTypeHeader *first_header, SdsTypeHeader *second_header)
       break;
     case 49:
       if ( parameter_bytes(descriptor) != (first_descriptor_word & SDS_FUNCTION_PARAMETER_BYTES_MASK) >> SDS_FUNCTION_PARAMETER_BYTES_SHIFT )
-        report_error_with_text(&differing_function_argument_size_warning, (int)&identifier_text);
+        report_error_with_text(&differing_function_argument_size_warning, &identifier_text);
       goto set_merged_argument_count;
     case 52:
       ccm_set_descriptor_count(descriptor, (first_descriptor->flags_and_parameter_count & SDS_FUNCTION_PARAMETER_BYTES_MASK) >> SDS_FUNCTION_PARAMETER_BYTES_SHIFT, &identifier_text, 1);
@@ -80,7 +80,7 @@ void fcnargmrg(SdsTypeHeader *first_header, SdsTypeHeader *second_header)
     case 55:
     case 63:
       if ( (flags_and_parameter_count & SDS_FUNCTION_PARAMETER_BYTES_MASK) != (first_descriptor_word & SDS_FUNCTION_PARAMETER_BYTES_MASK) )
-        report_error_with_text(&differing_function_argument_size_warning, (int)&identifier_text);
+        report_error_with_text(&differing_function_argument_size_warning, &identifier_text);
       break;
     case 56:
     case 57:

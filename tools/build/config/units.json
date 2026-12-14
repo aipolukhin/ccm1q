@@ -1837,8 +1837,8 @@
       ]
     },
     {
-      "link_key": "report_message_0x29",
-      "file": "output/diagnostics/report_message_0x29.c",
+      "link_key": "report_internal_message",
+      "file": "output/diagnostics/report_internal_message.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -8567,8 +8567,8 @@
       ]
     },
     {
-      "link_key": "toobj",
-      "file": "shared/toobj.c",
+      "link_key": "emit_object_record",
+      "file": "shared/emit_object_record.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -10148,8 +10148,8 @@
       ]
     },
     {
-      "link_key": "report_error_with_text",
-      "file": "output/diagnostics/report_error_with_text.c",
+      "link_key": "diagnostic_messages",
+      "file": "output/diagnostics/diagnostic_messages.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -10162,22 +10162,8 @@
       ]
     },
     {
-      "link_key": "report_error_with_two_texts",
-      "file": "output/diagnostics/report_error_with_two_texts.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
       "link_key": "report_internal_error",
       "file": "output/diagnostics/report_internal_error.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "report_warning_with_two_texts",
-      "file": "output/diagnostics/report_warning_with_two_texts.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -10296,8 +10282,8 @@
       ]
     },
     {
-      "link_key": "report_message_0x12",
-      "file": "output/diagnostics/report_message_0x12.c",
+      "link_key": "report_warning_message",
+      "file": "output/diagnostics/report_warning_message.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -10345,22 +10331,15 @@
       ]
     },
     {
-      "link_key": "report_format2_0x1b",
-      "file": "output/diagnostics/report_format2_0x1b.c",
+      "link_key": "report_optional_warning_with_two_texts",
+      "file": "output/diagnostics/report_optional_warning_with_two_texts.c",
       "include_profile": [
         "compiler-records"
       ]
     },
     {
-      "link_key": "report_format_0x12",
-      "file": "output/diagnostics/report_format_0x12.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "report_warning_with_text",
-      "file": "output/diagnostics/report_warning_with_text.c",
+      "link_key": "report_single_text_warning",
+      "file": "output/diagnostics/report_single_text_warning.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -10427,13 +10406,6 @@
       ]
     },
     {
-      "link_key": "report_warning_with_value",
-      "file": "output/diagnostics/report_warning_with_value.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
       "link_key": "power_of_two",
       "file": "backend/m68k/selection/power_of_two.c",
       "include_profile": [
@@ -10445,20 +10417,6 @@
       "file": "output/diagnostics/ccm_pragma_warning.c",
       "include_profile": [
         "basic-records"
-      ]
-    },
-    {
-      "link_key": "report_warning_with_values",
-      "file": "output/diagnostics/report_warning_with_values.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "report_error_with_value",
-      "file": "output/diagnostics/report_error_with_value.c",
-      "include_profile": [
-        "compiler-records"
       ]
     },
     {
@@ -10705,13 +10663,6 @@
       ]
     },
     {
-      "link_key": "report_fatal_with_two_values",
-      "file": "output/diagnostics/report_fatal_with_two_values.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
       "link_key": "ascii_lower",
       "file": "frontend/functions/ascii_lower.c",
       "include_profile": [
@@ -10728,13 +10679,6 @@
     {
       "link_key": "compare_folded_n",
       "file": "support/compare_folded_n.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "report_fatal_with_value",
-      "file": "output/diagnostics/report_fatal_with_value.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -10999,15 +10943,8 @@
       ]
     },
     {
-      "link_key": "find_on_path",
-      "file": "support/find_on_path.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "next_path_element",
-      "file": "support/next_path_element.c",
+      "link_key": "path_search",
+      "file": "support/path_search.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -11098,13 +11035,6 @@
       "file": "support/read_option_boolean.c",
       "include_profile": [
         "host",
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "report_fatal_with_two_texts",
-      "file": "output/diagnostics/report_fatal_with_two_texts.c",
-      "include_profile": [
         "compiler-records"
       ]
     },

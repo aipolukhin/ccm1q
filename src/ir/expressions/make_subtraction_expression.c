@@ -96,7 +96,7 @@ SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *
     }
     else
     {
-      report_error_with_text(str_invalid_type_for, (int)str_op_sub);
+      report_error_with_text(str_invalid_type_for, str_op_sub);
       return make_int_constant(0);
     }
   }

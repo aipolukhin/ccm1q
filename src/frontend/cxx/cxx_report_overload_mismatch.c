@@ -15,7 +15,7 @@ char cxx_report_overload_mismatch(SdsTypeHeader *declared_type, SdsTypeHeader *p
   SdsSymbol *prior_formals;
 
   if ( !header_is_function(declared_type) || !header_is_function(prior_type) )
-    return report_error_with_text(str_type_mismatch_on, (int)&identifier_text);
+    return report_error_with_text(str_type_mismatch_on, &identifier_text);
   prior_formals = (SdsSymbol *)ccm_function_descriptor(prior_type);
   declared_formals = (SdsSymbol *)ccm_function_descriptor(declared_type);
   if ( parameters_assignable(declared_formals, prior_formals, 1) )

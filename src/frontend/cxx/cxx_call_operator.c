@@ -35,7 +35,7 @@ int cxx_call_operator(SdsExpression **callee_slot, unsigned char *callee_referen
     if (found_call_operator && found_conversion) {
         callee_class = struct_descriptor(&callee_type);
         char *class_name = cxx_class_name_text((SdsSymbol *)callee_class);
-        report_error_with_text(str_operator_conversion_ambiguity_fo, (int)class_name);
+        report_error_with_text(str_operator_conversion_ambiguity_fo, class_name);
     }
     return found_call_operator;
 }

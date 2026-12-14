@@ -21,7 +21,7 @@ SdsSymbol *add_member_symbol(SdsSymbol *owner_record, SdsTypeHeader *member_type
   else
     existing = find_member_record(owner_record);
   if ( existing )
-    report_error_with_text(str_member_redefined, (int)&identifier_text);
+    report_error_with_text(str_member_redefined, &identifier_text);
   if ( listing_open )
     listing_note_label(&identifier_text, 1);
   member = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_MEMBER, 0);

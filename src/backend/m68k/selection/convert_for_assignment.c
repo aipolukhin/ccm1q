@@ -13,14 +13,12 @@ extern char str_different_pointer_types[];
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 char *cxx_class_name_text(SdsSymbol *);
 extern char str_no_conversion_to_defined[];
-unsigned int describe_type_text(SdsTypeHeader *);
 extern char str_invalid[];
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index);
 extern char str_incompatible_type_3[];
 unsigned int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
 extern char str_incompatible_type[];
-unsigned int describe_type_for_message(SdsTypeHeader *type_header);
 extern char str_casting_to[];
 extern char implicit_cast_warning;
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
@@ -43,11 +41,11 @@ SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *
   const char *class_context_text;
   const char *struct_context_text;
   const char *incompatible_context_text;
-  int promotion_type_text;
-  int cast_type_text;
-  int zero_type_text;
-  int class_name_text;
-  int struct_type_text;
+  const char *promotion_type_text;
+  const char *cast_type_text;
+  const char *zero_type_text;
+  const char *class_name_text;
+  const char *struct_type_text;
   unsigned int integer_ranks[16];
   int target_integer_kind;
   SdsTypeHeader *target_type;
@@ -74,7 +72,7 @@ SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *
          || value_node->constant_word) )
       {
         pointer_context_text = diagnostic_context_text(argument_index);
-        report_format_0x12(str_different_pointer_types, (int)pointer_context_text);
+        report_single_text_warning(str_different_pointer_types, pointer_context_text);
       }
     }
     else
@@ -101,15 +99,15 @@ SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *
             if ( compiler_options.dialect )
             {
               class_descriptor = struct_descriptor(first_type);
-              class_name_text = (int)cxx_class_name_text((SdsSymbol *)class_descriptor);
+              class_name_text = cxx_class_name_text((SdsSymbol *)class_descriptor);
               class_context_text = diagnostic_context_text(argument_index);
-              report_error_with_two_texts(str_no_conversion_to_defined, (int)class_context_text, class_name_text);
+              report_error_with_two_texts(str_no_conversion_to_defined, class_context_text, class_name_text);
             }
             else
             {
               struct_type_text = describe_type_text(first_type);
               struct_context_text = diagnostic_context_text(argument_index);
-              report_error_with_two_texts(str_invalid, (int)struct_context_text, struct_type_text);
+              report_error_with_two_texts(str_invalid, struct_context_text, struct_type_text);
             }
             return 0;
           }
@@ -127,7 +125,7 @@ SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *
         else
         {
           incompatible_context_text = diagnostic_context_text(argument_index);
-          report_error_with_text(str_incompatible_type_3, (int)incompatible_context_text);
+          report_error_with_text(str_incompatible_type_3, incompatible_context_text);
           return 0;
         }
       }
@@ -137,20 +135,20 @@ check_pointer_to_integer_assignment:
         if ( compiler_options.dialect )
         {
           integer_context_text = diagnostic_context_text(argument_index);
-          report_error_with_text(str_incompatible_type, (int)integer_context_text);
+          report_error_with_text(str_incompatible_type, integer_context_text);
         }
         else
         {
           cast_type_text = describe_type_for_message(first_type);
           cast_context_text = diagnostic_context_text(argument_index);
-          report_warning_with_two_texts(str_casting_to, (int)cast_context_text, cast_type_text);
+          report_warning_with_two_texts(str_casting_to, cast_context_text, cast_type_text);
         }
       }
       else if ( !compiler_options.dialect && warning_enabled(compiler_options.additional_warning_level, &implicit_cast_warning) && argument_index )
       {
         zero_type_text = describe_type_for_message(first_type);
         zero_context_text = diagnostic_context_text(argument_index);
-        report_format2_0x1b(&implicit_cast_warning, (int)zero_context_text, zero_type_text);
+        report_optional_warning_with_two_texts(&implicit_cast_warning, zero_context_text, zero_type_text);
       }
     }
     return backend_convert_expression_type(node, first_type);
@@ -158,7 +156,7 @@ check_pointer_to_integer_assignment:
   if ( compiler_options.dialect && (first_type->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_ENUM && !types_assignable(first_type, type_header, 0) )
   {
     enum_context_text = diagnostic_context_text(argument_index);
-    report_error_with_text(str_no_conversion_to_enumeration_t, (int)enum_context_text);
+    report_error_with_text(str_no_conversion_to_enumeration_t, enum_context_text);
   }
   if ( !argument_index || compiler_options.dialect )
   {
@@ -181,7 +179,7 @@ check_pointer_to_integer_assignment:
         {
           promotion_type_text = describe_type_for_message(first_type);
           promotion_context_text = diagnostic_context_text(argument_index);
-          report_format2_0x1b(&implicit_cast_warning, (int)promotion_context_text, promotion_type_text);
+          report_optional_warning_with_two_texts(&implicit_cast_warning, promotion_context_text, promotion_type_text);
         }
       }
     }
@@ -203,7 +201,7 @@ check_pointer_to_integer_assignment:
            || !constant_fits_width(value_node->constant_word, 8 * ccm_type_widths[target_integer_kind & 0xF])) )
         {
           narrowing_context_text = diagnostic_context_text(argument_index);
-          report_warning_with_text(&truncation_warning, (int)narrowing_context_text);
+          report_warning_with_text(&truncation_warning, narrowing_context_text);
         }
       }
     }

@@ -1,3 +1,4 @@
+/* Find an executable along a compiler search path. */
 #include "compiler_abi.h"
 #include "driver_source.h"
 
@@ -6,6 +7,8 @@ char *lib_strcpy(char *Destination, const char *Source);
 char *lib_strncpy(char *Destination, const char *Source, size_t Count);
 extern char search_path_directory_separator[];
 char *lib_strcat(char *Destination, const char *Source);
+char *lib_strchr(const char *Str, int Val);
+
 void find_on_path(int access_mode, const char *name, const char *paths,
                   char *found_path, int path_size)
 {
@@ -37,4 +40,22 @@ void find_on_path(int access_mode, const char *name, const char *paths,
     }
   }
   found_path[0] = 0;
+}
+
+void next_path_element(const char **cursor, const char **element, unsigned int *element_length)
+{
+  const char *separator;
+
+  *element = *cursor;
+  separator = lib_strchr(*cursor, ';');
+  if ( separator )
+  {
+    *element_length = separator - *cursor;
+    *cursor = separator + 1;
+  }
+  else
+  {
+    *element_length = lib_strlen(*cursor);
+    *cursor = 0;
+  }
 }

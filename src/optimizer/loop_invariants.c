@@ -32,7 +32,7 @@ void loop_invariants(SdsLoopRecord *loop)
 {
   if ( block_set_bits <= (unsigned int)block_ordinal_count || definition_set_bits <= definition_count )
   {
-    report_warning_with_text(loop_resource_limit_warning, (int)current_function_symbol->name);
+    report_warning_with_text(loop_resource_limit_warning, current_function_symbol->name);
     return;
   }
 

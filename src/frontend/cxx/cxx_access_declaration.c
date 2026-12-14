@@ -38,7 +38,7 @@ void cxx_access_declaration(SdsSymbol *derived_class, int requested_access)
     if (!base_path) {
         char *derived_name = cxx_class_name_text(derived_class);
         char *base_name = cxx_class_name_text(base_class);
-        report_error_with_two_texts(str_not_a_base_class_of, (int)base_name, (int)derived_name);
+        report_error_with_two_texts(str_not_a_base_class_of, base_name, derived_name);
         return;
     }
     if (ambiguous) {
@@ -50,7 +50,7 @@ void cxx_access_declaration(SdsSymbol *derived_class, int requested_access)
     SdsSymbol *member_path;
     ambiguous = cxx_find_member_in_class(base_class, &member, &member_path, &access, lookup_mode);
     if (ambiguous < 0) {
-        report_error_with_two_texts(str_not_base_member, (int)&identifier_text, (int)base_class->name);
+        report_error_with_two_texts(str_not_base_member, &identifier_text, base_class->name);
         return;
     }
     if (ambiguous)
@@ -64,7 +64,7 @@ void cxx_access_declaration(SdsSymbol *derived_class, int requested_access)
         for (SdsSymbol *overload = cxx_next_same_name_in_scope(member, 0);
              overload; overload = cxx_next_same_name_in_scope(overload, 0)) {
             if ((overload->flags & 0x1800u) != requested_access) {
-                report_error_with_text(str_overloaded_varying_access, (int)&identifier_text);
+                report_error_with_text(str_overloaded_varying_access, &identifier_text);
                 break;
             }
         }

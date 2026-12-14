@@ -35,7 +35,7 @@ SdsExpression *make_complement(SdsExpression *node)
   }
   else
   {
-    report_error_with_text(str_invalid_type_for, (int)complement_diagnostic_operator);
+    report_error_with_text(str_invalid_type_for, complement_diagnostic_operator);
     return make_int_constant(0);
   }
   return converted_operand;

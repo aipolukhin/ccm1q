@@ -103,7 +103,7 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
                 ccm_raw_template_message("private/protected member illegal in anonymous union");
             if (nominal_record_unflagged()) {
                 if (cxx_find_nested_tag(cxx_current_class, lookup_mode))
-                    report_error_with_text("member '%s' redefined", (int)&identifier_text);
+                    report_error_with_text("member '%s' redefined", &identifier_text);
                 cxx_declare_nested_type(&record->type_header, (record->record_class == SDS_SYMBOL_TYPEDEF) + 1);
                 if (record_class == 'b' && !(record->flags & 0x400u))
                     __builtin_memcpy(&record->payload, &object_size_or_member_offset, sizeof(unsigned int));
@@ -112,7 +112,7 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
             }
 
             if (ccm_find_internal_symbol(lookup_mode))
-                report_error_with_text("identifier '%s' redefined", (int)&identifier_text);
+                report_error_with_text("identifier '%s' redefined", &identifier_text);
             if (record_class == 'c' || (record->flags & 0x400u)) {
                 cxx_insert_symbol_at_scope(record, (short)scope_stack_top->scope_number);
                 break;
@@ -165,9 +165,9 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
                     : ccm_find_internal_symbol(lookup_mode | 1) != 0;
                 if (exists) {
                     if (record->flags & 0x80u)
-                        report_error_with_text("redefinition of tag '%s'", (int)&identifier_text);
+                        report_error_with_text("redefinition of tag '%s'", &identifier_text);
                     else if (record->flags & 0x4000u)
-                        report_error_with_text("invalid use of type '%s'", (int)&identifier_text);
+                        report_error_with_text("invalid use of type '%s'", &identifier_text);
                 }
             }
             if (nominal_record_unflagged())

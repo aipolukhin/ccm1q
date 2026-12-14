@@ -28,9 +28,9 @@ char narrow_comparison_type(unsigned char *kind_byte, int constant, int constant
   }
   other_width = ccm_type_widths[other_kind & CCM1Q_TYPE_BASE_MASK];
   if ( (other_kind & CCM1Q_TYPE_UNSIGNED) == 0 && (too_large_signed || !fits_signed(constant, 8 * other_width)) )
-    report_format_0x12(str_variable_being_compared_to_ou, (int)str_signed);
+    report_single_text_warning(str_variable_being_compared_to_ou, str_signed);
   if ( (other_kind & CCM1Q_TYPE_UNSIGNED) != 0 && (too_large_unsigned || !fits_unsigned(constant, 8 * other_width)) )
-    report_format_0x12(str_variable_being_compared_to_ou, (int)str_unsigned_6);
+    report_single_text_warning(str_variable_being_compared_to_ou, str_unsigned_6);
   result_code = other_kind & CCM1Q_TYPE_BASE_MASK;
   try_kind = other_kind & CCM1Q_TYPE_BASE_MASK;
   while ( try_kind )

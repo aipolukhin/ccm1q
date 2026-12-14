@@ -70,7 +70,7 @@ SdsSymbol *cxx_find_member(
       {
         lookup_class_name = cxx_class_name_text(lookup_class);
         qualifier_name = cxx_class_name_text(selected_record);
-        report_error_with_two_texts(str_not_a_base_class_of, (int)qualifier_name, (int)lookup_class_name);
+        report_error_with_two_texts(str_not_a_base_class_of, qualifier_name, lookup_class_name);
         return 0;
       }
       if ( ambiguity )

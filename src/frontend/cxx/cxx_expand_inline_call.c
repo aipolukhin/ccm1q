@@ -138,7 +138,7 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
   if ( (callee->flags & 0x4000) != 0 && callee->record_class != SDS_SYMBOL_MEMBER )
   {
     if ( compiler_options.warn_on_deferred_inline && (diagnostic_function_symbol->flags & 0x400) == 0 )
-      report_warning_with_text(str_inline_used_before_definition, (int)diagnostic_function_symbol->name);
+      report_warning_with_text(str_inline_used_before_definition, diagnostic_function_symbol->name);
     queue_cxx_static_initializer(diagnostic_function_symbol);
   }
   return 0;

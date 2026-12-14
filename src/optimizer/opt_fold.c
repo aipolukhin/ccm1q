@@ -434,7 +434,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
       }
       else if ( warning_enabled(compiler_options.discarded_code_warning_level, &unreachable_code_warning) )
       {
-        report_warning_with_text(&unreachable_code_warning, (int)str_exact_line_unknown);
+        report_warning_with_text(&unreachable_code_warning, str_exact_line_unknown);
       }
 drop_empty_block_labels:
       if ( (fold_flags & BRANCH_FOLD_UNREACHABLE_LABELS) != 0 )

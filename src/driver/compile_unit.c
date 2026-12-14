@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "object_type_encoding.h"
 #include "assembly_output.h"
 #include "symbol_kinds.h"
 #include "driver_diagnostics.h"
@@ -29,7 +30,6 @@ int lib_fputs(const char *text, CompilerStream *stream);
 extern char *option_directive;
 extern char list_off_directive[];
 unsigned int *tosssym(void);
-int toobj(int symbol, int second_pass);
 extern CompilerStream *final_output;
 extern CompilerStream debug_output_file;
 int stream_close_checked(CompilerStream *stream);
@@ -62,7 +62,7 @@ void compile_unit(void)
         tosssym();
         for (SdsSymbol *symbol = internal_symbol_head; symbol; symbol = symbol->next) {
             if (!(symbol->flags & SDS_SYMBOL_SUPPRESS_OUTPUT)) {
-                toobj((int)symbol, 0);
+                emit_object_record(symbol, 0);
             }
         }
     }

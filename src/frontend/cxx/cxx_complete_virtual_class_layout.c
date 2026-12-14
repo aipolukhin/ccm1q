@@ -141,13 +141,13 @@ void cxx_complete_virtual_class_layout(SdsSymbol *defining_class)
   {
     case MEMBER_POINTER_SINGLE_INHERITANCE:
       if ( (defining_class->flags & 0x4000000) != 0 )
-        report_error_with_text(str_specified_tmptr_single_but_tmp, (int)defining_class->name);
+        report_error_with_text(str_specified_tmptr_single_but_tmp, defining_class->name);
       else if ( (defining_class->flags & 0x2000000) != 0 )
-        report_error_with_text(str_specified_tmptr_single_but_tmp_2, (int)defining_class->name);
+        report_error_with_text(str_specified_tmptr_single_but_tmp_2, defining_class->name);
       break;
     case MEMBER_POINTER_MULTIPLE_INHERITANCE:
       if ( (defining_class->flags & 0x4000000) != 0 )
-        report_error_with_text(str_specified_tmptr_multiple_but_t_2, (int)defining_class->name);
+        report_error_with_text(str_specified_tmptr_multiple_but_t_2, defining_class->name);
       else
         defining_class->flags |= 0x2000000u;
       break;

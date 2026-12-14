@@ -116,7 +116,7 @@ int parse_asm_statement(char kind, int no_action)
           if ( resolved_symbol )
             current_text_record = split_asm_text_record(current_text_record, (SdsSymbol *)resolved_symbol);
           else
-            report_error_with_text(str_undeclared_symbol, (int)identifier_text);
+            report_error_with_text(str_undeclared_symbol, identifier_text);
         }
         ccm_restore_diagnostic_text(identifier_text, saved_identifier);
         if ( literal_end[0] )

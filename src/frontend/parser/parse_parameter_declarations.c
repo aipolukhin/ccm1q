@@ -68,7 +68,7 @@ int parse_parameter_declarations(void)
           if ( listing_open )
             listing_note_label(&identifier_text, 1);
           if ( parameter->type_header.kind_qualifiers )
-            report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+            report_error_with_text(str_identifier_redefined, &identifier_text);
           copy_type_header(&parameter->type_header, &parameter_type);
           if ( storage_class[0] == 84 )
             parameter->flags |= SDS_SYMBOL_PREFER_REGISTER;
@@ -76,7 +76,7 @@ int parse_parameter_declarations(void)
         }
         else
         {
-          report_error_with_text(str_parameter_omitted, (int)&identifier_text);
+          report_error_with_text(str_parameter_omitted, &identifier_text);
         }
       }
       while ( next_token() == TOKEN_COMMA );

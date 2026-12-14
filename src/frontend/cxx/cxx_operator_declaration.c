@@ -119,7 +119,7 @@ void cxx_operator_declaration(SdsSymbol *declaring_class, int method_specifier, 
     case 13:
     case 15:
       if ( !declaring_class )
-        report_error_with_text(str_must_be_member_function, (int)&identifier_text);
+        report_error_with_text(str_must_be_member_function, &identifier_text);
       if ( cxx_operator_symbol != 13 )
       {
 check_binary_parameter_count:
@@ -158,7 +158,7 @@ check_binary_parameter_count:
       }
       else
       {
-        report_error_with_text(str_must_be_member_function_2, (int)&identifier_text);
+        report_error_with_text(str_must_be_member_function_2, &identifier_text);
       }
       break;
     case 35:

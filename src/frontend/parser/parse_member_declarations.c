@@ -346,7 +346,7 @@ finish_member_type:
           if ( listing_open )
             listing_note_label(&identifier_text, 1);
           if ( !lib_strcmp(struct_record->name, &identifier_text) )
-            report_error_with_text(str_member_has_same_name_as_class, (int)&identifier_text);
+            report_error_with_text(str_member_has_same_name_as_class, &identifier_text);
           SdsSymbol *alias = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_TYPEDEF, 0);
           alias->type_header = member_type;
           if ( typedef_tag_type(alias, &member_type) )
@@ -358,7 +358,7 @@ finish_member_type:
         else if ( (char)member_storage == 89 )
         {
           if ( !lib_strcmp(struct_record->name, &identifier_text) )
-            report_error_with_text(str_member_has_same_name_as_class, (int)&identifier_text);
+            report_error_with_text(str_member_has_same_name_as_class, &identifier_text);
           if ( scope_stack_top->lookup_floor )
             ccm_raw_template_message(str_static_members_not_allowed_for_l);
           member_symbol = (unsigned int)add_member_symbol(struct_record, &member_type, member_access_flags);
@@ -525,7 +525,7 @@ read_member_access_specifier:
     else
     {
       aggregate_text = aggregate_kind_text(allocation_mode);
-      return report_error_with_text(str_invalid_empty, (int)aggregate_text);
+      return report_error_with_text(str_invalid_empty, aggregate_text);
     }
   }
   return result;

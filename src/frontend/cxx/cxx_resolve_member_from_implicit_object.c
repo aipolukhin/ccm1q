@@ -99,7 +99,7 @@ SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
   }
   else
   {
-    report_error_with_text(str_no_object_for_member, (int)member_out->name);
+    report_error_with_text(str_no_object_for_member, member_out->name);
     return make_int_constant(0);
   }
 }

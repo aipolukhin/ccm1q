@@ -146,7 +146,7 @@ invalid_member_pointer_conversion:
         if ( !types_assignable(source_type, target_type, 1)
           && cxx_next_same_name_in_scope(((SdsExpression *)source_type)->symbol, 0) )
         {
-          report_error_with_text(str_cannot_resolve_cast_of_overloade, (int)&(((SdsExpression *)source_type)->symbol)->name[0]);
+          report_error_with_text(str_cannot_resolve_cast_of_overloade, &(((SdsExpression *)source_type)->symbol)->name[0]);
         }
         cxx_check_member_function_address(*expression_slot, 0, 0);
       }

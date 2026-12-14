@@ -92,7 +92,7 @@ void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized)
             int converts_by_constructor = convert_by_constructor(object_type, (unsigned int **)&value, 0, 0);
             if (cxx_convert_class_value(&value_type, object_type, converts_by_constructor ? 0 : &value) &&
                 converts_by_constructor)
-                report_error_with_text(str_constructor_conversion_ambiguity, (int)cxx_class_name_text(owner));
+                report_error_with_text(str_constructor_conversion_ambiguity, cxx_class_name_text(owner));
         }
         if (is_struct_or_union_type(&value->type_header) &&
             struct_descriptor(&value->type_header) == (SdsTypeDescriptor *)owner) {

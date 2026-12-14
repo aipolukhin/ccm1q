@@ -22,15 +22,15 @@ void cxx_check_member_function_address(SdsExpression *function_expression, int a
   {
     if ( address_mode != -1 && (symbol->flags & 0x2000000) != 0 )
     {
-      report_error_with_text(str_cannot_use_static_member_funct, (int)diagnostic_context_text(argument_index));
+      report_error_with_text(str_cannot_use_static_member_funct, diagnostic_context_text(argument_index));
       return;
     }
     if ( (symbol->member_function_flags & 8) != 0 )
-      report_error_with_text(str_cannot_take_address_of_destruc, (int)diagnostic_context_text(argument_index));
+      report_error_with_text(str_cannot_take_address_of_destruc, diagnostic_context_text(argument_index));
   }
   else if ( !address_mode && symbol->record_class == SDS_SYMBOL_MEMBER && (symbol->flags & 0x2000000) == 0 )
   {
-    report_error_with_text(str_cannot_use_nonstatic_member_fu, (int)diagnostic_context_text(argument_index));
+    report_error_with_text(str_cannot_use_nonstatic_member_fu, diagnostic_context_text(argument_index));
     return;
   }
 

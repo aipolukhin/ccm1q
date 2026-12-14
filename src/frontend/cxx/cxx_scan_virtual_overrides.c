@@ -58,7 +58,7 @@ int cxx_scan_virtual_overrides(SdsSymbol *base_cursor, SdsTypeHeader *requested_
               if ( comparison <= 0 )
                 incompatible_formals = 1;
               else
-                report_error_with_text(str_function_differs_from_virtu, (int)candidate_method->name);
+                report_error_with_text(str_function_differs_from_virtu, candidate_method->name);
             }
             else
             {
@@ -78,7 +78,7 @@ int cxx_scan_virtual_overrides(SdsSymbol *base_cursor, SdsTypeHeader *requested_
         }
         while ( candidate_method );
         if ( incompatible_formals && !compatible_formals )
-          report_warning_with_text(&str_may_hide_virtual_function, (int)first_method->name);
+          report_warning_with_text(&str_may_hide_virtual_function, first_method->name);
       }
     }
     if ( !matched_override )

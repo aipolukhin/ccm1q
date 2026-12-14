@@ -31,7 +31,7 @@ SdsExpression *check_const_assignments(SdsExpression *node)
         if ( compiler_options.dialect )
           ccm_raw_template_message(str_assigning_to_a_variable_declared);
         else
-          report_message_0x12(str_assigning_to_a_variable_declared);
+          report_warning_message(str_assigning_to_a_variable_declared);
       }
       const_assignment_allowed = 0;
       check_const_assignments(node->right_operand);

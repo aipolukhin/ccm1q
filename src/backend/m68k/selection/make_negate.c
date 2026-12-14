@@ -39,7 +39,7 @@ SdsExpression *make_negate(SdsExpression *operand)
   }
   else
   {
-    report_error_with_text(str_invalid_type_for, (int)str_op_negate);
+    report_error_with_text(str_invalid_type_for, str_op_negate);
     return make_int_constant(0);
   }
   return promoted_operand;

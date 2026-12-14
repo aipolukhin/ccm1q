@@ -26,9 +26,9 @@ void cxx_check_union_member(SdsTypeHeader *member_type)
                                     && cxx_user_assignment_operator;
     ccm_restore_diagnostic_text(&identifier_text, saved_member_name);
     if (has_constructor)
-        report_error_with_text(str_union_member_constructor, (int)&identifier_text);
+        report_error_with_text(str_union_member_constructor, &identifier_text);
     if (needs_destruction)
-        report_error_with_text(str_union_member_destructor, (int)&identifier_text);
+        report_error_with_text(str_union_member_destructor, &identifier_text);
     if (has_user_assignment)
-        report_error_with_text(str_union_member_assignment, (int)&identifier_text);
+        report_error_with_text(str_union_member_assignment, &identifier_text);
 }

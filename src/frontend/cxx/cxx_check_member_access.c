@@ -132,7 +132,7 @@ char cxx_check_member_access(
               {
                 if ( !cxx_current_class )
                 {
-                  access_result = report_error_with_text(str_is_not_accessible, (int)member_record->name);
+                  access_result = report_error_with_text(str_is_not_accessible, member_record->name);
                   return access_result;
                 }
                 receiver_class = cxx_current_class;
@@ -165,9 +165,9 @@ char cxx_check_member_access(
             lib_strncat(member_name, member_owner->name, 0xFEu);
           owner_name = cxx_class_name_text(member_owner);
           if ( diagnose_inaccessible_non_member )
-            access_result = report_warning_with_two_texts(str_is_not_accessible_3, (int)owner_name, (int)member_name);
+            access_result = report_warning_with_two_texts(str_is_not_accessible_3, owner_name, member_name);
           else
-            access_result = report_error_with_two_texts(str_is_not_accessible_3, (int)owner_name, (int)member_name);
+            access_result = report_error_with_two_texts(str_is_not_accessible_3, owner_name, member_name);
         }
       }
     }

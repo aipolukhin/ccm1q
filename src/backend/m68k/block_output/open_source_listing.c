@@ -27,7 +27,7 @@ int open_source_listing(char *FileName)
   }
   else
   {
-    result = report_format_0x12(str_unable_to_read, (int)FileName);
+    result = report_single_text_warning(str_unable_to_read, FileName);
     source_listing_open = 0;
   }
   listing_saved_position = 0;

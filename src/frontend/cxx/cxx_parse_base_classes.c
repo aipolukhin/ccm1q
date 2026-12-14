@@ -95,7 +95,7 @@ int cxx_parse_base_classes(SdsSymbol *derived_class, int private_default)
           existing_base_type = ccm_function_descriptor(&record->type_header);
           if ( existing_base_type == target_class )
           {
-            report_error_with_text(str_specified_as_base_class_mor, (int)&identifier_text);
+            report_error_with_text(str_specified_as_base_class_mor, &identifier_text);
             target_class = 0;
             break;
           }
@@ -105,7 +105,7 @@ int cxx_parse_base_classes(SdsSymbol *derived_class, int private_default)
           class_kind_or_relationship = cxx_class_base_relationship((SdsSymbol *)target_class, derived_class);
           if ( class_kind_or_relationship == 1 || class_kind_or_relationship == 2 && !virtual_base_token )
           {
-            report_error_with_text(str_inaccessible_base_of_previ, (int)&identifier_text);
+            report_error_with_text(str_inaccessible_base_of_previ, &identifier_text);
           }
           else
           {

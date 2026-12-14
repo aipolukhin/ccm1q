@@ -205,7 +205,7 @@ clear_source_name_hook
 init_diagnostics
 fatal_error_exit
 error_resync
-report_message_0x29
+report_internal_message
 pragma_srcpath
 pragma_srcfile
 scan_signed_decimal
@@ -846,7 +846,7 @@ ccm_find_internal_symbol
 find_member_record
 get_local_data
 tosssym
-toobj
+emit_object_record
 push_object_mode
 pop_object_mode
 put_type_record_reference
@@ -1027,14 +1027,14 @@ check_stream_error
 hex_digits
 hex_text
 format_number
-report_message_0x12
+report_warning_message
 fits_unsigned
 fits_signed
 constant_fits_width
 fits_kind
 fold_to_width
-report_format2_0x1b
-report_format_0x12
+report_optional_warning_with_two_texts
+report_single_text_warning
 float_words_nonzero
 double_is_infinite
 double_is_denormal
@@ -1106,8 +1106,7 @@ ccm_decode_fp
 ccm1q_encode_pair
 flush_stdout
 find_executable
-find_on_path
-next_path_element
+path_search
 file_accessible
 environment_value
 put_stderr_char

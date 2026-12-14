@@ -67,7 +67,7 @@ SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_p
         if (!path) {
             const char *object_name = cxx_class_name_text(object_class);
             const char *owner_name = cxx_class_name_text(declaring_class);
-            report_error_with_two_texts(str_not_a_base_class_of, (int)owner_name, (int)object_name);
+            report_error_with_two_texts(str_not_a_base_class_of, owner_name, object_name);
             return make_int_constant(0);
         }
         if (ambiguous)

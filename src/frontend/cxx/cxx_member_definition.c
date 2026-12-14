@@ -177,12 +177,12 @@ SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int
       }
       else
       {
-        report_error_with_text(str_type_mismatch_on, (int)identifier_text);
+        report_error_with_text(str_type_mismatch_on, identifier_text);
       }
     }
     else
     {
-      report_error_with_text(str_not_static_or_function_memb, (int)identifier_text);
+      report_error_with_text(str_not_static_or_function_memb, identifier_text);
     }
     if ( explicit_storage_class )
       ccm_raw_template_message(str_invalid_storage_class_for_member_2);
@@ -191,7 +191,7 @@ SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int
   }
   else
   {
-    report_error_with_text(str_undefined_member, (int)identifier_text);
+    report_error_with_text(str_undefined_member, identifier_text);
   }
   return matching_member_function;
 }

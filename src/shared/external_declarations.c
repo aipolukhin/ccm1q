@@ -158,7 +158,7 @@ int external_declarations(int scope_kind, char default_storage, int inside_linka
       return has_initializers;
     if ( storage_class_seen[0] == TOKEN_KEYWORD_VIRTUAL || storage_class_seen[0] == TOKEN_KEYWORD_FRIEND )
     {
-      report_error_with_text(str_valid_only_inside_class, (int)(storage_class_seen[0] == TOKEN_KEYWORD_VIRTUAL ? str_virtual : str_friend));
+      report_error_with_text(str_valid_only_inside_class, (storage_class_seen[0] == TOKEN_KEYWORD_VIRTUAL ? str_virtual : str_friend));
       storage_class_seen[0] = 0;
     }
     if ( scope_kind == DECLARATION_FILE_SCOPE )
@@ -385,18 +385,18 @@ determine_declaration_storage:
                 label_id = declared_symbol->generated_label;
                 previous_type = declared_symbol->type_header;
                 if ( !types_assignable((unsigned int *)&type_header, (unsigned int *)&previous_type, compiler_options.dialect != 0) )
-                  report_error_with_text(str_type_mismatch_on, (int)&identifier_text);
+                  report_error_with_text(str_type_mismatch_on, &identifier_text);
                 if ( compiler_options.dialect )
                 {
                   if ( (storage_class == TOKEN_KEYWORD_STATIC
                       && !(declared_symbol->flags & SDS_SYMBOL_INTERNAL_LINKAGE))
                     || cxx_linkage_differs(declared_symbol) )
-                    report_error_with_text(str_inconsistent_linkage_for, (int)&identifier_text);
+                    report_error_with_text(str_inconsistent_linkage_for, &identifier_text);
                 }
               }
               else
               {
-                report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+                report_error_with_text(str_identifier_redefined, &identifier_text);
               }
             }
             if ( !storage_class && effective_storage == TOKEN_KEYWORD_STATIC && !declared_symbol )
@@ -493,7 +493,7 @@ determine_declaration_storage:
               if ( ccm_qualifier_test(&type_header, CCM1Q_TYPE_CONST, 1u) )
               {
                 if ( compiler_options.dialect && !cxx_class_has_constructor(&type_header) )
-                  report_error_with_text(str_missing_initializer_for_const, (int)&identifier_text);
+                  report_error_with_text(str_missing_initializer_for_const, &identifier_text);
                 initializer_space_kind = data_space_kind;
                 if ( compiler_options.dialect && scope_kind == DECLARATION_FILE_SCOPE )
                   redirect_static_initializer_actions(data_space_kind == 4 ? 0x11 : 0);
@@ -522,7 +522,7 @@ determine_declaration_storage:
           }
           existing_symbol = ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
           if ( existing_symbol )
-            report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+            report_error_with_text(str_identifier_redefined, &identifier_text);
           if ( listing_open )
             listing_note_label(&identifier_text, 1);
           declared_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_REGISTER_OBJECT, 1);
@@ -536,7 +536,7 @@ determine_declaration_storage:
 check_redefined_symbol:
           existing_symbol = ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
           if ( existing_symbol )
-            report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+            report_error_with_text(str_identifier_redefined, &identifier_text);
           if ( listing_open )
             listing_note_label(&identifier_text, 1);
           declared_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_FRAME_OBJECT, 1);
@@ -560,7 +560,7 @@ check_redefined_symbol:
               if ( cxx_initialize_declared_object(declared_symbol, scope_kind) )
                 has_initializers = 1;
               if ( ccm_qualifier_test(&type_header, CCM1Q_TYPE_CONST, 1u) && !cxx_class_has_constructor(&type_header) )
-                report_error_with_text(str_missing_initializer_for_const, (int)&identifier_text);
+                report_error_with_text(str_missing_initializer_for_const, &identifier_text);
               if ( derivation_has_kind8(&type_header) )
                 ccm_raw_template_message(str_reference_must_be_initialized);
             }
@@ -621,7 +621,7 @@ report_missing_declaration_name:
       case TOKEN_KEYWORD_TYPEDEF:
         existing_symbol = ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
         if ( existing_symbol && (!compiler_options.dialect || !types_assignable((unsigned int *)&existing_symbol->type_header, (unsigned int *)&type_header, 1)) )
-          report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+          report_error_with_text(str_identifier_redefined, &identifier_text);
         if ( listing_open )
           listing_note_label(&identifier_text, 1);
         declared_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_TYPEDEF, 1);

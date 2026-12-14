@@ -32,7 +32,7 @@ int typedef_tag_type(SdsSymbol *typedef_record, SdsTypeHeader *type_header)
             int existing = nominal_record_unflagged()
                 ? (int)cxx_find_nested_tag(cxx_current_class, 1) : (int)ccm_find_internal_symbol(5);
             if (existing)
-                report_error_with_text(str_type_already_defined, (int)&identifier_text);
+                report_error_with_text(str_type_already_defined, &identifier_text);
         }
         return 0;
     }
@@ -46,7 +46,7 @@ int typedef_tag_type(SdsSymbol *typedef_record, SdsTypeHeader *type_header)
             int existing = nominal_record_unflagged()
                 ? (int)cxx_find_nested_tag(cxx_current_class, 1) : (int)ccm_find_internal_symbol(5);
             if (existing)
-                report_error_with_text(str_type_already_defined, (int)&identifier_text);
+                report_error_with_text(str_type_already_defined, &identifier_text);
             SdsSymbol *alias;
             if (cxx_current_class)
                 alias = ccm_create_internal_symbol(&identifier_text, record_class, 0);

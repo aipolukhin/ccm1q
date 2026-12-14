@@ -22,6 +22,6 @@ int cxx_validate_implicit_member_object(SdsSymbol *member_record)
   {
     return 0;
   }
-  report_error_with_text(str_no_object_for_member, (int)&identifier_text);
+  report_error_with_text(str_no_object_for_member, &identifier_text);
   return 1;
 }

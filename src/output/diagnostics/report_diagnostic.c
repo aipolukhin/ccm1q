@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "driver_diagnostics.h"
 
-extern char diagnostic_message;
+extern char diagnostic_message[512];
 extern int native_errno;
 extern int enabled_warning_classes;
 extern int error_count;
@@ -51,37 +51,37 @@ char report_diagnostic(unsigned int flags)
   char *message;
 
   warning_class = 0;
-  message = &diagnostic_message;
+  message = diagnostic_message;
   saved_position = native_errno;
-  if ( diagnostic_message && diagnostic_message < 32 )
+  if ( diagnostic_message[0] && diagnostic_message[0] < 32 )
   {
-    warning_class = diagnostic_message;
+    warning_class = diagnostic_message[0];
     ++message;
   }
   /* The diagnostics shift uses CL, including for a signed class byte. */
   unsigned int class_bit = 1u << ((unsigned int)warning_class & 31);
-  if ( (flags & 0x38) == 0x18 && (class_bit & enabled_warning_classes) != 0 )
-    flags = flags & 0xFFFFFFE4 | 9;
-  switch ( flags & 7 )
+  if ( (flags & SDS_DIAGNOSTIC_KIND_MASK) == SDS_DIAGNOSTIC_KIND_OPTIONAL_WARNING && (class_bit & enabled_warning_classes) != 0 )
+    flags = (flags & ~SDS_DIAGNOSTIC_OPTIONAL_WARNING) | SDS_DIAGNOSTIC_ERROR;
+  switch ( flags & SDS_DIAGNOSTIC_COUNT_MASK )
   {
-    case 1u:
+    case SDS_DIAGNOSTIC_COUNT_ERROR:
       if ( ++error_count > 30000 )
         --error_count;
       break;
-    case 2u:
+    case SDS_DIAGNOSTIC_COUNT_WARNING:
       ++warning_count;
       break;
-    case 3u:
+    case SDS_DIAGNOSTIC_COUNT_OPTIONAL_WARNING:
       ++optional_warning_count;
       break;
-    case 4u:
+    case SDS_DIAGNOSTIC_COUNT_OTHER:
       ++other_diagnostic_count;
       break;
     default:
       break;
   }
-  const unsigned int severity = flags & 0x38;
-  if ( severity == 0x18 )
+  const unsigned int severity = flags & SDS_DIAGNOSTIC_KIND_MASK;
+  if ( severity == SDS_DIAGNOSTIC_KIND_OPTIONAL_WARNING )
   {
     if ( suppress_info )
       return suppress_info;
@@ -90,7 +90,7 @@ char report_diagnostic(unsigned int flags)
   }
 
   char status = (char)severity;
-  if ( severity == 0x10 )
+  if ( severity == SDS_DIAGNOSTIC_KIND_WARNING )
   {
     status = suppress_warnings;
     if ( status )
@@ -105,26 +105,26 @@ char report_diagnostic(unsigned int flags)
     status = source_position_hook(flags);
     diagnostic_hook_active = 0;
   }
-  if ( (flags & 0x40) == 0 )
+  if ( (flags & SDS_DIAGNOSTIC_SUPPRESS_TEXT) == 0 )
   {
-    switch ( flags & 0x38 )
+    switch ( flags & SDS_DIAGNOSTIC_KIND_MASK )
     {
-      case 8u:
+      case SDS_DIAGNOSTIC_KIND_ERROR:
         kind_text = str_error;
         break;
-      case 0x10u:
+      case SDS_DIAGNOSTIC_KIND_WARNING:
         kind_text = str_warning;
         break;
-      case 0x18u:
+      case SDS_DIAGNOSTIC_KIND_OPTIONAL_WARNING:
         kind_text = information_kind_text;
         break;
-      case 0x20u:
+      case SDS_DIAGNOSTIC_KIND_OTHER:
         kind_text = str_other;
         break;
-      case 0x28u:
+      case SDS_DIAGNOSTIC_KIND_INTERNAL:
         kind_text = str_internal;
         break;
-      case 0x38u:
+      case SDS_DIAGNOSTIC_KIND_ALTERNATE:
         kind_text = (char *)alternate_diagnostic_kind_text;
         break;
       default:
@@ -156,7 +156,7 @@ char report_diagnostic(unsigned int flags)
       put_stderr_string(diagnostic_function_name);
       put_stderr_string(diagnostic_function_name_separator);
     }
-    if ( (flags & 0x80u) == 0 )
+    if ( (flags & SDS_DIAGNOSTIC_APPEND_SYSTEM_ERROR) == 0 )
     {
       put_stderr_string(message);
       put_stderr_char(10);
@@ -180,7 +180,7 @@ char report_diagnostic(unsigned int flags)
     status = resync_hook(flags);
     diagnostic_hook_active = 0;
   }
-  if ( (flags & 0x200) != 0 )
+  if ( (flags & SDS_DIAGNOSTIC_TERMINATE) != 0 )
   {
     if ( fatal_exit_hook )
       fatal_exit_hook();

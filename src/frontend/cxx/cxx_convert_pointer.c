@@ -30,7 +30,7 @@ SdsExpression *cxx_convert_pointer(SdsTypeHeader *target_type, SdsExpression *ex
   ccm_header_base_step(&expression->type_header, &source_pointee);
   if ( derivation_has_kind16(&expression->type_header) && !header_is_function(&source_pointee) )
   {
-    report_error_with_text(str_incompatible_pointer_types, (int)diagnostic_context_text(argument_index));
+    report_error_with_text(str_incompatible_pointer_types, diagnostic_context_text(argument_index));
     return 0;
   }
   if ( ccm_qualifier_test(&target_pointee, 0xc0, 3)
@@ -61,20 +61,20 @@ SdsExpression *cxx_convert_pointer(SdsTypeHeader *target_type, SdsExpression *ex
       make_pointer_type(&target_pointee, &expression->type_header);
       return expression;
     }
-    report_error_with_text(str_incompatible_function_pointers, (int)diagnostic_context_text(argument_index));
+    report_error_with_text(str_incompatible_function_pointers, diagnostic_context_text(argument_index));
   }
   else if ( derivation_has_kind16(&expression->type_header)
     || (ccm_qualifier_test(&source_pointee, 0x40, 1) && !ccm_qualifier_test(&target_pointee, 0x40, 1))
     || (ccm_qualifier_test(&source_pointee, 0x80, 2) && !ccm_qualifier_test(&target_pointee, 0x80, 2))
     || !header_is_void((unsigned char *)&target_pointee) )
   {
-    report_error_with_text(str_incompatible_pointer_types, (int)diagnostic_context_text(argument_index));
+    report_error_with_text(str_incompatible_pointer_types, diagnostic_context_text(argument_index));
   }
   else if ( header_is_function(&source_pointee) )
   {
     const int source_width = backend_type_size_bytes(&expression->type_header);
     if ( source_width > backend_type_size_bytes(target_type) )
-      report_error_with_text(str_incompatible_pointer_types, (int)diagnostic_context_text(argument_index));
+      report_error_with_text(str_incompatible_pointer_types, diagnostic_context_text(argument_index));
   }
   return backend_convert_expression_type(expression, target_type);
 }

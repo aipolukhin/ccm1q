@@ -99,7 +99,7 @@ static void trace_instruction_result(SdsExpression *node)
 
 static _Noreturn void fail_instruction_selection(SdsExpression *node)
 {
-  report_message_0x29(str_coding);
+  report_internal_message(str_coding);
   side_expression(node, 0, &error_output_file);
   report_internal_error(str_coding);
 }

@@ -232,7 +232,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
     {
       if ( definition_token == 89 && (symbol->flags & 1) == 0 || symbol->declared_linkage != current_storage_class )
       {
-        report_warning_with_text(&inline_function_linkage_warning, (int)&identifier_text);
+        report_warning_with_text(&inline_function_linkage_warning, &identifier_text);
         cursor->flags |= 1u;
         needs_redeclaration_fixup = 1;
       }
@@ -257,7 +257,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
         && (prior_descriptor->flags_and_parameter_count & 1) == 0
         && lib_strcmp(&identifier_text, prototype_warning_main_name) )
       {
-        report_format2_0x1b(&str_without_prototype, (int)&identifier_text, (int)str_definition);
+        report_optional_warning_with_two_texts(&str_without_prototype, &identifier_text, str_definition);
       }
       if ( (prior_descriptor->flags_and_parameter_count & 1) != 0 )
         definition_descriptor->flags_and_parameter_count |= 1u;
@@ -273,7 +273,7 @@ incompatible_prototype:
         cxx_report_overload_mismatch(&function_type, &comparison_type);
         goto finish_function_declaration;
       }
-      report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+      report_error_with_text(str_identifier_redefined, &identifier_text);
     }
   }
   else if ( definition_token != 89
@@ -281,7 +281,7 @@ incompatible_prototype:
          && warning_enabled(compiler_options.additional_warning_level, &str_without_prototype)
          && lib_strcmp(&identifier_text, missing_prototype_main_name) )
   {
-    report_format2_0x1b(&str_without_prototype, (int)&identifier_text, (int)str_definition_6);
+    report_optional_warning_with_two_texts(&str_without_prototype, &identifier_text, str_definition_6);
   }
 finish_function_declaration:
   if ( cxx_function_record )
@@ -354,7 +354,7 @@ finish_function_declaration:
   for ( label_cursor = label_list; label_cursor; label_cursor = label_cursor->next )
   {
     if ( label_cursor->state == SDS_GOTO_LABEL_UNRESOLVED )
-      report_error_with_text(str_goto_label_was_not_defined, (int)label_cursor->name);
+      report_error_with_text(str_goto_label_was_not_defined, label_cursor->name);
   }
   for ( cursor = local_declaration_head->next; cursor; cursor = cursor->next )
   {
@@ -368,7 +368,7 @@ finish_function_declaration:
     else if ( symbol->record_class == SDS_SYMBOL_FRAME_OBJECT || symbol->record_class == SDS_SYMBOL_REGISTER_OBJECT || symbol->record_class == SDS_SYMBOL_SPLIT_OBJECT )
     {
       if ( warning_enabled(compiler_options.additional_warning_level, str_unused_symbol_in_function) && (symbol->flags & 0x40000A) == 0 )
-        report_format2_0x1b(str_unused_symbol_in_function, (int)symbol->name, (int)current_function_symbol->name);
+        report_optional_warning_with_two_texts(str_unused_symbol_in_function, symbol->name, current_function_symbol->name);
       cursor->flags |= 8u;
       if ( (statement_kinds_seen & ~SDS_INLINE_BODY_RETURN_EXPRESSION) != 0 || !single_expression_record )
         cursor->flags &= ~2u;

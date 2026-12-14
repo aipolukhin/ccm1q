@@ -14,7 +14,7 @@ SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression
   SdsSymbol *constructor = first_constructor_record(class_record);
   if ( !constructor )
   {
-    report_error_with_text(str_no_constructor_defined_for_class, (int)cxx_class_name_text(class_record));
+    report_error_with_text(str_no_constructor_defined_for_class, cxx_class_name_text(class_record));
     return 0;
   }
   if ( check_access )

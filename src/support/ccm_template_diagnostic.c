@@ -6,5 +6,5 @@ extern char diagnostic_message[512];
 void ccm_template_diagnostic(const char *format, const char *text)
 {
   lib_sprintf(diagnostic_message, format, text);
-  report_diagnostic(0x229u);
+  report_diagnostic(SDS_DIAGNOSTIC_INTERNAL | SDS_DIAGNOSTIC_TERMINATE);
 }

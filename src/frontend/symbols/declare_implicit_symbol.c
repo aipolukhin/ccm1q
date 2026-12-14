@@ -45,14 +45,14 @@ SdsSymbol *declare_implicit_symbol(SdsTypeHeader *type_header,
         if ( compiler_options.dialect )
           cxx_report_overload_mismatch(type_header, &previous_type);
         else if ( isfcncd(type_header) || isfcncd(&previous_type) )
-          report_error_with_text(str_type_mismatch_on, (int)&identifier_text);
+          report_error_with_text(str_type_mismatch_on, &identifier_text);
         else
-          report_format_0x12(str_type_mismatch_on, (int)&identifier_text);
+          report_single_text_warning(str_type_mismatch_on, &identifier_text);
       }
       if ( compiler_options.dialect )
       {
         if ( cxx_linkage_differs(symbol) )
-          report_error_with_text(str_inconsistent_linkage_for, (int)&identifier_text);
+          report_error_with_text(str_inconsistent_linkage_for, &identifier_text);
         if ( current_storage_class != 1 )
           symbol->declared_linkage = current_storage_class;
       }
@@ -71,12 +71,12 @@ SdsSymbol *declare_implicit_symbol(SdsTypeHeader *type_header,
         if ( compiler_options.dialect )
           cxx_report_overload_mismatch(type_header, &previous_type);
         else
-          report_format_0x12(str_type_mismatch_on, (int)&identifier_text);
+          report_single_text_warning(str_type_mismatch_on, &identifier_text);
       }
       if ( compiler_options.dialect )
       {
         if ( cxx_linkage_differs(symbol) )
-          report_error_with_text(str_inconsistent_linkage_for, (int)&identifier_text);
+          report_error_with_text(str_inconsistent_linkage_for, &identifier_text);
         if ( current_storage_class != 1 )
           symbol->declared_linkage = current_storage_class;
       }
@@ -87,7 +87,7 @@ SdsSymbol *declare_implicit_symbol(SdsTypeHeader *type_header,
     }
     else
     {
-      report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+      report_error_with_text(str_identifier_redefined, &identifier_text);
     }
   }
 
@@ -113,12 +113,12 @@ SdsSymbol *declare_implicit_symbol(SdsTypeHeader *type_header,
             && (symbol->flags & SDS_SYMBOL_LOOKUP_RESTRICTED_TO_SCOPE)
             && scope_stack_top->scope_number != symbol->payload )
           {
-            report_format_0x12(str_using_previous_type_for, (int)&identifier_text);
+            report_single_text_warning(str_using_previous_type_for, &identifier_text);
             type_header = &previous_type;
           }
           else
           {
-            report_format_0x12(str_type_mismatch_on, (int)&identifier_text);
+            report_single_text_warning(str_type_mismatch_on, &identifier_text);
           }
         }
         if ( header_is_function(type_header) && header_is_function(&previous_type) )
@@ -134,7 +134,7 @@ SdsSymbol *declare_implicit_symbol(SdsTypeHeader *type_header,
       }
       else
       {
-        report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+        report_error_with_text(str_identifier_redefined, &identifier_text);
       }
     }
   }

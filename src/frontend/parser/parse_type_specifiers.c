@@ -402,11 +402,11 @@ start_tagged_type:
               if ( tag_record->record_class == tag_kind )
               {
                 if ( compiler_options.dialect && (tag_record->flags & 0x4000) != 0 )
-                  report_error_with_text(str_invalid_use_of_type, (int)&identifier_text);
+                  report_error_with_text(str_invalid_use_of_type, &identifier_text);
               }
               else
               {
-                report_error_with_text(str_tag_already_defined, (int)&identifier_text);
+                report_error_with_text(str_tag_already_defined, &identifier_text);
               }
             }
             else
@@ -414,7 +414,7 @@ start_tagged_type:
               if ( listing_open )
                 listing_note_label(&identifier_text, 0);
               if ( compiler_options.dialect && cxx_tag_conflicts_with_typedef() )
-                report_error_with_text(str_type_already_defined, (int)&identifier_text);
+                report_error_with_text(str_type_already_defined, &identifier_text);
               if ( nominal_record_unflagged() && token_value == TOKEN_SEMICOLON )
               {
                 tag_record = tag_symbol = ccm_create_internal_symbol(&identifier_text, tag_kind, 0);
@@ -449,13 +449,13 @@ start_tagged_type:
             if ( (tag_record->flags & 0x80u) == 0 )
             {
               if ( compiler_options.dialect && (tag_record->flags & 0x4000) != 0 )
-                report_error_with_text(str_invalid_use_of_type_3, (int)&identifier_text);
+                report_error_with_text(str_invalid_use_of_type_3, &identifier_text);
               else
                 outer_tag = tag_symbol;
             }
             else
             {
-              report_error_with_text(str_redefinition_of_tag, (int)&identifier_text);
+              report_error_with_text(str_redefinition_of_tag, &identifier_text);
             }
           }
           if ( listing_open )
@@ -472,7 +472,7 @@ start_tagged_type:
           }
         }
         if ( compiler_options.dialect && identifier_text && !tag_symbol && !outer_tag && cxx_tag_conflicts_with_typedef() )
-          report_error_with_text(str_type_already_defined, (int)&identifier_text);
+          report_error_with_text(str_type_already_defined, &identifier_text);
         symbol_tail_before = (int)internal_symbol_tail;
         if ( nominal_record_unflagged() )
         {

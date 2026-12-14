@@ -82,7 +82,7 @@ void cxx_finalize_translation_unit(void)
       {
         cursor = static_function_block->records[i];
         if ( cursor->record_class == 1 )
-          report_error_with_text(str_static_function_not_defined, (int)cursor->name);
+          report_error_with_text(str_static_function_not_defined, cursor->name);
       }
       static_function_block = static_function_block->next;
     }

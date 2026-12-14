@@ -86,7 +86,7 @@ SdsTypeHeader *fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *second_heade
       break;
     case 49:
       if ( parameter_bytes(descriptor) != (first_descriptor_word & 0x1FFFCu) >> 2 )
-        report_error_with_text(&differing_function_argument_size_warning, (int)&identifier_text);
+        report_error_with_text(&differing_function_argument_size_warning, &identifier_text);
       descriptor->flags_and_parameter_count |= 2u;
       ccm_set_descriptor_count(descriptor, (first_descriptor_word & 0x1FFFCu) >> 2, &identifier_text, 1);
       result = second_header;
@@ -101,7 +101,7 @@ keep_original_argument_type:
     case 55:
     case 63:
       if ( (first_descriptor_word & 0x1FFFC) != (second_word & 0x1FFFC) )
-        report_error_with_text(&differing_function_argument_size_warning, (int)&identifier_text);
+        report_error_with_text(&differing_function_argument_size_warning, &identifier_text);
       result = second_header;
       break;
     case 56:

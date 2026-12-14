@@ -190,7 +190,7 @@ static unsigned int parse_named_statement(unsigned int statement_flags, unsigned
     label_record = find_label_record(&identifier_text);
     if ( label_record->state == SDS_GOTO_LABEL_DEFINED )
     {
-      report_error_with_text(str_statement_label_already_use, (int)&identifier_text);
+      report_error_with_text(str_statement_label_already_use, &identifier_text);
     }
     else
     {
@@ -487,7 +487,7 @@ static unsigned int parse_do_statement(unsigned int statement_flags)
   body_flags = statement((do_flags & (SDS_PARSE_NO_ACTIONS | SDS_PARSE_ALLOW_CASE))
                         | SDS_PARSE_ALLOW_BREAK | SDS_PARSE_ALLOW_CONTINUE);
   if ( compiler_options.dialect && (body_flags & SDS_STATEMENT_IS_DECLARATION) != 0 )
-    report_error_with_text(str_statement_after_cannot_be_d, (int)keyword_do_text);
+    report_error_with_text(str_statement_after_cannot_be_d, keyword_do_text);
   if ( next_token() == TOKEN_KEYWORD_WHILE )
   {
     if ( compiler_options.dialect )
@@ -737,7 +737,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
     body_flags = statement(for_body_unreached | (for_flags & (SDS_PARSE_NO_ACTIONS | SDS_PARSE_ALLOW_CASE))
                            | SDS_PARSE_CONTROLLED_STATEMENT | SDS_PARSE_ALLOW_BREAK | SDS_PARSE_ALLOW_CONTINUE);
     if ( compiler_options.dialect && (body_flags & SDS_STATEMENT_IS_DECLARATION) != 0 )
-      report_error_with_text(str_statement_after_cannot_be_d, (int)keyword_for_text);
+      report_error_with_text(str_statement_after_cannot_be_d, keyword_for_text);
     if ( condition_constant && constant_truth && (body_flags & SDS_STATEMENT_HAS_BREAK) == 0 )
       result_flags = SDS_STATEMENT_UNREACHABLE;
   }
@@ -904,7 +904,7 @@ static unsigned int parse_if_statement(unsigned int statement_flags)
   body_flags = statement(then_body_unreached | if_flags | SDS_PARSE_CONTROLLED_STATEMENT);
   if ( (body_flags & SDS_STATEMENT_IS_DECLARATION) != 0 )
   {
-    report_error_with_text(str_statement_after_cannot_be_d, (int)keyword_if_text);
+    report_error_with_text(str_statement_after_cannot_be_d, keyword_if_text);
     body_flags &= ~SDS_STATEMENT_IS_DECLARATION;
   }
   result_flags = body_flags;
@@ -934,7 +934,7 @@ static unsigned int parse_if_statement(unsigned int statement_flags)
     body_flags = statement(else_body_unreached | if_flags | SDS_PARSE_CONTROLLED_STATEMENT);
     if ( (body_flags & SDS_STATEMENT_IS_DECLARATION) != 0 )
     {
-      report_error_with_text(str_statement_after_cannot_be_d, (int)keyword_else_text);
+      report_error_with_text(str_statement_after_cannot_be_d, keyword_else_text);
       body_flags &= ~SDS_STATEMENT_IS_DECLARATION;
     }
     result_flags = (unsigned char)result_flags & (unsigned char)body_flags & SDS_STATEMENT_UNREACHABLE | (result_flags | body_flags) & ~SDS_STATEMENT_UNREACHABLE;
@@ -984,12 +984,12 @@ static unsigned int parse_return_statement(unsigned int statement_flags)
     {
       if ( returns_plain_int && warning_enabled(compiler_options.additional_warning_level, &implicit_int_return_warning) )
       {
-        report_warning_with_text(&implicit_int_return_warning, (int)current_function_symbol->name);
+        report_warning_with_text(&implicit_int_return_warning, current_function_symbol->name);
       }
     }
     else
     {
-      report_message_0x12(str_return_without_expression);
+      report_warning_message(str_return_without_expression);
     }
     if ( compiler_options.dialect && cxx_function_record && (((const SdsSymbol *)cxx_function_record)->member_function_flags & SDS_MEMBER_DESTRUCTOR) != 0 )
       cxx_finish_destructor_body();
@@ -1051,7 +1051,7 @@ static unsigned int parse_return_statement(unsigned int statement_flags)
         }
         else
         {
-          report_message_0x12(str_trying_to_return_const_as_a_non);
+          report_warning_message(str_trying_to_return_const_as_a_non);
         }
         condition = cxx_convert_reference_return(&return_type, condition, 0);
       }
@@ -1187,7 +1187,7 @@ static unsigned int parse_switch_statement(unsigned int statement_flags)
     --block_nesting_depth;
   }
   if ( compiler_options.dialect && (body_flags & SDS_STATEMENT_IS_DECLARATION) != 0 )
-    report_error_with_text(str_statement_after_cannot_be_d, (int)str_switch);
+    report_error_with_text(str_statement_after_cannot_be_d, str_switch);
   if ( (switch_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
     break_jumps.target = (SdsSourceFlowBlock *)bb_beg();
@@ -1343,7 +1343,7 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
     body_flags = statement(while_body_unreached | (while_flags & (SDS_PARSE_NO_ACTIONS | SDS_PARSE_ALLOW_CASE))
                            | SDS_PARSE_CONTROLLED_STATEMENT | SDS_PARSE_ALLOW_BREAK | SDS_PARSE_ALLOW_CONTINUE);
     if ( compiler_options.dialect && (body_flags & SDS_STATEMENT_IS_DECLARATION) != 0 )
-      report_error_with_text(str_statement_after_cannot_be_d, (int)str_while);
+      report_error_with_text(str_statement_after_cannot_be_d, str_while);
     if ( condition_constant )
     {
       if ( constant_truth && (body_flags & SDS_STATEMENT_HAS_BREAK) == 0 )

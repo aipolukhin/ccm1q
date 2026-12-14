@@ -242,7 +242,7 @@ static SdsSymbol *match_function_declaration(SdsTypeHeader *declarator_type, Sds
     if ( cursor->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION )
     {
       if ( compiler_options.dialect && (storage_class == TOKEN_KEYWORD_STATIC && (current_record->flags & SDS_SYMBOL_INTERNAL_LINKAGE) == 0 || cxx_linkage_differs((SdsSymbol *)cursor)) )
-        report_error_with_text(str_inconsistent_linkage_for, (int)&identifier_text);
+        report_error_with_text(str_inconsistent_linkage_for, &identifier_text);
       copy_type_header(&type_header, &current_record->type_header.kind_qualifiers);
       if ( types_assignable(&type_header, &function_type, (compiler_options.dialect != 0) | 0x40) )
       {
@@ -274,7 +274,7 @@ static SdsSymbol *match_function_declaration(SdsTypeHeader *declarator_type, Sds
           && (previous_descriptor->flags_and_parameter_count & 1) == 0
           && lib_strcmp(&identifier_text, prototype_exempt_name) )
         {
-          report_format2_0x1b(&str_without_prototype, (int)&identifier_text, (int)str_definition_2);
+          report_optional_warning_with_two_texts(&str_without_prototype, &identifier_text, str_definition_2);
         }
         if ( (previous_descriptor->flags_and_parameter_count & 1) != 0 )
           function_descriptor->flags_and_parameter_count |= 1u;
@@ -293,7 +293,7 @@ report_definition_overload_mismatch:
           cxx_report_overload_mismatch(&function_type, &type_header);
           goto compare_definition_with_declaration;
         }
-        report_error_with_text(str_type_mismatch_on, (int)&identifier_text);
+        report_error_with_text(str_type_mismatch_on, &identifier_text);
       }
     }
     else
@@ -313,7 +313,7 @@ report_definition_overload_mismatch:
         cursor->name[0] = 0;
       else
 report_function_redefinition:
-        report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+        report_error_with_text(str_identifier_redefined, &identifier_text);
     }
   }
   else if ( storage_class != SDS_SYNTHESIZED_FUNCTION
@@ -322,7 +322,7 @@ report_function_redefinition:
          && warning_enabled(compiler_options.additional_warning_level, &str_without_prototype)
          && lib_strcmp(&identifier_text, prototype_exempt_name_2) )
   {
-    report_format2_0x1b(&str_without_prototype, (int)&identifier_text, (int)str_definition_4);
+    report_optional_warning_with_two_texts(&str_without_prototype, &identifier_text, str_definition_4);
   }
 compare_definition_with_declaration:
   if ( cxx_function_record )
@@ -356,7 +356,7 @@ static void check_function_parameter_names(SdsFunctionDescriptor *function_descr
       if ( !current_record->name[0] )
       {
         argument_context_text = diagnostic_context_text(argument_index);
-        report_error_with_text(str_argument_names_required_in_fu, (int)argument_context_text);
+        report_error_with_text(str_argument_names_required_in_fu, argument_context_text);
       }
     }
   }
@@ -404,16 +404,16 @@ static int parse_and_close_function_body(SdsFunctionDescriptor *function_descrip
         }
         else
         {
-          report_message_0x12(str_no_return_value_at_closing_brace);
+          report_warning_message(str_no_return_value_at_closing_brace);
         }
       }
       else if ( returns_plain_int && warning_enabled(compiler_options.additional_warning_level, &implicit_int_return_warning) )
       {
-        report_warning_with_text(&implicit_int_return_warning, (int)warned_function_symbol->name);
+        report_warning_with_text(&implicit_int_return_warning, warned_function_symbol->name);
       }
       else if ( warning_enabled(compiler_options.additional_warning_level, &missing_return_warning) )
       {
-        report_warning_with_text(&missing_return_warning, (int)warned_function_symbol->name);
+        report_warning_with_text(&missing_return_warning, warned_function_symbol->name);
       }
     }
     if ( return_in_memory )
@@ -435,7 +435,7 @@ static int parse_and_close_function_body(SdsFunctionDescriptor *function_descrip
   {
     if ( label->state == SDS_GOTO_LABEL_UNRESOLVED )
     {
-      report_error_with_text(str_goto_label_was_not_defined, (int)label->name);
+      report_error_with_text(str_goto_label_was_not_defined, label->name);
       define_label_here(label, 0);
     }
   }
@@ -683,13 +683,13 @@ static int finish_register_allocation(SdsFunctionDescriptor *function_descriptor
     else if ( current_record->record_class == SDS_SYMBOL_FRAME_OBJECT || current_record->record_class == SDS_SYMBOL_REGISTER_OBJECT || current_record->record_class == SDS_SYMBOL_SPLIT_OBJECT )
     {
       if ( warning_enabled(compiler_options.additional_warning_level, str_unused_symbol_in_function) && (current_record->flags & 0x40000A) == 0 )
-        report_format2_0x1b(str_unused_symbol_in_function, (int)current_record->name, (int)current_function_symbol->name);
+        report_optional_warning_with_two_texts(str_unused_symbol_in_function, current_record->name, current_function_symbol->name);
       if ( compiler_options.allocate_registers_by_frequency
         && warning_enabled(compiler_options.additional_warning_level, str_unreachable_symbol_in_funct)
         && (current_record->flags & 2) != 0
         && (current_record->flags & 0xC00000) == 0 )
       {
-        report_format2_0x1b(str_unreachable_symbol_in_funct, (int)current_record->name, (int)current_function_symbol->name);
+        report_optional_warning_with_two_texts(str_unreachable_symbol_in_funct, current_record->name, current_function_symbol->name);
       }
       frame_locals = frame_low_offset(cursor, frame_locals);
       current_record = cursor;
@@ -889,12 +889,12 @@ char compile_function_definition(SdsTypeHeader *declarator_type, int storage_cla
     formal_records = function_descriptor->formal_records;
     if ( !formal_records || formal_records->record_class != SDS_SYMBOL_FORMAL_END )
     {
-      report_format_0x12(str_interrupt_function_has_argu, (int)&identifier_text);
+      report_single_text_warning(str_interrupt_function_has_argu, &identifier_text);
       is_interrupt = 0;
     }
     if ( !header_is_void(&return_type) )
     {
-      report_format_0x12(str_interrupt_function_has_non, (int)&identifier_text);
+      report_single_text_warning(str_interrupt_function_has_non, &identifier_text);
       is_interrupt = 0;
     }
   }

@@ -23,7 +23,7 @@ int cxx_base_is_inaccessible(SdsSymbol *derived_class, SdsSymbol *base_entry, in
   {
     SdsSymbol *base = (SdsSymbol *)ccm_function_descriptor(&base_entry->type_header);
     const char *base_name = cxx_class_name_text(base);
-    report_error_with_text(str_base_class_is_not_accessibl, (int)base_name);
+    report_error_with_text(str_base_class_is_not_accessibl, base_name);
   }
   return 1;
 }

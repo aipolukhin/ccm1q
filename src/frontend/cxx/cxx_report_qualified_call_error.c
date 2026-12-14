@@ -34,5 +34,5 @@ char cxx_report_qualified_call_error(SdsSymbol *callee_record, char *message_for
       cxx_append_identifier_component(lookup_state.scopes[lookup_state.depth - 1]->name);
     cxx_prefix_scope_to_identifier(&lookup_state);
   }
-  return report_error_with_text(message_format, (int)&identifier_text);
+  return report_error_with_text(message_format, &identifier_text);
 }

@@ -54,5 +54,5 @@ report_invalid_target_specification:
     lib_sprintf(&target_name_buffer, str_option_3, option);
   else
     target_name_buffer = 0;
-  return report_fatal_with_two_texts(str_unknown_target, (int)&target_name_buffer, (int)text);
+  return report_fatal_with_two_texts(str_unknown_target, &target_name_buffer, text);
 }

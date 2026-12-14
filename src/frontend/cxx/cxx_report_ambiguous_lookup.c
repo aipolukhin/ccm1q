@@ -8,6 +8,6 @@ extern char identifier_text;
 char cxx_report_ambiguous_lookup(const SdsSymbol *lookup_class, const SdsSymbol *base_class)
 {
   if (base_class)
-    return report_error_with_two_texts(str_base_class_reference_is, (int)lookup_class->name, (int)base_class->name);
-  return report_error_with_two_texts(str_member_reference_is_amb, (int)lookup_class->name, (int)&identifier_text);
+    return report_error_with_two_texts(str_base_class_reference_is, lookup_class->name, base_class->name);
+  return report_error_with_two_texts(str_member_reference_is_amb, lookup_class->name, &identifier_text);
 }

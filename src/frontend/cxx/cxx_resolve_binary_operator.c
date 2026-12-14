@@ -198,7 +198,7 @@ allow_arithmetic:
                 else
                     ambiguous_class = struct_descriptor(&left_type);
                 ambiguous_class_name = cxx_class_name_text((SdsSymbol *)ambiguous_class);
-                report_error_with_text(str_operator_conversion_ambiguity_fo, (int)ambiguous_class_name);
+                report_error_with_text(str_operator_conversion_ambiguity_fo, ambiguous_class_name);
             }
         }
         else if ( cxx_selected_operator_left_rank >= 5 && cxx_selected_operator_right_rank >= 5 )
@@ -212,7 +212,7 @@ allow_arithmetic:
                 {
                     diagnostic_class = struct_descriptor(&left_type);
                     diagnostic_class_name = cxx_class_name_text((SdsSymbol *)diagnostic_class);
-                    report_error_with_text(str_operator_conversion_ambiguity_fo, (int)diagnostic_class_name);
+                    report_error_with_text(str_operator_conversion_ambiguity_fo, diagnostic_class_name);
                 }
             }
         }

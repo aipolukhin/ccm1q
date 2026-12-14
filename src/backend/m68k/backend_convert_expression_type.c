@@ -86,7 +86,7 @@ static void check_function_pointer_cast(SdsExpression *node, SdsTypeHeader *targ
   if ((value->opcode != EXPR_CONSTANT ||
        (!ccm_header_is_integer(source_type) && !header_is_pointer(source_type))) &&
       function_pointer_conversion_check(source_type, target_type, &warning) == 3)
-    report_warning_with_text(warning, (int)&str_empty_conversion_warning);
+    report_warning_with_text(warning, &str_empty_conversion_warning);
 
   source_type = &node->type_header;
   if (compiler_options.dialect &&
@@ -422,7 +422,7 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
     }
     if (invalid_source)
     {
-      report_error_with_two_texts(str_cannot_cast, (int)cast_word_from, (int)invalid_source);
+      report_error_with_two_texts(str_cannot_cast, cast_word_from, invalid_source);
       return backend_convert_expression_type(make_int_constant(0), target_type);
     }
   }
@@ -439,8 +439,8 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
   {
     case SDS_BASE_CODE_ARRAY:
     case SDS_BASE_CODE_FUNCTION:
-      report_error_with_two_texts(str_cannot_cast, (int)cast_word_to,
-                                  (int)(target_base == SDS_BASE_CODE_ARRAY ? str_array_3 : str_function_5));
+      report_error_with_two_texts(str_cannot_cast, cast_word_to,
+                                  (target_base == SDS_BASE_CODE_ARRAY ? str_array_3 : str_function_5));
       return make_int_constant(0);
 
     case SDS_BASE_CODE_INDIRECT:
@@ -469,7 +469,7 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
     case CCM1Q_TYPE_KIND_STRUCT:
       if (compiler_options.dialect && convert_struct_value(target_type, &node, 0))
         return node;
-      report_error_with_two_texts(str_cannot_cast, (int)cast_word_to, (int)base_type_names[target_base]);
+      report_error_with_two_texts(str_cannot_cast, cast_word_to, base_type_names[target_base]);
       return make_int_constant(0);
 
     case CCM1Q_TYPE_KIND_BIT_FIELD:

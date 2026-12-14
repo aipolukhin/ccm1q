@@ -37,7 +37,7 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
       if ( (symbol->flags & 0x400008) == 0x400008 )
         ccm_raw_template_message(str_returning_reference_to_temporary);
       else
-        report_message_0x12(str_returning_reference_to_auto);
+        report_warning_message(str_returning_reference_to_auto);
     }
   }
   if ( cxx_passes_class_copy(&return_type) )

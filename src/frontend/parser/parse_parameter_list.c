@@ -115,9 +115,9 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
         {
           scratch_symbol = ccm_find_internal_symbol(4);
           if ( scratch_symbol )
-            report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+            report_error_with_text(str_identifier_redefined, &identifier_text);
           if ( compiler_options.dialect && cxx_explicit_scope )
-            report_error_with_text(str_identifier_cannot_have_q, (int)&identifier_text);
+            report_error_with_text(str_identifier_cannot_have_q, &identifier_text);
           if ( listing_open )
             listing_note_label(&identifier_text, 0);
         }
@@ -178,7 +178,7 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
     {
       scratch_symbol = ccm_find_internal_symbol(4);
       if ( scratch_symbol )
-        report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+        report_error_with_text(str_identifier_redefined, &identifier_text);
       if ( listing_open )
         listing_note_label(&identifier_text, 0);
       scratch_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_FRAME_OBJECT, 1);

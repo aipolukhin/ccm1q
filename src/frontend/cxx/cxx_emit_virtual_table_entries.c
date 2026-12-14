@@ -126,7 +126,7 @@ int cxx_emit_virtual_table_entries(
       if ( cxx_resolve_virtual_override(table_owner, &override_method, &override_base, &method_type, visited, *count) == 1 && !emit_entries )
       {
         declaring_type_name = cxx_class_name_text(record);
-        report_error_with_two_texts(str_virtual_function_is_amb, (int)declaring_type_name, (int)identifier_text);
+        report_error_with_two_texts(str_virtual_function_is_amb, declaring_type_name, identifier_text);
       }
       lib_strcpy(identifier_text, saved_identifier);
       if ( emit_entries )

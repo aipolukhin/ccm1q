@@ -23,7 +23,7 @@ int cxx_note_addressed_symbol(SdsExpression *expression, int unwrap_indirection)
   if ( unwrap_indirection )
   {
     if ( cxx_is_class_temporary(expression) && !current_block_scope )
-      report_message_0x12(str_inappropriate_use_of_address_of_t);
+      report_warning_message(str_inappropriate_use_of_address_of_t);
     expression = cxx_find_indirection_operand(expression);
     if ( !expression )
       return 0;

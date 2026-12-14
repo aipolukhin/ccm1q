@@ -66,7 +66,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
       if ( (!ccm_qualifier_test(&referent_type, 0x40, 1) && ccm_qualifier_test(&value_type, 0x40, 1))
         || (!ccm_qualifier_test(&referent_type, 0x80, 2)
          && (reads_volatile(initializer) || ccm_qualifier_test(&value_type, 0x80, 2))) )
-        report_error_with_text(str_incompatible_type_for_referenc, (int)diagnostic_context_text(argument_index));
+        report_error_with_text(str_incompatible_type_for_referenc, diagnostic_context_text(argument_index));
       compiler_options.honor_volatile_qualifiers = previous_diagnostic_option;
     }
     if ( initializer->opcode == EXPR_INDIRECTION && derivation_has_kind16(&initializer->left_operand->type_header) )
@@ -81,7 +81,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
   }
   if ( !ccm_qualifier_test(&referent_type, 0x40, 1) || header_is_function(&referent_type) || base_type_is_array((unsigned char *)&referent_type) )
   {
-    report_error_with_text(str_incompatible_type_for_referenc, (int)diagnostic_context_text(argument_index));
+    report_error_with_text(str_incompatible_type_for_referenc, diagnostic_context_text(argument_index));
     return make_int_constant(0);
   }
 

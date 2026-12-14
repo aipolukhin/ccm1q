@@ -72,7 +72,7 @@ int initialize_array(SdsTypeHeader *array_type)
       }
       else
       {
-        report_message_0x12(str_array_initializer_truncated);
+        report_warning_message(str_array_initializer_truncated);
       }
     }
   }

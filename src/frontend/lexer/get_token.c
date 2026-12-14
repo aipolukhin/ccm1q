@@ -74,7 +74,7 @@ short get_token(void)
       {
 invalid_directive:
         directive_name = token_message_text(scanned_token);
-        report_error_with_text(str_invalid_directive, (int)directive_name);
+        report_error_with_text(str_invalid_directive, directive_name);
         while ( directive_kind != TOKEN_LINE_BREAK )
           directive_kind = ccm_scan_token(scanned_token, SCANNER_DIRECTIVE);
       }

@@ -146,7 +146,7 @@ void emit_switch(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block)
       lib_fprintf(asm_output, str_forced_to, switch_strategies[selected_index].name);
     if ( switch_strategies[selected_index].score == (unsigned int)-1 )
     {
-      report_error_with_text(str_cannot_force_switch_to, (int)switch_strategies[selected_index].name);
+      report_error_with_text(str_cannot_force_switch_to, switch_strategies[selected_index].name);
       selected_index = automatic_index;
       if ( compiler_options.report_switch_strategy_scores )
         lib_fprintf(asm_output, str_forced_back_to, switch_strategies[selected_index].name);

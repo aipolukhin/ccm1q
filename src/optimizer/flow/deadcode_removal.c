@@ -81,7 +81,7 @@ int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
         && defined_symbol && !(defined_symbol->flags & SDS_SYMBOL_TEMPORARY) && defined_symbol->name[0] )
       {
         push_diagnostic_position(statement->diagnostic_position);
-        report_warning_with_text(&unused_value_warning, (int)defined_symbol->name);
+        report_warning_with_text(&unused_value_warning, defined_symbol->name);
         pop_diagnostic_position();
       }
 

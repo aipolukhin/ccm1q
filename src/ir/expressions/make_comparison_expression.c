@@ -127,7 +127,7 @@ convert_comparison_operands:
          && expression_is_literal(right_operand)
          && !right_operand->constant_word) )
       {
-        report_format_0x12(str_variable_being_compared_to_ou, (int)str_unsigned_4);
+        report_single_text_warning(str_variable_being_compared_to_ou, str_unsigned_4);
         if ( comparison_opcode == EXPR_GREATER )
         {
           comma_swap_operand = left_operand;
@@ -227,7 +227,7 @@ convert_comparison_operands:
     else if ( ccm_header_is_integer(&left_type) )
     {
       if ( !expression_is_literal(left_node) || left_node->constant_word )
-        report_message_0x12(str_comparing_pointer_to_integer);
+        report_warning_message(str_comparing_pointer_to_integer);
     }
     else
     {
@@ -249,7 +249,7 @@ convert_comparison_operands:
            || !expression_is_literal(right_operand)
            || right_operand->constant_word) )
         {
-          report_message_0x12(str_comparing_different_pointer_type);
+          report_warning_message(str_comparing_different_pointer_type);
         }
       }
       right_operand = convert_for_address(right_operand, address_integer_type);
@@ -257,7 +257,7 @@ convert_comparison_operands:
     else if ( ccm_header_is_integer(&right_type) )
     {
       if ( !expression_is_literal(right_operand) || right_operand->constant_word )
-        report_message_0x12(str_comparing_pointer_to_integer);
+        report_warning_message(str_comparing_pointer_to_integer);
     }
     else
     {

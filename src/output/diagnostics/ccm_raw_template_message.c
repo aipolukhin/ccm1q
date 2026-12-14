@@ -6,5 +6,5 @@ extern char diagnostic_message;
 char ccm_raw_template_message(const char *message_text)
 {
   lib_strcpy(&diagnostic_message, message_text);
-  return report_diagnostic(9u);
+  return report_diagnostic(SDS_DIAGNOSTIC_ERROR);
 }

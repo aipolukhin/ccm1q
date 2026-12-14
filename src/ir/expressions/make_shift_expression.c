@@ -78,7 +78,7 @@ SdsExpression *make_shift_expression(int shift_opcode, SdsExpression *value_oper
   }
   else
   {
-    report_error_with_text(str_invalid_type_for, (int)&str_op_lshift + ((&str_op_rshift - &str_op_lshift) & ((shift_opcode == EXPR_SHIFT_LEFT) - 1)));
+    report_error_with_text(str_invalid_type_for, &str_op_lshift + ((&str_op_rshift - &str_op_lshift) & ((shift_opcode == EXPR_SHIFT_LEFT) - 1)));
     return make_int_constant(0);
   }
 }

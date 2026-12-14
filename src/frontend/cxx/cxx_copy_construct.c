@@ -44,7 +44,7 @@ SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpress
   {
     if ( !ccm_qualifier_test(source_type, 0x40, 1) || cxx_find_const_copy_overload(copy_constructor, class_record, 0) )
       return cxx_build_constructor_call(class_record, destination_address, source_expression, 0, 1);
-    report_error_with_text(str_no_copy_constructors_for_ac, (int)cxx_class_name_text(class_record));
+    report_error_with_text(str_no_copy_constructors_for_ac, cxx_class_name_text(class_record));
     return make_int_constant(0);
   }
   if ( destination_address->opcode == EXPR_CONSTANT )

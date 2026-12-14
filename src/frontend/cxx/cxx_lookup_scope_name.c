@@ -93,7 +93,7 @@ int cxx_lookup_scope_name_with_unqualified_token(SdsClassLookupState *lookup_sta
               || scope_record->type_header.derivation_count
               || ((lookup_status = scope_record->type_header.kind_qualifiers & CCM1Q_TYPE_BASE_MASK), lookup_status != 10 && lookup_status != 12))) )
     {
-      report_error_with_text(str_invalid_type_name_before, (int)&identifier_text);
+      report_error_with_text(str_invalid_type_name_before, &identifier_text);
       return 0;
     }
     if ( scope_record->record_class == SDS_SYMBOL_TYPEDEF || (scope_record->flags & 0x4000) != 0 )

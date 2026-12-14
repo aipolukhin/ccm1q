@@ -214,7 +214,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
         if ( record_cursor )
         {
           if ( saved_class_lookup.depth != cxx_class_depth.depth && record_cursor->record_class == SDS_SYMBOL_TYPEDEF )
-            report_format_0x12(str_function_hides_type_name, (int)&identifier_text);
+            report_single_text_warning(str_function_hides_type_name, &identifier_text);
         }
       }
     }
@@ -253,7 +253,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
         cxx_append_identifier_component(declaration_scope->name);
       cxx_prefix_scope_to_identifier(&name_lookup_cache);
       if ( !record_cursor )
-        report_error_with_text(str_friend_member_function_not_d, (int)&identifier_text);
+        report_error_with_text(str_friend_member_function_not_d, &identifier_text);
       record_cursor = cxx_find_matching_member_function(cxx_current_class, function_type);
     }
     else
@@ -289,7 +289,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
         goto check_member_declaration;
       }
     }
-    report_error_with_text(str_function_member_already_def, (int)&identifier_text);
+    report_error_with_text(str_function_member_already_def, &identifier_text);
   }
 check_member_declaration:
   cxx_declare_nested_type(function_type, 1);
@@ -375,7 +375,7 @@ finish_member_record:
     if ( next_code != TOKEN_ASSIGN && ((next_code = peek_token(), next_code == TOKEN_LEFT_BRACE) || next_code == TOKEN_COLON) )
     {
       if ( specifier_code == 115 && (record_cursor->flags & 0x4000000) != 0 )
-        report_error_with_text(str_friend_function_redefined, (int)&identifier_text);
+        report_error_with_text(str_friend_function_redefined, &identifier_text);
       record_cursor->flags |= 0x4004000u;
       inline_body_head = &cxx_pending_names_count[cxx_class_depth.depth];
       if ( token_replay_list )

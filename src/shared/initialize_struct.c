@@ -26,7 +26,6 @@ extern char str_field_initializer_must_be_consta[];
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
 extern SdsVirtualPool *node_pool;
-unsigned int describe_type_text(SdsTypeHeader *);
 extern char str_unknown_dimension_of_array_in[];
 int layout_initializer_type(SdsTypeHeader *type_header);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -36,7 +35,7 @@ extern char str_initstr_field[];
 void close_initializer_braces(int);
 void initialize_struct(SdsTypeHeader *struct_type)
 {
-  int type_text;
+  const char *type_text;
   int member_bytes;
   char member_taken;
   int braced;

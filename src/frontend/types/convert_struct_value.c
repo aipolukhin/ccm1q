@@ -18,7 +18,7 @@ int convert_struct_value(SdsTypeHeader *type_header, SdsExpression **value_slot,
   SdsExpression *variable_node;
   SdsTypeDescriptor *class_descriptor_seen;
   const char *context_text;
-  int class_name;
+  const char *class_name;
   int by_constructor;
   SdsExpression *saved_value;
   SdsTypeHeader value_type;
@@ -50,9 +50,9 @@ int convert_struct_value(SdsTypeHeader *type_header, SdsExpression **value_slot,
     if ( !by_constructor && !ambiguous )
     {
       class_descriptor_seen = struct_descriptor(type_header);
-      class_name = (int)cxx_class_name_text((SdsSymbol *)class_descriptor_seen);
+      class_name = cxx_class_name_text((SdsSymbol *)class_descriptor_seen);
       context_text = diagnostic_context_text(context);
-      report_error_with_two_texts(str_constructor_conversion_ambigui, (int)context_text, class_name);
+      report_error_with_two_texts(str_constructor_conversion_ambigui, context_text, class_name);
     }
   }
   else if ( by_constructor )

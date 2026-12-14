@@ -93,7 +93,7 @@ void cxx_merge_function_defaults(SdsSymbol *owning_class, SdsTypeHeader *type_he
         if ( !previous_parameter )
           goto merge_defaults;
       }
-      report_error_with_text(str_function_already_declared_w, (int)identifier_text);
+      report_error_with_text(str_function_already_declared_w, identifier_text);
     }
   }
 merge_defaults:

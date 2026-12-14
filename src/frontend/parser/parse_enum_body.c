@@ -97,7 +97,7 @@ int parse_enum_body(SdsSymbol *tag_record)
     else
       lookup = (int)ccm_find_internal_symbol(4);
     if ( lookup )
-      report_error_with_text(str_identifier_redefined, (int)&identifier_text);
+      report_error_with_text(str_identifier_redefined, &identifier_text);
     if ( listing_open )
       listing_note_label(&identifier_text, 1);
     if ( nominal_record_unflagged() )

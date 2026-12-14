@@ -140,7 +140,7 @@ emit_member_pointer_initializer:
       && (static_value = static_value->left_operand,
           static_value->opcode == EXPR_SYMBOL) )
     {
-      report_message_0x12(str_cannot_compute_initializer_at_co);
+      report_warning_message(str_cannot_compute_initializer_at_co);
       goto emit_zero_initializer;
     }
     ccm_raw_template_message(str_invalid_static_initializer);

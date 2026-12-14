@@ -39,7 +39,7 @@ void bind_use_life(SdsSourceStatement *statement, SdsSourceScopeOwner *owner)
       else if ( warning_enabled(compiler_options.additional_warning_level, &use_before_definition_warning) )
       {
         push_diagnostic_position(statement->diagnostic_position);
-        report_warning_with_text(&use_before_definition_warning, (int)variable->name);
+        report_warning_with_text(&use_before_definition_warning, variable->name);
         variable->flags |= 0x8000u;
         pop_diagnostic_position();
       }

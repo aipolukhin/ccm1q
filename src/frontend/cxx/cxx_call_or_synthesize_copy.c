@@ -58,8 +58,8 @@ SdsExpression *cxx_call_or_synthesize_copy(
         class_name = cxx_class_name_text(descriptor);
         report_error_with_two_texts(
           str_for_class_is_not_accessi,
-          (int)&str_assignment_operator_4[(str_copy_constructor_4 - str_assignment_operator_4) & ((assignment_operation != 0) - 1)],
-          (int)class_name);
+          &str_assignment_operator_4[(str_copy_constructor_4 - str_assignment_operator_4) & ((assignment_operation != 0) - 1)],
+          class_name);
       }
     }
     copy_expression = cxx_call_with_implicit_object(copy_operation, destination_object, source_object);

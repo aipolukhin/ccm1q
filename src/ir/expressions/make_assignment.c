@@ -221,7 +221,7 @@ normalize_matching_binary_assignment:
         if ( !ccm_header_is_integer(&right_type) )
         {
 report_invalid_additive_assignment:
-          report_error_with_text(str_invalid_type_for, (int)&str_op_assign_add[(str_op_assign_sub - str_op_assign_add) & ((assignment_opcode == EXPR_ADD_ASSIGN) - 1)]);
+          report_error_with_text(str_invalid_type_for, assignment_opcode == EXPR_ADD_ASSIGN ? str_op_assign_add : str_op_assign_sub);
           return make_int_constant(0);
         }
         if ( right_node->opcode == EXPR_CONSTANT && (right_node->flags & 8) == 0 && !right_node->constant_word )
@@ -259,14 +259,14 @@ build_additive_assignment:
     case '8':
       if ( !ccm_header_is_integer(&left_type) || !ccm_header_is_integer(&right_type) )
       {
-        report_error_with_text(str_invalid_type_for, (int)str_op_assign_mod);
+        report_error_with_text(str_invalid_type_for, str_op_assign_mod);
         return make_int_constant(0);
       }
 select_arithmetic_conversion:
       common_type.kind_qualifiers = arithmetic_conversion_code(&left_type, &right_type);
       if ( !common_type.kind_qualifiers )
       {
-        report_error_with_text(str_invalid_type_for, (int)&str_op_assign_mul[(str_op_assign_div - str_op_assign_mul) & ((assignment_opcode == EXPR_MULTIPLY_ASSIGN) - 1)]);
+        report_error_with_text(str_invalid_type_for, assignment_opcode == EXPR_MULTIPLY_ASSIGN ? str_op_assign_mul : str_op_assign_div);
         return make_int_constant(0);
       }
       common_type.derivation_count = 0;
@@ -359,7 +359,7 @@ replace_product_with_zero_assignment:
     case 'D':
       if ( !ccm_header_is_integer(&left_type) || !ccm_header_is_integer(&right_type) )
       {
-        report_error_with_text(str_invalid_type_for, (int)&str_op_assign_lshift[(str_op_assign_rshift - str_op_assign_lshift) & ((assignment_opcode == EXPR_SHIFT_LEFT_ASSIGN) - 1)]);
+        report_error_with_text(str_invalid_type_for, assignment_opcode == EXPR_SHIFT_LEFT_ASSIGN ? str_op_assign_lshift : str_op_assign_rshift);
         return make_int_constant(0);
       }
       right_operand = backend_convert_expression_type(right_operand, &shift_count_type);
@@ -374,15 +374,15 @@ replace_product_with_zero_assignment:
       {
         if ( assignment_opcode == EXPR_OR_ASSIGN )
         {
-          report_error_with_text(str_invalid_type_for, (int)str_op_assign_or);
+          report_error_with_text(str_invalid_type_for, str_op_assign_or);
         }
         else if ( assignment_opcode == EXPR_XOR_ASSIGN )
         {
-          report_error_with_text(str_invalid_type_for, (int)str_op_assign_xor);
+          report_error_with_text(str_invalid_type_for, str_op_assign_xor);
         }
         else
         {
-          report_error_with_text(str_invalid_type_for, (int)str_op_assign_and);
+          report_error_with_text(str_invalid_type_for, str_op_assign_and);
         }
         return make_int_constant(0);
       }

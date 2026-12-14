@@ -70,7 +70,7 @@ int cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeade
     if ( !record )
     {
       class_name = cxx_class_name_text(descriptor);
-      report_error_with_text(str_no_default_constructor_defined_f, (int)class_name);
+      report_error_with_text(str_no_default_constructor_defined_f, class_name);
     }
     cxx_replay_member_access(member_record, record);
   }

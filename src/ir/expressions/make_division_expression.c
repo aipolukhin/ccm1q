@@ -88,7 +88,7 @@ report_division_by_zero:
   }
   else
   {
-    report_error_with_text(str_invalid_type_for, (int)str_op_div);
+    report_error_with_text(str_invalid_type_for, str_op_div);
     return make_int_constant(0);
   }
 }

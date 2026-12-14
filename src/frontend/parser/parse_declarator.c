@@ -105,7 +105,7 @@ void parse_declarator(SdsDerivationEntry *rows, int *row_count, int row_capacity
 handle_declarator_name:
     if ( (declarator_flags & 2) != 0 )
     {
-      report_error_with_text(str_abstract_declarator_contains, (int)&identifier_text);
+      report_error_with_text(str_abstract_declarator_contains, &identifier_text);
       identifier_text = 0;
     }
     goto read_declarator_suffix;
@@ -132,7 +132,7 @@ parse_pointer_prefix:
       if ( (declarator_flags & 8) != 0 )
       {
         reported = 1;
-        report_error_with_text(str_identifier_not_followed_by, (int)&identifier_text);
+        report_error_with_text(str_identifier_not_followed_by, &identifier_text);
       }
       goto parse_direct_declarator;
     }
@@ -177,13 +177,13 @@ read_pointer_qualifiers:
           if ( compiler_options.member_pointer_model == MEMBER_POINTER_SINGLE_INHERITANCE && (member_pointer_mode == 3 || member_pointer_mode == 4) )
           {
             if ( member_pointer_mode == 3 )
-              report_error_with_text(str_specified_tmptr_single_but_tmp_4, (int)member_pointer_class->name);
+              report_error_with_text(str_specified_tmptr_single_but_tmp_4, member_pointer_class->name);
             else
-              report_error_with_text(str_specified_tmptr_single_but_tmp_6, (int)member_pointer_class->name);
+              report_error_with_text(str_specified_tmptr_single_but_tmp_6, member_pointer_class->name);
           }
           else if ( compiler_options.member_pointer_model == MEMBER_POINTER_MULTIPLE_INHERITANCE && member_pointer_mode == 4 )
           {
-            report_error_with_text(virtual_member_pointer_declaration_required, (int)member_pointer_class->name);
+            report_error_with_text(virtual_member_pointer_declaration_required, member_pointer_class->name);
           }
         }
         else
@@ -391,7 +391,7 @@ parse_array_or_function_suffix:
               if ( member_function_scope )
                 ccm_raw_template_message(str_old_style_function_definition_il);
               else
-                report_message_0x12(str_old_style_function_definition_is);
+                report_warning_message(str_old_style_function_definition_is);
             }
             expect_token(TOKEN_RIGHT_PAREN);
           }

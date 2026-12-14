@@ -30,7 +30,7 @@ void cxx_incomplete_member_pointer(SdsSymbol *owner)
     if (!definition_open) {
         /* Without a definition in scope the option alone fixes the representation. */
         if (compiler_options.member_pointer_model == MEMBER_POINTER_INFER_FROM_CLASS) {
-            report_error_with_text(str_pointer_to_member_of_incomplete_c, (int)owner->name);
+            report_error_with_text(str_pointer_to_member_of_incomplete_c, owner->name);
             if (cxx_incomplete_member_hint_pending) {
                 ccm_pragma_warning(str_try_using_tmptr_single_or_tmpt);
                 cxx_incomplete_member_hint_pending = 0;
@@ -52,13 +52,13 @@ void cxx_incomplete_member_pointer(SdsSymbol *owner)
     switch (compiler_options.member_pointer_model) {
     case MEMBER_POINTER_SINGLE_INHERITANCE:
         if (owner->flags & 0x4000000)
-            report_error_with_text(virtual_member_pointer_required_in_single_mode, (int)owner->name);
+            report_error_with_text(virtual_member_pointer_required_in_single_mode, owner->name);
         else if (owner->flags & 0x2000000)
-            report_error_with_text(str_specified_tmptr_single_but_tmp_8, (int)owner->name);
+            report_error_with_text(str_specified_tmptr_single_but_tmp_8, owner->name);
         break;
     case MEMBER_POINTER_MULTIPLE_INHERITANCE:
         if (owner->flags & 0x4000000)
-            report_error_with_text(virtual_member_pointer_required_in_multiple_mode, (int)owner->name);
+            report_error_with_text(virtual_member_pointer_required_in_multiple_mode, owner->name);
         else
             owner->flags |= 0x2000000;
         break;

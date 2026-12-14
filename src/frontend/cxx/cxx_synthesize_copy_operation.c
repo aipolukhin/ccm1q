@@ -86,7 +86,7 @@ SdsExpression *cxx_synthesize_copy_operation(
   if ( ccm_qualifier_test(&source_object->type_header, 0x40u, 1u) && !copy_flags && !cxx_subobjects_can_copy_const(descriptor, assignment_operation) )
   {
     class_name = cxx_class_name_text(descriptor);
-    report_error_with_two_texts(str_can_t_generate_for_const, (int)&str_assignment_operator[(str_copy_constructor - str_assignment_operator) & ((assignment_operation != 0) - 1)], (int)class_name);
+    report_error_with_two_texts(str_can_t_generate_for_const, assignment_operation ? str_assignment_operator : str_copy_constructor, class_name);
   }
   if ( !destination_object )
   {
@@ -174,8 +174,8 @@ SdsExpression *cxx_synthesize_copy_operation(
         else
           report_error_with_two_texts(
             str_can_t_generate_for_member,
-            (int)&str_assignment_operator_2[(str_copy_constructor_2 - str_assignment_operator_2) & ((assignment_operation != 0) - 1)],
-            (int)member->name);
+            &str_assignment_operator_2[(str_copy_constructor_2 - str_assignment_operator_2) & ((assignment_operation != 0) - 1)],
+            member->name);
       }
       else
       {

@@ -35,7 +35,7 @@ char cxx_emit_deferred_definition(SdsSymbol *function_record)
 {
     if (compiler_options.warn_on_deferred_inline) {
         suppress_info = saved_info_suppression;
-        report_warning_with_text(cxx_deferred_definition_message, (int)function_record->name);
+        report_warning_with_text(cxx_deferred_definition_message, function_record->name);
         suppress_info = 1;
     }
 

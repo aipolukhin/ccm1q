@@ -23,7 +23,7 @@ SdsExpression *make_multiplication_expression(SdsExpression *left, SdsExpression
                                                                        &right->type_header) };
   if ( !common.kind_qualifiers )
   {
-    report_error_with_text(str_invalid_type_for, (int)str_op_mul);
+    report_error_with_text(str_invalid_type_for, str_op_mul);
     return make_int_constant(0);
   }
 

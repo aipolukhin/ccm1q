@@ -15,7 +15,7 @@ int cxx_unknown_formal_derivation(void);
 SdsSymbol *cxx_undeclared_name(int allow_implicit_declaration, unsigned char parse_flags)
 {
     SdsTypeHeader recovery_type;
-    report_error_with_text(str_undeclared_symbol, (int)&identifier_text);
+    report_error_with_text(str_undeclared_symbol, &identifier_text);
     cxx_explicit_scope = 0;
     name_lookup_cache.depth = 0;
     recovery_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;

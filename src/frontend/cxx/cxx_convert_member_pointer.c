@@ -34,7 +34,7 @@ SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpress
         return expression;
     }
     if (!derivation_has_kind16(expression_type)) {
-        report_error_with_text(str_incompatible_type_for_member_p, (int)diagnostic_context_text(argument_index));
+        report_error_with_text(str_incompatible_type_for_member_p, diagnostic_context_text(argument_index));
         return 0;
     }
 
@@ -45,8 +45,8 @@ SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpress
         int target_model = cxx_member_pointer_model(target_owner->flags);
         int expression_model = cxx_member_pointer_model(expression_owner->flags);
         if (expression_model > target_model)
-            report_error_with_two_texts(str_cannot_convert_member_pointer_of, (int)model_names[expression_model],
-                               (int)model_names[target_model]);
+            report_error_with_two_texts(str_cannot_convert_member_pointer_of, model_names[expression_model],
+                               model_names[target_model]);
     }
 
     SdsTypeHeader target_member, expression_member;
@@ -58,7 +58,7 @@ SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpress
           pointer_targets_compatible(target_type, expression_type))) {
         if (!header_is_function(&target_member) || !header_is_function(&expression_member) ||
             (expression->opcode != EXPR_SYMBOL && expression->opcode != EXPR_PC_RELATIVE_SYMBOL)) {
-            report_error_with_text(str_incompatible_type_for_member_p, (int)diagnostic_context_text(argument_index));
+            report_error_with_text(str_incompatible_type_for_member_p, diagnostic_context_text(argument_index));
             return 0;
         }
 
@@ -74,7 +74,7 @@ SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpress
             cxx_check_member_function_address(expression, argument_index, 1);
             return expression;
         }
-        report_error_with_text(str_incompatible_function_pointers_2, (int)diagnostic_context_text(argument_index));
+        report_error_with_text(str_incompatible_function_pointers_2, diagnostic_context_text(argument_index));
     }
 
     return backend_convert_expression_type(expression, target_type);

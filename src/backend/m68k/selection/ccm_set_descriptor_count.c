@@ -21,9 +21,9 @@ void ccm_set_descriptor_count(
       if ( descriptor_argument_count(descriptor) != requested_count )
       {
         if ( diagnostic_mode )
-          report_error_with_text(&differing_function_argument_size_warning, (int)diagnostic_context);
+          report_error_with_text(&differing_function_argument_size_warning, diagnostic_context);
         else
-          report_warning_with_text(&differing_function_argument_size_warning, (int)diagnostic_context);
+          report_warning_with_text(&differing_function_argument_size_warning, diagnostic_context);
       }
     }
     else

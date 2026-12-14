@@ -53,7 +53,7 @@ SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
     {
       if ( warning_enabled(compiler_options.additional_warning_level, &str_without_prototype) )
       {
-        report_format2_0x1b(&str_without_prototype, (int)callee_name, (int)str_call);
+        report_optional_warning_with_two_texts(&str_without_prototype, callee_name, str_call);
         if ( callee_symbol )
           callee_symbol->flags |= SDS_SYMBOL_WARNED_MISSING_PROTOTYPE;
       }
@@ -76,7 +76,7 @@ SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
       if ( parameter_cursor->record_class != SDS_SYMBOL_FORMAL_END )
       {
         diagnostic_prefix = diagnostic_context_text(-1);
-        report_format_0x12(str_too_few_arguments, (int)diagnostic_prefix);
+        report_single_text_warning(str_too_few_arguments, diagnostic_prefix);
       }
     }
   }

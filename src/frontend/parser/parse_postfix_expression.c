@@ -51,7 +51,6 @@ int derivation_kind_at(SdsTypeHeader *type_header, int index);
 extern char str_need_member_after_or[];
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression * cxx_member_fallback(SdsExpression *);
-unsigned int describe_type_text(SdsTypeHeader *);
 extern char str_has_no_member[];
 extern char listing_open;
 extern char str_type_name_invalid_in_expression[];
@@ -174,7 +173,7 @@ static void read_floating_literal(SdsExpression *literal, char *spelling)
 
   if (end == spelling || status == 1 || status == -1 ||
       double_is_infinite(literal->constant_words) || double_is_denormal(literal->constant_words))
-    report_error_with_text(str_constant_invalid_or_overflow, (int)spelling);
+    report_error_with_text(str_constant_invalid_or_overflow, spelling);
   if (*end == 'f' || *end == 'F') {
     kind = CCM1Q_TYPE_KIND_FLOAT;
     ++end;
@@ -183,7 +182,7 @@ static void read_floating_literal(SdsExpression *literal, char *spelling)
     ++end;
   }
   if (*end)
-    report_error_with_text(str_constant_invalid_or_overflow, (int)spelling);
+    report_error_with_text(str_constant_invalid_or_overflow, spelling);
   literal->type_header.kind_qualifiers = kind;
 }
 
@@ -219,7 +218,7 @@ static void read_integer_literal(SdsExpression *literal, char *spelling, int hex
 
     literal->constant_word *= radix;
     if (digit >= radix) {
-      report_error_with_text(str_constant_invalid_or_overflow, (int)spelling);
+      report_error_with_text(str_constant_invalid_or_overflow, spelling);
       break;
     }
     literal->constant_word += digit;
@@ -355,7 +354,7 @@ SdsExpression *parse_postfix_expression(int parse_flags, unsigned char *pending_
   SdsExpression *address_operand;
   SdsExpression *arrow_operand;
   SdsTypeDescriptor *member_struct_descriptor;
-  int type_description;
+  const char *type_description;
   SdsTypeDescriptor *cxx_member_descriptor;
   SdsExpression *offset_constant;
   SdsExpression *member_sum;
@@ -525,7 +524,7 @@ check_callable_type:
                 else
                 {
                   type_description = describe_type_text(&destination);
-                  report_error_with_two_texts(str_has_no_member, type_description, (int)identifier_text);
+                  report_error_with_two_texts(str_has_no_member, type_description, identifier_text);
                   source = make_int_constant(0);
                 }
                 goto clear_overloaded_call_symbol;
@@ -682,7 +681,7 @@ build_symbol_reference:
                     {
 check_symbol_scope_limit:
                       if ( symbol_use_limit_active && symbol_record->lookup_scope < (int)(unsigned short)symbol_use_limit_position )
-                        report_error_with_text(symbol_use_limit_message, (int)identifier_text);
+                        report_error_with_text(symbol_use_limit_message, identifier_text);
                       if ( compiler_options.dialect && (symbol_record->flags & SDS_SYMBOL_ANONYMOUS_UNION_ALIAS) != 0 )
                       {
 build_anonymous_union_reference:
@@ -839,7 +838,7 @@ record_identifier_reference:
           }
           else
           {
-            report_error_with_text(str_undeclared_symbol, (int)identifier_text);
+            report_error_with_text(str_undeclared_symbol, identifier_text);
             if ( scope_stack_top->scope_number && !found_symbol )
             {
               found_symbol = ccm_create_internal_symbol(identifier_text, SDS_SYMBOL_EXTERNAL_DECLARATION, 1);

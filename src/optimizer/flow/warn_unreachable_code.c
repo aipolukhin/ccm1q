@@ -20,13 +20,13 @@ void warn_unreachable_code(void)
     if ( unreachable_last_line == unreachable_first_line )
     {
       if ( warning_enabled(compiler_options.discarded_code_warning_level, &unreachable_code_warning) )
-        report_warning_with_text(&unreachable_code_warning, (int)&unreachable_warning_context);
+        report_warning_with_text(&unreachable_code_warning, &unreachable_warning_context);
     }
     else
     {
       lib_sprintf(Buffer, str_from_lines_to, unreachable_first_line, unreachable_last_line);
       if ( warning_enabled(compiler_options.discarded_code_warning_level, &unreachable_code_warning) )
-        report_warning_with_text(&unreachable_code_warning, (int)Buffer);
+        report_warning_with_text(&unreachable_code_warning, Buffer);
     }
     pop_diagnostic_position();
   }

@@ -6,5 +6,5 @@ extern char diagnostic_message;
 char report_fatal_error(char *message_text)
 {
   lib_strcpy(&diagnostic_message, message_text);
-  return report_diagnostic(0x209u);
+  return report_diagnostic(SDS_DIAGNOSTIC_ERROR | SDS_DIAGNOSTIC_TERMINATE);
 }

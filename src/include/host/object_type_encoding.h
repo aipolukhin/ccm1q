@@ -37,4 +37,8 @@ int add_type_derivation_word(SdsObjectRecordHeader *header, unsigned int *words,
 int add_type_base_word(SdsObjectRecordHeader *header, unsigned int *words,
                        unsigned short kind_qualifiers, unsigned int base_word);
 
+int add_register_words(SdsObjectRecordHeader *header, unsigned int *words,
+                       unsigned int frame_word, unsigned int register_word);
+void emit_object_record(SdsSymbol *record, int second_pass);
+
 #endif

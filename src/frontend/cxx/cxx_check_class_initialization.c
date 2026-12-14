@@ -52,7 +52,7 @@ void cxx_check_class_initialization(SdsSymbol *class_record, int completing_clas
             if ( cxx_default_constructor_missing(&member->type_header, &constructor_access) )
             {
               base_class = (SdsSymbol *)ccm_function_descriptor(&member->type_header);
-              report_error_with_two_texts(str_virtual_base, (int)base_class->name, (int)requirement_text);
+              report_error_with_two_texts(str_virtual_base, base_class->name, requirement_text);
             }
           }
         }
@@ -69,7 +69,7 @@ void cxx_check_class_initialization(SdsSymbol *class_record, int completing_clas
         && cxx_default_constructor_missing(&member->type_header, &constructor_access) )
       {
         base_class = (SdsSymbol *)ccm_function_descriptor(&member->type_header);
-        report_error_with_two_texts(str_base_class, (int)base_class->name, (int)requirement_text);
+        report_error_with_two_texts(str_base_class, base_class->name, requirement_text);
       }
     }
     member = class_record;
@@ -86,20 +86,20 @@ void cxx_check_class_initialization(SdsSymbol *class_record, int completing_clas
         {
           if ( cxx_default_constructor_missing(&member->type_header, &constructor_access) )
           {
-            report_error_with_two_texts(str_member_class_object, (int)member->name, (int)requirement_text);
+            report_error_with_two_texts(str_member_class_object, member->name, requirement_text);
           }
           else if ( completing_class && constructor_access )
           {
-            report_error_with_text(str_constructor_for_member_inac, (int)member->name);
+            report_error_with_text(str_constructor_for_member_inac, member->name);
           }
         }
         else if ( ccm_qualifier_test(&member->type_header, 0x40u, 1u) )
         {
-          report_error_with_two_texts(str_const_member, (int)member->name, (int)requirement_text);
+          report_error_with_two_texts(str_const_member, member->name, requirement_text);
         }
         else if ( derivation_has_kind8(&member->type_header) )
         {
-          report_error_with_two_texts(str_reference_member, (int)member->name, (int)requirement_text);
+          report_error_with_two_texts(str_reference_member, member->name, requirement_text);
         }
       }
     }

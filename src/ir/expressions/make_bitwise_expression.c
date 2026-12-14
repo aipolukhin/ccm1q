@@ -22,15 +22,15 @@ SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *left_operand, 
     return make_binary_converted(opcode, decayed_left, decayed_right);
   if ( opcode == EXPR_BITWISE_OR )
   {
-    report_error_with_text(str_invalid_type_for, (int)&str_op_or);
+    report_error_with_text(str_invalid_type_for, &str_op_or);
   }
   else if ( opcode == EXPR_BITWISE_XOR )
   {
-    report_error_with_text(str_invalid_type_for, (int)&str_op_xor);
+    report_error_with_text(str_invalid_type_for, &str_op_xor);
   }
   else
   {
-    report_error_with_text(str_invalid_type_for, (int)&str_op_and);
+    report_error_with_text(str_invalid_type_for, &str_op_and);
   }
   return make_int_constant(0);
 }

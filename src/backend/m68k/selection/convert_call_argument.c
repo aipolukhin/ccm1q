@@ -81,7 +81,7 @@ SdsExpression *convert_call_argument(
         if ( (formal_record->formal_parameter_flags & 1) == 0 )
         {
           too_many_context = diagnostic_context_text(-1);
-          report_format_0x12(str_too_many_arguments, (int)too_many_context);
+          report_single_text_warning(str_too_many_arguments, too_many_context);
         }
         if ( compiler_options.dialect )
         {

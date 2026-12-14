@@ -41,7 +41,7 @@ unsigned int *tosssym(void)
                         if (!descriptor)
                             report_internal_error(str_tosssym_no_barg2);
                         if (!descriptor_count_applies(((const SdsFunctionDescriptor *)descriptor)->flags_and_parameter_count))
-                            report_warning_with_text(&unknown_function_argument_size_warning, (int)symbol->name);
+                            report_warning_with_text(&unknown_function_argument_size_warning, symbol->name);
                     }
                 }
                 else

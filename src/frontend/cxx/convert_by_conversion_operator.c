@@ -16,7 +16,7 @@ SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 void cxx_after_call(SdsExpression **);
 int convert_by_conversion_operator(int class_record, int rank_callback, SdsExpression **node_slot, unsigned char *reference_flag)
 {
-  int class_name;
+  const char *class_name;
   SdsExpression *object_value;
   int ambiguous;
   SdsSymbol *base_path;
@@ -38,7 +38,7 @@ int convert_by_conversion_operator(int class_record, int rank_callback, SdsExpre
   {
     if ( operator_ambiguous )
     {
-      class_name = (int)cxx_class_name_text((SdsSymbol *)class_record);
+      class_name = cxx_class_name_text((SdsSymbol *)class_record);
       report_error_with_text(str_ambiguous_conversions_from_class, class_name);
     }
     lib_strcpy(&identifier_text, operator_record->name);

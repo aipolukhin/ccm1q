@@ -134,7 +134,7 @@ int init_target_description(void)
     else
     {
       target_name = target_name_text(target_magic);
-      report_format_0x12(str_code_for_a_function_must_fit_i, (int)target_name);
+      report_single_text_warning(str_code_for_a_function_must_fit_i, target_name);
     }
   }
   a6_frame_offset_syntax.local_equate_prefix = a6_local_equate_prefix_text;

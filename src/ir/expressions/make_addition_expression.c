@@ -126,7 +126,7 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
       }
       else
       {
-        report_error_with_text(str_invalid_type_for, (int)str_op_add);
+        report_error_with_text(str_invalid_type_for, str_op_add);
         return make_int_constant(0);
       }
     }

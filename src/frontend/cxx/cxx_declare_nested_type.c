@@ -42,7 +42,7 @@ void cxx_declare_nested_type(SdsTypeHeader *type_header, int declaration_mode)
   return;
 
 conflict:
-  report_error_with_text(str_redefined_after_use_in_clas, (int)&identifier_text);
+  report_error_with_text(str_redefined_after_use_in_clas, &identifier_text);
 }
 
 static int conflicts_with_pending_nested_name(const SdsSymbol *record)

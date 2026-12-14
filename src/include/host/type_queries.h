@@ -23,6 +23,8 @@ int is_struct_or_union_type(const void *record);
 int ccm_header_is_floating(const void *record);
 int ccm_header_is_integer(const void *record);
 int type_base_code(const void *record);
+const char *describe_type_text(const SdsTypeHeader *type);
+const char *describe_type_for_message(const SdsTypeHeader *type);
 int type_is_aggregate_or_function(const SdsTypeHeader *type);
 SdsDerivationEntry *allocate_derivation_table(int entry_count);
 SdsDerivationEntry *implicit_function_derivations(void);

@@ -159,24 +159,24 @@ static void find_initializer_target(int lookup_flags, int *token, SdsSymbol **me
     if (base_class)
         *base = cxx_resolve_accessible_base_path((int)base_class, cxx_current_class, &ambiguous, &access);
     if (*base && *member) {
-        report_error_with_text(str_member_base_initializer_is_a, (int)identifier_text);
+        report_error_with_text(str_member_base_initializer_is_a, identifier_text);
         *base = 0;
         *member = 0;
     } else if (*member) {
         SdsSymbol *entry = *member;
         if (entry->record_class != SDS_SYMBOL_MEMBER || (entry->flags & 0x2002400) ||
             header_is_function(&entry->type_header) || base_type_is_array(&entry->type_header)) {
-            report_error_with_text(str_invalid_member_for_initiali, (int)identifier_text);
+            report_error_with_text(str_invalid_member_for_initiali, identifier_text);
             *member = 0;
         }
     } else if (*base) {
         if (ambiguous || (!((*base)->flags & 0x2000000) &&
                           !cxx_has_direct_base_record(*base, cxx_current_class))) {
-            report_error_with_text(str_invalid_base_class_for_init, (int)identifier_text);
+            report_error_with_text(str_invalid_base_class_for_init, identifier_text);
             *base = 0;
         }
     } else {
-        report_error_with_text(str_undefined_member_base, (int)identifier_text);
+        report_error_with_text(str_undefined_member_base, identifier_text);
     }
 }
 
@@ -202,7 +202,7 @@ static SdsExpression *build_member_initializer(SdsSymbol *member, SdsExpression 
     if (derivation_has_kind8(&member->type_header)) {
         arguments = cxx_initialize_reference(&member->type_header, arguments, 0);
         if (arguments && arguments->opcode == EXPR_COMMA)
-            report_error_with_text(str_temporary_needed_to_initialize_m, (int)identifier_text);
+            report_error_with_text(str_temporary_needed_to_initialize_m, identifier_text);
     }
 
     SdsExpression *lvalue = make_indirection(address);
@@ -221,7 +221,7 @@ static SdsExpression *build_base_initializer(SdsSymbol *base_path, SdsSymbol **b
     if (base_path->flags & 0x2000000) {
         *base_entry = cxx_find_virtual_base_member(cxx_current_class, base_class);
         if (cxx_current_class->flags & 0x8000)
-            report_format_0x12(str_virtual_base_initializer_for_abs, (int)cxx_class_name_text(cxx_current_class));
+            report_single_text_warning(str_virtual_base_initializer_for_abs, cxx_class_name_text(cxx_current_class));
     } else {
         *base_entry = base_path;
     }
