@@ -2,6 +2,7 @@
  * derivations. */
 #include "compiler_abi.h"
 #include "type_queries.h"
+#include "instruction_rules.h"
 
 int ccm1q_table_failure(char *Format, int);
 extern char str_tcode[];
@@ -26,9 +27,9 @@ int backend_type_class(SdsTypeHeader *type_header)
     {
       return 12;
     }
-    else if ( base_kind == 768 )
+    else if ( base_kind == SDS_BASE_CODE_ARRAY )
     {
-      return 31;
+      return M68K_TYPE_CLASS_ARRAY;
     }
     else
     {
@@ -41,7 +42,7 @@ report_invalid_type_kind:
   {
     if ( derivation_has_kind16(type_header) )
     {
-      return 19;
+      return M68K_TYPE_CLASS_AGGREGATE_OR_MEMBER_POINTER;
     }
     else
     {
@@ -114,7 +115,7 @@ classify_integer_width:
         }
         break;
       case 10:
-        result = 19;
+        result = M68K_TYPE_CLASS_AGGREGATE_OR_MEMBER_POINTER;
         break;
       case 11:
         bit_field_bytes = (unsigned char)ccm_header_mode_word(type_header);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 #include "register_reuse.h"
 
@@ -10,7 +11,6 @@ int claim_reused_register(int claimed_node, short register_id, int keep_register
 extern unsigned int register_masks[24];
 extern int registers_taken;
 extern unsigned int ccm_busy_register_mask;
-int ccm_same_expression(int left, int right);
 int tree_uses_register_mask(int tree, int register_id);
 extern SdsTypeHeader *codegen_expression_root;
 SdsExpression *backend_copy_expression_node(const void *tree);
@@ -21,7 +21,7 @@ static const SdsReuseEntry *find_cached_expression(SdsExpression *tree)
   {
     compare_saw_volatile = 0;
     if ( !(register_masks[entry->register_id] & ccm_busy_register_mask)
-      && ccm_same_expression((int)tree, (int)entry->expression) && !compare_saw_volatile
+      && same_expression(tree, entry->expression) && !compare_saw_volatile
       && !tree_uses_register_mask((int)codegen_expression_root, entry->register_id) )
       return entry;
   }

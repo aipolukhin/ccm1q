@@ -17,7 +17,8 @@ int dump_source_objects(void)
     };
     static const char *const frequency_names[] = { "LR_SIMPLE", "LR_CALL", "LR_COMPLEX", "LR_ADRAUTO" };
     static const struct { unsigned int bit; const char *name; } flags[] = {
-        { 4, "VARIANT" }, { 2, "MORTAL" }, { 1, "ARG" }, { 8, "SUBALLOC" }, { 16, "ADDRESS" }, { 32, "ADRAUTO" },
+        { SDS_OWNER_VARIANT, "VARIANT" }, { SDS_OWNER_MORTAL, "MORTAL" }, { SDS_OWNER_ARGUMENT, "ARG" },
+        { SDS_OWNER_SUBALLOCATED, "SUBALLOC" }, { SDS_OWNER_ADDRESS_EXPRESSION, "ADDRESS" }, { SDS_OWNER_AUTO_ADDRESS, "ADRAUTO" },
     };
     FILE *stream = &debug_output_file;
     lib_fprintf(stream, "*******\nObjects\n*******\n");
@@ -28,9 +29,9 @@ int dump_source_objects(void)
         lib_fprintf(stream, " Flags: ");
         const char *separator = "";
         for (unsigned int i = 0; i < sizeof(flags) / sizeof(flags[0]); ++i)
-            separator = print_object_dump_flag(stream, owner->binding_success_flags & flags[i].bit,
+            separator = print_object_dump_flag(stream, owner->owner_flags & flags[i].bit,
                                                separator, flags[i].name);
-        if (!owner->binding_success_flags)
+        if (!owner->owner_flags)
             lib_fprintf(stream, "0");
 
         char name_buffer[256];

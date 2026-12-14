@@ -340,7 +340,7 @@ allocate_spill_record
 allocate_block20
 allocate_block8
 allocate_index_chunk
-ccm_allocate_owner
+allocate_expression_owner
 allocate_rewrite_use
 allocate_related_record
 allocate_statement_allocation_chunk
@@ -411,8 +411,8 @@ common_relation_ancestor
 block_in_relation
 ccm_expression_identity
 clear_expression_identity_buckets
-ccm_insert_identity_owner
-ccm_identity_bucket
+link_expression_owner
+expression_owner_bucket
 leaf_operand_class
 is_opc
 operand_cost
@@ -486,12 +486,12 @@ block_ordinal
 get_handle
 action_event_index
 get_act_handle
-ccm_assign_owner_ordinal
-ccm_assign_owner_membership
+assign_owner_ordinal
+assign_owner_membership
 definition_index
 get_def_handle
 lifetime_ordinal
-sym_to_objn
+find_source_object_owner
 assign_indexed_action_indexes
 padded_size_a
 padded_size_b
@@ -672,7 +672,7 @@ note_alias_read
 add_alias_class_use
 note_alias_definition
 note_alias_implicit_definition
-ccm_get_expression_owner
+get_expression_owner
 set_owner_access
 alias_access_kind
 note_asm_operands
@@ -934,7 +934,7 @@ track_register_expression
 trkreg
 trkadd
 same_type_class
-ccm_same_expression
+same_expression
 expressions_equal
 find_reused_register
 claim_reused_register

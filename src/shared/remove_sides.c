@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "instruction_rules.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -29,7 +30,6 @@ SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_ty
 int is_foldable_leaf(int);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_class(SdsTypeHeader *type_header);
-SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int parent_opcode,
                  SdsExpression **assigned_slot)
 {

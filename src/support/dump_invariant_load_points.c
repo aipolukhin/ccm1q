@@ -14,7 +14,7 @@ int dump_invariant_load_points(void)
         const unsigned int load_point = owner->location_event_index;
         const char *name = format_source_object_name(owner, name_buffer);
         const char *index = format_load_point_index(load_point, index_buffer);
-        lib_printf("%s = loadpoint[ %s%s ]\n", index, owner->binding_success_flags & 4 ? "&" : "", name);
+        lib_printf("%s = loadpoint[ %s%s ]\n", index, owner->owner_flags & SDS_OWNER_VARIANT ? "&" : "", name);
     }
     return 0;
 }

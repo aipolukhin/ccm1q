@@ -36,7 +36,7 @@ int refresh_loop_analysis(void *source_context)
   }
   for ( owner_to_rebind = scope_owner_list; owner_to_rebind; owner_to_rebind = owner_to_rebind->next_in_source_owner_list )
   {
-    if ( (owner_to_rebind->binding_success_flags & 4) != 0 )
+    if ( (owner_to_rebind->owner_flags & SDS_OWNER_VARIANT) != 0 )
     {
       source_analysis_or_payload = (SdsSourceBitmapPayload *)owner_to_rebind->source_analysis_or_payload;
       lifetime = source_analysis_or_payload->lifetime_descriptor->bitmap;

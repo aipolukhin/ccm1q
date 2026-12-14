@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "function_codegen.h"
 #include "statement_allocation.h"
 #include "ir_action_codes.h"
 
@@ -12,7 +13,6 @@ extern char str_unknown_action_3[];
 extern int registers_taken;
 extern int allocation_size;
 int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
-extern SdsTypeHeader return_type;
 ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
 int *repl_actions(int *blocks)
 {

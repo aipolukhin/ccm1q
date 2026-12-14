@@ -1,5 +1,7 @@
 /* Scans a function body, records the inline candidate and restores the enclosing function and parser state. */
 #include "compiler_abi.h"
+#include "instruction_rules.h"
+#include "function_codegen.h"
 #include "type_queries.h"
 #include "flow_blocks.h"
 #include "record_copy.h"
@@ -17,7 +19,6 @@
 extern char str_unused_symbol_in_function[];
 extern int allocation_size;
 extern int registers_taken;
-extern SdsTypeHeader return_type;
 char *backend_save_operand_text(char *Source);
 extern char identifier_text;
 extern int function_call_count;
@@ -40,13 +41,8 @@ int ccm_template_error(char *Source);
 extern char str_dofunc_no_barg_2[];
 unsigned int unmark_parameters(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern char returns_plain_int;
-extern char returns_void;
 int backend_type_class(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
-extern int return_in_memory;
-extern SdsInstructionRuleView *return_rule;
-SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 short push_scope_same(short);
 extern int home_frames_off;
 int parse_parameter_declarations(void);
@@ -202,7 +198,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
   returns_void = header_is_void(&return_type);
   if ( !return_type.derivation_count && (return_type.kind_qualifiers & 0xEF) == 4 )
     returns_plain_int = 1;
-  if ( backend_type_class(&return_type) == 19 && !sizeof_units(&return_type) )
+  if ( backend_type_class(&return_type) == M68K_TYPE_CLASS_AGGREGATE_OR_MEMBER_POINTER && !sizeof_units(&return_type) )
   {
     return_type.derivation_count = 0;
     return_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
@@ -211,7 +207,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
   if ( !returns_void )
   {
     return_type_class = backend_type_class(&return_type);
-    return_rule = (SdsInstructionRuleView *)backend_select_result_rule(return_type_class, &return_in_memory);
+    return_rule = backend_select_result_rule(return_type_class, &return_in_memory);
   }
   label_list = 0;
   begin_function_scope();

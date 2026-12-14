@@ -56,7 +56,7 @@ int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char
   }
   record_allocation((int)binding, 97, chosen_register);
   owner = binding->scope_or_alias_owner_candidate;
-  owner->binding_success_flags |= 0x10u;
+  owner->owner_flags |= SDS_OWNER_ADDRESS_EXPRESSION;
   owner->selected_register = chosen_register;
   expression_clone = backend_clone_expression_form(node, 1);
   register_load = make_register_load(expression_clone, chosen_register);

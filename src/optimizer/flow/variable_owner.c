@@ -1,12 +1,11 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
+#include "symbol_kinds.h"
 
-unsigned int make_variable_node(unsigned int *);
-SdsSourceScopeOwner *ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
-SdsSourceScopeOwner *variable_owner(signed char flags, unsigned int *source_record)
+SdsExpression *make_variable_node(int symbol_address);
+SdsSourceScopeOwner *variable_owner(signed char flags, SdsSymbol *symbol)
 {
-  SdsExpression *variable_node;
-
-  source_record[2] |= 2u;
-  variable_node = (SdsExpression *)make_variable_node(source_record);
-  return ccm_get_expression_owner(variable_node, flags, source_record);
+  symbol->flags |= SDS_SYMBOL_REFERENCED;
+  SdsExpression *variable = make_variable_node((int)symbol);
+  return get_expression_owner(variable, flags, symbol);
 }

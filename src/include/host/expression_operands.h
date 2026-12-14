@@ -34,5 +34,6 @@ SdsExpression *make_register_load(void *value, int register_id);
 SdsExpression *make_register_store(void *target, int register_id);
 
 unsigned int ccm_expression_identity(const SdsExpression *tree);
+int same_expression(const SdsExpression *left, const SdsExpression *right);
 
 #endif

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 #include "expression_evaluation.h"
@@ -8,7 +9,6 @@
 
 SdsExpression *backend_copy_expression_node(const void *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-int ccm_same_expression(int, int);
 int push_diagnostic_position(int);
 int item_tree(int);
 int pop_diagnostic_position(void);
@@ -32,7 +32,7 @@ int fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
     SdsExpression *node = backend_copy_expression_node(value);
     SdsTypeHeader target_type = destination->type_header;
     node = backend_convert_expression_type(node, &target_type);
-    if (ccm_same_expression((int)destination, (int)node))
+    if (same_expression(destination, node))
       return 0;
     copy_expression_record((unsigned int *)destination, (const unsigned int *)node);
     push_diagnostic_position(source->diagnostic_position);

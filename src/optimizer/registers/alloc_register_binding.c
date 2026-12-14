@@ -98,14 +98,14 @@ int alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSource
         {
           if ( (alias_recorded->binding_flags & 0x81) == 0 )
           {
-            alias_recorded->scope_or_alias_owner_candidate->binding_success_flags |= 8u;
+            alias_recorded->scope_or_alias_owner_candidate->owner_flags |= SDS_OWNER_SUBALLOCATED;
             record_allocation((int)alias_recorded, 97, chosen_register);
           }
         }
       }
       else
       {
-        binding->scope_or_alias_owner_candidate->binding_success_flags |= 8u;
+        binding->scope_or_alias_owner_candidate->owner_flags |= SDS_OWNER_SUBALLOCATED;
         record_allocation((int)binding, 97, chosen_register);
       }
       mark_register_lives((int)source_variable, chosen_register);

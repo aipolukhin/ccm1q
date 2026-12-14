@@ -116,10 +116,10 @@ void opt_freq(void *phase_graph)
         if ( alloc_reg_scope(source_variable) )
         {
           already_placed = 1;
-          register_parameter_owner = sym_to_objn(source_variable);
+          register_parameter_owner = find_source_object_owner(source_variable);
           if ( register_parameter_owner )
           {
-            register_parameter_owner->binding_success_flags |= 8u;
+            register_parameter_owner->owner_flags |= SDS_OWNER_SUBALLOCATED;
             parameter_register = source_variable->storage_value;
             for ( register_parameter_binding = register_parameter_owner->first_binding;
                   register_parameter_binding;
@@ -145,11 +145,11 @@ void opt_freq(void *phase_graph)
       break;
     if ( (frame_parameter->flags & 0x200) != 0 && (!compiler_options.allocate_registers_by_frequency || frame_parameter->record_class == SDS_SYMBOL_SPLIT_OBJECT) )
     {
-      parameter_owner = sym_to_objn(source_variable);
+      parameter_owner = find_source_object_owner(source_variable);
       if ( !parameter_owner )
         ccm_template_error(str_opt_freq_no_obj_ndx);
       if ( source_variable->storage_class != 102 )
-        parameter_owner->binding_success_flags |= 0x20u;
+        parameter_owner->owner_flags |= SDS_OWNER_AUTO_ADDRESS;
       for ( frame_parameter_binding = parameter_owner->first_binding;
             frame_parameter_binding;
             frame_parameter_binding = frame_parameter_binding->next_in_owner_list_candidate )
@@ -157,7 +157,7 @@ void opt_freq(void *phase_graph)
         if ( !frame_parameter_binding->redirect_binding && (frame_parameter_binding->binding_flags & 1) == 0 )
         {
           avail_asn(frame_parameter_binding->statement_index_bitmap, 1);
-          parameter_frame_offset = parameter_owner->guarded_source_value;
+          parameter_frame_offset = parameter_owner->argument_frame_offset;
           frame_parameter_binding->cost_kind = parameter_owner->source_cost_kind;
           record_allocation((int)frame_parameter_binding, SDS_SYMBOL_FRAME_OBJECT, parameter_frame_offset);
           mark_frame_lives((int)source_variable, parameter_frame_offset);
@@ -187,14 +187,14 @@ void opt_freq(void *phase_graph)
         || has_inline_asm
         || compiler_options.scope_owner_limit && compiler_options.scope_owner_limit <= (unsigned int)(owner_ordinal_count + 1) )
       {
-        local_owner = sym_to_objn(source_variable);
+        local_owner = find_source_object_owner(source_variable);
         if ( compiler_options.track_scope_lifetimes && local_owner )
         {
           if ( (source_variable->flags & 0x400000) == 0
             || (source_variable->flags & 0x400) != 0
             || local_owner->first_binding )
           {
-            if ( (local_owner->binding_success_flags & 0x10) == 0 && ccm_source_lookup(source_variable, 0, 0) && local_owner->first_binding )
+            if ( (local_owner->owner_flags & SDS_OWNER_ADDRESS_EXPRESSION) == 0 && ccm_source_lookup(source_variable, 0, 0) && local_owner->first_binding )
             {
               binding = local_owner->first_binding;
               single_whole_binding = !binding->next_in_owner_list_candidate
@@ -220,9 +220,9 @@ void opt_freq(void *phase_graph)
                     binding->cost_kind = local_owner->source_cost_kind;
                     record_allocation((int)binding, 96, frame_offset);
                     if ( single_whole_binding )
-                      local_owner->binding_success_flags |= 0x20u;
+                      local_owner->owner_flags |= SDS_OWNER_AUTO_ADDRESS;
                     else
-                      local_owner->binding_success_flags |= 8u;
+                      local_owner->owner_flags |= SDS_OWNER_SUBALLOCATED;
                     mark_frame_lives((int)source_variable, frame_offset);
                   }
                 }
@@ -234,7 +234,7 @@ void opt_freq(void *phase_graph)
               address_taken_variable = source_variable;
               if ( source_variable->storage_class != 96 )
                 ccm_template_error(str_bad_objn_address);
-              if ( (local_owner->binding_success_flags & 0x10) != 0
+              if ( (local_owner->owner_flags & SDS_OWNER_ADDRESS_EXPRESSION) != 0
                 || !ccm_source_lookup(source_variable, 0, 0)
                 || !alloc_reg_scope(source_variable) )
               {
@@ -252,7 +252,7 @@ void opt_freq(void *phase_graph)
                   CCM1Q_SPLIT_U64(registers_taken, allocation_size, avail_asn(source, 1));
                   frame_offset = allocate_frame_slot(&address_taken_variable->type_header, 0);
                   source_variable->storage_value = frame_offset;
-                  local_owner->binding_success_flags |= 0x20u;
+                  local_owner->owner_flags |= SDS_OWNER_AUTO_ADDRESS;
                   mark_frame_lives(0, frame_offset);
                   if ( local_owner->second_binding )
                     free_bitmap(destination);

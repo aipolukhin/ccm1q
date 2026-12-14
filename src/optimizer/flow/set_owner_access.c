@@ -1,7 +1,6 @@
 #include "compiler_abi.h"
 #include "object_uses.h"
 
-SdsSourceScopeOwner *ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
 
 void set_owner_access(SdsSourceScopeOwner *owner, signed char access_kind, const SdsCostPair *cost,
                       SdsExpression *expression, const SdsCostPair *inner_cost)
@@ -14,7 +13,7 @@ void set_owner_access(SdsSourceScopeOwner *owner, signed char access_kind, const
   owner->second_cost_scale = cost->second;
   if ( access_kind == SDS_ACCESS_COST_PARENT )
   {
-    SdsSourceScopeOwner *operand_owner = ccm_get_expression_owner(expression, owner->binding_success_flags & 4,
+    SdsSourceScopeOwner *operand_owner = get_expression_owner(expression, owner->owner_flags & SDS_OWNER_VARIANT,
                                                                   owner->source_analysis_or_payload);
     expression->rewrite_owner = (unsigned int)operand_owner;
     set_owner_access(operand_owner, SDS_ACCESS_COST_COMPUTED, inner_cost, 0, 0);

@@ -15,6 +15,11 @@ enum { SDS_SYNTHESIZED_FUNCTION = 66 };
 
 extern unsigned char frame_pointer_mode;
 extern SdsExpression *return_location;
+extern SdsTypeHeader return_type;
+extern SdsInstructionRule *return_rule;
+extern int return_in_memory;
+extern char returns_void;
+extern char returns_plain_int;
 
 char compile_function_definition(SdsTypeHeader *declarator_type, int storage_class,
                                  int (*parse_body)(int flags));

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "instruction_rules.h"
 #include "function_codegen.h"
 #include "expression_operands.h"
 #include "label_text.h"
@@ -30,7 +31,6 @@ extern int tail_merged_flag;
 extern int stack_directive_emitted;
 extern int ccm_adjusted_negative_constant;
 extern char temporaries_closed;
-extern SdsTypeHeader return_type;
 void reuse_entries_clear(int);
 int genblk(SdsBasicBlock *first_block);
 extern SdsBasicBlock *unit_block;
@@ -65,11 +65,6 @@ int put_function_label(char *Buffer, int);
 int reset_spill_records(void);
 int backend_type_class(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
-extern char returns_plain_int;
-extern char returns_void;
-extern int return_in_memory;
-extern SdsInstructionRuleView *return_rule;
-SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 SdsExpression *make_register_pointer_node(unsigned int register_id, SdsTypeHeader *source);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 extern SdsTypeHeader *codegen_expression_root;
@@ -453,7 +448,7 @@ static int parse_and_close_function_body(SdsFunctionDescriptor *function_descrip
     returns_void = 0;
     cursor = cxx_this_symbol();
     constructed_type_class = backend_type_class(&cursor->type_header);
-    return_rule = (SdsInstructionRuleView *)backend_select_result_rule(constructed_type_class, &return_in_memory);
+    return_rule = backend_select_result_rule(constructed_type_class, &return_in_memory);
   }
   advance_counter();
   leave_block_scope(0);
@@ -606,7 +601,7 @@ static void choose_function_frame(SdsFunctionDescriptor *function_descriptor, in
         if ( cursor )
         {
           if ( (cursor->flags & SDS_SYMBOL_FORMAL_PARAMETER) != 0 )
-            scope_owner->guarded_source_value -= frame_link_bytes;
+            scope_owner->argument_frame_offset -= frame_link_bytes;
         }
       }
     }
@@ -658,7 +653,7 @@ static void generate_function_body(SdsBasicBlock *first_block)
   if ( return_in_memory && !compiler_options.dialect )
   {
     return_pointer_node = make_register_pointer_node(return_rule->opcode_dependent_aux, &return_type);
-    tmpreg((SdsInstructionRule *)return_rule, 0);
+    tmpreg(return_rule, 0);
     return_source = make_indirection(return_pointer_node);
     return_destination = make_indirection(return_location);
     return_copy = make_assignment(EXPR_ASSIGN, return_destination, return_source);
@@ -815,7 +810,7 @@ static void prepare_function_result(void)
   int return_type_class;
 
   ccm_header_base_step(&function_type, &return_type);
-  if ( backend_type_class(&return_type) == 19 && !sizeof_units(&return_type) )
+  if ( backend_type_class(&return_type) == M68K_TYPE_CLASS_AGGREGATE_OR_MEMBER_POINTER && !sizeof_units(&return_type) )
   {
     return_type.derivation_count = 0;
     return_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
@@ -828,11 +823,11 @@ static void prepare_function_result(void)
   if ( !returns_void )
   {
     return_type_class = backend_type_class(&return_type);
-    return_rule = (SdsInstructionRuleView *)backend_select_result_rule(return_type_class, &return_in_memory);
+    return_rule = backend_select_result_rule(return_type_class, &return_in_memory);
     if ( return_in_memory )
     {
       return_location = make_register_pointer_node(return_rule->opcode_dependent_aux, &return_type);
-      tmpreg((SdsInstructionRule *)return_rule, 0);
+      tmpreg(return_rule, 0);
       frame_pointer_mode = SDS_FRAME_POINTER_REQUIRED;
       codegen_expression_root = &return_location->type_header;
       ccm_spill_all_temporaries();
@@ -845,7 +840,7 @@ typedef struct SavedFunctionState {
   SdsExpression *return_location;
   SdsBlockScope *function_scope;
   SdsTypeHeader return_type;
-  SdsInstructionRuleView *return_rule;
+  SdsInstructionRule *return_rule;
   int return_label;
   int return_in_memory;
   char returns_void;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "instruction_rules.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -9,7 +10,6 @@ extern SdsTypeHeader *codegen_expression_root;
 int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
 int backend_type_class(SdsTypeHeader *type_header);
-SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
 ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
 SdsDerivationEntry *condition_code(SdsTypeHeader *, int *);

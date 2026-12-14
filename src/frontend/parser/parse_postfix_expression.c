@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "instruction_rules.h"
 #include "ir_action_codes.h"
 #include "cxx_record_types.h"
 #include "declarator_types.h"
@@ -46,7 +47,6 @@ extern int diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 void cxx_after_call(SdsExpression **);
 int backend_type_class(SdsTypeHeader *type_header);
-SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 extern int frame_object_bytes;
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);

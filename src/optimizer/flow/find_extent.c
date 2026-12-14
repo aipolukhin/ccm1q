@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
@@ -7,7 +8,6 @@
 int ccm_template_error(char *Source);
 extern char str_find_extent_bn1_exit[];
 extern char str_find_extent_bn2_exit[];
-int ccm_same_expression(int, int);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 extern int tail_match_svstk;
 void find_extent(SdsTailMatch *extent_out, SdsSourceFlowBlock *first_block, SdsSourceFlowBlock *second_block)
@@ -86,7 +86,7 @@ compare_second_exit_kind:
       }
       first = first_block->branch_expression;
       second = second_block->branch_expression;
-      if ( ccm_same_expression((int)first, (int)second) )
+      if ( same_expression(first, second) )
       {
 merge_first_extent_action:
         extent.action_count = 1;
@@ -117,9 +117,9 @@ merge_first_extent_action:
         || !second_expression
         || (first_assign = first_expression->expression, second_assign = second_expression->expression, first_assign->opcode != EXPR_ASSIGN)
         || second_assign->opcode != EXPR_ASSIGN
-        || !ccm_same_expression(first_assign->value_or_left, (int)first_indirection)
-        || !ccm_same_expression(second_assign->value_or_left, (int)second_indirection)
-        || !ccm_same_expression(first_assign->high_word_or_right, second_assign->high_word_or_right) )
+        || !same_expression(first_assign->left_operand, first_indirection)
+        || !same_expression(second_assign->left_operand, second_indirection)
+        || !same_expression(first_assign->right_operand, second_assign->right_operand) )
       {
 return_extent:
         *extent_out = extent;
@@ -181,7 +181,7 @@ scan_remaining_extent_actions:
             first_action = 0;
           }
         }
-        else if ( ccm_same_expression(first_action->payload, second_action->payload) )
+        else if ( same_expression(first_action->expression, second_action->expression) )
         {
           ++extent.action_count;
           extent.first.split_action = an_merge(first_action);

@@ -3410,8 +3410,8 @@
       ]
     },
     {
-      "link_key": "ccm_allocate_owner",
-      "file": "optimizer/flow/ccm_allocate_owner.c",
+      "link_key": "allocate_expression_owner",
+      "file": "optimizer/flow/allocate_expression_owner.c",
       "include_profile": [
         "nominal-types"
       ]
@@ -4867,15 +4867,15 @@
       ]
     },
     {
-      "link_key": "ccm_insert_identity_owner",
-      "file": "optimizer/flow/ccm_insert_identity_owner.c",
+      "link_key": "link_expression_owner",
+      "file": "optimizer/flow/link_expression_owner.c",
       "include_profile": [
         "basic-records"
       ]
     },
     {
-      "link_key": "ccm_identity_bucket",
-      "file": "optimizer/registers/ccm_identity_bucket.c",
+      "link_key": "expression_owner_bucket",
+      "file": "optimizer/registers/expression_owner_bucket.c",
       "include_profile": [
         "basic-records"
       ]
@@ -5394,15 +5394,15 @@
       ]
     },
     {
-      "link_key": "ccm_assign_owner_ordinal",
-      "file": "optimizer/flow/ccm_assign_owner_ordinal.c",
+      "link_key": "assign_owner_ordinal",
+      "file": "optimizer/flow/assign_owner_ordinal.c",
       "include_profile": [
         "compiler-records"
       ]
     },
     {
-      "link_key": "ccm_assign_owner_membership",
-      "file": "optimizer/flow/ccm_assign_owner_membership.c",
+      "link_key": "assign_owner_membership",
+      "file": "optimizer/flow/assign_owner_membership.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -5429,8 +5429,8 @@
       ]
     },
     {
-      "link_key": "sym_to_objn",
-      "file": "optimizer/registers/sym_to_objn.c",
+      "link_key": "find_source_object_owner",
+      "file": "optimizer/registers/find_source_object_owner.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -7098,8 +7098,8 @@
       ]
     },
     {
-      "link_key": "ccm_get_expression_owner",
-      "file": "optimizer/flow/ccm_get_expression_owner.c",
+      "link_key": "get_expression_owner",
+      "file": "optimizer/flow/get_expression_owner.c",
       "include_profile": [
         "nominal-types"
       ]
@@ -9492,8 +9492,8 @@
       ]
     },
     {
-      "link_key": "ccm_same_expression",
-      "file": "backend/m68k/selection/ccm_same_expression.c",
+      "link_key": "same_expression",
+      "file": "backend/m68k/selection/same_expression.c",
       "include_profile": [
         "basic-records"
       ]

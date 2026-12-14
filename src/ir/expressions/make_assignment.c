@@ -19,7 +19,6 @@ int cxx_type_needs_destruction(SdsTypeHeader *);
 int cxx_is_class_temporary(const SdsExpression *);
 int has_side_effects(int);
 extern char backend_normalized_opcodes[];
-int ccm_same_expression(int, int);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern char shift_assignments_normalized;
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
@@ -70,7 +69,7 @@ SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, vo
   char left_opcode;
   SdsExpression *nested_assign_left;
   SdsExpression *nested_left_address;
-  SdsTypeHeader *right_left_child;
+  SdsExpression *right_left_child;
   int right_opcode;
   SdsExpression *nested_assign_right;
   SdsExpression *right_right_child;
@@ -150,14 +149,14 @@ inspect_right_expression:
       right_node = right_operand;
       right_opcode = (char)right_operand->opcode;
       right_right_child = right_operand->right_operand;
-      right_left_child = (SdsTypeHeader *)right_operand->value_or_left;
+      right_left_child = right_operand->left_operand;
       if ( has_side_effects((int)left_operand) || !backend_normalized_opcodes[right_opcode] )
         return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       switch ( right_opcode )
       {
         case 16:
         case 17:
-          if ( !ccm_same_expression((int)left_operand, (int)right_left_child) )
+          if ( !same_expression(left_operand, right_left_child) )
             return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
           normalized_unary_node = make_unary_node(backend_normalized_opcodes[right_opcode], right_left_child, right_left_child);
           return backend_convert_expression_type(normalized_unary_node, &left_type);
@@ -175,7 +174,7 @@ inspect_right_expression:
           if ( !shift_assignments_normalized )
             return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
 normalize_matching_binary_assignment:
-          if ( ccm_same_expression((int)left_operand, (int)right_left_child) )
+          if ( same_expression(left_operand, right_left_child) )
           {
             normalized_binary_node = make_binary_node(backend_normalized_opcodes[right_opcode], right_left_child, right_right_child, right_left_child);
             normalized_result = backend_convert_expression_type(normalized_binary_node, &left_type);
@@ -189,7 +188,7 @@ normalize_matching_binary_assignment:
               case EXPR_BITWISE_AND:
               case EXPR_BITWISE_XOR:
               case EXPR_BITWISE_OR:
-                if ( !ccm_same_expression((int)left_operand, (int)right_right_child) )
+                if ( !same_expression(left_operand, right_right_child) )
                   return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
                 commuted_binary_node = make_binary_node(backend_normalized_opcodes[right_opcode], right_right_child, right_left_child, right_right_child);
                 normalized_result = backend_convert_expression_type(commuted_binary_node, &left_type);

@@ -7,7 +7,7 @@ int dump_object_in_scope(const SdsSourceScopeOwner *, unsigned int);
 
 int dump_object_in_scope(const SdsSourceScopeOwner *owner, unsigned int event_index)
 {
-    if (!(owner->binding_success_flags & 4))
+    if (!(owner->owner_flags & SDS_OWNER_VARIANT))
         return 1;
     const SdsSourceBitmapPayload *payload = owner->source_analysis_or_payload;
     if (!payload) {

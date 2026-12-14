@@ -17,7 +17,7 @@ SdsSourceUseRecord *sole_definition_reference(SdsSourceStatement *definition)
     if (only)
       return 0;
     const SdsSourceScopeOwner *owner = use->owner_identity;
-    if ((owner->binding_success_flags & 6u) == 6u) {
+    if ((owner->owner_flags & (SDS_OWNER_VARIANT | SDS_OWNER_MORTAL)) == (SDS_OWNER_VARIANT | SDS_OWNER_MORTAL)) {
       const SdsExpression *assignment = (const SdsExpression *)item_tree((int)definition);
       if (!assignment || has_side_effects(assignment->high_word_or_right) ||
           ccm_qualifier_test((SdsTypeHeader *)assignment->value_or_left, 0x80u, 2u) ||

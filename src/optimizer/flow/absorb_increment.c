@@ -48,7 +48,7 @@ int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceSc
         continue;
       if (use->definition_count)
         return 0;
-      unsigned int use_count = (owner->binding_success_flags & 4)
+      unsigned int use_count = (owner->owner_flags & SDS_OWNER_VARIANT)
                                ? use->use_count : use->multiplicity;
       if (use_count > 1)
         return 0;

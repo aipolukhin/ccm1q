@@ -34,7 +34,7 @@ int dump_invariant_frequencies(const SdsSourceFlowBlock *first_block)
                 lib_fprintf(stream, "%s,", format_frequency_count(count_invariant_uses(event, owner), buffer));
             }
             const char *name = format_source_object_name(owner, buffer);
-            lib_fprintf(stream, "   = invariant_uses[ %s%s ]\n", owner->binding_success_flags & 4 ? "&" : "", name);
+            lib_fprintf(stream, "   = invariant_uses[ %s%s ]\n", owner->owner_flags & SDS_OWNER_VARIANT ? "&" : "", name);
         }
     }
     return lib_fflush(stream);

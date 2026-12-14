@@ -18,7 +18,6 @@ typedef struct SdsTailCallArgument {
 
 extern char has_inline_asm;
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-int ccm_same_expression(int, int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 int ccm_template_error(char *Source);
@@ -70,7 +69,7 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
   }
   callee_type = callee->type_header;
   own_function_value = make_symbol_value((SdsDerivationEntry *)current_function_symbol, &callee_type, 0);
-  if ( !ccm_same_expression((int)callee, (int)own_function_value) )
+  if ( !same_expression(callee, own_function_value) )
     return 0;
   if ( !argument_list )
     return 1;

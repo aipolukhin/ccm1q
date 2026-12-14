@@ -4,7 +4,6 @@
 
 extern void *current_use_context;
 int clear_use_list(int);
-SdsSourceScopeOwner *variable_owner(signed char flags, unsigned int *source_record);
 char alias_access_kind(int, SdsTypeHeader *type_header);
 void note_use_routing(SdsExpression *expression_or_null, void *owner_identity, int);
 void note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode);
@@ -29,7 +28,7 @@ void note_asm_operands(SdsSourceStatement *statement, const SdsAsmTextRecord *pi
     symbol->flags |= SDS_SYMBOL_ANALYZED_OPERAND;
     if ( symbol->flags & (SDS_SYMBOL_LOCAL_OBJECT | SDS_SYMBOL_FORMAL_PARAMETER) )
     {
-      SdsSourceScopeOwner *owner = variable_owner(4, (unsigned int *)symbol);
+      SdsSourceScopeOwner *owner = variable_owner(SDS_OWNER_VARIANT, symbol);
       signed char access_kind = alias_access_kind((int)symbol, &symbol->type_header);
       set_owner_access(owner, access_kind, &operand_cost_by_class[access_kind], 0, 0);
       note_use_routing(0, owner, 0);

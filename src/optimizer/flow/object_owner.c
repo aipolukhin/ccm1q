@@ -6,7 +6,6 @@
 
 char alias_access_kind(int, SdsTypeHeader *type_header);
 int base_type_is_array(unsigned char *);
-SdsSourceScopeOwner *ccm_get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
 int backend_type_class(SdsTypeHeader *type_header);
 int class_size_bytes(unsigned int type_class);
 int leaf_operand_class(SdsExpression *node, void **payload_output);
@@ -62,17 +61,17 @@ unsigned int object_owner(SdsExpression *node)
     symbol->flags |= SDS_SYMBOL_ANALYZED_OPERAND;
     if ( base_type_is_array((unsigned char *)&symbol->type_header) )
     {
-      flags = 32;
+      flags = SDS_OWNER_AUTO_ADDRESS;
       access_kind = SDS_ACCESS_COST_ARRAY_ADDRESS;
     }
     else
     {
-      flags = 4;
+      flags = SDS_OWNER_VARIANT;
       access_kind = alias_access_kind((int)symbol, &symbol->type_header);
     }
     if ( !node_owner )
     {
-      node_owner = (unsigned int)ccm_get_expression_owner(expression, flags, payload_output);
+      node_owner = (unsigned int)get_expression_owner(expression, flags, payload_output);
       node->rewrite_owner = node_owner;
     }
 record_owner_access:
@@ -87,10 +86,10 @@ record_owner_access:
       if ( access_kind != SDS_ACCESS_COST_ARRAY_ADDRESS || compiler_options.allocate_registers_by_frequency )
         leaf_flags = 0;
       else
-        leaf_flags = 32;
+        leaf_flags = SDS_OWNER_AUTO_ADDRESS;
       if ( !node_owner )
       {
-        node_owner = (unsigned int)ccm_get_expression_owner(node, leaf_flags, payload_output);
+        node_owner = (unsigned int)get_expression_owner(node, leaf_flags, payload_output);
         node->rewrite_owner = node_owner;
       }
       goto record_owner_access;
@@ -120,7 +119,7 @@ record_owner_access:
       {
         if ( !node_owner )
         {
-          node_owner = (unsigned int)ccm_get_expression_owner(node, 0, payload_output);
+          node_owner = (unsigned int)get_expression_owner(node, 0, payload_output);
           node->rewrite_owner = node_owner;
         }
         coefficients.first += cost_output.first;
@@ -136,7 +135,7 @@ record_owner_access:
       {
         if ( !node_owner )
         {
-          node_owner = (unsigned int)ccm_get_expression_owner(node, 0, source_record);
+          node_owner = (unsigned int)get_expression_owner(node, 0, source_record);
           node->rewrite_owner = node_owner;
         }
         coefficients.first += unary_primary_cost_increment + cost_output.first;
@@ -148,7 +147,7 @@ record_owner_access:
     {
       if ( !node_owner )
       {
-        node_owner = (unsigned int)ccm_get_expression_owner(node, 0, payload_output);
+        node_owner = (unsigned int)get_expression_owner(node, 0, payload_output);
         node->rewrite_owner = node_owner;
       }
       cost_output.first += unary_primary_cost_increment + coefficients.first;

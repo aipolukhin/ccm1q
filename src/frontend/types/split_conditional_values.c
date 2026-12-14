@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "instruction_rules.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
@@ -10,7 +11,6 @@ int bbl_aexp(int, SdsExpression *);
 int bbl_ebcc(int, ccm1q_expression_view *, unsigned int *);
 int bbl_beg(int);
 int backend_type_class(SdsTypeHeader *type_header);
-SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *make_address_node(SdsTypeHeader *source);

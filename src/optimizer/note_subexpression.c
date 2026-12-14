@@ -10,7 +10,6 @@ SdsSubexpression **allocate_subexpression(SdsSubexpression **slot);
 SdsSubexpressionOccurrence **allocate_subexpression_occurrence(SdsSubexpressionOccurrence **slot);
 void add_orefs(SdsSubexpression *candidate, SdsExpression *expression);
 
-int ccm_same_expression(int left, int right);
 
 SdsSubexpressionOccurrence *note_subexpression(SdsExpression *expression, int weight)
 {
@@ -20,7 +19,7 @@ SdsSubexpressionOccurrence *note_subexpression(SdsExpression *expression, int we
   for (candidate = subexpression_head; candidate; candidate = candidate->next)
   {
     if (!candidate->invalidated && candidate->identity == identity && candidate->weight == weight &&
-        ccm_same_expression((int)expression, (int)candidate->first_occurrence->expression))
+        same_expression(expression, candidate->first_occurrence->expression))
       break;
   }
 

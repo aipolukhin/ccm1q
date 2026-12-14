@@ -1,11 +1,10 @@
 /* Returns statement flag 0x80 when the current return type, parameter list or options prevent inline treatment. */
 #include "compiler_abi.h"
+#include "function_codegen.h"
 #include "type_queries.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
-extern int return_in_memory;
-extern SdsTypeHeader return_type;
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;

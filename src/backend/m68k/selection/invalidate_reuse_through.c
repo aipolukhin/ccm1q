@@ -8,7 +8,6 @@ int invalidate_reuse_of(int);
 extern SdsReuseEntry *reuse_entries;
 SdsExpression *backend_copy_expression_node(const void *);
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
-int ccm_same_expression(int, int);
 extern SdsVirtualPool *node_pool;
 int invalidate_reuse_through(int invalid_through)
 {
@@ -60,7 +59,7 @@ int invalidate_reuse_through(int invalid_through)
       result = (int)reuse_entries;
       for ( entry = reuse_entries; entry; entry = entry->next )
       {
-        if ( ccm_same_expression((int)operand, (int)entry->expression) )
+        if ( same_expression(operand, entry->expression) )
         {
           if ( indirection_copy )
           {

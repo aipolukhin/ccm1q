@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "function_codegen.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "flow_blocks.h"
@@ -105,11 +106,9 @@ extern char str_goto_needs_label_identifier[];
 extern char keyword_if_text[];
 extern char keyword_else_text[];
 extern char str_missing_return_expression[];
-extern char returns_void;
 extern int cxx_function_record;
 int report_warning_with_text(char *Format, int);
 extern char implicit_int_return_warning;
-extern char returns_plain_int;
 int report_message_0x12(char *Source);
 extern char str_return_without_expression[];
 void cxx_finish_destructor_body(void);
@@ -117,11 +116,9 @@ SdsSymbol *cxx_this_symbol(void);
 SdsExpression *make_variable_node(int);
 int bb_eret(SdsExpression *);
 unsigned int return_memory_without_value(int);
-extern int return_in_memory;
 extern char str_void_function_cannot_return_a_va[];
 extern char str_constructor_cannot_return_a_valu[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-extern SdsTypeHeader return_type;
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 extern char str_trying_to_return_const_as_a_non[];

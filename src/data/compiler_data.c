@@ -3130,7 +3130,7 @@ static char text_too_many_definitions_2[24] CCM1Q_DATA_AT(text_too_many_definiti
 static char text_get_def_handle[16] CCM1Q_DATA_AT(text_get_def_handle) = "get_def_handle";
 static char text_too_many_lifetimes[20] CCM1Q_DATA_AT(text_too_many_lifetimes) = "too many lifetimes";
 static char text_get_life_handle[16] CCM1Q_DATA_AT(text_get_life_handle) = "get_life_handle";
-static char text_sym_to_objn[12] CCM1Q_DATA_AT(text_sym_to_objn) = "sym_to_objn";
+static char text_missing_source_object_owner[12] CCM1Q_DATA_AT(text_missing_source_object_owner) = "sym_to_objn";
 static char text_invalid_static_initializer_2[32] CCM1Q_DATA_AT(text_invalid_static_initializer_2) = "invalid static initializer";
 static char text_unknown_lower_dimension_of_array[40] CCM1Q_DATA_AT(text_unknown_lower_dimension_of_array) = "unknown lower dimension of array";
 static char text_initstr_bckwrd[16] CCM1Q_DATA_AT(text_initstr_bckwrd) = "initstr bckwrd";
@@ -10714,8 +10714,8 @@ static SdsSourceFlowBlock *current_block_storage CCM1Q_DATA_AT(current_block) = 
 static uint32_t unit_block CCM1Q_DATA_AT(unit_block) = 0;
 static uint32_t function_call_count CCM1Q_DATA_AT(function_call_count) = 0;
 CCM1Q_ZERO_SPAN(8);
-static uint8_t return_type[8] CCM1Q_DATA_AT(return_type) = {0};
-static uint32_t return_rule CCM1Q_DATA_AT(return_rule) = 0;
+static SdsTypeHeader return_type_storage CCM1Q_DATA_AT(return_type) = {0};
+static SdsInstructionRule *return_rule_storage CCM1Q_DATA_AT(return_rule) = 0;
 static uint32_t return_in_memory CCM1Q_DATA_AT(return_in_memory) = 0;
 static uint8_t returns_void CCM1Q_DATA_AT(returns_void) = 0;
 static uint8_t returns_plain_int CCM1Q_DATA_AT(returns_plain_int) = 0;

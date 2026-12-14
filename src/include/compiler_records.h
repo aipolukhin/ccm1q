@@ -58,7 +58,6 @@ typedef struct ccm1q_action_view ccm1q_action_view;
 typedef struct ccm1q_derivation_entry_view ccm1q_derivation_entry_view;
 typedef struct ccm1q_expression_view ccm1q_expression_view;
 typedef struct ccm1q_options_header ccm1q_options_header;
-typedef struct ccm1q_scope_owner_view ccm1q_scope_owner_view;
 typedef struct ccm1q_instruction_rule_view ccm1q_instruction_rule_view;
 typedef struct ccm1q_scanner_token_view ccm1q_scanner_token_view;
 typedef struct ccm1q_symbol_view ccm1q_symbol_view;
@@ -546,6 +545,15 @@ struct SdsSourceBinding
   unsigned char location_class;
 };
 
+enum SdsOwnerFlags {
+  SDS_OWNER_ARGUMENT = 1,
+  SDS_OWNER_MORTAL = 2,
+  SDS_OWNER_VARIANT = 4,
+  SDS_OWNER_SUBALLOCATED = 8,
+  SDS_OWNER_ADDRESS_EXPRESSION = 16,
+  SDS_OWNER_AUTO_ADDRESS = 32
+};
+
 struct SdsSourceScopeOwner
 {
   struct SdsSourceScopeOwner *next_in_source_owner_list;
@@ -553,7 +561,7 @@ struct SdsSourceScopeOwner
   struct SdsSourceScopeOwner *next_in_identity_bucket;
   SdsExpression *promotion_expression;
   unsigned int expression_identity;
-  unsigned char binding_success_flags;
+  unsigned char owner_flags;
   unsigned char binding_flags_padding[3];
   unsigned int location_event_index;
   unsigned int ordinal;
@@ -567,7 +575,7 @@ struct SdsSourceScopeOwner
   int first_cost_scale;
   int second_cost_scale;
   unsigned int reserved_owner_state;
-  unsigned int guarded_source_value;
+  unsigned int argument_frame_offset;
   unsigned int grouping_key;
   unsigned int reserved_owner_index;
   struct SdsSourceRelatedRecord *related_records;
@@ -576,6 +584,10 @@ struct SdsSourceScopeOwner
   struct SdsSourceBinding *second_binding;
   unsigned int reserved_binding_state;
 };
+
+_Static_assert(sizeof(SdsSourceScopeOwner) == 100 &&
+               __builtin_offsetof(SdsSourceScopeOwner, selected_register) == 44,
+               "source expression owner layout");
 
 struct SdsBitmapChunk
 {

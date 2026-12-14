@@ -95,7 +95,6 @@ extern char folded_exit_comment_none[4];
 void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char branch_comment_none[4];
 SdsReuseSnapshot *save_reuse_list(void);
-extern SdsInstructionRuleView *return_rule;
 extern char str_gen_bad_fold_closesym[];
 extern char str_return[];
 void emit_switch(int, int);
@@ -738,7 +737,7 @@ visit_jump_target:
           source_context = block->source_context;
           CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(block->source_context));
           previous_committed_mask = scratch_registers_used;
-          codexp((SdsInstructionRule *)return_rule, (SdsTypeHeader *)((const SdsSourceFlowBlock *)block)->branch_expression);
+          codexp(return_rule, (SdsTypeHeader *)((const SdsSourceFlowBlock *)block)->branch_expression);
           return_target = block->target_block;
           next_block = block->next;
           if ( (block->flags & SDS_BLOCK_FOLDED_EXIT) != 0 && fold_label_symbol )

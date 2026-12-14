@@ -84,36 +84,6 @@ typedef struct ccm1q_action_view {
     ccm1q_u32 space_name_address;
 } ccm1q_action_view;
 
-typedef struct ccm1q_scope_owner_view {
-    struct ccm1q_scope_owner_view *next;
-    ccm1q_u32 owner_link_storage;
-    struct ccm1q_scope_owner_view *identity_next;
-    ccm1q_expression_view *promotion_expression;
-    ccm1q_u32 expression_identity;
-    ccm1q_u8 binding_flags;
-    ccm1q_u8 binding_flags_padding[3];
-    ccm1q_u32 event_index;
-    ccm1q_u32 ordinal;
-    ccm1q_u32 membership;
-    void *source_analysis_or_payload;
-    ccm1q_u32 guarded_alias_class;
-    ccm1q_i32 selected_register;
-    ccm1q_i8 source_cost_kind;
-    ccm1q_u8 source_cost_padding[3];
-    struct ccm1q_scope_owner_view *cost_parent;
-    ccm1q_i32 first_cost_scale;
-    ccm1q_i32 second_cost_scale;
-    ccm1q_u32 reserved_owner_state;
-    ccm1q_u32 guarded_source_value;
-    ccm1q_u32 register_set_or_grouping_key;
-    ccm1q_u32 reserved_owner_index;
-    void *related_records;
-    void *related_record_mask;
-    void *first_binding;
-    void *second_binding;
-    ccm1q_u32 reserved_binding_state;
-} ccm1q_scope_owner_view;
-
 /* The scanner stores token metadata and its spelling together. */
 typedef struct ccm1q_scanner_token_view {
     ccm1q_u16 token_code;
@@ -156,10 +126,8 @@ typedef struct ccm1q_instruction_rule_view {
 typedef char ccm1q_type_header_size_check[(sizeof(ccm1q_type_header_view) == 8) ? 1 : -1];
 typedef char ccm1q_node_size_check[(sizeof(ccm1q_expression_view) == 48) ? 1 : -1];
 typedef char ccm1q_action_size_check[(sizeof(ccm1q_action_view) == 44) ? 1 : -1];
-typedef char ccm1q_owner_size_check[(sizeof(ccm1q_scope_owner_view) == 100) ? 1 : -1];
 typedef char ccm1q_rule_size_check[(sizeof(ccm1q_instruction_rule_view) == 24) ? 1 : -1];
 typedef char ccm1q_node_opcode_offset_check[(CCM1Q_OFFSETOF(ccm1q_expression_view, opcode) == 0x0a) ? 1 : -1];
-typedef char ccm1q_owner_register_offset_check[(CCM1Q_OFFSETOF(ccm1q_scope_owner_view, selected_register) == 0x2c) ? 1 : -1];
 typedef char ccm1q_rule_arg1_offset_check[(CCM1Q_OFFSETOF(ccm1q_instruction_rule_view, left_rules) == 8) ? 1 : -1];
 typedef char ccm1q_scanner_spelling_offset_check[(CCM1Q_OFFSETOF(ccm1q_scanner_token_view, spelling) == 0x10) ? 1 : -1];
 typedef char ccm1q_symbol_name_offset_check[(CCM1Q_OFFSETOF(ccm1q_symbol_view, name) == 0x30) ? 1 : -1];

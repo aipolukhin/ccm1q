@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "flow_lists.h"
 #include "statement_allocation.h"
 #include "options_file.h"
@@ -10,7 +11,6 @@ SdsPendingAddressIncrement *reset_counter_once(int reset);
 SdsExpression *backend_copy_expression_node(const void *);
 int lib_printf(const char *const Format, ...);
 extern char str_postflag_collapse_action_index[];
-int ccm_same_expression(int, int);
 extern char str_preflag_ba_last_action_index[];
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 int find_single_occurrence(SdsExpression *node, int);
@@ -50,13 +50,13 @@ int postflag_collapse(int *block_list)
       const SdsExpression *assignment = neighbor_action->expression;
       SdsExpression *read = pending->indirection;
       const SdsExpression *operand = (const SdsExpression *)read->value_or_left;
-      unsigned int address = operand->value_or_left;
+      const SdsExpression *address = operand->left_operand;
       if ( pending->flags & SDS_INCREMENT_EXPANDED )
-        address = ((const SdsExpression *)address)->value_or_left;
+        address = address->left_operand;
       if ( assignment->opcode != EXPR_ASSIGN )
         continue;
       const SdsExpression *associated_read = (const SdsExpression *)assignment->value_or_left;
-      if ( associated_read->opcode == EXPR_INDIRECTION && ccm_same_expression(associated_read->value_or_left, address) )
+      if ( associated_read->opcode == EXPR_INDIRECTION && same_expression(associated_read->left_operand, address) )
       {
         neighbor_action->kind = SDS_ACTION_COLLAPSED_INCREMENT;
         SdsExpression *previous_read = backend_copy_expression_node(read);
@@ -75,7 +75,7 @@ int postflag_collapse(int *block_list)
       SdsExpression *first = (SdsExpression *)block->branch_expression->value_or_left;
       SdsExpression *second = pending->indirection;
       if ( first->opcode == EXPR_INDIRECTION && same_type_class(&first->type_header, &second->type_header)
-        && ccm_same_expression(first->value_or_left, ((const SdsExpression *)second->value_or_left)->value_or_left) )
+        && same_expression(first->left_operand, second->left_operand->left_operand) )
       {
         use_action = use->action_or_context;
         const SdsExpression *assignment = use_action->expression;

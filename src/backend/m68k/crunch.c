@@ -46,7 +46,6 @@ int operand_reusable(int);
 int rule_register_supports(int, char);
 int inst(SdsInstructionRule **records, SdsExpression *node, SdsInstructionRule *wanted_record, unsigned int class_size_or_flags);
 int ccm_qualifier_test(SdsTypeHeader *snapshot_node, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-int ccm_same_expression(int, int);
 extern int pending_stack_pop_bytes;
 extern int stack_pop_region_begin;
 extern int stack_pop_region_end;
@@ -70,7 +69,6 @@ void backend_materialize_expression(SdsExpression *node, int mode);
 extern SdsSymbol *last_statement_symbol;
 void ccm_release_tree_registers(int);
 void ccm_header_base_step(SdsTypeHeader *source_type, SdsTypeHeader *conversion_type);
-SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 extern char str_bad_non_register_return[];
 extern unsigned int scratch_registers_used;
 extern unsigned int scratch_registers;
@@ -731,7 +729,7 @@ int crunch(
             if ( opcode == EXPR_ASSIGN )
             {
               keep_assignment_node = !ccm_qualifier_test((SdsTypeHeader *)&snapshot_node, 0x80u, 2u)
-                 || !ccm_same_expression(snapshot_node.high_word_or_right, snapshot_node.value_or_left);
+                 || !same_expression((SdsExpression *)snapshot_node.high_word_or_right, (SdsExpression *)snapshot_node.value_or_left);
               crunch(
                 (SdsExpression *)snapshot_node.high_word_or_right,
                 rhs_wanted_rule,
@@ -741,7 +739,7 @@ int crunch(
                 (int *)&snapshot_node.value_or_left);
               if ( keep_assignment_node )
               {
-                if ( ccm_same_expression(snapshot_node.high_word_or_right, snapshot_node.value_or_left) )
+                if ( same_expression((SdsExpression *)snapshot_node.high_word_or_right, (SdsExpression *)snapshot_node.value_or_left) )
                 {
                   copy_expression_record((ccm1q_expression_view *)node, (ccm1q_expression_view *)snapshot_node.value_or_left);
                   copy_expression_record(&snapshot_node, (ccm1q_expression_view *)node);

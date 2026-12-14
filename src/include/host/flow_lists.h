@@ -63,7 +63,7 @@ SdsSourceBinding *common_binding_of_sources(const SdsSourceFlowBlock *block,
 int home_unused_by_sources(const SdsSourceFlowBlock *block, const SdsEventHandleRecord *use,
                            SdsSourceScopeOwner *owner, int home_kind, int home_location);
 int alloc_reg_scope(SdsSourceVariableAnalysis *variable);
-SdsSourceScopeOwner *sym_to_objn(SdsSourceVariableAnalysis *variable);
+SdsSourceScopeOwner *find_source_object_owner(SdsSourceVariableAnalysis *variable);
 
 enum {
     SDS_LOOP_MEMBERS_PER_CHUNK = 24,
@@ -77,6 +77,11 @@ enum {
     SDS_IDENTITY_HASH_CAPACITY = 256
 };
 extern SdsSourceScopeOwner *expression_identity_buckets[SDS_IDENTITY_HASH_CAPACITY];
+SdsSourceScopeOwner *allocate_expression_owner(void);
+unsigned int assign_owner_ordinal(SdsSourceScopeOwner *owner);
+unsigned int assign_owner_membership(SdsSourceScopeOwner *owner);
+SdsSourceScopeOwner *expression_owner_bucket(unsigned int identity);
+void link_expression_owner(SdsSourceScopeOwner *owner, unsigned int identity);
 
 
 typedef struct SdsLoopMembers {

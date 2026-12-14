@@ -138,6 +138,13 @@ enum M68kRegisterIndex {
     M68K_REGISTER_FP7 = 23,
 };
 
+enum {
+    M68K_TYPE_CLASS_AGGREGATE_OR_MEMBER_POINTER = 19,
+    M68K_TYPE_CLASS_ARRAY = 31
+};
+
+struct SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
+
 /* Result classes returned by backend_type_class. */
 enum M68kRuleTypeMask {
     M68K_CLASS_VOID = 1u << 1,

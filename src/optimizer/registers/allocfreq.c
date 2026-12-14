@@ -36,7 +36,7 @@ restart_binding_sweep:
     if ( (binding->cost_kind & 0xFFFFFFF8) == 0x10 )
       goto allocate_related_expression;
     scope_or_alias_owner_candidate = binding->scope_or_alias_owner_candidate;
-    if ( (scope_or_alias_owner_candidate->binding_success_flags & 0x10) != 0 )
+    if ( (scope_or_alias_owner_candidate->owner_flags & SDS_OWNER_ADDRESS_EXPRESSION) != 0 )
       goto advance_binding;
     source_variable = (SdsSourceVariableAnalysis *)scope_or_alias_owner_candidate->source_analysis_or_payload;
     if ( !source_variable )
@@ -71,8 +71,8 @@ allocate_related_expression:
       else if ( (binding->cost_kind & 0xFFFFFFF8) == 0x10 )
       {
         expression_owner = binding->scope_or_alias_owner_candidate;
-        if ( ((binding->cost_kind & 7) != 3 || (expression_owner->binding_success_flags & 0x18) == 0)
-          && ((binding->cost_kind & 7) != 3 || (expression_owner->binding_success_flags & 0x20) != 0)
+        if ( ((binding->cost_kind & 7) != 3 || (expression_owner->owner_flags & (SDS_OWNER_SUBALLOCATED | SDS_OWNER_ADDRESS_EXPRESSION)) == 0)
+          && ((binding->cost_kind & 7) != 3 || (expression_owner->owner_flags & SDS_OWNER_AUTO_ADDRESS) != 0)
           && compiler_options.promote_expressions_to_registers
           && !alloc_expression(binding, expression_owner->promotion_expression, &already_placed) )
         {

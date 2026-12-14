@@ -4,12 +4,10 @@
 #include "symbol_kinds.h"
 
 SdsExpression *make_variable_node(int);
-int ccm_identity_bucket(unsigned int);
-int ccm_same_expression(int, int);
 extern SdsSourceScopeOwner *scope_owner_list;
 int ccm_template_error(char *Source);
-extern char str_sym_to_objn[];
-SdsSourceScopeOwner *sym_to_objn(SdsSourceVariableAnalysis *symbol)
+extern char missing_source_object_owner_text[];
+SdsSourceScopeOwner *find_source_object_owner(SdsSourceVariableAnalysis *symbol)
 {
   SdsSourceScopeOwner *owner;
   SdsSourceScopeOwner *scope_owner;
@@ -17,21 +15,19 @@ SdsSourceScopeOwner *sym_to_objn(SdsSourceVariableAnalysis *symbol)
   unsigned int identity;
 
   variable_node = make_variable_node((int)symbol);
-  identity = ccm_expression_identity((const SdsExpression *)variable_node);
-  for ( owner = (SdsSourceScopeOwner *)ccm_identity_bucket(identity);
-        owner && ((owner->binding_success_flags & 6) != 6 || owner->expression_identity != identity || !ccm_same_expression((int)variable_node, (int)owner->promotion_expression));
-        owner = owner->next_in_identity_bucket )
-  {
-    ;
+  identity = ccm_expression_identity(variable_node);
+  unsigned int required = SDS_OWNER_VARIANT | SDS_OWNER_MORTAL;
+  for (owner = expression_owner_bucket(identity); owner; owner = owner->next_in_identity_bucket) {
+    if ((owner->owner_flags & required) == required && owner->expression_identity == identity &&
+        same_expression(variable_node, owner->promotion_expression))
+      return owner;
   }
-  if ( owner )
-    return owner;
   for ( scope_owner = scope_owner_list; scope_owner; scope_owner = scope_owner->next_in_source_owner_list )
   {
     if ( symbol == scope_owner->source_analysis_or_payload )
       return scope_owner;
   }
   if ( symbol->storage_class == SDS_SYMBOL_SPLIT_OBJECT )
-    ccm_template_error(str_sym_to_objn);
+    ccm_template_error(missing_source_object_owner_text);
   return 0;
 }

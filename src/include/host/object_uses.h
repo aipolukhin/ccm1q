@@ -12,6 +12,9 @@ enum SdsOperandAccessCost {
 
 extern const SdsCostPair operand_cost_by_class[21];
 
+SdsSourceScopeOwner *get_expression_owner(SdsExpression *expression, signed char flags, void *source_record);
+SdsSourceScopeOwner *variable_owner(signed char flags, SdsSymbol *symbol);
+
 int find_obj_an(SdsSourceFlowBlock *block, SdsAction *action);
 void find_block_objects(SdsSourceFlowBlock *block);
 void note_asm_operands(SdsSourceStatement *statement, const SdsAsmTextRecord *pieces);

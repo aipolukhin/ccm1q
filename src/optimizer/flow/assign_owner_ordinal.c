@@ -1,11 +1,12 @@
 /* Return an existing owner ordinal or append the owner to the ordinal table. Return -1
  * at the limit. */
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
 extern int owner_ordinal_count;
 extern int owner_ordinal_limit;
 extern SdsSourceScopeOwner *scope_owner_list;
-int ccm_assign_owner_ordinal(SdsSourceScopeOwner *owner)
+unsigned int assign_owner_ordinal(SdsSourceScopeOwner *owner)
 {
   if ( owner->ordinal != -1 )
     return owner->ordinal;
