@@ -41,5 +41,5 @@ int ccm_slot_type_matches(int register_id, SdsExpression *slot_expression)
     default:
       __builtin_unreachable();
   }
-  return (cached->value_or_left & mask) == (slot_expression->value_or_left & mask);
+  return (cached->constant_word & mask) == (slot_expression->constant_word & mask);
 }

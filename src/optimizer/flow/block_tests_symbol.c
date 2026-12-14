@@ -10,28 +10,28 @@ int block_tests_symbol(const SdsSourceFlowBlock *block,
                        const SdsSourceStatement *definition,
                        unsigned int caller_comparison_word)
 {
-  unsigned int condition_owner = caller_comparison_word;
+  const SdsSourceScopeOwner *condition_owner = (const SdsSourceScopeOwner *)caller_comparison_word;
 
   if (block->branch_kind == SDS_BRANCH_CONDITIONAL) {
     const SdsExpression *condition = block->branch_expression;
     if (condition->opcode == EXPR_LOGICAL_NOT) {
       const SdsExpression *operand = condition->left_operand;
-      condition_owner = operand->rewrite_owner;
-      if (condition_owner == (unsigned int)tested_owner)
+      condition_owner = operand->source_owner;
+      if (condition_owner == tested_owner)
         return 1;
     }
   } else {
     if (block->branch_kind != SDS_BRANCH_RETURN_VALUE)
       return 0;
-    condition_owner = block->branch_expression->rewrite_owner;
-    if (condition_owner == (unsigned int)tested_owner)
+    condition_owner = block->branch_expression->source_owner;
+    if (condition_owner == tested_owner)
       return 1;
   }
 
   const SdsExpression *assignment = (const SdsExpression *)item_tree((int)definition);
   if (assignment->opcode == EXPR_ASSIGN) {
     const SdsExpression *source = assignment->right_operand;
-    if (source->rewrite_owner && condition_owner == source->rewrite_owner)
+    if (source->source_owner && condition_owner == source->source_owner)
       return 2;
   }
   return 0;

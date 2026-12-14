@@ -24,7 +24,7 @@ SdsSourceScopeOwner *indexed_address_scale(SdsExpression *expression, bool *nonn
     ccm_header_base_step(&source, &pointed_type);
     if (header_is_scalar(&pointed_type) && !ccm_header_is_floating(&pointed_type) &&
         right->opcode == EXPR_CONSTANT && !(right->flags & 8) &&
-        (step = (int)right->value_or_left, is_small_scale(step)) &&
+        (step = (int)right->constant_word, is_small_scale(step)) &&
         left->opcode == EXPR_INDIRECTION &&
         (address = left->left_operand,
          backend_opcode_class_flags[(signed char)address->opcode] & EXPR_CLASS_LEAF))
@@ -38,7 +38,7 @@ SdsSourceScopeOwner *indexed_address_scale(SdsExpression *expression, bool *nonn
 
   if (!ccm_header_is_integer(&source) || right->opcode != EXPR_CONSTANT || (right->flags & 8))
     return 0;
-  step = (int)right->value_or_left;
+  step = (int)right->constant_word;
   if ((step != 1 && step != -1) || left->opcode != EXPR_INDIRECTION)
     return 0;
   address = left->left_operand;
@@ -48,5 +48,5 @@ SdsSourceScopeOwner *indexed_address_scale(SdsExpression *expression, bool *nonn
 found:
   *nonnegative = step >= 0;
   *step_out = step;
-  return (SdsSourceScopeOwner *)address->rewrite_owner;
+  return address->source_owner;
 }

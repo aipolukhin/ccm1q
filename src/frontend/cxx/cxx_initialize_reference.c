@@ -80,7 +80,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
         report_error_with_text(str_incompatible_type_for_referenc, (int)diagnostic_context_text(argument_index));
       compiler_options.honor_volatile_qualifiers = previous_diagnostic_option;
     }
-    if ( initializer->opcode == EXPR_INDIRECTION && derivation_has_kind16((SdsTypeHeader *)initializer->value_or_left) )
+    if ( initializer->opcode == EXPR_INDIRECTION && derivation_has_kind16(&initializer->left_operand->type_header) )
       cxx_normalize_member_or_constant_operand(&initializer);
     initializer = cxx_member_address(initializer);
     if ( binds_to_base )
@@ -122,7 +122,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
     if ( declaration_initializer && cxx_type_needs_destruction(&temporary_type) )
     {
       SdsExpression *symbol_expression = temporary->left_operand;
-      cxx_queue_declared_object_destructor((SdsSymbol *)symbol_expression->value_or_left, 4);
+      cxx_queue_declared_object_destructor(symbol_expression->symbol, 4);
     }
   }
 

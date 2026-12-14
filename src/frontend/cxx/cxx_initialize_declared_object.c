@@ -23,8 +23,6 @@ char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, Sds
 int cxx_default_construct_array(int destination_object, SdsTypeHeader *array_type, int construction_mode);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 int cxx_has_virtual_base(SdsSymbol *class_or_base);
-int check_const_assignments(int);
-SdsExpression *effects_of(int);
 SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);
 extern SdsNameListBlock *initializer_pending_count;
 SdsAction *add_or_note_expression(int);
@@ -43,7 +41,7 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
   SdsExpression *symbol_node;
   SdsExpression *empty_virtual_base_mode;
   SdsExpression *constructor_call;
-  int recorded_call;
+  SdsExpression *recorded_call;
   SdsSymbol *saved_current_class;
   int construction_or_destruction;
   SdsExpression *argument_tree;
@@ -102,7 +100,7 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
           argument_tree = cxx_prepend_call_argument((unsigned int)empty_virtual_base_mode, 0);
         }
         constructor_call = cxx_call_with_implicit_object(member_record, (SdsExpression *)object_type, argument_tree);
-        recorded_call = check_const_assignments((int)constructor_call);
+        recorded_call = check_const_assignments(constructor_call);
         constructor_expression = effects_of(recorded_call);
       }
       else

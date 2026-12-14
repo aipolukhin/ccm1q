@@ -9,7 +9,7 @@ SdsExpression *make_typed_constant(unsigned int value, const void *source_type)
   SdsExpression *node = (allocated = allocate_expression());
 
   node->opcode = EXPR_CONSTANT;
-  node->value_or_left = value;
+  node->constant_word = value;
   copy_type_header(&node->type_header, source_type);
   normalize_constant(node);
   return allocated;

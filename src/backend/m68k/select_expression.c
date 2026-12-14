@@ -102,7 +102,6 @@ void clear_and_jump(int, int, char *Source);
 extern char str_empty_always_jump[4];
 int emit_label_symbol(int, int);
 extern char str_empty_selected_jump[4];
-SdsExpression *effects_of(int);
 extern char str_empty_inverted_jump_2[4];
 SdsInstructionRule *backend_select_arm_result_rule(int type_class, int *requires_nonregister_path);
 int store_arm_through_rule(SdsInstructionRule *rule, SdsExpression *arm);
@@ -521,7 +520,7 @@ static void emit_conditional_expression(SdsExpression *node, SdsExpression *snap
     {
       if ( false_condition == true_condition )
       {
-        condition = effects_of((int)condition);
+        condition = effects_of(condition);
         if ( condition )
         {
           node->left_operand = condition;

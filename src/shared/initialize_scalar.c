@@ -37,7 +37,6 @@ extern int second_frame_register;
 extern char str_invalid_static_initializer[];
 extern SdsVirtualPool *node_pool;
 extern int initializer_aggregate;
-int check_const_assignments(int);
 void cxx_queue_static_initialization(SdsTypeHeader *, SdsExpression *);
 unsigned int add_data_pad(int, unsigned int);
 void initialize_scalar(SdsTypeHeader *declared_type)
@@ -84,7 +83,7 @@ void initialize_scalar(SdsTypeHeader *declared_type)
       case 7:
         if ( !compiler_options.dialect
           || !ccm_qualifier_test(&type_header, 0x40u, 1u)
-          || !cxx_record_const_value(&type_header, static_value->value_or_left) )
+          || !cxx_record_const_value(&type_header, static_value->constant_word) )
         {
           goto emit_integral_initializer;
         }
@@ -92,13 +91,13 @@ void initialize_scalar(SdsTypeHeader *declared_type)
       case 4:
       case 5:
       case 6:
-        add_data_float(initializer_space_kind, &static_value->value_or_left, size_bytes);
+        add_data_float(initializer_space_kind, static_value->constant_words, size_bytes);
         break;
       case 254:
 emit_integral_initializer:
         if ( derivation_has_kind16(&type_header) )
           goto emit_member_pointer_initializer;
-        add_data_int(initializer_space_kind, static_value->value_or_left, size_bytes);
+        add_data_int(initializer_space_kind, static_value->constant_word, size_bytes);
         break;
       default:
         ccm_raw_template_message(str_invalid_type_for_initialization);
@@ -117,13 +116,13 @@ emit_member_pointer_initializer:
     else
     {
       lib_strcpy(address_text, scalar_initializer_label_prefix);
-      symbol_text = ccm_symbol_text((SdsSymbol *)static_value->value_or_left);
+      symbol_text = ccm_symbol_text(static_value->symbol);
       lib_strcat(address_text, symbol_text);
-      if ( (int)static_value->high_word_or_right > 0 )
+      if ( (int)static_value->symbol_addend > 0 )
         lib_strcat(address_text, scalar_initializer_offset_sign);
-      if ( static_value->high_word_or_right )
+      if ( static_value->symbol_addend )
       {
-        offset_word = static_value->high_word_or_right;
+        offset_word = static_value->symbol_addend;
         text_end = lib_strchr(address_text, 0);
         format_number(text_end, offset_word, 1);
       }
@@ -138,8 +137,8 @@ emit_member_pointer_initializer:
       || (third_frame_used || second_frame_used)
       && static_value->opcode == EXPR_ADD
       && (frame_operand = static_value->left_operand, frame_operand->opcode == EXPR_REGISTER)
-      && (third_frame_used && frame_operand->value_or_left == third_frame_register
-       || second_frame_used && frame_operand->value_or_left == second_frame_register)
+      && (third_frame_used && frame_operand->register_id == third_frame_register
+       || second_frame_used && frame_operand->register_id == second_frame_register)
       && (static_value = static_value->right_operand,
           static_value->opcode == EXPR_SYMBOL)
       || static_value->opcode == EXPR_CONVERT
@@ -155,7 +154,7 @@ release_initializer_nodes:
       vfree(node_pool, (unsigned int)node_mark);
     return;
   }
-  value_node = (SdsExpression *)check_const_assignments((int)value_node);
+  value_node = check_const_assignments(value_node);
   if ( derivation_has_kind16(&type_header) && value_node->opcode == EXPR_CONVERT && (value_node->left_operand)->opcode == EXPR_SYMBOL )
   {
     cxx_emit_member_pointer_initializer(value_node, &type_header);

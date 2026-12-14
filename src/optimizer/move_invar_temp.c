@@ -9,7 +9,6 @@ int item_tree(int);
 extern char temporaries_closed;
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 extern char str_move_invar_temp[];
-void reset_expression_rewrite_state(int);
 SdsAction *bb_iexp_an(int, int, int);
 unsigned int *rebuild_items(unsigned int *);
 int refind_item_objects(void *, SdsExpression *);
@@ -36,7 +35,7 @@ int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant
   SdsBitmapChunk *killed_definitions;
   SdsBitmapChunk *local_uses;
   SdsBitmapChunk *local_definitions;
-  unsigned int high_word_or_right;
+  SdsExpression *assigned_value;
   SdsSourceRelatedRecord *related;
   SdsBitmapChunk *related_mask;
   SdsSourceScopeOwner *use_owner;
@@ -59,11 +58,11 @@ int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant
   temporaries_closed = closed_before;
   if ( item_expression->opcode != EXPR_ASSIGN )
     report_internal_error(str_move_invar_temp);
-  high_word_or_right = item_expression->high_word_or_right;
+  assigned_value = item_expression->right_operand;
   temporary_lvalue = copy_expression_tree((unsigned int *)temporary);
-  new_assign = make_binary_node(EXPR_ASSIGN, temporary_lvalue, (SdsExpression *)high_word_or_right, &item_type);
-  item_expression->high_word_or_right = (unsigned int)temporary;
-  reset_expression_rewrite_state((int)new_assign);
+  new_assign = make_binary_node(EXPR_ASSIGN, temporary_lvalue, assigned_value, &item_type);
+  item_expression->right_operand = temporary;
+  reset_expression_rewrite_state(new_assign);
   assignment_action = bb_iexp_an((int)invariant_item->owner_block, (int)invariant_item->action_or_context, (int)new_assign);
   assignment_action->inherited_action_word = ((const SdsAction *)invariant_item->action_or_context)->inherited_action_word;
   temp_item = assignment_action->source_statement;

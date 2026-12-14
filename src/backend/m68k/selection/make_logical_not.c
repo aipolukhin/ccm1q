@@ -22,26 +22,26 @@ SdsExpression *make_logical_not(void *operand)
     int nonzero = constant_is_nonzero((int)node);
     node->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
     node->type_header.derivation_count = 0;
-    node->value_or_left = !nonzero;
+    node->constant_word = !nonzero;
     return node;
   }
 
   SdsExpression *negated;
   switch (node->opcode) {
     case EXPR_LOGICAL_NOT:
-      node->flags_or_third ^= 1u;
+      node->logical_not_options ^= 1u;
       break;
     case EXPR_COMMA:
       negated = (SdsExpression *)make_logical_not(node->right_operand);
-      node->high_word_or_right = (unsigned int)negated;
+      node->right_operand = negated;
       node->type_header = negated->type_header;
       break;
     case EXPR_CONDITIONAL:
     case EXPR_CONDITIONAL_EFFECTS: {
       SdsExpression *true_arm = (SdsExpression *)make_logical_not(node->right_operand);
       SdsExpression *false_arm = (SdsExpression *)make_logical_not(node->third_operand);
-      node->high_word_or_right = (unsigned int)true_arm;
-      node->flags_or_third = (unsigned int)false_arm;
+      node->right_operand = true_arm;
+      node->third_operand = false_arm;
       node->type_header = true_arm->type_header;
       break;
     }
@@ -49,7 +49,7 @@ SdsExpression *make_logical_not(void *operand)
       if (derivation_has_kind16((int)node))
         cxx_lower_member_pointer_condition(&node);
       node = make_unary_node(EXPR_LOGICAL_NOT, node, &int_type_header);
-      node->flags_or_third = 1;
+      node->logical_not_options = 1;
       break;
   }
   return node;

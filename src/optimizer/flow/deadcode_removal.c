@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "bitmap.h"
 #include "liveness_actions.h"
 #include "compiler_operators.h"
@@ -12,7 +13,6 @@ int report_warning_with_text(char *format, int);
 extern char unused_value_warning;
 int pop_diagnostic_position(void);
 int warning_enabled(int, const char *, ...);
-int effects_of(int expression);
 int refind_item_objects(void *, SdsExpression *);
 int lib_printf(const char *const format, ...);
 extern char str_deadcode_removal[];
@@ -96,7 +96,7 @@ int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
         const SdsExpression *address = destination->left_operand;
         if ( address->opcode == EXPR_VARIABLE )
         {
-          SdsSymbol *variable = (SdsSymbol *)address->value_or_left;
+          SdsSymbol *variable = address->symbol;
           if ( (variable->flags & SDS_SYMBOL_TEMPORARY)
             && *(const unsigned int *)variable->nominal_linkage_data )
             variable->flags &= ~(SDS_SYMBOL_REFERENCED | SDS_SYMBOL_FREQUENCY_CANDIDATE);
@@ -105,7 +105,7 @@ int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
 
       SdsExpression *side_effects = 0;
       if ( backend_opcode_class_flags[(signed char)expression->opcode] & EXPR_CLASS_BINARY )
-        side_effects = (SdsExpression *)effects_of(assignment->high_word_or_right);
+        side_effects = effects_of(assignment->right_operand);
       statement->first_use = 0;
       if ( side_effects )
       {

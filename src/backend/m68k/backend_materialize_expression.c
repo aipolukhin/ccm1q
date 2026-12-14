@@ -35,8 +35,8 @@ void backend_materialize_expression(SdsExpression *node, int mode)
   materialized = node;
   if ( !mode
     || materialized->opcode != EXPR_REGISTER
-    || materialized->value_or_left == (unsigned int)-1
-    || (register_masks[materialized->value_or_left] & registers_taken) != 0 )
+    || materialized->register_id == (unsigned int)-1
+    || (register_masks[materialized->register_id] & registers_taken) != 0 )
   {
     materialized = node;
     slot_type = node->type_header;
@@ -47,7 +47,7 @@ void backend_materialize_expression(SdsExpression *node, int mode)
     materialized = (SdsExpression *)make_indirection(&frame_address->type_header.kind_qualifiers);
     materialized->flags |= 1u;
     materialized->spill_record = 0;
-    if ( node->opcode == EXPR_REGISTER && node->value_or_left == (unsigned int)-1 )
+    if ( node->opcode == EXPR_REGISTER && node->register_id == (unsigned int)-1 )
     {
       copy_expression_record(node, materialized);
       new_closed_spill(stack_offset, stack_delta);
@@ -69,7 +69,7 @@ void backend_materialize_expression(SdsExpression *node, int mode)
   }
   else
   {
-    ccm_release_register(materialized->value_or_left);
-    node->value_or_left = -1;
+    ccm_release_register(materialized->register_id);
+    node->register_id = -1;
   }
 }

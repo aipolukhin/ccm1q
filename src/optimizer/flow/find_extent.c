@@ -112,7 +112,7 @@ merge_first_extent_action:
             first_variable->opcode != EXPR_VARIABLE)
         || second_variable->opcode != EXPR_VARIABLE
         || !same_type_class(&first_variable->type_header, &second_variable->type_header)
-        || (((const SdsSymbol *)first_variable->value_or_left)->flags & ((const SdsSymbol *)second_variable->value_or_left)->flags & SDS_SYMBOL_TEMPORARY) == 0
+        || ((first_variable->symbol)->flags & (second_variable->symbol)->flags & SDS_SYMBOL_TEMPORARY) == 0
         || (first_expression = an_exp(first_action), second_expression = an_exp(second_action), !first_expression)
         || !second_expression
         || (first_assign = first_expression->expression, second_assign = second_expression->expression, first_assign->opcode != EXPR_ASSIGN)

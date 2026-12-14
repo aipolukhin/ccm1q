@@ -16,13 +16,13 @@ SdsExpression *cxx_static_member_value(SdsSymbol *member)
     const unsigned int *scope_words = (const unsigned int *)&name_lookup_cache;
     SdsSymbol *owner = (SdsSymbol *)scope_words[name_lookup_cache.depth];
     cxx_bind_member_function(&member->type_header, &slot->type_header, owner);
-    slot->value_or_left = (unsigned int)member;
-    slot->high_word_or_right = 0;
+    slot->symbol = member;
+    slot->symbol_addend = 0;
 
     SdsExpression *value;
     slot = (value = allocate_expression());
     slot->opcode = EXPR_INDIRECTION;
     copy_type_header(&slot->type_header, &member->type_header);
-    slot->value_or_left = (unsigned int)address;
+    slot->left_operand = address;
     return value;
 }

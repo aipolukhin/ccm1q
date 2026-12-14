@@ -21,7 +21,7 @@ void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot)
     if ( member->opcode == EXPR_CONSTANT )
       *operand_slot = member;
     else
-      indirection->value_or_left = (unsigned int)member;
+      indirection->left_operand = member;
     return;
   }
 
@@ -34,7 +34,7 @@ void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot)
       return;
   }
 
-  SdsSymbol *symbol = (SdsSymbol *)address->value_or_left;
+  SdsSymbol *symbol = address->symbol;
   if ( symbol->record_class == SDS_SYMBOL_INTEGRAL_CONSTANT )
   {
     SdsTypeHeader type;

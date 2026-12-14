@@ -20,8 +20,6 @@ void set_jump_target(int, int);
 int is_empty_fall_block(int);
 int block_ends_in_jump(int);
 int push_diagnostic_position(int);
-void reset_expression_rewrite_state(int);
-SdsExpression *effects_of(int);
 SdsAction *append_expression(int, int);
 int pop_diagnostic_position(void);
 int contains_conditional(SdsExpression *);
@@ -211,8 +209,8 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
             if ( !contains_conditional(block->branch_expression) )
             {
               push_diagnostic_position(block->last_action->source_statement->diagnostic_position);
-              reset_expression_rewrite_state((int)block->branch_expression);
-              test_effects_1 = effects_of((int)block->branch_expression);
+              reset_expression_rewrite_state(block->branch_expression);
+              test_effects_1 = effects_of(block->branch_expression);
               append_expression((int)block, (int)test_effects_1);
               pop_diagnostic_position();
               block->branch_kind = SDS_BRANCH_FALL_THROUGH;
@@ -302,8 +300,8 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
             {
               if ( successor_block->branch_target == block->branch_target && !contains_conditional(block->branch_expression) )
               {
-                reset_expression_rewrite_state((int)block->branch_expression);
-                test_effects_2 = effects_of((int)block->branch_expression);
+                reset_expression_rewrite_state(block->branch_expression);
+                test_effects_2 = effects_of(block->branch_expression);
                 append_expression((int)block, (int)test_effects_2);
                 pop_diagnostic_position();
                 block->branch_kind = SDS_BRANCH_FALL_THROUGH;

@@ -13,7 +13,7 @@ SdsExpression *cxx_convert_reference_return(SdsTypeHeader *target, SdsExpression
 
     SdsExpression *true_value = cxx_convert_reference_return(target, value->right_operand, argument_index);
     SdsExpression *false_value = cxx_convert_reference_return(target, value->third_operand, argument_index);
-    value->high_word_or_right = (unsigned int)true_value;
-    value->flags_or_third = (unsigned int)false_value;
+    value->right_operand = true_value;
+    value->third_operand = false_value;
     return value;
 }

@@ -11,7 +11,7 @@ SdsExpression *make_variable_node(int symbol_entry)
   variable_node->opcode = EXPR_VARIABLE;
   make_pointer_type(&((SdsSymbol *)symbol_entry)->type_header,
                     &variable_node->type_header);
-  variable_node->value_or_left = (unsigned int)symbol_entry;
-  variable_node->high_word_or_right = 0;
+  variable_node->symbol = (SdsSymbol *)symbol_entry;
+  variable_node->symbol_addend = 0;
   return variable_node;
 }

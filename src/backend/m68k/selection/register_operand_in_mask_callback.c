@@ -12,8 +12,8 @@ void register_operand_in_mask_callback(SdsExpression *node)
   {
     operand = node->left_operand;
     if ( operand->opcode == EXPR_REGISTER
-      && operand->value_or_left != (unsigned int)-1
-      && (register_masks[operand->value_or_left] & wanted_register_mask) != 0 )
+      && operand->register_id != (unsigned int)-1
+      && (register_masks[operand->register_id] & wanted_register_mask) != 0 )
     {
       register_mask_used = 1;
     }

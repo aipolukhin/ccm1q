@@ -4,7 +4,6 @@
 #include "expression_operands.h"
 #include "options_file.h"
 
-int has_side_effects(int);
 extern char str_cpythis[];
 SdsExpression *cxx_copy_stable_object_expression(const void *object_expression)
 {
@@ -13,7 +12,7 @@ SdsExpression *cxx_copy_stable_object_expression(const void *object_expression)
 
   saved_option = compiler_options.honor_volatile_qualifiers;
   compiler_options.honor_volatile_qualifiers = 1;
-  has_effects = has_side_effects((int)object_expression);
+  has_effects = has_side_effects(object_expression);
   compiler_options.honor_volatile_qualifiers = saved_option;
   if ( !has_effects )
     return copy_expression_tree(object_expression);

@@ -21,7 +21,7 @@ void track_register_expression(int tracked_register, SdsExpression *tree)
 
   if ( tree->opcode == EXPR_REGISTER )
   {
-    int register_id = tree->value_or_left;
+    int register_id = tree->register_id;
     if ( ccm_internal_stack_adjustment && (register_masks[register_id] & ccm_internal_stack_adjustment) )
       return;
 
@@ -36,9 +36,9 @@ void track_register_expression(int tracked_register, SdsExpression *tree)
     }
     if ( register_masks[tracked_register] & registers_taken )
     {
-      tree->value_or_left = tracked_register;
+      tree->register_id = tracked_register;
       trkreg(register_id, tree, 1, 0, 0);
-      tree->value_or_left = register_id;
+      tree->register_id = register_id;
     }
     if ( register_masks[register_id] & registers_taken )
       trkreg(tracked_register, tree, 1, 0, 0);
@@ -52,7 +52,7 @@ void track_register_expression(int tracked_register, SdsExpression *tree)
     return;
   }
 
-  int register_id = address->value_or_left;
+  int register_id = address->register_id;
   SdsTypeHeader pointed_type = address->type_header;
   SdsReuseEntry *entry = reuse_entries;
   while ( entry )
@@ -63,7 +63,7 @@ void track_register_expression(int tracked_register, SdsExpression *tree)
       SdsExpression *aliased_address = backend_copy_expression_node(entry->expression);
       make_pointer_type(&pointed_type, &aliased_address->type_header);
       SdsExpression *indirection = backend_copy_expression_node(tree);
-      indirection->value_or_left = (unsigned int)aliased_address;
+      indirection->left_operand = aliased_address;
       int alias_class;
       if ( (indirection->flags & 3) || !(indirection->flags & 4) )
         alias_class = backend_type_class(&indirection->type_header);

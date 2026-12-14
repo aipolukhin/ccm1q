@@ -15,7 +15,7 @@ void set_owner_access(SdsSourceScopeOwner *owner, signed char access_kind, const
   {
     SdsSourceScopeOwner *operand_owner = get_expression_owner(expression, owner->owner_flags & SDS_OWNER_VARIANT,
                                                                   owner->source_analysis_or_payload);
-    expression->rewrite_owner = (unsigned int)operand_owner;
+    expression->source_owner = operand_owner;
     set_owner_access(operand_owner, SDS_ACCESS_COST_COMPUTED, inner_cost, 0, 0);
     owner->parent_cost_owner = operand_owner;
   }

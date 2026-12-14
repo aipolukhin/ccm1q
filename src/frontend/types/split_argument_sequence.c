@@ -5,7 +5,6 @@
 #include "expression_splitting.h"
 
 SdsAction *add_svstk_push(int, int);
-void reset_expression_rewrite_state(int);
 SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *, SdsAction *);
 int bbl_ebcc(int, SdsExpression *, unsigned int *);
 int bbl_beg(int);
@@ -14,7 +13,6 @@ int ccm1q_record_existing(int);
 void set_jump_target(int, int);
 SdsAction *bb_iexp_an(int, int, int);
 SdsAction *add_svstk_pop(int, int);
-int has_side_effects(int);
 SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction *split_item,
                                             SdsExpression *argument, int in_sequence)
 {
@@ -42,7 +40,7 @@ SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction
     case EXPR_PUSH_ARGUMENT:
       if ( !in_sequence )
         add_svstk_push((int)block, (int)split_item);
-      reset_expression_rewrite_state((int)argument);
+      reset_expression_rewrite_state(argument);
       pushed = argument->left_operand;
       pushed_opcode = pushed->opcode;
       if ( pushed_opcode == EXPR_CONDITIONAL || pushed_opcode == EXPR_CONDITIONAL_EFFECTS )
@@ -66,7 +64,7 @@ SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction
       else if ( pushed_opcode == EXPR_COMMA )
       {
         block = split_argument_sequence(block, split_item, pushed->left_operand, 1);
-        argument->value_or_left = pushed->high_word_or_right;
+        argument->left_operand = pushed->right_operand;
         block = split_argument_sequence(block, split_item, argument, 1);
       }
       else
@@ -84,12 +82,12 @@ SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction
         comma_tail->type_header = argument->type_header;
       return split_argument_sequence(block, split_item, comma_tail, in_sequence);
     default:
-      if ( has_side_effects((int)argument) )
+      if ( has_side_effects(argument) )
       {
         if ( !in_sequence )
           add_svstk_push((int)block, (int)split_item);
         split_calls_in_tree(&block, split_item, argument);
-        reset_expression_rewrite_state((int)argument);
+        reset_expression_rewrite_state(argument);
         bb_iexp_an((int)block, (int)split_item, (int)argument);
         if ( !in_sequence )
           add_svstk_pop((int)block, (int)split_item);

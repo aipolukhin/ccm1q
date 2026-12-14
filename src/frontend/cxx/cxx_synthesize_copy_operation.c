@@ -17,7 +17,6 @@ int make_tagged_type(int, int);
 unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-int has_side_effects(int);
 SdsExpression *cxx_member_address(SdsExpression *);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -36,7 +35,6 @@ int cxx_is_constructed_aggregate(SdsTypeHeader *type);
 unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-int check_const_assignments(int);
 int base_type_is_array(SdsTypeHeader *);
 SdsExpression *cxx_build_reference_member_copy(const SdsTypeHeader *, SdsExpression *, SdsExpression *);
 int header_is_function(SdsTypeHeader *type_header);
@@ -107,14 +105,14 @@ SdsExpression *cxx_synthesize_copy_operation(
       allocation_assignment = make_assignment(EXPR_ASSIGN, allocation_destination, allocated_address);
     }
   }
-  if ( has_side_effects((int)destination_object) )
+  if ( has_side_effects(destination_object) )
   {
     destination_temporary = make_temporary(&destination_object->type_header);
     stabilize_destination_copy = copy_expression_tree(destination_temporary);
     stabilize_destination = make_assignment(EXPR_ASSIGN, stabilize_destination_copy, destination_object);
     destination_object = destination_temporary;
   }
-  if ( has_side_effects((int)source_object) )
+  if ( has_side_effects(source_object) )
   {
     make_pointer_type(&source_object->type_header, &source);
     source_address_temporary = make_temporary(&source);
@@ -208,7 +206,7 @@ append_member_copy:
             source_member_value = make_indirection(source_member_address);
             destination_member = make_indirection(offset_argument_pair);
             member_assignment = make_assignment(EXPR_ASSIGN, destination_member, source_member_value);
-            member_copy = (SdsExpression *)check_const_assignments((int)member_assignment);
+            member_copy = check_const_assignments(member_assignment);
             goto append_member_copy;
           }
           reference_member_copy = cxx_build_reference_member_copy(&cursor->type_header, offset_argument_pair, source_member_address);

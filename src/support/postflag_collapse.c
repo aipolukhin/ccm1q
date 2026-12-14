@@ -61,7 +61,7 @@ int postflag_collapse(int *block_list)
         neighbor_action->kind = SDS_ACTION_COLLAPSED_INCREMENT;
         SdsExpression *previous_read = backend_copy_expression_node(read);
         *read = *assignment;
-        read->value_or_left = (unsigned int)previous_read;
+        read->left_operand = previous_read;
         copy_statement_allocation(use, neighbor);
         if ( compiler_options.dump_function_passes )
           lib_printf(str_postflag_collapse_action_index, neighbor->statement_index);
@@ -72,7 +72,7 @@ int postflag_collapse(int *block_list)
       SdsSourceFlowBlock *block = neighbor->owner_block;
       if ( block->branch_kind != SDS_BRANCH_CONDITIONAL || block->branch_expression->opcode != EXPR_LOGICAL_NOT )
         continue;
-      SdsExpression *first = (SdsExpression *)block->branch_expression->value_or_left;
+      SdsExpression *first = block->branch_expression->left_operand;
       SdsExpression *second = pending->indirection;
       if ( first->opcode == EXPR_INDIRECTION && same_type_class(&first->type_header, &second->type_header)
         && same_expression(first->left_operand, second->left_operand->left_operand) )
@@ -100,7 +100,7 @@ int postflag_collapse(int *block_list)
       {
         SdsExpression *pattern = backend_copy_expression_node(read);
         const SdsExpression *address = read->left_operand;
-        pattern->value_or_left = (unsigned int)backend_copy_expression_node(address->left_operand);
+        pattern->left_operand = backend_copy_expression_node(address->left_operand);
         SdsExpression *occurrence = (SdsExpression *)find_single_occurrence(neighbor_action->expression, (int)pattern);
         if ( occurrence )
         {

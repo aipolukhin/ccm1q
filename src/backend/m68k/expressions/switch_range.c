@@ -61,13 +61,13 @@ int switch_range(SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range)
     limit_constant = make_typed_constant(high_bound, (unsigned int *)&target_type);
     limit_compare = (SdsTypeHeader *)make_binary_node(EXPR_GREATER_EQUAL, limit_compare, limit_constant, int_type_header);
     emit_conditional_branch(limit_compare, block->branch_target->emission_label, str_default);
-    old_mask = register_masks[node->value_or_left];
+    old_mask = register_masks[node->register_id];
     target_type = range_type;
     converted_selector = backend_convert_expression_type(node, &target_type);
     switch_rule = switch_rules(backend_type_class(&target_type));
     codexp(switch_rule, &converted_selector->type_header);
     registers_taken &= ~old_mask;
-    new_mask = register_masks[node->value_or_left];
+    new_mask = register_masks[node->register_id];
     registers_taken |= new_mask;
     if ( ((old_mask ^ new_mask) & old_mask) != 0 )
       invalidate_dependency_mask(old_mask & (old_mask ^ new_mask));

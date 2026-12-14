@@ -7,11 +7,8 @@ extern SdsTypeHeader void_type_header;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-int has_side_effects(int expression);
 int make_temporary(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
-int check_const_assignments(int tree);
-int effects_of(int effects_expression);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
 SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address)
@@ -23,7 +20,7 @@ SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpr
     SdsExpression *cleanup;
     if (destructor) {
         cxx_check_member_access(destructor, 0, owner, 0, 0, 0, 0);
-        if (has_side_effects((int)object_address)) {
+        if (has_side_effects(object_address)) {
             SdsExpression *temporary = (SdsExpression *)make_temporary(&object_address->type_header);
             SdsExpression *target = copy_expression_tree((unsigned int *)temporary);
             setup = make_assignment(EXPR_ASSIGN, target, object_address);
@@ -32,7 +29,7 @@ SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpr
         SdsExpression *deleting_flags = make_int_constant(3);
         SdsExpression *receiver = cxx_copy_stable_object_expression((unsigned int *)object_address);
         SdsExpression *call = cxx_build_implicit_object_call(destructor, receiver, deleting_flags, &cleanup_flags);
-        cleanup = (SdsExpression *)effects_of(check_const_assignments((int)call));
+        cleanup = effects_of(check_const_assignments(call));
     } else {
         cleanup = cxx_synthesize_destructor(owner, object_address, 3, 0, &cleanup_flags);
     }

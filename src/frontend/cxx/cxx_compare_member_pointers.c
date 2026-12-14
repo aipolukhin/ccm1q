@@ -23,14 +23,14 @@ int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExp
     if (derivation_has_kind16(left_type) || derivation_has_kind16(right_type)) {
         if (!derivation_has_kind16(left_type)) {
             if ((comparison != 86 && comparison != 87) || !ccm_header_is_integer(left_type) ||
-                (*left)->opcode != EXPR_CONSTANT || (*left)->value_or_left) {
+                (*left)->opcode != EXPR_CONSTANT || (*left)->constant_word) {
                 ccm_raw_template_message(str_invalid_member_pointer_compariso);
                 *left = make_int_constant(0);
             }
             convert_comparison_operand(left, left_type, right_type);
         } else if (!derivation_has_kind16(right_type)) {
             if ((comparison != 86 && comparison != 87) || !ccm_header_is_integer(right_type) ||
-                (*right)->opcode != EXPR_CONSTANT || (*right)->value_or_left) {
+                (*right)->opcode != EXPR_CONSTANT || (*right)->constant_word) {
                 ccm_raw_template_message(str_invalid_member_pointer_compariso);
                 *right = make_int_constant(0);
             }
@@ -68,12 +68,12 @@ int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExp
             *left = backend_convert_expression_type(*left, left_type);
             *right = backend_convert_expression_type(*right, right_type);
         } else if (ccm_header_is_integer(right_type)) {
-            if ((*right)->opcode != EXPR_CONSTANT || (*right)->value_or_left)
+            if ((*right)->opcode != EXPR_CONSTANT || (*right)->constant_word)
                 ccm_raw_template_message(str_invalid_pointer_comparison);
             convert_comparison_operand(right, right_type, left_type);
         }
     } else if (header_is_pointer(right_type) && ccm_header_is_integer(left_type)) {
-        if ((*left)->opcode != EXPR_CONSTANT || (*left)->value_or_left)
+        if ((*left)->opcode != EXPR_CONSTANT || (*left)->constant_word)
             ccm_raw_template_message(str_invalid_pointer_comparison);
         convert_comparison_operand(left, left_type, right_type);
     }

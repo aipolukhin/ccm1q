@@ -1087,8 +1087,8 @@
       ]
     },
     {
-      "link_key": "make_typed_node",
-      "file": "ir/expressions/make_typed_node.c",
+      "link_key": "make_call_node",
+      "file": "ir/expressions/make_call_node.c",
       "include_profile": [
         "basic-records"
       ]

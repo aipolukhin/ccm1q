@@ -27,7 +27,7 @@ int scan_exp(SdsExpression *expression)
     switch (expression->opcode)
     {
       case EXPR_VARIABLE:
-        if (((SdsSymbol *)expression->value_or_left)->flags & 0x400)
+        if ((expression->symbol)->flags & 0x400)
           left_weight = -1;
         break;
       case EXPR_REGISTER:
@@ -52,7 +52,7 @@ int scan_exp(SdsExpression *expression)
       }
       if (offset->opcode == EXPR_CONSTANT && variable->opcode == EXPR_VARIABLE)
       {
-        SdsSymbol *symbol = (SdsSymbol *)variable->value_or_left;
+        SdsSymbol *symbol = variable->symbol;
         int symbol_type_class = backend_type_class(&symbol->type_header);
         if (symbol_type_class != backend_type_class(&expression->type_header))
           left_weight = 1;

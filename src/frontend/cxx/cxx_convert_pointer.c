@@ -55,12 +55,12 @@ SdsExpression *cxx_convert_pointer(SdsTypeHeader *target_type, SdsExpression *ex
   if ( header_is_function(&target_pointee) && header_is_function(&source_pointee)
     && (expression->opcode == EXPR_SYMBOL || expression->opcode == EXPR_PC_RELATIVE_SYMBOL) )
   {
-    SdsSymbol *overload = (SdsSymbol *)expression->value_or_left;
+    SdsSymbol *overload = expression->symbol;
     while ( overload && !types_assignable((unsigned int *)&overload->type_header, (unsigned int *)&target_pointee, 1) )
       overload = cxx_next_same_name_in_scope(overload, 0);
     if ( overload )
     {
-      expression->value_or_left = (unsigned int)overload;
+      expression->symbol = overload;
       cxx_check_member_function_address(expression, argument_index, 0);
       make_pointer_type(&target_pointee, &expression->type_header);
       return expression;

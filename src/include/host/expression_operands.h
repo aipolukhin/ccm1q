@@ -21,6 +21,9 @@ int constant_condition(SdsExpression *condition, unsigned char *truth_value);
 
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int convert_struct_value(SdsTypeHeader *target_type, SdsExpression **value, int context);
+SdsExpression *make_call_node(int opcode, SdsExpression *callee, SdsExpression *arguments,
+                              unsigned int argument_stack_bytes, const SdsTypeHeader *result_type);
+char *constant_text(char *text_out, const SdsExpression *node, int plain_format);
 SdsExpression *allocate_expression(void);
 SdsExpression *make_int_constant(int value);
 SdsExpression *make_binary_expression(int opcode, SdsExpression *left, SdsExpression *right);
@@ -41,6 +44,13 @@ SdsExpression *make_register_load(void *value, int register_id);
 SdsExpression *make_register_store(void *target, int register_id);
 
 unsigned int ccm_expression_identity(const SdsExpression *tree);
+int expressions_equal(const SdsExpression *left, const SdsExpression *right, int comparison_mode);
+int has_side_effects(const SdsExpression *node);
+void reset_expression_rewrite_state(SdsExpression *node);
+SdsExpression *only_effects(SdsExpression *node, SdsExpression **pending);
+SdsExpression *effects_of(SdsExpression *node);
+SdsExpression *check_const_assignments(SdsExpression *node);
+SdsExpression *make_symbol_node(SdsSymbol *symbol, SdsTypeHeader *source);
 int same_expression(const SdsExpression *left, const SdsExpression *right);
 
 void ccm_walk_tree_preorder(SdsExpression *node, void (*visit)(SdsExpression *));

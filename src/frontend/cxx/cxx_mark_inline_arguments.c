@@ -13,7 +13,7 @@ void cxx_mark_inline_arguments(const SdsExpression *expression, SdsSymbol *const
   if ( !expression )
     return;
 
-  cxx_mark_inline_arguments((const SdsExpression *)expression->pending_effects, formals, needs_temporary, argument_count);
+  cxx_mark_inline_arguments(expression->effects_before_value, formals, needs_temporary, argument_count);
   SdsSymbol *symbol;
   const enum SdsSymbolOperand use = find_flagged_symbol(expression, &symbol, SDS_SYMBOL_FORMAL_PARAMETER);
   if ( use == SDS_INDIRECT_SYMBOL_OPERAND && (expression->left_operand)->opcode == EXPR_VARIABLE )

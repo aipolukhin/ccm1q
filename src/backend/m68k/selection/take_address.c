@@ -45,7 +45,7 @@ SdsExpression *take_address(SdsExpression *operand)
 
     if ( symbol_expression )
     {
-      SdsSymbol *symbol = (SdsSymbol *)symbol_expression->value_or_left;
+      SdsSymbol *symbol = symbol_expression->symbol;
       if ( symbol_expression->opcode == EXPR_VARIABLE && (symbol->flags & SDS_SYMBOL_PREFER_REGISTER) )
       {
         if ( !compiler_options.dialect )

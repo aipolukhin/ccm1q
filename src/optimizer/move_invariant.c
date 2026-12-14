@@ -1,11 +1,11 @@
 /* Move the action and its definition records into the loop preheader. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "driver_diagnostics.h"
 #include "flow_lists.h"
 #include "ir_action_codes.h"
 
 int item_tree(int);
-void reset_expression_rewrite_state(int);
 SdsAction *bb_iexp_an(int, int, int);
 unsigned int *rebuild_items(unsigned int *);
 extern char str_move_invariant_bad_def_chunk[];
@@ -25,7 +25,7 @@ int move_invariant(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_
   int item_expression;
 
   item_expression = item_tree((int)invariant_item);
-  reset_expression_rewrite_state(item_expression);
+  reset_expression_rewrite_state((SdsExpression *)item_expression);
   new_action = bb_iexp_an((int)preheader, (int)preheader->last_action, item_expression);
   new_action->inherited_action_word = ((const SdsAction *)invariant_item->action_or_context)->inherited_action_word;
   moved_item = new_action->source_statement;

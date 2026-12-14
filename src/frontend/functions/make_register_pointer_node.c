@@ -9,7 +9,7 @@ SdsExpression *make_register_pointer_node(unsigned int register_id, SdsTypeHeade
   SdsExpression *node = (allocated = allocate_expression());
 
   node->opcode = EXPR_REGISTER;
-  node->value_or_left = register_id;
+  node->register_id = register_id;
   make_pointer_type(source, &node->type_header);
   return allocated;
 }

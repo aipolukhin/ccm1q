@@ -42,20 +42,20 @@ int bb_ebcc(SdsExpression *condition)
   condition_opcode = (char)condition->opcode;
   if ( condition_opcode == EXPR_COMMA_KEEP_OPERANDS || condition_opcode == EXPR_COMMA )
   {
-    pending_effects = (SdsExpression *)condition->pending_effects;
-    append_expression((int)current_block, condition->value_or_left);
+    pending_effects = condition->effects_before_value;
+    append_expression((int)current_block, (int)condition->left_operand);
     comma_tail = condition->right_operand;
     if ( pending_effects )
     {
-      if ( comma_tail->pending_effects )
-        pending_effects = make_comma_expression(EXPR_COMMA, (SdsExpression *)comma_tail->pending_effects, pending_effects);
-      comma_tail->pending_effects = (unsigned int)pending_effects;
+      if ( comma_tail->effects_before_value )
+        pending_effects = make_comma_expression(EXPR_COMMA, comma_tail->effects_before_value, pending_effects);
+      comma_tail->effects_before_value = pending_effects;
     }
     return bb_ebcc((SdsExpression *)comma_tail);
   }
   else if ( condition_opcode == EXPR_CONDITIONAL || condition_opcode == EXPR_CONDITIONAL_EFFECTS )
   {
-    if ( condition->pending_effects )
+    if ( condition->effects_before_value )
       report_internal_error(str_bb_ebcc_unexpected_side);
     test_jump = bb_ebcc(condition->left_operand);
     bb_beg();
@@ -104,7 +104,7 @@ int bb_ebcc(SdsExpression *condition)
           saved_operand = make_assignment(EXPR_ASSIGN, operand_temporary_copy, negated_operand);
           append_expression((int)current_block, (int)saved_operand);
           append_expression((int)current_block, (int)split_off_effects);
-          hoisted_condition->value_or_left = (unsigned int)condition_temporary;
+          hoisted_condition->left_operand = condition_temporary;
         }
         else
         {

@@ -49,7 +49,6 @@ extern SdsSymbol *cxx_function_record;
 int cxx_is_this_indirection(int);
 int cxx_vtable_pointer_offset(SdsSymbol *record);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-int has_side_effects(int);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
@@ -210,7 +209,7 @@ search_overload_group:
     {
       copy_type_header(callee_type, &type_header);
       i = callee_node->left_operand;
-      i->value_or_left = (unsigned int)symbol;
+      i->symbol = symbol;
       make_pointer_type(&type_header, &i->type_header);
       *selected_symbol = symbol;
     }
@@ -291,7 +290,7 @@ count_formal_parameters:
       }
       *selected_symbol = cxx_find_or_declare_qualified_method(*selected_symbol, &lookup_state);
       i = callee_node->left_operand;
-      i->value_or_left = (unsigned int)*selected_symbol;
+      i->symbol = *selected_symbol;
     }
     else
     {
@@ -311,7 +310,7 @@ count_formal_parameters:
       make_pointer_type(&method_type, &type_header);
       destination.kind_qualifiers = CCM1Q_TYPE_KIND_LONG;
       destination.derivation_count = 0;
-      if ( has_side_effects((int)object_expression) )
+      if ( has_side_effects(object_expression) )
       {
         i = make_temporary(&object_expression->type_header);
         virtual_dispatch_target = make_assignment(EXPR_ASSIGN, i, object_expression);
@@ -324,7 +323,7 @@ count_formal_parameters:
       vtable_pointer = make_indirection(offset_argument_pair);
       vtable_slot_address = (SdsExpression *)make_addition_expression((SdsExpression *)vtable_pointer, (SdsExpression *)vtable_slot_offset);
       i = make_indirection(vtable_slot_address);
-      callee_node->value_or_left = (unsigned int)i;
+      callee_node->left_operand = i;
       if ( result_flags )
         *result_flags |= 1u;
     }

@@ -21,8 +21,8 @@ SdsExpression *hoist_comma_effects(SdsSourceFlowBlock **block_slot, SdsExpressio
   }
   if ( opcode == EXPR_COMMA_KEEP_OPERANDS )
   {
-    tree->high_word_or_right = (unsigned int)hoist_comma_effects(block_slot, tree->right_operand, opcode);
-    tree->value_or_left = (unsigned int)hoist_comma_effects(block_slot, tree->left_operand, opcode);
+    tree->right_operand = hoist_comma_effects(block_slot, tree->right_operand, opcode);
+    tree->left_operand = hoist_comma_effects(block_slot, tree->left_operand, opcode);
     return tree;
   }
   if ( opcode == EXPR_PUSH_ARGUMENT && !(tree->flags & EXPR_ARGUMENT_CLASS_COPY) )
@@ -34,7 +34,7 @@ SdsExpression *hoist_comma_effects(SdsSourceFlowBlock **block_slot, SdsExpressio
       SdsExpression *tail = operand->right_operand;
       if ( !header_is_void((unsigned char *)&operand->type_header) )
         tail->type_header = operand->type_header;
-      tree->value_or_left = (unsigned int)tail;
+      tree->left_operand = tail;
       return hoist_comma_effects(block_slot, tree, parent_opcode);
     }
   }
@@ -42,8 +42,8 @@ SdsExpression *hoist_comma_effects(SdsSourceFlowBlock **block_slot, SdsExpressio
   if ( opcode_class & EXPR_CLASS_LEAF )
     return tree;
   if ( opcode_class & (EXPR_CLASS_UNARY | EXPR_CLASS_BINARY) )
-    tree->value_or_left = (unsigned int)hoist_comma_effects(block_slot, tree->left_operand, opcode);
+    tree->left_operand = hoist_comma_effects(block_slot, tree->left_operand, opcode);
   if ( (opcode_class & EXPR_CLASS_BINARY) && !(opcode_class & EXPR_CLASS_UNARY) )
-    tree->high_word_or_right = (unsigned int)hoist_comma_effects(block_slot, tree->right_operand, opcode);
+    tree->right_operand = hoist_comma_effects(block_slot, tree->right_operand, opcode);
   return tree;
 }

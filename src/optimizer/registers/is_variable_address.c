@@ -18,7 +18,7 @@ int is_variable_address(const SdsExpression *tree, SdsSymbol **symbol_out)
 
   if ( variable->opcode == EXPR_VARIABLE )
   {
-    SdsSymbol *symbol = (SdsSymbol *)variable->value_or_left;
+    SdsSymbol *symbol = variable->symbol;
     if ( symbol_out )
       *symbol_out = symbol;
     symbol->flags |= SDS_SYMBOL_ANALYZED_OPERAND;

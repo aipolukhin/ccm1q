@@ -42,7 +42,7 @@ char *t_gsdirect(const SdsExpression *selector, unsigned int offsets_label, unsi
   unsigned int search_label;
   int last_index;
 
-  selector_register_name = register_names[selector->value_or_left];
+  selector_register_name = register_names[selector->register_id];
   index_register_name = register_names[(unsigned char)index_scratch_register];
   count_register_name = register_names[(unsigned char)count_scratch_register];
   last_index = case_count - 1;

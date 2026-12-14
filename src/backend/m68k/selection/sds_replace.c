@@ -142,15 +142,15 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
         if (node->opcode == EXPR_CONSTANT) {
           if (ccm_header_is_integer(header) || header_is_pointer(header)) {
             if (directive == '~')
-              constant_bits = ccm_lowest_set_bit(~(int)node->value_or_left);
+              constant_bits = ccm_lowest_set_bit(~(int)node->constant_word);
             else if (directive == '%')
-              constant_bits = ccm_lowest_set_bit((int)node->value_or_left);
+              constant_bits = ccm_lowest_set_bit((int)node->constant_word);
             else if (cursor[0] == ':' && cursor[1] == 's') {
               cursor += 2;
               constant_bits =
-                  (int)ccm_adjust_constant_bits((int)node->value_or_left, (unsigned char *)header);
+                  (int)ccm_adjust_constant_bits((int)node->constant_word, (unsigned char *)header);
             } else
-              constant_bits = (int)node->value_or_left;
+              constant_bits = (int)node->constant_word;
             modifier = 0;
             if (*cursor == ':') {
               modifier = cursor[1];
@@ -194,10 +194,10 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
             if (*cursor == ':') {
               ++cursor;
               if (ccm_type_widths[header->kind_qualifiers & 15u] == 8) {
-                float_part_first = (int)node->value_or_left;
-                float_part_second = (int)node->high_word_or_right;
+                float_part_first = (int)node->constant_word;
+                float_part_second = (int)node->constant_high_word;
               } else {
-                ccm_narrow_float_encoding(&narrow_float_word, &node->value_or_left);
+                ccm_narrow_float_encoding(&narrow_float_word, node->constant_words);
                 float_part_first = (int)narrow_float_word;
                 float_part_second = 0;
               }
@@ -211,7 +211,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
               if (character == '0' || character == '1')
                 asm_template_cursor += lib_strlen(asm_template_cursor);
             } else {
-              fragment = ccm_float_operand_text(&node->value_or_left,
+              fragment = ccm_float_operand_text(node->constant_words,
                                                 ccm_current_rule->opcode_dependent_aux);
               lib_strcpy(asm_template_cursor, fragment);
               asm_template_cursor += lib_strlen(asm_template_cursor);
@@ -220,13 +220,13 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
             ccm1q_table_failure(ccm_error_constant_opcode, (signed char)node->opcode);
         } else if (node->opcode == EXPR_SYMBOL || node->opcode == EXPR_PC_RELATIVE_SYMBOL) {
           *asm_template_cursor++ = '_';
-          symbol_name = ccm_symbol_text((SdsSymbol *)node->value_or_left);
+          symbol_name = ccm_symbol_text(node->symbol);
           lib_strcpy(asm_template_cursor, symbol_name);
           asm_template_cursor += lib_strlen(asm_template_cursor);
-          if ((int)node->high_word_or_right > 0)
+          if ((int)node->symbol_addend > 0)
             *asm_template_cursor++ = '+';
-          if (node->high_word_or_right) {
-            format_number(asm_template_cursor, node->high_word_or_right, 1);
+          if (node->symbol_addend) {
+            format_number(asm_template_cursor, node->symbol_addend, 1);
             asm_template_cursor += lib_strlen(asm_template_cursor);
           }
         } else

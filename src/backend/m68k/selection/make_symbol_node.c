@@ -3,14 +3,13 @@
 #include "compiler_operators.h"
 
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *node);
-SdsExpression *make_symbol_node(SdsDerivationEntry *symbol, SdsTypeHeader *source)
+SdsExpression *make_symbol_node(SdsSymbol *symbol, SdsTypeHeader *source)
 {
-  SdsExpression *allocated;
-  SdsExpression *node = (allocated = allocate_expression());
+  SdsExpression *node = allocate_expression();
 
   node->opcode = EXPR_SYMBOL;
-  node->value_or_left = (unsigned int)symbol;
-  node->high_word_or_right = 0;
+  node->symbol = symbol;
+  node->symbol_addend = 0;
   make_pointer_type(source, &node->type_header);
-  return allocated;
+  return node;
 }

@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "ir_action_codes.h"
 #include "options_file.h"
 
-void reset_expression_rewrite_state(int);
 int lib_printf(const char *const Format, ...);
 extern char str_bbl_aexp_bn[];
 int print_hex_word(FILE *Stream, int);
@@ -18,7 +18,7 @@ int bbl_aexp(int target_block, SdsExpression *statement_tree)
   SdsSourceFlowBlock *saved_block;
   int block_after;
 
-  reset_expression_rewrite_state((int)statement_tree);
+  reset_expression_rewrite_state(statement_tree);
   if ( compiler_options.dump_function_passes )
   {
     lib_printf(str_bbl_aexp_bn);

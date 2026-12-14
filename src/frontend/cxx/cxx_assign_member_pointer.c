@@ -14,7 +14,6 @@ int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbo
 SdsExpression *cxx_member_address(SdsExpression *expression);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-SdsExpression *make_symbol_node(SdsDerivationEntry *entry, SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 SdsExpression *cxx_assign_member_pointer(SdsExpression *target, SdsExpression *value, SdsTypeHeader *target_type);
@@ -45,7 +44,7 @@ SdsExpression *cxx_assign_member_pointer(SdsExpression *target, SdsExpression *v
         SdsExpression *source_value;
         if (constant) {
             if (member)
-                source_value = make_symbol_node((SdsDerivationEntry *)member, &member_type);
+                source_value = make_symbol_node(member, &member_type);
             else
                 source_value = make_typed_constant(0, &code_pointer_type);
         } else {

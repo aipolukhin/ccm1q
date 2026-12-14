@@ -50,7 +50,6 @@ extern int home_frames_off;
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 extern int const_assignment_allowed;
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-int check_const_assignments(int);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
 extern int cxx_temporaries_pending;
 void add_or_note_expression(int);
@@ -74,7 +73,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
   int in_braces;
   SdsTypeHeader *initializer_value;
   int constant_symbol_slot;
-  int initialized_target;
+  SdsExpression *initialized_target;
   SdsSymbol *constant_symbol;
   unsigned int constant_label_id;
   int parenthesized;
@@ -125,12 +124,12 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
   if ( derivation_has_kind8(&type_header) )
   {
     reference_variable = make_variable_node(declared_symbol);
-    initialized_target = (int)make_indirection(reference_variable);
-    cxx_reference_to_pointer_type(&type_header, (SdsTypeHeader *)initialized_target);
+    initialized_target = make_indirection(reference_variable);
+    cxx_reference_to_pointer_type(&type_header, &initialized_target->type_header);
   }
   else
   {
-    initialized_target = (int)parse_postfix_value(21);
+    initialized_target = parse_postfix_value(21);
   }
   if ( !parenthesized )
     expect_token(TOKEN_ASSIGN);
@@ -175,9 +174,9 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
         symbol_view->payload = 0;
         symbol_view->flags |= 8u;
         make_pointer_type(&struct_type, &type_header);
-        target_address = make_address_of_function(initialized_target);
+        target_address = make_address_of_function((int)initialized_target);
         target_pointer = backend_convert_expression_type(target_address, &type_header);
-        initialized_target = (int)make_indirection(target_pointer);
+        initialized_target = make_indirection(target_pointer);
         value_address = make_address_of_function((int)initializer_value);
         value_pointer = backend_convert_expression_type(value_address, &type_header);
         initializer_value = (SdsTypeHeader *)make_indirection(value_pointer);
@@ -210,11 +209,11 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
       initializer_value = (SdsTypeHeader *)cxx_initialize_reference(&type_header, (SdsExpression *)initializer_value, -1);
     if ( ccm_qualifier_test(&type_header, 0x40u, 1u) )
       const_assignment_allowed = 1;
-    initializing_assignment = make_assignment(EXPR_ASSIGN, (SdsExpression *)initialized_target, (SdsExpression *)initializer_value);
-    initialized_target = check_const_assignments((int)initializing_assignment);
+    initializing_assignment = make_assignment(EXPR_ASSIGN, initialized_target, (SdsExpression *)initializer_value);
+    initialized_target = check_const_assignments(initializing_assignment);
     if ( compiler_options.dialect && cxx_temporaries_pending )
-      cxx_destroy_temporaries((SdsExpression **)&initialized_target, 0);
-    add_or_note_expression(initialized_target);
+      cxx_destroy_temporaries(&initialized_target, 0);
+    add_or_note_expression((int)initialized_target);
     const_assignment_allowed = 0;
     ((SdsSymbol *)declared_symbol)->flags |= SDS_SYMBOL_REFERENCED;
     if ( compiler_options.dialect
@@ -223,7 +222,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
       && ((const SdsExpression *)initializer_value)->opcode == EXPR_CONSTANT
       && ccm_header_is_integer(initializer_value) )
     {
-      cxx_record_const_value(&type_header, ((const SdsExpression *)initializer_value)->value_or_left);
+      cxx_record_const_value(&type_header, ((const SdsExpression *)initializer_value)->constant_word);
     }
     return initializer_not_file_scope && initializer_has_code;
   }

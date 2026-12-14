@@ -29,7 +29,7 @@ SdsExpression *convert_argument_to_formal(const SdsExpression *formal, SdsExpres
     return argument;
 
   SdsTypeDescriptor *descriptor = struct_descriptor(&formal_type);
-  int constant = (int)argument->value_or_left;
+  int constant = (int)argument->constant_word;
   if ( descriptor->record_class != SDS_SYMBOL_ENUM_TAG )
     report_internal_error(str_uncastenum);
   for ( SdsSymbol *enumerator = descriptor->first_member; enumerator && enumerator->record_class == SDS_SYMBOL_MEMBER;

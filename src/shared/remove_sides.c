@@ -14,7 +14,6 @@ int lib_printf(const char *const Format, ...);
 extern char str_remove_sides[];
 int dump_expression_node(int);
 SdsExpression *backend_copy_expression_node(const void *);
-int has_side_effects(int);
 int make_temporary(SdsTypeHeader *type_header);
 int header_is_scalar(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
@@ -97,7 +96,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
   int comma_head_changed;
   SdsExpression *comma_head_effects;
   SdsExpression *comma_head_rebuilt;
-  int address_symbol;
+  SdsSymbol *address_symbol;
   SdsTypeHeader address_type;
   SdsExpression *address_operand;
   SdsExpression *temporary_store_copy;
@@ -172,7 +171,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
       }
       copy_type_header(operand_node, &type_header);
       copy_expression_record(tree_node, operand_node);
-      if ( header_is_void(&type_header) || !has_side_effects((int)tree_node) )
+      if ( header_is_void(&type_header) || !has_side_effects(tree_node) )
       {
         void_call_side_effects = 0;
         remove_sides(tree_node, &void_call_side_effects, EXPR_VOID, 0);
@@ -212,7 +211,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
       branch_operand = tree_node->left_operand;
       if ( branch_operand->opcode == EXPR_LOGICAL_NOT )
       {
-        test_sense = branch_operand->flags_or_third;
+        test_sense = branch_operand->logical_not_options;
         if ( branch_operand->effects_before_value )
           report_internal_error(str_remove_sides_unexpected_side);
         branch_operand = branch_operand->left_operand;
@@ -459,9 +458,9 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
           address_operand = first->left_operand;
           if ( address_operand->opcode == EXPR_VARIABLE )
           {
-            address_symbol = address_operand->value_or_left;
-            ((SdsSymbol *)address_symbol)->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
-            ((SdsSymbol *)address_symbol)->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
+            address_symbol = address_operand->symbol;
+            address_symbol->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
+            address_symbol->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
           }
           copy_type_header(&address_type, address_operand);
           result_value = (SdsExpression *)make_temporary(&address_type);

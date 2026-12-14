@@ -8,6 +8,6 @@ int arguments_include_class_copy(int expression_address)
 
   if ( expression->opcode != EXPR_COMMA_KEEP_OPERANDS )
     return expression->opcode == EXPR_PUSH_ARGUMENT && (expression->flags & EXPR_ARGUMENT_CLASS_COPY) != 0;
-  right_flagged = arguments_include_class_copy(expression->high_word_or_right);
-  return arguments_include_class_copy(expression->value_or_left) | right_flagged;
+  right_flagged = arguments_include_class_copy((int)expression->right_operand);
+  return arguments_include_class_copy((int)expression->left_operand) | right_flagged;
 }

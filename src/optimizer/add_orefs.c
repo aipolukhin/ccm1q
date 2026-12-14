@@ -21,7 +21,7 @@ void add_orefs(SdsSubexpression *candidate, SdsExpression *expression)
   }
 
   if (expression->source_use)
-    push_oref_pair(candidate, (SdsSourceUseRecord *)expression->source_use);
+    push_oref_pair(candidate, expression->source_use);
   int opcode = (signed char)expression->opcode;
   if (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY)
   {

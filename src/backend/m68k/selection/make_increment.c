@@ -6,7 +6,6 @@
 
 SdsExpression *cxx_member_address(SdsExpression *);
 int ispvol(SdsTypeHeader *source);
-int has_side_effects(int);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int ccm_raw_template_message(char *Source);
 extern char str_invalid_operand_for_or[];
@@ -55,9 +54,9 @@ SdsExpression *make_increment(SdsExpression *operand, int increment_up, int post
       lvalue = make_indirection(member_address);
     }
     volatile_address = lvalue->opcode == EXPR_INDIRECTION
-       && (address_operand = (SdsTypeHeader *)lvalue->value_or_left, ispvol(address_operand))
-       && !has_side_effects((int)address_operand);
-    if ( postfix && has_side_effects((int)lvalue) )
+       && (address_operand = &lvalue->left_operand->type_header, ispvol(address_operand))
+       && !has_side_effects(lvalue->left_operand);
+    if ( postfix && has_side_effects(lvalue) )
     {
       address_tree = lvalue->left_operand;
       if ( volatile_address )
@@ -69,7 +68,7 @@ SdsExpression *make_increment(SdsExpression *operand, int increment_up, int post
         address_temporary = make_temporary(&address_tree->type_header);
         address_temporary_copy = copy_expression_tree(address_temporary);
         address_assignment = make_assignment(EXPR_ASSIGN, address_temporary_copy, address_tree);
-        lvalue->value_or_left = (unsigned int)address_temporary;
+        lvalue->left_operand = address_temporary;
       }
     }
     else
@@ -94,12 +93,12 @@ SdsExpression *make_increment(SdsExpression *operand, int increment_up, int post
         postfix_step_constant = make_int_constant(increment_up == 0 ? -1 : 1);
         stepped_copy = copy_expression_tree(lvalue);
         deferred_step = make_assignment(EXPR_ADD_ASSIGN, stepped_copy, postfix_step_constant);
-        pending_effects = (SdsExpression *)lvalue->pending_effects;
+        pending_effects = lvalue->effects_before_value;
         if ( pending_effects )
           new_pending_effects = make_comma_expression(EXPR_COMMA, pending_effects, deferred_step);
         else
           new_pending_effects = deferred_step;
-        lvalue->pending_effects = (unsigned int)new_pending_effects;
+        lvalue->effects_before_value = new_pending_effects;
       }
     }
     else

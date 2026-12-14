@@ -15,7 +15,7 @@ void normalize_constant(SdsExpression *node)
     integer_kind = integer_kind_code(&node->type_header);
     if ( integer_kind )
     {
-      node->value_or_left = fold_to_width(node->value_or_left, 8 * ccm_type_widths[integer_kind & 0xF], (integer_kind & 0x20) == 0);
+      node->constant_word = fold_to_width(node->constant_word, 8 * ccm_type_widths[integer_kind & 0xF], (integer_kind & 0x20) == 0);
     }
     else if ( ccm_header_is_floating(node) )
     {

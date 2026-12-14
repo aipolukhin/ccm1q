@@ -23,7 +23,7 @@ int t_gror(SdsTypeHeader *selector_header, int rotate_count)
 
   selector_class = backend_type_class(selector_header);
   width_bytes = class_size_bytes(selector_class);
-  register_text = register_names[((const SdsExpression *)selector_header)->value_or_left];
+  register_text = register_names[((const SdsExpression *)selector_header)->register_id];
   if ( 8 * width_bytes <= rotate_count )
     report_internal_error(str_t_gror_1);
   switch ( width_bytes )

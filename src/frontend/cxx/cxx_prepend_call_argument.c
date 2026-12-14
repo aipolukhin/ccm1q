@@ -25,6 +25,6 @@ SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int
   prepended_pair = make_binary_node(EXPR_COMMA_KEEP_OPERANDS, (SdsExpression *)new_argument, leading_argument, &leading_argument->type_header);
   if ( !leading_pair )
     return prepended_pair;
-  leading_pair->value_or_left = (unsigned int)prepended_pair;
+  leading_pair->left_operand = prepended_pair;
   return (SdsExpression *)argument_tree;
 }

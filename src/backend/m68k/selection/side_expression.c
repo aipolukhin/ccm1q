@@ -25,12 +25,12 @@ void side_expression(SdsExpression *tree, int indent, FILE *stream)
     lib_fputs(str_0x00, stream);
     return;
   }
-  if ( tree->pending_effects )
+  if ( tree->effects_before_value )
   {
-    SdsExpression *effects = (SdsExpression *)tree->pending_effects;
-    tree->pending_effects = 0;
+    SdsExpression *effects = tree->effects_before_value;
+    tree->effects_before_value = 0;
     side_expression(tree, indent + 2, stream);
-    tree->pending_effects = (unsigned int)effects;
+    tree->effects_before_value = effects;
     lib_fprintf(stream, expression_type_comment_prefix);
     print_hex_word(stream, (int)tree);
     lib_fprintf(stream, str_s, side_expression_label, indent + 1, expression_type_comment_separator, str_side_expression);

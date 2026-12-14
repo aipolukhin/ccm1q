@@ -119,7 +119,7 @@ void initialize_struct(SdsTypeHeader *struct_type)
           field_value = backend_convert_expression_type(field_value, &field_type);
           unsigned int field_mode = ccm_header_mode_word(&member_type);
           unsigned int bit_width = bit_field_mode_width(field_mode);
-          field_bits = fold_to_width(field_value->value_or_left, bit_width, 0);
+          field_bits = fold_to_width(field_value->constant_word, bit_width, 0);
           field_shift = 8 * pending_word_bytes - bit_field_mode_offset(field_mode) - bit_width;
           pending_word |= field_bits << field_shift;
           vfree(node_pool, (unsigned int)node_mark);

@@ -14,7 +14,7 @@ int operand_cost(SdsExpression *node, void **payload_output, SdsCostPair *cost_o
 int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
 extern int unary_primary_cost_increment;
 extern int unary_secondary_cost_increment;
-unsigned int object_owner(SdsExpression *node)
+SdsSourceScopeOwner *object_owner(SdsExpression *node)
 {
   SdsCostPair coefficients;
   int right_weight;
@@ -25,7 +25,7 @@ unsigned int object_owner(SdsExpression *node)
   signed char leaf_flags;
   SdsExpression *expression;
   signed char flags;
-  unsigned int node_owner;
+  SdsSourceScopeOwner *node_owner;
   void *source_record;
   signed char access_kind;
   void *payload_output;
@@ -33,7 +33,7 @@ unsigned int object_owner(SdsExpression *node)
 
   if ( !node )
     return 0;
-  node_owner = node->rewrite_owner;
+  node_owner = node->source_owner;
   opcode = (char)node->opcode;
   SdsSymbol *symbol;
   int variable_address = node->opcode == EXPR_VARIABLE;
@@ -42,14 +42,14 @@ unsigned int object_owner(SdsExpression *node)
     int width = class_size_bytes(backend_type_class(&symbol->type_header));
     const SdsExpression *left = node->left_operand;
     const SdsExpression *right = node->right_operand;
-    variable_address = (expression_is_literal(left) && (int)left->value_or_left < width)
-                       || (expression_is_literal(right) && (int)right->value_or_left < width);
+    variable_address = (expression_is_literal(left) && (int)left->constant_word < width)
+                       || (expression_is_literal(right) && (int)right->constant_word < width);
   }
   if ( variable_address )
   {
     if ( node->opcode == EXPR_VARIABLE )
     {
-      symbol = (SdsSymbol *)node->value_or_left;
+      symbol = node->symbol;
       expression = node;
     }
     else
@@ -71,11 +71,11 @@ unsigned int object_owner(SdsExpression *node)
     }
     if ( !node_owner )
     {
-      node_owner = (unsigned int)get_expression_owner(expression, flags, payload_output);
-      node->rewrite_owner = node_owner;
+      node_owner = get_expression_owner(expression, flags, payload_output);
+      node->source_owner = node_owner;
     }
 record_owner_access:
-    set_owner_access((SdsSourceScopeOwner *)node_owner, access_kind, &operand_cost_by_class[access_kind], 0, 0);
+    set_owner_access(node_owner, access_kind, &operand_cost_by_class[access_kind], 0, 0);
     return node_owner;
   }
   if ( compiler_options.promote_expressions_to_registers )
@@ -89,8 +89,8 @@ record_owner_access:
         leaf_flags = SDS_OWNER_AUTO_ADDRESS;
       if ( !node_owner )
       {
-        node_owner = (unsigned int)get_expression_owner(node, leaf_flags, payload_output);
-        node->rewrite_owner = node_owner;
+        node_owner = get_expression_owner(node, leaf_flags, payload_output);
+        node->source_owner = node_owner;
       }
       goto record_owner_access;
     }
@@ -119,8 +119,8 @@ record_owner_access:
       {
         if ( !node_owner )
         {
-          node_owner = (unsigned int)get_expression_owner(node, 0, payload_output);
-          node->rewrite_owner = node_owner;
+          node_owner = get_expression_owner(node, 0, payload_output);
+          node->source_owner = node_owner;
         }
         coefficients.first += cost_output.first;
         coefficients.second += cost_output.second;
@@ -129,30 +129,30 @@ record_owner_access:
           coefficients.first = 1;
           coefficients.second = 1;
         }
-        set_owner_access((SdsSourceScopeOwner *)node_owner, SDS_ACCESS_COST_COMPUTED, &coefficients, 0, 0);
+        set_owner_access(node_owner, SDS_ACCESS_COST_COMPUTED, &coefficients, 0, 0);
       }
       else
       {
         if ( !node_owner )
         {
-          node_owner = (unsigned int)get_expression_owner(node, 0, source_record);
-          node->rewrite_owner = node_owner;
+          node_owner = get_expression_owner(node, 0, source_record);
+          node->source_owner = node_owner;
         }
         coefficients.first += unary_primary_cost_increment + cost_output.first;
         coefficients.second += unary_secondary_cost_increment + cost_output.second;
-        set_owner_access((SdsSourceScopeOwner *)node_owner, SDS_ACCESS_COST_PARENT, &coefficients, node->right_operand, &cost_output);
+        set_owner_access(node_owner, SDS_ACCESS_COST_PARENT, &coefficients, node->right_operand, &cost_output);
       }
     }
     else
     {
       if ( !node_owner )
       {
-        node_owner = (unsigned int)get_expression_owner(node, 0, payload_output);
-        node->rewrite_owner = node_owner;
+        node_owner = get_expression_owner(node, 0, payload_output);
+        node->source_owner = node_owner;
       }
       cost_output.first += unary_primary_cost_increment + coefficients.first;
       cost_output.second += unary_secondary_cost_increment + coefficients.second;
-      set_owner_access((SdsSourceScopeOwner *)node_owner, SDS_ACCESS_COST_PARENT, &cost_output, node->left_operand, &coefficients);
+      set_owner_access(node_owner, SDS_ACCESS_COST_PARENT, &cost_output, node->left_operand, &coefficients);
     }
   }
   return node_owner;

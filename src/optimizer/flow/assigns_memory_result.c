@@ -1,5 +1,6 @@
 /* Test whether the assignment takes a call result that requires memory. */
 #include "compiler_abi.h"
+#include "compiler_operators.h"
 #include "instruction_rules.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -9,19 +10,18 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_class(SdsTypeHeader *type_header);
 int assigns_memory_result(int assignment_address)
 {
-    enum { ASSIGN = 51, DIRECT_CALL = 31, CALL_CLASS = 2 };
     const SdsExpression *assignment = (const SdsExpression *)assignment_address;
     int assignment_opcode = (signed char)assignment->opcode;
     const SdsExpression *call = assignment->right_operand;
-    if (assignment_opcode != ASSIGN)
+    if (assignment_opcode != EXPR_ASSIGN)
         return 0;
 
     int call_opcode = (signed char)call->opcode;
-    if (!(backend_opcode_class_flags[call_opcode] & CALL_CLASS))
+    if (!(backend_opcode_class_flags[call_opcode] & EXPR_CLASS_CALL))
         return 0;
 
-    const SdsExpression *callee = (const SdsExpression *)(call_opcode == DIRECT_CALL
-        ? call->value_or_left : call->high_word_or_right);
+    const SdsExpression *callee = call_opcode == EXPR_CALL_NO_ARGUMENTS
+        ? call->left_operand : call->right_operand;
     SdsTypeHeader callee_type;
     SdsTypeHeader result_type;
     copy_type_header(&callee_type, &callee->type_header);

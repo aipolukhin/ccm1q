@@ -6,7 +6,6 @@
 #include "symbol_kinds.h"
 
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-int has_side_effects(int);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 unsigned int cxx_build_subobject_destructor(SdsTypeHeader *source, SdsSymbol *, SdsSymbol *base_record, int, int *, int);
@@ -54,7 +53,7 @@ SdsExpression *cxx_synthesize_destructor(
   accumulated_cleanup_flags = 0;
   head = 0;
   stabilize_object = 0;
-  if ( has_side_effects((int)object_expression) )
+  if ( has_side_effects(object_expression) )
   {
     node = make_temporary(&object_expression->type_header);
     stabilization_destination = copy_expression_tree(node);

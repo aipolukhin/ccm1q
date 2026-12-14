@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "label_text.h"
 #include "register_text.h"
 #include "compiler_operators.h"
@@ -19,7 +20,6 @@ extern char unary_operator_format[];
 extern char str_enone[];
 extern char str_econd[];
 extern char *branch_condition_names[];
-char *constant_text(char *buffer, SdsTypeHeader *type_header, int);
 extern char expression_variable_format[];
 extern char str_ereg_unchosen[];
 extern char pc_relative_operand_prefix[];
@@ -56,7 +56,8 @@ void print_expression_tree(FILE *stream, SdsExpression *node)
   }
   else if ( operand_class & EXPR_CLASS_UNARY )
   {
-    lib_fprintf(stream, unary_operator_format, operator_name(opcode, node->flags, node->flags_or_third));
+    lib_fprintf(stream, unary_operator_format, operator_name(opcode, node->flags,
+        opcode == EXPR_LOGICAL_NOT ? node->logical_not_options : 0));
     print_expression_tree(stream, node->left_operand);
   }
   else
@@ -68,33 +69,33 @@ void print_expression_tree(FILE *stream, SdsExpression *node)
         break;
       case EXPR_CONDITION_CODES:
         lib_fputs(str_econd, stream);
-        if ( node->value_or_left )
-          lib_fputs(branch_condition_names[node->value_or_left], stream);
+        if ( node->condition_code )
+          lib_fputs(branch_condition_names[node->condition_code], stream);
         else
           lib_fputc('0', stream);
         break;
       case EXPR_CONSTANT:
-        constant_text(buffer, &node->type_header, 0);
+        constant_text(buffer, node, 0);
         lib_fputs(buffer, stream);
         break;
       case EXPR_VARIABLE:
-        lib_fprintf(stream, expression_variable_format, ((const SdsSymbol *)node->value_or_left)->name);
+        lib_fprintf(stream, expression_variable_format, node->symbol->name);
         break;
       case EXPR_REGISTER:
-        if ( (int)node->value_or_left == -1 )
+        if ( node->register_id == (unsigned int)-1 )
           lib_fputs(str_ereg_unchosen, stream);
         else
-          lib_fputs(ccm_register_text(node->value_or_left), stream);
+          lib_fputs(ccm_register_text(node->register_id), stream);
         break;
       case EXPR_PC_RELATIVE_SYMBOL:
         lib_fputs(pc_relative_operand_prefix, stream);
         /* Fall through to the common symbol spelling. */
       case EXPR_SYMBOL:
         lib_fputc('_', stream);
-        lib_fputs(ccm_symbol_text((SdsSymbol *)node->value_or_left), stream);
-        if ( (int)node->high_word_or_right >= 0 )
+        lib_fputs(ccm_symbol_text(node->symbol), stream);
+        if ( (int)node->symbol_addend >= 0 )
           lib_fputc('+', stream);
-        lib_fprintf(stream, symbol_addend_format, node->high_word_or_right);
+        lib_fprintf(stream, symbol_addend_format, node->symbol_addend);
         break;
       case EXPR_NO_VALUE:
         lib_fputs(stack_value_text, stream);

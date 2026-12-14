@@ -32,7 +32,7 @@ int cxx_note_addressed_symbol(SdsExpression *expression, int unwrap_indirection)
     if ( expression->opcode != EXPR_VARIABLE && expression->opcode != EXPR_SYMBOL && expression->opcode != EXPR_PC_RELATIVE_SYMBOL )
       return 1;
   }
-  SdsSymbol *symbol = (SdsSymbol *)expression->value_or_left;
+  SdsSymbol *symbol = expression->symbol;
   if ( derivation_has_kind16(&expression->type_header) )
     return 1;
   if ( (symbol->flags & 0x40) != 0 && header_is_function(&symbol->type_header) )
@@ -57,7 +57,7 @@ int cxx_note_addressed_symbol(SdsExpression *expression, int unwrap_indirection)
         report_internal_error(str_cxaddr);
       }
       symbol = same_name;
-      expression->value_or_left = (unsigned int)symbol;
+      expression->symbol = symbol;
     }
   }
   if ( symbol->record_class != SDS_SYMBOL_MEMBER )

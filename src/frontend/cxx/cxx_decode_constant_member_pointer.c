@@ -9,7 +9,7 @@ int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbo
     *member = 0;
     SdsExpression *expression = *expression_slot;
     if (expression->opcode == EXPR_CONSTANT) {
-        *member_offset = (int)expression->value_or_left;
+        *member_offset = (int)expression->constant_word;
         *virtual_offset = 0;
         return 1;
     }

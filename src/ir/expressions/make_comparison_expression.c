@@ -67,12 +67,12 @@ SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *
             if ( (!expression_is_literal(left_node))
               && expression_is_literal(right_operand) )
             {
-              narrow_comparison_type(&common_type.kind_qualifiers, (int)right_operand->value_or_left, (right_integer_kind & 0x20) == 0, left_integer_kind);
+              narrow_comparison_type(&common_type.kind_qualifiers, (int)right_operand->constant_word, (right_integer_kind & 0x20) == 0, left_integer_kind);
             }
           }
           else
           {
-            narrow_comparison_type(&common_type.kind_qualifiers, left_node->value_or_left, (left_integer_kind & 0x20) == 0, right_integer_kind);
+            narrow_comparison_type(&common_type.kind_qualifiers, left_node->constant_word, (left_integer_kind & 0x20) == 0, right_integer_kind);
           }
         }
         else if ( ((right_integer_kind & 0x20 ^ (unsigned char)left_integer_kind) & 0x20) != 0 )
@@ -100,7 +100,7 @@ SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *
     }
     if ( expression_is_literal(right_operand)
       && header_is_bit_field(left_operand)
-      && right_operand->value_or_left == 1
+      && right_operand->constant_word == 1
       && backend_type_size_bytes(&left_operand->type_header) == 1 )
     {
       left_operand = make_logical_not(left_operand);
@@ -110,8 +110,8 @@ SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *
     }
     if ( expression_is_literal(right_operand)
       && (!ccm_header_is_integer(&right_operand->type_header)
-        ? (right_constant_is_zero = !nonzero(&right_operand->value_or_left))
-        : (right_constant_is_zero = right_operand->value_or_left == 0),
+        ? (right_constant_is_zero = !nonzero(right_operand->constant_words))
+        : (right_constant_is_zero = right_operand->constant_word == 0),
           right_constant_is_zero) )
     {
       left_operand = make_logical_not(left_operand);
@@ -126,10 +126,10 @@ convert_comparison_operands:
       right_operand = backend_convert_expression_type(right_operand, &common_type);
       left_node = left_operand;
       if ( (common_type.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) != 0
-        && (comparison_opcode == EXPR_GREATER && expression_is_literal(left_node) && !left_node->value_or_left
+        && (comparison_opcode == EXPR_GREATER && expression_is_literal(left_node) && !left_node->constant_word
          || comparison_opcode == EXPR_LESS
          && expression_is_literal(right_operand)
-         && !right_operand->value_or_left) )
+         && !right_operand->constant_word) )
       {
         report_format_0x12(str_variable_being_compared_to_ou, (int)str_unsigned_4);
         if ( comparison_opcode == EXPR_GREATER )
@@ -150,12 +150,12 @@ convert_comparison_operands:
       {
         if ( ccm_header_is_integer(&common_type) )
         {
-          left_value = left_node->value_or_left;
-          right_value = right_operand->value_or_left;
+          left_value = left_node->constant_word;
+          right_value = right_operand->constant_word;
         }
         else
         {
-          left_value = ccm_compare_fp(&left_node->value_or_left, &right_operand->value_or_left);
+          left_value = ccm_compare_fp(left_node->constant_words, right_operand->constant_words);
           right_value = 0;
         }
         folded_result = 0;
@@ -208,7 +208,7 @@ convert_comparison_operands:
               break;
           }
         }
-        left_node->value_or_left = folded_result;
+        left_node->constant_word = folded_result;
         copy_type_header(left_node, int_type_header);
         return left_operand;
       }
@@ -230,7 +230,7 @@ convert_comparison_operands:
     }
     else if ( ccm_header_is_integer(&left_type) )
     {
-      if ( !expression_is_literal(left_node) || left_node->value_or_left )
+      if ( !expression_is_literal(left_node) || left_node->constant_word )
         report_message_0x12(str_comparing_pointer_to_integer);
     }
     else
@@ -247,11 +247,11 @@ convert_comparison_operands:
           || (left_type.derivation_count != 1
            || (left_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) != CCM1Q_TYPE_KIND_VOID
            || !expression_is_literal(left_node)
-           || left_node->value_or_left)
+           || left_node->constant_word)
           && (right_type.derivation_count != 1
            || (right_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) != CCM1Q_TYPE_KIND_VOID
            || !expression_is_literal(right_operand)
-           || right_operand->value_or_left) )
+           || right_operand->constant_word) )
         {
           report_message_0x12(str_comparing_different_pointer_type);
         }
@@ -260,7 +260,7 @@ convert_comparison_operands:
     }
     else if ( ccm_header_is_integer(&right_type) )
     {
-      if ( !expression_is_literal(right_operand) || right_operand->value_or_left )
+      if ( !expression_is_literal(right_operand) || right_operand->constant_word )
         report_message_0x12(str_comparing_pointer_to_integer);
     }
     else

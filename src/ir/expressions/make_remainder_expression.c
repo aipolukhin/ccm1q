@@ -41,7 +41,7 @@ SdsExpression *make_remainder_expression(SdsExpression *dividend_operand, SdsExp
     divisor_node = converted_divisor;
     if ( converted_divisor->opcode != EXPR_CONSTANT || (divisor_node->flags & 8) != 0 )
       goto build_remainder_expression;
-    divisor_value = divisor_node->value_or_left;
+    divisor_value = divisor_node->constant_word;
     if ( !divisor_value )
     {
       ccm_raw_template_message(str_cannot_divide_by_zero);
@@ -68,10 +68,10 @@ build_remainder_expression:
       else
       {
         if ( (common_type.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) != 0 )
-          converted_dividend->value_or_left %= divisor_node->value_or_left;
+          converted_dividend->constant_word %= divisor_node->constant_word;
         else
-          converted_dividend->value_or_left = (signed int)converted_dividend->value_or_left
-                                         % (signed int)divisor_node->value_or_left;
+          converted_dividend->constant_word = (signed int)converted_dividend->constant_word
+                                         % (signed int)divisor_node->constant_word;
         normalize_constant(converted_dividend);
         return converted_dividend;
       }

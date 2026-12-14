@@ -23,14 +23,14 @@ SdsExpression *make_complement(SdsExpression *node)
     complement_type.derivation_count = 0;
     converted_operand = backend_convert_expression_type(decayed_operand, &complement_type);
     operand_type = &converted_operand->type_header;
-    if ( converted_operand->opcode != EXPR_CONSTANT || (*(unsigned short *)&operand_type[1].kind_qualifiers & 8) != 0 )
+    if ( !expression_is_literal(converted_operand) )
     {
       return make_unary_node(EXPR_COMPLEMENT, converted_operand, operand_type);
     }
     else
     {
-      operand_type[3].derivation_table = (SdsDerivationEntry *)~(int)operand_type[3].derivation_table;
-      normalize_constant((SdsExpression *)operand_type);
+      converted_operand->constant_word = ~converted_operand->constant_word;
+      normalize_constant(converted_operand);
     }
   }
   else

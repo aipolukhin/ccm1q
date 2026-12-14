@@ -19,7 +19,7 @@ SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member, SdsClassLookupState *scope);
 SdsSymbol *cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSymbol *expected_owner, int *member_offset, int *virtual_offset)
 {
-    SdsSymbol *member = (SdsSymbol *)expression->value_or_left;
+    SdsSymbol *member = expression->symbol;
     lib_strcpy(&identifier_text, member->name);
 
     SdsSymbol *declaring_class =

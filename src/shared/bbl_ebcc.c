@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "ir_action_codes.h"
 #include "options_file.h"
 
-void reset_expression_rewrite_state(int);
 int lib_printf(const char *const Format, ...);
 extern char str_bbl_ebcc_bn[];
 int print_hex_word(FILE *Stream, int);
@@ -19,7 +19,7 @@ int bbl_ebcc(int branch_block, SdsExpression *condition, unsigned int *block_aft
   SdsSourceFlowBlock *saved_block;
   int true_jump;
 
-  reset_expression_rewrite_state((int)condition);
+  reset_expression_rewrite_state(condition);
   if ( compiler_options.dump_function_passes )
   {
     lib_printf(str_bbl_ebcc_bn);

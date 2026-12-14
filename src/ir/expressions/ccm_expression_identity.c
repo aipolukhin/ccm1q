@@ -19,13 +19,17 @@ unsigned int ccm_expression_identity(const SdsExpression *tree)
     switch ( opcode )
     {
       case EXPR_CONSTANT:
+        key += tree->constant_word;
+        break;
       case EXPR_VARIABLE:
+        key += (unsigned int)tree->symbol;
+        break;
       case EXPR_REGISTER:
-        key += tree->value_or_left;
+        key += tree->register_id;
         break;
       case EXPR_SYMBOL:
       case EXPR_PC_RELATIVE_SYMBOL:
-        key += tree->value_or_left + tree->high_word_or_right;
+        key += (unsigned int)tree->symbol + tree->symbol_addend;
         break;
       default:
         report_internal_error(str_hashen);

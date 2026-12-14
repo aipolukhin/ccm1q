@@ -20,7 +20,7 @@ int make_address_of(unsigned char *operand)
   if ( address_operand->opcode == EXPR_VARIABLE
     || compiler_options.dialect && (address_operand->opcode == EXPR_SYMBOL || address_operand->opcode == EXPR_PC_RELATIVE_SYMBOL) )
   {
-    SdsSymbol *symbol = (SdsSymbol *)address_operand->value_or_left;
+    SdsSymbol *symbol = address_operand->symbol;
     if ( address_operand->opcode == EXPR_VARIABLE && (symbol->flags & SDS_SYMBOL_PREFER_REGISTER) != 0 )
     {
       if ( !compiler_options.dialect )

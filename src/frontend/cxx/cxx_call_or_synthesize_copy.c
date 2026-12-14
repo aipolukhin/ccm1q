@@ -15,8 +15,6 @@ extern char str_for_class_is_not_accessi[];
 extern char str_assignment_operator_4[];
 extern char str_copy_constructor_4[];
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
-int check_const_assignments(int);
-SdsExpression *effects_of(int);
 SdsExpression *cxx_call_or_synthesize_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, unsigned int copy_flags, int assignment_operation, int access_checked);
 
 SdsExpression *cxx_call_or_synthesize_copy(
@@ -30,7 +28,7 @@ SdsExpression *cxx_call_or_synthesize_copy(
   SdsExpression *stable_destination;
   SdsExpression *hidden_constructor_argument;
   char *class_name;
-  int checked_copy;
+  SdsExpression *checked_copy;
   SdsExpression *copy_expression;
   SdsSymbol *descriptor;
   SdsSymbol *copy_operation;
@@ -77,6 +75,6 @@ SdsExpression *cxx_call_or_synthesize_copy(
       copy_expression = make_assignment(EXPR_ASSIGN, destination_lvalue, stable_source);
     }
   }
-  checked_copy = check_const_assignments((int)copy_expression);
+  checked_copy = check_const_assignments(copy_expression);
   return effects_of(checked_copy);
 }

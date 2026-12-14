@@ -12,8 +12,6 @@ extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
 extern char str_dtdobj[];
-int check_const_assignments(int);
-SdsExpression *effects_of(int);
 SdsExpression *cxx_call_or_synthesize_destructor(SdsExpression *object_expression, SdsTypeHeader *type_header, unsigned int destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 
 SdsExpression *cxx_call_or_synthesize_destructor(
@@ -25,7 +23,7 @@ SdsExpression *cxx_call_or_synthesize_destructor(
 {
   SdsExpression *hidden_destructor_argument;
   SdsExpression *resolved_arguments;
-  int checked_cleanup;
+  SdsExpression *checked_cleanup;
   SdsExpression *argument_tree;
   SdsTypeHeader destructor_type;
   SdsExpression *callee_node;
@@ -64,6 +62,6 @@ SdsExpression *cxx_call_or_synthesize_destructor(
   {
     report_internal_error(str_dtdobj);
   }
-  checked_cleanup = check_const_assignments((int)argument_tree);
+  checked_cleanup = check_const_assignments(argument_tree);
   return effects_of(checked_cleanup);
 }

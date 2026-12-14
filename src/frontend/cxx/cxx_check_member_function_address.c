@@ -19,7 +19,7 @@ short queue_cxx_static_initializer(SdsSymbol *);
 void cxx_check_member_function_address(SdsExpression *function_expression, int argument_index, int address_mode)
 {
   SdsTypeHeader *function_type = &function_expression->type_header;
-  SdsSymbol *symbol = (SdsSymbol *)function_expression->value_or_left;
+  SdsSymbol *symbol = function_expression->symbol;
   if ( address_mode == 1 || (address_mode == -1 && derivation_has_kind16(function_type)) )
   {
     if ( address_mode != -1 && (symbol->flags & 0x2000000) != 0 )
@@ -58,7 +58,7 @@ void cxx_check_member_function_address(SdsExpression *function_expression, int a
     SdsSymbol *qualified_symbol = cxx_find_or_declare_qualified_method(symbol, &lookup_state);
     if ( (symbol->flags & 0x2000000) != 0 )
     {
-      function_expression->value_or_left = (unsigned int)qualified_symbol;
+      function_expression->symbol = qualified_symbol;
       make_pointer_type(&qualified_symbol->type_header, function_type);
     }
     symbol = qualified_symbol;

@@ -24,7 +24,7 @@ int store_arm_through_rule(SdsInstructionRule *rule, SdsExpression *arm)
   SdsExpression *assignment = make_binary_node(EXPR_ASSIGN, destination, value, value_type);
 
   arm->opcode = EXPR_INDIRECTION;
-  arm->value_or_left = (unsigned int)assignment;
+  arm->left_operand = assignment;
   arm->flags = 0;
   select_expression(assignment, 0, 16, 0, 19, 0);
   return load(rule, assignment, 0);

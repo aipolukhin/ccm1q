@@ -31,9 +31,9 @@ SdsExpression *make_negate(SdsExpression *operand)
     else
     {
       if ( ccm_header_is_floating(&promoted_type) )
-        negate_fp(&promoted_node->value_or_left, &promoted_node->value_or_left);
+        negate_fp(promoted_node->constant_words, promoted_node->constant_words);
       else
-        promoted_node->value_or_left = -promoted_node->value_or_left;
+        promoted_node->constant_word = -promoted_node->constant_word;
       normalize_constant(promoted_node);
     }
   }

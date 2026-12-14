@@ -12,7 +12,7 @@ int is_flagged_variable_indirection(int node_address)
   {
     const SdsExpression *address = node->left_operand;
     if ( address->opcode == EXPR_VARIABLE &&
-         (((const SdsSymbol *)address->value_or_left)->flags & SDS_SYMBOL_TEMPORARY) != 0 )
+         ((address->symbol)->flags & SDS_SYMBOL_TEMPORARY) != 0 )
       return 1;
   }
   return 0;

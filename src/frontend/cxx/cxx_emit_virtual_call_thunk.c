@@ -31,7 +31,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
 int parameter_bytes(SdsSymbol *);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-SdsExpression *make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
 SdsAction *add_statement_expression(int);
 SdsAction *add_scope_end(void);
 int cxx_emit_virtual_call_thunk(int mode)
@@ -117,7 +116,7 @@ int cxx_emit_virtual_call_thunk(int mode)
   helper_formals = (SdsSymbol *)ccm_function_descriptor((SdsTypeHeader *)(dispatch_helper + 24));
   helper_argument_layout = parameter_bytes(helper_formals);
   helper_designator = make_symbol_value((SdsDerivationEntry *)dispatch_helper, (SdsTypeHeader *)(dispatch_helper + 24), 0);
-  argument_tree = make_typed_node(EXPR_CALL_WITH_ARGUMENTS, argument_tree, helper_designator, helper_argument_layout, &helper_type);
+  argument_tree = make_call_node(EXPR_CALL_WITH_ARGUMENTS, helper_designator, argument_tree, helper_argument_layout, &helper_type);
   add_statement_expression((int)argument_tree);
   add_scope_end();
   return 0;

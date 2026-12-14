@@ -44,8 +44,6 @@ extern short scope_frame_bytes[64];
 unsigned int warn_and_clear_unreachable_statement(int);
 int cxx_begin_full_expression(void);
 SdsExpression *parse_expression(int);
-int check_const_assignments(int);
-SdsExpression *effects_of(int);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
 extern int cxx_temporaries_pending;
 unsigned int place_new_label(int);
@@ -146,7 +144,7 @@ static unsigned int parse_expression_or_declaration_statement(unsigned int state
                                                                int lookahead, unsigned int result_flags)
 {
   SdsExpression *expression_tree;
-  int expression_checked;
+  SdsExpression *expression_checked;
   int frame_bytes_before;
   SdsExpression *condition;
   unsigned int expression_flags;
@@ -171,7 +169,7 @@ static unsigned int parse_expression_or_declaration_statement(unsigned int state
     if ( compiler_options.dialect )
       cxx_begin_full_expression();
     expression_tree = parse_expression(token == TOKEN_IDENTIFIER);
-    expression_checked = check_const_assignments((int)expression_tree);
+    expression_checked = check_const_assignments(expression_tree);
     condition = effects_of(expression_checked);
     if ( compiler_options.dialect && cxx_temporaries_pending )
       cxx_destroy_temporaries(&condition, 0);
@@ -302,7 +300,7 @@ static unsigned int parse_case_statement(unsigned int statement_flags, unsigned 
       {
         case_switch_table = active_switch.table;
         condition = backend_convert_expression_type(condition, &active_switch.case_type);
-        case_value = condition->value_or_left;
+        case_value = condition->constant_word;
         if ( case_switch_table->case_width > case_switch_table->selector_width
           && !(active_switch.case_unsigned
              ? fits_unsigned(case_value, case_switch_table->selector_width)
@@ -320,7 +318,7 @@ static unsigned int parse_case_statement(unsigned int statement_flags, unsigned 
         copy_type_header(&target_type, &active_switch.case_type);
         target_type.kind_qualifiers |= CCM1Q_TYPE_UNSIGNED;
         condition = backend_convert_expression_type(condition, &target_type);
-        case_value = condition->value_or_left;
+        case_value = condition->constant_word;
         case_chunk = case_switch_table->last_target_chunk;
         case_scan = case_switch_table->targets;
         case_duplicate = 0;
@@ -552,7 +550,7 @@ static unsigned int parse_do_statement(unsigned int statement_flags)
 static unsigned int parse_for_statement(unsigned int statement_flags, unsigned int controlled_statement)
 {
   SdsExpression *for_init_expression;
-  int for_init_checked;
+  SdsExpression *for_init_checked;
   SdsExpression *for_condition_expression;
   SdsExpression *for_increment_expression;
   SdsExpression *for_condition_copy;
@@ -650,7 +648,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
       if ( compiler_options.dialect )
         cxx_begin_full_expression();
       for_init_expression = parse_expression(0);
-      for_init_checked = check_const_assignments((int)for_init_expression);
+      for_init_checked = check_const_assignments(for_init_expression);
       condition = effects_of(for_init_checked);
       if ( compiler_options.dialect && cxx_temporaries_pending )
         cxx_destroy_temporaries(&condition, 0);
@@ -677,7 +675,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
     if ( compiler_options.dialect )
       cxx_begin_full_expression();
     for_condition_expression = parse_expression(0);
-    condition = (SdsExpression *)check_const_assignments((int)for_condition_expression);
+    condition = check_const_assignments(for_condition_expression);
     if ( compiler_options.dialect )
       cxx_convert_condition(&condition, 2);
   }
@@ -695,7 +693,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
     if ( compiler_options.dialect )
       cxx_begin_full_expression();
     for_increment_expression = parse_expression(0);
-    increment = effects_of((int)for_increment_expression);
+    increment = effects_of(for_increment_expression);
     if ( compiler_options.dialect && cxx_temporaries_pending )
       cxx_destroy_temporaries((SdsExpression **)&increment, 0);
     if ( !increment && !no_effect_reported )
@@ -774,7 +772,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
       add_statement_expression((int)increment);
   }
   push_diagnostic_position(increment_position);
-  check_const_assignments((int)increment);
+  check_const_assignments(increment);
   pop_diagnostic_position();
   if ( for_declares && controlled_statement )
     leave_block_scope(1);
@@ -1042,7 +1040,7 @@ static unsigned int parse_return_statement(unsigned int statement_flags)
     if ( compiler_options.dialect )
       cxx_begin_full_expression();
     return_expression = parse_expression(0);
-    condition = (SdsExpression *)check_const_assignments((int)return_expression);
+    condition = check_const_assignments(return_expression);
     expect_token(TOKEN_SEMICOLON);
     if ( returns_void )
     {

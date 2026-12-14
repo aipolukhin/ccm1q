@@ -16,7 +16,7 @@ int cxx_is_this_indirection(int expression)
   if (address->opcode != EXPR_VARIABLE)
     return 0;
 
-  SdsSymbol *symbol = (SdsSymbol *)address->value_or_left;
+  SdsSymbol *symbol = address->symbol;
   return !lib_strcmp(symbol->name, implicit_object_indirection_name) &&
          types_assignable(&dereferenced_type, &symbol->type_header, 0);
 }

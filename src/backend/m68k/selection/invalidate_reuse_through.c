@@ -30,7 +30,7 @@ int invalidate_reuse_through(int invalid_through)
     operand = indirection->left_operand;
     if ( operand->opcode == EXPR_REGISTER )
     {
-      register_number = operand->value_or_left;
+      register_number = operand->register_id;
       register_type = operand->type_header;
       result = (int)reuse_entries;
       for ( entry = reuse_entries; entry; entry = entry->next )
@@ -46,7 +46,7 @@ int invalidate_reuse_through(int invalid_through)
           {
             indirection_copy = backend_copy_expression_node((const void *)invalid_through);
             operand_copy = backend_copy_expression_node(entry_match->expression);
-            indirection_copy->value_or_left = (unsigned int)operand_copy;
+            indirection_copy->left_operand = operand_copy;
           }
           operand_copy->type_header = register_type;
           invalidate_reuse_of((int)indirection_copy);
@@ -63,13 +63,13 @@ int invalidate_reuse_through(int invalid_through)
         {
           if ( indirection_copy )
           {
-            operand_copy->value_or_left = entry->register_id;
+            operand_copy->register_id = entry->register_id;
           }
           else
           {
             indirection_copy = backend_copy_expression_node((const void *)invalid_through);
             operand_copy = make_register_node(entry->register_id, &operand->type_header);
-            indirection_copy->value_or_left = (unsigned int)operand_copy;
+            indirection_copy->left_operand = operand_copy;
           }
           invalidate_reuse_through((int)indirection_copy);
         }

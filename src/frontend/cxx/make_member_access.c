@@ -169,7 +169,7 @@ SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_p
             copy_type_header(&lvalue->type_header, &member_type);
             SdsExpression *member_address = cxx_copy_stable_object_expression(member_pointer);
             SdsExpression *function_address = cxx_make_offset_argument_pair(member_address, 0, &member_pointer_type);
-            result->value_or_left = (unsigned int)make_indirection(function_address);
+            result->left_operand = make_indirection(function_address);
         }
         make_tagged_type((int)&member_type, (int)declaring_class);
         make_pointer_type(&member_type, &address_type);

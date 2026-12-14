@@ -16,5 +16,5 @@ int test_condition(SdsExpression *node, int *jump_labels)
   }
 
   select_expression(node, 0, 1, jump_labels, 0, 0);
-  return node->value_or_left;
+  return node->condition_code;
 }

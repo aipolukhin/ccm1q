@@ -29,9 +29,9 @@ int reuse_register_matches(SdsExpression *tree, int wanted_register)
   if ( register_entry_matches(tree, wanted_register) )
     return 1;
 
-  unsigned int old_register = tree->value_or_left;
-  tree->value_or_left = wanted_register;
+  unsigned int old_register = tree->register_id;
+  tree->register_id = wanted_register;
   int matches = register_entry_matches(tree, old_register);
-  tree->value_or_left = old_register;
+  tree->register_id = old_register;
   return matches;
 }

@@ -21,7 +21,6 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_is_class_temporary(const SdsExpression *expression);
 SdsExpression *make_address_of_function(int);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-int has_side_effects(int);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *destination_object, SdsExpression *source_object, int copy_flags, int assignment_operation);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *declared_type);
@@ -253,7 +252,7 @@ allow_arithmetic:
                 {
                     object_address = cxx_member_address(*left_slot);
                 }
-                if ( has_side_effects((int)object_address) )
+                if ( has_side_effects(object_address) )
                 {
                     address_temp = make_temporary(&object_address->type_header);
                     original_address = object_address;
@@ -276,7 +275,7 @@ allow_arithmetic:
                     }
                     else
                     {
-                        (*right_slot)->high_word_or_right = (unsigned int)copy_expression;
+                        (*right_slot)->right_operand = copy_expression;
                         *left_slot = *right_slot;
                     }
                     if ( address_assignment )

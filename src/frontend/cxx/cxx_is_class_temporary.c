@@ -13,6 +13,6 @@ int cxx_is_class_temporary(const SdsExpression *expression)
   const SdsExpression *symbol_expression = indirection->left_operand;
   if ( symbol_expression->opcode != EXPR_VARIABLE )
     return 0;
-  const SdsSymbol *symbol = (const SdsSymbol *)symbol_expression->value_or_left;
+  const SdsSymbol *symbol = symbol_expression->symbol;
   return (symbol->flags & 0x108) == 0x108;
 }

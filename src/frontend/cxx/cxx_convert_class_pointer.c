@@ -28,7 +28,6 @@ extern char str_cannot_convert_virtual_base_to_d[];
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 extern char str_cxxcast_base[];
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-int has_side_effects(int);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 int cxx_convert_class_pointer(SdsExpression **expression_slot, SdsTypeHeader *target_type)
@@ -68,7 +67,7 @@ int cxx_convert_class_pointer(SdsExpression **expression_slot, SdsTypeHeader *ta
   {
     if ( ((const SdsExpression *)source_type)->opcode == EXPR_CONSTANT )
     {
-      if ( !ccm_header_is_integer(source_type) || ((SdsExpression *)source_type)->value_or_left && header_is_function(&target_object_type) )
+      if ( !ccm_header_is_integer(source_type) || ((SdsExpression *)source_type)->constant_word && header_is_function(&target_object_type) )
         ccm_raw_template_message(str_illegal_member_pointer_conversio);
       copy_type_header(*expression_slot, target_type);
       return 1;
@@ -150,9 +149,9 @@ invalid_member_pointer_conversion:
         && derivation_kind_at(source_type, 1) == 2 )
       {
         if ( !types_assignable(source_type, target_type, 1)
-          && cxx_next_same_name_in_scope((SdsSymbol *)((SdsExpression *)source_type)->value_or_left, 0) )
+          && cxx_next_same_name_in_scope(((SdsExpression *)source_type)->symbol, 0) )
         {
-          report_error_with_text(str_cannot_resolve_cast_of_overloade, (int)&((SdsSymbol *)((SdsExpression *)source_type)->value_or_left)->name[0]);
+          report_error_with_text(str_cannot_resolve_cast_of_overloade, (int)&(((SdsExpression *)source_type)->symbol)->name[0]);
         }
         cxx_check_member_function_address(*expression_slot, 0, 0);
       }
@@ -199,7 +198,7 @@ invalid_member_pointer_conversion:
       if ( fixed_offset != -1 || nonvirtual_offset )
       {
         /* Evaluate a shared pointer operand once before the null test and adjustment. */
-        if ( has_side_effects((int)object_address) )
+        if ( has_side_effects(object_address) )
         {
           reusable_address = make_temporary(&object_address->type_header);
           temporary_value = reusable_address;

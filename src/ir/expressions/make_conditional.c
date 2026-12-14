@@ -70,7 +70,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
         }
       }
       else if ( expression_is_literal(first_value)
-             && !first_value->value_or_left
+             && !first_value->constant_word
              && ccm_header_is_integer(first_value_type)
              && header_is_pointer(second_value_type) )
       {
@@ -80,7 +80,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
       else
       {
         if ( !expression_is_literal(second_value)
-          || second_value->value_or_left
+          || second_value->constant_word
           || !ccm_header_is_integer(second_value_type)
           || !header_is_pointer(first_value_type) )
         {
@@ -109,7 +109,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
       return make_ternary_node(EXPR_CONDITIONAL, swapped_condition, swapped_first, swapped_second, &target_type);
     }
   }
-  else if ( tested_condition->value_or_left )
+  else if ( tested_condition->constant_word )
   {
     return first_value;
   }

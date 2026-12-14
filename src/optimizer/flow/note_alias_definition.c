@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
 
 SdsSourceUseRecord *add_alias_class_use(void *current_context, unsigned int alias_class);
 extern void *current_use_context;
-void set_expression_use(SdsExpression *expression_or_null, void *source_use);
 int note_alias_definition(unsigned int alias_class, SdsExpression *expression_or_null)
 {
   int result;

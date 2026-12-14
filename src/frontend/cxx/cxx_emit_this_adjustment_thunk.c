@@ -30,7 +30,6 @@ SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
 int parameter_bytes(SdsSymbol *);
 extern SdsExpression *cxx_saved_adjustment_expression;
-SdsExpression *make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
 char cxx_compile_synthesized_function(int, int, SdsSymbol *, SdsDerivationEntry *, int (*)(int));
 int cxx_emit_saved_thunk_tree(int);
 int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
@@ -112,7 +111,7 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
   helper_formals = (SdsSymbol *)ccm_function_descriptor((SdsTypeHeader *)(adjustment_helper + 24));
   helper_argument_layout = parameter_bytes(helper_formals);
   helper_designator = make_symbol_value((SdsDerivationEntry *)adjustment_helper, (SdsTypeHeader *)(adjustment_helper + 24), 0);
-  cxx_saved_adjustment_expression = make_typed_node(EXPR_CALL_WITH_ARGUMENTS, argument_tree, helper_designator, helper_argument_layout, &result_type);
+  cxx_saved_adjustment_expression = make_call_node(EXPR_CALL_WITH_ARGUMENTS, helper_designator, argument_tree, helper_argument_layout, &result_type);
   thunk_formals = cxx_default_function_derivation_table();
   return cxx_compile_synthesized_function(1, 1, thunk_record, thunk_formals, cxx_emit_saved_thunk_tree);
 }

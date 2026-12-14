@@ -414,8 +414,8 @@ finish_member_type:
             type_header = (SdsTypeHeader *)member_symbol;
             if ( ((const SdsExpression *)member_symbol)->opcode == EXPR_CONSTANT && ccm_header_is_integer(type_header) )
             {
-              if ( (int)((const SdsExpression *)member_symbol)->value_or_left >= 0 )
-                field_width = (int)((const SdsExpression *)member_symbol)->value_or_left;
+              if ( (int)((const SdsExpression *)member_symbol)->constant_word >= 0 )
+                field_width = (int)((const SdsExpression *)member_symbol)->constant_word;
               else
                 ccm_raw_template_message(str_field_width_must_be_positive);
             }

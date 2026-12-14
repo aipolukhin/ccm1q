@@ -1,15 +1,12 @@
-#include "compiler_abi.h"
+#include "expression_operands.h"
 
-unsigned int only_effects(int, int *);
-int effects_of(int effects_expression)
+SdsExpression *effects_of(SdsExpression *expression)
 {
-  int pending;
-  int effects_found;
+  SdsExpression *pending = 0;
+  SdsExpression *effects = only_effects(expression, &pending);
 
-  pending = 0;
-  effects_found = only_effects(effects_expression, &pending);
-  if ( !effects_found )
+  if (!effects)
     return pending;
-  ((SdsExpression *)effects_found)->pending_effects = pending;
-  return effects_found;
+  effects->effects_before_value = pending;
+  return effects;
 }

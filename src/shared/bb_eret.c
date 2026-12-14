@@ -54,14 +54,14 @@ preserve_return_value_during_effects:
   value_opcode = (char)return_value->opcode;
   if ( value_opcode == EXPR_COMMA_KEEP_OPERANDS || value_opcode == EXPR_COMMA )
   {
-    pending_effects = (SdsExpression *)return_value->pending_effects;
-    append_expression((int)current_block, return_value->value_or_left);
+    pending_effects = return_value->effects_before_value;
+    append_expression((int)current_block, (int)return_value->left_operand);
     comma_tail = return_value->right_operand;
     if ( pending_effects )
     {
-      if ( comma_tail->pending_effects )
-        pending_effects = make_comma_expression(EXPR_COMMA, (SdsExpression *)comma_tail->pending_effects, pending_effects);
-      comma_tail->pending_effects = (unsigned int)pending_effects;
+      if ( comma_tail->effects_before_value )
+        pending_effects = make_comma_expression(EXPR_COMMA, comma_tail->effects_before_value, pending_effects);
+      comma_tail->effects_before_value = pending_effects;
     }
     return bb_eret(comma_tail);
   }
@@ -72,7 +72,7 @@ preserve_return_value_during_effects:
     return_value = hoist_comma_effects(&current_block, return_value, EXPR_VOID);
     goto preserve_return_value_during_effects;
   }
-  if ( return_value->pending_effects )
+  if ( return_value->effects_before_value )
     report_internal_error(str_bb_eret_unexpected_side);
   false_jump = bb_ebcc(return_value->left_operand);
   bb_beg();

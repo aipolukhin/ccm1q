@@ -28,6 +28,7 @@ typedef struct SdsSourceNeighborChunk SdsSourceNeighborChunk;
 typedef struct SdsSourceOwnerIndexChunk SdsSourceOwnerIndexChunk;
 typedef struct SdsSourceRelatedRecord SdsSourceRelatedRecord;
 typedef struct SdsSourceRewriteUse SdsSourceRewriteUse;
+typedef SdsSourceRewriteUse SdsSourceUseRecord;
 typedef struct SdsSourceScopeOwner SdsSourceScopeOwner;
 typedef struct SdsSourceStatement SdsSourceStatement;
 typedef struct SdsSourceVariableAnalysis SdsSourceVariableAnalysis;
@@ -415,29 +416,36 @@ struct SdsExpression
   unsigned short flags;
   unsigned char opcode;
   unsigned char opcode_padding;
-  unsigned int rewrite_owner;
-  union {
-    unsigned int pending_effects;
-    SdsExpression *effects_before_value;
-  };
-  unsigned int source_use;
+  /* The source optimizer attaches usage and evaluation state to the tree. */
+  SdsSourceScopeOwner *source_owner;
+  SdsExpression *effects_before_value;
+  SdsSourceUseRecord *source_use;
   struct SdsSubexpressionOccurrence *subexpression_occurrence;
+  /* The opcode selects the operands and any additional state. */
   union {
-    unsigned int value_or_left;
-    SdsExpression *left_operand;
-    unsigned int constant_word;
-    unsigned int register_id;
-    unsigned int condition_code;
+    struct {
+      union {
+        SdsExpression *left_operand;
+        SdsSymbol *symbol;
+        SdsSourceVariableAnalysis *source_variable;
+        unsigned int register_id;
+        unsigned int condition_code;
+      };
+      union {
+        SdsExpression *right_operand;
+        unsigned int symbol_addend;
+      };
+    };
+    struct {
+      unsigned int constant_word;
+      unsigned int constant_high_word;
+    };
+    unsigned int constant_words[2];
   };
   union {
-    unsigned int high_word_or_right;
-    SdsExpression *right_operand;
-    unsigned int constant_high_word;
-  };
-  union {
-    unsigned int flags_or_third;
     unsigned int comparison_options;
     unsigned int logical_not_options;
+    unsigned int parenthesized;
     unsigned int argument_stack_bytes;
     SdsExpression *third_operand;
   };
@@ -450,8 +458,14 @@ struct SdsExpression
 
 _Static_assert(sizeof(SdsTypeHeader) == 8 &&
                __builtin_offsetof(SdsExpression, opcode) == 10 &&
+               __builtin_offsetof(SdsExpression, source_owner) == 12 &&
+               __builtin_offsetof(SdsExpression, effects_before_value) == 16 &&
+               __builtin_offsetof(SdsExpression, source_use) == 20 &&
                __builtin_offsetof(SdsExpression, left_operand) == 28 &&
                __builtin_offsetof(SdsExpression, right_operand) == 32 &&
+               __builtin_offsetof(SdsExpression, constant_word) == 28 &&
+               __builtin_offsetof(SdsExpression, constant_high_word) == 32 &&
+               __builtin_offsetof(SdsExpression, third_operand) == 36 &&
                sizeof(SdsExpression) == 48, "expression operand layout");
 
 struct SdsInstructionRule
@@ -901,7 +915,6 @@ SdsEventHandleRecord *get_handle(const SdsEventHandleTable *table, unsigned int 
 _Static_assert(__builtin_offsetof(SdsEventHandleChunk, entries) == 8 &&
                sizeof(SdsEventHandleChunk) == 256, "indexed record chunk layout");
 
-typedef SdsSourceRewriteUse SdsSourceUseRecord;
 
 struct SdsSourceStatement
 {

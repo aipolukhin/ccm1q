@@ -17,9 +17,9 @@ SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSym
     return 0;
 
   int child_replaced;
-  SdsExpression *child = cxx_substitute_inline_arguments((SdsExpression *)expression->pending_effects, formals, arguments, argument_count, &child_replaced);
+  SdsExpression *child = cxx_substitute_inline_arguments(expression->effects_before_value, formals, arguments, argument_count, &child_replaced);
   if ( child_replaced )
-    expression->pending_effects = (unsigned int)child;
+    expression->effects_before_value = child;
   SdsSymbol *symbol;
   const enum SdsSymbolOperand use = find_flagged_symbol(expression, &symbol, SDS_SYMBOL_FORMAL_PARAMETER);
   if ( use == SDS_DIRECT_SYMBOL_OPERAND && expression->opcode == EXPR_VARIABLE )
@@ -28,9 +28,9 @@ SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSym
     {
       if ( formals[index] == symbol )
       {
-        const SdsExpression *address = (const SdsExpression *)arguments[index]->value_or_left;
-        SdsSymbol *argument_symbol = (SdsSymbol *)address->value_or_left;
-        expression->value_or_left = (unsigned int)argument_symbol;
+        const SdsExpression *address = arguments[index]->left_operand;
+        SdsSymbol *argument_symbol = address->symbol;
+        expression->symbol = argument_symbol;
         argument_symbol->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
         break;
       }
@@ -60,18 +60,18 @@ SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSym
     return expression;
   child = cxx_substitute_inline_arguments(expression->left_operand, formals, arguments, argument_count, &child_replaced);
   if ( child_replaced )
-    expression->value_or_left = (unsigned int)child;
+    expression->left_operand = child;
   if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) == 0 )
   {
     child = cxx_substitute_inline_arguments(expression->right_operand, formals, arguments, argument_count, &child_replaced);
     if ( child_replaced )
-      expression->high_word_or_right = (unsigned int)child;
+      expression->right_operand = child;
   }
   if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
   {
     child = cxx_substitute_inline_arguments(expression->third_operand, formals, arguments, argument_count, &child_replaced);
     if ( child_replaced )
-      expression->flags_or_third = (unsigned int)child;
+      expression->third_operand = child;
   }
   return expression;
 }

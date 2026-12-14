@@ -42,18 +42,18 @@ SdsExpression *make_division_expression(SdsExpression *dividend_operand, SdsExpr
     {
       if ( ccm_header_is_integer(&common_type) )
       {
-        if ( !divisor_node->value_or_left )
+        if ( !divisor_node->constant_word )
           goto report_division_by_zero;
         if ( (common_type.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) != 0 )
-          converted_dividend->value_or_left /= divisor_node->value_or_left;
+          converted_dividend->constant_word /= divisor_node->constant_word;
         else
-          converted_dividend->value_or_left = (signed int)converted_dividend->value_or_left / (int)divisor_node->value_or_left;
+          converted_dividend->constant_word = (signed int)converted_dividend->constant_word / (int)divisor_node->constant_word;
       }
       else
       {
-        if ( !nonzero(&divisor_node->value_or_left) )
+        if ( !nonzero(divisor_node->constant_words) )
           goto report_division_by_zero;
-        ccm_divide_fp(&converted_dividend->value_or_left, (int)&converted_dividend->value_or_left, (int)&divisor_node->value_or_left);
+        ccm_divide_fp(converted_dividend->constant_words, (int)converted_dividend->constant_words, (int)divisor_node->constant_words);
       }
       normalize_constant(converted_dividend);
       return converted_dividend;
@@ -62,7 +62,7 @@ SdsExpression *make_division_expression(SdsExpression *dividend_operand, SdsExpr
     {
       if ( ccm_header_is_integer(&common_type) )
       {
-        divisor_value = divisor_node->value_or_left;
+        divisor_value = divisor_node->constant_word;
         if ( !divisor_value )
         {
 report_division_by_zero:
@@ -81,7 +81,7 @@ report_division_by_zero:
           }
         }
       }
-      else if ( !nonzero(&divisor_node->value_or_left) )
+      else if ( !nonzero(divisor_node->constant_words) )
       {
         goto report_division_by_zero;
       }

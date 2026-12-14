@@ -4,7 +4,6 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 
-int has_side_effects(int);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *backend_copy_expression_node(const void *);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
@@ -13,7 +12,7 @@ SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expre
 {
     char saved_flag = compiler_options.honor_volatile_qualifiers;
     compiler_options.honor_volatile_qualifiers = 1;
-    int needs_temporary = has_side_effects((int)address_expression);
+    int needs_temporary = has_side_effects(address_expression);
     compiler_options.honor_volatile_qualifiers = saved_flag;
 
     if (needs_temporary) {

@@ -42,24 +42,24 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
       {
         case EXPR_ADD:
           if ( ccm_header_is_integer(&first->type_header) )
-            first->value_or_left += second->value_or_left;
+            first->constant_word += second->constant_word;
           else
-            ccm_add_fp(&first->value_or_left, &first->value_or_left, &second->value_or_left);
+            ccm_add_fp(first->constant_words, first->constant_words, second->constant_words);
           break;
         case EXPR_MULTIPLY:
           if ( ccm_header_is_integer(&first->type_header) )
-            first->value_or_left *= second->value_or_left;
+            first->constant_word *= second->constant_word;
           else
-            ccm_multiply_fp(&first->value_or_left, &first->value_or_left, &second->value_or_left);
+            ccm_multiply_fp(first->constant_words, first->constant_words, second->constant_words);
           break;
         case EXPR_BITWISE_AND:
-          first->value_or_left &= second->value_or_left;
+          first->constant_word &= second->constant_word;
           break;
         case EXPR_BITWISE_XOR:
-          first->value_or_left ^= second->value_or_left;
+          first->constant_word ^= second->constant_word;
           break;
         case EXPR_BITWISE_OR:
-          first->value_or_left |= second->value_or_left;
+          first->constant_word |= second->constant_word;
           break;
         default:
           break;
@@ -77,7 +77,7 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
     if ( expression_is_literal(second)
       && ccm_header_is_integer(&second->type_header) )
     {
-      if ( second->value_or_left )
+      if ( second->constant_word )
       {
         if ( opcode == EXPR_ADD && ccm_header_is_integer(&first_node->type_header) && first_node->opcode == EXPR_ADD )
         {
@@ -86,13 +86,13 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
             addend_constant = first->left_operand;
           if ( expression_is_literal(addend_constant) )
           {
-            folded_addend = (int)addend_constant->value_or_left + second->value_or_left;
+            folded_addend = (int)addend_constant->constant_word + second->constant_word;
             addend_kind_code = integer_kind_code(&addend_constant->type_header);
             if ( (addend_kind_code & 0xF) != 0 )
             {
               if ( fits_kind(folded_addend, 8 * ccm_type_widths[addend_kind_code & 0xF], (addend_kind_code & 0x20) == 0) )
               {
-                addend_constant->value_or_left = folded_addend;
+                addend_constant->constant_word = folded_addend;
                 return first;
               }
             }
@@ -100,7 +100,7 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
         }
         first_node = first;
         all_ones_mask = low_bit_masks[8 * backend_type_size_bytes(&second->type_header)];
-        if ( (all_ones_mask & (int)second->value_or_left) == all_ones_mask )
+        if ( (all_ones_mask & (int)second->constant_word) == all_ones_mask )
         {
           if ( opcode == EXPR_BITWISE_AND )
             return first;
@@ -121,7 +121,7 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
       }
     }
     else if ( expression_is_literal(second)
-           && !nonzero(&second->value_or_left) )
+           && !nonzero(second->constant_words) )
     {
       if ( opcode == EXPR_ADD )
         return first;
@@ -129,7 +129,7 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
         return make_comma_expression(EXPR_COMMA, first, second);
     }
     if ( (char)first_node->opcode != opcode
-      || (opcode == EXPR_ADD || opcode == EXPR_MULTIPLY) && first_node->flags_or_third && ccm_header_is_floating((unsigned char *)&first_node->type_header)
+      || (opcode == EXPR_ADD || opcode == EXPR_MULTIPLY) && first_node->parenthesized && ccm_header_is_floating((unsigned char *)&first_node->type_header)
       || !expression_is_literal(second) )
     {
       break;
@@ -151,7 +151,7 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
   }
   if ( expression_is_literal(second) && ccm_header_is_integer(&second->type_header) )
   {
-    constant_value = (int)second->value_or_left;
+    constant_value = (int)second->constant_word;
     constant_magnitude = constant_value;
     if ( constant_value < 0 )
       constant_magnitude = 0u - constant_magnitude;

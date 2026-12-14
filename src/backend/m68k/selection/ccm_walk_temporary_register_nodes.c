@@ -14,17 +14,17 @@ void ccm_walk_temporary_register_nodes(int expression, void (*visit_register)(in
     opcode = (char)node->opcode;
     if ( opcode == EXPR_REGISTER )
     {
-      register_index = node->value_or_left;
+      register_index = node->register_id;
       if ( register_index != -1 && (register_masks[register_index] & registers_taken) == 0 )
         visit_register(expression, assignment_destination);
     }
     if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF) == 0 )
     {
-      ccm_walk_temporary_register_nodes(node->value_or_left, visit_register, opcode == EXPR_ASSIGN);
+      ccm_walk_temporary_register_nodes((int)node->left_operand, visit_register, opcode == EXPR_ASSIGN);
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) == 0 )
-        ccm_walk_temporary_register_nodes(node->high_word_or_right, visit_register, 0);
+        ccm_walk_temporary_register_nodes((int)node->right_operand, visit_register, 0);
       if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
-        ccm_walk_temporary_register_nodes(node->flags_or_third, visit_register, 0);
+        ccm_walk_temporary_register_nodes((int)node->third_operand, visit_register, 0);
     }
   }
 }

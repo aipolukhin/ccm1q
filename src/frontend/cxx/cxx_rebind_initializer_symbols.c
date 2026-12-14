@@ -20,7 +20,7 @@ void cxx_rebind_initializer_symbols(SdsExpression *expression)
     {
       if ( node_opcode == EXPR_VARIABLE )
       {
-        symbol = (SdsSymbol *)expression->value_or_left;
+        symbol = expression->symbol;
         if ( (symbol->flags & SDS_SYMBOL_LOCAL_OBJECT) != 0 )
         {
           for ( replacement = current_function_symbol; replacement && lib_strcmp(replacement->name, symbol->name); replacement = replacement->next )
@@ -34,7 +34,7 @@ void cxx_rebind_initializer_symbols(SdsExpression *expression)
             replacement->type_header = symbol->type_header;
             replacement->declaration_block_scope = (unsigned int)current_block_scope;
           }
-          expression->value_or_left = (unsigned int)replacement;
+          expression->symbol = replacement;
         }
       }
     }

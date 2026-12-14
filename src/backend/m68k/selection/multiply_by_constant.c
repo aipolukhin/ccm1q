@@ -10,9 +10,7 @@ extern int multiply_method_b;
 SdsExpression *make_negate(SdsExpression *node);
 SdsExpression *make_temporary(SdsTypeHeader *type);
 extern char temporaries_closed;
-int has_side_effects(int);
 SdsExpression *make_addition_expression(SdsExpression *left, SdsExpression *right);
-int effects_of(int);
 SdsExpression *multiply_by_constant(SdsExpression *constant_node, SdsExpression *operand)
 {
   SdsExpression *result;
@@ -112,7 +110,7 @@ SdsExpression *multiply_by_constant(SdsExpression *constant_node, SdsExpression 
         if ( temporaries_closed
           || !add_terms
           || !sub_terms
-          || !has_side_effects((int)operand)
+          || !has_side_effects(operand)
           && (multiplicand->opcode != EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)(multiplicand->left_operand)->opcode] & EXPR_CLASS_LEAF) != 0)
           && (multiplicand->opcode == EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)multiplicand->opcode] & EXPR_CLASS_LEAF) != 0) )
         {
@@ -189,7 +187,7 @@ SdsExpression *multiply_by_constant(SdsExpression *constant_node, SdsExpression 
   }
   else
   {
-    operand_effects = (SdsExpression *)effects_of((int)operand);
+    operand_effects = effects_of(operand);
     result = make_int_constant(0);
     if ( operand_effects )
       return make_comma_expression(EXPR_COMMA, operand_effects, result);

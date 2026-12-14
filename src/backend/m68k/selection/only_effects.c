@@ -1,89 +1,61 @@
 #include "compiler_abi.h"
 #include "expression_operands.h"
-#include "record_copy.h"
-#include "compiler_operators.h"
 
-int ispvol(int);
-int effects_of(int);
-int ccm1q_table_failure(char *Format, int);
+int ispvol(int address);
+int ccm1q_table_failure(char *format, int opcode);
 extern char str_i_only_effects[];
-int only_effects(int effects_expression, unsigned int *pending_out)
-{
-  SdsExpression *pending_list;
-  int third_effects;
-  unsigned int *right_effects;
-  int middle_effects;
-  unsigned int right_type[2];
-  int left_effects;
-  int decayed_opcode;
-  SdsExpression *expression = (SdsExpression *)effects_expression;
-  SdsExpression *decayed_node;
 
-  if ( !expression )
+SdsExpression *only_effects(SdsExpression *expression, SdsExpression **pending)
+{
+  SdsExpression *node;
+  int opcode;
+  unsigned int classes;
+
+  if (!expression)
     return 0;
-  pending_list = (SdsExpression *)expression->pending_effects;
-  if ( pending_list )
+  if (expression->effects_before_value)
   {
-    if ( *pending_out )
-      *pending_out = (unsigned int)make_comma_expression(EXPR_COMMA, (SdsExpression *)*pending_out, pending_list);
-    else
-      *pending_out = (unsigned int)pending_list;
-    expression->pending_effects = 0;
+    SdsExpression *before = expression->effects_before_value;
+    *pending = *pending ? make_comma_expression(EXPR_COMMA, *pending, before) : before;
+    expression->effects_before_value = 0;
   }
-  decayed_node = decay_operand((unsigned char *)expression);
-  decayed_opcode = (char)decayed_node->opcode;
-  if ( (backend_opcode_class_flags[decayed_opcode] & EXPR_CLASS_LEAF) != 0 )
+
+  node = decay_operand(expression);
+  opcode = (signed char)node->opcode;
+  classes = backend_opcode_class_flags[opcode];
+  if (classes & EXPR_CLASS_LEAF)
     return 0;
-  if ( (backend_opcode_class_flags[decayed_opcode] & EXPR_CLASS_DIRECT_EFFECT) != 0
-    || decayed_opcode == EXPR_INDIRECTION && ispvol(decayed_node->value_or_left)
-    || decayed_opcode == EXPR_INLINE_CALL_RESULT
-    || decayed_opcode == EXPR_DECREMENT_IN_PLACE
-    || decayed_opcode == EXPR_INCREMENT_IN_PLACE
-    || decayed_opcode == EXPR_PUSH_ARGUMENT )
+  if ((classes & EXPR_CLASS_DIRECT_EFFECT) ||
+      (opcode == EXPR_INDIRECTION && ispvol((int)node->left_operand)) ||
+      opcode == EXPR_INLINE_CALL_RESULT || opcode == EXPR_DECREMENT_IN_PLACE ||
+      opcode == EXPR_INCREMENT_IN_PLACE || opcode == EXPR_PUSH_ARGUMENT)
+    return node;
+
+  if (classes & EXPR_CLASS_UNARY)
+    return only_effects(node->left_operand, pending);
+  if (classes & EXPR_CLASS_BINARY)
   {
-    return (int)decayed_node;
+    SdsExpression *left = only_effects(node->left_operand, pending);
+    SdsExpression *right = only_effects(node->right_operand, pending);
+    if (left && right)
+    {
+      SdsTypeHeader type = right->type_header;
+      return make_binary_node(EXPR_COMMA, left, right, &type);
+    }
+    return left ? left : right;
   }
-  if ( (backend_opcode_class_flags[decayed_opcode] & EXPR_CLASS_UNARY) != 0 )
-    return only_effects(decayed_node->value_or_left, pending_out);
-  if ( (backend_opcode_class_flags[decayed_opcode] & EXPR_CLASS_BINARY) != 0 )
+  if (opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS)
   {
-    left_effects = only_effects(decayed_node->value_or_left, pending_out);
-    right_effects = (unsigned int *)only_effects(decayed_node->high_word_or_right, pending_out);
-    if ( left_effects )
-    {
-      if ( right_effects )
-      {
-        copy_type_header(right_type, right_effects);
-        return (int)make_binary_node(EXPR_COMMA, (SdsExpression *)left_effects, right_effects, right_type);
-      }
-      else
-      {
-        return left_effects;
-      }
-    }
-    else
-    {
-      return (int)right_effects;
-    }
+    SdsExpression *then_effects = effects_of(node->right_operand);
+    SdsExpression *else_effects = effects_of(node->third_operand);
+    if (!then_effects && !else_effects)
+      return only_effects(node->left_operand, pending);
+
+    node->opcode = EXPR_CONDITIONAL_EFFECTS;
+    node->right_operand = then_effects;
+    node->third_operand = else_effects;
+    return node;
   }
-  else if ( decayed_opcode == EXPR_CONDITIONAL || decayed_opcode == EXPR_CONDITIONAL_EFFECTS )
-  {
-    middle_effects = effects_of(decayed_node->high_word_or_right);
-    third_effects = effects_of(decayed_node->flags_or_third);
-    if ( middle_effects || third_effects )
-    {
-      decayed_node->opcode = EXPR_CONDITIONAL_EFFECTS;
-      decayed_node->high_word_or_right = middle_effects;
-      decayed_node->flags_or_third = third_effects;
-      return (int)decayed_node;
-    }
-    else
-    {
-      return only_effects(decayed_node->value_or_left, pending_out);
-    }
-  }
-  else
-  {
-    return ccm1q_table_failure(str_i_only_effects, decayed_opcode);
-  }
+
+  return (SdsExpression *)ccm1q_table_failure(str_i_only_effects, opcode);
 }

@@ -73,7 +73,7 @@ int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceSc
         SdsTypeHeader saved_type;
         copy_type_header(&saved_type, indirection);
         const SdsExpression *step_value = step_tree->right_operand;
-        unsigned int negated_step = 0u - step_value->value_or_left;
+        unsigned int negated_step = 0u - step_value->constant_word;
         SdsExpression *step_constant = make_typed_constant((int)negated_step, &saved_type);
         SdsExpression *step_copy = copy_expression_tree(step_tree);
         SdsExpression *adjustment = make_binary_node(EXPR_ADD, step_copy, step_constant, &saved_type);

@@ -23,7 +23,7 @@ int fold_last(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
   SdsExpression *use_tree = (SdsExpression *)item_tree((int)use->context_handle);
   if (!assignment || !use_tree)
     report_internal_error(str_fold_last);
-  SdsExpression *occurrence = (SdsExpression *)find_single_occurrence(use_tree, assignment->value_or_left);
+  SdsExpression *occurrence = (SdsExpression *)find_single_occurrence(use_tree, (int)assignment->left_operand);
   if (!occurrence || !same_type_class(&occurrence->type_header, &assignment->type_header))
     return 0;
 

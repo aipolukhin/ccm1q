@@ -112,7 +112,7 @@ void loop_invariants(SdsLoopRecord *loop)
         SdsExpression *tree = (SdsExpression *)item_tree((int)item);
         if ( definition_set_bits > definition_count
           && (item->state == SDS_INVARIANT_CANDIDATE || item->state == SDS_INVARIANT_SOLE_DEFINITION)
-          && !is_simple_address(tree->high_word_or_right)
+          && !is_simple_address((int)tree->right_operand)
           && !expression_has_division_or_remainder(tree)
           && uses_covered(&item->statement) )
         {

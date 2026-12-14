@@ -9,7 +9,6 @@ SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int cxx_is_class_conditional(const SdsExpression *);
 int make_temporary(SdsTypeHeader *);
-int has_side_effects(int);
 int cxx_note_addressed_symbol(SdsExpression *, int);
 SdsExpression *cxx_member_address(SdsExpression *expression)
 {
@@ -22,15 +21,15 @@ SdsExpression *cxx_member_address(SdsExpression *expression)
   {
     if ( !cxx_is_class_conditional(expression) )
       return make_address_of_function((int)expression);
-    expression->high_word_or_right = (unsigned int)cxx_member_address(expression->right_operand);
-    expression->flags_or_third = (unsigned int)cxx_member_address(expression->third_operand);
+    expression->right_operand = cxx_member_address(expression->right_operand);
+    expression->third_operand = cxx_member_address(expression->third_operand);
     copy_type_header(&pointer_type, &expression->type_header);
     make_pointer_type(&pointer_type, &expression->type_header);
     return expression;
   }
 
   make_pointer_type(&expression->type_header, &pointer_type);
-  if ( has_side_effects((int)address) )
+  if ( has_side_effects(address) )
   {
     SdsExpression *temporary = (SdsExpression *)make_temporary(&pointer_type);
     SdsExpression *address_copy = copy_expression_tree((unsigned int *)address);

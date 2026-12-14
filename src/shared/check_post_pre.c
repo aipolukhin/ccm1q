@@ -43,15 +43,15 @@ int check_post_pre(void)
       lib_printf(str_check_post_pre_begin);
     for ( pending_increment = reset_counter_once(0); pending_increment; pending_increment = pending_increment->next )
     {
-      read_node = (SdsExpression *)pending_increment->indirection->value_or_left;
+      read_node = pending_increment->indirection->left_operand;
       node = backend_copy_expression_node(read_node);
       if ( (pending_increment->flags & SDS_INCREMENT_BACKWARD) != 0 )
         node->opcode = EXPR_DECREMENT_IN_PLACE;
       else
         node->opcode = EXPR_INCREMENT_IN_PLACE;
-      node->value_or_left = (unsigned int)read_node;
+      node->left_operand = read_node;
       step_node = make_typed_constant(pending_increment->step, long_type_header);
-      node->high_word_or_right = (unsigned int)step_node;
+      node->right_operand = step_node;
       if ( backend_match_operand_rule_list(&operand_decrement_in_place_or_increment_in_place_rules, node, 0, -1, 0) )
       {
         if ( compiler_options.dump_function_passes )
@@ -62,7 +62,7 @@ int check_post_pre(void)
         }
         increment_view = (SdsExpression *)node;
         read_view = read_node;
-        node->value_or_left = (unsigned int)node;
+        node->left_operand = node;
         copy_expression_record(&swap_buffer, increment_view);
         copy_expression_record(increment_view, read_view);
         copy_expression_record(read_view, &swap_buffer);

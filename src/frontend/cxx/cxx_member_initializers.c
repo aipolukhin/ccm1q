@@ -56,7 +56,6 @@ SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int 
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpression *initializer, int argument_index);
-int check_const_assignments(int tree);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
@@ -216,7 +215,7 @@ static SdsExpression *build_member_initializer(SdsSymbol *member, SdsExpression 
     }
 
     SdsExpression *lvalue = make_indirection(address);
-    return (SdsExpression *)check_const_assignments((int)make_assignment(EXPR_ASSIGN, lvalue, arguments));
+    return check_const_assignments(make_assignment(EXPR_ASSIGN, lvalue, arguments));
 }
 
 static SdsExpression *build_base_initializer(SdsSymbol *base_path, SdsSymbol **base_entry, SdsTypeHeader *object_type, SdsExpression *object, SdsExpression *arguments)

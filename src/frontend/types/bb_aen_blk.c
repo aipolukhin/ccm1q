@@ -12,9 +12,7 @@ extern char str_presented_to_bb_aen_blk[];
 int dump_expression_node(int);
 extern char str_bb_aen_blk[];
 void conditional_statement_value(int);
-SdsExpression *effects_of(int);
 int ispvol(SdsTypeHeader *source);
-int has_side_effects(int);
 int count_expression_occurrences(SdsExpression *node, int);
 extern char str_bb_aen_blk2[];
 extern char str_bb_aen_blk_bad_side[];
@@ -63,14 +61,14 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
   split_off_effects = 0;
   if ( split_effects && remove_sides(statement_tree, &split_off_effects, EXPR_VOID, 0) )
     eval_en(statement_tree);
-  statement_tree = effects_of((int)statement_tree);
+  statement_tree = effects_of(statement_tree);
   if ( statement_tree )
     statement_tree = hoist_comma_effects(block_slot, statement_tree, EXPR_VOID);
   if ( statement_tree
     && split_off_effects
     && statement_tree->opcode == EXPR_INDIRECTION
-    && ispvol((SdsTypeHeader *)statement_tree->value_or_left)
-    && !has_side_effects(statement_tree->value_or_left)
+    && ispvol(&statement_tree->left_operand->type_header)
+    && !has_side_effects(statement_tree->left_operand)
     && count_expression_occurrences(split_off_effects, (int)statement_tree) )
   {
     statement_tree = 0;

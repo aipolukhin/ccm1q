@@ -31,7 +31,7 @@ SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpress
 {
     SdsTypeHeader *expression_type = &expression->type_header;
     if (types_assignable((unsigned int *)target_type, (unsigned int *)expression_type, 16) ||
-        (expression->opcode == EXPR_CONSTANT && expression->value_or_left == 0)) {
+        (expression->opcode == EXPR_CONSTANT && expression->constant_word == 0)) {
         if ((expression->opcode == EXPR_SYMBOL || expression->opcode == EXPR_PC_RELATIVE_SYMBOL) &&
             derivation_kind_at(target_type, 1) == 2)
             cxx_check_member_function_address(expression, argument_index, 1);
@@ -67,12 +67,12 @@ SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpress
         }
 
         /* An overloaded method address can select a different symbol for this target type. */
-        SdsSymbol *overload = (SdsSymbol *)expression->value_or_left;
+        SdsSymbol *overload = expression->symbol;
         while (overload &&
                !types_assignable((unsigned int *)&overload->type_header, (unsigned int *)&target_member, 9))
             overload = cxx_next_same_name_in_scope(overload, 0);
         if (overload) {
-            expression->value_or_left = (unsigned int)overload;
+            expression->symbol = overload;
             expression_owner = (SdsSymbol *)struct_descriptor(expression_type);
             cxx_bind_member_function(&target_member, expression_type, expression_owner);
             cxx_check_member_function_address(expression, argument_index, 1);

@@ -15,10 +15,10 @@ unsigned int ccm_narrow_float_encoding(unsigned int *destination, const unsigned
  * The codec can update both words. */
 void round_node_float_constant(SdsExpression *node)
 {
-  unsigned int words[] = {node->value_or_left, node->high_word_or_right};
+  unsigned int words[] = {node->constant_word, node->constant_high_word};
   unsigned int scalar;
   ccm_narrow_float_encoding(&scalar, words);
   ccm1q_convert_scalar_to_pair(words, &scalar);
-  node->value_or_left = words[0];
-  node->high_word_or_right = words[1];
+  node->constant_word = words[0];
+  node->constant_high_word = words[1];
 }

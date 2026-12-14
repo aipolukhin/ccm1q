@@ -17,8 +17,6 @@ int base_type_is_array(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
-int check_const_assignments(int tree);
-int effects_of(int effects_expression);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
@@ -48,7 +46,7 @@ void cxx_emit_local_static_dtors(void)
                     SdsExpression *destructor_flag = make_int_constant(2);
                     SdsExpression *receiver = cxx_copy_stable_object_expression((unsigned int *)object_address);
                     SdsExpression *call = cxx_build_implicit_object_call(destructor, receiver, destructor_flag, &cleanup_flags);
-                    cleanup = (SdsExpression *)effects_of(check_const_assignments((int)call));
+                    cleanup = effects_of(check_const_assignments(call));
                 } else {
                     SdsExpression *receiver = cxx_copy_stable_object_expression((unsigned int *)object_address);
                     cleanup = cxx_synthesize_destructor(owner, receiver, 0, 0, &cleanup_flags);

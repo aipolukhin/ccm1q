@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 #include "options_file.h"
 
 int header_is_function(SdsTypeHeader *type_header);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-unsigned int make_symbol_node(int, SdsTypeHeader *source);
 SdsExpression *backend_copy_expression_node(const void *);
 extern SdsExpression second_frame_base_node;
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
@@ -30,7 +30,7 @@ SdsExpression *make_symbol_reference(int symbol, SdsTypeHeader *type_header, int
   {
     if ( second_frame_used && is_const )
     {
-      frame_symbol = (SdsExpression *)make_symbol_node(symbol, type_header);
+      frame_symbol = make_symbol_node((SdsSymbol *)symbol, type_header);
       frame_copy = backend_copy_expression_node(&second_frame_base_node);
       return make_addition_expression(frame_copy, frame_symbol);
     }
@@ -40,13 +40,13 @@ SdsExpression *make_symbol_reference(int symbol, SdsTypeHeader *type_header, int
         symbol_opcode = EXPR_PC_RELATIVE_SYMBOL;
       else
         symbol_opcode = EXPR_SYMBOL;
-      symbol_node = (SdsExpression *)make_symbol_node(symbol, type_header);
+      symbol_node = make_symbol_node((SdsSymbol *)symbol, type_header);
       symbol_node->opcode = symbol_opcode;
     }
   }
   else
   {
-    base_symbol = (SdsExpression *)make_symbol_node(symbol, type_header);
+    base_symbol = make_symbol_node((SdsSymbol *)symbol, type_header);
     base_copy = backend_copy_expression_node(&base_register_node);
     return make_addition_expression(base_copy, base_symbol);
   }

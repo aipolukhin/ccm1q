@@ -12,9 +12,9 @@ void cxx_remap_inline_parameter_nodes(SdsExpression *node, SdsSymbol *const *old
   {
     for ( int index = 0; index < count; ++index )
     {
-      if ( node->value_or_left == (unsigned int)old_parameters[index] )
+      if ( node->symbol == old_parameters[index] )
       {
-        node->value_or_left = (unsigned int)new_parameters[index];
+        node->symbol = new_parameters[index];
         break;
       }
     }

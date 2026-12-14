@@ -17,7 +17,6 @@ SdsExpression *cxx_assign_member_pointer(SdsExpression *target, SdsExpression *v
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int cxx_type_needs_destruction(SdsTypeHeader *);
 int cxx_is_class_temporary(const SdsExpression *);
-int has_side_effects(int);
 extern char backend_normalized_opcodes[];
 extern char shift_assignments_normalized;
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
@@ -133,7 +132,7 @@ SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, vo
               {
                 nested_left_address = nested_assign_left->left_operand;
                 if ( nested_left_address->opcode == EXPR_VARIABLE
-                  && (((const SdsSymbol *)nested_left_address->value_or_left)->flags & SDS_SYMBOL_TEMPORARY) != 0 )
+                  && ((nested_left_address->symbol)->flags & SDS_SYMBOL_TEMPORARY) != 0 )
                 {
                   nested_assign_right->type_header = right_operand->type_header;
                   right_operand = nested_assign_right;
@@ -148,7 +147,7 @@ inspect_right_expression:
       right_opcode = (char)right_operand->opcode;
       right_right_child = right_operand->right_operand;
       right_left_child = right_operand->left_operand;
-      if ( has_side_effects((int)left_operand) || !backend_normalized_opcodes[right_opcode] )
+      if ( has_side_effects(left_operand) || !backend_normalized_opcodes[right_opcode] )
         return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       switch ( right_opcode )
       {
@@ -210,7 +209,7 @@ normalize_matching_binary_assignment:
         pointer_integer_type = integer_type_like(&left_type, 1);
         if ( header_is_byte_pointer(&left_type) )
         {
-          if ( right_node->opcode != EXPR_CONSTANT || (right_node->flags & 8) != 0 || right_node->value_or_left )
+          if ( right_node->opcode != EXPR_CONSTANT || (right_node->flags & 8) != 0 || right_node->constant_word )
           {
             right_node = right_operand;
             right_operand->type_header = *pointer_integer_type;
@@ -230,7 +229,7 @@ report_invalid_additive_assignment:
           report_error_with_text(str_invalid_type_for, (int)&str_op_assign_add[(str_op_assign_sub - str_op_assign_add) & ((assignment_opcode == EXPR_ADD_ASSIGN) - 1)]);
           return make_int_constant(0);
         }
-        if ( right_node->opcode == EXPR_CONSTANT && (right_node->flags & 8) == 0 && !right_node->value_or_left )
+        if ( right_node->opcode == EXPR_CONSTANT && (right_node->flags & 8) == 0 && !right_node->constant_word )
           return left_operand;
         ccm_header_base_step(&left_type, &common_type);
         if ( !no_pointer_scaling )
@@ -249,14 +248,14 @@ report_invalid_additive_assignment:
         goto build_additive_assignment;
       if ( ccm_header_is_integer(&common_type) )
       {
-        if ( !right_node->value_or_left )
+        if ( !right_node->constant_word )
           return left_operand;
 build_additive_assignment:
         if ( ccm_header_is_integer(&common_type) )
           right_operand = backend_convert_expression_type(right_operand, &left_type);
         return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       }
-      if ( nonzero(&right_node->value_or_left) )
+      if ( nonzero(right_node->constant_words) )
         goto build_additive_assignment;
       return left_operand;
     case '6':
@@ -296,7 +295,7 @@ convert_to_left_type:
         return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       if ( ccm_header_is_integer(&common_type) )
       {
-        right_constant_value = right_node->value_or_left;
+        right_constant_value = right_node->constant_word;
         if ( !right_constant_value )
         {
           if ( assignment_opcode == EXPR_MULTIPLY_ASSIGN )
@@ -310,7 +309,7 @@ report_division_by_zero:
           if ( assignment_opcode == EXPR_MULTIPLY_ASSIGN )
           {
             left_opcode = (signed char)left_operand->opcode;
-            if ( !has_side_effects((int)left_operand)
+            if ( !has_side_effects(left_operand)
               && (left_opcode != EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)(left_operand->left_operand)->opcode] & EXPR_CLASS_LEAF) != 0)
               && (left_opcode == EXPR_INDIRECTION || (backend_opcode_class_flags[left_opcode] & EXPR_CLASS_LEAF) != 0) )
             {
@@ -353,7 +352,7 @@ report_division_by_zero:
       }
       else
       {
-        if ( nonzero(&right_node->value_or_left) )
+        if ( nonzero(right_node->constant_words) )
           return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
         if ( assignment_opcode != EXPR_MULTIPLY_ASSIGN )
           goto report_division_by_zero;
@@ -370,7 +369,7 @@ replace_product_with_zero_assignment:
       }
       right_operand = backend_convert_expression_type(right_operand, &shift_count_type);
       right_node = right_operand;
-      if ( right_operand->opcode != EXPR_CONSTANT || (right_node->flags & 8) != 0 || right_node->value_or_left )
+      if ( right_operand->opcode != EXPR_CONSTANT || (right_node->flags & 8) != 0 || right_node->constant_word )
         return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       return left_operand;
     case 'E':
@@ -396,7 +395,7 @@ replace_product_with_zero_assignment:
       right_node = right_operand;
       if ( right_operand->opcode != EXPR_CONSTANT || (right_node->flags & 8) != 0 )
         return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
-      if ( !right_node->value_or_left )
+      if ( !right_node->constant_word )
       {
         if ( assignment_opcode == EXPR_OR_ASSIGN || assignment_opcode == EXPR_XOR_ASSIGN )
           return left_operand;
@@ -409,7 +408,7 @@ replace_product_with_zero_assignment:
         if ( !header_is_bit_field(&left_type) )
           left_width_bits *= 8;
         width_mask = low_bit_masks[left_width_bits];
-        if ( (width_mask & right_node->value_or_left) == width_mask )
+        if ( (width_mask & right_node->constant_word) == width_mask )
           return left_operand;
       }
       return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);

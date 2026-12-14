@@ -20,13 +20,13 @@ int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner
     if (class_size_bytes(backend_type_class(&expression->type_header)) == byte_width && left->opcode == EXPR_INDIRECTION)
     {
       const SdsExpression *address = left->left_operand;
-      if (address->rewrite_owner == (unsigned int)owner)
+      if (address->source_owner == owner)
       {
         *result = expression;
         return 1;
       }
     }
-    if (left->rewrite_owner == (unsigned int)owner)
+    if (left->source_owner == owner)
     {
       *result = expression;
       return 2;

@@ -27,7 +27,7 @@ char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_spa
   char index_size;
   char operation_size;
 
-  register_index = (int)selector->value_or_left;
+  register_index = (int)selector->register_id;
   register_name = register_names[register_index];
   if ( compiler_options.use_long_branches && function_pointer_width != 2 && (target_profile.cpu_flags & M68K_CPU_LONG_BRANCH_AND_LINK) != 0 )
     operation_size = 76;

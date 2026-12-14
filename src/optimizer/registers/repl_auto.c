@@ -65,7 +65,7 @@ void repl_auto(
     opcode = (char)address_node->opcode;
     if ( opcode == EXPR_VARIABLE )
     {
-      source_variable = (SdsSourceVariableAnalysis *)address_node->value_or_left;
+      source_variable = address_node->source_variable;
       address_offset = 0;
     }
     else if ( opcode == EXPR_ADD )
@@ -75,8 +75,8 @@ void repl_auto(
         || (node = address_node->left_operand, node->opcode == EXPR_VARIABLE)
         && (offset = address_node->right_operand, offset->opcode == EXPR_CONSTANT) )
       {
-        source_variable = (SdsSourceVariableAnalysis *)node->value_or_left;
-        address_offset = offset->value_or_left;
+        source_variable = node->source_variable;
+        address_offset = offset->constant_word;
       }
     }
     if ( !source_variable )
@@ -123,8 +123,8 @@ void repl_auto(
           report_internal_error(str_repl_freq_bad_offset);
         register_node = load_parent;
         load_parent->opcode = EXPR_REGISTER;
-        register_node->value_or_left = location_value;
-        register_node->rewrite_owner = address_node->rewrite_owner;
+        register_node->register_id = location_value;
+        register_node->source_owner = address_node->source_owner;
       }
       else
       {
@@ -139,7 +139,7 @@ void repl_auto(
         node = backend_convert_expression_type(node, &load_parent->type_header);
         copy_expression_record((SdsExpression *)load_parent, (const SdsExpression *)node);
       }
-      address_owner = (void *)address_node->rewrite_owner;
+      address_owner = address_node->source_owner;
       event_handle = get_act_handle(event_index);
       object_reference = find_rewrite_use(event_handle, address_owner, 0);
       if ( !object_reference )
@@ -153,7 +153,7 @@ void repl_auto(
         load_parent->flags |= 2u;
         load_parent->loaded_variable = source_variable;
       }
-      if ( !allow_direct || address_offset || (direct_object = (SdsSourceScopeOwner *)address_node->rewrite_owner) == 0 || direct_object->selected_register == -1 )
+      if ( !allow_direct || address_offset || (direct_object = address_node->source_owner) == 0 || direct_object->selected_register == -1 )
       {
         if ( load_parent )
           load_parent->flags |= auto_load_flags;
@@ -163,19 +163,19 @@ void repl_auto(
       else
       {
         address_node->opcode = EXPR_REGISTER;
-        address_node->value_or_left = direct_object->selected_register;
-        address_node->rewrite_owner = 0;
+        address_node->register_id = direct_object->selected_register;
+        address_node->source_owner = 0;
       }
     }
   }
   else if ( allow_direct )
   {
-    const SdsSourceScopeOwner *owner = (const SdsSourceScopeOwner *)address_node->rewrite_owner;
+    const SdsSourceScopeOwner *owner = address_node->source_owner;
     if ( owner && owner->selected_register != -1 )
     {
       address_node->opcode = EXPR_REGISTER;
-      address_node->value_or_left = owner->selected_register;
-      address_node->rewrite_owner = 0;
+      address_node->register_id = owner->selected_register;
+      address_node->source_owner = 0;
     }
   }
 }

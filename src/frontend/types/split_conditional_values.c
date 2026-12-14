@@ -86,15 +86,15 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
     else if ( (backend_opcode_class_flags[tree_opcode] & EXPR_CLASS_UNARY) != 0 )
     {
       if ( tree_opcode != EXPR_PUSH_ARGUMENT || !(tree_node->flags & EXPR_ARGUMENT_CLASS_COPY) )
-        tree_node->value_or_left = (unsigned int)split_conditional_values(block_slot, split_item, tree_node->left_operand, tree_opcode, changed_flags);
+        tree_node->left_operand = split_conditional_values(block_slot, split_item, tree_node->left_operand, tree_opcode, changed_flags);
       return tree_node;
     }
     else
     {
       if ( (backend_opcode_class_flags[tree_opcode] & EXPR_CLASS_BINARY) != 0 )
       {
-        tree_node->value_or_left = (unsigned int)split_conditional_values(block_slot, split_item, tree_node->left_operand, tree_opcode, changed_flags);
-        tree_node->high_word_or_right = (unsigned int)split_conditional_values(block_slot, split_item, tree_node->right_operand, tree_opcode, changed_flags);
+        tree_node->left_operand = split_conditional_values(block_slot, split_item, tree_node->left_operand, tree_opcode, changed_flags);
+        tree_node->right_operand = split_conditional_values(block_slot, split_item, tree_node->right_operand, tree_opcode, changed_flags);
       }
       return tree_node;
     }
@@ -144,7 +144,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
             then_copy_variable = then_copy_temporary->left_operand;
             if ( then_copy_variable->opcode == EXPR_VARIABLE )
             {
-              then_copy_symbol = (SdsSymbol *)then_copy_variable->value_or_left;
+              then_copy_symbol = then_copy_variable->symbol;
               then_copy_symbol->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
               then_copy_symbol->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
             }
@@ -154,7 +154,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
         }
         if ( then_value->opcode == EXPR_VARIABLE )
         {
-          then_value_symbol = (SdsSymbol *)then_value->value_or_left;
+          then_value_symbol = then_value->symbol;
           then_value_symbol->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
           then_value_symbol->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
         }
@@ -211,7 +211,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
           else_copy_variable = else_copy_temporary->left_operand;
           if ( else_copy_variable->opcode == EXPR_VARIABLE )
           {
-            else_copy_symbol = (SdsSymbol *)else_copy_variable->value_or_left;
+            else_copy_symbol = else_copy_variable->symbol;
             else_copy_symbol->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
             else_copy_symbol->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
           }
@@ -220,7 +220,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
         }
         if ( else_value->opcode == EXPR_VARIABLE )
         {
-          else_value_symbol = (SdsSymbol *)else_value->value_or_left;
+          else_value_symbol = else_value->symbol;
           else_value_symbol->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
           else_value_symbol->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
         }

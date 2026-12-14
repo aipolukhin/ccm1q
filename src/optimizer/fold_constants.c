@@ -33,7 +33,7 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
                    const SdsExpression *assignment, unsigned int *changed)
 {
   void *owner_identity = definition_use->owner_identity;
-  unsigned int assigned_variable = assignment->value_or_left;
+  unsigned int assigned_variable = (unsigned int)assignment->left_operand;
   SdsExpression *assigned_constant = assignment->right_operand;
   int folded = 0;
 
@@ -49,14 +49,14 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
     if (use->definition_count) {
       int opcode = (signed char)tree->opcode;
       if (!(backend_opcode_class_flags[opcode] & EXPR_CLASS_ASSIGNMENT) || opcode == EXPR_ASSIGN ||
-          !is_foldable_leaf((int)tree->high_word_or_right))
+          !is_foldable_leaf((int)tree->right_operand))
         break;
 
       SdsExpression *read = tree->left_operand;
       if (header_is_pointer(&read->type_header) || read->opcode != EXPR_INDIRECTION)
         break;
       const SdsExpression *address = read->left_operand;
-      void *read_identity = (void *)address->rewrite_owner;
+      void *read_identity = address->source_owner;
       if (!read_identity || owner_identity != read_identity)
         break;
 

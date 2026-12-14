@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
 
-void set_expression_use(SdsExpression *expression_or_null, void *source_use)
+void set_expression_use(SdsExpression *expression, SdsSourceUseRecord *source_use)
 {
-  if ( expression_or_null )
-    expression_or_null->source_use = (unsigned int)source_use;
+  if ( expression )
+    expression->source_use = source_use;
 }

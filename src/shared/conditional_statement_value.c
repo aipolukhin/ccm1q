@@ -17,11 +17,11 @@ void conditional_statement_value(int conditional_tree)
   negated_test = make_logical_not(conditional->left_operand);
   false_jump = bb_ebcc((int)negated_test);
   bb_beg();
-  add_statement_expression(conditional->high_word_or_right);
+  add_statement_expression((int)conditional->right_operand);
   end_jump = ccm1q_record_existing((int)current_block);
   bb_beg();
   set_jump_target(false_jump, (int)current_block);
-  add_statement_expression(conditional->flags_or_third);
+  add_statement_expression((int)conditional->third_operand);
   bb_beg();
   set_jump_target(end_jump, (int)current_block);
 }

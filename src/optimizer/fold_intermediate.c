@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "expression_evaluation.h"
 #include "fold_analysis.h"
@@ -13,14 +14,13 @@ extern char str_into_folden_3[];
 extern char fold_intermediate_trace_end[];
 int push_diagnostic_position(int);
 int item_tree(int);
-int has_side_effects(int);
 int pop_diagnostic_position(void);
 
 int fold_intermediate(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
                       SdsExpression *assignment, SdsExpression *destination,
                       unsigned int *changed)
 {
-  copy_expression_record((unsigned int *)destination, (const unsigned int *)assignment->high_word_or_right);
+  copy_expression_record((unsigned int *)destination, assignment->right_operand);
   SdsAction *action = definition->action_or_context;
   action->kind = SDS_ACTION_ELIDED_EXPRESSION;
   mark_label_flag2(block, definition);
@@ -34,7 +34,7 @@ int fold_intermediate(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
   SdsSourceStatement *source = block->statement_tail;
   push_diagnostic_position(source->diagnostic_position);
   SdsExpression *tree = (SdsExpression *)item_tree((int)source);
-  if (!has_side_effects((int)tree))
+  if (!has_side_effects(tree))
     *changed |= eval_en(tree);
   return pop_diagnostic_position();
 }

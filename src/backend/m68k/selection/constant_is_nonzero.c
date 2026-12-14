@@ -18,13 +18,13 @@ int constant_is_nonzero(int node_address)
   if ( node->opcode != EXPR_CONSTANT || (node->flags & 8) != 0 || !header_is_scalar(type_header) )
     return 0;
   if ( ccm_header_is_integer(type_header) )
-    return node->value_or_left != 0;
+    return node->constant_word != 0;
   if ( !header_is_pointer(type_header) )
   {
-    unsigned int words[] = {node->value_or_left, node->high_word_or_right};
+    unsigned int words[] = {node->constant_word, node->constant_high_word};
     return nonzero(words);
   }
-  constant_word = node->value_or_left;
+  constant_word = node->constant_word;
   long_bytes = long_type_width;
   pointer_class = backend_type_class(type_header);
   fold_pointer_constant(&constant_word, pointer_class, long_bytes);

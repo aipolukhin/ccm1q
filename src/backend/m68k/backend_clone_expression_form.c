@@ -46,7 +46,7 @@ SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tr
       if ( opcode == EXPR_DECREMENT_IN_PLACE )
       {
         scale_copy = backend_copy_expression_node(index_right);
-        scale_copy->value_or_left = -scale_copy->value_or_left;
+        scale_copy->constant_word = -scale_copy->constant_word;
         rebuilt_index = make_binary_node(EXPR_ADD, rebuilt_index, scale_copy, index_type);
       }
       ccm_copy_bytes_forward(clone_source, rebuilt_index, sizeof(SdsExpression));
@@ -59,7 +59,7 @@ SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tr
   {
     if ( tracking_mode )
     {
-      register_index = clone_source->value_or_left;
+      register_index = clone_source->register_id;
       if ( register_index == -1 )
         return 0;
       if ( (register_masks[register_index] & registers_taken) != 0 )

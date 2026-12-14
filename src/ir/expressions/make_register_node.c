@@ -8,7 +8,7 @@ SdsExpression *make_register_node(int register_id, const void *source_type)
   SdsExpression *node = (allocated = allocate_expression());
 
   node->opcode = EXPR_REGISTER;
-  node->value_or_left = register_id;
+  node->register_id = register_id;
   copy_type_header(&node->type_header, source_type);
   return allocated;
 }

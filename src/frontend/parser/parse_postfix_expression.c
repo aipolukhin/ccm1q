@@ -243,7 +243,7 @@ parse_parenthesized_expression:
         expect_token(TOKEN_RIGHT_PAREN);
         type_header = source;
         if ( ((SdsExpression *)source)->opcode == EXPR_ADD || ((SdsExpression *)type_header)->opcode == EXPR_MULTIPLY )
-          ((SdsExpression *)type_header)->flags_or_third = 1;
+          ((SdsExpression *)type_header)->parenthesized = 1;
 parse_postfix_suffixes:
         if ( (parse_flags & 0x10) != 0 )
           return source;
@@ -269,7 +269,7 @@ parse_postfix_suffixes:
                 return (SdsTypeHeader *)(int)make_int_constant(0);
               }
               if ( ((SdsExpression *)type_header)->opcode == EXPR_SYMBOL || ((SdsExpression *)type_header)->opcode == EXPR_PC_RELATIVE_SYMBOL )
-                found_symbol = (SdsSymbol *)((SdsExpression *)type_header)->value_or_left;
+                found_symbol = ((SdsExpression *)type_header)->symbol;
               else
                 found_symbol = 0;
               if ( compiler_options.dialect && !found_symbol && derivation_has_kind16(type_header) )
@@ -794,8 +794,8 @@ record_identifier_reference:
           ++char_count;
           if ( fits_unsigned(char_value, char_bits) )
           {
-            literal->value_or_left <<= char_bits;
-            literal->value_or_left += char_value;
+            literal->constant_word <<= char_bits;
+            literal->constant_word += char_value;
             continue;
           }
           ccm_raw_template_message(str_invalid_character_value);
@@ -833,12 +833,12 @@ record_identifier_reference:
         if ( *text_cursor )
         {
           number_end = &identifier_text;
-          digit_value = convert_decimal_double(&literal->value_or_left, &number_end, -1);
+          digit_value = convert_decimal_double(literal->constant_words, &number_end, -1);
           if ( number_end == &identifier_text
             || digit_value == 1
             || digit_value == -1
-            || double_is_infinite(&literal->value_or_left)
-            || double_is_denormal(&literal->value_or_left) )
+            || double_is_infinite(literal->constant_words)
+            || double_is_denormal(literal->constant_words) )
           {
             report_error_with_text(str_constant_invalid_or_overflow, (int)&identifier_text);
           }
@@ -885,17 +885,17 @@ record_identifier_reference:
           digit_value = (unsigned char)ccm_digit_values[(unsigned char)*text_cursor];
           if ( is_hex_constant )
           {
-            literal->value_or_left *= 16;
+            literal->constant_word *= 16;
             if ( digit_value >= 16 )
               goto report_invalid_integer_constant;
           }
           else
           {
-            literal->value_or_left *= 8;
+            literal->constant_word *= 8;
             if ( digit_value >= 8 )
               goto report_invalid_integer_constant;
           }
-          literal->value_or_left += digit_value;
+          literal->constant_word += digit_value;
         }
       }
       if ( type_header->kind_qualifiers )
@@ -904,7 +904,7 @@ record_identifier_reference:
         fits_test = fits_signed;
       for ( text_cursor = &identifier_text; *text_cursor; ++text_cursor )
       {
-        literal->value_or_left *= 10;
+        literal->constant_word *= 10;
         digit_value = (unsigned char)ccm_digit_values[(unsigned char)*text_cursor];
         if ( digit_value >= 10 )
         {
@@ -912,12 +912,12 @@ report_invalid_integer_constant:
           report_error_with_text(str_constant_invalid_or_overflow, (int)&identifier_text);
           break;
         }
-        literal->value_or_left += digit_value;
+        literal->constant_word += digit_value;
       }
 choose_integer_constant_type:
-      if ( !fits_test((int)literal->value_or_left, 8 * int_type_width) )
+      if ( !fits_test((int)literal->constant_word, 8 * int_type_width) )
         constant_kind = CCM1Q_TYPE_KIND_LONG;
-      if ( !fits_unsigned((int)literal->value_or_left, 8 * ccm_type_widths[constant_kind] - 1) )
+      if ( !fits_unsigned((int)literal->constant_word, 8 * ccm_type_widths[constant_kind] - 1) )
         type_header->kind_qualifiers = CCM1Q_TYPE_UNSIGNED;
       type_header->kind_qualifiers |= constant_kind;
       normalize_constant((SdsExpression *)type_header);

@@ -4,7 +4,6 @@
 #include "ir_action_codes.h"
 #include "fold_analysis.h"
 
-int has_side_effects(int expression_address);
 unsigned int statements_alias(int, unsigned int);
 int actions_between_have_kind2(int start_handle_address, int end_handle_address);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
@@ -13,7 +12,7 @@ int count_expression_occurrences(int, int);
 int can_fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
                      SdsExpression *assignment, SdsExpression **operand_out)
 {
-  if ( has_side_effects(assignment->value_or_left) )
+  if ( has_side_effects(assignment->left_operand) )
     return 0;
   SdsTypeHeader assignment_type = assignment->type_header;
   /* A conditional exit must test the logical negation of the candidate operand. */
@@ -22,7 +21,7 @@ int can_fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
     *operand_out = block->branch_expression;
     if ( (*operand_out)->opcode == EXPR_LOGICAL_NOT )
     {
-      *operand_out = (SdsExpression *)(*operand_out)->value_or_left;
+      *operand_out = (*operand_out)->left_operand;
       if ( same_expression(*operand_out, assignment->left_operand) )
       {
         if ( same_type_class(&(*operand_out)->type_header, &assignment_type) && !count_flagged_nodes(*operand_out, 48) )
@@ -30,7 +29,7 @@ int can_fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
       }
       if ( assignment->opcode == EXPR_ASSIGN
         && same_expression(*operand_out, assignment->right_operand)
-        && !count_expression_occurrences(assignment->high_word_or_right, assignment->value_or_left)
+        && !count_expression_occurrences((int)assignment->right_operand, (int)assignment->left_operand)
         && same_type_class(&(*operand_out)->type_header, &assignment_type) )
       {
         return !statements_alias((int)definition, (int)block->statement_tail) && !actions_between_have_kind2((int)definition, (int)block->statement_tail);
@@ -46,7 +45,7 @@ int can_fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
      || count_flagged_nodes(*operand_out, 48))
     && (assignment->opcode != EXPR_ASSIGN
      || !same_expression(*operand_out, assignment->right_operand)
-     || count_expression_occurrences(assignment->high_word_or_right, assignment->value_or_left)
+     || count_expression_occurrences((int)assignment->right_operand, (int)assignment->left_operand)
      || !same_type_class(&(*operand_out)->type_header, &assignment_type)) )
   {
     return 0;

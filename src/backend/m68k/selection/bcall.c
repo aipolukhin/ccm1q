@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "driver_diagnostics.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -22,7 +23,6 @@ void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_c
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_expand_inline_call(SdsExpression **, SdsExpression *, SdsTypeHeader *);
 extern int function_call_count;
-SdsExpression *make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
 {
   int diagnostic_prefix;
@@ -101,7 +101,7 @@ SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
   }
   ++function_call_count;
   if ( argument_tree )
-    return make_typed_node(EXPR_CALL_WITH_ARGUMENTS, argument_tree, callee_node, pushed_argument_bytes, &call_result_type);
+    return make_call_node(EXPR_CALL_WITH_ARGUMENTS, callee_node, argument_tree, pushed_argument_bytes, &call_result_type);
   else
-    return make_typed_node(EXPR_CALL_NO_ARGUMENTS, callee_node, 0, pushed_argument_bytes, &call_result_type);
+    return make_call_node(EXPR_CALL_NO_ARGUMENTS, callee_node, 0, pushed_argument_bytes, &call_result_type);
 }

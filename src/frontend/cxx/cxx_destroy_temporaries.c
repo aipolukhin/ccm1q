@@ -10,8 +10,6 @@ SdsExpression *make_variable_node(int);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int *);
-int check_const_assignments(int);
-int effects_of(int);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *, SdsExpression *, char, int, unsigned int *);
 extern SdsTypeHeader void_type_header;
 SdsExpression *make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
@@ -42,8 +40,8 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int pres
         SdsExpression *argument = make_int_constant(2);
         SdsExpression *address_copy = cxx_copy_stable_object_expression(object_address);
         SdsExpression *call = cxx_build_implicit_object_call(destructor, address_copy, argument, &call_flags);
-        int checked_call = check_const_assignments((int)call);
-        destruction = (SdsExpression *)effects_of(checked_call);
+        SdsExpression *checked_call = check_const_assignments(call);
+        destruction = effects_of(checked_call);
       }
       else
       {

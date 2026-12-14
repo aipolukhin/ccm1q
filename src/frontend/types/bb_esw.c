@@ -32,29 +32,29 @@ SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *s
   if ( selector )
   {
     value_opcode = (char)selector->opcode;
-    if ( (backend_opcode_class_flags[value_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address(selector->value_or_left) )
+    if ( (backend_opcode_class_flags[value_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address((int)selector->left_operand) )
     {
-      operand_copy = copy_expression_tree((unsigned int *)selector->value_or_left);
+      operand_copy = copy_expression_tree(selector->left_operand);
       append_expression((int)current_block, (int)selector);
       selector = operand_copy;
       value_opcode = (char)operand_copy->opcode;
     }
     if ( value_opcode == EXPR_COMMA_KEEP_OPERANDS || value_opcode == EXPR_COMMA )
     {
-      pending_effects = (SdsExpression *)selector->pending_effects;
-      append_expression((int)current_block, selector->value_or_left);
+      pending_effects = selector->effects_before_value;
+      append_expression((int)current_block, (int)selector->left_operand);
       comma_tail = selector->right_operand;
       if ( pending_effects )
       {
-        if ( comma_tail->pending_effects )
-          pending_effects = make_comma_expression(EXPR_COMMA, (SdsExpression *)comma_tail->pending_effects, pending_effects);
-        comma_tail->pending_effects = (unsigned int)pending_effects;
+        if ( comma_tail->effects_before_value )
+          pending_effects = make_comma_expression(EXPR_COMMA, comma_tail->effects_before_value, pending_effects);
+        comma_tail->effects_before_value = pending_effects;
       }
       return bb_esw(switch_record, comma_tail);
     }
     if ( value_opcode == EXPR_CONDITIONAL || value_opcode == EXPR_CONDITIONAL_EFFECTS )
     {
-      if ( selector->pending_effects )
+      if ( selector->effects_before_value )
         report_internal_error(str_bb_esw_unexpected_side);
       return bb_esw_conditional(switch_record, selector, split_off_effects);
     }
@@ -78,9 +78,9 @@ SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *s
     append_expression((int)current_block, (int)saved_with_effects);
     selector = value_temporary;
   }
-  if ( selector && (backend_opcode_class_flags[(char)selector->opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address(selector->value_or_left) )
+  if ( selector && (backend_opcode_class_flags[(char)selector->opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address((int)selector->left_operand) )
   {
-    address_copy = copy_expression_tree((unsigned int *)selector->value_or_left);
+    address_copy = copy_expression_tree(selector->left_operand);
     append_expression((int)current_block, (int)selector);
     selector = address_copy;
   }

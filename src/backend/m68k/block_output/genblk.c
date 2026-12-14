@@ -403,7 +403,7 @@ finish_pending_label:
           case SDS_ACTION_BIND_TEMPORARY:
           case SDS_ACTION_ASSIGN_PARAMETER:
             loaded_tree = current_action->expression;
-            temp_register = (loaded_tree->left_operand)->value_or_left;
+            temp_register = (loaded_tree->left_operand)->register_id;
             loaded_tree = backend_clone_expression_form(loaded_tree->right_operand, 1);
             context_found = 0;
             for ( context_action = action; !context_found && context_action; context_action = context_action->next )

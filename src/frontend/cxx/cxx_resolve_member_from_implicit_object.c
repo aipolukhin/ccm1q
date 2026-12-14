@@ -44,7 +44,7 @@ SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
   SdsSymbol *member_out;
 
   SdsTypeHeader *destination = &operand->type_header;
-  member_or_this_record = (SdsSymbol *)operand->value_or_left;
+  member_or_this_record = operand->symbol;
   lib_strcpy(&identifier_text, member_or_this_record->name);
   class_record = (SdsSymbol *)struct_descriptor(destination);
   if ( cxx_find_member_in_class(class_record, &member_out, &path_out, &access_out, 0) < 0

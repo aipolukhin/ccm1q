@@ -47,7 +47,7 @@ int eval_en(SdsExpression *tree)
         rebuilt = make_complement(operand);
         break;
       case EXPR_LOGICAL_NOT:
-        if ( !tree->flags_or_third )
+        if ( !tree->logical_not_options )
           operand = make_logical_not((unsigned char *)operand);
         rebuilt = make_logical_not((unsigned char *)operand);
         break;
@@ -148,7 +148,7 @@ int eval_en(SdsExpression *tree)
       case EXPR_AND_ASSIGN:
       case EXPR_XOR_ASSIGN:
       case EXPR_OR_ASSIGN:
-        if ( is_reference_expression(tree->value_or_left) )
+        if ( is_reference_expression((int)tree->left_operand) )
         {
           no_pointer_scaling = 1;
           SdsExpression *assignment = make_assignment(opcode, tree->left_operand,
@@ -180,6 +180,6 @@ int eval_en(SdsExpression *tree)
   }
 
   *tree = *backend_convert_expression_type(rebuilt, &result_type);
-  tree->rewrite_owner = 0;
+  tree->source_owner = 0;
   return fold_constant_node(tree);
 }

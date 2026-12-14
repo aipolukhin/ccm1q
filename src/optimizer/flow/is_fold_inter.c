@@ -22,13 +22,13 @@ int is_fold_inter(SdsSourceFlowBlock *fold_block, SdsSourceStatement *definition
     dump_expression_node((int)assignment);
   }
   if ( assignment->opcode != EXPR_ASSIGN
-    || !is_flagged_variable_indirection(assignment->value_or_left)
+    || !is_flagged_variable_indirection((int)assignment->left_operand)
     || assigns_memory_result((int)assignment) )
     return 0;
 
   SdsExpression *indirection = assignment->left_operand;
   SdsExpression *variable = indirection->left_operand;
-  const SdsSourceScopeOwner *owner = (const SdsSourceScopeOwner *)variable->rewrite_owner;
+  const SdsSourceScopeOwner *owner = variable->source_owner;
   if ( !fold_block->live_in || bv_test(fold_block->live_in, owner->membership_index) )
     return 0;
   if ( fold_block->branch_kind != SDS_BRANCH_CONDITIONAL && fold_block->branch_kind != SDS_BRANCH_RETURN_VALUE )

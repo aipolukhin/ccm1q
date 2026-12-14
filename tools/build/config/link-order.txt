@@ -132,7 +132,7 @@ bbl_aexp
 make_unary_node
 make_binary_node
 make_ternary_node
-make_typed_node
+make_call_node
 has_side_effects
 effects_of
 only_effects

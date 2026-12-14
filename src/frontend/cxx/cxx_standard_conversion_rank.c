@@ -18,7 +18,7 @@ int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *pa
 {
   enum { NO_CONVERSION = 0, EXACT_MATCH = 1, QUALIFICATION_MATCH = 2, PROMOTION = 3, OTHER_CONVERSION = 4 };
   const int null_constant = argument && argument->opcode == EXPR_CONSTANT
-    && (argument->type_header.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_INT && !argument->value_or_left;
+    && (argument->type_header.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_INT && !argument->constant_word;
   int has_reference = 0;
   SdsTypeHeader actual;
   SdsTypeHeader expected;
@@ -86,7 +86,7 @@ int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *pa
     if ( argument && header_is_function(&actual_target) && header_is_function(&expected_target)
       && (argument->opcode == EXPR_SYMBOL || argument->opcode == EXPR_PC_RELATIVE_SYMBOL) )
     {
-      SdsSymbol *overload = (SdsSymbol *)argument->value_or_left;
+      SdsSymbol *overload = argument->symbol;
       while ( overload && !types_assignable((unsigned int *)&overload->type_header, (unsigned int *)&expected_target, 9) )
         overload = cxx_next_same_name_in_scope(overload, 0);
       return overload ? EXACT_MATCH : NO_CONVERSION;
@@ -105,7 +105,7 @@ int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *pa
   if ( argument && header_is_function(&actual_target) && header_is_function(&expected_target)
     && (argument->opcode == EXPR_SYMBOL || argument->opcode == EXPR_PC_RELATIVE_SYMBOL) )
   {
-    SdsSymbol *overload = (SdsSymbol *)argument->value_or_left;
+    SdsSymbol *overload = argument->symbol;
     while ( overload && !types_assignable((unsigned int *)&overload->type_header, (unsigned int *)&expected_target, 1) )
       overload = cxx_next_same_name_in_scope(overload, 0);
     return overload ? EXACT_MATCH : NO_CONVERSION;

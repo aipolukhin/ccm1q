@@ -79,7 +79,7 @@ SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *
          || (type_header->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) != CCM1Q_TYPE_KIND_VOID
          || value_node->opcode != EXPR_CONSTANT
          || (value_node->flags & 8) != 0
-         || value_node->value_or_left) )
+         || value_node->constant_word) )
       {
         pointer_context_text = diagnostic_context_text(argument_index);
         report_format_0x12(str_different_pointer_types, pointer_context_text);
@@ -139,7 +139,7 @@ SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *
           return 0;
         }
       }
-      if ( value_node->opcode != EXPR_CONSTANT || (value_node->flags & 8) != 0 || value_node->value_or_left )
+      if ( value_node->opcode != EXPR_CONSTANT || (value_node->flags & 8) != 0 || value_node->constant_word )
       {
 check_pointer_to_integer_assignment:
         if ( compiler_options.dialect )
@@ -208,7 +208,7 @@ check_pointer_to_integer_assignment:
         if ( (int)integer_ranks[target_integer_kind] < 4
           && (value_node->opcode != EXPR_CONSTANT
            || (value_node->flags & 8) != 0
-           || !constant_fits_width(value_node->value_or_left, 8 * ccm_type_widths[target_integer_kind & 0xF])) )
+           || !constant_fits_width(value_node->constant_word, 8 * ccm_type_widths[target_integer_kind & 0xF])) )
         {
           narrowing_context_text = diagnostic_context_text(argument_index);
           report_warning_with_text(&truncation_warning, narrowing_context_text);

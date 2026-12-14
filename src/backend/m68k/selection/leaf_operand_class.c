@@ -39,12 +39,12 @@ int leaf_operand_class(SdsExpression *node, void **payload_output)
       }
       else if ( ccm_header_is_integer(&node->type_header)
              && ((node->type_header.kind_qualifiers & CCM1Q_TYPE_UNSIGNED)
-                  ? fits_unsigned(node->value_or_left, 16)
-                  : fits_signed(node->value_or_left, 16)) )
+                  ? fits_unsigned(node->constant_word, 16)
+                  : fits_signed(node->constant_word, 16)) )
       {
         result = -1;
       }
-      else if ( !header_is_pointer(&node->type_header) || node->value_or_left )
+      else if ( !header_is_pointer(&node->type_header) || node->constant_word )
       {
         result = 16;
       }
@@ -54,15 +54,15 @@ int leaf_operand_class(SdsExpression *node, void **payload_output)
       }
       break;
     case EXPR_VARIABLE:
-      if ( ccm_source_lookup((SdsSourceVariableAnalysis *)node->value_or_left, 1, 0) )
+      if ( ccm_source_lookup(node->source_variable, 1, 0) )
         return -2;
       if ( payload_output )
-        *payload_output = (void *)node->value_or_left;
-      ((SdsSourceVariableAnalysis *)node->value_or_left)->flags |= SDS_SYMBOL_ANALYZED_OPERAND;
+        *payload_output = node->source_variable;
+      node->source_variable->flags |= SDS_SYMBOL_ANALYZED_OPERAND;
       result = 19;
       break;
     case EXPR_REGISTER:
-      register_value = node->value_or_left;
+      register_value = node->register_id;
       if ( frame_register != register_value
         && (!second_frame_used || second_frame_register != register_value)
         && (!third_frame_used || third_frame_register != register_value) )
@@ -73,11 +73,11 @@ int leaf_operand_class(SdsExpression *node, void **payload_output)
       break;
     case EXPR_SYMBOL:
     case EXPR_PC_RELATIVE_SYMBOL:
-      entry = (const SdsSymbol *)node->value_or_left;
+      entry = node->symbol;
       if ( !entry->generated_label || (entry->flags & SDS_SYMBOL_HAS_TYPE_RECORD) && entry->name[0] )
       {
         if ( payload_output )
-          *payload_output = (void *)node->value_or_left;
+          *payload_output = node->symbol;
         type_class = backend_type_class(&node->type_header);
         if ( type_class >= 20 && type_class <= 21 )
           result = 17;

@@ -1,23 +1,23 @@
 #include "compiler_abi.h"
 #include "compiler_operators.h"
+#include "expression_operands.h"
 
 int ispvol(int);
 int ccm1q_table_failure(char *Format, int);
 extern char str_has_effects[];
-int has_side_effects(int tree)
+int has_side_effects(const SdsExpression *node)
 {
-  const SdsExpression *node = (const SdsExpression *)tree;
   int visited_opcode;
 
   if ( !node )
     return 0;
-  if ( node->pending_effects )
+  if ( node->effects_before_value )
     return 1;
   visited_opcode = (char)node->opcode;
   if ( (backend_opcode_class_flags[visited_opcode] & EXPR_CLASS_LEAF) != 0 )
     return 0;
   if ( (backend_opcode_class_flags[visited_opcode] & EXPR_CLASS_DIRECT_EFFECT) != 0
-    || visited_opcode == EXPR_INDIRECTION && ispvol(node->value_or_left)
+    || visited_opcode == EXPR_INDIRECTION && ispvol((int)node->left_operand)
     || visited_opcode == EXPR_INLINE_CALL_RESULT
     || visited_opcode == EXPR_DECREMENT_IN_PLACE
     || visited_opcode == EXPR_INCREMENT_IN_PLACE
@@ -26,24 +26,24 @@ int has_side_effects(int tree)
     return 1;
   }
   if ( (backend_opcode_class_flags[visited_opcode] & EXPR_CLASS_UNARY) != 0 )
-    return has_side_effects(node->value_or_left);
+    return has_side_effects(node->left_operand);
   if ( (backend_opcode_class_flags[visited_opcode] & EXPR_CLASS_BINARY) != 0 )
   {
-    if ( has_side_effects(node->value_or_left) )
+    if ( has_side_effects(node->left_operand) )
       return 1;
     else
-      return has_side_effects(node->high_word_or_right);
+      return has_side_effects(node->right_operand);
   }
   else if ( visited_opcode == EXPR_CONDITIONAL || visited_opcode == EXPR_CONDITIONAL_EFFECTS )
   {
-    if ( has_side_effects(node->high_word_or_right) )
+    if ( has_side_effects(node->right_operand) )
     {
       return 1;
     }
     else
     {
-      if ( !has_side_effects(node->flags_or_third) )
-        return has_side_effects(node->value_or_left);
+      if ( !has_side_effects(node->third_operand) )
+        return has_side_effects(node->left_operand);
       return 1;
     }
   }

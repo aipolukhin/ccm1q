@@ -6,8 +6,6 @@ SdsSymbol *first_constructor_record(SdsSymbol *);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 int cxx_has_virtual_base(SdsSymbol *);
-int check_const_assignments(int);
-int effects_of(int);
 char *cxx_class_name_text(SdsSymbol *);
 char report_error_with_text(char *, int);
 extern char str_no_constructor_defined_for_class[];
@@ -27,6 +25,6 @@ SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression
     arguments = cxx_prepend_call_argument((unsigned int)base_argument, (unsigned int)arguments);
   }
   SdsExpression *call = cxx_call_with_implicit_object(constructor, object_address, arguments);
-  int checked_call = check_const_assignments((int)call);
-  return (SdsExpression *)effects_of(checked_call);
+  SdsExpression *checked_call = check_const_assignments(call);
+  return effects_of(checked_call);
 }

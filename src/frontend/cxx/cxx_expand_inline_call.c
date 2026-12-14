@@ -22,7 +22,6 @@ extern char str_cxxinlf_2[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
 int header_is_arithmetic(SdsTypeHeader *);
-int has_side_effects(int);
 void cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *, int);
 int make_temporary(SdsTypeHeader *);
 int cxx_copy_saved_argument_parameters(SdsSymbol *);
@@ -86,7 +85,7 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
           }
           int index;
           for ( index = 0; index < argument_count; ++index )
-            needs_temporary[index] = has_side_effects((int)arguments[index]);
+            needs_temporary[index] = has_side_effects(arguments[index]);
           for ( index = 0; index < argument_count && needs_temporary[index]; ++index )
             ;
           if ( index != argument_count )

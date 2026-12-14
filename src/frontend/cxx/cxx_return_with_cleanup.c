@@ -35,7 +35,7 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
     }
     if ( symbol_expression->opcode == EXPR_VARIABLE )
     {
-      const SdsSymbol *symbol = (const SdsSymbol *)symbol_expression->value_or_left;
+      const SdsSymbol *symbol = symbol_expression->symbol;
       if ( (symbol->flags & 0x400008) == 0x400008 )
         ccm_raw_template_message(str_returning_reference_to_temporary);
       else
@@ -82,8 +82,8 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
       cxx_destroy_temporaries(return_value, 1);
       if ( preserved_value )
       {
-        preserved_value = (SdsExpression *)(*return_value)->high_word_or_right;
-        *return_value = (SdsExpression *)(*return_value)->value_or_left;
+        preserved_value = (*return_value)->right_operand;
+        *return_value = (*return_value)->left_operand;
       }
       add_or_note_expression((int)*return_value);
       *return_value = preserved_value;

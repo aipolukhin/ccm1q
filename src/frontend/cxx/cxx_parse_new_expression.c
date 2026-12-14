@@ -52,7 +52,6 @@ char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_mem
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsExpression *cxx_build_default_new_constructor(SdsTypeHeader *object_type, SdsExpression *object_address);
 SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
-int check_const_assignments(int tree);
 SdsExpression *cxx_parse_new_expression(int global_scope);
 
 enum { TOKEN_OPEN_PAREN = 13, TOKEN_CLOSE_PAREN = 14, TOKEN_OPEN_BRACKET = 15 };
@@ -266,7 +265,7 @@ static SdsExpression *build_plain_allocation(SdsTypeHeader *object_type, SdsExpr
     SdsExpression *assignment = make_assignment(EXPR_ASSIGN, target, initializer);
     SdsExpression *initialization = make_comma_expression(EXPR_COMMA, assignment, condition_value);
     SdsExpression *value = backend_convert_expression_type(copy_expression_tree((unsigned int *)temporary), &result_type);
-    initialization = (SdsExpression *)check_const_assignments((int)initialization);
+    initialization = check_const_assignments(initialization);
     initialization = backend_convert_expression_type(initialization, &result_type);
     return make_conditional((unsigned char *)allocation, initialization, value);
 }

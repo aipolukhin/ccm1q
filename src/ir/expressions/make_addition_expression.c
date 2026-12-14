@@ -73,12 +73,12 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
       if ( (left_node->opcode == EXPR_SYMBOL || left_node->opcode == EXPR_PC_RELATIVE_SYMBOL)
         && expression_is_literal(right_node) )
       {
-        left_node->high_word_or_right += right_node->value_or_left;
+        left_node->symbol_addend += right_node->constant_word;
         copy_type_header(left_node, &result_type);
         return left_node;
       }
       else if ( !expression_is_literal(right_node)
-             || right_node->value_or_left )
+             || right_node->constant_word )
       {
         byte_address = convert_for_address(left_node, byte_pointer_int_type);
         byte_offset_sum = make_addition_expression(byte_address, right_node);
@@ -114,7 +114,7 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
         if ( (left_node->opcode == EXPR_SYMBOL || left_node->opcode == EXPR_PC_RELATIVE_SYMBOL)
           && expression_is_literal(right_node) )
         {
-          left_node->high_word_or_right += right_node->value_or_left;
+          left_node->symbol_addend += right_node->constant_word;
           return left_node;
         }
         else

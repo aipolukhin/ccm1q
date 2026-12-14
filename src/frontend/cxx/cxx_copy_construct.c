@@ -31,7 +31,7 @@ SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpress
   {
     SdsExpression *indirection = source_expression->right_operand;
     SdsExpression *symbol_expression = indirection->left_operand;
-    SdsSymbol *temporary = (SdsSymbol *)symbol_expression->value_or_left;
+    SdsSymbol *temporary = symbol_expression->symbol;
     SdsExpression *initialization = source_expression->left_operand;
     int replaced;
     cxx_unqueue_temporary_destructor(temporary);

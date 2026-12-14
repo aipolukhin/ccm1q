@@ -314,10 +314,10 @@ parse_array_or_function_suffix:
             dimension_type = &dimension_node->type_header;
             if ( dimension_node->opcode == EXPR_CONSTANT && ccm_header_is_integer(dimension_type) )
             {
-              if ( (int)dimension_node->value_or_left >= 0 )
+              if ( (int)dimension_node->constant_word >= 0 )
               {
-                dimension = dimension_node->value_or_left & 0xFFFFFFF;
-                if ( dimension_node->value_or_left != (unsigned int)dimension )
+                dimension = dimension_node->constant_word & 0xFFFFFFF;
+                if ( dimension_node->constant_word != (unsigned int)dimension )
                 {
                   dimension = 1;
                   ccm_raw_template_message(str_dimension_too_large);

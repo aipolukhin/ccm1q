@@ -59,10 +59,10 @@ SdsExpression *make_multiplication_expression(SdsExpression *left, SdsExpression
 
   int unsigned_kind = (left_literal ? right_kind : left_kind) & CCM1Q_TYPE_UNSIGNED;
   if ( left_width > half_width
-    && (!left_literal || !fits_kind(left->value_or_left, 8 * half_width, !unsigned_kind)) )
+    && (!left_literal || !fits_kind(left->constant_word, 8 * half_width, !unsigned_kind)) )
     goto build_multiplication;
   if ( right_width > half_width
-    && (!right_literal || !fits_kind(right->value_or_left, 8 * half_width, !unsigned_kind)) )
+    && (!right_literal || !fits_kind(right->constant_word, 8 * half_width, !unsigned_kind)) )
     goto build_multiplication;
 
   const int *kind = integer_kind_list;

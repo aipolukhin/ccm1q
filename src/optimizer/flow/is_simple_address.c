@@ -14,7 +14,7 @@ int is_simple_address(int expression)
   expression_opcode = (signed char)node->opcode;
   if ( (backend_opcode_class_flags[expression_opcode] & EXPR_CLASS_LEAF) != 0 )
     return 1;
-  if ( expression_opcode != EXPR_INDIRECTION || ispvol((int)node->value_or_left) )
+  if ( expression_opcode != EXPR_INDIRECTION || ispvol((int)node->left_operand) )
     return 0;
   indirect_address = node->left_operand;
   address_opcode = (signed char)indirect_address->opcode;

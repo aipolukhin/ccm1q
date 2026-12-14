@@ -97,7 +97,7 @@ void emit_switch(int case_set, int switch_block)
     return;
 
   selector = block->branch_expression;
-  invalidated_mask = register_masks[selector->value_or_left];
+  invalidated_mask = register_masks[selector->register_id];
   registers_taken |= invalidated_mask;
   build_case_table(block, cases);
   cases->case_alignment = trailing_zeros(cases->combined_case_bits);

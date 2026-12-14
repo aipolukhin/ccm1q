@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
@@ -17,7 +18,6 @@ typedef struct {
 _Static_assert(__builtin_offsetof(BlockExitView, exit_expression) == 48, "compiler block exit offset");
 
 void bb_clnens(SdsAction *actions);
-void reset_expression_rewrite_state(int expression);
 int push_diagnostic_position(int position);
 int set_diagnostic_position(int position);
 int pop_diagnostic_position(void);
@@ -41,7 +41,7 @@ int bb_chkens(SdsBasicBlock *first_block)
       case SDS_BRANCH_RETURN_VALUE:
       case SDS_BRANCH_SWITCH:
       case SDS_BRANCH_JUMP_WITH_CONDITION:
-        reset_expression_rewrite_state((int)((BlockExitView *)block)->exit_expression);
+        reset_expression_rewrite_state(((BlockExitView *)block)->exit_expression);
         break;
       default:
         report_internal_error(unknown_exit_before);

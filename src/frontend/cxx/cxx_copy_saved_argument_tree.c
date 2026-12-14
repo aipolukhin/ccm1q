@@ -27,7 +27,7 @@ SdsExpression *cxx_copy_saved_argument_tree(const SdsExpression *saved_expressio
   {
     if ( opcode == EXPR_VARIABLE )
     {
-      saved_symbol = (SdsSymbol *)saved_expression->value_or_left;
+      saved_symbol = saved_expression->symbol;
       if ( (saved_symbol->flags & (SDS_SYMBOL_LOCAL_OBJECT | SDS_SYMBOL_SUPPRESS_OUTPUT)) ==
           (SDS_SYMBOL_LOCAL_OBJECT | SDS_SYMBOL_SUPPRESS_OUTPUT) )
       {
@@ -53,7 +53,7 @@ SdsExpression *cxx_copy_saved_argument_tree(const SdsExpression *saved_expressio
             }
             if ( !cursor )
               report_internal_error(str_cpysnen);
-            copied_expression->value_or_left = (unsigned int)cursor;
+            copied_expression->symbol = cursor;
           }
         }
       }

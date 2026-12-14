@@ -25,7 +25,7 @@ int fold_exp(SdsSourceStatement *definition, const SdsSourceUseRecord *use)
   SdsExpression *use_tree = (SdsExpression *)item_tree((int)use_item);
   if (!assignment || !use_tree)
     report_internal_error(str_fold_exp);
-  SdsExpression *occurrence = (SdsExpression *)find_single_occurrence(use_tree, assignment->value_or_left);
+  SdsExpression *occurrence = (SdsExpression *)find_single_occurrence(use_tree, (int)assignment->left_operand);
   if (!occurrence || !same_type_class(&occurrence->type_header, &assignment->type_header))
     return 0;
 
@@ -41,7 +41,7 @@ int fold_exp(SdsSourceStatement *definition, const SdsSourceUseRecord *use)
     lib_printf(str_fold_exp_action);
     print_hex_word(&debug_output_file, (int)action);
     lib_printf(fold_exp_trace_separator);
-    print_hex_word(&debug_output_file, assignment->high_word_or_right);
+    print_hex_word(&debug_output_file, (int)assignment->right_operand);
     lib_printf(str_into_5);
     print_hex_word(&debug_output_file, (int)occurrence);
     lib_printf(fold_exp_trace_end);

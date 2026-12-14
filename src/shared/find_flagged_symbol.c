@@ -39,6 +39,6 @@ enum SdsSymbolOperand find_flagged_symbol(const SdsExpression *node, SdsSymbol *
     return SDS_NO_SYMBOL_OPERAND;
   }
 
-  *symbol_out = (SdsSymbol *)variable->value_or_left;
+  *symbol_out = variable->symbol;
   return (*symbol_out)->flags & flags_mask ? SDS_DIRECT_SYMBOL_OPERAND : SDS_NO_SYMBOL_OPERAND;
 }

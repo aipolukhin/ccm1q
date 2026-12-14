@@ -8,8 +8,6 @@ SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 int cxx_has_virtual_base(SdsSymbol *class_or_base);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
-int check_const_assignments(int tree);
-int effects_of(int effects_expression);
 SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);
 SdsExpression *cxx_build_default_new_constructor(SdsTypeHeader *object_type, SdsExpression *object_address)
 {
@@ -28,5 +26,5 @@ SdsExpression *cxx_build_default_new_constructor(SdsTypeHeader *object_type, Sds
         arguments = cxx_prepend_call_argument((unsigned int)virtual_base_flags, 0);
     }
     SdsExpression *call = cxx_call_with_implicit_object(constructor, object_address, arguments);
-    return (SdsExpression *)effects_of(check_const_assignments((int)call));
+    return effects_of(check_const_assignments(call));
 }

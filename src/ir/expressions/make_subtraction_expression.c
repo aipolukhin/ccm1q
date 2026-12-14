@@ -51,16 +51,16 @@ SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *
       ccm_header_base_step(&left_node->type_header, &pointee_or_common_type);
       if ( (left_node->opcode == EXPR_SYMBOL || left_node->opcode == EXPR_PC_RELATIVE_SYMBOL)
         && (right_node->opcode == EXPR_SYMBOL || right_node->opcode == EXPR_PC_RELATIVE_SYMBOL)
-        && right_node->value_or_left == left_node->value_or_left )
+        && right_node->symbol == left_node->symbol )
       {
         left_node->opcode = EXPR_CONSTANT;
         right_type = &right_node->type_header;
         right_node->opcode = EXPR_CONSTANT;
-        left_node->value_or_left = left_node->high_word_or_right;
+        left_node->constant_word = left_node->symbol_addend;
         left_node->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_LONG;
         left_node->type_header.derivation_count = 0;
         normalize_constant(left_node);
-        right_node->value_or_left = right_node->high_word_or_right;
+        right_node->constant_word = right_node->symbol_addend;
         right_type->kind_qualifiers = CCM1Q_TYPE_KIND_LONG;
         right_type->derivation_count = 0;
         normalize_constant((SdsExpression *)right_type);

@@ -9,7 +9,6 @@ int make_tagged_type(int, int);
 unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-int has_side_effects(int);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int cxx_build_subobject_constructor(SdsTypeHeader *source, SdsSymbol *, SdsSymbol *base_record, int);
@@ -56,7 +55,7 @@ SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpr
       allocation_assignment = make_assignment(EXPR_ASSIGN, allocation_destination, allocated_address);
     }
   }
-  if ( has_side_effects((int)object_expression) )
+  if ( has_side_effects(object_expression) )
   {
     node = make_temporary(&object_expression->type_header);
     stabilization_destination = copy_expression_tree(node);

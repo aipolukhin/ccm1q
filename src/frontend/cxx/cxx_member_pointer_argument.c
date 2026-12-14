@@ -47,7 +47,7 @@ SdsExpression *cxx_member_pointer_argument(SdsExpression *expression, SdsTypeHea
             if (member) {
                 expression = backend_copy_expression_node(expression);
                 copy_type_header(&expression->type_header, &lowered_type);
-                expression->value_or_left = (unsigned int)member;
+                expression->symbol = member;
             } else {
                 if (!constant)
                     return expression;
