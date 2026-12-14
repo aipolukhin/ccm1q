@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
+#include "expression_parser.h"
 #include "assembly_output.h"
 #include "host_scalar_types.h"
 #include "driver_diagnostics.h"
@@ -15,10 +17,8 @@
 extern int allocation_size;
 extern char str_invalid_enum_list[];
 int peek_token(void);
-char *copy_token_name(void);
 char *backend_save_operand_text(char *Source);
 extern char identifier_text;
-SdsExpression *parse_nested(int, int);
 extern char str_invalid_enum_value[];
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 extern char str_enum_values_overflowed[];

@@ -11,8 +11,6 @@ extern char identifier_text;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern char str_mptrthis[];
 extern SdsSymbol *cxx_current_class;
-extern int cxx_call_object_flags;
-extern int cxx_call_object;
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -66,8 +64,8 @@ SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
     object_address = make_indirection(this_reference);
     if ( header_is_function(&member_out->type_header) )
     {
-      cxx_call_object_flags = (int)path_out;
-      cxx_call_object = (int)object_address;
+      cxx_call_base_path = path_out;
+      cxx_call_object = object_address;
       make_pointer_type(&member_out->type_header, &method_type);
       cxx_bind_member_function(&method_type, &replacement_type, class_record);
       ccm_header_base_step(&replacement_type, destination);
@@ -94,7 +92,7 @@ SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
   else if ( header_is_function(&member_out->type_header) )
   {
     cxx_call_object = 0;
-    cxx_call_object_flags = (int)path_out;
+    cxx_call_base_path = path_out;
     make_pointer_type(&member_out->type_header, &method_type);
     cxx_bind_member_function(&method_type, &replacement_type, class_record);
     ccm_header_base_step(&replacement_type, destination);

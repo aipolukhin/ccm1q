@@ -6,7 +6,6 @@
 
 SdsExpression *backend_copy_expression_node(const void *);
 extern SdsExpression stack_pointer_node;
-SdsExpression *make_member_offset_constant(unsigned int, SdsTypeHeader *source);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 extern SdsExpression frame_pointer_node;
 extern char str_frame_off[];

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "symbol_kinds.h"
@@ -11,7 +12,6 @@ extern int block_nesting_depth;
 extern short scope_initializer_counts[64];
 extern short scope_frame_bytes[64];
 int cxx_queue_parameter_destructors(void);
-int expect_token(int);
 SdsAction *add_scope_begin(void);
 unsigned int place_new_label(int);
 int bb_beg(void);

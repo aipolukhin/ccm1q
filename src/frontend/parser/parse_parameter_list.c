@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
+#include "scanner_token_source.h"
 #include "assembly_output.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
@@ -18,7 +20,6 @@ int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
 unsigned int cxx_has_virtual_base(SdsSymbol *record);
 extern char str_type_definition_not_allowed_in_t[];
-int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
 int next_token(void);
 int peek_token(void);
 int adjust_parameter_type(SdsTypeHeader *type_header);
@@ -29,12 +30,10 @@ extern int cxx_explicit_scope;
 extern char listing_open;
 extern int default_argument_count;
 void cxx_defer_default_argument(void);
-int cxx_parse_default_argument(SdsSymbol *, int);
 int nominal_record_unflagged(void);
 int unget_token(void);
 extern char str_missing_type_on_prototype_parame[];
 extern int identifier_pending;
-char *copy_token_name(void);
 extern char str_missing_parameter_after_comma[];
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
 unsigned int parameter_bytes(SdsFunctionDescriptor *);

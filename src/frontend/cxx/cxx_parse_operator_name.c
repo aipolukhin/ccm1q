@@ -6,7 +6,6 @@
 
 int next_token(void);
 int unget_token(void);
-int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
 extern char str_storage_class_invalid_in_type_na[];
 extern char str_conversion_operator_cannot_retur[];
 int header_is_function(SdsTypeHeader *type_header);

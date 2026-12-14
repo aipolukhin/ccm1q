@@ -1,18 +1,18 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
+#include "expression_parser.h"
 #include "expression_operands.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 
 int cxx_begin_full_expression(void);
 int next_token(void);
-unsigned char *parse_nested(int, int);
 int unget_token(void);
 int peek_token(void);
-unsigned int expect_token(int);
-unsigned char *parse_initializer_element(void)
+SdsExpression *parse_initializer_element(void)
 {
   int minimum_priority;
-  unsigned char *element;
+  SdsExpression *element;
   int token;
 
   minimum_priority = 3;
@@ -26,7 +26,7 @@ unsigned char *parse_initializer_element(void)
   {
     if ( peek_token() == TOKEN_RIGHT_BRACE )
     {
-      element = (unsigned char *)(int)make_int_constant(0);
+      element = make_int_constant(0);
     }
     else
     {
@@ -40,7 +40,7 @@ unsigned char *parse_initializer_element(void)
   {
     unget_token();
     if ( token == TOKEN_RIGHT_BRACE )
-      return (unsigned char *)(int)make_int_constant(0);
+      return make_int_constant(0);
     else
       return parse_nested(minimum_priority, 0);
   }

@@ -4,8 +4,6 @@
 #include "scanner_text.h"
 #include "scanner_keywords.h"
 
-extern int scanned_token;
-extern int spare_token;
 extern char position_saved;
 char *lib_strcpy(char *Destination, const char *Source);
 extern char saved_presumed_name[1026];
@@ -22,14 +20,13 @@ int lib_strcmp(const char *Str1, const char *Str2);
 extern char line_directive_keyword[];
 void line_directive(void);
 extern char str_pragma[];
-unsigned int token_message_text(int);
 extern char str_invalid_directive[];
 short get_token(void)
 {
   short first_code;
   short directive_code;
-  int directive_name;
-  int previous_token;
+  const char *directive_name;
+  SdsScannedTokenText *previous_token;
   short keyword_code;
   short token_code;
   short directive_kind;
@@ -40,7 +37,7 @@ short get_token(void)
   if ( position_saved )
   {
     position_saved = 0;
-    return ((const SdsScannedTokenText *)scanned_token)->code;
+    return scanned_token->code;
   }
   if ( names_to_save )
   {
@@ -52,23 +49,23 @@ short get_token(void)
   saved_name_known = presumed_name_known;
   while ( 1 )
   {
-    first_code = ccm_scan_token((SdsScannedTokenText *)scanned_token, SCANNER_SOURCE);
+    first_code = ccm_scan_token(scanned_token, SCANNER_SOURCE);
     token_code = first_code;
-    if ( first_code != TOKEN_HASH || (((const SdsScannedTokenText *)scanned_token)->starts_line & 1) == 0 )
+    if ( first_code != TOKEN_HASH || (scanned_token->starts_line & 1) == 0 )
       break;
-    directive_code = ccm_scan_token((SdsScannedTokenText *)scanned_token, SCANNER_DIRECTIVE);
+    directive_code = ccm_scan_token(scanned_token, SCANNER_DIRECTIVE);
     directive_kind = directive_code;
     if ( directive_code != TOKEN_LINE_BREAK )
     {
       if ( directive_code == TOKEN_IDENTIFIER )
       {
-        if ( !lib_strcmp(((const SdsScannedTokenText *)scanned_token)->text, str_pragma) )
+        if ( !lib_strcmp(scanned_token->text, str_pragma) )
         {
           ccm_process_pragma();
         }
         else
         {
-          if ( lib_strcmp(((const SdsScannedTokenText *)scanned_token)->text, line_directive_keyword) )
+          if ( lib_strcmp(scanned_token->text, line_directive_keyword) )
             goto invalid_directive;
           line_directive();
         }
@@ -77,19 +74,19 @@ short get_token(void)
       {
 invalid_directive:
         directive_name = token_message_text(scanned_token);
-        report_error_with_text(str_invalid_directive, directive_name);
+        report_error_with_text(str_invalid_directive, (int)directive_name);
         while ( directive_kind != TOKEN_LINE_BREAK )
-          directive_kind = ccm_scan_token((SdsScannedTokenText *)scanned_token, SCANNER_DIRECTIVE);
+          directive_kind = ccm_scan_token(scanned_token, SCANNER_DIRECTIVE);
       }
     }
   }
-  if ( first_code == TOKEN_IDENTIFIER && ((const SdsScannedTokenText *)scanned_token)->text_length <= 9u )
+  if ( first_code == TOKEN_IDENTIFIER && scanned_token->text_length <= 9u )
   {
-    keyword_code = find_hashed_name(((SdsScannedTokenText *)scanned_token)->text);
+    keyword_code = find_hashed_name(scanned_token->text);
     if ( keyword_code )
     {
       token_code = keyword_code;
-      ((SdsScannedTokenText *)scanned_token)->code = keyword_code;
+      scanned_token->code = keyword_code;
     }
   }
   return token_code;

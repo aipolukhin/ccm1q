@@ -16,7 +16,6 @@ extern SdsTypeHeader signed_char_type_header;
 extern SdsTypeHeader cxx_member_function_pointer_virtual_base_type;
 extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 extern SdsTypeHeader *sizeof_result_type;
-extern int cxx_call_object;
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -174,7 +173,7 @@ SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_p
             object_address = make_comma_expression(EXPR_COMMA, save_address, object_address);
             address_to_save = 0;
         }
-        cxx_call_object = (int)object_address;
+        cxx_call_object = object_address;
     } else {
         SdsExpression *component_address;
         if (is_fixed) {

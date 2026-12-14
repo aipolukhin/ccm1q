@@ -5,12 +5,11 @@
 #include "scanner_tokens.h"
 
 short expect_pragma_open(void);
-unsigned int copy_token_text(unsigned int *, unsigned char *, int);
 extern char str_invalid_pragma_argument[];
 short expect_pragma_close(void);
 short parse_pragma_function(void)
 {
-  unsigned char mode_name[256];
+  char mode_name[SCANNER_IDENTIFIER_BYTES];
   short token_code;
   SdsTokenBuffer token;
 
@@ -21,13 +20,13 @@ short parse_pragma_function(void)
   token_code = ccm_scan_token(&token.token, SCANNER_DIRECTIVE);
   if ( token_code == TOKEN_IDENTIFIER )
   {
-    copy_token_text(token.words, mode_name, 256);
+    copy_token_text(&token.token, mode_name, 256);
     ccm_scan_token(&token.token, SCANNER_DIRECTIVE);
   }
   push_back_token(&token.token);
   if ( mode_name[0] )
   {
-    if ( !push_stack_mode(mode_name) )
+    if ( !push_stack_mode((const unsigned char *)mode_name) )
       ccm_raw_template_message(str_invalid_pragma_argument);
   }
   else if ( !pop_stack_mode() )

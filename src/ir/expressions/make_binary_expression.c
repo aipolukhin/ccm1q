@@ -7,7 +7,6 @@ SdsExpression *make_bitwise_expression(ccm1q_i32, SdsTypeHeader *, SdsTypeHeader
 SdsExpression *make_addition_expression(SdsExpression *, SdsExpression *);
 SdsExpression *make_multiplication_expression(SdsExpression *, SdsExpression *);
 SdsExpression *make_comparison_expression(ccm1q_i32, SdsExpression *, SdsExpression *);
-SdsExpression *make_division_expression(SdsExpression *, SdsExpression *, ccm1q_i32);
 SdsExpression *make_remainder_expression(SdsExpression *first, SdsExpression *second);
 SdsExpression *make_subtraction_expression(SdsExpression *, SdsExpression *);
 extern char s_bother[];

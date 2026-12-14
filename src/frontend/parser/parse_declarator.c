@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
+#include "expression_parser.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
@@ -14,7 +16,6 @@ extern int cxx_explicit_scope;
 extern int identifier_pending;
 extern char identifier_text;
 extern char str_in_declarator_not_followed_by_i[];
-char *copy_token_name(void);
 extern int cxx_lookup_pending;
 extern char str_abstract_declarator_contains[];
 extern char str_not_followed_by_identifier[];
@@ -35,10 +36,8 @@ extern int cxx_scope_qualifier;
 int unget_token(void);
 int peek_token(void);
 int cxx_lookahead_member_pointer_declarator(void);
-int expect_token(int);
 extern int variable_dimension;
 int save_function_name(unsigned int *);
-SdsExpression *parse_expression(int);
 extern char str_dimension_too_large[];
 extern char str_dimension_must_be_positive_use_l[];
 extern char str_dimension_must_be_integral_const[];

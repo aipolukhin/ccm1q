@@ -4,6 +4,11 @@
 int warning_enabled(int forced, const char *message);
 int warning_class_enabled(const char *message);
 char report_diagnostic(unsigned int flags);
+struct SdsSymbol;
+#ifndef CCM1Q_DATA_SECTION
+extern struct SdsSymbol *diagnostic_function_symbol;
+#endif
+
 int ccm_pragma_warning(const char *message);
 char ccm_raw_template_message(const char *message);
 char *diagnostic_context_text(int argument_index);

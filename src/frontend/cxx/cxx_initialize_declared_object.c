@@ -11,7 +11,6 @@ extern SdsSymbol *cxx_current_class;
 extern SdsClassLookupState name_lookup_cache;
 extern int cxx_explicit_scope;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-SdsExpression *make_address_of(SdsExpression *);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);

@@ -1,16 +1,14 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "scanner_text.h"
 
-int copy_token_text(int token, unsigned char *out_text, int capacity)
+void copy_token_text(const SdsScannedTokenText *scanned, char *out_text, int capacity)
 {
-  const SdsScannedTokenText *scanned = (const SdsScannedTokenText *)token;
   const SdsTokenTextFragment *suffix;
-  int copied;
   const char *text;
   int remaining;
 
   text = scanned->text;
-  copied = 0;
   suffix = scanned->suffix;
   for ( remaining = capacity - 1; remaining > 0; --remaining )
   {
@@ -22,8 +20,6 @@ int copy_token_text(int token, unsigned char *out_text, int capacity)
     if ( !*text )
       break;
     *out_text++ = *text++;
-    ++copied;
   }
   *out_text = 0;
-  return copied;
 }

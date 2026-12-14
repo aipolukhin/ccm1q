@@ -9,7 +9,6 @@
 
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-SdsExpression *make_address_of(SdsExpression *);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);

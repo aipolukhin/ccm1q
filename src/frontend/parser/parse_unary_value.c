@@ -1,15 +1,9 @@
 #include "compiler_abi.h"
-#include "expression_operands.h"
+#include "expression_parser.h"
 
-SdsExpression *parse_unary(int, unsigned char *);
-int parse_unary_value(int parse_flags)
+SdsExpression *parse_unary_value(int parse_flags)
 {
-  SdsExpression *node;
-  unsigned char pending[4];
-
-  node = parse_unary(parse_flags, pending);
-  if ( pending[0] )
-    return (int)make_indirection(node);
-  else
-    return (int)node;
+  unsigned char pending_indirection;
+  SdsExpression *node = parse_unary(parse_flags, &pending_indirection);
+  return apply_pending_indirection(node, &pending_indirection);
 }

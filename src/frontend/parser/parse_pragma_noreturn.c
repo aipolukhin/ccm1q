@@ -3,7 +3,6 @@
 #include "scanner_tokens.h"
 
 short expect_pragma_open(void);
-unsigned int copy_token_text(unsigned int *, char *, int);
 int add_name_to_list(char *Source);
 short expect_pragma_close(void);
 short parse_pragma_noreturn(void)
@@ -19,7 +18,7 @@ short parse_pragma_noreturn(void)
   {
     if ( ccm_scan_token(&token.token, SCANNER_DIRECTIVE) != TOKEN_IDENTIFIER )
       break;
-    copy_token_text(token.words, name, 256);
+    copy_token_text(&token.token, name, 256);
     add_name_to_list(name);
   }
   while ( ccm_scan_token(&token.token, SCANNER_DIRECTIVE) == TOKEN_COMMA );

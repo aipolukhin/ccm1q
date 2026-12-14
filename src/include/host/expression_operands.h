@@ -66,6 +66,13 @@ SdsExpression *make_address_of_function(SdsExpression *operand);
 SdsExpression *make_conditional(SdsExpression *condition, SdsExpression *first_value,
                                 SdsExpression *second_value);
 SdsExpression *make_negate(SdsExpression *node);
+SdsExpression *make_address_of(SdsExpression *node);
+SdsExpression *make_complement(SdsExpression *node);
+SdsExpression *make_unary_plus(SdsExpression *node);
+SdsExpression *make_increment(SdsExpression *node, int increment, int postfix);
+SdsExpression *make_member_offset_constant(int offset, SdsTypeHeader *type);
+SdsExpression *make_division_expression(SdsExpression *dividend, SdsExpression *divisor,
+                                        int exact_division);
 SdsExpression *frame_off(unsigned int offset, SdsTypeHeader *type_header);
 
 int count_flagged_nodes(SdsExpression *node, short node_flags);

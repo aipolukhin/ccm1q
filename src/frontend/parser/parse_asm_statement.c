@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "scanner_character_classes.h"
@@ -6,12 +7,10 @@
 #include "scanner_tokens.h"
 #include "inline_assembly.h"
 
-unsigned int expect_token(int);
 extern char str_missing_string[];
 int next_token(void);
 int unget_token(void);
 void begin_char_constant(void);
-int next_char_constant_char(unsigned char *);
 extern char asm_symbol_escape;
 extern char asm_symbol_open;
 char *backend_save_operand_text(char *Source);

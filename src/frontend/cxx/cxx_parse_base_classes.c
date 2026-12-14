@@ -1,5 +1,6 @@
 /* Parses base class access, virtual qualification and names, allocates base members, and reports the primary base derivation index. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "symbol_lookup.h"
 #include "type_queries.h"
 #include "driver_diagnostics.h"
@@ -10,7 +11,6 @@
 
 int next_token(void);
 extern char str_multiple_access_specifier_for_ba[];
-char *copy_token_name(void);
 SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_global_scope, int *qualification_out);
 extern char str_union_cannot_be_base_class[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -25,7 +25,6 @@ extern char str_invalid_base_class_name[];
 extern char str_base_class_name_expected[];
 extern char str_name_missing_from_base_class_lis[];
 int unget_token(void);
-int expect_token(int);
 extern int cxx_base_flags;
 int cxx_count_inherited_pure_virtuals(SdsSymbol *, SdsSymbol **visited, int *count);
 int cxx_parse_base_classes(SdsSymbol *derived_class, int private_default)

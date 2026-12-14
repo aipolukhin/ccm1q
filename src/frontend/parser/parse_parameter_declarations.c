@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "assembly_output.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
@@ -8,7 +9,6 @@
 #include "scanner_tokens.h"
 #include "options_file.h"
 
-int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
 extern char str_type_definition_not_allowed_in_t[];
 int adjust_parameter_type(SdsTypeHeader *type_header);
 extern char str_invalid_class_for_parameter[];
@@ -19,7 +19,6 @@ extern char str_parameter_omitted[];
 int next_token(void);
 int unget_token(void);
 int peek_token(void);
-int expect_token(int);
 int parse_parameter_declarations(void)
 {
   int result;

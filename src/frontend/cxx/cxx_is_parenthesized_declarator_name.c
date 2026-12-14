@@ -1,12 +1,12 @@
 /* Checks for a parenthesized identifier without a visible ordinary symbol and restores the saved lookahead position on failure. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "scanner_tokens.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 
-char *copy_token_name(void);
 int next_token(void);
 extern SdsClassLookupState cxx_class_depth;
 extern SdsScopeEntry *scope_stack_top;

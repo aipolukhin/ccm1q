@@ -1,5 +1,7 @@
 /* Parse a parenthesized type name as a scalar conversion or class temporary. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
+#include "expression_parser.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
@@ -12,8 +14,6 @@ extern const unsigned char cxx_simple_cast_type_kinds[];
 extern char str_too_many_arguments_for_simple_ty[];
 int next_token(void);
 int unget_token(void);
-SdsExpression *parse_expression(int parser_flags);
-int expect_token(int token);
 int cxx_argument_tree_count(const SdsExpression *arguments);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);

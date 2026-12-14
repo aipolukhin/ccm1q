@@ -1,5 +1,6 @@
 /* Parse direct or copy initialization of an object and attach its construction expression to the local block or static initialization queue. */
 #include "compiler_abi.h"
+#include "expression_parser.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -19,7 +20,6 @@ extern char str_constructor_conversion_ambiguity[];
 int layout_initializer_type(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_begin_full_expression(void);
-int make_address_of(unsigned char *expression);
 void redirect_static_initializer_actions(int action_kind);
 SdsAction *add_data_pad(unsigned int space, unsigned int size);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
@@ -28,8 +28,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int next_token(void);
 int unget_token(void);
-SdsExpression *parse_expression(int precedence);
-SdsExpression *parse_nested(int precedence, int flags);
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot, int build_copy, unsigned int *ambiguous_out);
@@ -57,7 +55,7 @@ void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized)
     SdsExpression *object_address;
     if (initializer_symbol->record_class == SDS_SYMBOL_FRAME_OBJECT) {
         SdsExpression *object = make_variable_node(initializer_symbol);
-        object_address = (SdsExpression *)make_address_of((unsigned char *)object);
+        object_address = make_address_of(object);
     } else {
         if (initializer_space_kind == 4)
             redirect_static_initializer_actions(17);

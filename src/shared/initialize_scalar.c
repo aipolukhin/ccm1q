@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_parser.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "cxx_record_types.h"
@@ -9,7 +10,6 @@
 #include "ir_data_actions.h"
 #include "expression_operands.h"
 
-int parse_initializer_element(void);
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
@@ -52,7 +52,7 @@ void initialize_scalar(SdsTypeHeader *declared_type)
 
   size_bytes = backend_type_size_bytes(declared_type);
   node_mark = allocate_expression();
-  value_node = (SdsExpression *)parse_initializer_element();
+  value_node = parse_initializer_element();
   type_header = *declared_type;
   if ( derivation_has_kind8(declared_type) )
   {

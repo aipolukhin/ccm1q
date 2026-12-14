@@ -1,10 +1,10 @@
 /* Creates a code-zero replay marker containing the presumed and physical names as consecutive strings. */
 #include "compiler_abi.h"
+#include "scanner_text.h"
 #include "cxx_parse_state.h"
 
 SdsSavedToken **allocate_saved_token(SdsSavedToken **);
 extern char presumed_name_known;
-extern const SdsScannedTokenText *scanned_token;
 size_t lib_strlen(const char *);
 extern char presumed_file_name[];
 extern char source_file_name[1032];

@@ -1,10 +1,10 @@
 /* Builds the callee node, resolves the member call arguments and emits the call. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 
 SdsExpression *cxx_resolve_member_call_arguments(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int, unsigned int *);
-extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
 

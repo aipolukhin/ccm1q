@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
+#include "expression_parser.h"
 #include "assembly_output.h"
 #include "symbol_lookup.h"
 #include "driver_diagnostics.h"
@@ -26,7 +28,6 @@ extern int cxx_pending_names;
 extern int cxx_pending_names_count;
 int cxx_member_access_specifier(int *);
 extern int member_access_current;
-int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
 void cxx_access_declaration(SdsSymbol *, int);
 extern char str_access_declaration_must_be_follo[];
 int next_token(void);
@@ -80,7 +81,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 void cxx_check_union_member(SdsTypeHeader *);
 char *backend_save_operand_text(char *Source);
-unsigned char *parse_nested(int, int);
 extern char str_field_width_must_be_positive[];
 extern char str_field_width_must_be_integral_con[];
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
@@ -94,7 +94,6 @@ unsigned int mark_parameters(SdsTypeHeader *type_header);
 extern char str_union_may_not_have_virtual_funct[];
 int cxx_declare_member_function(char, char, SdsTypeHeader *, int, int, char);
 int unget_token(void);
-int expect_token(int);
 extern int cxx_lookup_pending;
 char *lib_strcpy(char *Destination, const char *Source);
 int begin_parameter_scope(SdsSymbol *);
@@ -106,7 +105,7 @@ const char *aggregate_kind_text(int allocation_mode);
 extern char str_invalid_empty[];
 int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int friend_list, int private_by_default, int base_list)
 {
-  unsigned char *field_width_expression;
+  SdsExpression *field_width_expression;
   int result;
   const char *aggregate_text;
   char *saved_identifier_text;

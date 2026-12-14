@@ -41,7 +41,7 @@ void backend_materialize_expression(SdsExpression *node, int mode)
     stack_offset = allocate_frame_slot(&slot_type, 0);
     stack_delta -= allocation_size;
     frame_address = frame_off(stack_offset, &slot_type);
-    materialized = (SdsExpression *)make_indirection(&frame_address->type_header.kind_qualifiers);
+    materialized = make_indirection(&frame_address->type_header.kind_qualifiers);
     materialized->flags |= 1u;
     materialized->spill_record = 0;
     if ( node->opcode == EXPR_REGISTER && node->register_id == (unsigned int)-1 )

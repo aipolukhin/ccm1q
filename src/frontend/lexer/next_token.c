@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "listing_text.h"
 #include "scanner_text.h"
 #include "cxx_parse_state.h"
@@ -12,8 +13,6 @@ extern int previous_token_position;
 extern int token_position;
 extern int diagnostic_position;
 extern char position_saved;
-int get_token(void);
-extern int scanned_token;
 SdsSavedToken *record_scanned_token(SdsTokenReplay *, int);
 extern SdsTokenReplay *token_recording_stream;
 extern SdsTokenReplay *recording_stream_at_unget;
@@ -39,9 +38,9 @@ int next_token(void)
   {
     was_pushed_back = position_saved;
     scanned_kind = get_token();
-    listing_source_line(((const SdsScannedTokenText *)scanned_token)->position);
+    listing_source_line(scanned_token->position);
     previous_token_position = token_position;
-    token_position = ((const SdsScannedTokenText *)scanned_token)->position;
+    token_position = scanned_token->position;
     if ( token_recording_stream && (!was_pushed_back || !recording_stream_at_unget) )
       record_scanned_token(token_recording_stream, scanned_kind);
     return scanned_kind;

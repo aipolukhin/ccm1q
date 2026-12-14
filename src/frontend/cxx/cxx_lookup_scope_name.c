@@ -1,5 +1,6 @@
 /* Consumes class qualifiers before ::, resolving each name through the active scope list, base classes and access checks. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "cxx_parse_state.h"
@@ -13,7 +14,6 @@ extern char identifier_text;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_maximum_number_of_class_qualifie[];
-char *copy_token_name(void);
 int unget_token(void);
 
 

@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
+#include "expression_parser.h"
 #include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
@@ -20,7 +22,6 @@ unsigned int add_data_pad(int, int);
 extern char str_initstr_bckwrd[];
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
-SdsExpression *parse_initializer_element(void);
 extern char str_field_initializer_must_be_consta[];
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
@@ -29,7 +30,6 @@ unsigned int describe_type_text(SdsTypeHeader *);
 extern char str_unknown_dimension_of_array_in[];
 int layout_initializer_type(SdsTypeHeader *type_header);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-int expect_token(int);
 int peek_token(void);
 int header_is_function(SdsTypeHeader *type_header);
 extern char str_initstr_field[];

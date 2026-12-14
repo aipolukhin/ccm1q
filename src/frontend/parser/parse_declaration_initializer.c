@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
+#include "expression_parser.h"
 #include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
@@ -18,11 +20,9 @@ extern int initializer_has_code;
 int next_token(void);
 extern int cxx_constructor_initializer;
 int unget_token(void);
-int expect_token(int);
 int peek_token(void);
 int layout_initializer_type(SdsTypeHeader *type_header);
 void finish_initializer(void);
-SdsExpression *parse_postfix_value(int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char str_cannot_use_initializer_with_a[];
 extern char anonymous_name_a[4];
@@ -34,7 +34,6 @@ short push_new_scope(void);
 void advance_scope_stack(void);
 extern char anonymous_name_c[4];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *parse_nested(int, int);
 unsigned int place_new_label(int);
 extern int home_frames_off;
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);

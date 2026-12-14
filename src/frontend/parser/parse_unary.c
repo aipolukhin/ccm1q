@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
+#include "expression_parser.h"
 #include "driver_diagnostics.h"
 #include "declarator_types.h"
 #include "expression_operands.h"
@@ -7,20 +9,12 @@
 #include "options_file.h"
 
 int next_token(void);
-unsigned int parse_unary_value(int);
-unsigned int make_unary_plus(SdsExpression *node);
 int cxx_resolve_unary_operator(int, SdsExpression **, unsigned char *, int);
 extern char str_cannot_take_the_address_of_a_cas[];
-unsigned int make_address_of(SdsExpression *);
-unsigned int make_increment(SdsExpression *, unsigned int, unsigned int);
-unsigned int make_complement(SdsExpression *node);
 SdsExpression *cxx_parse_new_expression(int global_scope);
 extern char str_type_definition_not_allowed_in_t[];
-unsigned int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned int);
 extern char str_storage_class_invalid_in_type_na[];
-unsigned int parse_expression(int);
 extern int identifier_pending;
-unsigned int expect_token(int);
 int unget_token(void);
 int sizeof_units(SdsTypeHeader *type_header);
 extern char str_sizeof_has_value_zero[];
@@ -28,7 +22,6 @@ extern short char_type_width;
 extern SdsTypeHeader *sizeof_result_type;
 void normalize_constant(SdsExpression *node);
 SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_scope, int array_delete);
-SdsTypeHeader *parse_postfix_expression(int, unsigned char *, int);
 SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
 {
   SdsExpression *result;
@@ -54,21 +47,21 @@ SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
   switch ( token )
   {
     case TOKEN_PLUS:
-      operand = (SdsExpression *)parse_unary_value(operand_flags);
+      operand = parse_unary_value(operand_flags);
       if ( compiler_options.dialect && cxx_resolve_unary_operator(token, &operand, pending_indirection, 0) )
         result = operand;
       else
-        result = (SdsExpression *)make_unary_plus(operand);
+        result = make_unary_plus(operand);
       break;
     case TOKEN_MINUS:
-      operand = (SdsExpression *)parse_unary_value(operand_flags);
+      operand = parse_unary_value(operand_flags);
       if ( compiler_options.dialect && cxx_resolve_unary_operator(token, &operand, pending_indirection, 0) )
         result = operand;
       else
         result = make_negate(operand);
       break;
     case TOKEN_AMPERSAND:
-      operand = (SdsExpression *)parse_unary(operand_flags, operand_indirection);
+      operand = parse_unary(operand_flags, operand_indirection);
       if ( (operand->flags & EXPR_EXPLICIT_CAST) != 0 )
         ccm_raw_template_message(str_cannot_take_the_address_of_a_cas);
       if ( compiler_options.dialect && cxx_resolve_unary_operator(token, &operand, operand_indirection, 0) )
@@ -78,46 +71,46 @@ SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
       else
       {
         if ( operand_indirection[0] )
-          operand = (SdsExpression *)make_address_of(operand);
+          operand = make_address_of(operand);
         else
           operand = make_address_of_function(operand);
         result = operand;
       }
       break;
     case TOKEN_STAR:
-      operand = (SdsExpression *)parse_unary_value(operand_flags);
+      operand = parse_unary_value(operand_flags);
       if ( compiler_options.dialect && cxx_resolve_unary_operator(token, &operand, pending_indirection, 0) )
         result = operand;
       else
-        result = (SdsExpression *)make_indirection(operand);
+        result = make_indirection(operand);
       break;
     case TOKEN_EXCLAMATION:
-      operand = (SdsExpression *)parse_unary_value(operand_flags);
+      operand = parse_unary_value(operand_flags);
       if ( compiler_options.dialect && cxx_resolve_unary_operator(token, &operand, pending_indirection, 0) )
         result = operand;
       else
         result = make_logical_not(operand);
       break;
     case TOKEN_INCREMENT:
-      operand = (SdsExpression *)parse_unary_value(operand_flags);
+      operand = parse_unary_value(operand_flags);
       if ( compiler_options.dialect && cxx_resolve_unary_operator(token, &operand, pending_indirection, 0) )
         result = operand;
       else
-        result = (SdsExpression *)make_increment(operand, 1, 0);
+        result = make_increment(operand, 1, 0);
       break;
     case TOKEN_DECREMENT:
-      operand = (SdsExpression *)parse_unary_value(operand_flags);
+      operand = parse_unary_value(operand_flags);
       if ( compiler_options.dialect && cxx_resolve_unary_operator(token, &operand, pending_indirection, 0) )
         result = operand;
       else
-        result = (SdsExpression *)make_increment(operand, 0, 0);
+        result = make_increment(operand, 0, 0);
       break;
     case TOKEN_TILDE:
-      operand = (SdsExpression *)parse_unary_value(operand_flags);
+      operand = parse_unary_value(operand_flags);
       if ( compiler_options.dialect && cxx_resolve_unary_operator(token, &operand, pending_indirection, 0) )
         result = operand;
       else
-        result = (SdsExpression *)make_complement(operand);
+        result = make_complement(operand);
       break;
     case TOKEN_SCOPE:
       token = next_token();
@@ -145,12 +138,12 @@ SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
         {
           if ( identifier_pending )
           {
-            operand = (SdsExpression *)parse_expression(operand_flags | 1);
+            operand = parse_expression(operand_flags | SDS_EXPRESSION_HAVE_IDENTIFIER);
             identifier_pending = 0;
           }
           else
           {
-            operand = (SdsExpression *)parse_expression(operand_flags);
+            operand = parse_expression(operand_flags);
           }
           copy_type_header(&sizeof_type, operand);
         }
@@ -159,7 +152,7 @@ SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
       else
       {
         unget_token();
-        operand = (SdsExpression *)parse_unary_value(operand_flags);
+        operand = parse_unary_value(operand_flags);
         copy_type_header(&sizeof_type, operand);
       }
       size_value = sizeof_units(&sizeof_type);
@@ -183,7 +176,7 @@ parse_delete_expression:
       {
         unget_token();
       }
-      operand = (SdsExpression *)parse_unary_value(operand_flags);
+      operand = parse_unary_value(operand_flags);
       result = (SdsExpression *)cxx_make_delete_expression(operand, global_scope, array_delete);
       break;
     case TOKEN_KEYWORD_NEW:
@@ -193,7 +186,7 @@ parse_delete_expression:
 parse_postfix_operand:
       if ( (parse_flags & 1) == 0 )
         unget_token();
-      result = (SdsExpression *)parse_postfix_expression(parse_flags, pending_indirection, global_scope);
+      result = parse_postfix_expression(parse_flags, pending_indirection, global_scope);
       break;
   }
   return result;

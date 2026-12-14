@@ -5,6 +5,11 @@
 #include "frontend_scope.h"
 #include "scanner_text.h"
 
+#ifndef CCM1Q_DATA_SECTION
+extern SdsExpression *cxx_call_object;
+extern SdsSymbol *cxx_call_base_path;
+#endif
+
 enum {
     CXX_CLASS_SCOPE_LIMIT = 16,
     CXX_CALL_ARGUMENT_LIMIT = 64,
@@ -126,5 +131,6 @@ _Static_assert(sizeof(SdsVirtualCastThunkGroup) == 64, "virtual cast thunk group
 
 void cxx_append_identifier_component(const char *component);
 void cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
+void cxx_parse_default_argument(SdsSymbol *formal_parameter, int argument_position);
 
 #endif

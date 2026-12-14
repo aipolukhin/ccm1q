@@ -1,5 +1,6 @@
 /* Declares a member or friend function, handles constructor, destructor and conversion forms, records virtual overrides, and saves an inline or synthesized body. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "assembly_output.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
@@ -71,7 +72,6 @@ extern SdsTokenReplay cxx_inline_recording_stream;
 SdsTokenReplay *initialize_token_replay(SdsTokenReplay *stream);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern int home_frames_off;
-char *copy_token_name(void);
 void *cxx_record_pending_name(SdsNameListBlock **pending);
 extern SdsNameListBlock *cxx_pending_names;
 extern char str_member_function_for_local_class_m[];

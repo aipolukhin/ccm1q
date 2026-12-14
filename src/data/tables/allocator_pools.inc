@@ -81,7 +81,7 @@ static char text_v_objrefs_ld[24] CCM1Q_DATA_AT(text_v_objrefs_ld) = "v_objrefs 
 static char text_v_tmrg_ld[24] CCM1Q_DATA_AT(text_v_tmrg_ld) = "v_tmrg           %ld\n";
 static uint8_t names_to_save CCM1Q_DATA_AT(names_to_save) = 1;
 CCM1Q_ZERO_SPAN(3);
-static uint32_t scanned_token CCM1Q_DATA_AT(scanned_token) = 0;
+static SdsScannedTokenText *scanned_token CCM1Q_DATA_AT(scanned_token) = 0;
 static struct CcmIncludeEntry *include_stack CCM1Q_DATA_AT(include_stack) = 0;
 static uint32_t listing_stack CCM1Q_DATA_AT(listing_stack) = 0;
 static uint32_t presumed_name_depth CCM1Q_DATA_AT(presumed_name_depth) = 0;

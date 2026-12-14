@@ -100,7 +100,7 @@ SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, vo
   if ( left_operand->opcode == EXPR_CONDITIONAL || left_operand->opcode == EXPR_CONDITIONAL_EFFECTS )
   {
     conditional_address = (unsigned char *)cxx_member_address(left_operand);
-    left_operand = (SdsExpression *)make_indirection(conditional_address);
+    left_operand = make_indirection(conditional_address);
   }
   switch ( assignment_opcode )
   {

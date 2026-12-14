@@ -1,11 +1,11 @@
 /* Prepare direct or replayed literal text for character decoding. */
 #include "compiler_abi.h"
+#include "scanner_text.h"
 #include "cxx_parse_state.h"
 
 extern char *char_constant_cursor;
 extern SdsTokenReplay *replayed_token_list;
 extern const SdsTokenTextFragment *char_constant_next_cell;
-extern SdsScannedTokenText *scanned_token;
 extern char char_constant_quote;
 void reset_string_char_state(void);
 void begin_char_constant(void)

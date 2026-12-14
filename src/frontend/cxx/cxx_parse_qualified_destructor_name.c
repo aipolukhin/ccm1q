@@ -1,10 +1,10 @@
 /* Consumes the complement token and class identifier and verifies that the destructor name matches the innermost qualifier. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 
-char *copy_token_name(void);
 extern char str_destructor_name_mismatch[];
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;

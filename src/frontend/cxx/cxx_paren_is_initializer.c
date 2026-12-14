@@ -1,11 +1,11 @@
 /* Speculatively reads tokens past the left parenthesis to distinguish an initializer from a function declarator and restores lookahead state. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 
 char *cxx_begin_declarator_lookahead(SdsDeclaratorLookahead *);
 int next_token(void);
-char *copy_token_name(void);
 int peek_token(void);
 void cxx_restore_declarator_lookahead(const SdsDeclaratorLookahead *);
 int cxx_is_noninitializer_prefix(int);

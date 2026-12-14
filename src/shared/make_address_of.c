@@ -9,13 +9,13 @@
 extern char str_need_pointer_operand_for_o[];
 extern char str_cannot_take_address_of_register[];
 int cxx_note_addressed_symbol(SdsExpression *, int);
-int make_address_of(unsigned char *operand)
+SdsExpression *make_address_of(SdsExpression *operand)
 {
   SdsExpression *address_operand = decay_operand(operand);
   if ( !header_is_pointer(&address_operand->type_header) )
   {
     ccm_raw_template_message(str_need_pointer_operand_for_o);
-    return (int)make_int_constant(0);
+    return make_int_constant(0);
   }
   if ( address_operand->opcode == EXPR_VARIABLE
     || compiler_options.dialect && (address_operand->opcode == EXPR_SYMBOL || address_operand->opcode == EXPR_PC_RELATIVE_SYMBOL) )
@@ -26,7 +26,7 @@ int make_address_of(unsigned char *operand)
       if ( !compiler_options.dialect )
       {
         ccm_raw_template_message(str_cannot_take_address_of_register);
-        return (int)make_int_constant(0);
+        return make_int_constant(0);
       }
       symbol->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
     }
@@ -35,5 +35,5 @@ int make_address_of(unsigned char *operand)
     else
       symbol->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
   }
-  return (int)address_operand;
+  return address_operand;
 }

@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
+#include "expression_parser.h"
 #include "expression_operands.h"
 
-int apply_pending_indirection(unsigned char *node, unsigned char *pending)
+SdsExpression *apply_pending_indirection(SdsExpression *node, unsigned char *pending)
 {
   if ( !*pending )
-    return (int)node;
+    return node;
   *pending = 0;
-  return (int)make_indirection(node);
+  return make_indirection(node);
 }

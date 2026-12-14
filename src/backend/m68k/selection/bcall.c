@@ -5,7 +5,6 @@
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-extern int diagnostic_function_symbol;
 extern char str_empty_name;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_bcall_no_barg[];
@@ -22,7 +21,7 @@ extern int function_call_count;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
 {
   const char *diagnostic_prefix;
-  int saved_diagnostic_symbol;
+  SdsSymbol *saved_diagnostic_symbol;
   int pushed_argument_bytes;
   char *callee_name;
   bool has_prototype;
@@ -34,7 +33,7 @@ SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
   SdsTypeHeader callee_type;
   SdsSymbol *callee_symbol;
 
-  callee_symbol = (SdsSymbol *)diagnostic_function_symbol;
+  callee_symbol = diagnostic_function_symbol;
   if ( callee_symbol )
     callee_name = callee_symbol->name;
   else
@@ -81,7 +80,7 @@ SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
       }
     }
   }
-  callee_symbol = (SdsSymbol *)diagnostic_function_symbol;
+  callee_symbol = diagnostic_function_symbol;
   if ( callee_symbol )
     callee_name = callee_symbol->name;
   else

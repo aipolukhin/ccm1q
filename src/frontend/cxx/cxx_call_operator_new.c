@@ -12,7 +12,6 @@ extern char str_operator_new_2[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
-extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 extern char str_newcall[];
 SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record)

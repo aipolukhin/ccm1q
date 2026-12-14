@@ -1,12 +1,12 @@
 /* Recognizes built-in and qualified type names during declaration lookahead. Updates the input token on the qualified path. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "cxx_parse_state.h"
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
 
 extern SdsClassLookupState cxx_class_depth;
 int next_token(void);
-char *copy_token_name(void);
 extern int cxx_lookahead_name_copied;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_lookahead_type(int, SdsClassLookupState *);

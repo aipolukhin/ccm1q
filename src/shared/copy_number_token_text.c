@@ -7,14 +7,13 @@ char *lib_strncpy(char *Destination, const char *Source, size_t Count);
 extern char identifier_text;
 extern SdsTokenReplay *replayed_token_list;
 char *lib_strcpy(char *Destination, const char *Source);
-extern int scanned_token;
 size_t lib_strlen(const char *Str);
 char *lib_strncat(char *Destination, const char *Source, size_t Count);
 extern char str_numeric_token_overflows_buffer[];
 char *lib_strcat(char *Destination, const char *Source);
 void copy_number_token_text(void)
 {
-  const SdsScannedTokenText *token = (const SdsScannedTokenText *)scanned_token;
+  const SdsScannedTokenText *token = scanned_token;
   size_t Count;
   const SdsTokenTextFragment *fragment;
 

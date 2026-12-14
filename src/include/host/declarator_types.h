@@ -3,6 +3,8 @@
 
 #include "../compiler_records.h"
 
+int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_class,
+                          unsigned char *inline_specifier, unsigned char *linkage);
 int parse_declared_type(const SdsTypeHeader *specifier, SdsTypeHeader *declared, int flags);
 int parse_parameter_type(const SdsTypeHeader *specifier, SdsTypeHeader *declared, int flags);
 int encode_class_name(SdsSymbol *symbol, char *buffer, int position, int buffer_size);

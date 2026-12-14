@@ -71,7 +71,7 @@ static uint32_t spill_open_tail_storage CCM1Q_DATA_AT(spill_open_tail_storage) =
 CCM1Q_ZERO_SPAN(16);
 static uint32_t token_literal_next_cell_storage CCM1Q_DATA_AT(token_literal_next_cell_storage) = 0;
 static uint32_t token_literal_cursor_storage CCM1Q_DATA_AT(token_literal_cursor_storage) = 0;
-static uint8_t token_message_buffer[64] CCM1Q_DATA_AT(token_message_buffer) = {0};
+static char token_message_buffer[64] CCM1Q_DATA_AT(token_message_buffer) = {0};
 static char peep_window_move_l_line[256] CCM1Q_DATA_AT(peep_window_move_l_line) = {0};
 static enum PeepholeState peephole_state CCM1Q_DATA_AT(peephole_state) = PEEPHOLE_IDLE;
 CCM1Q_ZERO_SPAN(4);

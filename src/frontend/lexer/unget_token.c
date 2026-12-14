@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "cxx_parse_state.h"
 
 char *unread_replayed_token(SdsTokenReplay *);
 extern SdsTokenReplay *replayed_token_list;
 extern SdsTokenReplay *token_replay_list;
-int unget_token_words(void);
 extern SdsTokenReplay *recording_stream_at_unget;
 extern SdsTokenReplay *token_recording_stream;
 extern int token_position;

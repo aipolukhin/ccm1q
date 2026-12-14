@@ -1,7 +1,7 @@
 /* Gives the leading node a pointer type and pairs it with the requested offset expression. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 
-SdsExpression *make_member_offset_constant(unsigned int, SdsTypeHeader *source);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type)
 {

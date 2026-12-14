@@ -11,7 +11,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-SdsExpression *make_address_of(SdsExpression *);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);

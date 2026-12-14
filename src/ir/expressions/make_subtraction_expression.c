@@ -10,7 +10,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void normalize_constant(SdsExpression *node);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader *pointer_difference_type;
-int make_division_expression(SdsExpression *node, SdsExpression *, int);
 extern char str_cannot_subtract_pointers_to_diff[];
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
@@ -68,7 +67,7 @@ SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *
       element_size = backend_type_size_bytes(&pointee_or_common_type);
       element_size_constant = make_typed_constant(element_size, address_int_type);
       address_difference = make_subtraction_expression(left_address, right_address);
-      element_difference = (SdsExpression *)make_division_expression(address_difference, element_size_constant, 1);
+      element_difference = make_division_expression(address_difference, element_size_constant, 1);
       return backend_convert_expression_type(element_difference, difference_type);
     }
     else

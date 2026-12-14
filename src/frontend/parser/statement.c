@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
+#include "expression_parser.h"
 #include "assembly_output.h"
 #include "host_scalar_types.h"
 #include "driver_diagnostics.h"
@@ -42,7 +44,6 @@ extern int statement_kinds_seen;
 extern short scope_frame_bytes[64];
 unsigned int warn_and_clear_unreachable_statement(int);
 int cxx_begin_full_expression(void);
-SdsExpression *parse_expression(int);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
 extern int cxx_temporaries_pending;
 unsigned int place_new_label(int);
@@ -50,7 +51,6 @@ void append_expression_sequence(SdsExpression **, SdsExpression *);
 extern int single_expression_record;
 SdsAction *add_statement_expression(int);
 extern char no_effect_warning;
-int expect_token(int);
 int cxx_declaration_follows(int, int);
 extern char str_blknest[];
 int compound_statement(int);
@@ -86,7 +86,6 @@ extern char keyword_for_text[];
 int push_diagnostic_position(int);
 int pop_diagnostic_position(void);
 SdsAction *add_scope_end(void);
-char *copy_token_name(void);
 int close_with_labelled_jump(int, int);
 extern char str_goto_needs_label_identifier[];
 extern char keyword_if_text[];

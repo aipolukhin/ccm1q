@@ -1,5 +1,7 @@
 /* Read the next literal character through continuation cells and adjacent strings. */
 #include "compiler_abi.h"
+#include "scanner_text.h"
+#include "scanner_token_source.h"
 #include "cxx_parse_state.h"
 
 int decode_string_char(char **cursor, char *end_flag);
@@ -9,10 +11,8 @@ int unget_token(void);
 int next_token(void);
 extern SdsTokenReplay *replayed_token_list;
 extern const SdsTokenTextFragment *char_constant_next_cell;
-extern SdsScannedTokenText *scanned_token;
 int next_char_constant_char(unsigned char *at_end)
 {
-    enum { STRING_TOKEN = 58 };
     for (;;)
     {
         int decoded_character = decode_string_char(&char_constant_cursor, (char *)at_end);
@@ -23,7 +23,7 @@ int next_char_constant_char(unsigned char *at_end)
         {
             if (char_constant_quote != '"')
                 return decoded_character;
-            if (next_token() != STRING_TOKEN)
+            if (next_token() != TOKEN_STRING_LITERAL)
             {
                 unget_token();
                 return decoded_character;

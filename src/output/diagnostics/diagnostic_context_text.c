@@ -4,7 +4,6 @@
 extern char diagnostic_context_buffer;
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_function_name_context[];
-extern SdsSymbol *diagnostic_function_symbol;
 extern char str_no_function_name[4];
 char *lib_strchr(const char *Str, int Val);
 extern char str_argument[];

@@ -1,15 +1,9 @@
 #include "compiler_abi.h"
-#include "expression_operands.h"
+#include "expression_parser.h"
 
-unsigned int parse_postfix_expression(int, unsigned char *, unsigned int);
-int parse_postfix_value(int parse_flags)
+SdsExpression *parse_postfix_value(int parse_flags)
 {
-  unsigned char *node;
-  unsigned char pending[4];
-
-  node = (unsigned char *)parse_postfix_expression(parse_flags, pending, 0);
-  if ( pending[0] )
-    return (int)make_indirection(node);
-  else
-    return (int)node;
+  unsigned char pending_indirection;
+  SdsExpression *node = parse_postfix_expression(parse_flags, &pending_indirection, 0);
+  return apply_pending_indirection(node, &pending_indirection);
 }

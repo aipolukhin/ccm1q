@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "scanner_text.h"
+#include "scanner_token_source.h"
 #include "scanner_keywords.h"
 #include "driver_source.h"
 
@@ -7,13 +9,9 @@ extern char presumed_name_known;
 extern int presumed_name_depth;
 extern int listing_line_offset;
 extern int listing_last_line;
-extern int scanned_token;
-extern char first_token_buffer;
-extern int spare_token;
-extern char second_token_buffer;
+extern SdsTokenBuffer first_token_buffer;
+extern SdsTokenBuffer second_token_buffer;
 int set_source_stream(FILE *stream, int first_line);
-short get_token(void);
-int unget_token_words(void);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char saved_presumed_name[1026];
 extern char saved_source_file_name[1040];
@@ -28,8 +26,8 @@ void begin_source_file(CompilerStream *source_stream, char *presumed_source, int
   presumed_name_depth = 0;
   listing_line_offset = 0;
   listing_last_line = 0;
-  scanned_token = (int)&first_token_buffer;
-  spare_token = (int)&second_token_buffer;
+  scanned_token = &first_token_buffer.token;
+  spare_token = &second_token_buffer.token;
   srcpath_directory[0] = 0;
   presumed_file_name[0] = 0;
   source_file_name[0] = 0;

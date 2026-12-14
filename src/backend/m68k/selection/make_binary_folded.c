@@ -9,7 +9,6 @@ int integer_kind_code(SdsTypeHeader *type_header);
 int fits_kind(int, int, int);
 extern short ccm_type_widths[];
 extern int low_bit_masks[34];
-unsigned int make_complement(SdsExpression *node);
 int nonzero(unsigned int *);
 extern int add_constant_first_threshold;
 extern char keep_single_bit_constant_second;
@@ -106,7 +105,7 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
           if ( opcode == EXPR_BITWISE_XOR )
           {
             operand_type = first->type_header;
-            complemented_first = (SdsExpression *)make_complement(first);
+            complemented_first = make_complement(first);
             return backend_convert_expression_type(complemented_first, &operand_type);
           }
         }

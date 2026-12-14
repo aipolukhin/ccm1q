@@ -1,28 +1,24 @@
 /* Fold the unary operand into a binary or conditional expression
  * according to token precedence and the current C or C++ dialect. */
 #include "compiler_records.h"
+#include "scanner_token_source.h"
+#include "expression_parser.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 #include "options_file.h"
 
 typedef struct SdsExpression SdsExpression;
 
-SdsExpression *parse_unary(int parse_flags, ccm1q_u8 *pending_indirection);
-SdsExpression *parse_nested(int minimum_precedence, int parse_flags);
-SdsExpression *apply_pending_indirection(SdsExpression *node, ccm1q_u8 *pending_indirection);
 SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_pointer, int through_pointer);
 unsigned int filter_operator_token(int minimum_precedence);
 int next_token(void);
 int unget_token(void);
 int cxx_resolve_binary_operator(int, SdsExpression **, unsigned char *, SdsExpression **);
 void cxx_convert_condition(SdsExpression **, char);
-int expect_token(int token);
 
 extern ccm1q_u8 no_effect_reported;
 extern ccm1q_u32 cxx_nested_expression_depth;
 
-SdsExpression *parse_operator(
-    int minimum_precedence, int parse_flags, ccm1q_u8 *pending_indirection);
 SdsExpression *parse_operator(
     int minimum_precedence, int parse_flags, ccm1q_u8 *pending_indirection)
 {
@@ -66,7 +62,7 @@ SdsExpression *parse_operator(
                     --cxx_nested_expression_depth;
 
                 if (compiler_options.dialect &&
-                    !(token == TOKEN_COMMA && (parse_flags & 2)) &&
+                    !(token == TOKEN_COMMA && (parse_flags & SDS_EXPRESSION_KEEP_ARGUMENT_COMMAS)) &&
                     token != TOKEN_DOT_STAR &&
                     cxx_resolve_binary_operator((int)token, (SdsExpression **)&left, pending_indirection, (SdsExpression **)&right))
                     continue;
@@ -86,7 +82,7 @@ SdsExpression *parse_operator(
                     left = (SdsExpression *)make_member_access((SdsExpression *)left, (SdsExpression *)right, token == TOKEN_ARROW_STAR);
                 } else {
                     selected_opcode = node_opcode;
-                    if (token == TOKEN_COMMA && (parse_flags & 2))
+                    if (token == TOKEN_COMMA && (parse_flags & SDS_EXPRESSION_KEEP_ARGUMENT_COMMAS))
                         selected_opcode = EXPR_COMMA_KEEP_OPERANDS;
                     left = make_binary_expression(selected_opcode, left, right);
                 }

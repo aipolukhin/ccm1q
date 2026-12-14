@@ -1,5 +1,8 @@
 /* Resolve an operator overload and build a call for its arguments and object. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
+#include "driver_diagnostics.h"
+#include "expression_parser.h"
 #include "cxx_parse_state.h"
 #include "symbol_lookup.h"
 #include "type_queries.h"
@@ -15,8 +18,6 @@ SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int l
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 int cxx_rank_operator_argument(const SdsSymbol *, SdsTypeHeader *, SdsExpression *, int formal_index);
 int unget_token(void);
-SdsExpression *parse_expression(int);
-int expect_token(int);
 int next_token(void);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 SdsExpression *cxx_resolve_member_call(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags);
@@ -25,7 +26,6 @@ extern char cxx_selected_operator_left_rank;
 extern char selected_call_ranks;
 extern char cxx_selected_operator_right_rank;
 extern char final_operator_right_rank;
-extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 void cxx_after_call(SdsExpression **result_slot);
 int cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);

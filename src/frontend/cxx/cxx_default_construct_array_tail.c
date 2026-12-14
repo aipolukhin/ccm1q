@@ -13,7 +13,6 @@ extern int initializer_not_file_scope;
 extern int initializer_has_code;
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int make_address_of(unsigned char *expression);
 void redirect_static_initializer_actions(int action_kind);
 SdsAction *add_data_pad(unsigned int space, unsigned int size);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
@@ -38,7 +37,7 @@ void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int 
     SdsExpression *object_address;
     if (initializer_symbol->record_class == SDS_SYMBOL_FRAME_OBJECT) {
         SdsExpression *object = make_variable_node(initializer_symbol);
-        object_address = (SdsExpression *)make_address_of((unsigned char *)object);
+        object_address = make_address_of(object);
     } else {
         if (initializer_space_kind == 4)
             redirect_static_initializer_actions(17);

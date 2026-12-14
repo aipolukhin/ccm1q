@@ -1,11 +1,11 @@
 /* Copies the text of token codes 57 through 60 from the scanner and its continuation pieces. */
 #include "compiler_abi.h"
+#include "scanner_text.h"
 #include "cxx_parse_state.h"
 
 size_t replay_token_text_size(void);
 char **allocate_saved_token_text(char **, unsigned int);
 char *lib_strcpy(char *, const char *);
-extern const SdsScannedTokenText *scanned_token;
 char *lib_strcat(char *, const char *);
 char *copy_replay_token_text(int token)
 {

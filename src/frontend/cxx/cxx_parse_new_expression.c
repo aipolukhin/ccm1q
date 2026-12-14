@@ -1,5 +1,7 @@
 /* Parse an optional placement list, type and initializer for new. Build scalar or vector allocation and any guarded initialization. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
+#include "expression_parser.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "cxx_record_types.h"
@@ -27,9 +29,6 @@ int next_token(void);
 int unget_token(void);
 int peek_token(void);
 int cxx_type_name_follows(void);
-SdsExpression *parse_expression(int parser_flags);
-int expect_token(int token);
-int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_class_out, unsigned char *inline_out, unsigned char *linkage_out);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int header_is_function(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);

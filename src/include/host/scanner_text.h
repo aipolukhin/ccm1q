@@ -1,7 +1,7 @@
 #ifndef CCM1Q_SCANNER_TEXT_H
 #define CCM1Q_SCANNER_TEXT_H
 
-enum { SCANNER_TOKEN_BYTES = 56 };
+enum { SCANNER_TOKEN_BYTES = 56, SCANNER_IDENTIFIER_BYTES = 256 };
 
 typedef struct SdsTokenTextFragment {
     const struct SdsTokenTextFragment *next;
@@ -31,6 +31,10 @@ typedef union SdsTokenBuffer {
 
 _Static_assert(sizeof(SdsTokenBuffer) == SCANNER_TOKEN_BYTES, "scanner token buffer");
 
+#ifndef CCM1Q_DATA_SECTION
+extern SdsScannedTokenText *scanned_token;
+extern SdsScannedTokenText *spare_token;
+#endif
 extern SdsScannedTokenText *current_token;
 extern char *token_text_cursor;
 extern int token_text_room;

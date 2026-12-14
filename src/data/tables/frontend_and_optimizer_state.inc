@@ -141,8 +141,8 @@ static uint32_t frame_object_bytes CCM1Q_DATA_AT(frame_object_bytes) = 0;
 static uint8_t temporaries_closed CCM1Q_DATA_AT(temporaries_closed) = 0;
 static uint8_t no_effect_reported CCM1Q_DATA_AT(no_effect_reported) = 0;
 CCM1Q_ZERO_SPAN(2);
-static uint32_t cxx_call_object CCM1Q_DATA_AT(cxx_call_object) = 0;
-static uint32_t cxx_call_object_flags CCM1Q_DATA_AT(cxx_call_object_flags) = 0;
+static SdsExpression *cxx_call_object CCM1Q_DATA_AT(cxx_call_object) = 0;
+static SdsSymbol *cxx_call_base_path CCM1Q_DATA_AT(cxx_call_base_path) = 0;
 static uint32_t symbol_use_limit_message CCM1Q_DATA_AT(symbol_use_limit_message) = 0;
 static uint32_t symbol_use_limit_active CCM1Q_DATA_AT(symbol_use_limit_active) = 0;
 static uint16_t symbol_use_limit_position CCM1Q_DATA_AT(symbol_use_limit_position) = 0;
@@ -240,7 +240,7 @@ static struct SdsGotoLabel *label_list CCM1Q_DATA_AT(label_list) = 0;
 CCM1Q_ZERO_SPAN(4);
 static int16_t scope_frame_bytes[64] CCM1Q_DATA_AT(scope_frame_bytes) = {0};
 static uint32_t block_nesting_depth CCM1Q_DATA_AT(block_nesting_depth) = 0;
-static uint32_t diagnostic_function_symbol CCM1Q_DATA_AT(diagnostic_function_symbol) = 0;
+static SdsSymbol *diagnostic_function_symbol CCM1Q_DATA_AT(diagnostic_function_symbol) = 0;
 static SdsBlockScope *current_block_scope CCM1Q_DATA_AT(current_block_scope) = 0;
 static uint8_t has_inline_asm CCM1Q_DATA_AT(has_inline_asm) = 0;
 CCM1Q_ZERO_SPAN(3);
@@ -401,7 +401,7 @@ CCM1Q_DATA_ALIAS(frame_object_bytes, frame_object_bytes, 0)
 CCM1Q_DATA_ALIAS(temporaries_closed, temporaries_closed, 0)
 CCM1Q_DATA_ALIAS(no_effect_reported, no_effect_reported, 0)
 CCM1Q_DATA_ALIAS(cxx_call_object, cxx_call_object, 0)
-CCM1Q_DATA_ALIAS(cxx_call_object_flags, cxx_call_object_flags, 0)
+CCM1Q_DATA_ALIAS(cxx_call_base_path, cxx_call_base_path, 0)
 CCM1Q_DATA_ALIAS(symbol_use_limit_message, symbol_use_limit_message, 0)
 CCM1Q_DATA_ALIAS(symbol_use_limit_active, symbol_use_limit_active, 0)
 CCM1Q_DATA_ALIAS(symbol_use_limit_position, symbol_use_limit_position, 0)

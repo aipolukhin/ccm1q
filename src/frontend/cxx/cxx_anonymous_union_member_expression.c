@@ -8,7 +8,6 @@
 #include "symbol_kinds.h"
 
 int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
-int make_address_of(unsigned char *);
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
 int lib_strcmp(const char *, const char *);
@@ -29,7 +28,7 @@ SdsExpression *cxx_anonymous_union_member_expression(const SdsSymbol *alias)
     SdsExpression *base_address;
     if (backing->record_class == SDS_SYMBOL_FRAME_OBJECT) {
         backing->flags |= 2u;
-        base_address = (SdsExpression *)make_address_of((unsigned char *)make_variable_node(backing));
+        base_address = make_address_of(make_variable_node(backing));
     } else {
         base_address = make_address_of_function(make_symbol_value(backing, &union_type, 0));
     }
@@ -49,5 +48,5 @@ SdsExpression *cxx_anonymous_union_member_expression(const SdsSymbol *alias)
     if (ccm_qualifier_test(&union_type, 0x80, 2))
         add_type_qualifier(&member_type, CCM1Q_TYPE_VOLATILE, SDS_DERIVATION_VOLATILE);
     SdsExpression *offset = cxx_make_offset_argument_pair(base_address, 0, &member_type);
-    return (SdsExpression *)make_indirection((unsigned char *)offset);
+    return make_indirection((unsigned char *)offset);
 }

@@ -11,7 +11,6 @@
 #include "symbol_kinds.h"
 #include "symbol_lookup.h"
 
-extern SdsSymbol *diagnostic_function_symbol;
 int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern SdsNameListBlock *cxx_inline_fragments;
 extern int cxx_saved_inline_count;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "scanner_character_classes.h"
 #include "flow_blocks.h"
 #include "ir_actions.h"
@@ -6,7 +7,6 @@
 extern short char_type_width;
 SdsAction *new_data_string_action(unsigned int, unsigned int, unsigned int);
 void begin_char_constant(void);
-int next_char_constant_char(unsigned char *);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
 
 char *format_number(char *Destination, unsigned int, int);

@@ -1,5 +1,6 @@
 /* Recognize qualified pseudo-destructors and diagnose invalid member access. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "scanner_tokens.h"
@@ -7,9 +8,7 @@
 #include "symbol_kinds.h"
 
 int next_token(void);
-char *copy_token_name(void);
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-int expect_token(int);
 int unget_token(void);
 extern SdsClassLookupState cxx_class_depth;
 extern int cxx_simple_cast_token_count;

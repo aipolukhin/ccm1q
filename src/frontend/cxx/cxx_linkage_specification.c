@@ -1,8 +1,8 @@
 /* Decode the language name through the normal literal reader. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 
 void begin_char_constant(void);
-int next_char_constant_char(unsigned char *at_end);
 int lib_strcmp(const char *, const char *);
 int cxx_linkage_specification(void)
 {

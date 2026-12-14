@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "assembly_output.h"
 #include "driver_diagnostics.h"
 #include "function_codegen.h"
@@ -17,8 +18,6 @@ int peek_token(void);
 int next_token(void);
 int parse_asm_statement(char, int);
 extern int home_frames_off;
-unsigned int expect_token(int);
-int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
 extern char str_valid_only_inside_class[];
 extern char str_virtual[];
 extern char str_friend[];

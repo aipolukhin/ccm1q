@@ -1,5 +1,6 @@
 /* Builds the class or global operator delete call for an object pointer. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "type_queries.h"
 #include "expression_operands.h"
@@ -16,7 +17,6 @@ int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *functi
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
-extern SdsSymbol *diagnostic_function_symbol;
 extern SdsTypeHeader void_type_header;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 short push_numbered_scope(void);

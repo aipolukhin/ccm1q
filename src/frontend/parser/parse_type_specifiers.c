@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "assembly_output.h"
 #include "declarator_types.h"
 #include "driver_diagnostics.h"
@@ -14,7 +15,6 @@ extern int cxx_declaration_seen;
 int next_token(void);
 extern char str_not_followed_by_identifier[];
 int unget_token(void);
-char *copy_token_name(void);
 int find_typedef_symbol(int);
 extern int cxx_access_symbol;
 extern char identifier_text;
@@ -50,7 +50,6 @@ SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
 extern char str_invalid_use_of_type_3[];
 extern char str_redefinition_of_tag[];
-int expect_token(int);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 extern int allocation_size;
 extern int registers_taken;

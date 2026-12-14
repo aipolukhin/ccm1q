@@ -1,5 +1,6 @@
 /* Appends a scanned token, including text when needed, and emits a file-name marker when source context changes. */
 #include "compiler_abi.h"
+#include "scanner_text.h"
 #include "cxx_parse_state.h"
 
 SdsSavedToken *save_token_file_marker(void);
@@ -11,7 +12,6 @@ extern char replay_saved_source_file[1028];
 extern char source_file_name[1032];
 SdsSavedToken **allocate_saved_token(SdsSavedToken **);
 extern char presumed_name_known;
-extern const SdsScannedTokenText *scanned_token;
 char *copy_replay_token_text(int);
 SdsSavedToken *record_scanned_token(SdsTokenReplay *stream, int code)
 {

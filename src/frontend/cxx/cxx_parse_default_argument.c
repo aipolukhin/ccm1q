@@ -1,5 +1,7 @@
 /* Parses and converts a default argument under the default-expression diagnostic state and stores its node and scope marker. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
+#include "expression_parser.h"
 #include "symbol_lookup.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -9,17 +11,15 @@ extern int symbol_use_limit_active;
 extern char *symbol_use_limit_message;
 extern char str_illegal_use_of_auto_or_parameter[];
 extern short symbol_use_limit_position;
-SdsExpression *parse_nested(int, int);
-extern int diagnostic_function_symbol;
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 void *cxx_store_default_argument(SdsSymbol *, SdsSymbol *, SdsNameListBlock **, SdsNameListBlock **, int, int);
 extern SdsNameListBlock *cxx_default_argument_fragments;
 extern SdsNameListBlock *cxx_default_argument_scope_markers;
 extern int default_argument_count;
-int cxx_parse_default_argument(SdsSymbol *formal_parameter, int argument_position)
+void cxx_parse_default_argument(SdsSymbol *formal_parameter, int argument_position)
 {
-  int saved_expression_mode;
+  SdsSymbol *saved_diagnostic_symbol;
   SdsExpression *expression;
   SdsExpression *converted_argument;
   SdsTypeHeader parameter_type;
@@ -30,7 +30,7 @@ int cxx_parse_default_argument(SdsSymbol *formal_parameter, int argument_positio
   symbol_use_limit_position = -1;
   declaration_tail = internal_symbol_tail;
   expression = parse_nested(2, 0);
-  saved_expression_mode = diagnostic_function_symbol;
+  saved_diagnostic_symbol = diagnostic_function_symbol;
   diagnostic_function_symbol = 0;
   copy_type_header(&parameter_type, &formal_parameter->type_header);
   converted_argument = convert_for_assignment(&parameter_type, expression, argument_position);
@@ -52,7 +52,6 @@ int cxx_parse_default_argument(SdsSymbol *formal_parameter, int argument_positio
       &cxx_default_argument_scope_markers,
       formal_parameter->default_argument_slot,
       default_argument_count);
-  diagnostic_function_symbol = saved_expression_mode;
+  diagnostic_function_symbol = saved_diagnostic_symbol;
   symbol_use_limit_active = 0;
-  return saved_expression_mode;
 }

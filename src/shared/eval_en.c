@@ -12,7 +12,6 @@ extern char no_pointer_scaling;
 int is_reference_expression(int);
 SdsExpression *make_comparison_expression(int opcode, SdsExpression *left, SdsExpression *right);
 extern char str_eval_en_unknown_binary_op[];
-SdsExpression *make_complement(SdsExpression *node);
 extern char str_eval_en_unknown_unary_op[];
 
 int eval_en(SdsExpression *tree)

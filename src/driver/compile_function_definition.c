@@ -98,7 +98,6 @@ extern char str_function_definition_not_same_as_d[];
 int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *, int, int);
 extern int token_position;
 extern char labels_used;
-extern int diagnostic_function_symbol;
 extern char str_argument_names_required_in_fu[];
 extern char str_dofunc_lsdtlist[];
 extern int cxx_local_static_dtors;
@@ -341,11 +340,11 @@ static void check_function_parameter_names(SdsFunctionDescriptor *function_descr
   const char *argument_context_text;
   int argument_index;
   SdsSymbol *current_record;
-  int diagnostic_symbol_before_definition;
+  SdsSymbol *diagnostic_symbol_before_definition;
   SdsSymbol *cursor;
 
   diagnostic_symbol_before_definition = diagnostic_function_symbol;
-  diagnostic_function_symbol = (int)current_function_symbol;
+  diagnostic_function_symbol = current_function_symbol;
   if ( !compiler_options.dialect )
   {
     cursor = (SdsSymbol *)function_descriptor;
