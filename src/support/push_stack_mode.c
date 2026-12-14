@@ -1,21 +1,16 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 
-unsigned int function_mode_code(int);
-int *allocate_mode_stack_cell(int *);
-extern int mode_stack_top;
-int push_stack_mode(int name)
+int push_stack_mode(const unsigned char *name)
 {
-  unsigned int *cell;
-  unsigned int *pushed;
-  int mode;
-
-  mode = function_mode_code(name);
-  if ( mode == -1 )
+  int mode = function_mode_code(name);
+  if (mode == SDS_FUNCTION_MODE_INVALID)
     return 0;
-  allocate_mode_stack_cell((int *)&cell);
-  pushed = cell;
-  *cell = mode_stack_top;
-  pushed[1] = mode;
-  mode_stack_top = (int)cell;
+
+  SdsFunctionModeFrame *frame;
+  allocate_mode_stack_cell(&frame);
+  frame->previous = mode_stack_top;
+  frame->mode = mode;
+  mode_stack_top = frame;
   return 1;
 }

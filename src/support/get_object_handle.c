@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
 
 extern unsigned int owner_ordinal_count;
-extern SdsEventHandleChunk *object_handle_chunks;
 extern char str_get_object_handle[];
 char ccm_template_error(char *message);
-SdsEventHandleRecord *get_handle(SdsEventHandleChunk **table, unsigned int event_index);
 SdsEventHandleRecord *get_object_handle(unsigned int event_index)
 {
     if (event_index >= owner_ordinal_count) {

@@ -108,7 +108,7 @@ extern int internal_symbol_tail;
 int peek_token(void);
 int ccm1q_record_existing(int);
 SdsExpression *copy_expression_tree(unsigned int *);
-int ccm1q_set_node_record(int, ccm1q_expression_view *C);
+SdsSourceFlowBlock *ccm1q_set_node_record(SdsSourceFlowBlock *, SdsExpression *);
 extern char keyword_for_text[];
 int push_diagnostic_position(int);
 int pop_diagnostic_position(void);
@@ -161,7 +161,7 @@ int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern char str_blknest_2[];
 extern char str_switch[];
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
-SdsExpression *ccm1q_prepare_node_record(unsigned int *, ccm1q_expression_view *C);
+unsigned int ccm1q_prepare_node_record(unsigned int *, SdsExpression *);
 extern char str_while[];
 int parse_asm_statement(char, int);
 extern SdsClassLookupState name_lookup_cache;
@@ -777,7 +777,7 @@ consume_statement_semicolon:
               for_condition_copy = copy_expression_tree(condition);
               for_copy_negated = make_logical_not(for_condition_copy);
               for_copy_condition = make_logical_not(for_copy_negated);
-              ccm1q_set_node_record(current_block, (ccm1q_expression_view *)for_copy_condition);
+              ccm1q_set_node_record((SdsSourceFlowBlock *)current_block, for_copy_condition);
             }
             branch_block = current_block;
           }
@@ -1318,7 +1318,7 @@ consume_statement_semicolon:
               while_condition_copy = copy_expression_tree(condition);
               while_copy_negated = make_logical_not(while_condition_copy);
               while_copy_condition = make_logical_not(while_copy_negated);
-              ccm1q_prepare_node_record(&continue_jumps, (ccm1q_expression_view *)while_copy_condition);
+              ccm1q_prepare_node_record((unsigned int *)&continue_jumps, while_copy_condition);
             }
             bb_beg();
             branch_block = current_block;

@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 
-extern int mode_stack_top;
 int pop_stack_mode(void)
 {
-  if ( *(unsigned int *)mode_stack_top )
-    mode_stack_top = *(unsigned int *)mode_stack_top;
+  if (mode_stack_top->previous)
+    mode_stack_top = mode_stack_top->previous;
   return 1;
 }

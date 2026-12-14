@@ -1,18 +1,12 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "options_file.h"
 
-unsigned int *allocate_mode_stack_cell(unsigned int *);
-extern int mode_stack_top;
 int init_mode_stack(void)
 {
-  int frame_address;
-
   allocate_mode_stack_cell(&mode_stack_top);
-  frame_address = mode_stack_top;
-  *(unsigned int *)mode_stack_top = 0;
-  if ( compiler_options.encode_formal_argument_sizes )
-    *(unsigned int *)(frame_address + 4) = 2;
-  else
-    *(unsigned int *)(frame_address + 4) = 0;
-  return frame_address;
+  SdsFunctionModeFrame *frame = mode_stack_top;
+  frame->previous = 0;
+  frame->mode = compiler_options.encode_formal_argument_sizes ? SDS_FUNCTION_MODE_ARGUMENT_BYTES : SDS_FUNCTION_MODE_DEFAULT;
+  return (int)frame;
 }

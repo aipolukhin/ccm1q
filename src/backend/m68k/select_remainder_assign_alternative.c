@@ -1,4 +1,4 @@
-#include "ccm1q_storage.h"
+#include "ccm1q_types.h"
 
 extern ccm1q_u8 ccm_link_alternate_rule_table_3;
 extern ccm1q_u8 *ccm_link_active_rule_table_3;

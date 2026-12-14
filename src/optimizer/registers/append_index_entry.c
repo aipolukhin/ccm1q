@@ -1,26 +1,16 @@
 #include "compiler_abi.h"
 
-unsigned int allocate_index_chunk(int *);
-int append_index_entry(unsigned int *list, int entry_value)
+SdsEventHandleChunk *append_index_entry(SdsEventHandleTable *table, void *entry)
 {
-  int result;
-  int new_chunk;
-  int tail;
-
-  if ( !list[1] )
-  {
-    allocate_index_chunk(list);
-    list[1] = *list;
+  if (!table->tail) {
+    allocate_index_chunk(&table->head);
+    table->tail = table->head;
   }
-  if ( *(unsigned short *)(list[1] + 4) == 62 )
-  {
-    allocate_index_chunk(&new_chunk);
-    *(unsigned int *)list[1] = new_chunk;
-    list[1] = new_chunk;
+  if (table->tail->count == SDS_EVENT_HANDLES_PER_CHUNK) {
+    allocate_index_chunk(&table->tail->next);
+    table->tail = table->tail->next;
   }
-  tail = list[1];
-  *(unsigned int *)(tail + 4 * *(unsigned short *)(tail + 4) + 8) = entry_value;
-  result = tail;
-  ++*(unsigned short *)(tail + 4);
-  return result;
+  SdsEventHandleChunk *tail = table->tail;
+  tail->entries[tail->count++] = entry;
+  return tail;
 }

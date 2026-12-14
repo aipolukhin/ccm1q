@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 #include "scanner_tokens.h"
 
 short expect_pragma_open(void);
@@ -7,8 +8,6 @@ unsigned int copy_token_text(unsigned int *, unsigned char *, int);
 unsigned int push_back_token(unsigned int *);
 int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_argument[];
-unsigned int push_stack_mode(unsigned char *);
-int pop_stack_mode(void);
 short expect_pragma_close(void);
 short parse_pragma_function(void)
 {

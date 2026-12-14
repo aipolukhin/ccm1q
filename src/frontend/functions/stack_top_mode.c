@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "frontend_scope.h"
 
-extern int mode_stack_top;
 int stack_top_mode(void)
 {
-  return *(unsigned int *)(mode_stack_top + 4);
+  return mode_stack_top->mode;
 }

@@ -37,6 +37,27 @@ SdsBlockScope *outer_of_function_scope(SdsBlockScope *scope);
 void copy_first_child_links(SdsBlockScope *scope);
 struct SdsBasicBlock *find_scopes(struct SdsBasicBlock *first_block);
 
+typedef struct SdsFunctionModeFrame {
+    struct SdsFunctionModeFrame *previous;
+    unsigned int mode;
+} SdsFunctionModeFrame;
+
+enum SdsFunctionMode {
+    SDS_FUNCTION_MODE_INVALID = -1,
+    SDS_FUNCTION_MODE_DEFAULT = 0,
+    SDS_FUNCTION_MODE_ARGUMENT_BYTES = 2
+};
+
+#ifndef CCM1Q_DATA_SECTION
+extern SdsFunctionModeFrame *mode_stack_top;
+#endif
+
+SdsFunctionModeFrame **allocate_mode_stack_cell(SdsFunctionModeFrame **allocation);
+int stack_top_mode(void);
+int function_mode_code(const unsigned char *name);
+int push_stack_mode(const unsigned char *name);
+int pop_stack_mode(void);
+
 void __stdcall advance_counter(void);
 void leave_block_scope(int advance);
 

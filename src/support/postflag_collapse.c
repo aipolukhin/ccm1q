@@ -96,7 +96,7 @@ int postflag_collapse(int *block_list)
       SdsAction *increment_action = increment->action_or_context;
       SdsExpression *increment_expression = increment_action->expression;
       const SdsExpression *read = pending->indirection;
-      if ( increment_expression->opcode == 11 && (const SdsExpression *)increment_expression->value_or_left == read )
+      if ( increment_expression->opcode == EXPR_INCREMENT_REFERENCE && (const SdsExpression *)increment_expression->value_or_left == read )
       {
         SdsExpression *pattern = backend_copy_expression_node(read);
         const SdsExpression *address = (const SdsExpression *)read->value_or_left;

@@ -848,13 +848,37 @@ struct SdsSourceOwnerIndexChunk
 _Static_assert(__builtin_offsetof(SdsSourceOwnerIndexChunk, indices) == 8 &&
                sizeof(SdsSourceOwnerIndexChunk) == 32, "definition index chunk layout");
 
+enum { SDS_EVENT_HANDLES_PER_CHUNK = 62 };
+
 struct SdsEventHandleChunk
 {
   struct SdsEventHandleChunk *next;
   unsigned short count;
   unsigned short count_padding;
-  SdsEventHandleRecord *first_entry;
+  void *entries[SDS_EVENT_HANDLES_PER_CHUNK];
 };
+
+typedef struct SdsEventHandleTable {
+  SdsEventHandleChunk *head;
+  SdsEventHandleChunk *tail;
+} SdsEventHandleTable;
+
+#ifndef CCM1Q_DATA_SECTION
+extern SdsEventHandleTable definition_handle_table;
+extern SdsEventHandleTable action_handle_chunks;
+extern SdsEventHandleTable object_handle_chunks;
+extern SdsEventHandleTable block_handle_chunks;
+extern SdsEventHandleTable lifetime_handle_chunks;
+extern SdsEventHandleTable variable_handle_chunks;
+#endif
+
+SdsEventHandleChunk **allocate_index_chunk(SdsEventHandleChunk **allocation);
+SdsEventHandleChunk *append_index_entry(SdsEventHandleTable *table, void *entry);
+SdsEventHandleRecord *get_handle(const SdsEventHandleTable *table, unsigned int event_index);
+
+
+_Static_assert(__builtin_offsetof(SdsEventHandleChunk, entries) == 8 &&
+               sizeof(SdsEventHandleChunk) == 256, "indexed record chunk layout");
 
 typedef SdsSourceRewriteUse SdsSourceUseRecord;
 
@@ -878,6 +902,11 @@ struct SdsSourceStatement
   SdsBitmapChunk *live_kill;
 };
 
+typedef struct SdsDeferredBranchLabel {
+  struct SdsDeferredBranchLabel *next;
+  SdsSymbol *symbol;
+} SdsDeferredBranchLabel;
+
 struct SdsSourceFlowBlock
 {
   struct SdsSourceFlowBlock *next;
@@ -892,7 +921,7 @@ struct SdsSourceFlowBlock
   unsigned char branch_kind;
   unsigned char branch_kind_padding[3];
   struct SdsSourceFlowBlock *branch_target;
-  void *deferred_branch_labels;
+  struct SdsDeferredBranchLabel *deferred_branch_labels;
   SdsExpression *branch_expression;
   SdsSourceBranchTable *case_table;
   unsigned int block_number;
@@ -920,7 +949,8 @@ struct SdsSourceFlowBlock
 };
 
 _Static_assert(__builtin_offsetof(SdsSourceFlowBlock, branch_expression) == 48
-               && __builtin_offsetof(SdsSourceFlowBlock, case_table) == 52,
+               && __builtin_offsetof(SdsSourceFlowBlock, case_table) == 52
+               && sizeof(SdsSourceFlowBlock) == 144,
                "flow block branch fields");
 
 struct SdsSourceBranchTable

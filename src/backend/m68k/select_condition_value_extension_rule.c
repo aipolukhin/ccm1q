@@ -1,4 +1,4 @@
-#include "ccm1q_storage.h"
+#include "ccm1q_types.h"
 #include "instruction_rules.h"
 
 extern struct SdsInstructionRule *integer_condition_value_rules[];

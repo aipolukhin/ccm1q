@@ -1,29 +1,26 @@
-/* Prepare the current block's jump record and attach the direct node payload when both
- * tests allow it. */
-#include "ccm1q_types.h"
-/* Test the whole node for a descendant with opcode 32. */
+/* Close the current block and attach the condition when it needs no further evaluation. */
+#include "compiler_abi.h"
+#include "ir_action_codes.h"
 
+int has_side_effects(int expression);
+int expression_has_inline_call(SdsExpression *expression);
+unsigned short *copy_expression_tree(unsigned int *expression);
 
-ccm1q_u32 has_side_effects(const void *);
-ccm1q_u32 ccm1q_node_contains32(const void *);
-void *copy_expression_tree(const void *);
+extern SdsSourceFlowBlock *current_block;
+int ccm1q_prepare_record(unsigned int *jump_pair, int label);
 
-extern void *current_block;
-void ccm1q_prepare_record(void *, ccm1q_i32);
-ccm1q_u32 ccm1q_prepare_node_record(void *, const void *);
-ccm1q_u32 ccm1q_prepare_node_record(void *input, const void *node)
+unsigned int ccm1q_prepare_node_record(unsigned int *jump_pair, SdsExpression *condition)
 {
-    ccm1q_u8 *record = (ccm1q_u8 *)current_block;
-    ccm1q_u32 result;
-    ccm1q_prepare_record(input, 0);
-    result = has_side_effects(node);
-    if (!result) {
-        result = ccm1q_node_contains32(node);
-        if (!result) {
-            record[36] = 7;
-            result = (ccm1q_u32)copy_expression_tree(node);
-            *(ccm1q_u32 *)(record + 48) = result;
-        }
+  SdsSourceFlowBlock *block = current_block;
+  ccm1q_prepare_record(jump_pair, 0);
+  unsigned int status = has_side_effects((int)condition);
+  if (!status) {
+    status = expression_has_inline_call(condition);
+    if (!status) {
+      block->branch_kind = SDS_BRANCH_JUMP_WITH_CONDITION;
+      block->branch_expression = (SdsExpression *)copy_expression_tree((unsigned int *)condition);
+      status = (unsigned int)block->branch_expression;
     }
-    return result;
+  }
+  return status;
 }

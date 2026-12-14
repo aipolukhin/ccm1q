@@ -1,5 +1,5 @@
 /* Copy the twelve words of an expression node in forward order. */
-#include "ccm1q_storage.h"
+#include "ccm1q_types.h"
 /* External name for the fixed-width record copy. */
 void copy_words48(ccm1q_u32 *destination, const ccm1q_u32 *source)
 {

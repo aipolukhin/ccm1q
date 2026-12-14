@@ -32,6 +32,7 @@
 #include <search.h>
 #include <time.h>
 #include "crt_data.h"
+#include "crt_wildcard.h"
 #include "linux_console_tables.h"
 #include "linux_seh_abi.h"
 #include "linux_time32_abi.h"
@@ -3552,11 +3553,6 @@ unsigned char *rt_parse_command_line(const unsigned char *command, unsigned char
     return output;
 }
 
-typedef struct CrtWildcardArgument {
-    unsigned char *text;
-    struct CrtWildcardArgument *next;
-} CrtWildcardArgument;
-
 typedef struct CrtWildcardSortKey {
     unsigned char *text;
     size_t original_position;
@@ -4237,7 +4233,6 @@ extern unsigned char *crt_program_path;
 extern unsigned char crt_module_filename[DOS_PATH_CAPACITY];
 extern CrtWildcardArgument *crt_wildcard_head;
 extern CrtWildcardArgument *crt_wildcard_tail;
-int crt_append_wildcard_cell(int text);
 _Noreturn void rt_quick_exit(int status);
 
 enum {
@@ -4532,11 +4527,11 @@ unsigned char *rt_find_wildcard_file(const unsigned char *pattern)
 }
 
 /* Keep the directory prefix for each match and retain an unmatched argument. */
-int rt_match_wildcard_argument(const unsigned char *source, const unsigned char *wildcard)
+int rt_match_wildcard_argument(unsigned char *source, const unsigned char *wildcard)
 {
     const unsigned char *separator = wildcard_last_separator(source, wildcard);
     if (separator && *separator == ':' && separator != source + 1)
-        return crt_append_wildcard_cell((intptr_t)source);
+        return crt_append_wildcard_cell(source);
 
     size_t prefix = separator ? (size_t)(separator + 1 - source) : 0;
     CrtWildcardArgument *previous_tail = crt_wildcard_tail;
@@ -4551,14 +4546,14 @@ int rt_match_wildcard_argument(const unsigned char *source, const unsigned char 
         if (prefix)
             rt_mbsnbcpy(text, source, prefix);
         memcpy(text + prefix, name, length);
-        if (crt_append_wildcard_cell((intptr_t)text)) {
+        if (crt_append_wildcard_cell(text)) {
             rt_free(text);
             return -1;
         }
         found = 1;
     }
     if (!found)
-        return crt_append_wildcard_cell((intptr_t)source);
+        return crt_append_wildcard_cell(source);
     rt_sort_wildcard_arguments(previous_tail ? previous_tail->next : crt_wildcard_head);
     return 0;
 }
@@ -4572,7 +4567,7 @@ int rt_expand_wildcard_arguments(void)
         const unsigned char *wildcard = marker == '"' ? NULL
                                      : rt_mbspbrk(text, (const unsigned char *)"*?");
         int status = wildcard ? rt_match_wildcard_argument(text, wildcard)
-                              : crt_append_wildcard_cell((intptr_t)text);
+                              : crt_append_wildcard_cell(text);
         if (status)
             return -1;
     }
@@ -6239,10 +6234,42 @@ unsigned int __attribute__((stdcall)) rt_GetCurrentProcessId(void){return (unsig
 int __attribute__((stdcall)) rt_initconin(void){native_conin=open("/dev/tty",O_RDWR|O_NONBLOCK);return native_conin;}
 int __attribute__((stdcall)) rt_GetConsoleMode(int fd,unsigned int *mode){if(!isatty(fd))return 0;*mode=7;return 1;}
 int __attribute__((stdcall)) rt_GetNumberOfConsoleInputEvents(int fd,unsigned int *count){int n=0;if(ioctl(fd,FIONREAD,&n))return 0;*count=(unsigned int)n;return 1;}
-int __attribute__((stdcall)) rt_ReadConsoleInputA(int fd,void *records,unsigned int count,unsigned int *read_count){
- *read_count=0;if(!count)return 1;unsigned char c;if(read(fd,&c,1)!=1)return 0;
- unsigned char *p=records;memset(p,0,20);*(uint16_t*)p=1;*(uint32_t*)(p+4)=1;
- *(uint16_t*)(p+8)=1;*(uint16_t*)(p+10)=c;p[14]=c;*read_count=1;return 1;
+enum { CRT_CONSOLE_KEY_EVENT = 1 };
+
+typedef struct CrtConsoleKeyRecord {
+    uint16_t event_type;
+    uint32_t key_down;
+    uint16_t repeat_count;
+    uint16_t virtual_key;
+    uint16_t scan_code;
+    uint16_t character;
+    uint32_t control_key_state;
+} CrtConsoleKeyRecord;
+
+_Static_assert(offsetof(CrtConsoleKeyRecord, key_down) == 4 &&
+               offsetof(CrtConsoleKeyRecord, character) == 14 &&
+               sizeof(CrtConsoleKeyRecord) == 20, "console input record layout");
+
+int __attribute__((stdcall)) rt_ReadConsoleInputA(int fd, void *records, unsigned int count,
+                                                   unsigned int *read_count)
+{
+    *read_count = 0;
+    if (!count)
+        return 1;
+
+    unsigned char character;
+    if (read(fd, &character, 1) != 1)
+        return 0;
+
+    CrtConsoleKeyRecord *record = records;
+    memset(record, 0, sizeof(*record));
+    record->event_type = CRT_CONSOLE_KEY_EVENT;
+    record->key_down = 1;
+    record->repeat_count = 1;
+    record->virtual_key = character;
+    record->character = character;
+    *read_count = 1;
+    return 1;
 }
 void rt_qsort(void *p,size_t count,size_t size,int(*compare)(const void*,const void*)){qsort(p,count,size,compare);}
 /* rt_atol accumulates modulo 32 bits and leaves CRT errno untouched. */
