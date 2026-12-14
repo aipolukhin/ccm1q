@@ -22,7 +22,7 @@ void redirect_static_initializer_actions(int action_kind)
     if (home_frames_off)
         return;
 
-    statement_kinds_seen |= 0x200u;
+    statement_kinds_seen |= SDS_INLINE_BODY_OTHER_ACTION;
     if ((compiler_options.pc_relative_constants != 0) != (compiler_options.pc_relative_writable_data != 0)
         || (second_frame_used != 0) != (third_frame_used != 0)
         || (second_frame_used && third_frame_used && second_frame_register != third_frame_register)) {

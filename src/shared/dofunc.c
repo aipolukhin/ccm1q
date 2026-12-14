@@ -4,6 +4,7 @@
 #include "driver_streams.h"
 #include "type_queries.h"
 #include "flow_blocks.h"
+#include "ir_action_codes.h"
 #include "flow_lists.h"
 #include "record_copy.h"
 #include "expression_splitting.h"
@@ -595,7 +596,7 @@ compare_definition_with_declaration:
   push_scope_same(function_descriptor->parameter_scope_id);
   if ( compiler_options.dialect && (peek_token() == TOKEN_COLON || cxx_function_record && (cxx_function_record->member_function_flags & SDS_MEMBER_CONSTRUCTOR) != 0) )
     cxx_member_initializers();
-  if ( (parse_body(16) & 0x40) == 0 )
+  if ( (parse_body(SDS_PARSE_FUNCTION_BODY) & SDS_STATEMENT_UNREACHABLE) == 0 )
   {
     if ( returns_void )
     {

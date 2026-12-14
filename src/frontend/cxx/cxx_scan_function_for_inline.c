@@ -4,6 +4,7 @@
 #include "flow_blocks.h"
 #include "record_copy.h"
 #include "ir_actions.h"
+#include "ir_action_codes.h"
 #include "goto_labels.h"
 #include "symbol_lookup.h"
 #include "frontend_scope.h"
@@ -353,11 +354,11 @@ finish_function_declaration:
   single_expression_record = 0;
   if ( body_token == TOKEN_COLON || cxx_function_record && (cxx_function_record->member_function_flags & 4) != 0 )
     cxx_member_initializers();
-  if ( (compound_statement(528) & 0x40) == 0 )
+  if ( (compound_statement(SDS_PARSE_FUNCTION_BODY | SDS_PARSE_NO_ACTIONS) & SDS_STATEMENT_UNREACHABLE) == 0 )
   {
     if ( !returns_void && (!cxx_function_record || (cxx_function_record->member_function_flags & 4) == 0) )
     {
-      statement_kinds_seen |= 0x200u;
+      statement_kinds_seen |= SDS_INLINE_BODY_OTHER_ACTION;
       ccm_raw_template_message(str_no_return_value_at_closing_brace_2);
     }
     if ( cxx_function_record && (cxx_function_record->member_function_flags & 8) != 0 )
@@ -386,13 +387,13 @@ finish_function_declaration:
       if ( warning_enabled(compiler_options.additional_warning_level, str_unused_symbol_in_function) && (symbol->flags & 0x40000A) == 0 )
         report_format2_0x1b(str_unused_symbol_in_function, (int)symbol->name, (int)current_function_symbol->name);
       cursor->flags |= 8u;
-      if ( (statement_kinds_seen & 0xFFFFFFEF) != 0 || !single_expression_record )
+      if ( (statement_kinds_seen & ~SDS_INLINE_BODY_RETURN_EXPRESSION) != 0 || !single_expression_record )
         cursor->flags &= ~2u;
       unlink_internal_symbol_from_hash(cursor);
     }
     else if ( symbol->record_class >= 8 && symbol->record_class <= 95 || symbol->record_class == 100 )
     {
-      statement_kinds_seen |= 0x80u;
+      statement_kinds_seen |= SDS_INLINE_BODY_DECLARATION;
       cursor->flags |= 8u;
       unlink_internal_symbol_from_hash(cursor);
     }
@@ -407,7 +408,7 @@ finish_function_declaration:
       unlink_internal_symbol_from_hash(cursor);
     }
   }
-  if ( (statement_kinds_seen & 0xFFFFFFEF) != 0 )
+  if ( (statement_kinds_seen & ~SDS_INLINE_BODY_RETURN_EXPRESSION) != 0 )
   {
     output = 0;
     append_symbol_to_block_list(0, &cxx_inline_fragments);

@@ -14,7 +14,7 @@ SdsAction *add_data_pad(unsigned int data_space, unsigned int padding_bytes)
 
   if ( home_frames_off )
     return 0;
-  statement_kinds_seen |= 0x200u;
+  statement_kinds_seen |= SDS_INLINE_BODY_OTHER_ACTION;
   alloc_action(&output);
   action = output;
   output->kind = SDS_ACTION_DATA_PADDING;

@@ -43,13 +43,13 @@ int compound_statement(int parse_flags)
   unsigned int statement_flags;
 
   loop_flags = 0;
-  function_body = parse_flags & 0x10;
+  function_body = parse_flags & SDS_PARSE_FUNCTION_BODY;
   saved_frame_bytes = local_frame_bytes;
-  statement_flags = parse_flags & 0xFFFFFFEF;
+  statement_flags = parse_flags & ~SDS_PARSE_FUNCTION_BODY;
   if ( function_body )
     block_nesting_depth = 0;
   scope_initializer_counts[block_nesting_depth] = 0;
-  if ( (statement_flags & 0x200) == 0 )
+  if ( (statement_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
     if ( compiler_options.dialect && function_body )
       scope_frame_bytes[block_nesting_depth] = cxx_queue_parameter_destructors();
@@ -57,19 +57,19 @@ int compound_statement(int parse_flags)
       scope_frame_bytes[block_nesting_depth] = 0;
   }
   expect_token(TOKEN_LEFT_BRACE);
-  if ( (statement_flags & 0x200) == 0 )
+  if ( (statement_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
     add_scope_begin();
-    place_new_label(18);
+    place_new_label(SDS_SYMBOL_SCOPE_ENTRY);
   }
   first_block = (unsigned int *)current_block;
-  if ( function_body && (statement_flags & 0x200) == 0 )
+  if ( function_body && (statement_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
     current_block->flags |= SDS_BLOCK_ENDED;
     bb_beg();
   }
-  if ( !compiler_options.dialect && declaration_statement((statement_flags & 0x40) == 0 ? 4 : 2, 0) )
-    statement_flags &= ~0x40u;
+  if ( !compiler_options.dialect && declaration_statement((statement_flags & SDS_STATEMENT_UNREACHABLE) == 0 ? 4 : 2, 0) )
+    statement_flags &= ~SDS_STATEMENT_UNREACHABLE;
   if ( compiler_options.dialect && function_body && cxx_function_record )
   {
     if ( (((const SdsSymbol *)cxx_function_record)->member_function_flags & SDS_MEMBER_CONSTRUCTOR) != 0 )
@@ -83,15 +83,15 @@ int compound_statement(int parse_flags)
     if ( token == TOKEN_RIGHT_BRACE || token == TOKEN_END_OF_FILE )
       break;
     statement_result = statement(statement_flags);
-    loop_flags |= statement_result & 2;
-    statement_flags = statement_result & 0x40 | statement_flags & 0xFFFFFFBF;
+    loop_flags |= statement_result & SDS_STATEMENT_HAS_BREAK;
+    statement_flags = (statement_result & SDS_STATEMENT_UNREACHABLE) | (statement_flags & ~SDS_STATEMENT_UNREACHABLE);
   }
   if ( token == TOKEN_END_OF_FILE )
     ccm_raw_template_message(str_no_closing_brace_before_end_of_s);
   expect_token(TOKEN_RIGHT_BRACE);
-  if ( (statement_flags & 0x200) == 0 )
+  if ( (statement_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
-    if ( (statement_flags & 0x40) == 0 && scope_frame_bytes[block_nesting_depth] )
+    if ( (statement_flags & SDS_STATEMENT_UNREACHABLE) == 0 && scope_frame_bytes[block_nesting_depth] )
       cxx_emit_scope_destructors((unsigned short)scope_frame_bytes[block_nesting_depth]);
     add_scope_end();
     if ( !function_body
@@ -100,16 +100,16 @@ int compound_statement(int parse_flags)
       && block_is_empty((int)current_block)
       && !block_has_label_action((int)current_block) )
     {
-      end_label = new_label_symbol(19);
+      end_label = new_label_symbol(SDS_SYMBOL_SCOPE_EXIT);
       add_label_action(first_block, end_label);
     }
     else
     {
       if ( function_body )
         bb_beg();
-      place_new_label(19);
+      place_new_label(SDS_SYMBOL_SCOPE_EXIT);
     }
   }
   local_frame_bytes = saved_frame_bytes;
-  return loop_flags | statement_flags & 0x40;
+  return loop_flags | statement_flags & SDS_STATEMENT_UNREACHABLE;
 }

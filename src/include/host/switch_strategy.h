@@ -12,6 +12,21 @@ enum {
 SdsSwitchCaseChunk **allocate_block128(SdsSwitchCaseChunk **allocation_out);
 void copy_block_list(const SdsSwitchCaseChunk *source, SdsSwitchCaseChunk **head,
                      SdsSwitchCaseChunk **tail, int copy_entries);
+typedef struct SdsSwitchParseState {
+  SdsTypeHeader case_type;
+  unsigned char case_unsigned;
+  SdsSourceFlowBlock *block;
+  SdsSourceBranchTable *table;
+  SdsExpression *value;
+} SdsSwitchParseState;
+
+_Static_assert(sizeof(SdsSwitchParseState) == 24 &&
+               __builtin_offsetof(SdsSwitchParseState, block) == 12 &&
+               __builtin_offsetof(SdsSwitchParseState, value) == 20,
+               "switch parse state layout");
+
+extern SdsSwitchParseState active_switch;
+
 int compare_case_values(const void *first, const void *second);
 int apply_switch_pragma(const char *scope, const char *setting);
 int build_case_table(const SdsSourceFlowBlock *switch_block, SdsSourceBranchTable *cases);

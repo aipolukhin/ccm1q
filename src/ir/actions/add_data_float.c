@@ -15,7 +15,7 @@ SdsAction *add_data_float(unsigned int space_kind, unsigned int *value_words, un
 
   if ( home_frames_off )
     return 0;
-  statement_kinds_seen |= 0x200u;
+  statement_kinds_seen |= SDS_INLINE_BODY_OTHER_ACTION;
   alloc_action(&output);
   action = output;
   output->kind = SDS_ACTION_DATA_FLOAT;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 #include "expression_operands.h"
 #include "label_text.h"
 #include "record_copy.h"
@@ -44,7 +45,7 @@ void finish_initializer(void)
     copy_type_header(&aggregate_type, (unsigned int *)(initializer_aggregate + 24));
     if ( home_frames_off )
     {
-      statement_kinds_seen |= 0x80u;
+      statement_kinds_seen |= SDS_INLINE_BODY_DECLARATION;
     }
     else
     {

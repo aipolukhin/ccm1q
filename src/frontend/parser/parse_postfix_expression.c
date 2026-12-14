@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 #include "cxx_record_types.h"
 #include "declarator_types.h"
 #include "ascii_text.h"
@@ -778,7 +779,7 @@ record_identifier_reference:
       set_derivation(&destination, 0, 3, string_data_label);
       source = (SdsTypeHeader *)make_symbol_reference((int)found_symbol, &destination, 1);
       *pending_indirection = 1;
-      statement_kinds_seen |= 0x80u;
+      statement_kinds_seen |= SDS_INLINE_BODY_DECLARATION;
       goto parse_postfix_suffixes;
     case TOKEN_CHARACTER_LITERAL:
       char_count = 0;
