@@ -1,0 +1,36 @@
+#include "m68k_selection.h"
+
+extern SdsInstructionRule *toggle_word_bits_0_to_7_rule_slot;
+extern SdsInstructionRule byte_xor_assign_byte_immediate_to_data_operand_rule;
+extern SdsInstructionRule toggle_word_low_byte_bit_in_memory_rule;
+extern SdsInstructionRule *toggle_word_bits_8_to_15_rule_slot;
+extern SdsInstructionRule toggle_word_high_byte_bit_in_memory_rule;
+extern SdsInstructionRule *toggle_long_bits_0_to_7_rule_slot;
+extern SdsInstructionRule toggle_long_low_byte_bit_in_memory_rule;
+extern SdsInstructionRule *toggle_long_bits_8_to_15_rule_slot;
+extern SdsInstructionRule toggle_long_second_byte_bit_in_memory_rule;
+extern SdsInstructionRule *toggle_long_bits_16_to_23_rule_slot;
+extern SdsInstructionRule toggle_long_third_byte_bit_in_memory_rule;
+extern SdsInstructionRule *toggle_long_bits_24_to_31_rule_slot;
+extern SdsInstructionRule toggle_long_high_byte_bit_in_memory_rule;
+
+void select_bit_toggle_rules(int use_volatile_rules)
+{
+  if (use_volatile_rules)
+  {
+    toggle_word_bits_0_to_7_rule_slot = &byte_xor_assign_byte_immediate_to_data_operand_rule;
+    toggle_word_bits_8_to_15_rule_slot = &byte_xor_assign_byte_immediate_to_data_operand_rule;
+    toggle_long_bits_0_to_7_rule_slot = &byte_xor_assign_byte_immediate_to_data_operand_rule;
+    toggle_long_bits_8_to_15_rule_slot = &byte_xor_assign_byte_immediate_to_data_operand_rule;
+    toggle_long_bits_16_to_23_rule_slot = &byte_xor_assign_byte_immediate_to_data_operand_rule;
+    toggle_long_bits_24_to_31_rule_slot = &byte_xor_assign_byte_immediate_to_data_operand_rule;
+    return;
+  }
+
+  toggle_word_bits_0_to_7_rule_slot = &toggle_word_low_byte_bit_in_memory_rule;
+  toggle_word_bits_8_to_15_rule_slot = &toggle_word_high_byte_bit_in_memory_rule;
+  toggle_long_bits_0_to_7_rule_slot = &toggle_long_low_byte_bit_in_memory_rule;
+  toggle_long_bits_8_to_15_rule_slot = &toggle_long_second_byte_bit_in_memory_rule;
+  toggle_long_bits_16_to_23_rule_slot = &toggle_long_third_byte_bit_in_memory_rule;
+  toggle_long_bits_24_to_31_rule_slot = &toggle_long_high_byte_bit_in_memory_rule;
+}

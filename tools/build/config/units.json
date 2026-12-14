@@ -4593,15 +4593,15 @@
       ]
     },
     {
-      "link_key": "set_rule_mode",
-      "file": "backend/m68k/selection/set_rule_mode.c",
+      "link_key": "set_instruction_rule_mode",
+      "file": "backend/m68k/selection/set_instruction_rule_mode.c",
       "include_profile": [
         "basic-records"
       ]
     },
     {
-      "link_key": "get_state",
-      "file": "backend/m68k/selection/get_state.c",
+      "link_key": "get_instruction_rule_mode",
+      "file": "backend/m68k/selection/get_instruction_rule_mode.c",
       "include_profile": [
         "nominal-types"
       ]
@@ -7397,8 +7397,8 @@
       ]
     },
     {
-      "link_key": "select_rule_mode_tables",
-      "file": "backend/m68k/selection/select_rule_mode_tables.c",
+      "link_key": "select_access_mode_rules",
+      "file": "backend/m68k/selection/select_access_mode_rules.c",
       "include_profile": [
         "basic-records"
       ]
@@ -9056,36 +9056,36 @@
       ]
     },
     {
-      "link_key": "rule_mode_tables_front",
-      "file": "backend/m68k/selection/rule_mode_tables_front.c",
+      "link_key": "select_bit_operation_rules",
+      "file": "backend/m68k/selection/select_bit_operation_rules.c",
       "include_profile": [
         "basic-records"
       ]
     },
     {
-      "link_key": "rule_mode_tables_a",
-      "file": "backend/m68k/selection/rule_mode_tables_a.c",
+      "link_key": "select_bit_test_rules",
+      "file": "backend/m68k/selection/select_bit_test_rules.c",
       "include_profile": [
         "basic-records"
       ]
     },
     {
-      "link_key": "rule_mode_tables_b",
-      "file": "backend/m68k/selection/rule_mode_tables_b.c",
+      "link_key": "select_bit_clear_rules",
+      "file": "backend/m68k/selection/select_bit_clear_rules.c",
       "include_profile": [
         "compiler-records"
       ]
     },
     {
-      "link_key": "rule_mode_tables_c",
-      "file": "backend/m68k/selection/rule_mode_tables_c.c",
+      "link_key": "select_bit_set_rules",
+      "file": "backend/m68k/selection/select_bit_set_rules.c",
       "include_profile": [
         "compiler-records"
       ]
     },
     {
-      "link_key": "rule_mode_tables_d",
-      "file": "backend/m68k/selection/rule_mode_tables_d.c",
+      "link_key": "select_bit_toggle_rules",
+      "file": "backend/m68k/selection/select_bit_toggle_rules.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -9140,15 +9140,15 @@
       ]
     },
     {
-      "link_key": "rule_mode_tables_back",
-      "file": "backend/m68k/selection/rule_mode_tables_back.c",
+      "link_key": "select_assignment_operand_rules",
+      "file": "backend/m68k/selection/select_assignment_operand_rules.c",
       "include_profile": [
         "basic-records"
       ]
     },
     {
-      "link_key": "rule_mode_tables_e",
-      "file": "backend/m68k/selection/rule_mode_tables_e.c",
+      "link_key": "select_zero_assignment_rules",
+      "file": "backend/m68k/selection/select_zero_assignment_rules.c",
       "include_profile": [
         "compiler-records"
       ]

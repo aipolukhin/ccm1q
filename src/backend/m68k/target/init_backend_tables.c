@@ -2,6 +2,7 @@
 #include "options_file.h"
 #include "driver_regions.h"
 #include "instruction_rules.h"
+#include "m68k_selection.h"
 
 int init_opcode_classes(void);
 int init_integer_kinds(void);
@@ -30,7 +31,6 @@ extern char size_type_signed;
 extern char byte_order_flag;
 extern int byte_order_word;
 int init_target_description(void);
-int set_rule_mode(int);
 extern int char_kind_code;
 int report_fatal_error(char *Source);
 extern char str_invalid_global_register_request[];
@@ -99,7 +99,7 @@ unsigned int init_backend_tables(void)
   size_type = (int)integer_type_of_size(object_size_type_width, size_type_signed);
   byte_order_flag = byte_order_word == 1985229328;
   init_target_description();
-  set_rule_mode(compiler_options.initial_instruction_rule_mode);
+  set_instruction_rule_mode(compiler_options.initial_instruction_rule_mode);
   if ( compiler_options.plain_char_unsigned )
     char_kind_code ^= CCM1Q_TYPE_UNSIGNED;
   if ( ((reserved_registers | scratch_registers) & reserved_register_mask) != 0 )

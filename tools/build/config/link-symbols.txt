@@ -1,5 +1,4 @@
 --defsym=operator_rules=ccm_link_operator_rule_storage
---defsym=rule_mode=ccm_link_rule_mode_3
 --defsym=rewrite_use_free_list=rewrite_use_free_list
 --defsym=scope_stack_top=ccm_link_scope_stack_top_3
 --defsym=current_section=ccm_link_current_section_3

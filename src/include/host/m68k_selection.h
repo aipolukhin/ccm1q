@@ -12,4 +12,16 @@ extern SdsInstructionRule *backend_auxiliary_rule;
 extern SdsMatchScore backend_auxiliary_score;
 extern char *backend_auxiliary_operand_text;
 
+unsigned int get_instruction_rule_mode(void);
+int set_instruction_rule_mode(int mode);
+
+void select_access_mode_rules(int use_volatile_rules);
+void select_bit_operation_rules(int use_volatile_rules);
+void select_assignment_operand_rules(int use_volatile_rules);
+void select_bit_test_rules(int use_volatile_rules);
+void select_bit_clear_rules(int use_volatile_rules);
+void select_bit_set_rules(int use_volatile_rules);
+void select_bit_toggle_rules(int use_volatile_rules);
+void select_zero_assignment_rules(int use_volatile_rules);
+
 #endif

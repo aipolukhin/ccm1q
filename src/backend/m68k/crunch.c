@@ -18,8 +18,6 @@ extern FILE debug_output_file;
 extern char str_wantpl_0x_flags_0x_jump[];
 int dump_expression_node(int);
 extern SdsTypeHeader *codegen_expression_root;
-int set_rule_mode(int);
-unsigned int __stdcall get_state(void);
 void copy_words48(ccm1q_expression_view *conversion_type, ccm1q_expression_view *source_type);
 int poll_break(void);
 extern int poll_break_counter;
@@ -232,14 +230,14 @@ int crunch(
   }
   if ( compiler_options.select_volatile_instruction_rules )
   {
-    if ( get_state() || !reads_volatile((SdsExpression *)node) )
+    if ( get_instruction_rule_mode() || !reads_volatile((SdsExpression *)node) )
     {
       restore_policy_on_exit = 0;
     }
     else
     {
       restore_policy_on_exit = 1;
-      set_rule_mode(1);
+      set_instruction_rule_mode(1);
     }
   }
   track_node_context = context_opcode != EXPR_CALL_WITH_RESULT_ADDRESS || !context_operand_slot || (SdsExpression *)*context_operand_slot != node;
@@ -290,7 +288,7 @@ int crunch(
           class_size_or_flags = backend_type_size_bytes((SdsTypeHeader *)&snapshot_node);
           if ( (int)class_size_or_flags < 2
             || ((-1 << (4 * class_size_or_flags)) & (int)BACKEND_LEFT_WORD(node_or_type_view)) != 0
-            || get_state()
+            || get_instruction_rule_mode()
             && BACKEND_OPCODE_U(other_operand_word) != EXPR_REGISTER
             && (BACKEND_OPCODE_U(other_operand_word) != EXPR_CONVERT || BACKEND_OPCODE_U(((SdsExpression *)other_operand_word)->value_or_left) != EXPR_REGISTER) )
           {
@@ -348,7 +346,7 @@ int crunch(
           constant_bit_mask = -1 << (4 * class_size_or_flags);
           if ( (((const SdsExpression *)constant_operand_word)->value_or_left & constant_bit_mask) != 0
             || (nested_constant->value_or_left & constant_bit_mask) != 0
-            || get_state()
+            || get_instruction_rule_mode()
             && nested_operand->opcode != EXPR_REGISTER
             && (nested_operand->opcode != EXPR_CONVERT || BACKEND_OPCODE_U(nested_operand->value_or_left) != EXPR_REGISTER) )
           {
@@ -1442,7 +1440,7 @@ restore_policy_and_return:
   {
     result = restore_policy_on_exit;
     if ( restore_policy_on_exit )
-      return set_rule_mode(0);
+      return set_instruction_rule_mode(0);
   }
   return result;
 }
