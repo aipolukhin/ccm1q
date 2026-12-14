@@ -18,7 +18,6 @@ extern char cxx_selected_operator_left_rank;
 extern char cxx_selected_operator_right_rank;
 SdsExpression *cxx_member_address(SdsExpression *expression);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int cxx_is_class_temporary(const SdsExpression *expression);
 SdsExpression *make_address_of_function(int);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);

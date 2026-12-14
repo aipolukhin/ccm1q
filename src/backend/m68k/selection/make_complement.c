@@ -4,7 +4,6 @@
 #include "compiler_operators.h"
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 void normalize_constant(SdsExpression *node);
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];

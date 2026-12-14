@@ -11,7 +11,6 @@ SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *, int);
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
 SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);

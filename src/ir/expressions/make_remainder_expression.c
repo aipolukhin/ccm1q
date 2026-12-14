@@ -6,7 +6,6 @@
 #include "compiler_operators.h"
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int ccm_raw_template_message(char *Source);
 extern char str_cannot_divide_by_zero[];
 void normalize_constant(SdsExpression *node);

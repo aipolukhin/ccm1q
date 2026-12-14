@@ -1,5 +1,6 @@
 /* Converts a pointer expression, including qualifier changes, base subobjects and overloaded function addresses. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -18,7 +19,6 @@ extern char str_incompatible_function_pointers[];
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 int backend_type_size_bytes(SdsTypeHeader *);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
-SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 SdsExpression *cxx_convert_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index)
 {
   if ( types_assignable((unsigned int *)target_type, (unsigned int *)&expression->type_header, 16) )

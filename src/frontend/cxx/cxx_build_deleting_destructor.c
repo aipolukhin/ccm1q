@@ -13,7 +13,6 @@ SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpre
 int check_const_assignments(int tree);
 int effects_of(int effects_expression);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
 SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address)
 {

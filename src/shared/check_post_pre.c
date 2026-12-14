@@ -18,7 +18,6 @@ extern char address_update_after_trace_end[];
 extern char str_no_match_en[];
 extern char address_update_before_trace_end[];
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsInstructionRule *operand_decrement_in_place_or_increment_in_place_rules;
 extern char str_check_post_pre_done[];
 int check_post_pre(void)

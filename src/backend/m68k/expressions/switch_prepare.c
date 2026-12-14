@@ -5,7 +5,6 @@
 #include "switch_strategy.h"
 
 int enum_kind_code(SdsTypeHeader *type_header);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 unsigned int t_gror(SdsTypeHeader *type_header, int);
 SdsExpression *backend_copy_expression_node(const void *);
 SdsExpression *make_negate(SdsExpression *node);

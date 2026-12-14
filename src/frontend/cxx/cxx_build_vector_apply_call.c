@@ -29,7 +29,6 @@ extern char str_vector_apply[];
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);
 short queue_cxx_static_initializer(SdsSymbol *symbol);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);

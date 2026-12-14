@@ -28,7 +28,6 @@ extern int poll_break_counter;
 int backend_type_size_bytes(SdsTypeHeader *type);
 int integer_class_of_size(int object_size);
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern unsigned int int_type_header[2];
 int backend_type_class(SdsTypeHeader *type);
 extern char backend_normalized_opcodes[];

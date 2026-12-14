@@ -4,7 +4,6 @@
 #include "compiler_operators.h"
 
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 int cxx_is_class_temporary(const SdsExpression *);
 void cxx_unqueue_temporary_destructor(SdsSymbol *);
 SdsExpression *cxx_replace_symbol_in_expression(SdsExpression *, const SdsSymbol *, SdsExpression *, int *);

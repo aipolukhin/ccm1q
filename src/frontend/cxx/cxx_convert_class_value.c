@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -8,7 +9,6 @@ int class_object_or_reference(SdsTypeHeader *type_header, int);
 extern unsigned int conversion_target_type[2];
 int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
 int cxx_rank_conversion_operator(SdsSymbol *conversion_operator);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **node_slot)
 {
   SdsTypeDescriptor *class_descriptor;

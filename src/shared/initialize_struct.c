@@ -22,7 +22,6 @@ extern short ccm_type_widths[];
 SdsExpression *parse_initializer_element(void);
 int ccm_raw_template_message(char *Source);
 extern char str_field_initializer_must_be_consta[];
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
 extern SdsVirtualPool *node_pool;

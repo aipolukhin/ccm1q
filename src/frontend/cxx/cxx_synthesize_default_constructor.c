@@ -9,7 +9,6 @@ int make_tagged_type(int, int);
 unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int has_side_effects(int);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);

@@ -4,7 +4,6 @@
 #include "expression_operands.h"
 
 int arithmetic_conversion_code(SdsTypeHeader *, SdsTypeHeader *);
-SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 extern SdsInstructionRule *mul_bytes_rules[];
 extern SdsInstructionRule *mul_words_rules[];
 extern short ccm_type_widths[];

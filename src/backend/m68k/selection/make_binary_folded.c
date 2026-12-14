@@ -11,7 +11,6 @@ extern short ccm_type_widths[];
 extern int low_bit_masks[34];
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int make_complement(SdsExpression *node);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int nonzero(unsigned int *);
 extern int add_constant_first_threshold;
 extern char keep_single_bit_constant_second;

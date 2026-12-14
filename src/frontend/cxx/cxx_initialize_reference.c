@@ -21,7 +21,6 @@ void cxx_normalize_member_or_constant_operand(SdsExpression **);
 int derivation_has_kind16(SdsTypeHeader *);
 SdsExpression *cxx_member_address(SdsExpression *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char temporary_reference_name[4];
 int ccm_new_internal_name_id(void);

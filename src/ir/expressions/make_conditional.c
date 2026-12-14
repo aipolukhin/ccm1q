@@ -5,7 +5,6 @@
 #include "expression_operands.h"
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int cxx_conditional_operands_are_void(SdsExpression **left, SdsExpression **right);
 int ccm_raw_template_message(char *Source);
 extern char str_different_structure_types_at[];

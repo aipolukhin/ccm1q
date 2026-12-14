@@ -15,7 +15,6 @@ int make_tagged_type(int type_header, int descriptor);
 SdsExpression *parse_expression(int parser_flags);
 int expect_token(int token);
 int cxx_argument_tree_count(const SdsExpression *arguments);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type);
 SdsExpression *make_variable_node(int symbol_entry);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);

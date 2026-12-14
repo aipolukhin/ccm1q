@@ -16,7 +16,6 @@ char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_mem
 int make_tagged_type(int, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *, int);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 unsigned int cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, unsigned int);
 SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);

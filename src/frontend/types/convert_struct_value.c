@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "type_queries.h"
 #include "record_copy.h"
+#include "expression_operands.h"
 
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -13,36 +14,34 @@ char *cxx_class_name_text(SdsSymbol *);
 unsigned int diagnostic_context_text(int);
 char report_error_with_two_texts(char *Format, int, int);
 extern char str_constructor_conversion_ambigui[];
-int convert_struct_value(SdsTypeHeader *type_header, const SdsTypeHeader **value_slot, int context)
+int convert_struct_value(SdsTypeHeader *type_header, SdsExpression **value_slot, int context)
 {
   SdsTypeDescriptor *target_descriptor;
   SdsExpression *variable_node;
   SdsTypeDescriptor *class_descriptor_seen;
   int context_text;
-  SdsTypeHeader *value_header;
   int class_name;
   int by_constructor;
-  const SdsTypeHeader *saved_value;
+  SdsExpression *saved_value;
   SdsTypeHeader value_type;
   unsigned int ambiguous;
-  int temporary_symbol;
+  SdsSymbol *temporary_symbol;
 
   if ( !is_struct_or_union_type(*value_slot) )
     return convert_by_constructor(type_header, (unsigned int **)value_slot, 1, 0);
-  copy_type_header(&value_type, *value_slot);
+  value_type = (*value_slot)->type_header;
   target_descriptor = struct_descriptor(type_header);
   if ( target_descriptor == struct_descriptor(&value_type) )
   {
-    temporary_symbol = (int)cxx_make_object_temporary(type_header);
-    value_header = (SdsTypeHeader *)*value_slot;
-    variable_node = make_variable_node(temporary_symbol);
-    *value_slot = (const SdsTypeHeader *)cxx_copy_construct((SdsExpression *)variable_node, (SdsExpression *)value_header);
-    *value_slot = (const SdsTypeHeader *)cxx_complete_temporary_initialization((SdsSymbol *)temporary_symbol, (SdsExpression *)*value_slot);
+    temporary_symbol = cxx_make_object_temporary(type_header);
+    variable_node = make_variable_node((int)temporary_symbol);
+    *value_slot = cxx_copy_construct(variable_node, *value_slot);
+    *value_slot = cxx_complete_temporary_initialization(temporary_symbol, *value_slot);
     return 1;
   }
   by_constructor = 1;
   saved_value = *value_slot;
-  if ( cxx_convert_class_value(&value_type, type_header, (SdsExpression **)value_slot) )
+  if ( cxx_convert_class_value(&value_type, type_header, value_slot) )
   {
     by_constructor = 0;
     value_slot = &saved_value;

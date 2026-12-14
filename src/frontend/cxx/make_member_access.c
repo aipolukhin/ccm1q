@@ -29,7 +29,6 @@ char cxx_report_ambiguous_lookup(int lookup_class, int path, int base_class);
 int cxx_base_is_inaccessible(SdsSymbol *derived_class, SdsSymbol *base, int diagnose);
 SdsExpression *cxx_build_base_object_argument(SdsExpression *object_address, SdsSymbol *derived_class, SdsSymbol *base_record);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);

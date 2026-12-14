@@ -121,7 +121,6 @@ void begin_char_constant(void);
 unsigned int next_char_constant_char(char *);
 int fits_unsigned(int, int);
 extern char str_invalid_character_value[];
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int copy_number_token_text(void);
 extern char identifier_text_second;
 int convert_decimal_double(unsigned int *, char **, int);

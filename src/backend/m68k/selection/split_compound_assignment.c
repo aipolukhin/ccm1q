@@ -7,7 +7,6 @@
 int header_is_arithmetic(SdsTypeHeader *header);
 int backend_type_class(SdsTypeHeader *header);
 extern char backend_normalized_opcodes[];
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *type);
 
 int split_compound_assignment(SdsExpression *assignment)
 {

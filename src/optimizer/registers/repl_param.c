@@ -12,7 +12,6 @@ void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int eve
 extern char str_repl_param_2[];
 int frame_off(int, int);
 int argument_promotion_code(SdsTypeHeader *type_header);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 void repl_param(SdsAction *parameter_context)
 {
   unsigned char *parameter_address;

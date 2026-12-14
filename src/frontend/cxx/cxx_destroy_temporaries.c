@@ -13,7 +13,6 @@ SdsExpression *cxx_build_implicit_object_call(SdsSymbol *, SdsExpression *, SdsE
 int check_const_assignments(int);
 int effects_of(int);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *, SdsExpression *, char, int, unsigned int *);
-SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 extern SdsTypeHeader void_type_header;
 SdsExpression *make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
 SdsSymbol *cxx_find_temporary_companion(const SdsSymbol *);

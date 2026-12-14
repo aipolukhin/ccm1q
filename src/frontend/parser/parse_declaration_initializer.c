@@ -44,7 +44,6 @@ void advance_scope_stack(void);
 extern char anonymous_name_c[4];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_address_of_function(int);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *parse_nested(int, int);
 unsigned int place_new_label(int);
 extern int home_frames_off;

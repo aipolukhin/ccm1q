@@ -12,7 +12,6 @@ extern short char_type_width;
 extern short short_type_width;
 extern short ccm_type_widths[];
 int backend_type_size_bytes(SdsTypeHeader *type_header);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int report_format_0x12(char *Format, int);
 extern char str_variable_being_compared_to_ou[];
 extern char str_unsigned_4[];

@@ -2,7 +2,6 @@
 #include "expression_operands.h"
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second);
 SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second)
 {

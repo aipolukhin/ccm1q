@@ -65,7 +65,6 @@ int new_label_symbol(int);
 int ccm_raw_template_message(char *Source);
 extern char str_break_found_outside_all_switches[];
 extern char str_jump_past_initializer[];
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int report_warning_with_values(char *Format, int, int);
 extern char unreachable_case_warning[];
 int warning_enabled(int, char *, ...);

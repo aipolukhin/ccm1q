@@ -8,7 +8,6 @@
 #include "options_file.h"
 
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int push_diagnostic_position(int);
 int item_tree(int);
 int pop_diagnostic_position(void);

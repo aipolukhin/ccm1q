@@ -6,7 +6,6 @@
 #include "compiler_operators.h"
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int nonzero(unsigned int *);
 int ccm_divide_fp(unsigned int *, int, int);
 void normalize_constant(SdsExpression *node);

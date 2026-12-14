@@ -21,7 +21,6 @@ extern char str_cxxinlf[];
 extern char str_cxxinlf_2[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
-SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 int header_is_arithmetic(SdsTypeHeader *);
 int has_side_effects(int);
 void cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *, int);

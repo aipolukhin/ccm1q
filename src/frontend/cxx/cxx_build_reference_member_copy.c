@@ -14,7 +14,6 @@ void advance_scope_stack(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char reference_wrapper_end_name[4];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *cxx_build_reference_member_copy(const SdsTypeHeader *member_type, SdsExpression *destination_object, SdsExpression *source_object)
 {
   int record_bytes;

@@ -4,7 +4,6 @@
 #include "compiler_operators.h"
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 unsigned int negate_fp(unsigned int *, unsigned int *);
 void normalize_constant(SdsExpression *node);
 int report_error_with_text(char *Format, int);

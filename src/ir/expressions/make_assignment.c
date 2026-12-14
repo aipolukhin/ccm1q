@@ -19,7 +19,6 @@ int cxx_type_needs_destruction(SdsTypeHeader *);
 int cxx_is_class_temporary(const SdsExpression *);
 int has_side_effects(int);
 extern char backend_normalized_opcodes[];
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern char shift_assignments_normalized;
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);

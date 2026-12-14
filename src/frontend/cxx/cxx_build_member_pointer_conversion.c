@@ -19,7 +19,6 @@ extern SdsTypeHeader *sizeof_result_type;
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *, SdsSymbol *, SdsSymbol *, SdsTypeHeader *);
 SdsExpression *backend_copy_expression_node(const void *);
 SdsExpression *cxx_build_member_pointer_conversion(SdsExpression *operand, SdsSymbol *source_class, SdsSymbol *target_class, unsigned int first_adjustment, unsigned int second_adjustment, int conversion_mode);

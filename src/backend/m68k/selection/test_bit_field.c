@@ -11,7 +11,6 @@ extern short ccm_type_widths[];
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern int low_bit_masks[34];
 SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *type_header, SdsTypeHeader *);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int test_bit_field(SdsExpression *test_node, int crunch_flags)
 {
   int container_bits;

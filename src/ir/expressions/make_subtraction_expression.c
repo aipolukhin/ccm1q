@@ -11,7 +11,6 @@ SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_ty
 extern SdsTypeHeader *pointer_difference_type;
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int make_division_expression(SdsExpression *node, SdsExpression *, int);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int ccm_raw_template_message(char *Source);
 extern char str_cannot_subtract_pointers_to_diff[];
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);

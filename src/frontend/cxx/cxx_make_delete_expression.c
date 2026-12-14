@@ -18,7 +18,6 @@ int cxx_type_needs_destruction(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address);
 SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_scope, int array_delete)
 {

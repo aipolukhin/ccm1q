@@ -6,7 +6,6 @@
 #include "compiler_operators.h"
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader shift_count_type;
 int report_warning_with_value(char *Format, int);
 extern char str_shift_amount_should_be_between_0[];

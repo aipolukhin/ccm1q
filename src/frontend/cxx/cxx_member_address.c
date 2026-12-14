@@ -9,7 +9,6 @@ SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int cxx_is_class_conditional(const SdsExpression *);
 int make_temporary(SdsTypeHeader *);
-SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 int has_side_effects(int);
 int cxx_note_addressed_symbol(SdsExpression *, int);
 SdsExpression *cxx_member_address(SdsExpression *expression)

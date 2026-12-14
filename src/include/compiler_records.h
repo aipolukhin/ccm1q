@@ -432,6 +432,7 @@ struct SdsExpression
   union {
     unsigned int high_word_or_right;
     SdsExpression *right_operand;
+    unsigned int constant_high_word;
   };
   union {
     unsigned int flags_or_third;

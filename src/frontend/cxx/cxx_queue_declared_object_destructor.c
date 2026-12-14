@@ -22,7 +22,6 @@ SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpre
 int check_const_assignments(int);
 SdsExpression *effects_of(int);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader void_type_header;
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);

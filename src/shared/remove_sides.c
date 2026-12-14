@@ -22,7 +22,6 @@ extern char str_remove_sides_ecalli_agg[];
 extern char str_remove_sides_ecalli_other[];
 extern char str_remove_sides_unknown_op[];
 extern char str_remove_sides_unexpected_side[];
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int type_fits_register(SdsTypeHeader *type_header);
 int is_simple_address(int);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);

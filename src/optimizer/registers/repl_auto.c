@@ -23,7 +23,6 @@ extern char str_repl_freq_bad_offset[];
 int class_size_bytes(unsigned int type_class);
 extern int register_part_layout[];
 extern char str_repl_auto_bad_optimization[];
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
 extern char str_bad_objref_list[];
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);

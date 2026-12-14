@@ -9,7 +9,6 @@
 int fold_constant_node(const SdsExpression *node);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char no_pointer_scaling;
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int is_reference_expression(int);
 SdsExpression *make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
 SdsExpression *make_comparison_expression(int opcode, SdsExpression *left, SdsExpression *right);

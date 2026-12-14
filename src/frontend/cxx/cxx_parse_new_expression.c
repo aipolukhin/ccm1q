@@ -45,7 +45,6 @@ SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *cl
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_probe_class_operator_new(SdsTypeHeader *type_header);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int make_temporary(SdsTypeHeader *type_header);
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);

@@ -25,7 +25,6 @@ int refind_item_objects(void *, SdsExpression *);
 int is_foldable_leaf(int);
 int find_first_same_expression(SdsExpression *node, int);
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern char str_folding_constant[];
 extern char str_into_3[];
 extern char fold_constant_result_trace_end[];

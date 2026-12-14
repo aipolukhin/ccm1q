@@ -23,7 +23,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 SdsExpression *make_variable_node(int symbol_entry);
 int cxx_allocate_single_object(SdsTypeHeader *type_header);
-SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int bb_ebcc(SdsExpression *condition);
 int bb_beg(void);
 int bb_eret(SdsExpression *return_value);

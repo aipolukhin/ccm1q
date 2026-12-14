@@ -19,6 +19,8 @@ SdsExpression *cxx_copy_stable_object_expression(const void *source);
 SdsExpression *decay_operand(void *operand_record);
 int constant_condition(SdsExpression *condition, unsigned char *truth_value);
 
+SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
+int convert_struct_value(SdsTypeHeader *target_type, SdsExpression **value, int context);
 SdsExpression *allocate_expression(void);
 SdsExpression *make_int_constant(int value);
 SdsExpression *make_binary_expression(int opcode, SdsExpression *left, SdsExpression *right);
