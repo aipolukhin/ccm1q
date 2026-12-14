@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -27,7 +28,6 @@ SdsExpression *make_variable_node(int);
 int count_expression_occurrences(SdsExpression *node, int);
 SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsAction *add_svstk_push(int, int);
 void reset_expression_rewrite_state(int);

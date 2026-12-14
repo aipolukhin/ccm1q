@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *return_type);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern int cxx_operator_conversion_mask;
-int ccm_header_is_integer(SdsTypeHeader *type_header);
-int header_is_pointer(SdsTypeHeader *type_header);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int header_is_arithmetic(SdsTypeHeader *type_header);

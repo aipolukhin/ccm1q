@@ -1,9 +1,9 @@
 /* Resolves operator() and diagnoses a competing conversion to a function pointer for the same object. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 extern int cxx_operator_conversion_mask;
 int cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);

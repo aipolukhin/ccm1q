@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
 int ccm_is_address_register_id(int register_id);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
-int header_is_pointer(SdsTypeHeader *type_header);
 int leaf_operand_class(SdsExpression *node, void **payload_output);
-int ccm_header_is_floating(unsigned char *);
 int simple_address_operand(SdsExpression *node)
 {
   SdsExpression *left_operand;

@@ -1,29 +1,26 @@
-#include "compiler_abi.h"
-#include "type_queries.h"
+#include "expression_operands.h"
 #include "options_file.h"
+#include "type_queries.h"
 
-void cxx_normalize_member_or_constant_operand(SdsExpression **);
-SdsExpression *take_address(SdsExpression *);
-int ccm_header_base_step(int, int);
-unsigned int make_pointer_type(unsigned char *, unsigned char *);
-unsigned char *decay_operand(unsigned char *operand)
+void cxx_normalize_member_or_constant_operand(SdsExpression **operand);
+SdsExpression *take_address(SdsExpression *operand);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
+
+SdsExpression *decay_operand(void *record)
 {
-  int base_code;
-  unsigned char element_type[8];
-  unsigned char *original_operand;
+  SdsExpression *operand = record;
+  if (compiler_options.dialect)
+    cxx_normalize_member_or_constant_operand(&operand);
 
-  if ( compiler_options.dialect )
-    cxx_normalize_member_or_constant_operand((SdsExpression **)&operand);
-  original_operand = operand;
-  base_code = type_base_code(operand);
-  if ( base_code == 768 || base_code == 512 )
-  {
-    operand = (unsigned char *)take_address((SdsExpression *)operand);
-    if ( base_code == 768 )
-    {
-      ccm_header_base_step((int)operand, (int)element_type);
-      ccm_header_base_step((int)element_type, (int)element_type);
-      make_pointer_type(element_type, operand);
+  int base = type_base_code(&operand->type_header);
+  if (base == SDS_BASE_CODE_ARRAY || base == SDS_BASE_CODE_FUNCTION) {
+    operand = take_address(operand);
+    if (base == SDS_BASE_CODE_ARRAY) {
+      SdsTypeHeader element_type;
+      ccm_header_base_step(&operand->type_header, &element_type);
+      ccm_header_base_step(&element_type, &element_type);
+      make_pointer_type(&element_type, &operand->type_header);
     }
   }
   return operand;

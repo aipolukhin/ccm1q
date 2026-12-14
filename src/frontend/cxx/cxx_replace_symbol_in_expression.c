@@ -1,10 +1,10 @@
 /* Walks pending expressions and operands, replacing each matching symbol node with its own clone of the replacement tree. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
 int poll_break(void);
 extern int poll_break_counter;
-unsigned short *copy_expression_tree(unsigned int *);
 SdsExpression *cxx_replace_symbol_in_expression(SdsExpression *expression, const SdsSymbol *symbol, SdsExpression *replacement, int *replaced)
 {
   if ( (unsigned int)++poll_break_counter >= 10 )
@@ -23,7 +23,7 @@ SdsExpression *cxx_replace_symbol_in_expression(SdsExpression *expression, const
     if ( opcode == EXPR_VARIABLE && (SdsSymbol *)expression->value_or_left == symbol )
     {
       *replaced = 1;
-      return (SdsExpression *)copy_expression_tree((unsigned int *)replacement);
+      return copy_expression_tree((unsigned int *)replacement);
     }
     return expression;
   }

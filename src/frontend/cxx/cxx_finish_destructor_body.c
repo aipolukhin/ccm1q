@@ -1,5 +1,6 @@
 /* Destroy members and base subobjects in reverse order, then conditionally call operator delete in the ordinary pass. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -18,7 +19,6 @@ SdsExpression *make_indirection(SdsExpression *operand);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *left, const char *right);
-SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
 int cxx_build_subobject_destructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int destructor_flags, int cleanup_flags, int call_existing_destructor);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);

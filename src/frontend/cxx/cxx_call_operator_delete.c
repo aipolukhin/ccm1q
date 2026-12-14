@@ -1,5 +1,6 @@
 /* Builds the class or global operator delete call for an object pointer. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
@@ -16,7 +17,6 @@ int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *functi
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
 extern SdsSymbol *diagnostic_function_symbol;

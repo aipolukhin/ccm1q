@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
@@ -24,11 +25,9 @@ unsigned int parse_comma_expression(int, unsigned char *);
 unsigned int expect_token(int);
 int cxx_call_operator(SdsExpression **, unsigned char *);
 unsigned int apply_pending_indirection(SdsTypeHeader *, unsigned char *);
-unsigned char *decay_operand(unsigned char *);
 extern char str_expected_function_to_left_of_par[];
 int unget_token(void);
 int make_int_constant(int);
-int header_is_pointer(SdsTypeHeader *type_header);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_function(SdsTypeHeader *type_header);
@@ -312,7 +311,7 @@ parse_postfix_suffixes:
               {
                 unget_token();
                 argument_list = (unsigned char *)parse_expression(inner_flags | 2);
-                second = (SdsExpression *)decay_operand(argument_list);
+                second = decay_operand(argument_list);
                 expect_token(TOKEN_RIGHT_PAREN);
               }
               if ( compiler_options.dialect )

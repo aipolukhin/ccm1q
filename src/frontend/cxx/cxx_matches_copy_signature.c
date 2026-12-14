@@ -6,7 +6,6 @@
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_matches_copy_signature(SdsSymbol *member, SdsSymbol *descriptor, int requested_formal_count);
 

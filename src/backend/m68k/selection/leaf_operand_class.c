@@ -1,10 +1,9 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-int header_is_pointer(SdsTypeHeader *type_header);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 int fits_unsigned(int, int);
 int fits_signed(int, int);
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);

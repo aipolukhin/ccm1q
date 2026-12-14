@@ -1,17 +1,15 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
-unsigned char *decay_operand(unsigned char *);
 SdsExpression *cxx_convert_pointer(SdsTypeHeader *, SdsExpression *, int);
 unsigned int diagnostic_context_text(int);
 int report_format_0x12(char *Format, int);
 extern char str_different_pointer_types[];
-int ccm_header_is_integer(SdsTypeHeader *type_header);
-int header_is_pointer(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 char *cxx_class_name_text(SdsSymbol *);
 int report_error_with_two_texts(char *Format, int, int);
@@ -69,7 +67,7 @@ SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *
 
   if ( derivation_has_kind8(first_type) )
     return (SdsExpression *)cxx_initialize_reference(first_type, node, argument_index);
-  node = (SdsExpression *)decay_operand(node);
+  node = decay_operand(node);
   value_node = node;
   type_header = &node->type_header;
   if ( !arithmetic_conversion_code(first_type, &node->type_header) )

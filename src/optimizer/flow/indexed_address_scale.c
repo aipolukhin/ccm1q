@@ -3,11 +3,8 @@
 #include "type_queries.h"
 #include "compiler_operators.h"
 
-int header_is_pointer(SdsTypeHeader *type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_scalar(SdsTypeHeader *type);
-int ccm_header_is_floating(const SdsTypeHeader *type);
-int ccm_header_is_integer(SdsTypeHeader *type);
 int is_small_scale(int step);
 int backend_type_class(SdsTypeHeader *type);
 int class_size_bytes(unsigned int type_class);

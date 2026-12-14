@@ -1,5 +1,6 @@
 /* Adjust a class pointer, reference, or member pointer for a base conversion. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
@@ -8,7 +9,6 @@
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 char ccm_raw_template_message(char *Source);
 extern char str_illegal_member_pointer_conversio[];
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 int header_is_function(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
@@ -30,7 +30,6 @@ int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed
 int ccm_template_error(char *Source);
 extern char str_cxxcast_base[];
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int has_side_effects(int);

@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 #include "scanner_tokens.h"
@@ -14,9 +16,7 @@ char *copy_token_name(void);
 char *backend_save_operand_text(char *Source);
 extern char identifier_text;
 SdsExpression *parse_nested(int, int);
-SdsExpression *decay_operand(SdsExpression *source);
 extern char str_invalid_enum_value[];
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 extern char str_enum_values_overflowed[];
 int fits_signed(int, int);

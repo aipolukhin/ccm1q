@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 
 int ccm_template_error(char *Source);
 extern char str_ispvol_not_ptr[];
-int header_is_pointer(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int ispvol(int type_header_address)

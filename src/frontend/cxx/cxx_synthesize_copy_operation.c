@@ -1,5 +1,6 @@
 /* Builds memberwise construction or assignment through bases and data members, including virtual base handling. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -16,9 +17,7 @@ unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-unsigned int cxx_copy_stable_object_expression(SdsExpression *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-SdsExpression *copy_expression_tree(unsigned int *);
 int has_side_effects(int);
 SdsExpression *cxx_member_address(SdsExpression *);
 SdsExpression *make_indirection(SdsExpression *);

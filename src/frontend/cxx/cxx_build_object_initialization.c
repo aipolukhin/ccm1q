@@ -1,11 +1,11 @@
 /* Select a copy from a compatible single class-valued argument or build the selected constructor call. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_argument_tree_count(const SdsExpression *arguments);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
-int is_struct_or_union_type(const SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot, int build_copy, unsigned int *ambiguous_out);
 int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **node_slot);

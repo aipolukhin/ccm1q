@@ -1,5 +1,6 @@
 /* Completes nested class defaults and friend declarations, replaying saved argument tokens and recomputing parameter layout where needed. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_lookup.h"
 #include "cxx_parse_state.h"
@@ -19,7 +20,6 @@ extern int default_argument_count;
 extern char position_saved;
 int cxx_parse_default_argument(SdsSymbol *, int);
 int cxx_type_has_outermost_scope(SdsSymbol *, const SdsClassLookupState *);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);

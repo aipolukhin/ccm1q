@@ -1,16 +1,15 @@
 /* Returns statement flag 0x80 when the current return type, parameter list or options prevent inline treatment. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
 extern int return_in_memory;
-int header_is_pointer(SdsTypeHeader *type_header);
 extern SdsTypeHeader return_type;
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 
 int cxx_inline_parameter_flags(void)

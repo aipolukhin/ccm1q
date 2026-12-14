@@ -1,18 +1,18 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-unsigned char *decay_operand(unsigned char *);
 int ccm_raw_template_message(char *Source);
 extern char str_need_pointer_operand_for_o[];
 int make_int_constant(int);
-int header_is_pointer(SdsTypeHeader *type_header);
 extern char str_cannot_take_address_of_register[];
 int cxx_note_addressed_symbol(SdsExpression *, int);
 int make_address_of(unsigned char *operand)
 {
-  SdsExpression *address_operand = (SdsExpression *)decay_operand(operand);
+  SdsExpression *address_operand = decay_operand(operand);
   if ( !header_is_pointer(&address_operand->type_header) )
   {
     ccm_raw_template_message(str_need_pointer_operand_for_o);

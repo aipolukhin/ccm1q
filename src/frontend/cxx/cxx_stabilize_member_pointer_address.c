@@ -1,12 +1,12 @@
 /* Save a shared member-pointer address in a temporary. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
 int has_side_effects(int);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 

@@ -1,5 +1,6 @@
 /* Prepares a reference or object return value, preserves it across temporary destruction, and emits the cleanups for scopes being left. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
 char ccm_raw_template_message(char *);
@@ -13,7 +14,6 @@ void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int make_temporary(SdsTypeHeader *);
 extern int home_frames_off;
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
-unsigned short *copy_expression_tree(unsigned int *);
 extern SdsExpression *return_location;
 SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
 int make_comma_expression(int, unsigned char *, unsigned char *);
@@ -57,7 +57,7 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
     SdsExpression *construction = cxx_copy_construct(destination, *return_value);
     if ( destination )
     {
-      SdsExpression *return_location_copy = (SdsExpression *)copy_expression_tree((unsigned int *)return_location);
+      SdsExpression *return_location_copy = copy_expression_tree((unsigned int *)return_location);
       unsigned char *destination_copy = (unsigned char *)copy_expression_tree((unsigned int *)destination);
       SdsExpression *address_assignment = make_assignment(EXPR_ASSIGN, destination_copy, return_location_copy);
       construction = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)address_assignment, (unsigned char *)construction);

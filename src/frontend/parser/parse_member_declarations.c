@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -87,10 +88,8 @@ SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 void cxx_check_union_member(SdsTypeHeader *);
 char *backend_save_operand_text(char *Source);
 unsigned char *parse_nested(int, int);
-unsigned char *decay_operand(unsigned char *);
 extern char str_field_width_must_be_positive[];
 extern char str_field_width_must_be_integral_con[];
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 int report_error_with_value(char *Format, int);
 extern char str_field_width_must_be_less_than[];

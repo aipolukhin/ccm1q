@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "flow_blocks.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -6,7 +7,6 @@
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int bb_ebcc(int);
 int bb_beg(void);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsAction *add_statement_expression(int);
 int ccm1q_record_existing(int);

@@ -1,10 +1,10 @@
 /* Convert an operand for a conditional test, saving it across temporary
    cleanup when needed. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot);
 void cxx_lower_member_pointer_condition(SdsExpression **operand_slot);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern int cxx_operator_conversion_mask;
 int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);

@@ -1,5 +1,6 @@
 /* Builds an address expression for a class lvalue or both branches of a conditional lvalue. A temporary preserves the side effects of a shared address operand. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
@@ -8,7 +9,6 @@ SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int cxx_is_class_conditional(const SdsExpression *);
 int make_temporary(SdsTypeHeader *);
-unsigned short *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
 int make_comma_expression(int, unsigned char *, unsigned char *);
 SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
@@ -36,17 +36,17 @@ SdsExpression *cxx_member_address(SdsExpression *expression)
   if ( has_side_effects((int)address) )
   {
     SdsExpression *temporary = (SdsExpression *)make_temporary(&pointer_type);
-    SdsExpression *address_copy = (SdsExpression *)copy_expression_tree((unsigned int *)address);
+    SdsExpression *address_copy = copy_expression_tree((unsigned int *)address);
     unsigned char *temporary_copy = (unsigned char *)copy_expression_tree((unsigned int *)temporary);
     SdsExpression *assignment = make_assignment(EXPR_ASSIGN, temporary_copy, address_copy);
     SdsExpression *sequence = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)temporary);
     /* Keep the shared node address when replacing its contents. */
     copy_expression_record((unsigned int *)address, (const unsigned int *)sequence);
-    address = (SdsExpression *)copy_expression_tree((unsigned int *)temporary);
+    address = copy_expression_tree((unsigned int *)temporary);
   }
   else
   {
-    SdsExpression *address_copy = (SdsExpression *)copy_expression_tree((unsigned int *)address);
+    SdsExpression *address_copy = copy_expression_tree((unsigned int *)address);
     address = backend_convert_expression_type(address_copy, &pointer_type);
   }
   if ( address->opcode == EXPR_VARIABLE || address->opcode == EXPR_SYMBOL || address->opcode == EXPR_PC_RELATIVE_SYMBOL )

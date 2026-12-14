@@ -1,5 +1,6 @@
 /* Selects or creates a class copy helper and builds the vector apply call. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 
 SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type);
 int make_tagged_type(int, int);
@@ -15,7 +16,6 @@ SdsExpression *make_address_of_function(int);
 SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
 SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
-SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_vector_apply_call(SdsExpression *node, SdsExpression *counterpart, int element_size, int array_bytes, SdsSymbol *symbol, SdsSymbol *class_record);
 SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, int assignment_operation)

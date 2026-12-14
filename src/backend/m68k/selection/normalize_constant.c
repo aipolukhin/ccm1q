@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
 int integer_kind_code(SdsTypeHeader *type_header);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
 extern short ccm_type_widths[];
 void round_node_float_constant(SdsExpression *node);
-int ccm_header_is_floating(unsigned char *);
 void normalize_constant(SdsExpression *node)
 {
   int integer_kind;

@@ -17,7 +17,6 @@ ccm1q_u32 ccm_header_grouping_key(ccm1q_type_header_view *);
 void ccm_header_base_step(ccm1q_type_header_view *,ccm1q_type_header_view *);
 int backend_type_class(ccm1q_type_header_view *);
 int ccm_source_lookup(void *,int,int);
-ccm1q_expression_view *copy_expression_tree(ccm1q_expression_view *);
 ccm1q_u32 ccm_insert_identity_owner(ccm1q_scope_owner_view *,ccm1q_u32);
 extern SdsVirtualPool *ccm_owner_pool;
 extern char ccm_missing_owner_source[];

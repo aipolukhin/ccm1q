@@ -1,11 +1,11 @@
 /* Build integer AND, XOR or OR after operand decay. Diagnose noninteger operands and
  * return zero. */
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
-unsigned char *decay_operand(unsigned char *);
 SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_or;
@@ -17,8 +17,8 @@ SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *left_operand, 
   SdsExpression *decayed_left;
   SdsExpression *decayed_right;
 
-  decayed_left = (SdsExpression *)decay_operand(left_operand);
-  decayed_right = (SdsExpression *)decay_operand(right_operand);
+  decayed_left = decay_operand(left_operand);
+  decayed_right = decay_operand(right_operand);
   if ( ccm_header_is_integer(&decayed_left->type_header) && ccm_header_is_integer(&decayed_right->type_header) )
     return make_binary_converted(opcode, decayed_left, decayed_right);
   if ( opcode == EXPR_BITWISE_OR )

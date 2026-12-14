@@ -1,5 +1,6 @@
 /* Copy and emit the requested destructor expressions in reverse scope order. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "cxx_parse_state.h"
 
 extern int local_frame_bytes;
@@ -8,7 +9,6 @@ extern char str_cxxdstr[];
 int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern SdsNameListBlock *cxx_parameter_destructors;
 extern int cxx_parameter_destructor_count;
-unsigned short *copy_expression_tree(unsigned int *);
 void add_or_note_expression(int);
 void cxx_emit_scope_destructors(int cleanup_count)
 {

@@ -1,5 +1,7 @@
 /* Validate the member and object types, adjust for class inheritance, and build the field lvalue or method expression and object argument. */
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
@@ -20,7 +22,6 @@ int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *cxx_member_address(SdsExpression *expression);
-int header_is_pointer(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
 char *cxx_class_name_text(SdsSymbol *class_record);
@@ -31,14 +32,12 @@ SdsExpression *cxx_build_base_object_argument(SdsExpression *object_address, Sds
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(SdsExpression *expression);
 int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
 int header_is_function(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_indirection(SdsExpression *address);
-SdsExpression *cxx_copy_stable_object_expression(SdsExpression *object_expression);
 SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_header);
 SdsExpression *backend_copy_expression_node(const void *source);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);

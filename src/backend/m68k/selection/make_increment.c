@@ -1,15 +1,14 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
-SdsExpression *decay_operand(SdsExpression *source);
 SdsExpression *cxx_member_address(SdsExpression *);
 SdsExpression *make_indirection(SdsExpression *);
 int ispvol(SdsTypeHeader *source);
 int has_side_effects(int);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);

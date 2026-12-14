@@ -4,7 +4,6 @@
 #include "options_file.h"
 #include "expression_operands.h"
 
-unsigned char *decay_operand(unsigned char *);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int cxx_conditional_operands_are_void(SdsExpression **left, SdsExpression **right);
@@ -14,8 +13,6 @@ int make_int_constant(int);
 extern char str_pointers_have_different_types_at[];
 extern char str_member_pointers_have_different_t[];
 extern char str_invalid_type_combination_at[];
-int ccm_header_is_integer(SdsTypeHeader *type_header);
-int header_is_pointer(SdsTypeHeader *type_header);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int make_logical_not(unsigned char *);
 int make_ternary_node(char, int, int, int, int);
@@ -32,8 +29,8 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
   int tested_condition;
 
   decayed_condition = decay_operand(condition);
-  first_value = (SdsExpression *)decay_operand(first_value);
-  second_value = (SdsExpression *)decay_operand(second_value);
+  first_value = decay_operand(first_value);
+  second_value = decay_operand(second_value);
   target_type.kind_qualifiers = arithmetic_conversion_code(&first_value->type_header, &second_value->type_header);
   if ( target_type.kind_qualifiers )
   {

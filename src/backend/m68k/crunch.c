@@ -62,7 +62,6 @@ int ccm_template_error(char *Source);
 extern char str_crunch_notcrunched[];
 extern char ccm_drop_left_fragment;
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
-int ccm_header_is_integer(SdsTypeHeader *snapshot_node);
 int backend_lower_condition_selector(int condition_code, signed char type_class, int *auxiliary_output);
 SdsInstructionRule **backend_condition_preparation_rules(void);
 int spill_temporary_register(int);
@@ -126,7 +125,6 @@ extern char str_empty_join_jump[4];
 SdsSymbol *float_constant_label(SdsTypeHeader *snapshot_node, unsigned int *);
 int make_symbol_value(int symbol, int reference_type, int reference_offset);
 extern char literal_fold_mode;
-int ccm_header_is_floating(unsigned char *);
 int crunch(SdsExpression *node, SdsInstructionRule *rule, int request_flags, int *jump_pair, int context_opcode, int *context_operand_slot);
 
 int crunch(

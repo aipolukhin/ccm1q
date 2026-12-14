@@ -1,5 +1,6 @@
 /* Builds destruction for a declared object and records it for parameter, module or guarded static cleanup. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
@@ -19,7 +20,6 @@ SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags);
 SdsExpression *make_int_constant(unsigned int);
-SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
 int check_const_assignments(int);
 SdsExpression *effects_of(int);

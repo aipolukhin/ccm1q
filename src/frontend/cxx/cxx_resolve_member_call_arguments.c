@@ -1,5 +1,6 @@
 /* Collects call argument nodes, resolves overloads and default arguments, and builds the implicit object or virtual dispatch operand. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "symbol_lookup.h"
 #include "cxx_parse_state.h"
@@ -52,11 +53,9 @@ SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 int has_side_effects(int);
 SdsExpression *make_typed_constant(unsigned int, unsigned int *);
-unsigned int cxx_copy_stable_object_expression(SdsExpression *);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_indirection(SdsExpression *);
 ccm1q_expression_view *make_addition_expression(ccm1q_expression_view *first, ccm1q_expression_view *second);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 extern SdsNameListBlock *cxx_referenced_static_functions;

@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "flow_blocks.h"
 #include "expression_evaluation.h"
 #include "expression_splitting.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 
-unsigned short *copy_expression_tree(unsigned int *);
 SdsAction *append_expression(int, int);
 int is_simple_address(int);
 unsigned int make_comma_expression(int, int, int);
@@ -38,7 +38,7 @@ unsigned int *bb_esw(int switch_record, SdsExpression *selector)
     value_opcode = (char)selector->opcode;
     if ( (backend_opcode_class_flags[value_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address(selector->value_or_left) )
     {
-      operand_copy = (SdsExpression *)copy_expression_tree((unsigned int *)selector->value_or_left);
+      operand_copy = copy_expression_tree((unsigned int *)selector->value_or_left);
       append_expression((int)current_block, (int)selector);
       selector = operand_copy;
       value_opcode = (char)operand_copy->opcode;
@@ -84,7 +84,7 @@ unsigned int *bb_esw(int switch_record, SdsExpression *selector)
   }
   if ( selector && (backend_opcode_class_flags[(char)selector->opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address(selector->value_or_left) )
   {
-    address_copy = (SdsExpression *)copy_expression_tree((unsigned int *)selector->value_or_left);
+    address_copy = copy_expression_tree((unsigned int *)selector->value_or_left);
     append_expression((int)current_block, (int)selector);
     selector = address_copy;
   }

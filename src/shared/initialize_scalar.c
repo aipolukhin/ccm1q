@@ -11,7 +11,6 @@ SdsExpression **node_allocate(SdsExpression **output);
 int parse_initializer_element(void);
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-unsigned char *decay_operand(unsigned char *);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
@@ -69,7 +68,7 @@ void initialize_scalar(SdsTypeHeader *declared_type)
   }
   else
   {
-    value_node = (SdsExpression *)decay_operand(value_node);
+    value_node = decay_operand(value_node);
   }
   value_node = convert_for_assignment(&type_header, value_node, 0);
   if ( !value_node )

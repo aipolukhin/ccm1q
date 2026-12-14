@@ -1,5 +1,6 @@
 /* Declares or finds the vector_new or vector_delete helper and constructs its call arguments. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "symbol_lookup.h"
 #include "frontend_scope.h"
@@ -36,7 +37,6 @@ SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-SdsExpression *decay_operand(SdsExpression *source);
 extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 SdsExpression *cxx_build_vector_new_delete_call(int is_destruction, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *object_argument, unsigned int helper_flags);

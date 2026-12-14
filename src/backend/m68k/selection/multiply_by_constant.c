@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -7,7 +8,6 @@ unsigned int backend_type_size_bytes(int);
 extern int multiply_method_a;
 extern int multiply_method_b;
 unsigned int make_negate(int);
-unsigned int copy_expression_tree(int);
 unsigned int make_temporary(unsigned char *);
 unsigned int make_assignment(int, int, int);
 extern char temporaries_closed;
@@ -122,13 +122,13 @@ int multiply_by_constant(int constant_node, int operand)
           && (multiplicand->opcode != EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)((const SdsExpression *)multiplicand->value_or_left)->opcode] & EXPR_CLASS_LEAF) != 0)
           && (multiplicand->opcode == EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)multiplicand->opcode] & EXPR_CLASS_LEAF) != 0) )
         {
-          product = copy_expression_tree(operand);
+          product = (unsigned int)copy_expression_tree((const void *)operand);
         }
         else
         {
           copy_type_header(operand_type, (const void *)operand);
           operand_temporary = make_temporary(operand_type);
-          temporary_copy = copy_expression_tree(operand_temporary);
+          temporary_copy = (unsigned int)copy_expression_tree((const void *)operand_temporary);
           product = make_assignment(EXPR_ASSIGN, temporary_copy, operand);
           operand = operand_temporary;
         }
@@ -145,7 +145,7 @@ int multiply_by_constant(int constant_node, int operand)
             {
               sub_shift_count = make_int_constant(pending_shift);
               product = make_shift_expression(EXPR_SHIFT_LEFT, product, sub_shift_count);
-              sub_operand_copy = copy_expression_tree(operand);
+              sub_operand_copy = (unsigned int)copy_expression_tree((const void *)operand);
               negated_operand = make_negate(sub_operand_copy);
               product = make_addition_expression(product, negated_operand);
               pending_shift = 0;
@@ -171,7 +171,7 @@ int multiply_by_constant(int constant_node, int operand)
             {
               add_shift_count = make_int_constant(pending_shift);
               product = make_shift_expression(EXPR_SHIFT_LEFT, product, add_shift_count);
-              add_operand_copy = copy_expression_tree(operand);
+              add_operand_copy = (unsigned int)copy_expression_tree((const void *)operand);
               product = make_addition_expression(product, add_operand_copy);
               pending_shift = 0;
             }

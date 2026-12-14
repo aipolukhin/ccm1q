@@ -1,8 +1,8 @@
 /* Recognizes struct or union types with construction requirements from their flags, direct bases or recursively examined non-static members. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "symbol_kinds.h"
 
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);

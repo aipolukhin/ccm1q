@@ -1,14 +1,14 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "options_file.h"
 
-SdsExpression *decay_operand(SdsExpression *source);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_unary_plus[];
 SdsExpression *make_int_constant(unsigned int);
-int header_is_pointer(SdsTypeHeader *type_header);
 SdsExpression *make_unary_plus(SdsExpression *node)
 {
   SdsTypeHeader target_type;

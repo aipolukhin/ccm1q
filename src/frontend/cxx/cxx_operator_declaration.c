@@ -33,7 +33,6 @@ SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 extern char str_operator_delete_cannot_be_overlo[];
 extern char str_operator_delete_can_have_at_most[];
 extern char str_second_argument_to_operator_dele[];
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 extern char str_operator_delete_takes_exactly_o[];
 extern char str_return_type_for_operator_new_mus[];
 extern char str_first_argument_to_operator_new_m[];

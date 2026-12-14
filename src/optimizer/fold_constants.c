@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 #include "expression_evaluation.h"
@@ -11,7 +13,6 @@ int item_tree(int);
 extern char backend_normalized_opcodes[];
 int ccm_template_error(char *message);
 extern char str_fold_constants_bad_aop[];
-SdsExpression *copy_expression_tree(SdsExpression *tree);
 int make_node(char opcode, int left, int right, int result_type);
 int lib_printf(const char *format, ...);
 extern char str_folding_constant_0[];
@@ -22,7 +23,6 @@ extern char fold_constant_operand_trace_end[];
 int push_diagnostic_position(int position);
 int pop_diagnostic_position(void);
 int refind_item_objects(void *, SdsExpression *);
-int header_is_pointer(SdsTypeHeader *type_header);
 int is_foldable_leaf(int);
 int find_first_same_expression(SdsExpression *node, int);
 SdsExpression *backend_copy_expression_node(const void *);

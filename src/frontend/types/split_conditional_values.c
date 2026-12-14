@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 #include "expression_splitting.h"
@@ -14,7 +15,6 @@ SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_non
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *make_address_node(SdsTypeHeader *source);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int ccm1q_record_existing(int);

@@ -1,5 +1,7 @@
 /* Parse a parenthesized type name as a scalar conversion or class temporary. */
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 
@@ -11,10 +13,8 @@ int next_token(void);
 int unget_token(void);
 int make_tagged_type(int type_header, int descriptor);
 SdsExpression *parse_expression(int parser_flags);
-SdsExpression *decay_operand(SdsExpression *operand);
 int expect_token(int token);
 int cxx_argument_tree_count(const SdsExpression *arguments);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type);
 SdsExpression *make_variable_node(int symbol_entry);

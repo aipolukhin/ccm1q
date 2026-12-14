@@ -1,11 +1,11 @@
 /* Builds the sequence of member and base destructor calls and optional deallocation. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 int has_side_effects(int);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
@@ -21,7 +21,6 @@ int header_is_function(SdsTypeHeader *type_header);
 extern char str_ivbp[];
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
-SdsExpression *cxx_copy_stable_object_expression(unsigned int *);
 unsigned int cxx_call_operator_delete(SdsExpression *node, SdsFunctionDescriptor *descriptor);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *make_int_constant(unsigned int);

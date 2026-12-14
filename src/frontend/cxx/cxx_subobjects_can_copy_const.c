@@ -1,11 +1,11 @@
 /* Checks base and aggregate member types for a copy operation that accepts a const source. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "symbol_kinds.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 unsigned int cxx_type_can_copy_const(SdsTypeHeader *type_header, int);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 int cxx_subobjects_can_copy_const(SdsSymbol *class_record, int assignment_operation)
 {
   SdsSymbol *record;

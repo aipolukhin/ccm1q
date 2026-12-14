@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
-unsigned char *decay_operand(unsigned char *);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 unsigned int negate_fp(unsigned int *, unsigned int *);
-int ccm_header_is_floating(unsigned char *);
 void normalize_constant(SdsExpression *node);
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
@@ -19,7 +19,7 @@ SdsExpression *make_negate(SdsExpression *operand)
   SdsExpression *decayed_operand;
   SdsExpression *promoted_operand;
 
-  decayed_operand = (SdsExpression *)decay_operand(operand);
+  decayed_operand = decay_operand(operand);
   promoted_node = decayed_operand;
   promoted_type.kind_qualifiers = arithmetic_conversion_code(&decayed_operand->type_header, &decayed_operand->type_header);
   if ( promoted_type.kind_qualifiers )

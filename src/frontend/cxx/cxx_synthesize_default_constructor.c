@@ -1,5 +1,6 @@
 /* Builds base and member initialization, virtual base pointers and virtual table assignments for a default constructor. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
@@ -8,9 +9,7 @@ unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-unsigned int cxx_copy_stable_object_expression(SdsExpression *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int has_side_effects(int);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);

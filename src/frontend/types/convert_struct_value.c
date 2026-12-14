@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
 SdsExpression *make_variable_node(int);

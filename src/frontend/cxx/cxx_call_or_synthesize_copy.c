@@ -1,5 +1,6 @@
 /* Calls a matching copy operation or synthesizes the required memberwise copy. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -16,7 +17,6 @@ extern char str_assignment_operator_4[];
 extern char str_copy_constructor_4[];
 SdsExpression *cxx_call_with_implicit_object(SdsSymbol *, SdsExpression *, SdsExpression *);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
-unsigned int cxx_copy_stable_object_expression(SdsExpression *);
 SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 int check_const_assignments(int);

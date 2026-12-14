@@ -1,5 +1,6 @@
 /* Declares or finds vector_apply and pairs the element pointers, count and copy function for the call. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "symbol_lookup.h"
 #include "frontend_scope.h"
@@ -32,7 +33,6 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-SdsExpression *decay_operand(SdsExpression *source);
 extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 SdsExpression *cxx_build_vector_apply_call(SdsExpression *node, SdsExpression *counterpart, signed int element_size, int array_bytes, SdsSymbol *symbol, SdsSymbol *class_record);

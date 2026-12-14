@@ -1,5 +1,6 @@
 /* Parse and qualify the constructor initializer list, build base and member initialization expressions, and check remaining subobjects. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
@@ -29,7 +30,6 @@ int unget_token(void);
 char *copy_token_name(void);
 int expect_token(int token);
 SdsExpression *parse_expression(int precedence);
-SdsExpression *decay_operand(SdsExpression *operand);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int header_is_function(SdsTypeHeader *type_header);

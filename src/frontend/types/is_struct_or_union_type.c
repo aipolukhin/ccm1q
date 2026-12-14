@@ -1,16 +1,9 @@
-#include "compiler_abi.h"
+#include "type_queries.h"
 
-int is_struct_or_union_type(const SdsTypeHeader *source_type)
+int is_struct_or_union_type(const void *record)
 {
-  int result;
-  int base_kind;
-
-  result = false;
-  if ( !source_type->derivation_count )
-  {
-    base_kind = source_type->kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
-    if ( base_kind == 10 || base_kind == 12 )
-      return true;
-  }
-  return result;
+  const SdsTypeHeader *type = record;
+  int kind = type->kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
+  return !type->derivation_count &&
+      (kind == CCM1Q_TYPE_KIND_STRUCT || kind == CCM1Q_TYPE_KIND_UNION);
 }

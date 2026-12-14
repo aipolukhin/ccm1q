@@ -1,28 +1,24 @@
-#include "compiler_abi.h"
-#include "compiler_operators.h"
+#include "expression_operands.h"
 
-void *backend_copy_expression_node(const void *);
-unsigned short *copy_expression_tree(unsigned int *expression)
+SdsExpression *backend_copy_expression_node(const void *source);
+
+SdsExpression *copy_expression_tree(const void *source)
 {
-  const SdsExpression *original = (const SdsExpression *)expression;
-  SdsExpression *copy;
-  int opcode;
-
-  if ( !expression )
+  const SdsExpression *original = source;
+  if (!original)
     return 0;
-  copy = backend_copy_expression_node(expression);
+
+  SdsExpression *copy = backend_copy_expression_node(original);
   copy->flags &= ~EXPR_CLEAR_ON_REWRITE;
-  copy->pending_effects = (unsigned int)copy_expression_tree((unsigned int *)original->pending_effects);
-  opcode = (signed char)copy->opcode;
-  if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF) == 0 )
-  {
-    copy->value_or_left = (unsigned int)copy_expression_tree((unsigned int *)original->value_or_left);
-    if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) == 0 )
-    {
-      copy->high_word_or_right = (unsigned int)copy_expression_tree((unsigned int *)original->high_word_or_right);
-      if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) == 0 )
-        copy->flags_or_third = (unsigned int)copy_expression_tree((unsigned int *)original->flags_or_third);
+  copy->pending_effects = (unsigned int)copy_expression_tree((const void *)original->pending_effects);
+  unsigned int flags = backend_opcode_class_flags[(signed char)copy->opcode];
+  if (!(flags & EXPR_CLASS_LEAF)) {
+    copy->left_operand = copy_expression_tree(original->left_operand);
+    if (!(flags & EXPR_CLASS_UNARY)) {
+      copy->right_operand = copy_expression_tree(original->right_operand);
+      if (!(flags & EXPR_CLASS_BINARY))
+        copy->flags_or_third = (unsigned int)copy_expression_tree((const void *)original->flags_or_third);
     }
   }
-  return (unsigned short *)copy;
+  return copy;
 }

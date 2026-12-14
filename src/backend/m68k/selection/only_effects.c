@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
 unsigned int make_comma_expression(int, unsigned int, int);
-unsigned char *decay_operand(unsigned char *);
 int ispvol(int);
 int make_node(char, int, int, int);
 int effects_of(int);
@@ -32,7 +32,7 @@ int only_effects(int effects_expression, unsigned int *pending_out)
       *pending_out = pending_list;
     expression->pending_effects = 0;
   }
-  decayed_node = (SdsExpression *)decay_operand((unsigned char *)expression);
+  decayed_node = decay_operand((unsigned char *)expression);
   decayed_opcode = (char)decayed_node->opcode;
   if ( (backend_opcode_class_flags[decayed_opcode] & EXPR_CLASS_LEAF) != 0 )
     return 0;

@@ -1,9 +1,10 @@
 /* Build integer remainder, with a mask for eligible power-of-two divisors. */
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
-SdsExpression *decay_operand(SdsExpression *source);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int ccm_raw_template_message(char *Source);
@@ -18,7 +19,6 @@ int *power_of_two(int);
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_mod[];
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 SdsExpression *make_remainder_expression(SdsExpression *dividend_operand, SdsExpression *divisor_operand)
 {
   SdsExpression *zero_constant;

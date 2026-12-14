@@ -1,11 +1,11 @@
 /* Resolve unary operators on a class, supplying the postfix int argument
    for increment and decrement when required. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "scanner_tokens.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *operand_type);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 extern int cxx_operator_conversion_mask;
 int cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
 extern SdsTypeHeader int_type_header;

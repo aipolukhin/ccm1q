@@ -1,18 +1,16 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
-unsigned char *decay_operand(unsigned char *);
 int ccm_header_base_step(int, int);
 unsigned int make_unary_node(char, unsigned char *, unsigned char *);
 int ccm_raw_template_message(char *Source);
 extern char str_cannot_access_zero_sized_object[];
 int make_int_constant(int);
-unsigned int is_struct_or_union_type(unsigned char *);
 int sizeof_units(unsigned char *);
 extern char str_need_pointer_operand_for_o_3[];
-int header_is_pointer(int);
 int make_indirection(unsigned char *operand)
 {
   unsigned char pointee_type[8];
@@ -21,7 +19,7 @@ int make_indirection(unsigned char *operand)
 
   pointer_operand = decay_operand(operand);
   pointer_header = pointer_operand;
-  if ( header_is_pointer((int)pointer_operand) )
+  if ( header_is_pointer(pointer_operand) )
   {
     ccm_header_base_step((int)pointer_header, (int)pointee_type);
     if ( ccm_derivation_kind(pointee_type) || compiler_options.dialect && is_struct_or_union_type(pointee_type) || sizeof_units(pointee_type) )

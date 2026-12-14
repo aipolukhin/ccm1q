@@ -1,5 +1,6 @@
 /* Match an operand against an ordered rule list and retain the best deferred match. */
 #include "ccm_backend_views.h"
+#include "type_queries.h"
 #include "template_output.h"
 #include "m68k_selection.h"
 #include "instruction_rules.h"
@@ -13,13 +14,10 @@ char *lib_strchr(const char *Str, int type_selector);
 extern unsigned int register_masks[24];
 extern unsigned int ccm_busy_register_mask;
 int ccm_count_tree_nodes(SdsExpression *node);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
-int header_is_pointer(SdsTypeHeader *type_header);
 int ccm_frame_offset_fit_allowed(int);
 int chkcon(int, int, SdsTypeHeader *);
 extern char *backend_operand_text;
 extern unsigned int backend_operand_header_words[2];
-int ccm_header_is_floating(unsigned char *);
 int chkfcon(unsigned int *, int);
 int ccm1q_table_failure(char *Format, int);
 extern char str_modes[];

@@ -1,5 +1,6 @@
 /* Finds the table symbol and adds an assignment of its address to the class virtual table pointer. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -24,7 +25,6 @@ SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *make_address_of_function(int);
 int cxx_vtable_pointer_offset(SdsSymbol *record);
-SdsExpression *cxx_copy_stable_object_expression(unsigned int *);
 SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);

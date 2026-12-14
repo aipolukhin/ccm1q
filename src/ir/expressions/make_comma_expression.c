@@ -1,16 +1,16 @@
 /* Build the comma expression and preserve pending effects from both operands. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
-unsigned char *decay_operand(unsigned char *);
 int effects_of(int);
 int make_node(char, int, int, int);
 
 int make_comma_expression(int comma_opcode, unsigned char *left_operand, unsigned char *right_operand)
 {
-  SdsExpression *left = (SdsExpression *)decay_operand(left_operand);
-  SdsExpression *right = (SdsExpression *)decay_operand(right_operand);
+  SdsExpression *left = decay_operand(left_operand);
+  SdsExpression *right = decay_operand(right_operand);
   unsigned int right_pending = 0;
   if (comma_opcode != EXPR_COMMA_KEEP_OPERANDS) {
     left = (SdsExpression *)effects_of((int)left);

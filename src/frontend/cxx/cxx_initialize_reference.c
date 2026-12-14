@@ -1,5 +1,6 @@
 /* Binds a reference to a compatible object or materializes a temporary with the required initialization and cleanup. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "register_reuse.h"
@@ -30,7 +31,6 @@ int make_temporary(SdsTypeHeader *);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
 SdsExpression *make_variable_node(int);
 SdsExpression *make_indirection(SdsExpression *);
-int is_struct_or_union_type(const SdsTypeHeader *);
 int cxx_queue_declared_object_destructor(SdsSymbol *, int);
 int cxx_type_needs_destruction(SdsTypeHeader *);
 extern SdsSymbol *initializer_symbol;
@@ -45,7 +45,6 @@ extern SdsNameListBlock *initializer_pending_count;
 extern SdsNameListBlock *cxx_static_constructor_list;
 extern int initializer_not_file_scope;
 SdsExpression *backend_copy_expression_node(const void *);
-unsigned short *copy_expression_tree(unsigned int *);
 int make_comma_expression(int, unsigned char *, unsigned char *);
 int header_is_function(SdsTypeHeader *);
 int base_type_is_array(unsigned char *);

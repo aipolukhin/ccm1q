@@ -1,5 +1,6 @@
 /* Absorb an increment at the first eligible neighbouring use. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "object_uses.h"
 #include "liveness_actions.h"
@@ -13,7 +14,6 @@ int item_tree(int item);
 int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner,
                                     SdsExpression **result, int byte_width);
 int make_typed_constant(int value, const SdsTypeHeader *type);
-SdsExpression *copy_expression_tree(SdsExpression *expression);
 SdsExpression *make_node(unsigned char opcode, unsigned int left, unsigned int right, SdsTypeHeader *type);
 int lib_printf(const char *const format, ...);
 extern char str_ignoring_expression_regular_ac[];

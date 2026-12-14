@@ -1,10 +1,9 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
 int header_is_scalar(SdsTypeHeader *type_header);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 int nonzero(unsigned int *);
-int header_is_pointer(SdsTypeHeader *type_header);
 extern short long_type_width;
 int backend_type_class(SdsTypeHeader *type_header);
 unsigned int fold_pointer_constant(unsigned int *constant_word, int source_type_class, int target_size);

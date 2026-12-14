@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
-unsigned char *decay_operand(unsigned char *);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
@@ -10,7 +11,6 @@ int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char complement_diagnostic_operator[];
 int make_int_constant(int);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 SdsExpression *make_complement(SdsExpression *node)
 {
   SdsTypeHeader complement_type;
@@ -18,7 +18,7 @@ SdsExpression *make_complement(SdsExpression *node)
   SdsExpression *decayed_operand;
   SdsExpression *converted_operand;
 
-  decayed_operand = (SdsExpression *)decay_operand(node);
+  decayed_operand = decay_operand(node);
   operand_type = &decayed_operand->type_header;
   complement_type.kind_qualifiers = arithmetic_conversion_code(&decayed_operand->type_header, &decayed_operand->type_header);
   if ( complement_type.kind_qualifiers && ccm_header_is_integer(operand_type) )

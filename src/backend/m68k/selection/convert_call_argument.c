@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -10,7 +11,6 @@ unsigned int diagnostic_context_text(int);
 int report_format_0x12(char *Format, int);
 extern char str_too_many_arguments[];
 void cxx_check_member_function_address(SdsExpression *, int, int);
-int header_is_pointer(SdsTypeHeader *type_header);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
@@ -24,7 +24,6 @@ int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, 
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsTypeHeader signed_char_type_header;
 unsigned int make_temporary(SdsTypeHeader *type_header);
-unsigned short *copy_expression_tree(unsigned int *);
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
 int make_typed_constant(int, unsigned int *);
 extern unsigned int long_type_header[2];

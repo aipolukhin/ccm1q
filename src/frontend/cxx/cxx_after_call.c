@@ -1,5 +1,7 @@
 /* Normalizes reference call results and materializes class and member-pointer results. */
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
@@ -15,10 +17,8 @@ extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 extern SdsTypeHeader cxx_member_data_pointer_offset_type;
 int header_is_function(SdsTypeHeader *type_header);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type);
 SdsExpression *make_variable_node(int);
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);

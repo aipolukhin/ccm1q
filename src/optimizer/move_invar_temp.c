@@ -1,5 +1,6 @@
 /* Insert a temporary assignment before redirecting the invariant use. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 #include "flow_lists.h"
 
@@ -8,7 +9,6 @@ extern char temporaries_closed;
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int ccm_template_error(char *Source);
 extern char str_move_invar_temp[];
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 void reset_expression_rewrite_state(int);
 SdsAction *bb_iexp_an(int, int, int);

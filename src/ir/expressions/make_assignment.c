@@ -4,7 +4,6 @@
 #include "expression_operands.h"
 #include "symbol_kinds.h"
 
-unsigned char *decay_operand(unsigned char *);
 int ccm_raw_template_message(char *Source);
 extern char str_incompatible_type_right_side_i[];
 int make_int_constant(int);
@@ -18,7 +17,6 @@ SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *
 SdsExpression *cxx_assign_member_pointer(SdsExpression *target, SdsExpression *value, SdsTypeHeader *target_type);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int cxx_type_needs_destruction(SdsTypeHeader *);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 int cxx_is_class_temporary(const SdsExpression *);
 int make_node(char, int, int, int);
 int has_side_effects(int);
@@ -28,7 +26,6 @@ SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern char shift_assignments_normalized;
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-int header_is_pointer(SdsTypeHeader *type_header);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
 void normalize_constant(SdsExpression *node);
 unsigned int header_is_byte_pointer(SdsTypeHeader *type_header);
@@ -36,7 +33,6 @@ int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_assign_add[];
 extern char str_op_assign_sub[];
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int make_typed_constant(int, unsigned int *);
@@ -47,7 +43,6 @@ extern char str_op_assign_mod[];
 extern char str_op_assign_mul[];
 extern char str_op_assign_div[];
 extern char str_cannot_divide_by_zero[];
-unsigned short *copy_expression_tree(unsigned int *);
 unsigned int power_of_two(unsigned int);
 extern char str_op_assign_lshift[];
 extern char str_op_assign_rshift[];
@@ -95,8 +90,8 @@ SdsExpression *make_assignment(int assignment_opcode, unsigned char *raw_left_op
   SdsExpression *left_operand;
   SdsExpression *right_operand;
 
-  left_operand = (SdsExpression *)decay_operand(raw_left_operand);
-  right_operand = (SdsExpression *)decay_operand(raw_right_operand);
+  left_operand = decay_operand(raw_left_operand);
+  right_operand = decay_operand(raw_right_operand);
   right_node = right_operand;
   left_type = left_operand->type_header;
   right_type = right_node->type_header;

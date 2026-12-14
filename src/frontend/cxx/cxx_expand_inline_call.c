@@ -1,6 +1,7 @@
 /* Expand an inline call with up to eight arguments. Queue the callee and
    report a warning when the call stays out of line. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -25,7 +26,6 @@ int header_is_arithmetic(SdsTypeHeader *);
 int has_side_effects(int);
 void cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *, int);
 int make_temporary(SdsTypeHeader *);
-unsigned short *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
 int make_comma_expression(int, unsigned char *, unsigned char *);
 int cxx_copy_saved_argument_parameters(SdsSymbol *);

@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 
 int ccm_add_fp(unsigned int *output, const unsigned int *first, const unsigned int *second);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 int ccm_multiply_fp(unsigned int *output, const unsigned int *first, const unsigned int *second);
 void normalize_constant(SdsExpression *node);
 int integer_kind_code(SdsTypeHeader *type_header);
@@ -14,7 +14,6 @@ unsigned int make_complement(SdsExpression *node);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 unsigned int make_comma_expression(int, SdsExpression *, SdsExpression *);
 int nonzero(unsigned int *);
-int ccm_header_is_floating(unsigned char *);
 extern int add_constant_first_threshold;
 extern char keep_single_bit_constant_second;
 int is_single_bit_in(int, int, int);

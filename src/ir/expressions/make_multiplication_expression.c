@@ -1,12 +1,11 @@
 /* Select multiplication after converting both operands to a common type. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 
-unsigned char *decay_operand(unsigned char *);
 int arithmetic_conversion_code(SdsTypeHeader *, SdsTypeHeader *);
 SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 int multiply_by_constant(int constant, int operand);
-int ccm_header_is_integer(SdsTypeHeader *);
 extern SdsInstructionRule *mul_bytes_rules[];
 extern SdsInstructionRule *mul_words_rules[];
 extern short ccm_type_widths[];
@@ -22,8 +21,8 @@ int make_int_constant(int value);
 
 SdsExpression *make_multiplication_expression(SdsExpression *left, SdsExpression *right)
 {
-  left = (SdsExpression *)decay_operand((unsigned char *)left);
-  right = (SdsExpression *)decay_operand((unsigned char *)right);
+  left = decay_operand((unsigned char *)left);
+  right = decay_operand((unsigned char *)right);
   SdsTypeHeader common = { .kind_qualifiers = arithmetic_conversion_code(&left->type_header,
                                                                        &right->type_header) };
   if ( !common.kind_qualifiers )

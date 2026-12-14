@@ -1,5 +1,6 @@
 /* Builds destruction expressions for by-value class parameters, reverses their order and saves the number of queued expressions. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
@@ -17,7 +18,6 @@ int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, 
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 SdsExpression *make_int_constant(unsigned int);
-SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
 int check_const_assignments(int);
 SdsExpression *effects_of(int);

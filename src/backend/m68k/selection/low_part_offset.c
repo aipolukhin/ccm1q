@@ -3,7 +3,6 @@
 
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int enum_kind_code(SdsTypeHeader *type_header);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
 extern int register_part_layout[];
 extern int low_bit_masks[34];

@@ -1,5 +1,6 @@
 /* Parse direct or copy initialization of an object and attach its construction expression to the local block or static initialization queue. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "scanner_tokens.h"
@@ -36,10 +37,8 @@ int next_token(void);
 int unget_token(void);
 SdsExpression *parse_expression(int precedence);
 SdsExpression *parse_nested(int precedence, int flags);
-SdsExpression *decay_operand(SdsExpression *source);
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot, int build_copy, unsigned int *ambiguous_out);
 int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **node_slot);
 char *cxx_class_name_text(SdsSymbol *class_record);

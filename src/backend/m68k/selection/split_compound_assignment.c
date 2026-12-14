@@ -3,7 +3,6 @@
 #include "compiler_operators.h"
 
 int header_is_arithmetic(SdsTypeHeader *header);
-int header_is_pointer(SdsTypeHeader *header);
 int backend_type_class(SdsTypeHeader *header);
 extern char backend_normalized_opcodes[];
 SdsExpression *backend_clone_expression_form(ccm1q_expression_view *tree, int tracking_mode);

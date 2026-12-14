@@ -1,5 +1,7 @@
 /* Resolve an operator overload and build a call for its arguments and object. */
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
@@ -11,12 +13,10 @@ int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, Sd
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 int cxx_rank_operator_argument(const SdsSymbol *, SdsTypeHeader *, SdsExpression *, int formal_index);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 int ccm_find_internal_symbol(char);
 SdsExpression *make_indirection(SdsExpression *);
 int unget_token(void);
 SdsExpression *parse_expression(int);
-SdsExpression *decay_operand(SdsExpression *source);
 int expect_token(int);
 int next_token(void);
 SdsExpression *make_int_constant(unsigned int);

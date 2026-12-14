@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-int header_is_pointer(SdsTypeHeader *type_header);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *convert_pointer_expression_to_signed_integer(SdsExpression *expression)

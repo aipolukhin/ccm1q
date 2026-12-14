@@ -1,5 +1,6 @@
 /* Queue destructors for local static objects in initialization-list order. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
@@ -16,7 +17,6 @@ int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsExpression *make_int_constant(unsigned int value);
-SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
 int check_const_assignments(int tree);
 int effects_of(int effects_expression);

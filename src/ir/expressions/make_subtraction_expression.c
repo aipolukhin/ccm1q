@@ -1,9 +1,9 @@
 /* Build subtraction. A difference between pointers is expressed in elements. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 
-unsigned char *decay_operand(unsigned char *);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void normalize_constant(SdsExpression *node);
@@ -22,8 +22,6 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_sub[];
-int header_is_pointer(SdsTypeHeader *type_header);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *second)
 {
   int element_size;
@@ -45,8 +43,8 @@ SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *
   SdsExpression *right_node;
   SdsExpression *right_address;
 
-  left_node = (SdsExpression *)decay_operand(first);
-  right_node = (SdsExpression *)decay_operand(second);
+  left_node = decay_operand(first);
+  right_node = decay_operand(second);
   right_type = &right_node->type_header;
   if ( header_is_pointer(&left_node->type_header) && header_is_pointer(right_type) )
   {

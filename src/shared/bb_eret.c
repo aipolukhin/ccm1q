@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "flow_blocks.h"
 #include "expression_evaluation.h"
 #include "expression_splitting.h"
@@ -6,7 +7,6 @@
 #include "ir_action_codes.h"
 
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(SdsExpression *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsAction *add_statement_expression(int);
 int return_third(int, int, int);

@@ -1,10 +1,10 @@
 /* Find a register reuse entry and compare integer constants under the slot's byte,
  * halfword or word mask. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
 extern SdsReuseEntry *reuse_entries;
-int ccm_header_is_integer(SdsTypeHeader *type);
 int backend_type_class(SdsTypeHeader *type);
 int class_size_bytes(unsigned int type_class);
 int ccm_slot_type_matches(int register_id, SdsExpression *slot_expression)

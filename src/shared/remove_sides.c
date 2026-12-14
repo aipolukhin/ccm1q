@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
@@ -13,7 +14,6 @@ SdsExpression *make_comma_expression(int, unsigned char *, unsigned char *);
 SdsExpression *backend_copy_expression_node(const void *);
 int has_side_effects(int);
 int make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, unsigned char *, SdsExpression *node);
 int header_is_scalar(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);

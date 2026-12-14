@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -11,7 +12,6 @@ int cxx_standard_conversion_rank(SdsTypeHeader *, SdsTypeHeader *, SdsExpression
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
 SdsExpression *make_variable_node(int);

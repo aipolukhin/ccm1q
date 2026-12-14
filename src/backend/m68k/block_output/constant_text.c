@@ -1,9 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_flt[];
-int ccm_header_is_integer(SdsTypeHeader *type_header);
-int header_is_pointer(SdsTypeHeader *type_header);
 extern char integer_constant_format[];
 char *format_number(char *Destination, unsigned int, int);
 char *constant_text(char *text_out, SdsTypeHeader *type_header, int plain_format)

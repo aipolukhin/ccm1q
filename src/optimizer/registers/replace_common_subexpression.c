@@ -1,5 +1,6 @@
 /* Insert a temporary definition and replace each occurrence with its use. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "options_file.h"
 #include "subexpression_analysis.h"
 #include "compiler_operators.h"
@@ -10,7 +11,6 @@ int lib_printf(const char *const format, ...);
 extern char str_replacing_common_subexpression[];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(SdsExpression *expression);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_node(unsigned char opcode, unsigned int left, unsigned int right, SdsTypeHeader *type);
 SdsAction *bb_iexp_an(int block, int anchor_action, int expression);

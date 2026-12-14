@@ -1,9 +1,9 @@
 /* Build addition. For a pointer and an integer, scale the integer by the element size. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "expression_operands.h"
 
-unsigned char *decay_operand(unsigned char *);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
@@ -12,7 +12,6 @@ SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requeste
 extern int size_type;
 void normalize_constant(SdsExpression *node);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int make_typed_constant(int, unsigned int *);
@@ -22,7 +21,6 @@ int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_add[];
 int make_int_constant(int);
-int header_is_pointer(SdsTypeHeader *type_header);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second)
 {
   SdsExpression *byte_address;
@@ -45,8 +43,8 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
   SdsExpression *converted_left;
   SdsExpression *right_node;
 
-  left_node = (SdsExpression *)decay_operand(first);
-  right_node = (SdsExpression *)decay_operand(second);
+  left_node = decay_operand(first);
+  right_node = decay_operand(second);
   result_type.kind_qualifiers = arithmetic_conversion_code(&left_node->type_header, &right_node->type_header);
   if ( result_type.kind_qualifiers )
   {

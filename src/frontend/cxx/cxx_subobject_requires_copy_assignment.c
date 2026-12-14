@@ -12,7 +12,6 @@ SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *declared_type)
 {
   SdsTypeHeader type_header;

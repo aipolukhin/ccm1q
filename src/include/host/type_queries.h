@@ -14,6 +14,10 @@ enum {
 int ccm_derivation_kind(const void *record);
 int header_is_void(const void *record);
 int header_is_bit_field(const void *record);
+int header_is_pointer(const void *record);
+int is_struct_or_union_type(const void *record);
+int ccm_header_is_floating(const void *record);
+int ccm_header_is_integer(const void *record);
 int type_base_code(const void *record);
 int types_assignable(const void *target_header, const void *source_header, int mode);
 

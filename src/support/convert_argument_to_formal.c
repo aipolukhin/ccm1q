@@ -1,14 +1,13 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 #include "expression_evaluation.h"
 #include "symbol_kinds.h"
 
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int ccm_template_error(char *message);
 extern char str_uncastenum[];
-unsigned short *copy_expression_tree(unsigned int *expression);
 
 SdsExpression *convert_argument_to_formal(const SdsExpression *formal, SdsExpression *argument)
 {
@@ -38,7 +37,7 @@ SdsExpression *convert_argument_to_formal(const SdsExpression *formal, SdsExpres
   {
     if ( enumerator->signed_payload == constant )
     {
-      SdsExpression *retyped = (SdsExpression *)copy_expression_tree((unsigned int *)argument);
+      SdsExpression *retyped = copy_expression_tree((unsigned int *)argument);
       retyped->type_header = formal_type;
       return retyped;
     }

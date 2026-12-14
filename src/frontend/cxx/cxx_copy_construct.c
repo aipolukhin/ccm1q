@@ -1,5 +1,6 @@
 /* Transfers an existing class temporary when possible, otherwise constructs or copies the object into the destination. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
@@ -17,7 +18,6 @@ char *cxx_class_name_text(SdsSymbol *);
 char report_error_with_text(char *, int);
 extern char str_no_copy_constructors_for_ac[];
 int cxx_passes_class_copy(const SdsTypeHeader *);
-int cxx_copy_stable_object_expression(int);
 SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
 int make_comma_expression(int, unsigned char *, unsigned char *);

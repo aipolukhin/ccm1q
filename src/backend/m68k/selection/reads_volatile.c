@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 #include "register_reuse.h"
 
 int poll_break(void);
 extern int poll_break_counter;
-int header_is_pointer(SdsTypeHeader *type_header);
 int ispvol(int type_header_address);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 

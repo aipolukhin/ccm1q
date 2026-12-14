@@ -1,14 +1,12 @@
 /* Resolves class operands for binary operators, diagnoses conflicting conversions and emits implicit copy assignment when allowed. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 extern int cxx_operator_conversion_mask;
-int header_is_pointer(SdsTypeHeader *type_header);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
@@ -25,10 +23,8 @@ SdsExpression *make_indirection(SdsExpression *);
 int cxx_is_class_temporary(const SdsExpression *expression);
 SdsExpression *make_address_of_function(int);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 int has_side_effects(int);
-SdsExpression *cxx_copy_stable_object_expression(unsigned int *object_expression);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *destination_object, SdsExpression *source_object, int copy_flags, int assignment_operation);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);

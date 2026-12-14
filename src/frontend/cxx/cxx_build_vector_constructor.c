@@ -1,5 +1,6 @@
 /* Finds a class constructor or synthesizes one and constructs the vector initialization expression. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 
 unsigned int cxx_underlying_class_descriptor(SdsTypeHeader *);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
@@ -19,13 +20,11 @@ SdsExpression *make_int_constant(unsigned int);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 unsigned int cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, unsigned int);
 SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 unsigned int cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
 SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
-unsigned int cxx_copy_stable_object_expression(SdsExpression *);
 extern SdsTypeHeader *sizeof_result_type;
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int cxx_build_vector_new_delete_call(unsigned int, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *, int);

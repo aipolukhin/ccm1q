@@ -9,7 +9,6 @@
 extern SdsSymbol *initializer_symbol;
 extern int initializer_offset;
 extern int cxx_explicit_scope;
-int ccm_header_is_integer(SdsTypeHeader *);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 SdsAction *find_last_block_action_of_kind(int);
 

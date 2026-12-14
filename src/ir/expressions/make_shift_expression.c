@@ -1,9 +1,10 @@
 /* Promote the value for a left or right shift, then convert the shift count for the
  * target. */
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
-unsigned char *decay_operand(unsigned char *);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader shift_count_type;
@@ -17,7 +18,6 @@ extern char str_invalid_type_for[];
 extern char str_op_lshift;
 extern char str_op_rshift;
 int make_int_constant(int);
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 int make_shift_expression(int shift_opcode, SdsTypeHeader *value_operand, SdsTypeHeader *count_operand)
 {
   SdsTypeHeader promoted_type;
@@ -27,8 +27,8 @@ int make_shift_expression(int shift_opcode, SdsTypeHeader *value_operand, SdsTyp
   SdsExpression *decayed_count;
   SdsExpression *converted_count;
 
-  decayed_value = (SdsExpression *)decay_operand(value_operand);
-  decayed_count = (SdsExpression *)decay_operand(count_operand);
+  decayed_value = decay_operand(value_operand);
+  decayed_count = decay_operand(count_operand);
   if ( ccm_header_is_integer(&decayed_value->type_header) && ccm_header_is_integer(&decayed_count->type_header) )
   {
     promoted_type.kind_qualifiers = arithmetic_conversion_code(&decayed_value->type_header, &decayed_value->type_header);

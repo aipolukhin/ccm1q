@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "flow_blocks.h"
 #include "record_copy.h"
@@ -65,7 +66,6 @@ extern int break_jumps;
 int ccm_raw_template_message(char *Source);
 extern char str_break_found_outside_all_switches[];
 extern char str_jump_past_initializer[];
-SdsExpression *decay_operand(SdsExpression *source);
 extern int switch_table;
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader switch_case_type;
@@ -83,7 +83,6 @@ extern int sign_bit_masks[34];
 int record_switch_case_value(int);
 int add_predecessors(int, int);
 extern char str_case_value_must_be_a_constant_in[];
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 extern char str_case_or_default_found_outside_al[];
 extern short continue_scope_depth;
 extern int continue_jumps;
@@ -109,7 +108,6 @@ SdsAction *add_scope_begin(void);
 extern int internal_symbol_tail;
 int peek_token(void);
 int ccm1q_record_existing(int);
-SdsExpression *copy_expression_tree(unsigned int *);
 SdsSourceFlowBlock *ccm1q_set_node_record(SdsSourceFlowBlock *, SdsExpression *);
 extern char keyword_for_text[];
 int push_diagnostic_position(int);

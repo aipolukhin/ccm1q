@@ -10,7 +10,6 @@ SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *);
 SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *);
 SdsSymbol *next_base_class_record(SdsSymbol *);
 SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
-int is_struct_or_union_type(const SdsTypeHeader *);
 int cxx_class_has_constructor(const SdsTypeHeader *source_type)
 {
   SdsTypeHeader element_type;

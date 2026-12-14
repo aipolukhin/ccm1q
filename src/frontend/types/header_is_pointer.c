@@ -1,7 +1,6 @@
-#include "compiler_abi.h"
 #include "type_queries.h"
 
-int header_is_pointer(SdsTypeHeader *type_header)
+int header_is_pointer(const void *record)
 {
-  return (ccm_derivation_kind(type_header) & 4) != 0;
+  return (ccm_derivation_kind(record) & SDS_DERIVATION_POINTER) != 0;
 }

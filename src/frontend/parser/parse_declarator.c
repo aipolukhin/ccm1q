@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "expression_operands.h"
 #include "memory_options.h"
 #include "frontend_scope.h"
 #include "scanner_tokens.h"
@@ -39,12 +41,10 @@ extern int variable_dimension;
 int save_function_name(unsigned int *);
 SdsExpression **node_allocate(SdsExpression **output);
 SdsExpression *parse_expression(int);
-SdsExpression *decay_operand(SdsExpression *source);
 extern char str_dimension_too_large[];
 extern char str_dimension_must_be_positive_use_l[];
 extern char str_dimension_must_be_integral_const[];
 extern char str_dimension_must_be_integral[];
-int ccm_header_is_integer(SdsTypeHeader *type_header);
 int vfree(char *, unsigned int);
 extern SdsVirtualPool *node_pool;
 int restore_function_name(int);

@@ -1,5 +1,6 @@
 /* Parse an optional placement list, type and initializer for new. Build scalar or vector allocation and any guarded initialization. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -24,7 +25,6 @@ int unget_token(void);
 int peek_token(void);
 int cxx_type_name_follows(void);
 SdsExpression *parse_expression(int parser_flags);
-SdsExpression *decay_operand(SdsExpression *operand);
 int expect_token(int token);
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_class_out, unsigned char *inline_out, unsigned char *linkage_out);
 int parse_declared_type(SdsTypeHeader *specifier_type, SdsTypeHeader *declared_type, int declarator_flags);
@@ -49,7 +49,6 @@ int cxx_probe_class_operator_new(SdsTypeHeader *type_header);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int make_temporary(SdsTypeHeader *type_header);
-SdsExpression *copy_expression_tree(unsigned int *expression);
 SdsExpression *make_assignment(int operation, SdsExpression *left, SdsExpression *right);
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
@@ -58,7 +57,6 @@ SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsEx
 SdsExpression *cxx_build_default_new_constructor(SdsTypeHeader *object_type, SdsExpression *object_address);
 SdsExpression *make_comma_expression(int operation, SdsExpression *left, SdsExpression *right);
 SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
-int is_struct_or_union_type(const SdsTypeHeader *source_type);
 SdsExpression *make_indirection(SdsExpression *operand);
 int check_const_assignments(int tree);
 SdsExpression *cxx_parse_new_expression(int global_scope);

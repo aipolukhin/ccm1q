@@ -1,6 +1,7 @@
 /* Compare the code address and displacements of two member pointers.
    Save operands with side effects before comparing their components. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
@@ -17,7 +18,6 @@ SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expre
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *make_symbol_node(SdsDerivationEntry *entry, SdsTypeHeader *type_header);
 SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_header);
-SdsExpression *cxx_copy_stable_object_expression(SdsExpression *expression);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_indirection(SdsExpression *expression);
 SdsExpression *make_comparison_expression(int comparison, SdsExpression *left, SdsExpression *right);

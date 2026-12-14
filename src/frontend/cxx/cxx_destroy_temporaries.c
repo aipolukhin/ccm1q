@@ -1,5 +1,6 @@
 /* Builds destruction for recorded expression temporaries and preserves the expression value when requested. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 
@@ -9,7 +10,6 @@ SdsExpression *make_variable_node(int);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
 SdsExpression *make_int_constant(unsigned int);
-int cxx_copy_stable_object_expression(int);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int *);
 int check_const_assignments(int);
 int effects_of(int);
@@ -24,7 +24,6 @@ void append_expression_sequence(SdsExpression **, SdsExpression *);
 extern int cxx_temporaries_pending;
 int make_comma_expression(int, unsigned char *, unsigned char *);
 int make_temporary(SdsTypeHeader *);
-unsigned short *copy_expression_tree(unsigned int *);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value)
 {
   SdsExpression *guard_initializers = 0;

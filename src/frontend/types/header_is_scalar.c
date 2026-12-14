@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 
 int header_is_arithmetic(SdsTypeHeader *type_header);
-int header_is_pointer(SdsTypeHeader *type_header);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int header_is_scalar(SdsTypeHeader *type_header)
 {
