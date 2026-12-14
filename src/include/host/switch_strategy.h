@@ -52,6 +52,7 @@ void emit_binary_tree(const SdsSourceBranchTable *table, const SdsExpression *se
     SdsSwitchCaseIterator low, SdsSwitchCaseIterator high, int default_label,
     unsigned int low_bound, unsigned int high_bound, int shift);
 
+void emit_selector_rotation(SdsExpression *selector, int count);
 int switch_range(SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range);
 int switch_prepare(SdsSourceFlowBlock *block, unsigned int *base_out, int *bias_out,
                    const SdsSwitchOffset *range);

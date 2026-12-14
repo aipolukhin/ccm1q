@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "ir_data_actions.h"
 #include "scanner_token_source.h"
 #include "expression_parser.h"
@@ -27,12 +28,10 @@ unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
 extern SdsVirtualPool *node_pool;
 extern char str_unknown_dimension_of_array_in[];
-int layout_initializer_type(SdsTypeHeader *type_header);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int peek_token(void);
 int header_is_function(SdsTypeHeader *type_header);
 extern char str_initstr_field[];
-void close_initializer_braces(int);
 void initialize_struct(SdsTypeHeader *struct_type)
 {
   const char *type_text;

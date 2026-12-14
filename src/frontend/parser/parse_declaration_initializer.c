@@ -23,7 +23,6 @@ int next_token(void);
 extern int cxx_constructor_initializer;
 int unget_token(void);
 int peek_token(void);
-int layout_initializer_type(SdsTypeHeader *type_header);
 void finish_initializer(void);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char str_cannot_use_initializer_with_a[];

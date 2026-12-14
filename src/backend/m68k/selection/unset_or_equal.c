@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-int unset_or_equal(int left_value, int right_value)
+int unset_or_equal(const SdsTypeDescriptor *left, const SdsTypeDescriptor *right)
 {
-  return !left_value || !right_value || right_value == left_value;
+  return !left || !right || right == left;
 }

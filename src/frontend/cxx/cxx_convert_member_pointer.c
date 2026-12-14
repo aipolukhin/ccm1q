@@ -1,5 +1,6 @@
 /* Check assignment compatibility, inheritance representation, and overloaded method addresses before conversion. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -18,7 +19,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
 int header_is_function(SdsTypeHeader *type_header);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
-int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
 SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index);
 
 static int cxx_member_pointer_model(unsigned int class_flags);

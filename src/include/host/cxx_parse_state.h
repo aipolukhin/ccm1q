@@ -150,4 +150,7 @@ int convert_by_conversion_operator(SdsSymbol *class_record, SdsConversionRanker 
 int cxx_type_has_outermost_scope(SdsSymbol *descriptor, const SdsClassLookupState *scope);
 void cxx_parse_default_argument(SdsSymbol *formal_parameter, int argument_position);
 
+int symbol_list_contains(const SdsSymbol *symbol, SdsNameListBlock *const *head);
+void cxx_bind_member_function(SdsTypeHeader *source, SdsTypeHeader *target, SdsSymbol *owner);
+
 #endif

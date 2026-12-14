@@ -70,7 +70,6 @@ extern short symbol_use_limit_position;
 SdsExpression *cxx_anonymous_union_member_expression(const SdsSymbol *);
 int ccm1q_table_failure(char *Format, int);
 extern char str_primary_3[];
-int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
 SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 SdsSymbol *cxx_undeclared_name(int allow_implicit_declaration, unsigned char parse_flags);

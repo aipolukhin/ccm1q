@@ -8,7 +8,6 @@ void fcnargmrg(SdsTypeHeader *type_header, SdsTypeHeader *);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-unsigned int unset_or_equal(SdsTypeDescriptor *, SdsTypeDescriptor *);
 int types_assignable(const void *target_header, const void *source_header, int mode)
 {
   int result;

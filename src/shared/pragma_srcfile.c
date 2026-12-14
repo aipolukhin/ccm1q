@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "driver_unit.h"
 #include "scanner_token_source.h"
 #include "driver_diagnostics.h"
@@ -15,7 +16,6 @@ SdsAction *add_listing_suspend(void);
 extern char home_frames_wanted;
 extern char source_listing_open;
 extern char presumed_name_known;
-int malloc_or_fatal(size_t Size);
 extern char labels_used;
 extern int presumed_name_depth;
 SdsAction *add_listing_resume(void);
@@ -53,7 +53,7 @@ short pragma_srcfile(void)
               listing_source_line(diagnostic_position);
             add_listing_suspend();
           }
-          include_entry = (CcmIncludeEntry *)malloc_or_fatal(sizeof(*include_entry));
+          include_entry = malloc_or_fatal(sizeof(*include_entry));
 
           include_entry->previous = include_stack;
           include_entry->unit_symbol = unit_symbol;

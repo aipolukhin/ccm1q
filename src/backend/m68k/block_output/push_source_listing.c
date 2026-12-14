@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "memory_options.h"
 #include "source_listing.h"
 
 _Noreturn void rt_quick_exit(int status);
@@ -6,7 +7,6 @@ extern int listing_saved_position;
 int lib_ftell(FILE *Stream);
 extern FILE *source_listing_stream;
 int close_stream_slot(FILE **);
-int malloc_or_fatal(size_t Size);
 extern int listing_stack;
 extern int listing_last_line;
 unsigned int *push_source_listing(void)
@@ -18,7 +18,7 @@ unsigned int *push_source_listing(void)
     rt_quick_exit(5);
   listing_saved_position = lib_ftell(source_listing_stream);
   close_stream_slot(&source_listing_stream);
-  frame = (CcmListingFrame *)malloc_or_fatal(sizeof(*frame));
+  frame = malloc_or_fatal(sizeof(*frame));
   frame->previous = listing_stack;
   frame->saved_position = listing_saved_position;
   frame->last_line = listing_last_line;

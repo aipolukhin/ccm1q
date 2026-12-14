@@ -19,7 +19,6 @@ SdsDerivationEntry *cxx_default_function_derivation_table(void);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_deferred_definitions;
 SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
-int symbol_list_contains(const SdsSymbol *, SdsNameListBlock *const *);
 SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up_in_class_scope, const SdsTypeHeader *table_type);
 int cxx_vtable_pointer_offset(SdsSymbol *record);
 SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);

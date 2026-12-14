@@ -4,7 +4,6 @@
 #include "cxx_parse_state.h"
 
 extern SdsClassLookupState name_lookup_cache;
-int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
 
 SdsExpression *cxx_static_member_value(SdsSymbol *member)
 {

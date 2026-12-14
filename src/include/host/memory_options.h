@@ -1,6 +1,5 @@
 #ifndef CCM1Q_MEMORY_OPTIONS_H
 #define CCM1Q_MEMORY_OPTIONS_H
-
 /* Pool configuration read by vopen. */
 typedef struct {
   unsigned short block_size;
@@ -107,5 +106,7 @@ _Static_assert(sizeof(SdsMultiOptionEntry) == 20
                && __builtin_offsetof(SdsMultiOptionEntry, flags) == 16, "SDS option entry");
 _Static_assert(sizeof(SdsMultiOptionGroup) == 12
                && __builtin_offsetof(SdsMultiOptionGroup, entries) == 8, "SDS option group");
+
+void *malloc_or_fatal(unsigned int size);
 
 #endif

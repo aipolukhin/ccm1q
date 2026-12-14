@@ -6,7 +6,6 @@
 #include "switch_strategy.h"
 
 int enum_kind_code(SdsTypeHeader *type_header);
-unsigned int t_gror(SdsTypeHeader *type_header, int);
 SdsExpression *backend_copy_expression_node(const void *);
 void codexp(SdsInstructionRule *, SdsTypeHeader *);
 extern char str_default[];
@@ -18,23 +17,22 @@ int switch_prepare(SdsSourceFlowBlock *block, unsigned int *base_out, int *bias_
   SdsExpression *negated_base;
   SdsExpression *limit_constant;
   SdsExpression *source;
-  SdsTypeHeader *destination;
+  SdsExpression *selector;
   SdsTypeHeader target_type;
   SdsTypeHeader *type_header;
   SdsExpression *selector_copy;
   unsigned int default_label;
   int bias;
 
-  destination = &block->branch_expression->type_header;
-  type_header = destination;
-  if ( (destination->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_ENUM )
+  selector = block->branch_expression;
+  type_header = &selector->type_header;
+  if ( (type_header->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_ENUM )
   {
     target_type.kind_qualifiers = enum_kind_code(type_header);
     target_type.derivation_count = 0;
-    tree_copy = copy_expression_tree((unsigned int *)destination);
-    source = (SdsExpression *)backend_convert_expression_type(tree_copy, &target_type);
-    copy_expression_record((SdsExpression *)destination, source);
-    type_header = destination;
+    tree_copy = copy_expression_tree(selector);
+    source = backend_convert_expression_type(tree_copy, &target_type);
+    copy_expression_record(selector, source);
   }
   type_header->kind_qualifiers |= CCM1Q_TYPE_UNSIGNED;
   target_type = *type_header;
@@ -52,18 +50,18 @@ int switch_prepare(SdsSourceFlowBlock *block, unsigned int *base_out, int *bias_
     *bias_out = 0;
   }
   if ( bias && !range->subtract_before_shift )
-    t_gror(destination, bias);
+    emit_selector_rotation(selector, bias);
   if ( *base_out )
   {
-    selector_copy = backend_copy_expression_node(destination);
+    selector_copy = backend_copy_expression_node(selector);
     base_constant = make_typed_constant(*base_out, (unsigned int *)&target_type);
     negated_base = make_negate(base_constant);
     selector_copy = make_assignment(EXPR_ADD_ASSIGN, selector_copy, negated_base);
     codexp(0, &selector_copy->type_header);
   }
   if ( bias && range->subtract_before_shift )
-    t_gror(destination, bias);
-  selector_copy = backend_copy_expression_node(destination);
+    emit_selector_rotation(selector, bias);
+  selector_copy = backend_copy_expression_node(selector);
   limit_constant = make_typed_constant(range->span, (unsigned int *)&target_type);
   selector_copy = make_binary_node(EXPR_GREATER, selector_copy, limit_constant, &target_type);
   default_label = block->branch_target->emission_label;

@@ -2,7 +2,6 @@
 #include "type_queries.h"
 
 int derivation_entry_count(SdsTypeHeader *type_header);
-void *copy_derivations(void *destination, void *source, int count);
 
 void copy_type_derivations(SdsTypeHeader *source, SdsTypeHeader *destination, int extra_entries)
 {

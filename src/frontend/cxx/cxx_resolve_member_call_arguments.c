@@ -48,7 +48,6 @@ int cxx_vtable_pointer_offset(SdsSymbol *record);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 extern SdsNameListBlock *cxx_referenced_static_functions;
-unsigned int symbol_list_contains(SdsSymbol *, SdsNameListBlock **);
 int cxx_unknown_formal_derivation(void);
 int derivation_entry_count(SdsTypeHeader *type_header);
 extern char str_no_match_for_function[];

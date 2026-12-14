@@ -7,7 +7,6 @@
 #include "switch_strategy.h"
 
 int enum_kind_code(SdsTypeHeader *type_header);
-unsigned int t_gror(SdsTypeHeader *type_header, unsigned int);
 int integer_class_of_size(int object_size);
 SdsExpression *backend_copy_expression_node(const void *);
 extern unsigned int int_type_header[2];
@@ -40,15 +39,15 @@ int switch_range(SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range)
     target_type = (SdsTypeHeader){
       .kind_qualifiers = enum_kind_code(type_header)
     };
-    tree_copy = copy_expression_tree((unsigned int *)node);
-    source = (SdsExpression *)backend_convert_expression_type(tree_copy, &target_type);
-    copy_expression_record((SdsExpression *)node, source);
+    tree_copy = copy_expression_tree(node);
+    source = backend_convert_expression_type(tree_copy, &target_type);
+    copy_expression_record(node, source);
     type_header = &node->type_header;
   }
   type_header->kind_qualifiers |= CCM1Q_TYPE_UNSIGNED;
   target_type = *type_header;
   if ( range->shift )
-    t_gror(&node->type_header, range->shift);
+    emit_selector_rotation(node, range->shift);
   high_bound = range->limit;
   if ( high_bound )
   {

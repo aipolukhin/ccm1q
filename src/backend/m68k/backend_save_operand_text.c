@@ -1,10 +1,10 @@
 /* Save operand text in a free fixed-size slot or on the heap. The byte before the
  * string records ownership. */
 #include "compiler_abi.h"
+#include "memory_options.h"
 
 size_t lib_strlen(const char *Str);
 extern unsigned char operand_text_slots[10 * 50];
-int malloc_or_fatal(size_t Size);
 char *lib_strcpy(char *Destination, const char *Source);
 char *backend_save_operand_text(char *source_text)
 {
@@ -24,7 +24,7 @@ char *backend_save_operand_text(char *source_text)
   if ( slot_index >= 10 )
   {
 allocate_heap_text_record:
-    heap_record = (char *)malloc_or_fatal(record_bytes);
+    heap_record = malloc_or_fatal(record_bytes);
     *heap_record = 2;
     heap_text = heap_record + 1;
     lib_strcpy(heap_text, source_text);

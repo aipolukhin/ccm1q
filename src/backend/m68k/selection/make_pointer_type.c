@@ -2,7 +2,6 @@
 #include "type_queries.h"
 
 int derivation_entry_count(SdsTypeHeader *type_header);
-void *copy_derivations(void *, void *Src, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination)
 {
   int needs_descriptor_entry;

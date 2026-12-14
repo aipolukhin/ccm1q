@@ -51,4 +51,8 @@ void make_tagged_type(SdsTypeHeader *type, const SdsSymbol *tag);
 
 int plain_tagged_type(const SdsTypeHeader *type);
 
+void copy_derivations(SdsDerivationEntry *destination, const SdsDerivationEntry *source,
+                      int entry_count);
+int unset_or_equal(const SdsTypeDescriptor *left, const SdsTypeDescriptor *right);
+
 #endif

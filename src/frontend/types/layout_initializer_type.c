@@ -6,7 +6,6 @@
 extern int cxx_constructor_initializer;
 extern int initializer_offset;
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-unsigned int initialize_array(SdsTypeHeader *source);
 void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized);
 void initialize_struct(SdsTypeHeader *);
 int cxx_is_constructed_aggregate(SdsTypeHeader *);

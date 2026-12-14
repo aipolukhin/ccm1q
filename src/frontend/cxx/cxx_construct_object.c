@@ -1,5 +1,6 @@
 /* Parse direct or copy initialization of an object and attach its construction expression to the local block or static initialization queue. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "ir_data_actions.h"
 #include "ir_actions.h"
 #include "cxx_record_types.h"
@@ -20,7 +21,6 @@ extern int initializer_has_code;
 extern int cxx_temporaries_pending;
 extern char str_cannot_use_initializer_with_a_2[];
 extern char str_constructor_conversion_ambiguity[];
-int layout_initializer_type(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_begin_full_expression(void);
 void redirect_static_initializer_actions(int action_kind);

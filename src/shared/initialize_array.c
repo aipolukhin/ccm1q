@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "ir_data_actions.h"
 #include "cxx_record_types.h"
 #include "scanner_token_source.h"
@@ -18,13 +19,11 @@ extern char str_string_too_large_for_array[];
 extern char str_array_initializer_truncated[];
 int unget_token(void);
 extern char str_unknown_lower_dimension_of_array[];
-int layout_initializer_type(SdsTypeHeader *type_header);
 int peek_token(void);
 extern char str_missing_around_array_initiali[];
 void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int remaining_bytes);
 int cxx_is_constructed_aggregate(SdsTypeHeader *);
 int next_token(void);
-unsigned int close_initializer_braces(int);
 int initialize_array(SdsTypeHeader *array_type)
 {
   unsigned int bound;
@@ -93,7 +92,7 @@ int initialize_array(SdsTypeHeader *array_type)
             break;
           expect_token(TOKEN_COMMA);
         }
-        set_derivation(array_type, 0, 3, total_bytes);
+        set_derivation(array_type, 0, SDS_DERIVATION_ARRAY, total_bytes);
       }
       else
       {

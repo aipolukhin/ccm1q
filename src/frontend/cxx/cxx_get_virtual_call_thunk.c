@@ -18,7 +18,6 @@ char *lib_strcat(char *destination, const char *source);
 size_t lib_strlen(const char *text);
 int ccm_new_internal_name_id(void);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
-int symbol_list_contains(const SdsSymbol *record, SdsNameListBlock *const *head);
 void ccm_restore_diagnostic_text(char *destination, char *source);
 SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method)
 {

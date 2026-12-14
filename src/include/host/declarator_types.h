@@ -52,4 +52,8 @@ int external_declarations(int scope_kind, char default_storage,
                           int inside_linkage_block, int initializer_flags);
 int parse_declaration_initializer(SdsSymbol *symbol, int scope_kind, int flags);
 
+void close_initializer_braces(int braced);
+int initialize_array(SdsTypeHeader *array_type);
+int layout_initializer_type(SdsTypeHeader *type_header);
+
 #endif

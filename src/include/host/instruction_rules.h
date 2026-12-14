@@ -139,6 +139,8 @@ enum M68kRegisterIndex {
 };
 
 enum {
+    M68K_TYPE_CLASS_SINGLE_FLOAT = 8,
+    M68K_TYPE_CLASS_WIDE_FLOAT = 9,
     M68K_TYPE_CLASS_AGGREGATE_OR_MEMBER_POINTER = 19,
     M68K_TYPE_CLASS_ARRAY = 31
 };
@@ -154,8 +156,8 @@ enum M68kRuleTypeMask {
     M68K_CLASS_UNSIGNED_WORD = 1u << 5,
     M68K_CLASS_SIGNED_LONG = 1u << 6,
     M68K_CLASS_UNSIGNED_LONG = 1u << 7,
-    M68K_CLASS_SINGLE_FLOAT = 1u << 8,
-    M68K_CLASS_WIDE_FLOAT = 1u << 9,
+    M68K_CLASS_SINGLE_FLOAT = 1u << M68K_TYPE_CLASS_SINGLE_FLOAT,
+    M68K_CLASS_WIDE_FLOAT = 1u << M68K_TYPE_CLASS_WIDE_FLOAT,
     M68K_CLASS_WORD_POINTER = 1u << 10,
     M68K_CLASS_LONG_POINTER = 1u << 11,
     M68K_CLASS_FUNCTION = 1u << 12,
@@ -295,5 +297,7 @@ extern struct SdsInstructionRule d1_operand_rule;
 extern struct SdsInstructionRule a0_operand_rule;
 extern struct SdsInstructionRule fp0_operand_rule;
 extern struct SdsInstructionRule *result_rule_override_operand_rules[];
+
+int alias_class_merge(int first_class, int second_class);
 
 #endif

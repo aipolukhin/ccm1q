@@ -2562,8 +2562,8 @@
       ]
     },
     {
-      "link_key": "t_gror",
-      "file": "backend/m68k/expressions/t_gror.c",
+      "link_key": "emit_selector_rotation",
+      "file": "backend/m68k/expressions/emit_selector_rotation.c",
       "include_profile": [
         "compiler-records"
       ]

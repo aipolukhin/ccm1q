@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "instruction_rules.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 #include "register_reuse.h"
@@ -10,7 +11,6 @@ extern int registers_taken;
 extern unsigned int ccm_internal_stack_adjustment;
 SdsExpression *backend_copy_expression_node(const void *tree);
 void make_pointer_type(SdsTypeHeader *pointed_type, SdsTypeHeader *result_type);
-int alias_class_merge(int left, int right);
 
 void track_register_expression(int tracked_register, SdsExpression *tree)
 {

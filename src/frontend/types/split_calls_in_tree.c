@@ -3,12 +3,11 @@
 #include "expression_splitting.h"
 #include "ir_action_codes.h"
 
-int find_argument_sequence(int tree, unsigned char *marked);
 
 int split_calls_in_tree(SdsSourceFlowBlock **block_slot, SdsAction *split_item, SdsExpression *tree)
 {
   unsigned char marked;
-  SdsExpression *sequence = (SdsExpression *)find_argument_sequence((int)tree, &marked);
+  SdsExpression *sequence = find_argument_sequence(tree, &marked);
   if ( marked )
     split_item->flags |= SDS_ACTION_ARGUMENT_SPLIT_PENDING;
 

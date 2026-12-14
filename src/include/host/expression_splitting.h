@@ -15,4 +15,8 @@ int split_calls(SdsSourceFlowBlock *first_block);
 
 int is_simple_address(const SdsExpression *node);
 
+int arguments_include_class_copy(const SdsExpression *expression);
+int float_classes_allowed(int left_type_class, int right_type_class);
+SdsExpression *find_argument_sequence(SdsExpression *expression, unsigned char *conflict);
+
 #endif

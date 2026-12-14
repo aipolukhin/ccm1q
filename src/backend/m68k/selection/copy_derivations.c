@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 void *lib_memcpy(void *, const void *Src, size_t Size);
-void *copy_derivations(void *destination, void *source, int entry_count)
+void copy_derivations(SdsDerivationEntry *destination, const SdsDerivationEntry *source, int entry_count)
 {
-  return lib_memcpy(destination, source, 8 * entry_count);
+  lib_memcpy(destination, source, sizeof(*source) * entry_count);
 }

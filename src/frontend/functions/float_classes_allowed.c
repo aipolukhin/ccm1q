@@ -1,10 +1,13 @@
 #include "compiler_abi.h"
+#include "instruction_rules.h"
+#include "expression_splitting.h"
 
 extern char float_rules_flag;
-int float_classes_allowed(int operator_opcode, int left_type_class, int right_type_class);
 
-/* The x86 entry takes the opcode slot even though this test uses only the type classes. */
-int float_classes_allowed(int operator_opcode, int left_type_class, int right_type_class)
+int float_classes_allowed(int left_type_class, int right_type_class)
 {
-  return float_rules_flag || left_type_class != 8 && left_type_class != 9 && right_type_class != 8 && right_type_class != 9;
+  return float_rules_flag || (left_type_class != M68K_TYPE_CLASS_SINGLE_FLOAT &&
+                             left_type_class != M68K_TYPE_CLASS_WIDE_FLOAT &&
+                             right_type_class != M68K_TYPE_CLASS_SINGLE_FLOAT &&
+                             right_type_class != M68K_TYPE_CLASS_WIDE_FLOAT);
 }

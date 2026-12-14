@@ -12,7 +12,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern char str_mptrthis[];
 extern SdsSymbol *cxx_current_class;
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
