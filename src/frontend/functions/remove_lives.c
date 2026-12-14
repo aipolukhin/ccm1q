@@ -1,5 +1,7 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
+#include "ir_action_codes.h"
+#include "symbol_kinds.h"
 
 extern SdsSourceScopeOwner *scope_owner_list;
 SdsEventHandleRecord *get_act_handle(unsigned int event_index);
@@ -7,102 +9,73 @@ unsigned int *remove_life(unsigned int *, unsigned int *);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-int ccm_template_error(char *Source);
+int ccm_template_error(char *source);
 extern char str_remove_lives[];
 int bv_is_sub_null(unsigned int *, unsigned int *);
 int free_bitmap(SdsBitmapChunk *bitmap);
+
 SdsSourceScopeOwner *remove_lives(void)
 {
-  SdsSourceScopeOwner *result;
-  unsigned int head_word;
-  SdsBitmapChunk *union_bitmap;
-  struct SdsSourceBinding *binding;
-  int life_count;
-  unsigned int *second_cell;
-  int *first_cell;
-  SdsEventHandleRecord *home_handle;
-  SdsEventHandleRecord *shared_handle;
-  int *next_cell;
-  int *cell;
-  unsigned int *life_list;
-  SdsSourceScopeOwner *scope_owner;
+  SdsSourceScopeOwner *owner;
+  for (owner = scope_owner_list; owner; owner = owner->next_in_source_owner_list) {
+    if (owner->membership_index == (unsigned int)-1)
+      continue;
 
-  result = scope_owner_list;
-  for ( scope_owner = scope_owner_list; scope_owner; scope_owner = scope_owner->next_in_source_owner_list )
-  {
-    if ( scope_owner->membership_index != -1 )
-    {
-      life_list = scope_owner->source_analysis_or_payload;
-      if ( *((unsigned char *)life_list + 20) == 102 )
-      {
-        cell = (int *)*life_list;
-        while ( cell && *((unsigned char *)cell + 20) == 81 )
-        {
-          next_cell = (int *)*cell;
-          if ( (((unsigned int)cell[1] >> 28) & 7) != 0 || (*((unsigned char *)cell + 10) & 4) != 0 )
-          {
-            if ( (((unsigned int)cell[1] >> 28) & 7) != 0 && (*((unsigned char *)cell + 10) & 4) == 0 )
-            {
-              home_handle = get_act_handle(cell[11]);
-              if ( home_unused_by_sources(
-                     (const SdsSourceFlowBlock *)home_handle->owner,
-                     home_handle,
-                     scope_owner,
-                     ((unsigned int)cell[1] >> 28) & 7,
-                     cell[1] & 0xFFFFFFF | ((cell[1] & 0x8000000) == 0 ? 0 : 0xF0000000)) )
-              {
-                cell[2] |= 0x40000u;
-              }
-            }
-          }
-          else
-          {
-            shared_handle = get_act_handle(cell[11]);
-            if ( common_binding_of_sources((const SdsSourceFlowBlock *)shared_handle->owner,
-                                           (const SdsSourceStatement *)shared_handle->predecessor, scope_owner) )
-              cell[2] |= 0x40000u;
-          }
-          if ( next_cell && *((unsigned char *)next_cell + 20) == 81 && (((unsigned int)cell[1] >> 28) & 7) != 0 && cell[1] == next_cell[1] )
-            remove_life(life_list, next_cell);
-          else
-            cell = next_cell;
-        }
-        if ( life_list[1] == 2 || life_list[1] == 1 )
-        {
-          life_count = life_list[1];
-          first_cell = (int *)*life_list;
-          if ( life_count == 2 )
-            second_cell = (unsigned int *)*first_cell;
-          if ( life_count == 1 || !second_cell[1] )
-          {
-            union_bitmap = bv_new(statement_count, 0);
-            for ( binding = scope_owner->first_binding; binding; binding = binding->next_in_owner_list_candidate )
-            {
-              if ( !binding->redirect_binding )
-                bv_or(union_bitmap, binding->statement_index_bitmap);
-            }
-            if ( life_list[11]
-              && bv_is_sub_null((unsigned int *)((const SdsSourceVariableAnalysis *)life_list)->lifetime_descriptor->bitmap, union_bitmap) )
-            {
-              head_word = first_cell[1];
-              if ( ((head_word >> 28) & 7) == 1 )
-                *((unsigned char *)life_list + 20) = 97;
-              else
-                *((unsigned char *)life_list + 20) = 96;
-              life_list[1] = head_word & 0xFFFFFFF | ((head_word & 0x8000000) == 0 ? 0 : 0xF0000000);
-              if ( !head_word )
-                ccm_template_error(str_remove_lives);
-              if ( life_count == 2 )
-                *life_list = *second_cell;
-              else
-                *life_list = *first_cell;
-            }
-            free_bitmap(union_bitmap);
-          }
+    SdsSourceVariableAnalysis *variable = owner->source_analysis_or_payload;
+    if (variable->storage_class != SDS_SYMBOL_SPLIT_OBJECT)
+      continue;
+
+    SdsSourceLocationRecord *record = variable->location_records;
+    while (record && record->record_class == SDS_SYMBOL_OBJECT_PIECE) {
+      SdsSourceLocationRecord *next = record->next;
+      unsigned int location_kind = sds_location_kind(record->packed_location);
+      if (!(record->flags & SDS_LOCATION_FUNCTION_END)) {
+        const SdsEventHandleRecord *handle = get_act_handle(record->event_position);
+        const SdsSourceFlowBlock *block = (const SdsSourceFlowBlock *)handle->owner;
+        if (location_kind) {
+          if (home_unused_by_sources(block, handle, owner, location_kind,
+                                     sds_location_value(record->packed_location)))
+            record->flags |= SDS_LOCATION_FUNCTION_END;
+        } else {
+          if (common_binding_of_sources(block, (const SdsSourceStatement *)handle->predecessor, owner))
+            record->flags |= SDS_LOCATION_FUNCTION_END;
         }
       }
+
+      if (next && next->record_class == SDS_SYMBOL_OBJECT_PIECE &&
+          sds_location_kind(record->packed_location) && record->packed_location == next->packed_location)
+        remove_life((unsigned int *)variable, (unsigned int *)next);
+      else
+        record = next;
     }
-    result = scope_owner->next_in_source_owner_list;
+
+    unsigned int location_count = variable->storage_value;
+    if (location_count != 1 && location_count != 2)
+      continue;
+
+    SdsSourceLocationRecord *first = variable->location_records;
+    SdsSourceLocationRecord *last = location_count == 2 ? first->next : first;
+    if (location_count == 2 && last->packed_location)
+      continue;
+
+    SdsBitmapChunk *bindings = bv_new(statement_count, 0);
+    for (const SdsSourceBinding *binding = owner->first_binding; binding;
+         binding = binding->next_in_owner_list_candidate) {
+      if (!binding->redirect_binding)
+        bv_or(bindings, binding->statement_index_bitmap);
+    }
+    if (variable->lifetime_descriptor &&
+        bv_is_sub_null((unsigned int *)variable->lifetime_descriptor->bitmap,
+                       (unsigned int *)bindings)) {
+      unsigned int location = first->packed_location;
+      variable->storage_class = sds_location_kind(location) == SDS_HOME_REGISTER
+                             ? SDS_SYMBOL_REGISTER_OBJECT : SDS_SYMBOL_FRAME_OBJECT;
+      variable->storage_value = sds_location_value(location);
+      if (!location)
+        ccm_template_error(str_remove_lives);
+      variable->location_records = last->next;
+    }
+    free_bitmap(bindings);
   }
-  return result;
+  return owner;
 }

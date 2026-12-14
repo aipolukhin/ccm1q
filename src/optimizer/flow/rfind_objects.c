@@ -33,7 +33,7 @@ int rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode,
   int indirect_size;
   int left_size;
   int right_size;
-  int *class_use;
+  const SdsSourceRewriteUse *class_use;
   unsigned int node_class;
   int operand_class;
   int bare_operands;
@@ -197,11 +197,12 @@ int rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode,
           operand_class = backend_type_class((SdsTypeHeader *)node_copy[3].derivation_table);
           if ( operand_class != node_class )
           {
-            for ( class_use = *((int **)current_use_context + 7); class_use && !class_use[3]; class_use = (int *)*class_use )
+            for ( class_use = ((const SdsSourceStatement *)current_use_context)->first_use;
+                  class_use && !class_use->alias_class; class_use = class_use->next )
               ;
-            if ( class_use && *((unsigned char *)class_use + 38) )
+            if ( class_use && class_use->alias_definition_count )
             {
-              if ( chkalias(operand_class, class_use[3]) )
+              if ( chkalias(operand_class, class_use->alias_class) )
                 note_alias_definition(node_class, tree_node);
             }
           }

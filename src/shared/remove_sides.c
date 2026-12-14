@@ -178,8 +178,8 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
       copy_words8(&type_header, tree_node);
       if ( (*(unsigned short *)&tree_node[1].kind_qualifiers & 4) != 0 )
       {
-        *((unsigned short *)operand_node + 4) |= 4u;
-        *((unsigned int *)operand_node + 11) = tree_node[5].derivation_table;
+        ((SdsExpression *)operand_node)->flags |= 4u;
+        ((SdsExpression *)operand_node)->saved_type_class = ((const SdsExpression *)tree_node)->saved_type_class;
       }
       copy_words8(operand_node, &type_header);
       copy_words48((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)operand_node);
@@ -468,9 +468,9 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
           if ( !assignment_side_effects )
             return assignment_changed;
           address_operand = first[3].derivation_table;
-          if ( address_operand[10] == 9 )
+          if ( ((const SdsExpression *)address_operand)->opcode == EXPR_VARIABLE )
           {
-            address_symbol = *((unsigned int *)address_operand + 7);
+            address_symbol = ((const SdsExpression *)address_operand)->value_or_left;
             ((SdsSymbol *)address_symbol)->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
             ((SdsSymbol *)address_symbol)->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
           }

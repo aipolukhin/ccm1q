@@ -86,19 +86,20 @@ int *repl_actions(int *blocks)
           break;
       }
     }
-    switch ( *((unsigned char *)block + 36) )
+    SdsSourceFlowBlock *flow = (SdsSourceFlowBlock *)block;
+    switch ( flow->branch_kind )
     {
-      case 3:
-      case 4:
-      case 5:
-        repl_tree(event_index, (SdsExpression *)block[12], 1);
+      case SDS_BRANCH_CONDITIONAL:
+      case SDS_BRANCH_RETURN_VALUE:
+      case SDS_BRANCH_SWITCH:
+        repl_tree(event_index, flow->branch_expression, 1);
         break;
-      case 6:
-        *((unsigned char *)block + 36) = 4;
-        CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation((const SdsSourceStatement *)block[7]));
+      case SDS_BRANCH_RETURN_MEMORY:
+        flow->branch_kind = SDS_BRANCH_RETURN_VALUE;
+        CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(flow->statement_tail));
         frame_result_offset = allocate_frame_slot(&return_type, 0);
-        block[12] = (int)frame_off(frame_result_offset, &return_type);
-        update_statement_allocation((SdsSourceStatement *)block[7], allocation_size, registers_taken);
+        flow->branch_expression = (SdsExpression *)frame_off(frame_result_offset, &return_type);
+        update_statement_allocation(flow->statement_tail, allocation_size, registers_taken);
         break;
       default:
         break;

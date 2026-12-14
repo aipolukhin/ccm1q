@@ -10,11 +10,24 @@ enum SdsLifeState {
 };
 
 enum {
+    SDS_LOCATION_NO_HOME = 0,
     SDS_LOCATION_KIND_SHIFT = 28,
     SDS_LOCATION_KIND_MASK = 7,
     SDS_LOCATION_VALUE_MASK = (1u << SDS_LOCATION_KIND_SHIFT) - 1,
+    SDS_LOCATION_VALUE_SIGN = 1u << (SDS_LOCATION_KIND_SHIFT - 1),
     SDS_LOCATION_FUNCTION_END = 0x40000,
 };
+
+static inline unsigned int sds_location_kind(unsigned int location)
+{
+    return (location >> SDS_LOCATION_KIND_SHIFT) & SDS_LOCATION_KIND_MASK;
+}
+
+static inline unsigned int sds_location_value(unsigned int location)
+{
+    unsigned int value = location & SDS_LOCATION_VALUE_MASK;
+    return (value ^ SDS_LOCATION_VALUE_SIGN) - SDS_LOCATION_VALUE_SIGN;
+}
 
 typedef struct SdsLifeInfo {
     enum SdsLifeState kind;

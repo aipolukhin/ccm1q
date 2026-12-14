@@ -6,37 +6,29 @@ unsigned char *decay_operand(unsigned char *);
 int effects_of(int);
 int copy_words8(unsigned int *, unsigned int *);
 int make_node(char, int, int, int);
+
 int make_comma_expression(int comma_opcode, unsigned char *left_operand, unsigned char *right_operand)
 {
-  int comma_node;
-  int left_pending;
-  int right_pending;
-  unsigned int right_type[2];
-  unsigned char *decayed_left;
-  unsigned int *decayed_right;
+  SdsExpression *left = (SdsExpression *)decay_operand(left_operand);
+  SdsExpression *right = (SdsExpression *)decay_operand(right_operand);
+  unsigned int right_pending = 0;
+  if (comma_opcode != EXPR_COMMA_KEEP_OPERANDS) {
+    left = (SdsExpression *)effects_of((int)left);
+    if (!left)
+      return (int)right;
 
-  decayed_left = decay_operand(left_operand);
-  decayed_right = decay_operand(right_operand);
-  if ( comma_opcode == EXPR_COMMA_KEEP_OPERANDS )
-  {
-    right_pending = 0;
-  }
-  else
-  {
-    decayed_left = (unsigned char *)effects_of((int)decayed_left);
-    if ( !decayed_left )
-      return (int)decayed_right;
-    left_pending = *((unsigned int *)decayed_left + 4);
-    if ( left_pending )
-    {
-      *((unsigned int *)decayed_left + 4) = 0;
-      decayed_left = (unsigned char *)make_comma_expression(EXPR_COMMA, decayed_left, left_pending);
+    if (left->pending_effects) {
+      unsigned char *effects = (unsigned char *)left->pending_effects;
+      left->pending_effects = 0;
+      left = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)left, effects);
     }
-    right_pending = decayed_right[4];
-    decayed_right[4] = 0;
+    right_pending = right->pending_effects;
+    right->pending_effects = 0;
   }
-  copy_words8(right_type, decayed_right);
-  comma_node = make_node(comma_opcode, (int)decayed_left, (int)decayed_right, (int)right_type);
-  ((SdsExpression *)comma_node)->pending_effects = right_pending;
-  return comma_node;
+
+  SdsTypeHeader right_type;
+  copy_words8((unsigned int *)&right_type, (unsigned int *)&right->type_header);
+  SdsExpression *comma = (SdsExpression *)make_node(comma_opcode, (int)left, (int)right, (int)&right_type);
+  comma->pending_effects = right_pending;
+  return (int)comma;
 }

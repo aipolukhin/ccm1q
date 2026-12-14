@@ -10,7 +10,7 @@ unsigned int related_record_index(SdsSourceScopeOwner *owner)
   SdsSourceRelatedRecord *selected_record;
   SdsSourceRelatedRecord *output;
 
-  context_identity = *((unsigned int *)current_use_context + 3);
+  context_identity = (unsigned int)((const SdsSourceStatement *)current_use_context)->owner_block;
   for ( output = owner->related_records; output; output = output->next )
   {
     if ( output->is_free && output->saved_context_value == context_identity && output->current_context == current_use_context )

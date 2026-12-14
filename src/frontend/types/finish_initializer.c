@@ -32,11 +32,11 @@ void finish_initializer(void)
   SdsExpression *converted_chain;
   char *data_name;
   SdsExpression *converted_zero;
-  int *chunk;
+  SdsNameListBlock *chunk;
   SdsExpression *flag_value;
   int entry_index;
   SdsExpression *chain;
-  unsigned int *chunk_head;
+  SdsNameListBlock *chunk_head;
   SdsTypeHeader aggregate_type;
   int guarded;
 
@@ -58,7 +58,7 @@ void finish_initializer(void)
   }
   if ( initializer_pending_count )
   {
-    chunk = (int *)reverse_symbol_list_blocks((SdsNameListBlock *)initializer_pending_count);
+    chunk = reverse_symbol_list_blocks((SdsNameListBlock *)initializer_pending_count);
     guarded = 0;
     local_static_guard_symbol = 0;
     if ( ((const SdsSymbol *)initializer_symbol)->name[0] )
@@ -69,16 +69,16 @@ void finish_initializer(void)
     do
     {
       chunk_head = chunk;
-      for ( entry_index = 0; *((short *)chunk + 2) > entry_index; ++entry_index )
+      for ( entry_index = 0; chunk->count > entry_index; ++entry_index )
       {
         if ( guarded )
-          chain = make_comma_expression(EXPR_COMMA, chain, (SdsExpression *)chunk[entry_index + 2]);
+          chain = make_comma_expression(EXPR_COMMA, chain, (SdsExpression *)chunk->records[entry_index]);
         else
-          add_or_note_expression(chunk[entry_index + 2]);
+          add_or_note_expression((int)chunk->records[entry_index]);
       }
-      chunk = (int *)*chunk;
+      chunk = chunk->next;
     }
-    while ( *chunk_head );
+    while ( chunk_head->next );
     if ( guarded )
     {
       flag_value = make_symbol_value((SdsDerivationEntry *)local_static_guard_symbol, (SdsTypeHeader *)(local_static_guard_symbol + 24), 0);

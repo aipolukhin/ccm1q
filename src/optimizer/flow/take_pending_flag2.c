@@ -1,22 +1,24 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 
 int *take_pending_flag2(int *block)
 {
   int *result;
-  int *member;
+  SdsBasicBlock *source = (SdsBasicBlock *)block;
+  SdsAction *action;
 
   result = block;
-  if ( (*((unsigned char *)block + 6) & 1) != 0 )
+  if ( (source->flags & SDS_BLOCK_FOLDED_EXIT) != 0 )
   {
-    result = (int *)block[4];
-    for ( member = result; member; member = (int *)*member )
+    result = (int *)source->first_action;
+    for ( action = source->first_action; action; action = action->next )
     {
-      if ( (member[5] & 2) != 0 )
+      if ( (action->flags & SDS_ACTION_FOLD) != 0 )
       {
-        *((unsigned char *)member + 20) &= ~2u;
-        return member;
+        action->flags &= ~SDS_ACTION_FOLD;
+        return (int *)action;
       }
-      result = (int *)*member;
+      result = (int *)action->next;
     }
   }
   return result;

@@ -4,22 +4,23 @@ int alias_class_merge(int, int);
 SdsSourceRewriteUse *new_rewrite_use(void);
 SdsSourceUseRecord *add_alias_class_use(void *current_context, unsigned int alias_class)
 {
-  SdsSourceRewriteUse *i;
+  SdsSourceStatement *context = current_context;
+  SdsSourceRewriteUse *use;
 
-  for ( i = *((SdsSourceRewriteUse **)current_context + 7); i && !i->alias_class; i = i->next )
+  for ( use = context->first_use; use && !use->alias_class; use = use->next )
     ;
-  if ( i )
+  if ( use )
   {
-    i->alias_class = alias_class_merge(alias_class, i->alias_class);
+    use->alias_class = alias_class_merge(alias_class, use->alias_class);
   }
   else
   {
-    i = new_rewrite_use();
-    i->owner_identity = 0;
-    i->alias_class = alias_class;
-    i->next = *((struct SdsSourceRewriteUse **)current_context + 7);
-    i->context_handle = current_context;
-    *((unsigned int *)current_context + 7) = i;
+    use = new_rewrite_use();
+    use->owner_identity = 0;
+    use->alias_class = alias_class;
+    use->next = context->first_use;
+    use->context_handle = current_context;
+    context->first_use = use;
   }
-  return i;
+  return use;
 }

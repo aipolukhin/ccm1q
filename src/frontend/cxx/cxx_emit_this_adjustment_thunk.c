@@ -86,7 +86,9 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
     allocate_member_offset(&argument_bytes, &result_type, 3, 0);
     ccm_create_internal_symbol(&adjustment_helper, 0, SDS_SYMBOL_FORMAL_END, 0);
     advance_counter();
-    *((unsigned int *)formal_cursor + 1) = (4 * argument_bytes) & 0x1FFFC | 3;
+    ((SdsFunctionDescriptor *)formal_cursor)->flags_and_parameter_count =
+      (((unsigned int)argument_bytes << SDS_FUNCTION_PARAMETER_BYTES_SHIFT) & SDS_FUNCTION_PARAMETER_BYTES_MASK)
+      | SDS_FUNCTION_HAS_PROTOTYPE | SDS_FUNCTION_CALLEE_POPS_ARGUMENTS;
     allocate_derivation_table((int *)&helper_derivation, 1);
     new_helper_derivation = helper_derivation;
     helper_derivation->kind_or_flags = 2;

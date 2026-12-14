@@ -2,5 +2,5 @@
 
 int fp_sign_bit(const unsigned int *words)
 {
-    return ((const unsigned char *)words)[3] >> 7;
+    return *words >> 31;
 }

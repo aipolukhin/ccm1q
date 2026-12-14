@@ -1,6 +1,7 @@
 /* Find an owner with a matching expression in the identity bucket, or create one when
  * the flags permit. */
 #include "ccm1q_types.h"
+#include "symbol_kinds.h"
 #include "memory_options.h"
 #include "expression_operands.h"
 
@@ -70,8 +71,7 @@ ccm1q_scope_owner_view *ccm_get_expression_owner(
         if(owner->promotion_expression->opcode==EXPR_VARIABLE) {
             if(!source_record) ccm_template_error(ccm_missing_owner_source);
             source_view=(ccm1q_symbol_view *)source_record;
-            /* Read the high byte of the flags for the owner lookup. */
-            if(((ccm1q_u8 *)source_record)[9] & 2u) {
+            if(source_view->flags & SDS_SYMBOL_FORMAL_PARAMETER) {
                 owner->binding_flags|=1u;
                 owner->guarded_source_value=source_view->payload;
             }

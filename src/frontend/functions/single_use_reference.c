@@ -3,24 +3,25 @@
 
 int single_use_reference(unsigned int *item)
 {
-  int *reference;
-  int *only_use;
+  const SdsSourceStatement *statement = (const SdsSourceStatement *)item;
+  const SdsSourceRewriteUse *reference;
+  const SdsSourceRewriteUse *only_use;
 
-  if ( !((const SdsSourceStatement *)item)->next &&
-       ((const SdsSourceFlowBlock *)((const SdsSourceStatement *)item)->owner_block)->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION )
+  if ( !statement->next &&
+       ((const SdsSourceFlowBlock *)statement->owner_block)->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION )
     return 0;
   only_use = 0;
-  for ( reference = (int *)item[7]; reference; reference = (int *)*reference )
+  for ( reference = statement->first_use; reference; reference = reference->next )
   {
-    if ( reference[3] && *((unsigned char *)reference + 38) )
+    if ( reference->alias_class && reference->alias_definition_count )
     {
-      if ( *((char *)reference + 38) > 1 || only_use )
+      if ( (signed char)reference->alias_definition_count > 1 || only_use )
         return 0;
       only_use = reference;
     }
-    if ( !reference[3] && *((unsigned char *)reference + 33) )
+    if ( !reference->alias_class && reference->definition_count )
     {
-      if ( *((unsigned char *)reference + 33) > 1u || only_use )
+      if ( reference->definition_count > 1u || only_use )
         return 0;
       only_use = reference;
     }
