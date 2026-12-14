@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
+#include "driver_source.h"
 
 char *path_basename(char *Str);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char derived_output_name[52];
 int stem_end_offset(char *);
 char *lib_strcat(char *Destination, const char *Source);
-unsigned int paths_differ(char *, char *);
-char *derive_output_name(char *input_name, char *suffix)
+char *derive_output_name(char *input_name, const char *suffix)
 {
   char *input_base;
   char *input_base_again;

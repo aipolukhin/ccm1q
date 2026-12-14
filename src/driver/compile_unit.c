@@ -21,7 +21,6 @@ extern struct SdsSymbol *cxx_current_class;
 void cxx_begin_unit(void);
 int declaration_statement(int scope_kind, int initializer_flags);
 void cxx_finalize_translation_unit(void);
-int genblk(struct SdsBasicBlock *first_block);
 extern struct SdsBasicBlock *unit_block;
 extern char duplicate_expressions_message[];
 extern int duplicate_expression_detected;
@@ -47,7 +46,7 @@ void compile_unit(void)
     if (compiler_options.dialect) {
         cxx_finalize_translation_unit();
     }
-    genblk(unit_block);
+    emit_flow_blocks(unit_block);
     init_generation(unit_block);
     if (duplicate_expression_detected &&
         !compiler_options.suppress_duplicate_expression_diagnostic) {

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "peephole_state.h"
 #include "assembly_output.h"
 #include "stream_io.h"
 #include "driver_diagnostics.h"
@@ -7,7 +8,6 @@
 
 size_t lib_strlen(const char *Str);
 extern char *region_directive;
-int peep_reset(void);
 extern char peep_pending_label;
 extern char peep_pending_text;
 int poll_break(void);
@@ -25,7 +25,6 @@ int lib_fgetc(FILE *Stream);
 void peep_subst_registers(char *line);
 extern char str_peeper[];
 int peepcmts(char *Source);
-unsigned int peepcmtc(char);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_empty[4];
 char *lib_strchr(const char *Str, int Val);
@@ -175,9 +174,9 @@ copy_line_text:
                   comment_char = lib_fgetc(assembly_input);
                   if ( comment_char == -1 || comment_char == 10 )
                     break;
-                  peepcmtc(comment_char);
+                  write_peephole_comment_byte(comment_char);
                 }
-                peepcmtc(10);
+                write_peephole_comment_byte(10);
               }
             }
           }

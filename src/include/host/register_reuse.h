@@ -19,6 +19,7 @@ void copy_register_reuse_entries(int destination_register, int source_register);
 void trkadd(int tracked_register, SdsExpression *tree);
 void trkreg(int tracked_register, SdsExpression *tree, int copy, char memory_class, unsigned int dependency_mask);
 
+SdsReuseSnapshot *allocate_reuse_snapshot(void);
 void close_call_spills(SdsExpression *tree);
 void claim_reused_registers_in_tree(SdsExpression *tree, int skip_search, int parent_opcode,
                                     int operand_in_place);

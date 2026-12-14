@@ -16,22 +16,18 @@ extern PeepholeStage peephole_after_move_to_address_register;
 extern PeepholeStage peephole_after_move_from_address_register;
 extern PeepholeStage peephole_after_long_register_move;
 extern char str_peepcmtc_bad_state[];
-int peep_abort_window(int);
 char *lib_strcat(char *Destination, const char *Source);
 size_t lib_strlen(const char *Str);
 int lib_fputc(int Character, FILE *Stream);
-char *peepcmtc(char character)
+void write_peephole_comment_byte(char character)
 {
-  char *result;
-  char character_text[4];
   PeepholeStage *stage;
-  int stored;
 
-  result = (char *)peephole_state;
   switch ( peephole_state )
   {
     case PEEPHOLE_IDLE:
-      goto reset_comment_scan;
+      stage = 0;
+      break;
     case PEEPHOLE_AFTER_WORD_MOVE:
       stage = &peephole_after_word_move;
       break;
@@ -67,30 +63,17 @@ char *peepcmtc(char character)
       break;
     default:
       report_internal_error(str_peepcmtc_bad_state);
-reset_comment_scan:
       stage = 0;
       break;
   }
-  if ( stage )
-  {
-    if ( lib_strlen(stage->comments) + 1 >= sizeof(stage->comments) )
-    {
-      result = (char *)peep_abort_window(0);
-      stored = 0;
+  if (stage) {
+    if (lib_strlen(stage->comments) + 1 < sizeof(stage->comments)) {
+      char text[2] = {character, 0};
+
+      lib_strcat(stage->comments, text);
+      return;
     }
-    else
-    {
-      character_text[0] = character;
-      character_text[1] = 0;
-      result = lib_strcat(stage->comments, character_text);
-      stored = 1;
-    }
+    peep_abort_window(0);
   }
-  else
-  {
-    stored = 0;
-  }
-  if ( !stored )
-    return (char *)lib_fputc(character, asm_output);
-  return result;
+  lib_fputc(character, asm_output);
 }

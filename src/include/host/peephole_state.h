@@ -26,4 +26,9 @@ _Static_assert(__builtin_offsetof(PeepholeStage, label) == 512, "peephole label 
 
 int peep_put_stage(PeepholeStage *stage, int newline_before, int newline_after);
 
+void peep_reset(void);
+int peep_abort_window(int newline_after_last);
+int peep_put_label_field(const char *line);
+void write_peephole_comment_byte(char character);
+
 #endif

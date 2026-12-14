@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_source.h"
 #include "assembly_output.h"
 #include "stream_io.h"
 #include "driver_streams.h"
@@ -6,7 +7,6 @@
 
 _Noreturn void rt_quick_exit(int status);
 extern char *output_file_name;
-int derive_output_name(char *Str, char *Source);
 extern char output_base_name;
 extern char assembly_suffix_text[];
 char *path_basename(char *Str);
@@ -34,7 +34,7 @@ void open_assembly_output(void)
   output_name = output_file_name;
   if ( !output_name || !*output_name )
   {
-    output_name = (char *)derive_output_name(&output_base_name, assembly_suffix_text);
+    output_name = derive_output_name(&output_base_name, assembly_suffix_text);
     if ( !output_name )
     {
       base_name = path_basename(&output_base_name);

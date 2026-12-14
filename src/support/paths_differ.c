@@ -1,18 +1,17 @@
 #include "compiler_abi.h"
+#include "driver_source.h"
 #include "ascii_text.h"
 
 extern char fold_path_case;
-int paths_differ(unsigned char *first_path, unsigned char *second_path)
+int paths_differ(const char *first_path, const char *second_path)
 {
-  int first_folded;
-
   while ( *first_path )
   {
     if ( *first_path != *second_path )
     {
-      if ( !fold_path_case || (first_folded = ascii_lower((char)*first_path), first_folded != ascii_lower((char)*second_path)) )
+      if ( !fold_path_case || ascii_lower(*first_path) != ascii_lower(*second_path) )
       {
-        if ( (*first_path != 47 || *second_path != 92) && (*second_path != 47 || *first_path != 92) )
+        if ( (*first_path != '/' || *second_path != '\\') && (*second_path != '/' || *first_path != '\\') )
           return 1;
       }
     }

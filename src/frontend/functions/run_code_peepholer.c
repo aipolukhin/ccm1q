@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_source.h"
 #include "driver_streams.h"
 
 extern FILE *final_output;
@@ -8,7 +9,6 @@ int lib_fseek(FILE *Stream, int Offset, int Origin);
 int peep(FILE *File);
 int stream_close_checked(FILE *Stream);
 extern char keep_output_flag;
-char *ccm1q_make_output_name(const char *);
 extern char source_temporary_tag[];
 int lib_remove(const char *filename);
 int run_code_peepholer(void)
@@ -34,7 +34,7 @@ int run_code_peepholer(void)
   result = keep_output_flag;
   if ( !keep_output_flag )
   {
-    scratch_filename = ccm1q_make_output_name(source_temporary_tag);
+    scratch_filename = temporary_output_name(source_temporary_tag);
     return lib_remove(scratch_filename);
   }
   return result;

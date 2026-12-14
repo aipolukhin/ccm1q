@@ -9,7 +9,7 @@ extern char temporary_basename[16];
 extern char temporary_name_format[];
 extern char temporary_process_digits[8];
 extern char *temporary_directory;
-char *ccm1q_make_output_name(const char *prefix)
+char *temporary_output_name(const char *prefix)
 {
     if (!temporary_prefix_ready)
         set_temporary_prefix();

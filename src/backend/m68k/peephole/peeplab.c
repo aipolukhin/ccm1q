@@ -15,7 +15,6 @@ extern PeepholeStage peephole_after_move_from_address_register;
 extern PeepholeStage peephole_after_long_register_move;
 extern char str_peeplab_bad_state[];
 extern enum PeepholeState peephole_state;
-unsigned int peep_abort_window(bool);
 extern char str_peeplab[];
 char *lib_strncpy(char *Destination, const char *Source, size_t Count);
 int is_statement_label(const char *text, int length);

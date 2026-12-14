@@ -337,7 +337,7 @@ allocate_mode_stack_cell
 allocate_block16
 allocate_spill_record
 allocate_block20
-allocate_block8
+allocate_reuse_snapshot
 allocate_index_chunk
 allocate_expression_owner
 allocate_rewrite_use
@@ -350,7 +350,7 @@ allocate_loop_members_chunk
 allocate_pending_address_increment
 allocate_tail_merge_group
 allocate_tail_match
-allocate_block16_pool
+allocate_saved_stack_pop
 allocate_related_index_chunk
 nominal_record_unflagged
 typedef_tag_type
@@ -475,7 +475,7 @@ shift_record_registers
 flush_unit_block
 emit_pending_label
 set_statement_position
-genblk
+emit_flow_blocks
 mark_label_awaiting_code
 record_statement_allocation
 reset_analysis_state
@@ -902,7 +902,7 @@ peeplab
 peep_abort_window
 peep_put_stage
 peepcmts
-peepcmtc
+write_peephole_comment_byte
 peepins
 peep_emit_rewrite_prefix
 peep_put_label_field
@@ -1062,7 +1062,7 @@ report_diagnostic
 close_stream_slot
 stream_close_checked
 ccm1q_open_output
-ccm1q_make_output_name
+temporary_output_name
 set_temporary_prefix
 flush_stream
 close_all_handles

@@ -3382,8 +3382,8 @@
       ]
     },
     {
-      "link_key": "allocate_block8",
-      "file": "backend/m68k/block_output/allocate_block8.c",
+      "link_key": "allocate_reuse_snapshot",
+      "file": "backend/m68k/block_output/allocate_reuse_snapshot.c",
       "include_profile": [
         "basic-records"
       ]
@@ -3473,8 +3473,8 @@
       ]
     },
     {
-      "link_key": "allocate_block16_pool",
-      "file": "backend/m68k/block_output/allocate_block16_pool.c",
+      "link_key": "allocate_saved_stack_pop",
+      "file": "backend/m68k/block_output/allocate_saved_stack_pop.c",
       "include_profile": [
         "basic-records"
       ]
@@ -5289,8 +5289,8 @@
       ]
     },
     {
-      "link_key": "genblk",
-      "file": "backend/m68k/block_output/genblk.c",
+      "link_key": "emit_flow_blocks",
+      "file": "backend/m68k/block_output/emit_flow_blocks.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -9240,8 +9240,8 @@
       ]
     },
     {
-      "link_key": "peepcmtc",
-      "file": "backend/m68k/peephole/peepcmtc.c",
+      "link_key": "write_peephole_comment_byte",
+      "file": "backend/m68k/peephole/write_peephole_comment_byte.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -10547,8 +10547,8 @@
       ]
     },
     {
-      "link_key": "ccm1q_make_output_name",
-      "file": "frontend/functions/ccm1q_make_output_name.c",
+      "link_key": "temporary_output_name",
+      "file": "frontend/functions/temporary_output_name.c",
       "include_profile": [
         "compiler-records"
       ]

@@ -29,4 +29,8 @@ void find_on_path(int access_mode, const char *name, const char *paths,
 void find_executable(const char *name, const char *paths, char *found_path, int path_size);
 char *set_program_path(char *program_name);
 
+int paths_differ(const char *first, const char *second);
+char *derive_output_name(char *input_name, const char *suffix);
+char *temporary_output_name(const char *prefix);
+
 #endif

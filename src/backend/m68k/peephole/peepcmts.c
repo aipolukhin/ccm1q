@@ -16,7 +16,6 @@ extern PeepholeStage peephole_after_long_register_move;
 extern char str_peepcmts_bad_state[];
 extern enum PeepholeState peephole_state;
 size_t lib_strlen(const char *Str);
-int peep_abort_window(int);
 char *lib_strcat(char *Destination, const char *Source);
 int peepcmts(char *comment)
 {

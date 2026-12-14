@@ -6,6 +6,7 @@
 
 void select_section(int section);
 void begin_frame(int needs_frame_link);
+void emit_flow_blocks(SdsBasicBlock *first_block);
 void save_registers(int mask);
 
 void put_data_directive(int size_bytes);

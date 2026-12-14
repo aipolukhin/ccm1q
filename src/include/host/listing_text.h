@@ -19,4 +19,6 @@ char *hex_text_slot_a(int number);
 char *hex_text_slot_b(int number);
 char *hex_text_slot_c(int number);
 
+void open_listing_output(void);
+
 #endif

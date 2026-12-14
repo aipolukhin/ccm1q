@@ -61,4 +61,17 @@ static inline unsigned int statement_allocation_registers(long long allocation)
   return (unsigned int)((unsigned long long)allocation >> 32);
 }
 
+typedef struct SdsSavedStackPop {
+  struct SdsSavedStackPop *previous;
+  int byte_count;
+  int region_begin;
+  int region_end;
+} SdsSavedStackPop;
+
+_Static_assert(sizeof(SdsSavedStackPop) == 16, "saved stack-pop pool entry");
+
+SdsSavedStackPop *allocate_saved_stack_pop(void);
+
+void set_stack_pop_drop_limit(int limit);
+
 #endif

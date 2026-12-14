@@ -1,4 +1,5 @@
 #include "driver_diagnostics.h"
+#include "listing_text.h"
 #include "options_file.h"
 #include "driver_lifecycle.h"
 #include "driver_source.h"
@@ -7,7 +8,6 @@
 extern int source_file_count;
 extern char no_input_file_message[];
 void open_token_space(void);
-int open_listing_output(void);
 unsigned int init_backend_tables(void);
 extern char explicit_output_with_multiple_inputs[];
 extern char output_file_given;

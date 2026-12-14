@@ -37,7 +37,6 @@ extern int tail_merged_flag;
 extern int stack_directive_emitted;
 extern int ccm_adjusted_negative_constant;
 extern char temporaries_closed;
-int genblk(SdsBasicBlock *first_block);
 extern SdsBasicBlock *unit_block;
 SdsPendingAddressIncrement *reset_counter_once(int reset);
 extern char has_inline_asm;
@@ -619,7 +618,7 @@ static void generate_function_body(SdsBasicBlock *first_block)
   if ( compiler_options.report_phase_timing )
     phase_begin(str_generating_code, current_function_symbol->name);
   backend_begin_saved_codegen_context();
-  genblk(first_block);
+  emit_flow_blocks(first_block);
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( emitted_stack_pop_bytes != requested_stack_pop_bytes )
@@ -865,7 +864,7 @@ char compile_function_definition(SdsTypeHeader *declarator_type, int storage_cla
   allocation_size = 0;
   frame_pointer_mode = SDS_FRAME_UNDECIDED;
   reuse_entries_clear(1);
-  genblk(unit_block);
+  emit_flow_blocks(unit_block);
   init_generation(unit_block);
   reset_counter_once(1);
   has_inline_asm = 0;
