@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
+#include "symbol_lookup.h"
 
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_t[];
@@ -12,7 +13,6 @@ extern SdsSymbol *internal_symbol_tail;
 extern int return_label;
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *name, char, int);
 SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
-extern SdsSymbol *current_function_symbol;
 int mkinter(const SdsTypeHeader *source_header)
 {
   SdsSymbol *first_local;

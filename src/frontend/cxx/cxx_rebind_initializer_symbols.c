@@ -3,8 +3,8 @@
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
 #include "compiler_operators.h"
+#include "symbol_lookup.h"
 
-extern SdsSymbol *current_function_symbol;
 int lib_strcmp(const char *Str1, const char *Str2);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 void cxx_rebind_initializer_symbols(SdsExpression *expression)

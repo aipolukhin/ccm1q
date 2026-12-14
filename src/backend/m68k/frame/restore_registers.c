@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "m68k_register_mask.h"
+#include "symbol_lookup.h"
 
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern FILE *asm_output;
 extern char str_move_w_d0_2[];
 extern char saved_register_label_prefix[];
-extern int current_function_symbol;
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_fmovem_x_a7[];
 char *lib_strrchr(const char *Str, int Ch);
@@ -30,7 +30,7 @@ int restore_registers(int mask)
 
   result = compiler_options.record_d0_at_entry_and_exit;
   if ( compiler_options.record_d0_at_entry_and_exit )
-    result = lib_fprintf(asm_output, str_move_w_d0_2, saved_register_label_prefix, (const char *)(current_function_symbol + 48));
+    result = lib_fprintf(asm_output, str_move_w_d0_2, saved_register_label_prefix, current_function_symbol->name);
   if ( mask )
   {
     if ( !compiler_options.use_fixed_frame_layout && (registers_taken & M68K_FLOAT_REGISTER_MASK) )

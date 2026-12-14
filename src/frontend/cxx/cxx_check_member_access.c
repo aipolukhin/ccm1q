@@ -1,5 +1,6 @@
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
+#include "symbol_lookup.h"
 
 extern int cxx_deferred_access_member;
 extern int cxx_deferred_qualified_lookup;
@@ -17,7 +18,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_has_direct_base_record(SdsSymbol *, SdsSymbol *);
 int cxx_indirect_base_access(int, SdsSymbol *);
 int cxx_has_friend_function(SdsSymbol *cursor, SdsSymbol *);
-extern int current_function_symbol;
 char report_error_with_text(char *Format, int);
 extern char str_is_not_accessible[];
 extern SdsSymbol *cxx_current_class;
@@ -121,12 +121,12 @@ char cxx_check_member_access(
         {
           if ( current_function_symbol )
           {
-            access_result = cxx_has_friend_function((SdsSymbol *)current_function_symbol, member_owner);
+            access_result = cxx_has_friend_function(current_function_symbol, member_owner);
             if ( access_result )
               return access_result;
             if ( declared_access != -1 )
             {
-              access_result = cxx_has_friend_function((SdsSymbol *)current_function_symbol, receiver_class);
+              access_result = cxx_has_friend_function(current_function_symbol, receiver_class);
               if ( access_result )
                 return access_result;
             }
@@ -142,7 +142,7 @@ char cxx_check_member_access(
                 receiver_class = cxx_current_class;
               }
               if ( cxx_function_record && cxx_class_declares_member((SdsSymbol *)cxx_function_record, receiver_class)
-                || cxx_has_friend_function((SdsSymbol *)current_function_symbol, receiver_class) )
+                || cxx_has_friend_function(current_function_symbol, receiver_class) )
               {
                 access_result = cxx_class_base_relationship((int)member_owner, receiver_class);
                 if ( access_result )

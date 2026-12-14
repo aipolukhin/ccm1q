@@ -15,7 +15,6 @@
 
 extern int allocation_size;
 extern int registers_taken;
-extern int current_function_symbol;
 extern int return_label;
 extern int reserved_registers;
 extern char frame_pointer_mode;
@@ -113,7 +112,7 @@ extern char prototype_exempt_name_2[];
 int ccm_raw_template_message(char *Source);
 extern char str_function_definition_not_same_as_d[];
 int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *, int, int);
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 extern int token_position;
 extern char labels_used;
 int ccm_install_internal_symbol(int, int);
@@ -251,7 +250,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   int frame_mode_bytes;
   int fold_changes;
   char saved_scope_lifetimes;
-  int warned_function_symbol;
+  SdsSymbol *warned_function_symbol;
   unsigned int previous_flags;
   unsigned char *formal_records;
   char *saved_name;
@@ -275,7 +274,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   SdsBasicBlock *first_block;
   int argument_index;
   unsigned char saved_return_type[20];
-  int saved_function_symbol;
+  SdsSymbol *saved_function_symbol;
   SdsSymbol *current_record;
   int exit_block;
   int saved_be874;
@@ -345,7 +344,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   saved_name = backend_save_operand_text(&identifier_text);
   if ( storage_class == 66 )
   {
-    static_label_text = gensym(((SdsSymbol *)current_function_symbol)->generated_label);
+    static_label_text = gensym(current_function_symbol->generated_label);
     lib_strcpy(&identifier_text, static_label_text);
   }
   else if ( compiler_options.dialect && (current_storage_class || cxx_function_record) )
@@ -529,7 +528,11 @@ compare_definition_with_declaration:
     argument_bytes = 0;
   if ( storage_class != 66 )
   {
-    current_record = (SdsSymbol *)*ccm_create_internal_symbol(&current_function_symbol, &identifier_text, 16, 1);
+    unsigned int symbol_address;
+
+    ccm_create_internal_symbol(&symbol_address, &identifier_text, 16, 1);
+    current_record = (SdsSymbol *)symbol_address;
+    current_function_symbol = current_record;
     if ( storage_class == 89 )
       current_record->flags |= 1u;
     copy_words8(&current_record->type_header.kind_qualifiers, &function_type);
@@ -548,12 +551,12 @@ compare_definition_with_declaration:
     }
     if ( compiler_options.dialect && cursor && cursor->declared_linkage != 1 )
       current_record->declared_linkage = cursor->declared_linkage;
-    ccm_install_internal_symbol(current_function_symbol, function_descriptor->parameter_scope_id);
+    ccm_install_internal_symbol((int)current_function_symbol, function_descriptor->parameter_scope_id);
     if ( linkage_symbol )
-      ((SdsSymbol *)current_function_symbol)->generated_label = linkage_symbol;
+      current_function_symbol->generated_label = linkage_symbol;
   }
   saved_be874 = diagnostic_function_symbol;
-  diagnostic_function_symbol = current_function_symbol;
+  diagnostic_function_symbol = (int)current_function_symbol;
   if ( !compiler_options.dialect )
   {
     cursor = (SdsSymbol *)function_descriptor;
@@ -592,7 +595,7 @@ compare_definition_with_declaration:
   frame_temporary_bytes = 0;
   frame_object_bytes = 0;
   if ( compiler_options.report_phase_timing )
-    phase_begin(str_parsing_function, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    phase_begin(str_parsing_function, current_function_symbol->name);
   push_scope_same(function_descriptor->parameter_scope_id);
   if ( compiler_options.dialect && (peek_token() == TOKEN_COLON || cxx_function_record && (cxx_function_record->member_function_flags & SDS_MEMBER_CONSTRUCTOR) != 0) )
     cxx_member_initializers();
@@ -622,11 +625,11 @@ compare_definition_with_declaration:
       }
       else if ( returns_plain_int && warning_enabled(compiler_options.additional_warning_level, &implicit_int_return_warning) )
       {
-        report_warning_with_text(&implicit_int_return_warning, warned_function_symbol + 48);
+        report_warning_with_text(&implicit_int_return_warning, (int)warned_function_symbol->name);
       }
       else if ( warning_enabled(compiler_options.additional_warning_level, &missing_return_warning) )
       {
-        report_warning_with_text(&missing_return_warning, warned_function_symbol + 48);
+        report_warning_with_text(&missing_return_warning, (int)warned_function_symbol->name);
       }
     }
     if ( return_in_memory )
@@ -657,7 +660,7 @@ compare_definition_with_declaration:
     phase_end();
   clear_expression_identity_buckets();
   if ( compiler_options.report_phase_timing )
-    phase_begin(str_branch_folding, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    phase_begin(str_branch_folding, current_function_symbol->name);
   if ( compiler_options.dump_branch_folding )
     dump_blocks(first_block);
   remove_tail_recursion((SdsSourceFlowBlock *)first_block, (SdsSourceFlowBlock *)exit_block);
@@ -674,22 +677,22 @@ compare_definition_with_declaration:
     phase_end();
   if ( compiler_options.dump_function_passes )
   {
-    lib_printf(str_function, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    lib_printf(str_function, current_function_symbol->name);
     dump_blocks(first_block);
   }
   if ( compiler_options.report_phase_timing )
-    phase_begin(str_finding_objects, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    phase_begin(str_finding_objects, current_function_symbol->name);
   frame_object_bytes += find_objects(first_block);
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( compiler_options.report_phase_timing )
-    phase_begin(str_local_subexpressions, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    phase_begin(str_local_subexpressions, current_function_symbol->name);
   local_subexpressions(first_block);
   if ( compiler_options.report_phase_timing )
     phase_end();
   temporaries_closed = 1;
   if ( compiler_options.report_phase_timing )
-    lib_printf(str_lifetime_analysis, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    lib_printf(str_lifetime_analysis, current_function_symbol->name);
   saved_scope_lifetimes = compiler_options.track_scope_lifetimes;
   if ( compiler_options.skip_scope_lifetimes_with_inline_asm && has_inline_asm )
     compiler_options.track_scope_lifetimes = 0;
@@ -713,7 +716,7 @@ compare_definition_with_declaration:
     if ( compiler_options.dump_function_passes )
       dump_blocks(first_block);
     if ( compiler_options.report_phase_timing )
-      phase_begin(str_scrubbing_expressions, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+      phase_begin(str_scrubbing_expressions, current_function_symbol->name);
     scrub_expressions(first_block);
     fold_expressions_all((int *)first_block, 0, &fold_changes);
     copy_definition_ranges(first_block);
@@ -726,9 +729,9 @@ compare_definition_with_declaration:
   if ( frame_pointer_mode )
   {
     if ( compiler_options.dump_function_passes )
-      lib_printf(str_early_code_forced_a_frame_p, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+      lib_printf(str_early_code_forced_a_frame_p, current_function_symbol->name);
   }
-  else if ( (compiler_options.omit_frame_pointer || storage_class == 66 && (((const SdsSymbol *)current_function_symbol)->flags & SDS_SYMBOL_INLINE) != 0)
+  else if ( (compiler_options.omit_frame_pointer || storage_class == 66 && (current_function_symbol->flags & SDS_SYMBOL_INLINE) != 0)
          && ccm_internal_stack_adjustment
          && (frame_mode_bytes = formal_area_end + frame_temporary_bytes + stack_alignment + frame_object_bytes, frame_mode_bytes < 0x8000) )
   {
@@ -737,21 +740,21 @@ compare_definition_with_declaration:
     else
       frame_pointer_mode = 2;
     if ( compiler_options.dump_function_passes )
-      lib_printf(str_trying_frame_pointer_elimin, (const char *)((const SdsSymbol *)current_function_symbol)->name, frame_pointer_mode == 1 ? 8 : 16);
+      lib_printf(str_trying_frame_pointer_elimin, current_function_symbol->name, frame_pointer_mode == 1 ? 8 : 16);
   }
   else
   {
     frame_pointer_mode = 3;
     if ( compiler_options.dump_function_passes )
-      lib_printf(str_frame_pointer_elimination_n, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+      lib_printf(str_frame_pointer_elimination_n, current_function_symbol->name);
   }
   if ( frame_pointer_mode != 3 )
   {
     registers_taken &= ~register_masks[frame_register];
     reserved_registers &= ~register_masks[frame_register];
     if ( is_interrupt )
-      ((SdsSymbol *)current_function_symbol)->flags |= SDS_INTERRUPT_WITHOUT_FRAME_POINTER;
-    ((SdsSymbol *)current_function_symbol)->flags |= SDS_FUNCTION_OMIT_FRAME_POINTER;
+      current_function_symbol->flags |= SDS_INTERRUPT_WITHOUT_FRAME_POINTER;
+    current_function_symbol->flags |= SDS_FUNCTION_OMIT_FRAME_POINTER;
     function_descriptor->declaration_flags |= SDS_FUNCTION_OMIT_FRAME_POINTER;
     cursor = (SdsSymbol *)function_descriptor;
     while ( 1 )
@@ -775,7 +778,7 @@ compare_definition_with_declaration:
     }
   }
   if ( compiler_options.report_phase_timing )
-    phase_begin(str_allocating_resources, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    phase_begin(str_allocating_resources, current_function_symbol->name);
   if ( !scopes_found_early )
     find_scopes(first_block);
   init_index_chunks(statement_count, registers_taken, allocation_size);
@@ -785,19 +788,19 @@ compare_definition_with_declaration:
   if ( compiler_options.dump_function_passes )
     dump_blocks(first_block);
   if ( compiler_options.report_phase_timing )
-    phase_begin(str_scrubbing_expressions_ii, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    phase_begin(str_scrubbing_expressions_ii, current_function_symbol->name);
   postflag_collapse((int *)first_block);
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( compiler_options.report_phase_timing )
-    phase_begin(str_scrubbing_expressions_iii, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    phase_begin(str_scrubbing_expressions_iii, current_function_symbol->name);
   check_post_pre();
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( compiler_options.dump_function_passes )
     dump_blocks(first_block);
   if ( compiler_options.report_phase_timing )
-    phase_begin(str_generating_code, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    phase_begin(str_generating_code, current_function_symbol->name);
   backend_begin_saved_codegen_context();
   genblk(first_block);
   if ( compiler_options.report_phase_timing )
@@ -816,18 +819,18 @@ compare_definition_with_declaration:
   if ( !error_count && compiler_options.track_scope_lifetimes && compiler_options.emit_debug_info && !compiler_options.omit_debug_lifetimes )
   {
     if ( compiler_options.report_phase_timing )
-      phase_begin(str_extending_lives, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+      phase_begin(str_extending_lives, current_function_symbol->name);
     extend_lives();
     if ( compiler_options.report_phase_timing )
       phase_end();
     if ( compiler_options.report_phase_timing )
-      phase_begin(str_removing_lives, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+      phase_begin(str_removing_lives, current_function_symbol->name);
     remove_lives();
     if ( compiler_options.report_phase_timing )
       phase_end();
   }
   if ( compiler_options.report_phase_timing )
-    phase_begin(str_shifting_registers, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    phase_begin(str_shifting_registers, current_function_symbol->name);
   for ( register_index = 0; register_index < (int)(unsigned char)register_count; ++register_index )
     register_shift_map[register_index] = register_index;
   cursor = (SdsSymbol *)function_descriptor;
@@ -840,7 +843,7 @@ compare_definition_with_declaration:
       shift_record_registers(cursor);
   }
   frame_locals = 0;
-  for ( cursor = (SdsSymbol *)current_function_symbol; cursor; cursor = cursor->next )
+  for ( cursor = current_function_symbol; cursor; cursor = cursor->next )
   {
     current_record = cursor;
     if ( cursor->record_class == SDS_SYMBOL_FORMAL_LIST )
@@ -852,13 +855,13 @@ compare_definition_with_declaration:
     else if ( current_record->record_class == SDS_SYMBOL_FRAME_OBJECT || current_record->record_class == SDS_SYMBOL_REGISTER_OBJECT || current_record->record_class == SDS_SYMBOL_SPLIT_OBJECT )
     {
       if ( warning_enabled(compiler_options.additional_warning_level, str_unused_symbol_in_function, warning_argument_1, warning_argument_2) && (current_record->flags & 0x40000A) == 0 )
-        report_format2_0x1b(str_unused_symbol_in_function, (int)current_record->name, current_function_symbol + 48);
+        report_format2_0x1b(str_unused_symbol_in_function, (int)current_record->name, (int)current_function_symbol->name);
       if ( compiler_options.allocate_registers_by_frequency
         && warning_enabled(compiler_options.additional_warning_level, str_unreachable_symbol_in_funct, warning_argument_1, warning_argument_2)
         && (current_record->flags & 2) != 0
         && (current_record->flags & 0xC00000) == 0 )
       {
-        report_format2_0x1b(str_unreachable_symbol_in_funct, (int)current_record->name, current_function_symbol + 48);
+        report_format2_0x1b(str_unreachable_symbol_in_funct, (int)current_record->name, (int)current_function_symbol->name);
       }
       frame_locals = frame_low_offset((int **)cursor, (signed int)frame_locals);
       current_record = cursor;
@@ -883,7 +886,7 @@ compare_definition_with_declaration:
     phase_end();
   for ( allocation_size = absorb_open_spills(allocation_size, (int)frame_locals); (-allocation_size & (stack_alignment - 1)) != 0; --allocation_size )
     ;
-  needs_frame_link = !compiler_options.omit_frame_pointer && (storage_class != 66 || (((const SdsSymbol *)current_function_symbol)->flags & SDS_SYMBOL_INLINE) == 0)
+  needs_frame_link = !compiler_options.omit_frame_pointer && (storage_class != 66 || (current_function_symbol->flags & SDS_SYMBOL_INLINE) == 0)
      || frame_pointer_mode == 3 && (frame_link_bytes + formal_area_bias != formal_area_end || allocation_size);
   negative_frame_size = -allocation_size;
   frame_entry_index = derivation_entry_count(&function_type);
@@ -936,7 +939,7 @@ compare_definition_with_declaration:
   begin_frame(needs_frame_link);
   select_section(0);
   if ( compiler_options.report_phase_timing )
-    phase_begin(str_code_peepholer, (const char *)((const SdsSymbol *)current_function_symbol)->name);
+    phase_begin(str_code_peepholer, current_function_symbol->name);
   run_code_peepholer();
   if ( compiler_options.report_phase_timing )
     phase_end();

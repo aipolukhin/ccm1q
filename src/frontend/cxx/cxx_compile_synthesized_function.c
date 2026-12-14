@@ -1,12 +1,12 @@
 /* Creates an optional temporary definition, prepares the global function context and compiles the generated body through its callback. */
 #include "compiler_abi.h"
 #include "nominal_record_fields.h"
+#include "symbol_lookup.h"
 
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 unsigned int copy_words8(unsigned int *, const unsigned int *);
-extern SdsSymbol *current_function_symbol;
 extern SdsSymbol *cxx_function_record;
 char dofunc(SdsTypeHeader *, int, int (*)(int));
 char cxx_compile_synthesized_function(int create_temporary_definition, int mark_definition, SdsSymbol *function_record, SdsDerivationEntry *formal_derivation, int (*emit_body)(int))

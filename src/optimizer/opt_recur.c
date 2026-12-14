@@ -3,6 +3,7 @@
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 #include "expression_evaluation.h"
+#include "symbol_lookup.h"
 
 enum { MAX_TAIL_CALL_FORMALS = 16 };
 
@@ -16,7 +17,6 @@ typedef struct SdsTailCallArgument {
 
 extern char has_inline_asm;
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern int current_function_symbol;
 int ccm_same_expression(int, int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;

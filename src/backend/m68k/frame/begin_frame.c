@@ -17,12 +17,12 @@ extern char str_move_l_a6_a7_move_l_a7_a6[];
 int save_registers(int);
 extern int registers_taken;
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern char str_998[];
+extern char negative_frame_offset_anchor_equate[];
 extern int ccm_adjusted_negative_constant;
 extern char str_lea_a7_a7[];
 extern char str_subq_l_a7[];
 extern char str_sub_l_a7[];
-extern char str_999[];
+extern char stack_directive_anchor_equate[];
 extern int stack_directive_emitted;
 int begin_frame(int needs_frame_link)
 {
@@ -59,7 +59,7 @@ int begin_frame(int needs_frame_link)
   {
     save_registers(registers_taken);
     if ( ccm_adjusted_negative_constant )
-      lib_fprintf(asm_output, str_998);
+      lib_fprintf(asm_output, negative_frame_offset_anchor_equate);
   }
   ccm_adjusted_negative_constant = 0;
   if ( !frame_allocated )
@@ -85,6 +85,6 @@ int begin_frame(int needs_frame_link)
   if ( needs_frame_link || (result = compiler_options.use_fixed_frame_layout) != 0 )
     result = save_registers(registers_taken);
   if ( stack_directive_emitted )
-    return lib_fprintf(asm_output, str_999);
+    return lib_fprintf(asm_output, stack_directive_anchor_equate);
   return result;
 }

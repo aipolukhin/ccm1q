@@ -1,8 +1,8 @@
 /* Returns the first formal parameter of the active function when it is the implicit this variable. */
 #include "compiler_abi.h"
 #include "symbol_kinds.h"
+#include "symbol_lookup.h"
 
-extern SdsSymbol *current_function_symbol;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);

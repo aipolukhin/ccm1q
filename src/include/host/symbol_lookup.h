@@ -3,6 +3,8 @@
 
 #include "../compiler_records.h"
 
+extern SdsSymbol *current_function_symbol;
+
 enum SdsSymbolLookupFlags {
     SDS_LOOKUP_TAG = 1,
     SDS_LOOKUP_AT_OR_ABOVE_FLOOR = 4,

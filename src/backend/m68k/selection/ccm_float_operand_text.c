@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
 #include "instruction_rules.h"
+#include "hex_format.h"
 
 unsigned int ccm_narrow_float_encoding(unsigned int *, int);
 extern char float_operand_text;
-char *hex_digits(unsigned int, int);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char float_operand_digits[23];
 char *ccm_float_operand_text(unsigned int *constant_words, int constant_class)
@@ -26,14 +26,14 @@ char *ccm_float_operand_text(unsigned int *constant_words, int constant_class)
     operand_high = narrowed_word;
     operand_low = 0;
   }
-  float_operand_text = 58;
+  float_operand_text = ':';
   high_digits = hex_digits(operand_high, 8);
   lib_strcpy(float_operand_digits, high_digits);
   low_digits = hex_digits(operand_low, 8);
   lib_strcpy(&float_operand_digits[8], low_digits);
-  for ( digits_end = &float_operand_digits[15]; *digits_end == 48; --digits_end )
+  for ( digits_end = &float_operand_digits[15]; *digits_end == '0'; --digits_end )
     ;
-  if ( *digits_end == 58 )
+  if ( *digits_end == ':' )
     ++digits_end;
   digits_end[1] = 0;
   return &float_operand_text;

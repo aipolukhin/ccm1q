@@ -1,19 +1,11 @@
-#include "compiler_abi.h"
+#include "hex_format.h"
 
-extern unsigned char hex_digits_end[3];
-unsigned int hex_digit(unsigned int);
 extern char hex_overflow;
-char *hex_digits(unsigned int number, int digits)
-{
-  char *digit_at;
 
-  digit_at = &hex_digits_end[-1];
-  hex_digits_end[-1] = 0;
-  while ( digits-- )
-  {
-    *--digit_at = hex_digit(number);
-    number >>= 4;
-  }
-  hex_overflow = number != 0;
-  return digit_at;
+char *hex_digits(unsigned int number, unsigned int digits)
+{
+  char *text = format_fixed_hex_digits(number, digits);
+
+  hex_overflow = digits < 2 * sizeof(number) && (number >> (4 * digits)) != 0;
+  return text;
 }

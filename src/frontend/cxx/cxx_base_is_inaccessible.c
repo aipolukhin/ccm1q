@@ -1,10 +1,10 @@
 /* Tests access to a direct base using the current class and function friendship. Optionally emits the inaccessible base diagnostic. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 
 int cxx_has_direct_base_record(SdsSymbol *, SdsSymbol *);
 extern SdsSymbol *cxx_current_class;
 int cxx_has_friend_class(SdsTypeDescriptor *, SdsSymbol *);
-extern SdsSymbol *current_function_symbol;
 int cxx_has_friend_function(SdsSymbol *, SdsSymbol *);
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
 char *cxx_class_name_text(SdsSymbol *);

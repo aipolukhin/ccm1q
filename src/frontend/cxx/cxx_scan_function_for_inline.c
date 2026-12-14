@@ -14,7 +14,6 @@ extern char str_unused_symbol_in_function[];
 extern int allocation_size;
 extern int registers_taken;
 extern SdsTypeHeader return_type;
-extern SdsSymbol *current_function_symbol;
 char *backend_save_operand_text(char *Source);
 extern char identifier_text;
 extern int function_call_count;
@@ -79,7 +78,7 @@ char ccm_raw_template_message(char *Source);
 extern char str_function_definition_not_same_as_d_2[];
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
 extern char str_function_called_before_defined_a[];
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
+unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 int ccm_install_internal_symbol(int, int);
 int peek_token(void);
 extern int token_position;
@@ -318,7 +317,10 @@ finish_function_declaration:
   }
   else
   {
-    ccm_create_internal_symbol((int *)&current_function_symbol, &identifier_text, 8, 1);
+    unsigned int symbol_address;
+
+    ccm_create_internal_symbol(&symbol_address, &identifier_text, 8, 1);
+    current_function_symbol = (SdsSymbol *)symbol_address;
     ccm_install_internal_symbol((int)current_function_symbol, definition_descriptor->parameter_scope_id);
   }
   body_token = peek_token();

@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "options_file.h"
 #include "m68k_register_mask.h"
+#include "symbol_lookup.h"
 
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_fmovem_x[];
@@ -17,11 +18,10 @@ extern char str_fmovem_x_3[];
 extern char str_a7_5[];
 int select_section(int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern char str_empty_4[];
+extern char saved_d0_export_format[];
 extern char *export_directive;
 extern char saved_register_label_prefix[];
-extern int current_function_symbol;
-extern char str_4[];
+extern char saved_d0_reservation_format[];
 extern char *ds_b_directive;
 extern char str_move_w_d0[];
 int check_output_stream(int);
@@ -83,10 +83,10 @@ int save_registers(int mask)
   if ( compiler_options.record_d0_at_entry_and_exit )
   {
     select_section(7);
-    lib_fprintf(asm_output, str_empty_4, export_directive, saved_register_label_prefix, (const char *)(current_function_symbol + 48));
-    lib_fprintf(asm_output, str_4, saved_register_label_prefix, (const char *)(current_function_symbol + 48), ds_b_directive);
+    lib_fprintf(asm_output, saved_d0_export_format, export_directive, saved_register_label_prefix, current_function_symbol->name);
+    lib_fprintf(asm_output, saved_d0_reservation_format, saved_register_label_prefix, current_function_symbol->name, ds_b_directive);
     select_section(0);
-    lib_fprintf(asm_output, str_move_w_d0, saved_register_label_prefix, (const char *)(current_function_symbol + 48));
+    lib_fprintf(asm_output, str_move_w_d0, saved_register_label_prefix, current_function_symbol->name);
     return check_output_stream((int)asm_output);
   }
   return result;

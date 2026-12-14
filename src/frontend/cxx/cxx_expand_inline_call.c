@@ -5,13 +5,13 @@
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
+#include "symbol_lookup.h"
 
 extern SdsSymbol *diagnostic_function_symbol;
 int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern SdsNameListBlock *cxx_inline_fragments;
 extern int cxx_saved_inline_count;
 extern SdsNameListBlock *cxx_inline_scope_markers;
-extern SdsSymbol *current_function_symbol;
 int cxx_count_function_parameters(int *, const SdsTypeHeader *, unsigned int);
 char ccm_template_error(char *) __attribute__((noreturn));
 extern char str_cxxinlf[];

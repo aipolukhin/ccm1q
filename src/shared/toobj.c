@@ -60,7 +60,7 @@ int register_mask_cost(int, int);
 extern char str_toobj_no_opts[];
 int encoded_word_count(const SdsObjectRecordHeader *, const unsigned int *);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern char str_28[];
+extern char object_location_kind_format[];
 int put_stmt_label(unsigned int);
 int put_internal_label(unsigned int);
 extern char record_comma_text[];
@@ -396,7 +396,7 @@ reset_unencoded_type_record:
     {
       if ( encoded_words[word_index] && ((unsigned int)encoded_words[word_index] & 0x8FFFFFFF) == 0 )
       {
-        lib_fprintf(asm_output, str_28, ((unsigned int)encoded_words[word_index] >> 28) & 7);
+        lib_fprintf(asm_output, object_location_kind_format, ((unsigned int)encoded_words[word_index] >> 28) & 7);
         check_output_stream((int)asm_output);
       }
       else

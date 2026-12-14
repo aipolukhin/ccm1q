@@ -2,6 +2,7 @@
 #include "options_file.h"
 #include "driver_source.h"
 #include "driver_unit.h"
+#include "symbol_lookup.h"
 
 enum { INCLUDE_SOURCE_SYMBOL = 110, PRIMARY_SOURCE_SYMBOL = 112 };
 
@@ -22,7 +23,6 @@ void set_alignment_ceiling(int requested_alignment);
 void set_alignment_floor(int requested_alignment);
 int exchange_unit_flag(char unit_flag);
 extern int return_label;
-extern int current_function_symbol;
 extern unsigned int ccm_busy_register_mask;
 
 int begin_unit(char *source, int include_mode)

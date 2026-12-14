@@ -8,6 +8,7 @@
 #include "symbol_kinds.h"
 #include "goto_labels.h"
 #include "options_file.h"
+#include "symbol_lookup.h"
 
 int poll_break(void);
 extern int poll_break_counter;
@@ -122,7 +123,6 @@ extern char keyword_else_text[];
 extern char str_missing_return_expression[];
 extern char returns_void;
 extern int cxx_function_record;
-extern int current_function_symbol;
 int report_warning_with_text(char *Format, int);
 extern char implicit_int_return_warning;
 extern char returns_plain_int;
@@ -1018,8 +1018,7 @@ consume_statement_semicolon:
           {
             if ( returns_plain_int && warning_enabled(compiler_options.additional_warning_level, &implicit_int_return_warning) )
             {
-              label_entry = current_function_symbol;
-              report_warning_with_text(&implicit_int_return_warning, current_function_symbol + 48);
+              report_warning_with_text(&implicit_int_return_warning, (int)current_function_symbol->name);
             }
           }
           else

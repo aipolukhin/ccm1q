@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include "frontend_scope.h"
+#include "symbol_lookup.h"
 
 #include "driver_streams.h"
 #include "driver_unit.h"
@@ -10,7 +11,6 @@ enum { CODE_SECTION = 0, NO_SECTION = 8, INTERNAL_SYMBOL_SUPPRESS_OUTPUT = 8 };
 struct SdsBasicBlock;
 struct SdsSymbol;
 
-extern int current_function_symbol;
 extern struct SdsSymbol *cxx_current_class;
 void cxx_begin_unit(void);
 extern char frame_pointer_mode;

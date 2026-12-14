@@ -5,6 +5,7 @@
 #include "flow_lists.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
+#include "symbol_lookup.h"
 
 int lib_printf(const char *const Format, ...);
 extern char str_starting_opt_freq[];
@@ -29,7 +30,6 @@ int ccm_template_error(char *Source);
 extern char str_opt_freq_no_obj_ndx[];
 long long avail_asn(void *selection_bitmap, int reset_event_flags);
 int mark_frame_lives(int, int);
-extern int current_function_symbol;
 int poll_break(void);
 extern int poll_break_counter;
 extern char str_opt_freq_bad_locvar[];

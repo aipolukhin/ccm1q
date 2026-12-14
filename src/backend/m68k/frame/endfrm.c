@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
 #include "options_file.h"
+#include "symbol_lookup.h"
 
 int fits_signed(int, int);
 int restore_registers(int);
@@ -15,7 +16,6 @@ int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_lea_a7_a7_3[];
 extern char str_addq_l_a7[];
 extern char str_add_l_a7[];
-extern int current_function_symbol;
 extern char str_rte[];
 extern char str_rtd[];
 int ccm_template_error(char *Source);
@@ -72,7 +72,7 @@ int endfrm(int needs_frame_link, int is_interrupt, int callee_pop_bytes, int ret
   if ( compiler_options.emit_return_and_end_labels )
   {
     lib_fputc(82, asm_output);
-    lib_fputs((const char *)(current_function_symbol + 48), asm_output);
+    lib_fputs(current_function_symbol->name, asm_output);
     lib_fputc(10, asm_output);
   }
   if ( is_interrupt )
@@ -126,7 +126,7 @@ int endfrm(int needs_frame_link, int is_interrupt, int callee_pop_bytes, int ret
   if ( compiler_options.emit_return_and_end_labels )
   {
     lib_fputc(69, asm_output);
-    lib_fputs((const char *)(current_function_symbol + 48), asm_output);
+    lib_fputs(current_function_symbol->name, asm_output);
     return lib_fputc(10, asm_output);
   }
   return result;

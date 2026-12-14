@@ -1,7 +1,8 @@
-#include "compiler_abi.h"
+#include "hex_format.h"
 
-extern char uppercase_hex_digits[];
-int hex_digit(char number)
+extern const char uppercase_hex_digits[];
+
+int hex_digit(unsigned int number)
 {
-  return uppercase_hex_digits[number & 0xF];
+  return uppercase_hex_digits[number & 0xFu];
 }
