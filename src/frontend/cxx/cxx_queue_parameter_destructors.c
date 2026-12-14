@@ -16,7 +16,6 @@ SdsExpression *make_address_of(SdsExpression *);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
-char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 extern SdsTypeHeader void_type_header;

@@ -9,10 +9,8 @@ extern char str_mptrcon[];
 extern SdsSymbol *cxx_current_class;
 char *lib_strcpy(char *destination, const char *source);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int cxx_find_member_in_class(SdsSymbol *owner, SdsSymbol **member, SdsTypeHeader **path, int *access, char lookup_mode);
 int header_is_function(SdsTypeHeader *type_header);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
-char cxx_report_ambiguous_lookup(int lookup_class, int path, int base_class);
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base, int *fixed_offset, int *virtual_offset);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method);
@@ -25,7 +23,7 @@ SdsSymbol *cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSym
     SdsSymbol *declaring_class =
         (SdsSymbol *)struct_descriptor(&expression->type_header);
     SdsSymbol *found_member;
-    SdsTypeHeader *member_path;
+    SdsSymbol *member_path;
     int access;
     if (cxx_find_member_in_class(declaring_class, &found_member, &member_path, &access, 0) < 0
         || (!header_is_function(&member->type_header) && found_member != member))
@@ -48,7 +46,7 @@ SdsSymbol *cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSym
             conversion_path = cxx_resolve_accessible_base_path((int)declaring_class, previous_class, &ambiguous, &access);
         }
         if (conversion_path && ambiguous)
-            cxx_report_ambiguous_lookup((int)cxx_current_class, (int)conversion_path, (int)declaring_class);
+            cxx_report_ambiguous_lookup(cxx_current_class, declaring_class);
     }
     SdsSymbol *base_path = member_path ? (SdsSymbol *)member_path : conversion_path;
     if (base_path) {

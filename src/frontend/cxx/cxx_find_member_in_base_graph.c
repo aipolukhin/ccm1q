@@ -1,12 +1,11 @@
 /* Searches the class and its bases, recording the member, base path, effective access and virtual owner. Returns -1 for no match, 0 for a unique match and 1 for ambiguity. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-int cxx_class_base_relationship(int, SdsSymbol *);
-extern int cxx_conflicting_base_path;
 struct CxxLookupPath
 {
   const struct CxxLookupPath *parent;
@@ -14,28 +13,27 @@ struct CxxLookupPath
   int virtual_edge;
 };
 
-int cxx_find_member_in_base_graph(SdsSymbol *scope_class, int is_virtual_edge, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode, const struct CxxLookupPath *parent_path, unsigned int *virtual_owner_out);
 
 static int find_member_in_base_graph(
         SdsSymbol *scope_class,
         int is_virtual_edge,
         SdsSymbol **member_out,
-        SdsTypeHeader **path_out,
+        SdsSymbol **path_out,
         int *access_out,
         char lookup_mode,
         const struct CxxLookupPath *parent_path,
-        unsigned int *virtual_owner_out,
+        SdsSymbol **virtual_owner_out,
         int initial_access);
 
 int cxx_find_member_in_base_graph(
         SdsSymbol *scope_class,
         int is_virtual_edge,
         SdsSymbol **member_out,
-        SdsTypeHeader **path_out,
+        SdsSymbol **path_out,
         int *access_out,
         char lookup_mode,
         const struct CxxLookupPath *parent_path,
-        unsigned int *virtual_owner_out)
+        SdsSymbol **virtual_owner_out)
 {
   return find_member_in_base_graph(scope_class, is_virtual_edge, member_out, path_out, access_out,
                               lookup_mode, parent_path, virtual_owner_out, 0);
@@ -43,9 +41,9 @@ int cxx_find_member_in_base_graph(
 
 int cxx_lookup_unqualified_member(
     SdsSymbol *scope_class, SdsSymbol **member_out,
-    SdsTypeHeader **path_out, int *access_out, char lookup_mode, int next_token_code)
+    SdsSymbol **path_out, int *access_out, char lookup_mode, int next_token_code)
 {
-  unsigned int virtual_owner;
+  SdsSymbol *virtual_owner;
   return find_member_in_base_graph(scope_class, 0, member_out, path_out, access_out,
                                   lookup_mode, 0, &virtual_owner, next_token_code);
 }
@@ -54,11 +52,11 @@ static int find_member_in_base_graph(
         SdsSymbol *scope_class,
         int is_virtual_edge,
         SdsSymbol **member_out,
-        SdsTypeHeader **path_out,
+        SdsSymbol **path_out,
         int *access_out,
         char lookup_mode,
         const struct CxxLookupPath *parent_path,
-        unsigned int *virtual_owner_out,
+        SdsSymbol **virtual_owner_out,
         int initial_access)
 {
   SdsSymbol *alias_scope;
@@ -75,16 +73,14 @@ static int find_member_in_base_graph(
   SdsSymbol *candidate_base;
   int propagated_ambiguity;
   int child_access;
-  SdsTypeHeader *selected_path_view;
-  int selected_virtual_owner;
+  SdsSymbol *selected_virtual_owner;
   SdsSymbol *record_view;
   SdsSymbol *selected_member;
-  unsigned int child_virtual_owner;
+  SdsSymbol *child_virtual_owner;
   SdsSymbol *child_member;
   SdsSymbol *base_record;
-  SdsTypeHeader *selected_path;
+  SdsSymbol *selected_path;
   SdsSymbol *child_path;
-  SdsTypeHeader *child_path_view;
 
   selected_virtual_owner = 0;
   *member_out = 0;
@@ -97,8 +93,8 @@ static int find_member_in_base_graph(
     record_view = base_record;
     if ( base_record->record_class == SDS_SYMBOL_MEMBER && (record_view->flags & 0x2000) != 0 )
     {
-      *path_out = (SdsTypeHeader *)ccm_function_descriptor(&record_view->type_header);
-      alias_scope = (SdsSymbol *)ccm_function_descriptor(*path_out + 3);
+      *path_out = (SdsSymbol *)ccm_function_descriptor(&record_view->type_header);
+      alias_scope = (SdsSymbol *)ccm_function_descriptor(&(*path_out)->type_header);
       base_record = cxx_find_nested_tag(alias_scope, lookup_mode);
     }
     if ( base_record )
@@ -107,7 +103,7 @@ static int find_member_in_base_graph(
       for ( inherited_path = &scope_path; inherited_path && !inherited_path->virtual_edge; inherited_path = inherited_path->parent )
         ;
       if ( inherited_path )
-        *virtual_owner_out = (unsigned int)inherited_path->scope;
+        *virtual_owner_out = inherited_path->scope;
       return 0;
     }
     *path_out = 0;
@@ -124,8 +120,7 @@ static int find_member_in_base_graph(
       break;
     is_virtual_base = (base_record->flags & 0x2000000) >> 25;
     base_class = (SdsSymbol *)ccm_function_descriptor(&base_record->type_header);
-    child_status = find_member_in_base_graph(base_class, is_virtual_base, &child_member, &child_path_view, &child_access, lookup_mode, &scope_path, &child_virtual_owner, 0);
-    child_path = (SdsSymbol *)child_path_view;
+    child_status = find_member_in_base_graph(base_class, is_virtual_base, &child_member, &child_path, &child_access, lookup_mode, &scope_path, &child_virtual_owner, 0);
     if ( child_status >= 0 )
     {
       if ( child_access != -1 && (base_record->flags & 0x1800) != 0 )
@@ -143,7 +138,7 @@ static int find_member_in_base_graph(
         if ( !selected_member )
         {
           selected_member = child_member;
-          selected_path = (SdsTypeHeader *)child_path;
+          selected_path = child_path;
           selected_virtual_owner = child_virtual_owner;
           propagated_ambiguity = 1;
         }
@@ -151,10 +146,8 @@ static int find_member_in_base_graph(
       }
       if ( selected_member )
       {
-        record_view = child_path;
-        selected_path_view = selected_path;
         candidate_base = (SdsSymbol *)ccm_function_descriptor(&child_path->type_header);
-        selected_base = (SdsSymbol *)ccm_function_descriptor(selected_path_view + 3);
+        selected_base = (SdsSymbol *)ccm_function_descriptor(&selected_path->type_header);
         if ( selected_base == candidate_base )
         {
           if ( child_virtual_owner && selected_virtual_owner )
@@ -192,10 +185,10 @@ static int find_member_in_base_graph(
               break;
             }
             /* Keep the dominated candidate for reporting if another base conflicts. */
-            SdsTypeHeader *previous_path = selected_path;
+            SdsSymbol *previous_path = selected_path;
             SdsSymbol *previous_member = selected_member;
-            selected_path = (SdsTypeHeader *)child_path;
-            child_path = (SdsSymbol *)previous_path;
+            selected_path = child_path;
+            child_path = previous_path;
             selected_member = child_member;
             child_member = previous_member;
             selected_virtual_owner = child_virtual_owner;
@@ -206,7 +199,7 @@ static int find_member_in_base_graph(
       else
       {
         selected_member = child_member;
-        selected_path = (SdsTypeHeader *)child_path;
+        selected_path = child_path;
         selected_access = child_access;
         selected_virtual_owner = child_virtual_owner;
       }
@@ -219,6 +212,6 @@ static int find_member_in_base_graph(
   *access_out = selected_access;
   *virtual_owner_out = selected_virtual_owner;
   if ( is_ambiguous && !propagated_ambiguity && child_member )
-    cxx_conflicting_base_path = (int)child_path;
+    cxx_conflicting_base_path = child_path;
   return is_ambiguous;
 }

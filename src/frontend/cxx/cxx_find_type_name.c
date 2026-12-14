@@ -7,13 +7,9 @@
 #include "symbol_kinds.h"
 
 extern SdsClassLookupState cxx_class_depth;
-int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
-char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 extern char identifier_text;
 extern SdsSymbol *cxx_access_symbol;
-extern SdsTypeHeader *cxx_access_class;
 extern int cxx_access_flags;
-char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 int nominal_record_unflagged(void);
 extern SdsScopeEntry *scope_stack_top;
 int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
@@ -23,7 +19,7 @@ SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_gl
   int resolved_access;
   int matched_scope_name;
   int next_code;
-  SdsTypeHeader *member_path;
+  SdsSymbol *member_path;
   SdsSymbol *symbol;
   int lookup_flags;
 
@@ -49,7 +45,7 @@ SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_gl
                     &resolved_access,
                     2);
       if ( next_code > 0 )
-        cxx_report_ambiguous_lookup((int)scope_search->scopes[scope_search->depth - 1], (int)member_path, 0);
+        cxx_report_ambiguous_lookup(scope_search->scopes[scope_search->depth - 1], 0);
     }
     else
     {
@@ -125,7 +121,7 @@ SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_gl
       {
         symbol = cxx_find_in_lookup_scopes(&member_path, &next_code, &resolved_access, scope_search, 2);
         if ( next_code > 0 )
-          cxx_report_ambiguous_lookup((int)scope_search->scopes[scope_search->depth - 1], (int)member_path, 0);
+          cxx_report_ambiguous_lookup(scope_search->scopes[scope_search->depth - 1], 0);
       }
     }
     else

@@ -33,7 +33,7 @@ SdsSymbol *cxx_find_lookahead_type(int flags, SdsClassLookupState *lookup_state)
     }
     if ( !symbol )
     {
-      SdsTypeHeader *path;
+      SdsSymbol *path;
       int lookup_detail;
       symbol = cxx_find_in_lookup_scopes(&path, &lookup_detail, &lookup_detail, lookup_state, 2);
     }

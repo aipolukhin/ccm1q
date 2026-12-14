@@ -1,5 +1,6 @@
 /* Adjust a class pointer, reference, or member pointer for a base conversion. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -13,7 +14,6 @@ extern char str_illegal_member_pointer_conversio[];
 int header_is_function(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
-char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 SdsExpression *cxx_convert_member_pointer_base(SdsExpression *operand, SdsSymbol *derived_class, SdsSymbol *base_record, int reverse_conversion);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsExpression *cxx_member_address(SdsExpression *expression);
@@ -107,7 +107,7 @@ int cxx_convert_class_pointer(SdsExpression **expression_slot, SdsTypeHeader *ta
         if ( !base_path )
           goto invalid_member_pointer_conversion;
         if ( ambiguous_out )
-          cxx_report_ambiguous_lookup(target_class, base_path, source_class);
+          cxx_report_ambiguous_lookup((SdsSymbol *)target_class, (SdsSymbol *)source_class);
         *expression_slot = cxx_convert_member_pointer_base(
                                           *expression_slot,
                                           (SdsSymbol *)target_class,
@@ -185,7 +185,7 @@ invalid_member_pointer_conversion:
     if ( base_path )
     {
       if ( ambiguous_out )
-        cxx_report_ambiguous_lookup(source_class, base_path, target_class);
+        cxx_report_ambiguous_lookup((SdsSymbol *)source_class, (SdsSymbol *)target_class);
       if ( reverse_conversion && (((const SdsSymbol *)base_path)->flags & SDS_BASE_VIRTUAL) != 0 )
         ccm_raw_template_message(str_cannot_convert_virtual_base_to_d);
       nonvirtual_offset = cxx_base_offset(

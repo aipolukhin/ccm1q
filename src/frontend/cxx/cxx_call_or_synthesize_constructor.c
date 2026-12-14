@@ -1,11 +1,11 @@
 /* Uses the declared constructor when present and otherwise builds the default constructor body. */
 #include "cxx_record_types.h"
+#include "cxx_parse_state.h"
 #include "expression_operands.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
 unsigned int cxx_has_virtual_base(SdsSymbol *record);
-char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 unsigned int cxx_synthesize_default_constructor(SdsSymbol *descriptor, int, unsigned int);
 SdsExpression *cxx_call_or_synthesize_constructor(SdsExpression *object_expression, SdsTypeHeader *type_header, unsigned int constructor_mode)
 {

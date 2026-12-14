@@ -16,7 +16,7 @@ int cxx_is_parenthesized_declarator_name(SdsDeclaratorLookahead *saved)
   int status_out;
   SdsClassLookupState lookup_scope;
   int following_token;
-  SdsTypeHeader *path_out;
+  SdsSymbol *path_out;
   SdsSymbol *visible_symbol;
 
   if ( next_token() == TOKEN_IDENTIFIER )

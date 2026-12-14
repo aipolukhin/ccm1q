@@ -43,7 +43,6 @@ char report_error_with_text(char *format, int reported_text);
 SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpression *source_expression);
 SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
-char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
 void add_or_note_expression(int statement_tree);

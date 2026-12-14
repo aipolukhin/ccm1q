@@ -14,20 +14,18 @@ int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_trkenr_r_rdmem_used[];
 void dump_assembly_expression(const SdsExpression *);
 int flush_stream(FILE *Stream);
-SdsExpression *trkenr_value(int register_node)
+SdsExpression *trkenr_value(const SdsExpression *register_node)
 {
   SdsExpression *clone;
   SdsReuseEntry *found_entry;
   SdsTypeHeader node_type;
   SdsReuseEntry *entry;
-  unsigned int *node_words;
   int node_register;
 
-  node_words = (unsigned int *)register_node;
-  if ( ((const SdsExpression *)register_node)->opcode != EXPR_REGISTER )
+  if ( register_node->opcode != EXPR_REGISTER )
     report_internal_error(str_trkenr);
-  node_register = node_words[7];
-  copy_type_header(&node_type, node_words);
+  node_register = register_node->register_id;
+  copy_type_header(&node_type, &register_node->type_header);
   for ( entry = reuse_entries; ; entry = entry->next )
   {
     if ( !entry )
@@ -44,6 +42,6 @@ SdsExpression *trkenr_value(int register_node)
   }
   clone = backend_clone_expression_form(found_entry->expression, 1);
   if ( clone )
-    copy_type_header(clone, &node_type);
+    copy_type_header(&clone->type_header, &node_type);
   return clone;
 }

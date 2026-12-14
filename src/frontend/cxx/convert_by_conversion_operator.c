@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -9,12 +10,9 @@ char report_error_with_text(char *Format, int);
 extern char str_ambiguous_conversions_from_class[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
-char cxx_report_ambiguous_lookup(int, int, int);
 extern char str_docnvop[];
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *);
-char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
 extern int diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
@@ -24,7 +22,7 @@ int convert_by_conversion_operator(int class_record, int rank_callback, SdsExpre
   int class_name;
   SdsExpression *object_value;
   int ambiguous;
-  int access_level;
+  SdsSymbol *base_path;
   int access_flags;
   SdsExpression *argument_tree;
   int overload_rank;
@@ -47,9 +45,9 @@ int convert_by_conversion_operator(int class_record, int rank_callback, SdsExpre
       report_error_with_text(str_ambiguous_conversions_from_class, class_name);
     }
     lib_strcpy(&identifier_text, operator_record->name);
-    overload_rank = cxx_find_member_in_class((SdsSymbol *)class_record, &operator_record, (SdsTypeHeader **)&access_level, &access_flags, 0);
+    overload_rank = cxx_find_member_in_class((SdsSymbol *)class_record, &operator_record, &base_path, &access_flags, 0);
     if ( !operator_ambiguous && overload_rank > 0 )
-      cxx_report_ambiguous_lookup(class_record, access_level, 0);
+      cxx_report_ambiguous_lookup((SdsSymbol *)class_record, 0);
     if ( !operator_record )
       report_internal_error(str_docnvop);
     if ( reference_flag && *reference_flag )
@@ -62,10 +60,10 @@ int convert_by_conversion_operator(int class_record, int rank_callback, SdsExpre
     {
       object_node = (SdsExpression *)cxx_member_address((SdsExpression *)&(*node_slot)->type_header);
     }
-    cxx_check_member_access(operator_record, 0, (SdsSymbol *)class_record, (SdsTypeHeader *)access_level, access_flags, 0, 0);
+    cxx_check_member_access(operator_record, 0, (SdsSymbol *)class_record, base_path, access_flags, 0, 0);
     copy_type_header(&operator_type, &operator_record->type_header);
     callee_node = make_symbol_value(operator_record, &operator_type, 0);
-    argument_tree = (SdsExpression *)cxx_resolve_member_call(&operator_record, &callee_node->type_header, 0, object_node, (SdsSymbol *)access_level, 0);
+    argument_tree = (SdsExpression *)cxx_resolve_member_call(&operator_record, &callee_node->type_header, 0, object_node, base_path, 0);
     diagnostic_function_symbol = (int)operator_record;
     *node_slot = bcall(argument_tree, callee_node);
     cxx_after_call(node_slot);

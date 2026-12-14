@@ -3,8 +3,7 @@
 #include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 
-int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
-SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, SdsClassLookupState *lookup_state, char lookup_mode)
+SdsSymbol *cxx_find_in_lookup_scopes(SdsSymbol **path_out, int *status_out, int *access_out, SdsClassLookupState *lookup_state, char lookup_mode)
 {
   int lookup_status;
   int scope_index;

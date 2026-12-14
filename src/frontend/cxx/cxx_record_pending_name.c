@@ -13,7 +13,7 @@ void *cxx_record_pending_name(SdsNameListBlock **pending)
   if ( search.depth )
     --search.depth;
 
-  SdsTypeHeader *path;
+  SdsSymbol *path;
   int status;
   int inherited_access;
   SdsSymbol *symbol = cxx_find_in_lookup_scopes(&path, &status, &inherited_access, &search, 2);

@@ -10,6 +10,7 @@ static inline int expression_is_literal(const SdsExpression *expression)
 }
 
 SdsExpression *copy_expression_tree(const void *source);
+SdsExpression *trkenr_value(const SdsExpression *register_node);
 SdsExpression *backend_clone_expression_form(SdsExpression *source, int tracking_mode);
 SdsExpression *cxx_copy_saved_argument_tree(const SdsExpression *saved_expression,
                                             SdsSymbol *previous_formals, SdsSymbol **active_formals);

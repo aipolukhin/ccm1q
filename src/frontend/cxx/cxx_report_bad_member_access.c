@@ -7,9 +7,6 @@
 
 int next_token(void);
 char *copy_token_name(void);
-char cxx_report_ambiguous_lookup(int, int, int);
-char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *,
-                                          SdsTypeHeader *, int, SdsTypeHeader *, int);
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
 int expect_token(int);
 int unget_token(void);
@@ -26,7 +23,7 @@ void cxx_report_bad_member_access(SdsTypeHeader *pointer_type)
     enum { TOKEN_IDENTIFIER = 57, TOKEN_SCOPE = 53, TOKEN_COMPLEMENT = 41 };
     SdsTypeHeader qualified_type;
     SdsClassLookupState lookup;
-    SdsTypeHeader *base_path;
+    SdsSymbol *base_path;
     int ambiguity;
     int inherited_access;
     SdsSymbol *type_name = 0;
@@ -40,7 +37,7 @@ void cxx_report_bad_member_access(SdsTypeHeader *pointer_type)
             return;
         }
         if (ambiguity)
-            cxx_report_ambiguous_lookup((int)lookup.scopes[lookup.depth - 1], (int)base_path, 0);
+            cxx_report_ambiguous_lookup(lookup.scopes[lookup.depth - 1], 0);
         if (lookup.depth)
             cxx_check_member_access(type_name, 0, lookup.scopes[lookup.depth - 1], base_path, inherited_access, 0, 0);
         qualified_type = type_name->type_header;

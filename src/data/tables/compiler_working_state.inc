@@ -132,7 +132,7 @@ static uint32_t liveness_sweep_header_storage CCM1Q_DATA_AT(liveness_sweep_heade
 static uint8_t member_pointer_helper_function_type_storage[8] CCM1Q_DATA_AT(member_pointer_helper_function_type_storage) = {0};
 static int32_t cxx_operator_new_access CCM1Q_DATA_AT(cxx_operator_new_access) = 0;
 static uint32_t cxx_operator_new_candidate CCM1Q_DATA_AT(cxx_operator_new_candidate) = 0;
-static uint32_t cxx_operator_new_base_path CCM1Q_DATA_AT(cxx_operator_new_base_path) = 0;
+static SdsSymbol *cxx_operator_new_base_path_storage CCM1Q_DATA_AT(cxx_operator_new_base_path) = 0;
 static uint32_t cxx_operator_new_lookup_result CCM1Q_DATA_AT(cxx_operator_new_lookup_result) = 0;
 static uint8_t vector_delete_type_storage[8] CCM1Q_DATA_AT(vector_delete_type_storage) = {0};
 static uint8_t requested_type[8] CCM1Q_DATA_AT(requested_type) = {0};

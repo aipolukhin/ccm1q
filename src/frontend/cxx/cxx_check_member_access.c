@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 #include "symbol_lookup.h"
 
 extern int cxx_deferred_access_member;
 extern int cxx_deferred_qualified_lookup;
 extern int cxx_deferred_declaring_class;
-extern int cxx_deferred_base_path;
 extern int cxx_deferred_inherited_access;
 extern int cxx_deferred_receiver_type;
 SdsExpression *backend_copy_expression_node(const void *);
@@ -21,7 +21,6 @@ int cxx_has_friend_function(SdsSymbol *cursor, SdsSymbol *);
 char report_error_with_text(char *Format, int);
 extern char str_is_not_accessible[];
 extern SdsSymbol *cxx_current_class;
-int cxx_class_base_relationship(int, SdsSymbol *);
 extern int cxx_function_record;
 int cxx_class_declares_member(SdsSymbol *, SdsSymbol *);
 extern char in_parameter_list;
@@ -32,13 +31,12 @@ char report_warning_with_two_texts(char *Format, int, int);
 extern char str_is_not_accessible_3[];
 char report_error_with_two_texts(char *Format, int, int);
 int cxx_has_friend_class(SdsTypeDescriptor *, SdsSymbol *);
-char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 
 char cxx_check_member_access(
         SdsSymbol *member_record,
         int qualified_lookup,
         SdsSymbol *declaring_class,
-        SdsTypeHeader *base_path,
+        SdsSymbol *base_path,
         int inherited_access,
         SdsTypeHeader *receiver_type,
         int check_static_context)
@@ -60,7 +58,7 @@ char cxx_check_member_access(
     cxx_deferred_access_member = (int)member_record;
     cxx_deferred_qualified_lookup = qualified_lookup;
     cxx_deferred_declaring_class = (int)declaring_class;
-    cxx_deferred_base_path = (int)base_path;
+    cxx_deferred_base_path = base_path;
     cxx_deferred_inherited_access = inherited_access;
     if ( receiver_type )
       cxx_deferred_receiver_type = (int)backend_copy_expression_node(receiver_type);
@@ -78,7 +76,7 @@ char cxx_check_member_access(
     else
       effective_access = 1;
   }
-  if ( check_static_context && qualified_lookup && member_record->record_class == SDS_SYMBOL_MEMBER && (member_record->flags & 0x02000000) != 0 && base_path && (SdsSymbol *)ccm_function_descriptor(base_path + 3) == declaring_class )
+  if ( check_static_context && qualified_lookup && member_record->record_class == SDS_SYMBOL_MEMBER && (member_record->flags & 0x02000000) != 0 && base_path && (SdsSymbol *)ccm_function_descriptor(&base_path->type_header) == declaring_class )
   {
     receiver_type = 0;
     inherited_access = 0;
@@ -104,8 +102,8 @@ char cxx_check_member_access(
     }
     if ( base_path )
     {
-      member_owner = (SdsSymbol *)ccm_function_descriptor(base_path + 3);
-      if ( effective_access && !cxx_has_direct_base_record((SdsSymbol *)base_path, receiver_class) && cxx_indirect_base_access((int)base_path, receiver_class) )
+      member_owner = (SdsSymbol *)ccm_function_descriptor(&base_path->type_header);
+      if ( effective_access && !cxx_has_direct_base_record(base_path, receiver_class) && cxx_indirect_base_access((int)base_path, receiver_class) )
         declared_access = effective_access;
     }
     else
@@ -144,7 +142,7 @@ char cxx_check_member_access(
               if ( cxx_function_record && cxx_class_declares_member((SdsSymbol *)cxx_function_record, receiver_class)
                 || cxx_has_friend_function(current_function_symbol, receiver_class) )
               {
-                access_result = cxx_class_base_relationship((int)member_owner, receiver_class);
+                access_result = cxx_class_base_relationship(member_owner, receiver_class);
                 if ( access_result )
                   return access_result;
                 access_result = member_record->record_class;

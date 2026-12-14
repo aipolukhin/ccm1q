@@ -58,7 +58,6 @@ extern char str_structure_pointer_should_precede[];
 extern char str_structure_should_precede_member[];
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 extern char str_need_member_after_or[];
-SdsSymbol *cxx_find_member(int, SdsTypeHeader *, SdsTypeHeader **, int *);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 unsigned int find_member_record(SdsSymbol *cursor);
 SdsExpression * cxx_member_fallback(SdsExpression *);
@@ -67,7 +66,6 @@ int report_error_with_two_texts(char *Format, int, int);
 extern char str_has_no_member[];
 int listing_note_label(char *Buffer, int);
 extern char listing_open;
-char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
 extern char str_type_name_invalid_in_expression[];
 int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_name, int parser_flags);
 int derivation_has_kind8(SdsTypeHeader *type_header);
@@ -96,7 +94,6 @@ unsigned int make_member_offset_constant(int, SdsTypeHeader *source);
 unsigned int make_increment(int, unsigned int, int);
 unsigned int parse_unary_value(int);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-SdsSymbol *cxx_lookup_name(int, int, SdsClassLookupState *, SdsTypeHeader **, int *);
 SdsSymbol *cxx_undeclared_name(int allow_implicit_declaration, unsigned char parse_flags);
 void *cxx_record_pending_name(SdsNameListBlock **);
 extern int cxx_pending_names;
@@ -158,7 +155,7 @@ SdsTypeHeader *parse_postfix_expression(int parse_flags, unsigned char *pending_
   int call_result_class;
   int string_label_number;
   SdsExpression *subscript_index;
-  SdsTypeHeader *cxx_member_scope;
+  SdsSymbol *cxx_member_scope;
   SdsTypeHeader char_constant_type;
   SdsTypeHeader target_type;
   int char_count;
@@ -166,7 +163,7 @@ SdsTypeHeader *parse_postfix_expression(int parse_flags, unsigned char *pending_
   int char_bits;
   char *number_end;
   int string_data_label;
-  SdsTypeHeader *cxx_scope_symbol;
+  SdsSymbol *cxx_scope_symbol;
   char type_storage_flag_2[4];
   char char_constant_end[4];
   SdsTypeHeader *cxx_descriptor;
@@ -464,7 +461,7 @@ finish_primary_expression:
               {
                 name_lookup_cache.depth = 0;
                 if ( cxx_scope_symbol )
-                  cxx_descriptor = (SdsTypeHeader *)ccm_function_descriptor(&((SdsSymbol *)cxx_scope_symbol)->type_header);
+                  cxx_descriptor = (SdsTypeHeader *)ccm_function_descriptor(&cxx_scope_symbol->type_header);
                 else
                   cxx_descriptor = (SdsTypeHeader *)struct_descriptor(&destination);
                 cxx_push_class_scope(&name_lookup_cache, (SdsSymbol *)cxx_descriptor);
@@ -604,7 +601,7 @@ set_implicit_call_object:
                 cxx_call_scope_explicit = cxx_explicit_scope;
                 if ( cxx_scope_symbol )
                 {
-                  cxx_descriptor = (SdsTypeHeader *)ccm_function_descriptor(&((SdsSymbol *)cxx_scope_symbol)->type_header);
+                  cxx_descriptor = (SdsTypeHeader *)ccm_function_descriptor(&cxx_scope_symbol->type_header);
                 }
                 else if ( source )
                 {
@@ -630,7 +627,7 @@ set_implicit_call_object:
                 {
                   cxx_member_scope = cxx_scope_symbol;
                   cxx_member_descriptor = complete_struct_descriptor(&destination);
-                  source = (SdsTypeHeader *)cxx_adjust_member_object((SdsExpression *)source, (unsigned int *)&member_offset, (SdsSymbol *)cxx_member_descriptor, (SdsSymbol *)cxx_member_scope);
+                  source = (SdsTypeHeader *)cxx_adjust_member_object((SdsExpression *)source, (unsigned int *)&member_offset, (SdsSymbol *)cxx_member_descriptor, cxx_member_scope);
                 }
                 type_header = source;
                 source->kind_qualifiers = CCM1Q_TYPE_KIND_UNSPECIFIED;
@@ -700,7 +697,7 @@ record_identifier_reference:
           if ( cxx_scope_symbol )
           {
             name_lookup_cache.depth = 0;
-            cxx_class_descriptor = ccm_function_descriptor(&((SdsSymbol *)cxx_scope_symbol)->type_header);
+            cxx_class_descriptor = ccm_function_descriptor(&cxx_scope_symbol->type_header);
             cxx_push_class_scope(&name_lookup_cache, (SdsSymbol *)cxx_class_descriptor);
           }
           goto lookup_qualified_identifier;

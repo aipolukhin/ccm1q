@@ -780,6 +780,7 @@ struct SdsAction
     unsigned int payload;
     SdsExpression *expression;
     SdsSymbol *source_label;
+    SdsSourceLocationRecord *source_location;
     SdsSourceVariableAnalysis *parameter;
     SdsAsmTextRecord *first_asm_text_record;
     struct {

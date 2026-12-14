@@ -9,7 +9,6 @@
 SdsExpression *backend_copy_expression_node(const void *);
 extern int clone_dependency_mask;
 extern unsigned int register_masks[24];
-SdsExpression *trkenr_value(int);
 extern int registers_taken;
 void ccm_walk_temporary_register_nodes(int, void (*)(int, int), int);
 void backend_materialize_expression(SdsExpression *node, int mode);
@@ -68,7 +67,7 @@ SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tr
       }
       else
       {
-        clone_source = trkenr_value((int)clone_source);
+        clone_source = trkenr_value(clone_source);
         if ( !clone_source )
           return 0;
       }

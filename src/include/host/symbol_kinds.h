@@ -56,6 +56,10 @@ enum SdsSymbolKind {
     SDS_SYMBOL_ENUM_END = 'y',
 };
 
+enum SdsTagFlags {
+    SDS_TAG_ANONYMOUS_TYPEDEF = 0x01000000u
+};
+
 enum SdsMemberFunctionFlags {
     SDS_MEMBER_CONSTRUCTOR = 0x04,
     SDS_MEMBER_DESTRUCTOR = 0x08

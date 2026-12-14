@@ -20,7 +20,6 @@ extern char str_maximum_class_nesting_level_exce[];
 extern SdsClassLookupState cxx_class_depth;
 extern SdsNameListBlock *cxx_class_scopes[16];
 extern SdsSymbol *cxx_current_class;
-extern int cxx_class_flags;
 extern int cxx_pending_names;
 extern int cxx_pending_names_count;
 int cxx_member_access_specifier(int *);
@@ -36,9 +35,7 @@ extern int cxx_access_scope_found;
 extern int cxx_access_scope_kind;
 extern SdsClassLookupState cxx_access_scope_names;
 int peek_token(void);
-char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
 extern int cxx_access_symbol;
-extern int cxx_access_class;
 extern int cxx_access_flags;
 void cxx_pop_matching_pending_name(SdsNameListBlock *);
 int cxx_is_type_after_paren(void);
@@ -147,7 +144,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
   SdsSymbol *saved_class_record;
   SdsTypeHeader *type_header;
   int created_symbol;
-  int saved_class_flags;
+  SdsSymbol *saved_tag_predecessor;
   int field_width;
   int member_offset;
   signed char bit_field_bits[4];
@@ -187,7 +184,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
         cxx_class_scopes[scratch_index] = 0;
     }
     saved_class_record = cxx_current_class;
-    saved_class_flags = cxx_class_flags;
+    saved_tag_predecessor = tag_definition_predecessor;
     saved_pending_names = cxx_pending_names;
     cxx_current_class = struct_record;
     cxx_pending_names = 0;
@@ -227,7 +224,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
     }
     untyped_declarator = 0;
     if ( compiler_options.dialect && cxx_access_scope_found && cxx_access_scope_kind )
-      cxx_check_member_access((SdsSymbol *)cxx_access_symbol, 1, cxx_access_scope_names.scopes[cxx_access_scope_names.depth - 1], (SdsTypeHeader *)cxx_access_class, cxx_access_flags, 0, 0);
+      cxx_check_member_access((SdsSymbol *)cxx_access_symbol, 1, cxx_access_scope_names.scopes[cxx_access_scope_names.depth - 1], cxx_access_class, cxx_access_flags, 0, 0);
     if ( compiler_options.dialect
       && cxx_access_scope_found
       && !cxx_access_scope_kind
@@ -520,7 +517,7 @@ read_member_access_specifier:
     cxx_check_class_initialization(struct_record, 1);
     cxx_current_class = saved_class_record;
     --cxx_class_depth.depth;
-    cxx_class_flags = saved_class_flags;
+    tag_definition_predecessor = saved_tag_predecessor;
     cxx_base_classes = saved_base_classes;
     cxx_base_flags = saved_base_flags;
     cxx_class_pending_names = cxx_pending_names;

@@ -7,9 +7,6 @@
 
 int peek_token(void);
 int next_token(void);
-int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
-char cxx_report_ambiguous_lookup(int, int, int);
-char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *source, int);
 char report_error_with_text(char *Format, int);
 extern char str_invalid_type_name_before[];
 extern char identifier_text;
@@ -33,9 +30,9 @@ int cxx_lookup_scope_name_with_unqualified_token(SdsClassLookupState *lookup_sta
   int inherited_access;
   SdsClassLookupState local_lookup_state;
   int following_token;
-  SdsTypeHeader *lookup_path;
+  SdsSymbol *lookup_path;
   SdsSymbol *scope_record;
-  SdsTypeHeader *member_path;
+  SdsSymbol *member_path;
   SdsSymbol *found_member;
 
   *token_out = TOKEN_IDENTIFIER;
@@ -55,7 +52,7 @@ int cxx_lookup_scope_name_with_unqualified_token(SdsClassLookupState *lookup_sta
     {
       lookup_status = cxx_find_member_in_class(scope_record, &found_member, &member_path, &inherited_access, 1);
       if ( lookup_status > 0 )
-        cxx_report_ambiguous_lookup((int)scope_record, (int)member_path, 0);
+        cxx_report_ambiguous_lookup(scope_record, 0);
       if ( found_member )
         cxx_check_member_access(found_member, 1, scope_record, member_path, inherited_access, 0, 0);
       scope_record = found_member;
@@ -80,7 +77,7 @@ int cxx_lookup_scope_name_with_unqualified_token(SdsClassLookupState *lookup_sta
           }
         }
         if ( lookup_status > 0 )
-          cxx_report_ambiguous_lookup((int)local_lookup_state.scopes[local_lookup_state.depth - 1], (int)lookup_path, 0);
+          cxx_report_ambiguous_lookup(local_lookup_state.scopes[local_lookup_state.depth - 1], 0);
         if ( scope_record && local_lookup_state.depth )
           cxx_check_member_access(scope_record, 0, local_lookup_state.scopes[local_lookup_state.depth - 1], lookup_path, inherited_access, 0, 0);
       }

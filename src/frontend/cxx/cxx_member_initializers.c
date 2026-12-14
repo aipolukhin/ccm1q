@@ -37,8 +37,6 @@ SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int header_is_function(SdsTypeHeader *type_header);
 int base_type_is_array(SdsTypeHeader *type_header);
-int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
-char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 SdsSymbol *cxx_find_named_base_for_initializer(SdsSymbol *class_record);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
@@ -152,10 +150,10 @@ static void find_initializer_target(int lookup_flags, int *token, SdsSymbol **me
             ccm_raw_template_message(str_not_followed_by_identifier);
         } else if (lookup_state.depth) {
             SdsSymbol *scope = lookup_state.scopes[lookup_state.depth - 1];
-            SdsTypeHeader *member_path;
+            SdsSymbol *member_path;
             int access;
             if (cxx_find_member_in_class(scope, &base_class, &member_path, &access, 1) > 0)
-                cxx_report_ambiguous_lookup((int)scope, (int)base_class, 0);
+                cxx_report_ambiguous_lookup(scope, 0);
         } else {
             base_class = ccm_find_internal_symbol(1);
         }

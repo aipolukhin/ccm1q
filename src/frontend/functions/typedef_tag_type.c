@@ -1,5 +1,7 @@
 /* Bind a typedef to a named tag or install a descriptor for an anonymous tag. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
+#include "symbol_kinds.h"
 #include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "record_copy.h"
@@ -16,12 +18,10 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 int *new_scoped_symbol(int *, char *Source, char);
 int lib_strcmp(const char *Str1, const char *Str2);
-extern int cxx_class_flags;
 extern char str_tag_not_found_for_typd[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char anonymous_typedef_tag_prefix[];
 char *lib_strcat(char *Destination, const char *Source);
-unsigned int replace_descriptor(int, int, int);
 extern int internal_symbol_tail;
 int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
 {
@@ -63,11 +63,10 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
         }
         return 0;
     }
-    if (original->flags & 0x01000000u)
+    if (original->flags & SDS_TAG_ANONYMOUS_TYPEDEF)
         return 0;
 
-    int *active_tag_slot = (int *)cxx_class_flags;
-    SdsSymbol *previous = (SdsSymbol *)*active_tag_slot;
+    SdsSymbol *previous = tag_definition_predecessor->next;
     if (original != previous)
         report_internal_error(str_tag_not_found_for_typd);
 
@@ -82,8 +81,8 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
         new_scoped_symbol(&replacement_address, internal_name, 0);
     }
     SdsSymbol *replacement = (SdsSymbol *)replacement_address;
-    replace_descriptor(cxx_class_flags, replacement_address, (int)previous);
-    *(int *)cxx_class_flags = replacement_address;
+    replace_descriptor(tag_definition_predecessor, replacement, previous);
+    tag_definition_predecessor->next = replacement;
     replacement->next = previous->next;
     replacement->payload = previous->payload;
     replacement->lookup_scope = previous->lookup_scope;
@@ -92,7 +91,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
     if (!compiler_options.dialect)
     {
         replacement->name[0] = 0;
-        replacement->flags |= 0x01000000u;
+        replacement->flags |= SDS_TAG_ANONYMOUS_TYPEDEF;
     }
 
     set_derivation_at(type_header, 0, 0, replacement_address);

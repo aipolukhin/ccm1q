@@ -11,8 +11,6 @@ extern char str_overloaded_varying_access[];
 extern char str_not_base_member[];
 extern char str_not_a_base_class_of[];
 SdsSymbol *cxx_resolve_accessible_base_path(int, SdsSymbol *, int *, int *);
-int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
-char cxx_report_ambiguous_lookup(int, int, int);
 char ccm_raw_template_message(char *);
 char report_error_with_text(char *, int);
 char report_error_with_two_texts(char *, int, int);
@@ -46,20 +44,20 @@ void cxx_access_declaration(SdsSymbol *derived_class, int requested_access)
         return;
     }
     if (ambiguous) {
-        cxx_report_ambiguous_lookup((int)derived_class, (int)base_path, (int)base_class);
+        cxx_report_ambiguous_lookup(derived_class, base_class);
         return;
     }
 
     SdsSymbol *member;
-    SdsTypeHeader *member_path;
+    SdsSymbol *member_path;
     ambiguous = cxx_find_member_in_class(base_class, &member, &member_path, &access, lookup_mode);
     if (ambiguous < 0) {
         report_error_with_two_texts(str_not_base_member, (int)&identifier_text, (int)base_class->name);
         return;
     }
     if (ambiguous)
-        cxx_report_ambiguous_lookup((int)base_class, (int)member_path, 0);
-    SdsSymbol *access_path = member_path ? (SdsSymbol *)member_path : base_path;
+        cxx_report_ambiguous_lookup(base_class, 0);
+    SdsSymbol *access_path = member_path ? member_path : base_path;
     if ((member->flags & 0x1800u) != requested_access ||
         (!(access_path->flags & 0x1800u) && (requested_access & 0x1800)) ||
         ((access_path->flags & 0x1000u) && (requested_access & 0x800))) {

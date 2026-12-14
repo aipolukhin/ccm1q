@@ -16,7 +16,6 @@ SdsSymbol *next_base_class_record(SdsSymbol *record);
 char report_error_with_text(char *Format, int);
 extern char str_specified_as_base_class_mor[];
 extern char identifier_text;
-int cxx_class_base_relationship(int target_class, SdsSymbol *base_scan);
 extern char str_inaccessible_base_of_previ[];
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char anonymous_base_record_name[4];
@@ -105,7 +104,7 @@ int cxx_parse_base_classes(SdsSymbol *derived_class, int private_default)
         }
         if ( target_class )
         {
-          class_kind_or_relationship = cxx_class_base_relationship(target_class, derived_class);
+          class_kind_or_relationship = cxx_class_base_relationship((SdsSymbol *)target_class, derived_class);
           if ( class_kind_or_relationship == 1 || class_kind_or_relationship == 2 && !virtual_base_token )
           {
             report_error_with_text(str_inaccessible_base_of_previ, (int)&identifier_text);

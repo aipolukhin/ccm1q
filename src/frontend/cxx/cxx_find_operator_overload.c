@@ -1,5 +1,6 @@
 /* Resolve an operator overload and build a call for its arguments and object. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "symbol_lookup.h"
 #include "type_queries.h"
 #include "expression_operands.h"
@@ -10,7 +11,6 @@
 void cxx_spell_operator_name(int operator_token, const SdsTypeHeader *conversion_type);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *left_type);
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *lookup_class, char lookup_mode);
-int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 int cxx_rank_operator_argument(const SdsSymbol *, SdsTypeHeader *, SdsExpression *, int formal_index);
@@ -20,9 +20,7 @@ int expect_token(int);
 int next_token(void);
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *expression);
-char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 SdsExpression *cxx_resolve_member_call(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags);
-char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 extern char cxx_selected_operator_left_rank;
 extern char selected_call_ranks;
@@ -48,7 +46,7 @@ int cxx_find_operator_overload(
     int operand_count;
     int marked_count;
     int left_rank;
-    SdsTypeHeader *path_out;
+    SdsSymbol *path_out;
     int access_out;
     int member_in_class;
     SdsExpression *argument_tree;
@@ -170,7 +168,7 @@ int cxx_find_operator_overload(
                                             (SdsSymbol *)path_out,
                                             2u);
         if ( member_in_class > 0 && selected_operator->record_class == SDS_SYMBOL_MEMBER )
-            cxx_report_ambiguous_lookup((int)lookup_class, (int)path_out, 0);
+            cxx_report_ambiguous_lookup(lookup_class, 0);
     }
     else
     {

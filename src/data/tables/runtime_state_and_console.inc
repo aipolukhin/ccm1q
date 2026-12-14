@@ -384,7 +384,7 @@ static int32_t cxx_deferred_static_context CCM1Q_DATA_AT(cxx_deferred_static_con
 static uint32_t cxx_replaying_access_check CCM1Q_DATA_AT(cxx_replaying_access_check) = 0;
 static uint32_t cxx_deferred_declaring_class CCM1Q_DATA_AT(cxx_deferred_declaring_class) = 0;
 static int32_t cxx_deferred_inherited_access CCM1Q_DATA_AT(cxx_deferred_inherited_access) = 0;
-static uint32_t cxx_deferred_base_path CCM1Q_DATA_AT(cxx_deferred_base_path) = 0;
+static SdsSymbol *cxx_deferred_base_path_storage CCM1Q_DATA_AT(cxx_deferred_base_path) = 0;
 
 /* Link names for this group of tables and state. */
 CCM1Q_DATA_ALIAS(debug_output_file, debug_output_file, 0)

@@ -10,8 +10,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern char str_mptrthis[];
-int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
-char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 extern SdsSymbol *cxx_current_class;
 SdsExpression *make_variable_node(int);
 extern int cxx_call_object_flags;
@@ -31,10 +29,10 @@ SdsSymbol *cxx_this_symbol(void);
 SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
 {
   SdsExpression *this_reference;
-  SdsTypeHeader *inherited_path;
+  SdsSymbol *inherited_path;
   int access_out;
   SdsSymbol *member_or_this_record;
-  SdsTypeHeader *path_out;
+  SdsSymbol *path_out;
   SdsExpression *object_address;
   SdsTypeHeader method_type;
   int ambiguous_out;
@@ -55,7 +53,7 @@ SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
   inherited_path = 0;
   if ( cxx_class_depth.depth
     && (cxx_current_class == class_record
-     || (inherited_path = (SdsTypeHeader *)cxx_resolve_accessible_base_path(
+     || (inherited_path = cxx_resolve_accessible_base_path(
                                                           (int)class_record,
                                                           cxx_current_class,
                                                           &ambiguous_out,
@@ -63,7 +61,7 @@ SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
     && (member_or_this_record = (SdsSymbol *)cxx_this_symbol()) != 0 )
   {
     if ( inherited_path && ambiguous_out )
-      cxx_report_ambiguous_lookup((int)cxx_current_class, (int)inherited_path, (int)class_record);
+      cxx_report_ambiguous_lookup(cxx_current_class, class_record);
     if ( !path_out )
       path_out = inherited_path;
     this_reference = make_variable_node((int)member_or_this_record);
@@ -85,7 +83,7 @@ SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
                                       object_address,
                                       &byte_offset,
                                       cxx_current_class,
-                                      (SdsSymbol *)path_out);
+                                      path_out);
       copy_type_header(&replacement_type, &member_out->type_header.kind_qualifiers);
       ccm_header_base_step(&member_or_this_record->type_header, &method_type);
       if ( ccm_qualifier_test(&method_type, 0x40u, 1u) )

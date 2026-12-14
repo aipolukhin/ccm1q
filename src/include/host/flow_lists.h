@@ -145,6 +145,9 @@ _Static_assert(__builtin_offsetof(SdsInvariantWorkItem, next) == 64 &&
                __builtin_offsetof(SdsInvariantWorkItem, state) == 72 &&
                sizeof(SdsInvariantWorkItem) == 76, "loop invariant work item layout");
 
+
+SdsAction *add_lifetime_label(SdsSourceLocationRecord *location, int home_kind, int home_value,
+                              SdsSourceVariableAnalysis *binding);
 SdsSourceStatement *allocate_item(void);
 
 void mark_items_one(SdsSourceFlowBlock *block);

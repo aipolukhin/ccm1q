@@ -1,6 +1,7 @@
 #ifndef CCM1Q_CXX_PARSE_STATE_H
 #define CCM1Q_CXX_PARSE_STATE_H
 
+#include "../compiler_records.h"
 #include "frontend_scope.h"
 #include "scanner_text.h"
 
@@ -86,7 +87,32 @@ _Static_assert(sizeof(SdsClassLookupState) == 68, "class lookup state size");
 
 int cxx_copy_lookup_state(SdsClassLookupState *destination, const SdsClassLookupState *source);
 SdsClassLookupState *cxx_push_class_scope(SdsClassLookupState *lookup_state, SdsSymbol *class_record);
-SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out,
+struct CxxLookupPath;
+int cxx_find_member_in_base_graph(SdsSymbol *scope_class, int is_virtual_edge,
+                                 SdsSymbol **member_out, SdsSymbol **path_out, int *access_out,
+                                 char lookup_mode, const struct CxxLookupPath *parent_path,
+                                 SdsSymbol **virtual_owner_out);
+int cxx_lookup_unqualified_member(SdsSymbol *scope_class, SdsSymbol **member_out,
+                                  SdsSymbol **path_out, int *access_out, char lookup_mode, int next_token_code);
+int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out,
+                             SdsSymbol **path_out, int *access_out, char lookup_mode);
+char cxx_report_ambiguous_lookup(const SdsSymbol *lookup_class, const SdsSymbol *base_class);
+int cxx_class_base_relationship(const SdsSymbol *target_class, SdsSymbol *base_scan);
+char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class,
+                             SdsSymbol *base_path, int inherited_access, SdsTypeHeader *receiver_type,
+                             int check_static_context);
+SdsSymbol *cxx_find_member(int member_token, SdsTypeHeader *object_type, SdsSymbol **path_out, int *access_out);
+SdsSymbol *cxx_lookup_name(int initial_token, int force_unqualified, SdsClassLookupState *lookup_scope,
+                           SdsSymbol **path_out, int *access_out);
+
+extern SdsSymbol *cxx_operator_new_base_path;
+extern SdsSymbol *cxx_access_class;
+extern SdsSymbol *cxx_deferred_base_path;
+extern SdsSymbol *cxx_conflicting_base_path;
+extern SdsSymbol *tag_definition_predecessor;
+void replace_descriptor(SdsSymbol *symbols, SdsSymbol *replacement, const SdsSymbol *previous);
+
+SdsSymbol *cxx_find_in_lookup_scopes(SdsSymbol **path_out, int *status_out, int *access_out,
                                    SdsClassLookupState *lookup_state, char lookup_mode);
 int cxx_lookup_scope_name(SdsClassLookupState *lookup_state, int *token_out, int lookup_flags);
 int cxx_lookup_scope_name_with_unqualified_token(SdsClassLookupState *lookup_state, int *token_out,

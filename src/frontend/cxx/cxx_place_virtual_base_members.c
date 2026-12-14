@@ -26,7 +26,7 @@ void cxx_place_virtual_base_members(
   int virtual_base_offset;
   int inserted_record;
   SdsTypeHeader member_type;
-  unsigned int *record_words;
+  SdsSymbol *inserted_member;
   SdsSymbol *base;
   SdsSymbol *record;
 
@@ -43,9 +43,9 @@ void cxx_place_virtual_base_members(
     {
       if ( *count == 1 )
       {
-        record_words = (unsigned int *)*ccm_create_internal_symbol(&inserted_record, str_vbst, SDS_SYMBOL_MEMBER, 0);
-        record_words[1] = allocation_size;
-        record_words[2] |= 8u;
+        inserted_member = (SdsSymbol *)*ccm_create_internal_symbol(&inserted_record, str_vbst, SDS_SYMBOL_MEMBER, 0);
+        inserted_member->payload = allocation_size;
+        inserted_member->flags |= 8u;
         cxx_current_class->flags &= ~0x2000000u;
         cxx_current_class->flags |= 0x4000000u;
       }
@@ -53,19 +53,19 @@ void cxx_place_virtual_base_members(
       {
         if ( cxx_needs_virtual_base_offset_slot(base) )
         {
-          record_words = (unsigned int *)*ccm_create_internal_symbol(&inserted_record, str_vboa, SDS_SYMBOL_MEMBER, 0);
+          inserted_member = (SdsSymbol *)*ccm_create_internal_symbol(&inserted_record, str_vboa, SDS_SYMBOL_MEMBER, 0);
           member_type.kind_qualifiers = CCM1Q_TYPE_KIND_LONG;
           member_type.derivation_count = 0;
-          copy_type_header(record_words + 6, &member_type);
+          copy_type_header(&inserted_member->type_header, &member_type);
           extra_slot_offset = cxx_allocate_virtual_member_offset(&allocation_size, &member_type);
-          ((SdsSymbol *)inserted_record)->payload = extra_slot_offset;
+          inserted_member->payload = extra_slot_offset;
         }
       }
-      record_words = (unsigned int *)*ccm_create_internal_symbol(&inserted_record, str_vbas, SDS_SYMBOL_MEMBER, 0);
-      copy_type_header(record_words + 6, &record->type_header.kind_qualifiers);
-      copy_type_header(&member_type, record_words + 6);
+      inserted_member = (SdsSymbol *)*ccm_create_internal_symbol(&inserted_record, str_vbas, SDS_SYMBOL_MEMBER, 0);
+      copy_type_header(&inserted_member->type_header, &record->type_header);
+      copy_type_header(&member_type, &inserted_member->type_header);
       virtual_base_offset = cxx_allocate_virtual_member_offset(&allocation_size, &member_type);
-      ((SdsSymbol *)inserted_record)->payload = virtual_base_offset;
+      inserted_member->payload = virtual_base_offset;
     }
   }
 }

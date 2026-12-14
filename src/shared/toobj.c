@@ -45,7 +45,6 @@ unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern char str_toobj_memptr[];
 extern int member_pointer_index;
-int encode_class_name(int, int, int, int);
 char *cxx_class_name_text(SdsSymbol *);
 int report_warning_with_two_texts(char *Format, int, int);
 extern char str_could_not_encode_class_name[];
@@ -281,7 +280,7 @@ enter_nested_object_mode:
       derivation_kind = 1;
       if ( encoded_name_length != -1 )
       {
-        encoded_name_length = encode_class_name((int)member_descriptor, (int)&encoded_name_buffer, encoded_name_length, 256);
+        encoded_name_length = encode_class_name((SdsSymbol *)member_descriptor, (char *)&encoded_name_buffer, encoded_name_length, 256);
         if ( encoded_name_length == -1 && symbol_class != SDS_SYMBOL_EXTERNAL_DECLARATION && compiler_options.dialect )
         {
           class_name_text = (int)cxx_class_name_text((SdsSymbol *)member_descriptor);
@@ -315,7 +314,7 @@ enter_nested_object_mode:
       encoded_words[word_index + 64] = (SdsFunctionDescriptor *)aggregate_descriptor;
       if ( encoded_name_length != -1 )
       {
-        encoded_name_length = encode_class_name((int)encoded_words[word_index + 64], (int)&encoded_name_buffer, encoded_name_length, 256);
+        encoded_name_length = encode_class_name((SdsSymbol *)encoded_words[word_index + 64], (char *)&encoded_name_buffer, encoded_name_length, 256);
         if ( encoded_name_length == -1 && symbol_class != SDS_SYMBOL_EXTERNAL_DECLARATION && compiler_options.dialect )
         {
           aggregate_name_text = (int)cxx_class_name_text((SdsSymbol *)encoded_words[word_index + 64]);

@@ -1,5 +1,6 @@
 /* Parse an optional placement list, type and initializer for new. Build scalar or vector allocation and any guarded initialization. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "cxx_record_types.h"
 #include "declarator_types.h"
 #include "expression_operands.h"
@@ -9,7 +10,6 @@
 
 extern int cxx_operator_new_access;
 extern SdsSymbol *cxx_operator_new_candidate;
-extern SdsTypeHeader *cxx_operator_new_base_path;
 extern int cxx_operator_new_lookup_result;
 extern int cxx_suppress_lifetime_inlining;
 extern int cxx_nested_expression_depth;
@@ -46,8 +46,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_probe_class_operator_new(SdsTypeHeader *type_header);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 int make_temporary(SdsTypeHeader *type_header);
-char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
-char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsExpression *cxx_build_default_new_constructor(SdsTypeHeader *object_type, SdsExpression *object_address);
@@ -196,7 +194,7 @@ static SdsExpression *build_class_allocation(SdsTypeHeader *object_type, SdsExpr
         cxx_suppress_lifetime_inlining = 1;
         if (cxx_operator_new_candidate) {
             if (cxx_operator_new_lookup_result)
-                cxx_report_ambiguous_lookup((int)owner, (int)cxx_operator_new_base_path, 0);
+                cxx_report_ambiguous_lookup(owner, 0);
             cxx_check_member_access(cxx_operator_new_candidate, 0, owner, cxx_operator_new_base_path, cxx_operator_new_access, 0, 0);
             cxx_replay_member_access(cxx_operator_new_candidate, cxx_operator_new_candidate);
         }

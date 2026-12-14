@@ -11,8 +11,6 @@
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_operator_delete_2[];
-char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
-char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 extern SdsTypeHeader *sizeof_result_type;
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -30,7 +28,6 @@ extern char operator_delete_pointer_argument_name[4];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
 extern SdsTypeHeader operator_delete_function_type;
 unsigned int mark_parameters(SdsTypeHeader *type_header);
-int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor)
 {
   int member_in_class;
@@ -43,7 +40,7 @@ SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descript
   SdsExpression *argument_treea;
   SdsExpression *size_argument;
   int argument_bytes;
-  SdsTypeHeader *path_out;
+  SdsSymbol *path_out;
   int access_out;
   int marked_count;
   SdsTypeHeader operator_type;
@@ -58,7 +55,7 @@ SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descript
         member_in_class >= 0) )
   {
     if ( member_in_class > 0 )
-      cxx_report_ambiguous_lookup((int)descriptor, (int)path_out, 0);
+      cxx_report_ambiguous_lookup(descriptor, 0);
     cxx_check_member_access(member_out, 0, descriptor, path_out, access_out, 0, 0);
     copy_type_header(&operator_type, &member_out->type_header.kind_qualifiers);
     if ( cxx_count_function_parameters(&marked_count, &member_out->type_header, 0) == 2 )
@@ -67,7 +64,7 @@ SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descript
       size_argument = 0;
     callee_node = make_symbol_value(member_out, &operator_type, 0);
     if ( path_out )
-      descriptor = (SdsSymbol *)ccm_function_descriptor(path_out + 3);
+      descriptor = (SdsSymbol *)ccm_function_descriptor(&path_out->type_header);
     name_lookup_cache.depth = 0;
     cxx_push_class_scope(&name_lookup_cache, descriptor);
     argument_tree = copy_expression_tree(node);

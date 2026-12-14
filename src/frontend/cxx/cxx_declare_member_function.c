@@ -216,7 +216,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
       }
       else if ( specifier_code != 115 )
       {
-        SdsTypeHeader *type_path;
+        SdsSymbol *type_path;
         record_cursor = cxx_find_in_lookup_scopes(&type_path, &work_count, &work_count, &saved_class_lookup, 0);
         if ( record_cursor )
         {

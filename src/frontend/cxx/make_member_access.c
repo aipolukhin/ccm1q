@@ -1,5 +1,6 @@
 /* Validate the member and object types, adjust for class inheritance, and build the field lvalue or method expression and object argument. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -25,7 +26,6 @@ int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
 char *cxx_class_name_text(SdsSymbol *class_record);
 char report_error_with_two_texts(char *format, int first, int second);
-char cxx_report_ambiguous_lookup(int lookup_class, int path, int base_class);
 int cxx_base_is_inaccessible(SdsSymbol *derived_class, SdsSymbol *base, int diagnose);
 SdsExpression *cxx_build_base_object_argument(SdsExpression *object_address, SdsSymbol *derived_class, SdsSymbol *base_record);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -77,7 +77,7 @@ SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_p
             return make_int_constant(0);
         }
         if (ambiguous)
-            cxx_report_ambiguous_lookup((int)object_class, (int)path, (int)declaring_class);
+            cxx_report_ambiguous_lookup(object_class, declaring_class);
         if (access)
             cxx_base_is_inaccessible(object_class, path, 1);
         object_address = cxx_build_base_object_argument(object_address, object_class, path);

@@ -1,5 +1,6 @@
 /* Omit explicit parameter types for unchecked declarations. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -8,7 +9,6 @@
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-unsigned int encode_class_name(SdsTypeDescriptor *, int, int, int);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -68,7 +68,7 @@ int encode_argument_types(SdsSymbol *function_record, int buffer_address, int cu
           while ( source.derivation_count )
             ccm_header_base_step(&source, &source);
           underlying_class = struct_descriptor(&source);
-          cursor_offset = encode_class_name(underlying_class, buffer_address, cursor_offset, buffer_size);
+          cursor_offset = encode_class_name((SdsSymbol *)underlying_class, (char *)buffer_address, cursor_offset, buffer_size);
           if ( cursor_offset < 0 )
             return -1;
         }
@@ -129,7 +129,7 @@ int encode_argument_types(SdsSymbol *function_record, int buffer_address, int cu
             else if ( (derivation_kind & 0x10) != 0 )
             {
               member_pointer_class = struct_descriptor(&source);
-              cursor_offset = encode_class_name(member_pointer_class, buffer_address, cursor_offset, buffer_size);
+              cursor_offset = encode_class_name((SdsSymbol *)member_pointer_class, (char *)buffer_address, cursor_offset, buffer_size);
               if ( cursor_offset < 0 )
                 return -1;
               include_array_extent = 1;

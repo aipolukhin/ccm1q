@@ -1,45 +1,39 @@
-#include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "type_queries.h"
 #include "record_copy.h"
+#include "symbol_kinds.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int *replace_descriptor(int *symbols, int new_descriptor, int old_descriptor)
-{
-  int *result;
-  SdsTypeHeader type_header;
-  unsigned int descriptor;
-  int step_kind;
-  int *symbol;
 
-  result = symbols;
-  for ( symbol = symbols; symbol; symbol = (int *)*symbol )
+void replace_descriptor(SdsSymbol *symbols, SdsSymbol *replacement, const SdsSymbol *previous)
+{
+  SdsSymbol *symbol;
+
+  for (symbol = symbols; symbol; symbol = symbol->next)
   {
-    if ( (symbol[2] & 0x40) != 0 )
+    SdsTypeHeader type;
+    int derivation;
+    int base_kind;
+
+    if (!(symbol->flags & SDS_SYMBOL_HAS_TYPE_RECORD))
+      continue;
+
+    copy_type_header(&type, &symbol->type_header);
+    while ((derivation = ccm_derivation_kind(&type)) != 0)
     {
-      copy_type_header(&type_header, symbol + 6);
-      while ( 1 )
-      {
-        step_kind = ccm_derivation_kind(&type_header);
-        if ( !step_kind )
-          break;
-        if ( step_kind == 2 || step_kind >= 16 && step_kind <= 19 )
-        {
-          descriptor = ccm_function_descriptor(&type_header);
-          if ( old_descriptor == descriptor )
-            set_derivation_at(&type_header, 0, step_kind, new_descriptor);
-        }
-        ccm_header_base_step(&type_header, &type_header);
-      }
-      if ( (type_header.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) >= 9
-        && ((type_header.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) <= 0xA || (type_header.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_UNION) )
-      {
-        descriptor = ccm_function_descriptor(&type_header);
-        if ( old_descriptor == descriptor )
-          set_derivation_at(&type_header, 0, 0, new_descriptor);
-      }
+      if ((derivation == SDS_DERIVATION_FUNCTION ||
+           (derivation >= SDS_DERIVATION_MEMBER_POINTER && derivation <= SDS_DERIVATION_MEMBER_POINTER + 3)) &&
+          ccm_function_descriptor(&type) == (unsigned int)previous)
+        set_derivation_at(&type, 0, derivation, (int)replacement);
+
+      ccm_header_base_step(&type, &type);
     }
-    result = (int *)*symbol;
+
+    base_kind = type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
+    if ((base_kind == CCM1Q_TYPE_KIND_ENUM || base_kind == CCM1Q_TYPE_KIND_STRUCT ||
+         base_kind == CCM1Q_TYPE_KIND_UNION) &&
+        ccm_function_descriptor(&type) == (unsigned int)previous)
+      set_derivation_at(&type, 0, 0, (int)replacement);
   }
-  return result;
 }

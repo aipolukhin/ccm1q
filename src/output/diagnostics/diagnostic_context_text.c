@@ -3,7 +3,7 @@
 extern char diagnostic_context_buffer;
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_function_name_context[];
-extern int diagnostic_function_symbol;
+extern SdsSymbol *diagnostic_function_symbol;
 extern char str_no_function_name[4];
 char *lib_strchr(const char *Str, int Val);
 extern char str_argument[];
@@ -15,7 +15,7 @@ char *diagnostic_context_text(int argument_index)
   if ( argument_index )
   {
     if ( diagnostic_function_symbol )
-      lib_sprintf(&diagnostic_context_buffer, str_function_name_context, (const char *)(diagnostic_function_symbol + 48));
+      lib_sprintf(&diagnostic_context_buffer, str_function_name_context, diagnostic_function_symbol->name);
     else
       lib_sprintf(&diagnostic_context_buffer, str_function_name_context, str_no_function_name);
     if ( argument_index != -1 )

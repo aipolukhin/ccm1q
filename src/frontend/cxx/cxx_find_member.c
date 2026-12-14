@@ -14,7 +14,6 @@ SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *deriv
 char *cxx_class_name_text(SdsSymbol *class_record);
 char report_error_with_two_texts(char *Format, int, int);
 extern char str_not_a_base_class_of[];
-char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 void cxx_parse_operator_name(int *operator_token_out, SdsTypeHeader *type_header);
 extern int cxx_operator_symbol;
 extern SdsTypeHeader cxx_operator_type;
@@ -23,15 +22,11 @@ extern char identifier_text;
 extern char identifier_text_second[];
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 char cxx_append_identifier_component(char *name_component);
-int cxx_lookup_unqualified_member(
-    SdsSymbol *scope_class, SdsSymbol **member_out,
-    SdsTypeHeader **path_out, int *access_out, char lookup_mode, int next_token_code);
-SdsSymbol *cxx_find_member(int member_token, SdsTypeHeader *object_type, SdsTypeHeader **path_out, int *access_out);
 
 SdsSymbol *cxx_find_member(
         int member_token,
         SdsTypeHeader *object_type,
-        SdsTypeHeader **path_out,
+        SdsSymbol **path_out,
         int *access_out)
 {
   char *qualifier_name;
@@ -81,7 +76,7 @@ SdsSymbol *cxx_find_member(
         return 0;
       }
       if ( ambiguity )
-        cxx_report_ambiguous_lookup((int)lookup_class, (int)qualifier_path, (int)selected_record);
+        cxx_report_ambiguous_lookup(lookup_class, selected_record);
       lookup_class = selected_record;
     }
   }
@@ -114,9 +109,9 @@ SdsSymbol *cxx_find_member(
                                               access_out, 0, unqualified_token);
   }
   if ( ambiguity > 0 )
-    cxx_report_ambiguous_lookup((int)lookup_class, (int)*path_out, 0);
+    cxx_report_ambiguous_lookup(lookup_class, 0);
   if ( !*path_out && qualifier_path )
-    *path_out = (SdsTypeHeader *)qualifier_path;
+    *path_out = qualifier_path;
   if ( qualifier_access )
   {
     if ( *access_out != -1 )

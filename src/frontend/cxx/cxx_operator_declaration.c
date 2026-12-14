@@ -1,5 +1,6 @@
 /* Checks overloadable operator declarations, including member-only cases, arity rules and allocation or deallocation signatures. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "type_queries.h"
 #include "symbol_kinds.h"
 #include "scanner_tokens.h"
@@ -23,7 +24,6 @@ extern char str_invalid_return_type_for_operato[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char operator_placeholder_name[];
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 extern char str_must_be_member_function_2[];
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
 extern char str_second_argument_for_operat[];
@@ -41,7 +41,7 @@ void cxx_operator_declaration(SdsSymbol *declaring_class, int method_specifier, 
   int parameter_count;
   int argument_derivation;
   int return_derivation;
-  SdsTypeHeader *base_path;
+  SdsSymbol *base_path;
   SdsTypeHeader inspected_return_type;
   SdsSymbol *parameter;
   int marked_parameters;
@@ -194,7 +194,7 @@ check_binary_parameter_count:
       {
         if ( declaring_class )
         {
-          base_path = (SdsTypeHeader *)cxx_find_nested_tag(declaring_class, 0);
+          base_path = cxx_find_nested_tag(declaring_class, 0);
           if ( base_path )
             ccm_raw_template_message(str_operator_delete_cannot_be_overlo);
         }

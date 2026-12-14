@@ -9,7 +9,6 @@ int next_token(void);
 char *copy_token_name(void);
 extern int cxx_lookahead_name_copied;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 SdsSymbol *cxx_find_lookahead_type(int, SdsClassLookupState *);
 int unget_token(void);
 extern char cxx_builtin_type_tokens[9];
@@ -17,7 +16,7 @@ int cxx_read_type_start(int *token_in_out)
 {
   int resolved_access;
   SdsClassLookupState scope_search;
-  SdsTypeHeader *base_path;
+  SdsSymbol *base_path;
   SdsSymbol *class_record;
   int lookup_flags;
 

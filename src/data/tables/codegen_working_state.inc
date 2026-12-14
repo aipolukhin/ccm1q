@@ -158,7 +158,7 @@ static uint32_t cxx_anonymous_member_paths CCM1Q_DATA_AT(cxx_anonymous_member_pa
 static uint32_t last_declared_tag CCM1Q_DATA_AT(last_declared_tag) = 0;
 static uint32_t identifier_pending CCM1Q_DATA_AT(identifier_pending) = 0;
 static uint32_t cxx_declaration_seen CCM1Q_DATA_AT(cxx_declaration_seen) = 0;
-static uint32_t cxx_class_flags CCM1Q_DATA_AT(cxx_class_flags) = 0;
+static SdsSymbol *tag_definition_predecessor_storage CCM1Q_DATA_AT(tag_definition_predecessor) = 0;
 CCM1Q_ZERO_SPAN(4);
 static SdsClassLookupState cxx_access_scope_names CCM1Q_DATA_AT(cxx_access_scope_names) = {0};
 static uint32_t specifiers_declared_tag CCM1Q_DATA_AT(specifiers_declared_tag) = 0;
@@ -296,7 +296,7 @@ CCM1Q_DATA_ALIAS(cxx_anonymous_member_paths, cxx_anonymous_member_paths, 0)
 CCM1Q_DATA_ALIAS(friend_tag_start, last_declared_tag, 0)
 CCM1Q_DATA_ALIAS(identifier_pending, identifier_pending, 0)
 CCM1Q_DATA_ALIAS(cxx_declaration_seen, cxx_declaration_seen, 0)
-CCM1Q_DATA_ALIAS(cxx_class_flags, cxx_class_flags, 0)
+CCM1Q_DATA_ALIAS(tag_definition_predecessor, tag_definition_predecessor, 0)
 CCM1Q_DATA_ALIAS(cxx_access_scope_names, cxx_access_scope_names, 0)
 CCM1Q_DATA_ALIAS(friend_tag_declared_here, specifiers_declared_tag, 0)
 CCM1Q_DATA_ALIAS(cxx_access_scope_kind, cxx_access_scope_kind, 0)

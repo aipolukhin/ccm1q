@@ -36,7 +36,6 @@ int cxx_linkage_specification(void);
 extern char str_unrecognized_linkage_type_specif[];
 extern char str_linkage_specifier_not_valid_in_t[];
 int peek_token(void);
-extern int cxx_class_flags;
 extern int internal_symbol_tail;
 int find_declared_symbol(int, int);
 int report_error_with_text(char *Format, int);
@@ -367,7 +366,7 @@ set_storage_class:
       case TOKEN_KEYWORD_STRUCT:
         goto set_class_record_kinds;
       case TOKEN_KEYWORD_TYPEDEF:
-        cxx_class_flags = internal_symbol_tail;
+        tag_definition_predecessor = (SdsSymbol *)internal_symbol_tail;
         if ( *storage_class_out && (*storage_class_out != 77 || !linkage_out || *linkage_out == 1) )
           ccm_raw_template_message(str_invalid_type_combination);
         *storage_class_out = token_value;

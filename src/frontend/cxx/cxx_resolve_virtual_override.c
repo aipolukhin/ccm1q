@@ -1,5 +1,6 @@
 /* Finds the requested method across base paths and identifies ambiguous overrides. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 
 SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
@@ -7,8 +8,6 @@ SdsSymbol *next_base_class_record(SdsSymbol *record);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
 extern char str_vlookup[];
-int cxx_class_base_relationship(int target_class, SdsSymbol *base_scan);
-extern int cxx_conflicting_base_path;
 int cxx_resolve_virtual_override(SdsSymbol *lookup_class, SdsSymbol **matching_method, SdsSymbol **matching_base, SdsTypeHeader *requested_type, SdsSymbol **visited_bases, int visited_count);
 
 int cxx_resolve_virtual_override(
@@ -110,9 +109,9 @@ int cxx_resolve_virtual_override(
           }
           else if ( (current_origin->flags & 0x2000000) != 0 || (selected_origin->flags & 0x2000000) != 0 )
           {
-            if ( (current_origin->flags & 0x2000000) == 0 || !cxx_class_base_relationship((int)target_class, base_scan) )
+            if ( (current_origin->flags & 0x2000000) == 0 || !cxx_class_base_relationship(target_class, base_scan) )
             {
-              if ( (selected_origin->flags & 0x2000000) != 0 && cxx_class_base_relationship((int)base_scan, target_class) )
+              if ( (selected_origin->flags & 0x2000000) != 0 && cxx_class_base_relationship(base_scan, target_class) )
               {
                 previous_base = selected_base;
                 selected_base = origin_in_base;
@@ -147,7 +146,7 @@ int cxx_resolve_virtual_override(
       *matching_method = selected_method;
       *matching_base = selected_base;
       if ( ambiguous && !selected_ambiguous_path && method_in_base )
-        cxx_conflicting_base_path = (int)origin_in_base;
+        cxx_conflicting_base_path = origin_in_base;
       if ( !ambiguous && selected_match_kind == 2 )
         return 2;
       return ambiguous;

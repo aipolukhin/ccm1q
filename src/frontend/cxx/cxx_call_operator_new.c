@@ -9,19 +9,16 @@
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_operator_new_2[];
-char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
-char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
 extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 extern char str_newcall[];
-int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record)
 {
   int member_in_class;
-  SdsTypeHeader *path_out;
+  SdsSymbol *path_out;
   int access_out[2];
   SdsTypeHeader operator_type;
   SdsExpression *callee_node;
@@ -36,12 +33,12 @@ SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *cl
         member_in_class >= 0) )
   {
     if ( member_in_class > 0 )
-      cxx_report_ambiguous_lookup((int)class_record, (int)path_out, 0);
+      cxx_report_ambiguous_lookup(class_record, 0);
     cxx_check_member_access(member_out, 0, class_record, path_out, access_out[0], 0, 0);
     copy_type_header(&operator_type, &member_out->type_header.kind_qualifiers);
     callee_node = make_symbol_value(member_out, &operator_type, 0);
     if ( path_out )
-      class_record = (SdsSymbol *)ccm_function_descriptor(path_out + 3);
+      class_record = (SdsSymbol *)ccm_function_descriptor(&path_out->type_header);
     name_lookup_cache.depth = 0;
     cxx_push_class_scope(&name_lookup_cache, class_record);
     class_arguments = (SdsExpression *)cxx_resolve_member_call(&member_out, &callee_node->type_header, argument_tree, 0, 0, 0);
