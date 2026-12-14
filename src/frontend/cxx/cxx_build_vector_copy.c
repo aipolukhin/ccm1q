@@ -13,7 +13,6 @@ SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *, int);
 SdsExpression *backend_copy_expression_node(const void *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_address_of_function(int);
-SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
 SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
 int backend_type_size_bytes(SdsTypeHeader *type_header);

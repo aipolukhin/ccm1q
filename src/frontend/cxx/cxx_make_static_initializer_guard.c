@@ -1,5 +1,6 @@
 /* Declares the static initializer guard symbol, emits its storage and returns the guard assignment expression. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "label_text.h"
 #include "record_copy.h"
 #include "ir_data_actions.h"
@@ -20,7 +21,6 @@ int type_alignment(SdsTypeHeader *type_header);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *object_record)
 {
   unsigned int guard_alignment;

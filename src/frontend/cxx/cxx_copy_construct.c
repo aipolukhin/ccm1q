@@ -18,9 +18,6 @@ char *cxx_class_name_text(SdsSymbol *);
 char report_error_with_text(char *, int);
 extern char str_no_copy_constructors_for_ac[];
 int cxx_passes_class_copy(const SdsTypeHeader *);
-SdsExpression *make_indirection(SdsExpression *);
-SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
-int make_comma_expression(int, unsigned char *, unsigned char *);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *, SdsExpression *, SdsExpression *, int, int);
 SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpression *source_expression)
 {
@@ -56,10 +53,10 @@ SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpress
     destination_address = 0;
   else if ( !cxx_passes_class_copy(source_type) )
   {
-    SdsExpression *lvalue = (SdsExpression *)cxx_copy_stable_object_expression((int)destination_address);
+    SdsExpression *lvalue = cxx_copy_stable_object_expression(destination_address);
     SdsExpression *destination = make_indirection(lvalue);
     SdsExpression *assignment = make_assignment(EXPR_ASSIGN, (unsigned char *)destination, source_expression);
-    return (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)destination_address);
+    return make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)destination_address);
   }
   return cxx_synthesize_copy_operation(class_record, destination_address, source_expression, 0, 0);
 }

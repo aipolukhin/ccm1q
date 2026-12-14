@@ -37,16 +37,12 @@ SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expre
 int header_is_function(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-SdsExpression *make_indirection(SdsExpression *address);
-SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_header);
 SdsExpression *backend_copy_expression_node(const void *source);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 SdsExpression *make_conditional(SdsExpression *test, SdsExpression *true_value, SdsExpression *false_value);
 SdsExpression *make_symbol_value(SdsSymbol *symbol, SdsTypeHeader *type_header, int flags);
 SdsExpression **node_allocate(SdsExpression **output);
 int make_tagged_type(int type_header, int class_record);
-SdsExpression *make_assignment(int opcode, SdsExpression *left, SdsExpression *right);
-SdsExpression *make_comma_expression(int opcode, SdsExpression *first, SdsExpression *second);
 
 SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_pointer, int through_pointer)
 {

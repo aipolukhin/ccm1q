@@ -9,8 +9,6 @@ unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int has_side_effects(int);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol *cxx_append_virtual_base_initializers(int, int, SdsSymbol *descriptor, SdsSymbol *, int);

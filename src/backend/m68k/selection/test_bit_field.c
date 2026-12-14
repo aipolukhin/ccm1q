@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -7,11 +8,9 @@ int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-int make_typed_constant(int, unsigned int *);
 extern int low_bit_masks[34];
 SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *type_header, SdsTypeHeader *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-int make_logical_not(unsigned char *);
 int crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
 int test_bit_field(int test_node, int crunch_flags)
 {
@@ -42,7 +41,7 @@ int test_bit_field(int test_node, int crunch_flags)
   masked = make_bitwise_expression(EXPR_BITWISE_AND, field_operand, mask_constant);
   truth_value = backend_convert_expression_type(masked, &container_type);
   not_masked = (unsigned char *)make_logical_not(truth_value);
-  truth_value = (SdsExpression *)make_logical_not(not_masked);
+  truth_value = make_logical_not(not_masked);
   copy_type_header(&container_type, (unsigned int *)test_node);
   copy_expression_record((ccm1q_expression_view *)test_node, (const ccm1q_expression_view *)truth_value);
   copy_type_header((unsigned int *)test_node, &container_type);

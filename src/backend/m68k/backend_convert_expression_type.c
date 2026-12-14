@@ -17,7 +17,6 @@ void cxx_check_member_function_address(SdsExpression *, int, int);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
-SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 int report_error_with_two_texts(char *Format, int, int);
 extern char str_cannot_cast[];
 extern char cast_word_to[];
@@ -44,7 +43,6 @@ unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_re
 int register_class_fits(SdsTypeHeader *type_header, SdsExpression *node);
 SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second);
 int low_part_offset(SdsTypeHeader *narrow_type, SdsTypeHeader *wide_type);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int integer_kind_code(SdsTypeHeader *type_header);
@@ -164,7 +162,7 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
           {
             work_type = (SdsTypeHeader){.kind_qualifiers = bit_field_kind_code(type_header)};
             bit_field_target = target_type;
-            bit_field_convert = make_unary_node(EXPR_CONVERT, (unsigned int)node, &work_type);
+            bit_field_convert = make_unary_node(EXPR_CONVERT, node, &work_type);
             return backend_convert_expression_type(bit_field_convert, bit_field_target);
           }
           else if ( target_base > 256 )
@@ -178,7 +176,7 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
             {
 convert_pointer_type:
               if ( !types_compatible(target_type, type_header) )
-                return make_unary_node(EXPR_CONVERT, (unsigned int)node, target_type);
+                return make_unary_node(EXPR_CONVERT, node, target_type);
               copy_type_header(node, target_type);
               return node;
             }

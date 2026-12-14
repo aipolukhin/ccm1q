@@ -1,5 +1,6 @@
 /* Expand a matched backend rule and reserve its temporary registers. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 #include "template_output.h"
 #include "instruction_rules.h"
@@ -7,7 +8,6 @@
 
 extern unsigned char ccm_special_temporary_selected;
 extern unsigned char ccm_special_temporary_mode;
-SdsExpression *make_typed_constant(unsigned int, SdsTypeHeader *);
 int ccm_slot_type_matches(int register_id, SdsExpression *slot_expression);
 int tmpreg(SdsInstructionRule *, int);
 int ccm_template_error(char *);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "address_increments.h"
@@ -8,7 +9,6 @@ int lib_printf(const char *const Format, ...);
 extern char str_check_post_pre_begin[];
 SdsPendingAddressIncrement *reset_counter_once(int reset);
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 extern unsigned int long_type_header[2];
 extern char str_match_en[];
 int print_hex_word(FILE *Stream, int);
@@ -17,7 +17,6 @@ extern char address_update_after_trace_end[];
 extern char str_no_match_en[];
 extern char address_update_before_trace_end[];
 SdsExpression *make_int_constant(unsigned int);
-SdsExpression *make_assignment(int, unsigned char *, SdsExpression *node);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int flags);

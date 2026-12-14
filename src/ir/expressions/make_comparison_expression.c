@@ -12,14 +12,12 @@ char narrow_comparison_type(unsigned char *, int, int, char);
 extern short char_type_width;
 extern short short_type_width;
 extern short ccm_type_widths[];
-int make_logical_not(unsigned char *);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int report_format_0x12(char *Format, int);
 extern char str_variable_being_compared_to_ou[];
 extern char str_unsigned_4[];
 extern unsigned int int_type_header[2];
-SdsExpression *make_comma_expression(int, unsigned char *, unsigned char *);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 int ccm_compare_fp(const unsigned int *, const unsigned int *);
 int nonzero(unsigned int *);
@@ -109,9 +107,9 @@ SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *
       && right_operand->value_or_left == 1
       && backend_type_size_bytes(&left_operand->type_header) == 1 )
     {
-      left_operand = (SdsExpression *)make_logical_not(left_operand);
+      left_operand = make_logical_not(left_operand);
       if ( comparison_opcode == EXPR_EQUAL )
-        return (SdsExpression *)make_logical_not(left_operand);
+        return make_logical_not(left_operand);
       return left_operand;
     }
     if ( expression_is_literal(right_operand)
@@ -120,9 +118,9 @@ SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *
         : (right_constant_is_zero = right_operand->value_or_left == 0),
           right_constant_is_zero) )
     {
-      left_operand = (SdsExpression *)make_logical_not(left_operand);
+      left_operand = make_logical_not(left_operand);
       if ( comparison_opcode == EXPR_NOT_EQUAL )
-        return (SdsExpression *)make_logical_not(left_operand);
+        return make_logical_not(left_operand);
       return left_operand;
     }
     else

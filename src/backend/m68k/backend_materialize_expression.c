@@ -1,12 +1,12 @@
 /* Materialize an operand in a frame slot when it cannot remain in its register. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
 extern int allocation_size;
 int allocate_frame_slot(unsigned char *, char *Source);
 SdsExpression *frame_off(unsigned int member_offset, SdsTypeHeader *offset_type);
-int make_indirection(unsigned char *);
 SdsSpillBookkeeping *new_closed_spill(int stack_offset, int stack_delta);
 SdsSpillBookkeeping *new_open_spill(void);
 SdsExpression *backend_copy_expression_node(const void *);

@@ -1,5 +1,6 @@
 /* Emit the destructor null-object return and vtable initializers, or retain the initializer expression during the scan pass. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "flow_blocks.h"
 #include "record_copy.h"
 
@@ -8,8 +9,6 @@ extern int home_frames_off;
 extern SdsExpression *single_expression_record;
 SdsSymbol *cxx_this_symbol(void);
 SdsExpression *make_variable_node(int symbol_entry);
-SdsExpression *make_indirection(SdsExpression *expression);
-int make_logical_not(unsigned char *expression);
 SdsExpression *cxx_build_vtable_initializers(SdsSymbol *class_record, SdsExpression *object);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 int bb_ebcc(ccm1q_expression_view *condition);
@@ -23,7 +22,7 @@ void cxx_begin_destructor_body(void)
     SdsTypeHeader this_type;
     copy_type_header(&this_type, &this_symbol->type_header);
     SdsExpression *this_value = make_indirection(make_variable_node((int)this_symbol));
-    SdsExpression *is_null = (SdsExpression *)make_logical_not((unsigned char *)this_value);
+    SdsExpression *is_null = make_logical_not((unsigned char *)this_value);
     SdsExpression *vtable_target = make_indirection(make_variable_node((int)this_symbol));
     SdsExpression *vtable_initializers = cxx_build_vtable_initializers(cxx_current_class, vtable_target);
     if (home_frames_off) {
@@ -33,7 +32,7 @@ void cxx_begin_destructor_body(void)
     }
 
     /* A null object takes the empty return block before the vtable changes. */
-    int not_null = make_logical_not((unsigned char *)is_null);
+    SdsExpression *not_null = make_logical_not(is_null);
     int body_branch = bb_ebcc((ccm1q_expression_view *)not_null);
     bb_beg();
     bb_eret(0);

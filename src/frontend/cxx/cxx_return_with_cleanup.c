@@ -15,10 +15,7 @@ int make_temporary(SdsTypeHeader *);
 extern int home_frames_off;
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
 extern SdsExpression *return_location;
-SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
-int make_comma_expression(int, unsigned char *, unsigned char *);
 SdsAction *add_statement_expression(int);
-int make_indirection(unsigned char *);
 extern int return_in_memory;
 SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
 void add_or_note_expression(int);
@@ -60,7 +57,7 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
       SdsExpression *return_location_copy = copy_expression_tree((unsigned int *)return_location);
       unsigned char *destination_copy = (unsigned char *)copy_expression_tree((unsigned int *)destination);
       SdsExpression *address_assignment = make_assignment(EXPR_ASSIGN, destination_copy, return_location_copy);
-      construction = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)address_assignment, (unsigned char *)construction);
+      construction = make_comma_expression(EXPR_COMMA, (unsigned char *)address_assignment, (unsigned char *)construction);
     }
     if ( !home_frames_off )
       add_statement_expression((int)construction);

@@ -11,11 +11,9 @@ char ccm_raw_template_message(char *Source);
 extern char str_illegal_member_pointer_conversio[];
 int header_is_function(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 SdsExpression *cxx_convert_member_pointer_base(SdsExpression *operand, SdsSymbol *derived_class, SdsSymbol *base_record, int reverse_conversion);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -30,11 +28,8 @@ int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed
 int ccm_template_error(char *Source);
 extern char str_cxxcast_base[];
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int has_side_effects(int);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 int cxx_convert_class_pointer(SdsExpression **expression_slot, SdsTypeHeader *target_type)
 {
@@ -85,7 +80,7 @@ int cxx_convert_class_pointer(SdsExpression **expression_slot, SdsTypeHeader *ta
       if ( source_class == target_class || ((const SdsExpression *)source_type)->opcode == EXPR_SYMBOL && derivation_has_kind16(source_type) )
       {
         if ( ((const SdsExpression *)source_type)->opcode == EXPR_SYMBOL )
-          *expression_slot = make_unary_node(EXPR_CONVERT, (unsigned int)*expression_slot, target_type);
+          *expression_slot = make_unary_node(EXPR_CONVERT, *expression_slot, target_type);
         else
           copy_type_header(*expression_slot, target_type);
         return 1;

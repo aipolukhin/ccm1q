@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "driver_streams.h"
 #include "switch_strategy.h"
 #include "options_file.h"
@@ -8,7 +9,6 @@ int falls_into(unsigned int *, int);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_case_0x[];
 SdsExpression *backend_copy_expression_node(const void *);
-int make_typed_constant(int value, const SdsTypeHeader *type);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 extern unsigned int int_type_header[2];
 int emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
@@ -100,7 +100,7 @@ int switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch_
         }
         lib_sprintf(comment_text, str_case_0x, shifted_value << value_shift, shifted_value << value_shift);
         compare_node = (int)backend_copy_expression_node(selector);
-        single_constant = (SdsExpression *)make_typed_constant(shifted_value, &selector_type);
+        single_constant = make_typed_constant(shifted_value, &selector_type);
         compare_node = (int)make_node(compare_opcode, compare_node, (unsigned int)single_constant, int_type_header);
         emit_conditional_branch((SdsTypeHeader *)compare_node, target_label, target_label == default_label ? str_default : comment_text);
         if ( target_label == default_label )
@@ -119,7 +119,7 @@ int switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch_
         if ( next_expected != run_first >> value_shift )
         {
           compare_node = (int)backend_copy_expression_node(selector);
-          low_constant = (SdsExpression *)make_typed_constant(shifted_value, &selector_type);
+          low_constant = make_typed_constant(shifted_value, &selector_type);
           compare_node = (int)make_node(EXPR_LESS, compare_node, (unsigned int)low_constant, int_type_header);
           emit_conditional_branch((SdsTypeHeader *)compare_node, default_label, str_default);
         }
@@ -142,7 +142,7 @@ int switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch_
         run_low_text = switch_case_value(&run_start);
         lib_sprintf(comment_text, str_cases_0x_to_0x, run_low_text, run_low_hex, run_high_text, run_high_hex);
         compare_node = (int)backend_copy_expression_node(selector);
-        run_constant = (SdsExpression *)make_typed_constant(shifted_value, &selector_type);
+        run_constant = make_typed_constant(shifted_value, &selector_type);
         compare_node = (int)make_node(compare_opcode, compare_node, (unsigned int)run_constant, int_type_header);
         emit_conditional_branch((SdsTypeHeader *)compare_node, target_label, target_label == default_label ? str_default : comment_text);
         if ( target_label == default_label )

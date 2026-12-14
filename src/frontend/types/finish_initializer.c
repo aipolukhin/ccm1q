@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "label_text.h"
 #include "record_copy.h"
 #include "ir_data_actions.h"
@@ -15,12 +16,10 @@ extern int initializer_pending_count;
 extern int local_static_guard_symbol;
 SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *);
 extern int initializer_symbol;
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 void add_or_note_expression(int);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *make_int_constant(unsigned int);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-SdsExpression *make_logical_not(SdsExpression *);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 void finish_initializer(void)
 {

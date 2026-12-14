@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "label_text.h"
 #include "type_queries.h"
 #include "scanner_tokens.h"
@@ -21,7 +22,6 @@ int peek_token(void);
 int layout_initializer_type(SdsTypeHeader *type_header);
 void finish_initializer(void);
 SdsExpression *make_variable_node(int);
-SdsExpression *make_indirection(SdsExpression *);
 unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, int);
 SdsExpression *parse_postfix_value(int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
@@ -52,7 +52,6 @@ extern int home_frames_off;
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 extern int const_assignment_allowed;
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 int check_const_assignments(int);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
 extern int cxx_temporaries_pending;

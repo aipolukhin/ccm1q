@@ -2,6 +2,7 @@
 
 
 #include "ccm_backend_views.h"
+#include "expression_operands.h"
 #include "driver_streams.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -54,7 +55,6 @@ extern int stack_pop_region_begin;
 extern int stack_pop_region_end;
 void backend_begin_saved_codegen_context(void);
 void backend_end_saved_codegen_context(void);
-SdsExpression *make_logical_not(SdsExpression *);
 SdsExpression *make_comparison_expression(int, SdsExpression *, SdsExpression *node);
 extern unsigned int register_masks[24];
 extern int registers_taken;

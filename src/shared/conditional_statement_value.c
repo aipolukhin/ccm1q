@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "flow_blocks.h"
 
-SdsExpression *make_logical_not(SdsExpression *);
 int bb_ebcc(int);
 int bb_beg(void);
 SdsAction *add_statement_expression(int);

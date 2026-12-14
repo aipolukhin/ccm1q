@@ -1,5 +1,6 @@
 /* Adjusts an object expression to the selected base, including the indirect offset through a virtual base pointer. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
@@ -7,7 +8,6 @@ char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_cxxfbcl[];
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *make_indirection(SdsExpression *);
 ccm1q_expression_view *cxx_build_base_object_argument(SdsExpression *first, SdsSymbol *derived_class, SdsSymbol *base_record);
 
 ccm1q_expression_view *cxx_build_base_object_argument(

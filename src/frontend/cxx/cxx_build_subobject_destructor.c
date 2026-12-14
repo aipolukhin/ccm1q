@@ -12,7 +12,6 @@ int ccm_template_error(char *Source);
 extern char str_dtsubo[];
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 unsigned int cxx_build_vector_destructor(SdsExpression *, SdsTypeHeader *type_header, unsigned int);
 unsigned int cxx_call_or_synthesize_destructor(SdsExpression *, SdsTypeHeader *type_header, int, int, int);

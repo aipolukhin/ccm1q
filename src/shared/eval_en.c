@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -7,7 +8,6 @@
 int fold_constant_node(const SdsExpression *node);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char no_pointer_scaling;
-SdsExpression *make_assignment(int opcode, SdsExpression *left, SdsExpression *right);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int is_reference_expression(int);
 SdsExpression *make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
@@ -17,7 +17,6 @@ int ccm_template_error(char *message);
 extern char str_eval_en_unknown_binary_op[];
 SdsExpression *make_negate(SdsExpression *node);
 SdsExpression *make_complement(SdsExpression *node);
-int make_logical_not(unsigned char *operand);
 extern char str_eval_en_unknown_unary_op[];
 
 int eval_en(SdsExpression *tree)
@@ -51,8 +50,8 @@ int eval_en(SdsExpression *tree)
         break;
       case EXPR_LOGICAL_NOT:
         if ( !tree->flags_or_third )
-          operand = (SdsExpression *)make_logical_not((unsigned char *)operand);
-        rebuilt = (SdsExpression *)make_logical_not((unsigned char *)operand);
+          operand = make_logical_not((unsigned char *)operand);
+        rebuilt = make_logical_not((unsigned char *)operand);
         break;
       case EXPR_CONVERT:
         rebuilt = operand;

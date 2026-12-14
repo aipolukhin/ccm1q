@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 int mkinter(const SdsTypeHeader *source_header);
 SdsExpression *make_variable_node(int);
-SdsExpression *make_indirection(SdsExpression *operand);
 SdsExpression *make_temporary(SdsTypeHeader *type_header)
 {
   SdsTypeHeader primitive_type = {0};

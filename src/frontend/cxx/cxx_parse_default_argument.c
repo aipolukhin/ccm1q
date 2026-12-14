@@ -1,5 +1,6 @@
 /* Parses and converts a default argument under the default-expression diagnostic state and stores its node and scope marker. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 
@@ -11,7 +12,6 @@ extern SdsSymbol *internal_symbol_tail;
 SdsExpression *parse_nested(int, int);
 extern int diagnostic_function_symbol;
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
-SdsExpression *make_indirection(SdsExpression *);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 void *cxx_store_default_argument(SdsSymbol *, SdsSymbol *, SdsNameListBlock **, SdsNameListBlock **, int, int);
 extern SdsNameListBlock *cxx_default_argument_fragments;

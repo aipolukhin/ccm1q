@@ -12,7 +12,6 @@ SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int cxx_is_class_conditional(const SdsExpression *);
 extern char str_no_conversion_to_enumeration_typ[];
 SdsExpression *cxx_member_address(SdsExpression *);
-int make_indirection(unsigned char *);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
 SdsExpression *cxx_assign_member_pointer(SdsExpression *target, SdsExpression *value, SdsTypeHeader *target_type);
 int derivation_has_kind16(SdsTypeHeader *type_header);
@@ -22,7 +21,6 @@ int make_node(char, int, int, int);
 int has_side_effects(int);
 extern char backend_normalized_opcodes[];
 int ccm_same_expression(int, int);
-SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern char shift_assignments_normalized;
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
@@ -35,7 +33,6 @@ extern char str_op_assign_add[];
 extern char str_op_assign_sub[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
-int make_typed_constant(int, unsigned int *);
 SdsExpression *make_multiplication_expression(SdsExpression *, SdsExpression *);
 extern char no_pointer_scaling;
 int nonzero(unsigned int *);
@@ -53,7 +50,7 @@ extern char str_op_assign_and[];
 extern int low_bit_masks[34];
 int ccm_template_error(char *Source);
 extern char str_bassign[];
-SdsExpression *make_assignment(int assignment_opcode, unsigned char *raw_left_operand, SdsExpression *raw_right_operand)
+SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, void *raw_right_operand)
 {
   SdsExpression *normalized_result;
   unsigned char *conditional_address;
@@ -61,12 +58,12 @@ SdsExpression *make_assignment(int assignment_opcode, unsigned char *raw_left_op
   SdsExpression *commuted_binary_node;
   SdsExpression *normalized_unary_node;
   int element_size_bytes;
-  int element_size_constant;
+  SdsExpression *element_size_constant;
   SdsExpression *scaled_offset_node;
   int right_size_bytes;
   SdsExpression *multiply_shift_count;
-  unsigned short *product_left_copy;
-  unsigned short *assigned_left_copy;
+  SdsExpression *product_left_copy;
+  SdsExpression *assigned_left_copy;
   SdsExpression *modulo_mask_constant;
   SdsExpression *divide_shift_count;
   SdsExpression *zero_constant;
@@ -163,7 +160,7 @@ inspect_right_expression:
         case 17:
           if ( !ccm_same_expression((int)left_operand, (int)right_left_child) )
             return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
-          normalized_unary_node = make_unary_node(backend_normalized_opcodes[right_opcode], (unsigned int)right_left_child, right_left_child);
+          normalized_unary_node = make_unary_node(backend_normalized_opcodes[right_opcode], right_left_child, right_left_child);
           return backend_convert_expression_type(normalized_unary_node, &left_type);
         case 72:
         case 73:
@@ -244,7 +241,7 @@ report_invalid_additive_assignment:
         {
           element_size_bytes = backend_type_size_bytes(&common_type);
           element_size_constant = make_typed_constant(element_size_bytes, pointer_integer_type);
-          scaled_offset_node = make_multiplication_expression(right_operand, (SdsExpression *)element_size_constant);
+          scaled_offset_node = make_multiplication_expression(right_operand, element_size_constant);
           right_operand = backend_convert_expression_type(scaled_offset_node, pointer_integer_type);
         }
         return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
@@ -343,7 +340,7 @@ report_division_by_zero:
             {
               if ( assignment_opcode == EXPR_REMAINDER_ASSIGN )
               {
-                modulo_mask_constant = (SdsExpression *)make_typed_constant(power_decomposition[2] - 1, &common_type);
+                modulo_mask_constant = make_typed_constant(power_decomposition[2] - 1, &common_type);
                 return (SdsExpression *)make_assignment(EXPR_AND_ASSIGN, (unsigned char *)left_operand, modulo_mask_constant);
               }
               else

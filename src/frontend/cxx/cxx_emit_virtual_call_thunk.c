@@ -1,5 +1,6 @@
 /* Builds a thunk argument tree from the object, virtual-table offset and slot, then emits the virtual dispatch helper call. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "compiler_operators.h"
@@ -22,10 +23,8 @@ extern int cxx_virtual_call_thunk_member;
 int cxx_vtable_pointer_offset(SdsSymbol *);
 extern int cxx_virtual_call_thunk_class;
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 SdsSymbol *cxx_this_symbol(void);
 SdsExpression *make_variable_node(int);
-SdsExpression *make_indirection(SdsExpression *);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int, SdsTypeHeader *);
 ccm1q_expression_view *make_addition_expression(ccm1q_expression_view *first, ccm1q_expression_view *second);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);

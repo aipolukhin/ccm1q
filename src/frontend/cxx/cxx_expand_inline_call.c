@@ -26,15 +26,12 @@ int header_is_arithmetic(SdsTypeHeader *);
 int has_side_effects(int);
 void cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *, int);
 int make_temporary(SdsTypeHeader *);
-SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
-int make_comma_expression(int, unsigned char *, unsigned char *);
 int cxx_copy_saved_argument_parameters(SdsSymbol *);
 SdsExpression *cxx_copy_saved_argument_tree(unsigned int *, SdsSymbol *, SdsSymbol **);
 SdsExpression *cxx_substitute_inline_arguments(SdsExpression *, SdsSymbol *const *, SdsExpression *const *, int, int *);
 SdsExpression *make_int_constant(unsigned int);
 extern SdsTypeHeader void_type_header;
 int derivation_has_kind8(SdsTypeHeader *);
-SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 int cxx_argument_tree_count(const SdsExpression *);
 extern int cxx_suppress_lifetime_inlining;
 short queue_cxx_static_initializer(SdsSymbol *);
@@ -107,7 +104,7 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
               SdsExpression *assignment = make_assignment(EXPR_ASSIGN, temporary_copy, original_argument);
               arguments[index] = temporary;
               if ( expression )
-                expression = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)assignment);
+                expression = make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)assignment);
               else
                 expression = assignment;
             }
@@ -116,7 +113,7 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
         SdsSymbol **active_formals = (SdsSymbol **)cxx_copy_saved_argument_parameters(saved_formals);
         SdsExpression *inline_body = cxx_copy_saved_argument_tree((unsigned int *)saved_expression, saved_formals, active_formals);
         if ( expression )
-          expression = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)inline_body);
+          expression = make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)inline_body);
         else
           expression = inline_body;
         if ( argument_count )
@@ -128,7 +125,7 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
         {
           SdsExpression *zero = make_int_constant(0);
           SdsExpression *void_value = backend_convert_expression_type(zero, &void_type_header);
-          expression = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)void_value);
+          expression = make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)void_value);
         }
         else if ( derivation_has_kind8(result_type) )
           copy_type_header(&expression->type_header, (const unsigned int *)result_type);
@@ -137,7 +134,7 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
 
         SdsTypeHeader expression_type;
         copy_type_header(&expression_type, &expression->type_header);
-        *result = make_unary_node(EXPR_INLINE_CALL_RESULT, (unsigned int)expression, (unsigned int *)&expression_type);
+        *result = make_unary_node(EXPR_INLINE_CALL_RESULT, expression, &expression_type);
         return 1;
       }
     }

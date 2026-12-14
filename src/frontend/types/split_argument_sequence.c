@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 #include "expression_splitting.h"
@@ -6,10 +7,8 @@
 SdsAction *add_svstk_push(int, int);
 void reset_expression_rewrite_state(int);
 SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *, SdsAction *);
-SdsExpression *make_logical_not(SdsExpression *);
 int bbl_ebcc(int, ccm1q_expression_view *, unsigned int *);
 int bbl_beg(int);
-SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 int bbl_aexp(int, SdsExpression *);
 int ccm1q_record_existing(int);
 void set_jump_target(int, int);
@@ -53,12 +52,12 @@ SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction
         negated_test = make_logical_not((SdsExpression *)pushed->value_or_left);
         test_jump = bbl_ebcc((int)block, (ccm1q_expression_view *)negated_test, &false_block);
         then_block = bbl_beg(false_block);
-        pushed_value = make_unary_node(EXPR_PUSH_ARGUMENT, pushed->high_word_or_right, (unsigned int *)&push_type);
+        pushed_value = make_unary_node(EXPR_PUSH_ARGUMENT, pushed->right_operand, &push_type);
         then_block = bbl_aexp(then_block, pushed_value);
         then_end_jump = ccm1q_record_existing(then_block);
         else_block = bbl_beg(then_end_jump);
         set_jump_target(test_jump, else_block);
-        pushed_value = make_unary_node(EXPR_PUSH_ARGUMENT, pushed->flags_or_third, (unsigned int *)&push_type);
+        pushed_value = make_unary_node(EXPR_PUSH_ARGUMENT, (SdsExpression *)pushed->flags_or_third, &push_type);
         else_block = bbl_aexp(else_block, pushed_value);
         after_block = bbl_beg(else_block);
         set_jump_target(then_end_jump, after_block);

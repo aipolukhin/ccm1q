@@ -15,7 +15,6 @@ extern char str_vbst[];
 extern char str_vbas[];
 SdsSymbol *cxx_this_symbol(void);
 SdsExpression *make_variable_node(int symbol_entry);
-SdsExpression *make_indirection(SdsExpression *operand);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *left, const char *right);

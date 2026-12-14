@@ -1,5 +1,6 @@
 /* Walks nested classes, replays recorded inline method bodies and records synthesized definitions. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
@@ -35,8 +36,6 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *, int, int);
 extern char anonymous_inline_class_name[];
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsExpression *make_variable_node(int);
-SdsExpression *make_indirection(SdsExpression *);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 void *cxx_store_default_argument(SdsSymbol *expression_record, SdsSymbol *declaration, SdsNameListBlock **expression_blocks, SdsNameListBlock **scope_blocks, int argument_index, int existing_count);
 extern SdsNameListBlock *cxx_inline_fragments;
 extern SdsNameListBlock *cxx_inline_scope_markers;

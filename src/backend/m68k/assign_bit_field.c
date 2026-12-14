@@ -8,7 +8,6 @@ unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern int low_bit_masks[34];
-int make_typed_constant(int value, const SdsTypeHeader *type);
 SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *type_header, SdsTypeHeader *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int make_int_constant(int);
@@ -16,7 +15,6 @@ extern SdsTypeHeader shift_count_type;
 int make_node(char opcode, int left, int right, int type);
 int make_shift_expression(int opcode, SdsTypeHeader *value, SdsTypeHeader *count);
 int crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *);
 int assign_bit_field(int assign_node)
 {
   unsigned int container_bits;
@@ -97,7 +95,7 @@ int assign_bit_field(int assign_node)
     }
     if ( needs_clear )
     {
-      clear_mask_constant = (SdsExpression *)make_typed_constant(~(field_mask << field_shift), &target_type);
+      clear_mask_constant = make_typed_constant(~(field_mask << field_shift), &target_type);
       clear_mask = backend_convert_expression_type(clear_mask_constant, &target_type);
       destination_field = (SdsExpression *)make_node(EXPR_AND_ASSIGN,
               (int)destination_field, (int)clear_mask, (int)&target_type);

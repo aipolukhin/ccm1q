@@ -1,5 +1,6 @@
 /* Lower a member-pointer argument to a scalar field or a representation record and materialize wide constants in data space 2. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "label_text.h"
 #include "record_copy.h"
 #include "ir_data_actions.h"
@@ -14,7 +15,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_function(SdsTypeHeader *type_header);
 int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
-SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_header);
 SdsExpression *backend_copy_expression_node(const void *source);
 int ccm_new_internal_name_id(void);
 int new_valued_label_symbol(int label_value, int symbol_class);

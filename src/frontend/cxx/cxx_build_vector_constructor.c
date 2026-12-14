@@ -22,7 +22,6 @@ unsigned int cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpres
 SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 unsigned int cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 extern SdsTypeHeader *sizeof_result_type;

@@ -14,7 +14,6 @@ SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int l
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 int cxx_rank_operator_argument(const SdsSymbol *, SdsTypeHeader *, SdsExpression *, int formal_index);
 int ccm_find_internal_symbol(char);
-SdsExpression *make_indirection(SdsExpression *);
 int unget_token(void);
 SdsExpression *parse_expression(int);
 int expect_token(int);

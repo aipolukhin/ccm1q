@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "flow_blocks.h"
 #include "expression_evaluation.h"
 #include "expression_splitting.h"
@@ -20,10 +21,8 @@ extern char str_bb_aen_blk2[];
 extern char str_bb_aen_blk_bad_side[];
 extern char str_bb_aen_blk_2[];
 extern char str_bb_aen_blk_2_bad_side[];
-SdsExpression *make_logical_not(SdsExpression *);
 int bb_ebcc(int);
 int bb_beg(void);
-SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 SdsAction *add_statement_expression(int);
 int ccm1q_record_existing(int);
 void set_jump_target(int, int);
@@ -103,12 +102,12 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
         negated_test = make_logical_not((SdsExpression *)conditional_value->value_or_left);
         false_jump = bb_ebcc((int)negated_test);
         bb_beg();
-        then_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->high_word_or_right, (unsigned int *)&value_type);
+        then_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->right_operand, &value_type);
         add_statement_expression((int)then_statement);
         end_jump = ccm1q_record_existing((int)current_block);
         bb_beg();
         set_jump_target(false_jump, (int)current_block);
-        else_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->flags_or_third, (unsigned int *)&value_type);
+        else_statement = make_unary_node(EXPR_PUSH_ARGUMENT, (SdsExpression *)conditional_value->flags_or_third, &value_type);
         add_statement_expression((int)else_statement);
         bb_beg();
         set_jump_target(end_jump, (int)current_block);

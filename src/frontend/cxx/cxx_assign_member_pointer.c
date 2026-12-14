@@ -15,11 +15,7 @@ SdsExpression *cxx_member_address(SdsExpression *expression);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *make_symbol_node(SdsDerivationEntry *entry, SdsTypeHeader *type_header);
-SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-SdsExpression *make_indirection(SdsExpression *expression);
-SdsExpression *make_assignment(int operation, SdsExpression *left, SdsExpression *right);
-SdsExpression *make_comma_expression(int operation, SdsExpression *left, SdsExpression *right);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 SdsExpression *cxx_assign_member_pointer(SdsExpression *target, SdsExpression *value, SdsTypeHeader *target_type);
 

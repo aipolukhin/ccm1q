@@ -8,24 +8,22 @@
 
 SdsAction *append_expression(int, int);
 int is_simple_address(int);
-unsigned int make_comma_expression(int, int, int);
 int ccm_template_error(char *Source);
 extern char str_bb_esw_unexpected_side[];
 unsigned int bb_esw_conditional(int, SdsExpression *, int);
 int remove_sides(SdsTypeHeader *, unsigned int *, int, int);
 unsigned int make_temporary(SdsTypeHeader *type_header);
-unsigned int make_assignment(int, unsigned short *, SdsExpression *node);
 int return_third(int, int, int);
 unsigned int *bb_esw(int switch_record, SdsExpression *selector)
 {
-  unsigned short *temporary_copy;
-  int saved_with_effects;
+  SdsExpression *temporary_copy;
+  SdsExpression *saved_with_effects;
   SdsExpression *branch_value;
   SdsExpression *address_copy;
   SdsTypeHeader value_type;
-  int saved_value;
+  SdsExpression *saved_value;
   SdsExpression *value_temporary;
-  unsigned int pending_effects;
+  SdsExpression *pending_effects;
   SdsExpression *comma_tail;
   SdsExpression *operand_copy;
   int value_opcode;
@@ -45,14 +43,14 @@ unsigned int *bb_esw(int switch_record, SdsExpression *selector)
     }
     if ( value_opcode == EXPR_COMMA_KEEP_OPERANDS || value_opcode == EXPR_COMMA )
     {
-      pending_effects = selector->pending_effects;
+      pending_effects = (SdsExpression *)selector->pending_effects;
       append_expression((int)current_block, selector->value_or_left);
       comma_tail = (SdsExpression *)selector->high_word_or_right;
       if ( pending_effects )
       {
         if ( comma_tail->pending_effects )
-          pending_effects = make_comma_expression(EXPR_COMMA, comma_tail->pending_effects, pending_effects);
-        comma_tail->pending_effects = pending_effects;
+          pending_effects = make_comma_expression(EXPR_COMMA, (SdsExpression *)comma_tail->pending_effects, pending_effects);
+        comma_tail->pending_effects = (unsigned int)pending_effects;
       }
       return bb_esw(switch_record, comma_tail);
     }
@@ -76,10 +74,10 @@ unsigned int *bb_esw(int switch_record, SdsExpression *selector)
   {
     value_type = selector->type_header;
     value_temporary = (SdsExpression *)make_temporary(&value_type);
-    temporary_copy = copy_expression_tree((unsigned int *)value_temporary);
+    temporary_copy = copy_expression_tree(value_temporary);
     saved_value = make_assignment(EXPR_ASSIGN, temporary_copy, selector);
-    saved_with_effects = make_comma_expression(EXPR_COMMA, saved_value, split_off_effects);
-    append_expression((int)current_block, saved_with_effects);
+    saved_with_effects = make_comma_expression(EXPR_COMMA, saved_value, (SdsExpression *)split_off_effects);
+    append_expression((int)current_block, (int)saved_with_effects);
     selector = value_temporary;
   }
   if ( selector && (backend_opcode_class_flags[(char)selector->opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address(selector->value_or_left) )

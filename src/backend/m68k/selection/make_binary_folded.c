@@ -12,7 +12,6 @@ extern int low_bit_masks[34];
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int make_complement(SdsExpression *node);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-unsigned int make_comma_expression(int, SdsExpression *, SdsExpression *);
 int nonzero(unsigned int *);
 extern int add_constant_first_threshold;
 extern char keep_single_bit_constant_second;
@@ -120,7 +119,7 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
         if ( opcode == EXPR_ADD || opcode == EXPR_BITWISE_OR || opcode == EXPR_BITWISE_XOR )
           return first;
         if ( opcode == EXPR_BITWISE_AND || opcode == EXPR_MULTIPLY )
-          return (SdsExpression *)make_comma_expression(EXPR_COMMA, first, second);
+          return make_comma_expression(EXPR_COMMA, first, second);
       }
     }
     else if ( expression_is_literal(second)
@@ -129,7 +128,7 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
       if ( opcode == EXPR_ADD )
         return first;
       if ( opcode == EXPR_MULTIPLY )
-        return (SdsExpression *)make_comma_expression(EXPR_COMMA, first, second);
+        return make_comma_expression(EXPR_COMMA, first, second);
     }
     if ( (char)first_node->opcode != opcode
       || (opcode == EXPR_ADD || opcode == EXPR_MULTIPLY) && first_node->flags_or_third && ccm_header_is_floating((unsigned char *)&first_node->type_header)

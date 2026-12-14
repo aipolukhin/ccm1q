@@ -5,7 +5,6 @@
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 void normalize_constant(SdsExpression *node);
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
@@ -28,7 +27,7 @@ SdsExpression *make_complement(SdsExpression *node)
     operand_type = &converted_operand->type_header;
     if ( converted_operand->opcode != EXPR_CONSTANT || (*(unsigned short *)&operand_type[1].kind_qualifiers & 8) != 0 )
     {
-      return make_unary_node(EXPR_COMPLEMENT, (unsigned int)converted_operand, operand_type);
+      return make_unary_node(EXPR_COMPLEMENT, converted_operand, operand_type);
     }
     else
     {

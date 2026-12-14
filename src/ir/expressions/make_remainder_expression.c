@@ -10,10 +10,8 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 int ccm_raw_template_message(char *Source);
 extern char str_cannot_divide_by_zero[];
 SdsExpression *make_int_constant(unsigned int);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 void normalize_constant(SdsExpression *node);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
 int *power_of_two(int);
 int report_error_with_text(char *Format, int);

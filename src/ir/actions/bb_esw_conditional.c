@@ -7,7 +7,6 @@
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int bb_ebcc(int);
 int bb_beg(void);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsAction *add_statement_expression(int);
 int ccm1q_record_existing(int);
 void set_jump_target(int jump_block, int target_block);

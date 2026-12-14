@@ -6,7 +6,6 @@
 #include "compiler_operators.h"
 
 int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_type);
-SdsExpression *make_indirection(SdsExpression *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *backend_copy_expression_node(const void *);
@@ -17,8 +16,6 @@ extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 extern SdsTypeHeader cxx_member_data_pointer_offset_type;
 int header_is_function(SdsTypeHeader *type_header);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type);
 SdsExpression *make_variable_node(int);
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);

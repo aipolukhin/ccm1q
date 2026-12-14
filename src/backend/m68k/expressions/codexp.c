@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -11,7 +12,6 @@ int backend_type_class(SdsTypeHeader *type_header);
 SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
 ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
-SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 SdsDerivationEntry *condition_code(SdsTypeHeader *, int *);
 void ccm_release_tree_registers(int);

@@ -7,7 +7,6 @@
 int has_side_effects(int);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence)

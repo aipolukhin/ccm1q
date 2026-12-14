@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "label_text.h"
 #include "driver_streams.h"
 #include "type_queries.h"
@@ -133,7 +134,6 @@ int peek_token(void);
 void cxx_finish_destructor_body(void);
 SdsSymbol *cxx_this_symbol(void);
 SdsExpression *make_variable_node(int);
-SdsExpression *make_indirection(SdsExpression *);
 int bb_eret(SdsExpression *);
 int report_message_0x12(char *Source);
 extern char str_no_return_value_at_closing_brace[];
@@ -187,7 +187,6 @@ void backend_begin_saved_codegen_context(void);
 extern char str_dofunc_dirty_stack[];
 extern int emitted_stack_pop_bytes;
 extern int requested_stack_pop_bytes;
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 void codexp(SdsInstructionRule *, SdsTypeHeader *);
 extern char str_extending_lives[];
 int extend_lives(void);

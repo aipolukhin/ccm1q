@@ -1,5 +1,6 @@
 /* Builds the adjustment-helper call for a method symbol and compiles it as a synthesized function. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "symbol_lookup.h"
 #include "frontend_scope.h"
@@ -27,7 +28,6 @@ int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_re
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *make_int_constant(unsigned int);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
 int parameter_bytes(SdsSymbol *);
 extern SdsExpression *cxx_saved_adjustment_expression;

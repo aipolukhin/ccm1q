@@ -6,12 +6,10 @@
 
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-SdsExpression *make_indirection(SdsExpression *);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_virtual_base_member(SdsSymbol *descriptor, SdsSymbol *base_type);
 char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_vbp_set[];
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
 void cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chain, int object_expression, SdsSymbol *descriptor, unsigned int *virtual_base_type_header, unsigned int byte_offset)
 {

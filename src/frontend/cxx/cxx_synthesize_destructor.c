@@ -6,7 +6,6 @@
 #include "symbol_kinds.h"
 
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 int has_side_effects(int);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -22,7 +21,6 @@ extern char str_ivbp[];
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
 unsigned int cxx_call_operator_delete(SdsExpression *node, SdsFunctionDescriptor *descriptor);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *make_int_constant(unsigned int);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader void_type_header;

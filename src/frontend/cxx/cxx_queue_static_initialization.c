@@ -1,5 +1,6 @@
 /* Queue the initializer assignment and its temporary cleanup. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 
@@ -8,8 +9,6 @@ SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 extern SdsSymbol *initializer_symbol;
 SdsExpression *make_address_of_function(int);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-SdsExpression *make_indirection(SdsExpression *);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
 extern int cxx_temporaries_pending;
 extern int initializer_has_code;

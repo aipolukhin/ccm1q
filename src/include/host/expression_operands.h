@@ -13,6 +13,14 @@ SdsExpression *copy_expression_tree(const void *source);
 SdsExpression *cxx_copy_stable_object_expression(const void *source);
 SdsExpression *decay_operand(void *operand_record);
 
+SdsExpression *make_typed_constant(unsigned int value, const void *type_header);
+SdsExpression *make_comma_expression(int opcode, void *left_operand, void *right_operand);
+SdsExpression *make_logical_not(void *operand_record);
+
+SdsExpression *make_assignment(int opcode, void *target, void *value);
+SdsExpression *make_indirection(void *operand_record);
+SdsExpression *make_unary_node(unsigned char opcode, void *operand, const void *type_header);
+
 unsigned int ccm_expression_identity(const SdsExpression *tree);
 
 #endif

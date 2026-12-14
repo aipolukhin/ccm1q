@@ -1,6 +1,7 @@
 /* Build an expression for a member exposed by an anonymous
  * union. Its alias identifies the common backing object. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
@@ -16,7 +17,6 @@ int lib_strcmp(const char *, const char *);
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 SdsTypeHeader *add_type_qualifier(SdsTypeHeader *, char, int);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *, unsigned int, SdsTypeHeader *);
-int make_indirection(unsigned char *);
 extern SdsNameListBlock *cxx_anonymous_member_paths;
 extern int cxx_anonymous_member_path_count;
 extern char identifier_text;

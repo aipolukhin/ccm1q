@@ -9,14 +9,12 @@ extern int multiply_method_a;
 extern int multiply_method_b;
 unsigned int make_negate(int);
 unsigned int make_temporary(unsigned char *);
-unsigned int make_assignment(int, int, int);
 extern char temporaries_closed;
 unsigned int has_side_effects(int);
 unsigned int make_int_constant(unsigned int);
 unsigned int make_shift_expression(int, int, int);
 unsigned int make_addition_expression(int, int);
 int effects_of(int);
-unsigned int make_comma_expression(int, int, int);
 int multiply_by_constant(int constant_node, int operand)
 {
   int result;
@@ -129,7 +127,7 @@ int multiply_by_constant(int constant_node, int operand)
           copy_type_header(operand_type, (const void *)operand);
           operand_temporary = make_temporary(operand_type);
           temporary_copy = (unsigned int)copy_expression_tree((const void *)operand_temporary);
-          product = make_assignment(EXPR_ASSIGN, temporary_copy, operand);
+          product = (int)make_assignment(EXPR_ASSIGN, (SdsExpression *)temporary_copy, (SdsExpression *)operand);
           operand = operand_temporary;
         }
         if ( !compiler_options.force_additive_constant_products && (compiler_options.force_subtractive_constant_products || sub_terms < add_terms) )
@@ -198,7 +196,7 @@ int multiply_by_constant(int constant_node, int operand)
     operand_effects = effects_of(operand);
     result = make_int_constant(0);
     if ( operand_effects )
-      return make_comma_expression(EXPR_COMMA, operand_effects, result);
+      return (int)make_comma_expression(EXPR_COMMA, (SdsExpression *)operand_effects, (SdsExpression *)result);
   }
   return result;
 }

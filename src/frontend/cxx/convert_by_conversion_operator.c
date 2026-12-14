@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 
 unsigned int find_conversion_operator(int, int, int *, unsigned char *, int *);
@@ -11,7 +12,6 @@ int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *,
 char cxx_report_ambiguous_lookup(int, int, int);
 int ccm_template_error(char *Source);
 extern char str_docnvop[];
-SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);

@@ -17,10 +17,8 @@ unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 int has_side_effects(int);
 SdsExpression *cxx_member_address(SdsExpression *);
-SdsExpression *make_indirection(SdsExpression *);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol *cxx_append_virtual_base_initializers(int, int, SdsSymbol *descriptor, SdsSymbol *, int);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -44,7 +42,6 @@ int check_const_assignments(int);
 int base_type_is_array(SdsTypeHeader *);
 SdsExpression *cxx_build_reference_member_copy(const SdsTypeHeader *, SdsExpression *, SdsExpression *);
 int header_is_function(SdsTypeHeader *type_header);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *destination_object, SdsExpression *source_object, int copy_flags, int assignment_operation);
 

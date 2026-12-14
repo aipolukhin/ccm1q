@@ -7,7 +7,6 @@
 #include "ir_action_codes.h"
 
 SdsAction *append_expression(int, int);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int ccm_template_error(char *Source);
 extern char str_bb_ebcc_unexpected_side[];
 int bb_beg(void);
@@ -16,7 +15,6 @@ void set_jump_target(int, int);
 int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
 extern char str_bb_ebcc[];
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 int return_third(int, int, int);
 int constant_condition(int, unsigned char *);
 int bb_ebcc(ccm1q_expression_view *condition)

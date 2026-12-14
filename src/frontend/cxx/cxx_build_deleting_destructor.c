@@ -9,7 +9,6 @@ SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 int has_side_effects(int expression);
 int make_temporary(SdsTypeHeader *type_header);
-SdsExpression *make_assignment(int operation, SdsExpression *left, SdsExpression *right);
 SdsExpression *make_int_constant(unsigned int value);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
 int check_const_assignments(int tree);
@@ -17,7 +16,6 @@ int effects_of(int effects_expression);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
-SdsExpression *make_comma_expression(int operation, SdsExpression *left, SdsExpression *right);
 SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address)
 {
     unsigned int cleanup_flags = 0;

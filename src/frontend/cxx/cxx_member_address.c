@@ -9,8 +9,6 @@ SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int cxx_is_class_conditional(const SdsExpression *);
 int make_temporary(SdsTypeHeader *);
-SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
-int make_comma_expression(int, unsigned char *, unsigned char *);
 SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 int has_side_effects(int);
 int cxx_note_addressed_symbol(SdsExpression *, int);
@@ -39,7 +37,7 @@ SdsExpression *cxx_member_address(SdsExpression *expression)
     SdsExpression *address_copy = copy_expression_tree((unsigned int *)address);
     unsigned char *temporary_copy = (unsigned char *)copy_expression_tree((unsigned int *)temporary);
     SdsExpression *assignment = make_assignment(EXPR_ASSIGN, temporary_copy, address_copy);
-    SdsExpression *sequence = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)temporary);
+    SdsExpression *sequence = make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)temporary);
     /* Keep the shared node address when replacing its contents. */
     copy_expression_record((unsigned int *)address, (const unsigned int *)sequence);
     address = copy_expression_tree((unsigned int *)temporary);
@@ -51,5 +49,5 @@ SdsExpression *cxx_member_address(SdsExpression *expression)
   }
   if ( address->opcode == EXPR_VARIABLE || address->opcode == EXPR_SYMBOL || address->opcode == EXPR_PC_RELATIVE_SYMBOL )
     cxx_note_addressed_symbol(address, 0);
-  return (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)address);
+  return make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)address);
 }

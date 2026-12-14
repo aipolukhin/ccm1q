@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 #include "options_file.h"
@@ -12,8 +13,6 @@ int ccm_raw_template_message(char *Source);
 extern char str_cannot_take_the_address_of_a_cas[];
 unsigned int make_address_of(SdsExpression *);
 unsigned int make_address_of_function(SdsExpression *);
-int make_indirection(unsigned char *);
-int make_logical_not(unsigned char *);
 unsigned int make_increment(SdsExpression *, unsigned int, unsigned int);
 unsigned int make_complement(SdsExpression *node);
 SdsExpression *cxx_parse_new_expression(int global_scope);
@@ -28,7 +27,6 @@ int unget_token(void);
 int sizeof_units(SdsTypeHeader *type_header);
 extern char str_sizeof_has_value_zero[];
 extern short char_type_width;
-int make_typed_constant(int, unsigned int *);
 extern SdsTypeHeader *sizeof_result_type;
 void normalize_constant(SdsExpression *node);
 SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_scope, int array_delete);
@@ -100,7 +98,7 @@ SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
       if ( compiler_options.dialect && cxx_resolve_unary_operator(token, &operand, pending_indirection, 0) )
         result = operand;
       else
-        result = (SdsExpression *)make_logical_not(operand);
+        result = make_logical_not(operand);
       break;
     case TOKEN_INCREMENT:
       operand = (SdsExpression *)parse_unary_value(operand_flags);
@@ -171,7 +169,7 @@ SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
         ccm_raw_template_message(str_sizeof_has_value_zero);
       if ( char_type_width > 1 )
         size_value /= (unsigned int)char_type_width;
-      operand = (SdsExpression *)make_typed_constant(size_value, sizeof_result_type);
+      operand = make_typed_constant(size_value, sizeof_result_type);
       normalize_constant(operand);
       result = operand;
       break;

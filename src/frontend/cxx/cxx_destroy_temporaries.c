@@ -18,11 +18,8 @@ SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *)
 extern SdsTypeHeader void_type_header;
 SdsExpression *make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
 SdsSymbol *cxx_find_temporary_companion(const SdsSymbol *);
-int make_indirection(unsigned char *);
-SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
 extern int cxx_temporaries_pending;
-int make_comma_expression(int, unsigned char *, unsigned char *);
 int make_temporary(SdsTypeHeader *);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value)
 {
@@ -45,14 +42,14 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int pres
       {
         cxx_check_member_access(destructor, 0, declaring_class, 0, 0, 0, 0);
         SdsExpression *argument = make_int_constant(2);
-        SdsExpression *address_copy = (SdsExpression *)cxx_copy_stable_object_expression((int)object_address);
+        SdsExpression *address_copy = cxx_copy_stable_object_expression(object_address);
         SdsExpression *call = cxx_build_implicit_object_call(destructor, address_copy, argument, &call_flags);
         int checked_call = check_const_assignments((int)call);
         destruction = (SdsExpression *)effects_of(checked_call);
       }
       else
       {
-        SdsExpression *address_copy = (SdsExpression *)cxx_copy_stable_object_expression((int)object_address);
+        SdsExpression *address_copy = cxx_copy_stable_object_expression(object_address);
         destruction = cxx_synthesize_destructor(declaring_class, address_copy, 2, 0, &call_flags);
       }
       if ( call_flags && destruction )
@@ -87,7 +84,7 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int pres
   if ( guard_initializers )
   {
     if ( expression )
-      expression = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)guard_initializers, (unsigned char *)expression);
+      expression = make_comma_expression(EXPR_COMMA, (unsigned char *)guard_initializers, (unsigned char *)expression);
     else
       expression = guard_initializers;
   }
@@ -97,7 +94,7 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int pres
     if ( !preserve_value || !*expression_slot || (*expression_slot)->opcode == EXPR_CONSTANT || (*expression_slot)->opcode == EXPR_SYMBOL )
     {
       if ( expression )
-        expression = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)destructions);
+        expression = make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)destructions);
       else
         expression = destructions;
     }
@@ -106,11 +103,11 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int pres
       saved_value = (SdsExpression *)make_temporary(&(*expression_slot)->type_header);
       unsigned char *destination = (unsigned char *)copy_expression_tree((unsigned int *)saved_value);
       SdsExpression *assignment = make_assignment(EXPR_ASSIGN, destination, expression);
-      expression = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)destructions);
+      expression = make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)destructions);
     }
   }
   if ( saved_value )
-    expression = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)saved_value);
+    expression = make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)saved_value);
   *expression_slot = expression;
   return expression;
 }

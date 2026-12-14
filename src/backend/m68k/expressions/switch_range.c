@@ -9,7 +9,6 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 unsigned int t_gror(SdsTypeHeader *type_header, unsigned int);
 int integer_class_of_size(int object_size);
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 extern unsigned int int_type_header[2];
 void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);

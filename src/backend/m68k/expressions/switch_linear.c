@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 #include "options_file.h"
 #include "switch_strategy.h"
 
 SdsExpression *backend_copy_expression_node(const void *);
-int make_typed_constant(int value, const SdsTypeHeader *type);
 int make_node(char opcode, int left, int right, int result_type);
 extern SdsTypeHeader int_type_header;
 int lib_sprintf(char *buffer, const char *format, ...);
@@ -43,8 +43,8 @@ void switch_linear(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block,
           break;
       }
       SdsExpression *copy = backend_copy_expression_node(selector);
-      int constant = make_typed_constant(value, &selector_type);
-      SdsExpression *condition = (SdsExpression *)make_node(EXPR_EQUAL, (int)copy, constant, (int)&int_type_header);
+      SdsExpression *constant = make_typed_constant(value, &selector_type);
+      SdsExpression *condition = (SdsExpression *)make_node(EXPR_EQUAL, (int)copy, (int)constant, (int)&int_type_header);
       char comment[68];
       lib_sprintf(comment, str_case_0x, value << shift, value << shift);
       emit_conditional_branch(&condition->type_header, label, comment);

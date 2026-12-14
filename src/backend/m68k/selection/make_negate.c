@@ -5,7 +5,6 @@
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 unsigned int negate_fp(unsigned int *, unsigned int *);
 void normalize_constant(SdsExpression *node);
 int report_error_with_text(char *Format, int);
@@ -29,7 +28,7 @@ SdsExpression *make_negate(SdsExpression *operand)
     promoted_node = promoted_operand;
     if ( promoted_operand->opcode != EXPR_CONSTANT || (promoted_node->flags & 8) != 0 )
     {
-      return make_unary_node(EXPR_NEGATE, (unsigned int)promoted_operand, promoted_node);
+      return make_unary_node(EXPR_NEGATE, promoted_operand, promoted_node);
     }
     else
     {

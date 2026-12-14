@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "object_uses.h"
 #include "flow_labels.h"
 #include "branch_folding.h"
@@ -11,7 +12,6 @@ unsigned int dump_blocks(int *);
 int poll_break(void);
 extern int poll_break_counter;
 int *rebuild_block_items(unsigned int *);
-SdsExpression *make_logical_not(SdsExpression *);
 int add_predecessors(int, int);
 int is_empty_jump_block(int);
 int falls_into(unsigned int *, int);

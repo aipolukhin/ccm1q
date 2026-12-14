@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *make_logical_not(SdsExpression *);
 ccm1q_expression_view *negate_in_place(ccm1q_expression_view *destination)
 {
   SdsExpression *copy;

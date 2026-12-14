@@ -14,7 +14,6 @@ void normalize_constant(SdsExpression *node);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
-int make_typed_constant(int, unsigned int *);
 SdsExpression *make_multiplication_expression(SdsExpression *, SdsExpression *);
 extern char no_pointer_scaling;
 int report_error_with_text(char *Format, int);
@@ -31,7 +30,7 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
   SdsExpression *pointer_offset_sum;
   SdsExpression *pointer_offset_sum_int;
   SdsExpression *converted_right;
-  int scale_constant;
+  SdsExpression *scale_constant;
   SdsTypeHeader *offset_type;
   SdsExpression *swap_integer_left;
   SdsExpression *swap_left;
@@ -111,7 +110,7 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
         {
           pointee_size = backend_type_size_bytes(&result_type);
           scale_constant = make_typed_constant(pointee_size, pointer_int_type);
-          right_node = make_multiplication_expression(right_node, (SdsExpression *)scale_constant);
+          right_node = make_multiplication_expression(right_node, scale_constant);
         }
         right_type = &right_node->type_header;
         if ( (left_node->opcode == EXPR_SYMBOL || left_node->opcode == EXPR_PC_RELATIVE_SYMBOL)

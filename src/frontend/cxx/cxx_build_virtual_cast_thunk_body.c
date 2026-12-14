@@ -1,12 +1,12 @@
 /* Builds a synthesized body for construction, destruction, copy construction or assignment. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsExpression *make_variable_node(int);
-SdsExpression *make_indirection(SdsExpression *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern SdsScopeEntry *scope_stack_top;

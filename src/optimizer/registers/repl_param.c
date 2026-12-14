@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
@@ -11,23 +12,21 @@ void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int eve
 extern char str_repl_param_2[];
 int make_register_node(int, unsigned int *);
 int frame_off(int, int);
-int make_indirection(unsigned char *);
-unsigned int make_assignment(int, int, SdsExpression *node);
 int argument_promotion_code(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 void repl_param(SdsAction *parameter_context)
 {
   unsigned char *parameter_address;
-  unsigned int register_assignment;
+  SdsExpression *register_assignment;
   unsigned char *parameter_home_address;
   unsigned char *passed_address;
   SdsExpression *passed_value;
-  unsigned int promoted_assignment;
+  SdsExpression *promoted_assignment;
   unsigned char promoted_type[8];
-  int parameter_target;
+  SdsExpression *parameter_target;
   SdsTypeHeader target_type;
   SdsExpression *converted_value;
-  int register_target;
+  SdsExpression *register_target;
   SdsExpression *parameter_read;
   SdsAction *context;
   signed char location_class[4];
@@ -65,11 +64,11 @@ void repl_param(SdsAction *parameter_context)
       if ( location_class[0] == 97 )
       {
         entry_action->kind = SDS_ACTION_ASSIGN_PARAMETER;
-        register_target = make_register_node(location_value, &parameter_analysis->type_header.kind_qualifiers);
+        register_target = (SdsExpression *)make_register_node(location_value, &parameter_analysis->type_header.kind_qualifiers);
         parameter_address = (unsigned char *)frame_off(parameter_analysis->parameter_offset, (int)&parameter_analysis->type_header);
-        parameter_read = (SdsExpression *)make_indirection(parameter_address);
+        parameter_read = make_indirection(parameter_address);
         register_assignment = make_assignment(EXPR_ASSIGN, register_target, parameter_read);
-        entry_action->payload = register_assignment;
+        entry_action->payload = (unsigned int)register_assignment;
       }
     }
     else if ( entry_action->kind == SDS_ACTION_CONVERT_PARAMETER )
@@ -79,7 +78,7 @@ void repl_param(SdsAction *parameter_context)
       promoted_type[1] = 0;
       if ( location_class[0] == 97 )
       {
-        parameter_target = make_register_node(location_value, &target_type);
+        parameter_target = (SdsExpression *)make_register_node(location_value, &target_type);
       }
       else
       {
@@ -91,7 +90,7 @@ void repl_param(SdsAction *parameter_context)
       converted_value = backend_convert_expression_type(passed_value, &target_type);
       entry_action->kind = SDS_ACTION_ASSIGN_PARAMETER;
       promoted_assignment = make_assignment(EXPR_ASSIGN, parameter_target, converted_value);
-      entry_action->payload = promoted_assignment;
+      entry_action->payload = (unsigned int)promoted_assignment;
     }
   }
   else

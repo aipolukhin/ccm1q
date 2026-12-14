@@ -1,40 +1,30 @@
 #include "compiler_abi.h"
 #include "expression_operands.h"
-#include "type_queries.h"
 #include "options_file.h"
-#include "compiler_operators.h"
+#include "type_queries.h"
 
-int ccm_header_base_step(int, int);
-unsigned int make_unary_node(char, unsigned char *, unsigned char *);
-int ccm_raw_template_message(char *Source);
+void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
+int ccm_raw_template_message(char *message);
 extern char str_cannot_access_zero_sized_object[];
-int make_int_constant(int);
-int sizeof_units(unsigned char *);
+int make_int_constant(int value);
+int sizeof_units(SdsTypeHeader *type_header);
 extern char str_need_pointer_operand_for_o_3[];
-int make_indirection(unsigned char *operand)
-{
-  unsigned char pointee_type[8];
-  unsigned char *pointer_header;
-  unsigned char *pointer_operand;
 
-  pointer_operand = decay_operand(operand);
-  pointer_header = pointer_operand;
-  if ( header_is_pointer(pointer_operand) )
-  {
-    ccm_header_base_step((int)pointer_header, (int)pointee_type);
-    if ( ccm_derivation_kind(pointee_type) || compiler_options.dialect && is_struct_or_union_type(pointee_type) || sizeof_units(pointee_type) )
-    {
-      return make_unary_node(EXPR_INDIRECTION, pointer_operand, pointee_type);
-    }
-    else
-    {
-      ccm_raw_template_message(str_cannot_access_zero_sized_object);
-      return make_int_constant(0);
-    }
-  }
-  else
-  {
+SdsExpression *make_indirection(void *record)
+{
+  SdsExpression *pointer = decay_operand(record);
+  if (!header_is_pointer(&pointer->type_header)) {
     ccm_raw_template_message(str_need_pointer_operand_for_o_3);
-    return make_int_constant(0);
+    return (SdsExpression *)make_int_constant(0);
   }
+
+  SdsTypeHeader pointee_type;
+  ccm_header_base_step(&pointer->type_header, &pointee_type);
+  if (ccm_derivation_kind(&pointee_type) ||
+      (compiler_options.dialect && is_struct_or_union_type(&pointee_type)) ||
+      sizeof_units(&pointee_type))
+    return make_unary_node(EXPR_INDIRECTION, pointer, &pointee_type);
+
+  ccm_raw_template_message(str_cannot_access_zero_sized_object);
+  return (SdsExpression *)make_int_constant(0);
 }

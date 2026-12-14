@@ -28,9 +28,6 @@ int cxx_vtable_pointer_offset(SdsSymbol *record);
 SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-SdsExpression *make_indirection(SdsExpression *);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int cxx_append_vtable_initializer(SdsSymbol *table_owner, SdsSymbol *class_record, SdsSymbol *base_subobject, SdsExpression *object_expression, SdsExpression **assignments);
 
 int cxx_append_vtable_initializer(

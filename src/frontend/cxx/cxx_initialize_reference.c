@@ -30,13 +30,11 @@ int make_symbol_value(int, int, int);
 int make_temporary(SdsTypeHeader *);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
 SdsExpression *make_variable_node(int);
-SdsExpression *make_indirection(SdsExpression *);
 int cxx_queue_declared_object_destructor(SdsSymbol *, int);
 int cxx_type_needs_destruction(SdsTypeHeader *);
 extern SdsSymbol *initializer_symbol;
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
-SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
 int cxx_is_class_temporary(const SdsExpression *);
 int cxx_passes_class_copy(const SdsTypeHeader *);
 extern int initializer_has_code;
@@ -45,7 +43,6 @@ extern SdsNameListBlock *initializer_pending_count;
 extern SdsNameListBlock *cxx_static_constructor_list;
 extern int initializer_not_file_scope;
 SdsExpression *backend_copy_expression_node(const void *);
-int make_comma_expression(int, unsigned char *, unsigned char *);
 int header_is_function(SdsTypeHeader *);
 int base_type_is_array(unsigned char *);
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
@@ -143,7 +140,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
   {
     unsigned short *copy = copy_expression_tree((unsigned int *)temporary);
     SdsExpression *address = make_address_of_function((int)copy);
-    return (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)initializer, (unsigned char *)address);
+    return make_comma_expression(EXPR_COMMA, (unsigned char *)initializer, (unsigned char *)address);
   }
   if ( initializer_not_file_scope )
   {

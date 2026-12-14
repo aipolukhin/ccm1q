@@ -17,8 +17,6 @@ extern char str_assignment_operator_4[];
 extern char str_copy_constructor_4[];
 SdsExpression *cxx_call_with_implicit_object(SdsSymbol *, SdsExpression *, SdsExpression *);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
-SdsExpression *make_indirection(SdsExpression *);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 int check_const_assignments(int);
 SdsExpression *effects_of(int);
 SdsExpression *cxx_call_or_synthesize_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, unsigned int copy_flags, int assignment_operation, int access_checked);

@@ -1,5 +1,6 @@
 /* Resolves a member reference in the current class context and builds the implicit object operand or records the method call state. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 
@@ -12,7 +13,6 @@ int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, Sd
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 extern SdsSymbol *cxx_current_class;
 SdsExpression *make_variable_node(int);
-SdsExpression *make_indirection(SdsExpression *);
 extern int cxx_call_object_flags;
 extern int cxx_call_object;
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);

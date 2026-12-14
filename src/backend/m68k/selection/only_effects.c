@@ -3,7 +3,6 @@
 #include "record_copy.h"
 #include "compiler_operators.h"
 
-unsigned int make_comma_expression(int, unsigned int, int);
 int ispvol(int);
 int make_node(char, int, int, int);
 int effects_of(int);
@@ -11,7 +10,7 @@ int ccm1q_table_failure(char *Format, int);
 extern char str_i_only_effects[];
 int only_effects(int effects_expression, unsigned int *pending_out)
 {
-  int pending_list;
+  SdsExpression *pending_list;
   int third_effects;
   unsigned int *right_effects;
   int middle_effects;
@@ -23,13 +22,13 @@ int only_effects(int effects_expression, unsigned int *pending_out)
 
   if ( !expression )
     return 0;
-  pending_list = expression->pending_effects;
+  pending_list = (SdsExpression *)expression->pending_effects;
   if ( pending_list )
   {
     if ( *pending_out )
-      *pending_out = make_comma_expression(EXPR_COMMA, *pending_out, pending_list);
+      *pending_out = (unsigned int)make_comma_expression(EXPR_COMMA, (SdsExpression *)*pending_out, pending_list);
     else
-      *pending_out = pending_list;
+      *pending_out = (unsigned int)pending_list;
     expression->pending_effects = 0;
   }
   decayed_node = decay_operand((unsigned char *)expression);

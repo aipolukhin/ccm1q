@@ -5,13 +5,10 @@
 #include "compiler_operators.h"
 
 SdsExpression *cxx_member_address(SdsExpression *);
-SdsExpression *make_indirection(SdsExpression *);
 int ispvol(SdsTypeHeader *source);
 int has_side_effects(int);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsExpression *make_int_constant(unsigned int);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int ccm_raw_template_message(char *Source);
 extern char str_invalid_operand_for_or[];
 int header_is_scalar(SdsTypeHeader *type_header);

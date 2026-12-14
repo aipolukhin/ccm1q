@@ -1,5 +1,6 @@
 /* Emit allocation and ordered virtual-base, direct-base, vtable, and member initialization before the constructor body. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "flow_blocks.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
@@ -19,11 +20,8 @@ SdsSymbol *cxx_this_symbol(void);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 SdsExpression *make_variable_node(int symbol_entry);
-SdsExpression *make_indirection(SdsExpression *operand);
 int cxx_allocate_single_object(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-SdsExpression *make_assignment(int operation, SdsExpression *left, SdsExpression *right);
-int make_logical_not(unsigned char *expression);
 int bb_ebcc(ccm1q_expression_view *condition);
 int bb_beg(void);
 SdsExpression *make_int_constant(unsigned int value);
@@ -126,12 +124,12 @@ static void emit_constructor_allocation(SdsSymbol *this_symbol, SdsExpression *t
 
     /* Enter construction for an existing object or after a successful allocation. */
     SdsExpression *object = constructor_this_value(this_symbol);
-    int is_null = make_logical_not((unsigned char *)object);
-    int has_object = make_logical_not((unsigned char *)is_null);
+    SdsExpression *is_null = make_logical_not(object);
+    SdsExpression *has_object = make_logical_not(is_null);
     int existing_object = bb_ebcc((ccm1q_expression_view *)has_object);
     bb_beg();
-    int allocation_failed = make_logical_not((unsigned char *)assignment);
-    int allocation_succeeded = make_logical_not((unsigned char *)allocation_failed);
+    SdsExpression *allocation_failed = make_logical_not(assignment);
+    SdsExpression *allocation_succeeded = make_logical_not(allocation_failed);
     int new_object = bb_ebcc((ccm1q_expression_view *)allocation_succeeded);
     bb_beg();
     bb_eret(backend_convert_expression_type(make_int_constant(0), this_type));
@@ -175,6 +173,6 @@ static SdsExpression *virtual_base_initialization(SdsSymbol *this_symbol, SdsExp
     class_type->derivation_count = 0;
     SdsExpression *skip = backend_convert_expression_type(make_int_constant(0), class_type);
     sequence = backend_convert_expression_type(sequence, class_type);
-    int should_initialize = make_logical_not((unsigned char *)flags_value);
+    SdsExpression *should_initialize = make_logical_not(flags_value);
     return make_conditional((unsigned char *)should_initialize, sequence, skip);
 }

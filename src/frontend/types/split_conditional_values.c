@@ -7,7 +7,6 @@
 
 SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *, SdsAction *);
 int bbl_aexp(int, SdsExpression *);
-SdsExpression *make_logical_not(SdsExpression *);
 int bbl_ebcc(int, ccm1q_expression_view *, unsigned int *);
 int bbl_beg(int);
 int backend_type_class(SdsTypeHeader *type_header);
@@ -15,11 +14,8 @@ SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_non
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *make_address_node(SdsTypeHeader *source);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int ccm1q_record_existing(int);
 void set_jump_target(int, int);
-SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsAction *split_item,
                                        SdsExpression *tree_node, int parent_opcode, unsigned int *changed_flags)
 {

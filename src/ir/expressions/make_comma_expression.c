@@ -1,13 +1,12 @@
 /* Build the comma expression and preserve pending effects from both operands. */
 #include "compiler_abi.h"
 #include "expression_operands.h"
-#include "record_copy.h"
 #include "compiler_operators.h"
 
 int effects_of(int);
 int make_node(char, int, int, int);
 
-int make_comma_expression(int comma_opcode, unsigned char *left_operand, unsigned char *right_operand)
+SdsExpression *make_comma_expression(int comma_opcode, void *left_operand, void *right_operand)
 {
   SdsExpression *left = decay_operand(left_operand);
   SdsExpression *right = decay_operand(right_operand);
@@ -15,20 +14,19 @@ int make_comma_expression(int comma_opcode, unsigned char *left_operand, unsigne
   if (comma_opcode != EXPR_COMMA_KEEP_OPERANDS) {
     left = (SdsExpression *)effects_of((int)left);
     if (!left)
-      return (int)right;
+      return right;
 
     if (left->pending_effects) {
-      unsigned char *effects = (unsigned char *)left->pending_effects;
+      SdsExpression *effects = (SdsExpression *)left->pending_effects;
       left->pending_effects = 0;
-      left = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)left, effects);
+      left = make_comma_expression(EXPR_COMMA, left, effects);
     }
     right_pending = right->pending_effects;
     right->pending_effects = 0;
   }
 
-  SdsTypeHeader right_type;
-  copy_type_header(&right_type, &right->type_header);
+  SdsTypeHeader right_type = right->type_header;
   SdsExpression *comma = (SdsExpression *)make_node(comma_opcode, (int)left, (int)right, (int)&right_type);
   comma->pending_effects = right_pending;
-  return (int)comma;
+  return comma;
 }

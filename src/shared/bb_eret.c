@@ -7,11 +7,9 @@
 #include "ir_action_codes.h"
 
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsAction *add_statement_expression(int);
 int return_third(int, int, int);
 SdsAction *append_expression(int, int);
-SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
 int ccm_template_error(char *Source);
 extern char str_bb_eret_unexpected_side[];

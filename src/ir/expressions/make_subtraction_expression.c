@@ -10,7 +10,6 @@ void normalize_constant(SdsExpression *node);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader *pointer_difference_type;
 int backend_type_size_bytes(SdsTypeHeader *type_header);
-int make_typed_constant(int, unsigned int *);
 int make_division_expression(SdsExpression *node, SdsExpression *, int);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int ccm_raw_template_message(char *Source);
@@ -72,7 +71,7 @@ SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *
       right_address = convert_for_address(right_node, address_int_type);
       difference_type = pointer_difference_type;
       element_size = backend_type_size_bytes(&pointee_or_common_type);
-      element_size_constant = (SdsExpression *)make_typed_constant(element_size, address_int_type);
+      element_size_constant = make_typed_constant(element_size, address_int_type);
       address_difference = make_subtraction_expression(left_address, right_address);
       element_difference = (SdsExpression *)make_division_expression(address_difference, element_size_constant, 1);
       return backend_convert_expression_type(element_difference, difference_type);

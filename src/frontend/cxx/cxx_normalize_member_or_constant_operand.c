@@ -1,11 +1,11 @@
 /* Lower an indirect member reference or constant symbol for the backend. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
 SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 extern char second_frame_used;
 int derivation_has_kind16(SdsTypeHeader *type_header);
 void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot)

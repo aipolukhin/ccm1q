@@ -12,7 +12,6 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
 SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
-SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 extern SdsTypeHeader *sizeof_result_type;
 unsigned int cxx_build_vector_new_delete_call(int, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *, int);
 int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags)
