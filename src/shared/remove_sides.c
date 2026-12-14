@@ -596,7 +596,7 @@ finish_assignment_value:
     operand_saved = make_assignment(EXPR_ASSIGN, operand_temporary_copy, operand_value);
     operand_with_effects = make_comma_expression(EXPR_COMMA, operand_saved, operand_effects);
     operand_value = make_comma_expression(EXPR_COMMA, operand_with_effects, value_temporary);
-    operand->left_operand = (SdsDerivationEntry *)operand_value;
+    operand->left_operand = operand_value;
   }
   if ( tree_opcode == EXPR_CALL_WITH_ARGUMENTS )
     tree_node->right_operand = operand;

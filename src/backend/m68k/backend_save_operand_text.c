@@ -8,7 +8,7 @@ int malloc_or_fatal(size_t Size);
 char *lib_strcpy(char *Destination, const char *Source);
 char *backend_save_operand_text(char *source_text)
 {
-  unsigned char *heap_record;
+  char *heap_record;
   signed int record_bytes;
   int slot_index;
   char *slot;
@@ -24,10 +24,10 @@ char *backend_save_operand_text(char *source_text)
   if ( slot_index >= 10 )
   {
 allocate_heap_text_record:
-    heap_record = (unsigned char *)malloc_or_fatal(record_bytes);
+    heap_record = (char *)malloc_or_fatal(record_bytes);
     *heap_record = 2;
     heap_text = heap_record + 1;
-    lib_strcpy(heap_record + 1, source_text);
+    lib_strcpy(heap_text, source_text);
     return heap_text;
   }
   else

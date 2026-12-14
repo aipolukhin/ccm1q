@@ -1,9 +1,9 @@
 /* Convert a character through the compiler's ASCII digit table. */
 #include "compiler_abi.h"
+#include "ascii_text.h"
 
 extern char lowercase_hex_digits[];
 char *lib_strchr(const char *text, int character);
-int ascii_lower(int character);
 int hex_digit_value(int character)
 {
     if (!character)

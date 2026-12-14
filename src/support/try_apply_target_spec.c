@@ -2,6 +2,7 @@
  * specification keeps the current processor. The caller chooses whether
  * to retain the current family's option bits. */
 #include "compiler_abi.h"
+#include "ascii_text.h"
 #include "target_profile.h"
 
 extern const SdsTargetEntry target_table[];
@@ -9,7 +10,6 @@ extern const unsigned short target_family_masks[TARGET_FAMILY_COUNT];
 extern short target_magic;
 extern int target_index_word;
 extern char m32r_target_prefix[];
-int compare_folded_n(unsigned char *left, char *right, int count);
 int find_target_entry(char *name);
 int trgt_init(short magic, int index);
 char *lib_strchr(const char *text, int character);
@@ -19,7 +19,7 @@ int try_apply_target_spec(char *text, int replace_family_options)
     unsigned short option_bits = 0;
     int processor_index = -1;
     unsigned int family = 0;
-    int m32r = compare_folded_n((unsigned char *)text, m32r_target_prefix, 4) == 0;
+    int m32r = compare_folded_n(text, m32r_target_prefix, 4) == 0;
     for (char *part = text; part && *part;) {
         int index = find_target_entry(part);
         if (index < 0)

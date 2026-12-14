@@ -11,7 +11,6 @@ extern int scanned_token;
 extern char first_token_buffer;
 extern int spare_token;
 extern char second_token_buffer;
-extern char srcpath_directory;
 int set_source_stream(FILE *stream, int first_line);
 short get_token(void);
 int unget_token_words(void);
@@ -22,10 +21,8 @@ extern char saved_name_known;
 extern int diagnostic_position_alternate;
 char *lib_getcwd(char *output, int capacity);
 
-char *begin_source_file(CompilerStream *source_stream, char *presumed_source, int keyword_mode)
+void begin_source_file(CompilerStream *source_stream, char *presumed_source, int keyword_mode)
 {
-  char *result;
-
   position_saved = 0;
   presumed_name_known = 0;
   presumed_name_depth = 0;
@@ -33,7 +30,7 @@ char *begin_source_file(CompilerStream *source_stream, char *presumed_source, in
   listing_last_line = 0;
   scanned_token = (int)&first_token_buffer;
   spare_token = (int)&second_token_buffer;
-  srcpath_directory = 0;
+  srcpath_directory[0] = 0;
   presumed_file_name[0] = 0;
   source_file_name[0] = 0;
   set_source_stream(source_stream, 1);
@@ -45,8 +42,6 @@ char *begin_source_file(CompilerStream *source_stream, char *presumed_source, in
   lib_strcpy(saved_source_file_name, source_file_name);
   saved_name_known = presumed_name_known;
   diagnostic_position_alternate = diagnostic_position;
-  result = (char *)srcpath_directory;
-  if ( !srcpath_directory )
-    return lib_getcwd(&srcpath_directory, PRESUMED_SOURCE_LIMIT);
-  return result;
+  if (!srcpath_directory[0])
+    lib_getcwd(srcpath_directory, PRESUMED_SOURCE_LIMIT);
 }

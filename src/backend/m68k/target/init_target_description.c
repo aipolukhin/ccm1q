@@ -63,7 +63,6 @@ void select_arithmetic_and_condition_rules(void);
 void select_assignment_and_conversion_rules(void);
 extern char float_rules_flag;
 int select_fpu_rule_tables(void);
-int select_fpu_assign_tables(void);
 extern char literal_fold_mode;
 extern char *ccm_fragment_x;
 extern char call_fragment_x_text[];

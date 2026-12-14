@@ -1,5 +1,5 @@
 /* Fold uppercase ASCII and leave other values unchanged. */
-#include "compiler_abi.h"
+#include "ascii_text.h"
 
 int ascii_lower(int character)
 {

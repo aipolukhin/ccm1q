@@ -1,5 +1,6 @@
 /* Resolves a member reference in the current class context and builds the implicit object operand or records the method call state. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
@@ -19,7 +20,6 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
-SdsTypeHeader *add_type_qualifier(SdsTypeHeader *type_header, char, int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int header_is_function(SdsTypeHeader *type_header);
@@ -90,9 +90,9 @@ SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
       copy_type_header(&replacement_type, &member_out->type_header.kind_qualifiers);
       ccm_header_base_step(&member_or_this_record->type_header, &method_type);
       if ( ccm_qualifier_test(&method_type, 0x40u, 1u) )
-        add_type_qualifier(&replacement_type, 64, 1);
+        add_type_qualifier(&replacement_type, CCM1Q_TYPE_CONST, SDS_DERIVATION_CONST);
       if ( ccm_qualifier_test(&method_type, 0x80u, 2u) )
-        add_type_qualifier(&replacement_type, 128, 2);
+        add_type_qualifier(&replacement_type, CCM1Q_TYPE_VOLATILE, SDS_DERIVATION_VOLATILE);
       return (SdsExpression *)cxx_make_offset_argument_pair(object_address, byte_offset, &replacement_type);
     }
   }

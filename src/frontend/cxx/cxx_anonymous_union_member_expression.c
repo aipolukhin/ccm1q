@@ -1,6 +1,7 @@
 /* Build an expression for a member exposed by an anonymous
  * union. Its alias identifies the common backing object. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -15,7 +16,6 @@ SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
 char ccm_template_error(const char *);
 int lib_strcmp(const char *, const char *);
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-SdsTypeHeader *add_type_qualifier(SdsTypeHeader *, char, int);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *, unsigned int, SdsTypeHeader *);
 extern SdsNameListBlock *cxx_anonymous_member_paths;
 extern int cxx_anonymous_member_path_count;
@@ -48,9 +48,9 @@ SdsExpression *cxx_anonymous_union_member_expression(const SdsSymbol *alias)
 
     SdsTypeHeader member_type = member->type_header;
     if (ccm_qualifier_test(&union_type, 0x40, 1))
-        add_type_qualifier(&member_type, 0x40, 1);
+        add_type_qualifier(&member_type, CCM1Q_TYPE_CONST, SDS_DERIVATION_CONST);
     if (ccm_qualifier_test(&union_type, 0x80, 2))
-        add_type_qualifier(&member_type, (char)0x80, 2);
+        add_type_qualifier(&member_type, CCM1Q_TYPE_VOLATILE, SDS_DERIVATION_VOLATILE);
     SdsExpression *offset = cxx_make_offset_argument_pair(base_address, 0, &member_type);
     return (SdsExpression *)make_indirection((unsigned char *)offset);
 }

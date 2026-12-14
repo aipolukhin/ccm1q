@@ -16,6 +16,7 @@
 #include "frontend_scope.h"
 #include "instruction_rules.h"
 #include "inline_assembly.h"
+#include "listing_text.h"
 #include "memory_options.h"
 #include "pragma_directives.h"
 #include "scanner_keywords.h"
@@ -2357,7 +2358,7 @@ static uint32_t presumed_name_depth CCM1Q_DATA_AT(presumed_name_depth) = 0;
 CCM1Q_ZERO_SPAN(4);
 static char presumed_file_name_storage[SOURCE_NAME_STORAGE] CCM1Q_DATA_AT(presumed_file_name_storage) = {0};
 static char source_file_name_storage[SOURCE_NAME_STORAGE] CCM1Q_DATA_AT(source_file_name_storage) = {0};
-static char srcpath_directory[1028] CCM1Q_DATA_AT(srcpath_directory) = {0};
+static char srcpath_directory_storage[1028] CCM1Q_DATA_AT(srcpath_directory) = {0};
 static uint32_t listing_line_offset CCM1Q_DATA_AT(listing_line_offset) = 0;
 static uint32_t listing_last_line CCM1Q_DATA_AT(listing_last_line) = 0;
 static uint32_t source_listing_stream CCM1Q_DATA_AT(source_listing_stream) = 0;
@@ -9345,22 +9346,35 @@ static SdsInstructionRule unsigned_word_fmove_assignment_form CCM1Q_DATA_AT(unsi
 static SdsInstructionRule unsigned_long_fmove_assignment_form CCM1Q_DATA_AT(unsigned_long_fmove_assignment_form) =
     RULE(M68K_CLASSES_FLOATS, RULE_SIZE_SET_UNSPECIFIED, EXPR_ASSIGN, 14, TEMPORARY_INTEGER,
          floating_register_operand_rules, fpu_unsigned_long_operand_choices_rules, move_l_r_1_bchg_l_31_1_fmove);
-static const void * fpu_conversion_rules CCM1Q_DATA_AT(fpu_conversion_rules) = fmove_s_from_wide_rule_data;
-static const void * fpu_conversion_first_choice CCM1Q_DATA_AT(fpu_conversion_first_choice) = fmove_d_from_single_rule_data;
-static const void * fpu_conversion_other_choices[11] CCM1Q_DATA_AT(fpu_conversion_other_choices) = {
-    fpu_truncate_and_store_byte_form_data, fpu_truncate_and_store_word_form_data, fpu_truncate_and_store_long_form_data,
-    fpu_truncate_and_store_unsigned_long_form_data, fpu_truncate_and_store_unsigned_operand_form_data, signed_byte_fmove_assignment_form_data,
-    signed_word_fmove_assignment_form_data, signed_long_fmove_assignment_form_data, unsigned_byte_fmove_assignment_form_data,
-    unsigned_word_fmove_assignment_form_data, unsigned_long_fmove_assignment_form_data,
+static SdsInstructionRule *fpu_conversion_rules_storage[] CCM1Q_DATA_AT(fpu_conversion_rules) = {
+    (SdsInstructionRule *)fmove_s_from_wide_rule_data,
+    (SdsInstructionRule *)fmove_d_from_single_rule_data,
+    (SdsInstructionRule *)fpu_truncate_and_store_byte_form_data,
+    (SdsInstructionRule *)fpu_truncate_and_store_word_form_data,
+    (SdsInstructionRule *)fpu_truncate_and_store_long_form_data,
+    (SdsInstructionRule *)fpu_truncate_and_store_unsigned_long_form_data,
+    (SdsInstructionRule *)fpu_truncate_and_store_unsigned_operand_form_data,
+    (SdsInstructionRule *)signed_byte_fmove_assignment_form_data,
+    (SdsInstructionRule *)signed_word_fmove_assignment_form_data,
+    (SdsInstructionRule *)signed_long_fmove_assignment_form_data,
+    (SdsInstructionRule *)unsigned_byte_fmove_assignment_form_data,
+    (SdsInstructionRule *)unsigned_word_fmove_assignment_form_data,
+    (SdsInstructionRule *)unsigned_long_fmove_assignment_form_data,
+    0,
 };
-CCM1Q_ZERO_SPAN(4);
-static const void * fpu_library_fintrz_conversion_rules CCM1Q_DATA_AT(fpu_library_fintrz_conversion_rules) = fmove_s_from_wide_rule_data;
-static const void * fpu_library_truncation_other_choices[9] CCM1Q_DATA_AT(fpu_library_truncation_other_choices) = {
-    fmove_d_from_single_rule_data, library_truncate_signed_float_form_data, library_truncate_unsigned_float_form_data,
-    signed_byte_fmove_assignment_form_data, signed_word_fmove_assignment_form_data, signed_long_fmove_assignment_form_data,
-    unsigned_byte_fmove_assignment_form_data, unsigned_word_fmove_assignment_form_data, unsigned_long_fmove_assignment_form_data,
+static SdsInstructionRule *fpu_library_fintrz_conversion_rules_storage[] CCM1Q_DATA_AT(fpu_library_fintrz_conversion_rules) = {
+    (SdsInstructionRule *)fmove_s_from_wide_rule_data,
+    (SdsInstructionRule *)fmove_d_from_single_rule_data,
+    (SdsInstructionRule *)library_truncate_signed_float_form_data,
+    (SdsInstructionRule *)library_truncate_unsigned_float_form_data,
+    (SdsInstructionRule *)signed_byte_fmove_assignment_form_data,
+    (SdsInstructionRule *)signed_word_fmove_assignment_form_data,
+    (SdsInstructionRule *)signed_long_fmove_assignment_form_data,
+    (SdsInstructionRule *)unsigned_byte_fmove_assignment_form_data,
+    (SdsInstructionRule *)unsigned_word_fmove_assignment_form_data,
+    (SdsInstructionRule *)unsigned_long_fmove_assignment_form_data,
+    0,
 };
-CCM1Q_ZERO_SPAN(4);
 static char text_l_r_8[12] CCM1Q_DATA_AT(text_l_r_8) = "{$l}{$r}";
 static char text_l_r_10[12] CCM1Q_DATA_AT(text_l_r_10) = "{$l}{$r}";
 static char text_l_r_12[12] CCM1Q_DATA_AT(text_l_r_12) = "{$l}{$r}";
@@ -10282,7 +10296,10 @@ static uint32_t physical_source_stream_storage CCM1Q_DATA_AT(physical_source_str
 CCM1Q_ZERO_SPAN(4);
 static int32_t source_position_stack CCM1Q_DATA_AT(source_position_stack) = 0;
 CCM1Q_ZERO_SPAN(4);
-static uint8_t listing_line_cache[508] CCM1Q_DATA_AT(listing_line_cache) = {0};
+static struct {
+    SdsListingLineCache line;
+    unsigned char operand_text[10 * 50];
+} listing_text_storage CCM1Q_DATA_AT(listing_line_cache) = {0};
 static uint32_t char_constant_cursor CCM1Q_DATA_AT(char_constant_cursor) = 0;
 static uint32_t recording_stream_at_unget_storage CCM1Q_DATA_AT(recording_stream_at_unget_storage) = 0;
 static uint32_t char_constant_next_cell CCM1Q_DATA_AT(char_constant_next_cell) = 0;

@@ -1,5 +1,6 @@
 /* Match instruction rules for the entire expression and materialize deferred operands. */
 #include "ccm_backend_views.h"
+#include "expression_operands.h"
 #include "driver_streams.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -71,7 +72,6 @@ int assign_bit_field(SdsExpression *);
 extern char str_inst_last_gasp_try_moving_to_me[];
 void backend_materialize_expression(SdsExpression *node, int mode);
 int is_direct_operand_opcode(int);
-SdsExpression *backend_clone_expression_form(ccm1q_expression_view *, int);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 int ccm_is_temporary_register_node(int);
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
@@ -608,7 +608,7 @@ consider_normalization_fallback:
     {
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && operand_opcode == EXPR_REGISTER && left_node->value_or_left != -1 )
       {
-        pending_left_node = backend_clone_expression_form((ccm1q_expression_view *)left_node, 0);
+        pending_left_node = backend_clone_expression_form((SdsExpression *)left_node, 0);
         if ( left_node->opcode == EXPR_REGISTER )
           backend_materialize_expression(left_node, 0);
         copy_type_header(left_header_words, node);
@@ -639,7 +639,7 @@ consider_normalization_fallback:
     replace_assignment_with_register = 1;
   }
   if ( !best_left_match.expansion && best_left_match.deferred_rule->node_opcode == EXPR_NO_VALUE && (backend_opcode_class_flags[opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 )
-    saved_destination_operand = (ccm1q_expression_view *)backend_clone_expression_form((ccm1q_expression_view *)node->value_or_left, 0);
+    saved_destination_operand = (ccm1q_expression_view *)backend_clone_expression_form((SdsExpression *)node->value_or_left, 0);
   else
     saved_destination_operand = 0;
   backend_auxiliary_score.affinity = 0;
@@ -671,7 +671,7 @@ consider_normalization_fallback:
   {
     if ( best_left_match.score.destructive )
     {
-      saved_left_node = backend_clone_expression_form((ccm1q_expression_view *)best_left_match.deferred_node, 0);
+      saved_left_node = backend_clone_expression_form((SdsExpression *)best_left_match.deferred_node, 0);
       left_register = best_left_match.deferred_rule->opcode_dependent_aux;
       loaded_register_mask = register_masks[left_register];
       if ( replace_assignment_with_register )
@@ -688,13 +688,13 @@ consider_normalization_fallback:
   }
   if ( right_score.affinity && best_right_match.score.destructive )
   {
-    saved_right_node = backend_clone_expression_form((ccm1q_expression_view *)best_right_match.deferred_node, 0);
+    saved_right_node = backend_clone_expression_form((SdsExpression *)best_right_match.deferred_node, 0);
     right_register = best_right_match.deferred_rule->opcode_dependent_aux;
     loaded_register_mask |= register_masks[right_register];
   }
   if ( backend_auxiliary_score.affinity && best_auxiliary_match.score.destructive )
   {
-    saved_auxiliary_node = backend_clone_expression_form((ccm1q_expression_view *)best_auxiliary_match.deferred_node, 0);
+    saved_auxiliary_node = backend_clone_expression_form((SdsExpression *)best_auxiliary_match.deferred_node, 0);
     auxiliary_register = best_auxiliary_match.deferred_rule->opcode_dependent_aux;
     loaded_register_mask |= register_masks[auxiliary_register];
   }

@@ -15,7 +15,6 @@ char report_error_with_two_texts(char *Format, int, int);
 extern char str_for_class_is_not_accessi[];
 extern char str_assignment_operator_4[];
 extern char str_copy_constructor_4[];
-SdsExpression *cxx_call_with_implicit_object(SdsSymbol *, SdsExpression *, SdsExpression *);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
 int check_const_assignments(int);
 SdsExpression *effects_of(int);
@@ -66,7 +65,7 @@ SdsExpression *cxx_call_or_synthesize_copy(
           (int)class_name);
       }
     }
-    copy_expression = cxx_call_with_implicit_object((int)copy_operation, (int)destination_object, source_object);
+    copy_expression = cxx_call_with_implicit_object(copy_operation, destination_object, source_object);
   }
   else
   {

@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 
 int header_is_arithmetic(SdsTypeHeader *header);
 int backend_type_class(SdsTypeHeader *header);
 extern char backend_normalized_opcodes[];
-SdsExpression *backend_clone_expression_form(ccm1q_expression_view *tree, int tracking_mode);
 unsigned int make_binary_expression(int opcode, int left, int right);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *type);
 int crunch(SdsExpression *node, SdsInstructionRule *rule, int flags, int *jump_pair,
@@ -41,7 +41,7 @@ int split_compound_assignment(int assignment_address)
   if (plain_opcode == EXPRESSION_OPCODE_COUNT)
     return 0;
 
-  SdsExpression *left_copy = backend_clone_expression_form((ccm1q_expression_view *)left, 0);
+  SdsExpression *left_copy = backend_clone_expression_form((SdsExpression *)left, 0);
   SdsTypeHeader left_type = left->type_header;
   SdsExpression *operation = (SdsExpression *)make_binary_expression(plain_opcode, (int)left_copy, (int)right);
   right = backend_convert_expression_type(operation, &left_type);

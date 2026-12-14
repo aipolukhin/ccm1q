@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "register_text.h"
 #include "options_file.h"
 #include "register_reuse.h"
 
 extern char clone_memory_class;
 extern int clone_dependency_mask;
-SdsExpression *backend_clone_expression_form(SdsExpression *source, int tracking_mode);
 int lib_printf(const char *const Format, ...);
 extern char str_trkreg_r_en[];
 int print_hex_word(FILE *Stream, int);

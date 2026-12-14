@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
@@ -29,7 +30,6 @@ extern char str_invalid_type_combination[];
 extern int char_kind_code;
 extern int cxx_access_scope_found;
 extern int friend_tag_declared_here;
-SdsTypeHeader *add_type_qualifier(SdsTypeHeader *type_header, char, int);
 extern char str_storage_class_not_combinable_wit[];
 int cxx_linkage_specification(void);
 extern char str_unrecognized_linkage_type_specif[];

@@ -27,7 +27,6 @@ int has_side_effects(int);
 void cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *, int);
 int make_temporary(SdsTypeHeader *);
 int cxx_copy_saved_argument_parameters(SdsSymbol *);
-SdsExpression *cxx_copy_saved_argument_tree(unsigned int *, SdsSymbol *, SdsSymbol **);
 SdsExpression *cxx_substitute_inline_arguments(SdsExpression *, SdsSymbol *const *, SdsExpression *const *, int, int *);
 SdsExpression *make_int_constant(unsigned int);
 extern SdsTypeHeader void_type_header;
@@ -111,7 +110,7 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
           }
         }
         SdsSymbol **active_formals = (SdsSymbol **)cxx_copy_saved_argument_parameters(saved_formals);
-        SdsExpression *inline_body = cxx_copy_saved_argument_tree((unsigned int *)saved_expression, saved_formals, active_formals);
+        SdsExpression *inline_body = cxx_copy_saved_argument_tree(saved_expression, saved_formals, active_formals);
         if ( expression )
           expression = make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)inline_body);
         else

@@ -1,5 +1,6 @@
 """Build ccm1q as an i386 ELF executable."""
 import argparse,hashlib,json,shutil,subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -23,14 +24,19 @@ def compile_objects(out,jobs):
         key = record['link_key']
         work = objects / key
         work.mkdir(exist_ok=True)
-        obj = compile_source(key, sources.PROJECT / record['file'], work, shared_headers=headers)
+        obj, diagnostics = compile_source(key, sources.PROJECT / record['file'], work,
+                                          shared_headers=headers)
         final = objects / (key + '.o')
         shutil.move(str(obj), final)
         shutil.rmtree(work)
-        return key, final
+        return key, final, diagnostics
 
+    built = {}
     with ThreadPoolExecutor(jobs) as pool:
-        return dict(pool.map(one, index['units']))
+        for key, final, diagnostics in pool.map(one, index['units']):
+            sys.stderr.write(diagnostics)
+            built[key] = final
+    return built
 
 def link(out, built, binary, runtime):
     data_objects = compiler_data_objects(out)

@@ -1,22 +1,21 @@
 #include "compiler_abi.h"
+#include "ascii_text.h"
 #include "switch_strategy.h"
 
 extern char unit_mode;
-unsigned int compare_folded(unsigned char *, char *);
 extern char str_next_scope[];
 extern char str_all_scope[];
-int compare_folded_n(unsigned char *, char *, int);
 extern char str_force[];
 extern char str_nofreq[];
 extern char str_freq_setting[];
 extern SdsSwitchStrategy switch_strategies[SWITCH_STRATEGY_COUNT];
 extern char pending_mode_flag;
 extern char current_mode;
-int apply_switch_pragma(int scope_word, unsigned char *setting_word)
+int apply_switch_pragma(const char *scope_word, const char *setting_word)
 {
   unsigned int strategy;
   int next_only;
-  unsigned char *forced_name;
+  const char *forced_name;
   char frequency_mode;
 
   frequency_mode = unit_mode;

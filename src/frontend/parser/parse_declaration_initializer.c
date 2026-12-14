@@ -32,7 +32,6 @@ extern char anonymous_name_a[4];
 int ccm_new_internal_name_id(void);
 extern int initializer_space_kind;
 int type_alignment(SdsTypeHeader *type_header);
-SdsTypeHeader *add_type_qualifier(SdsTypeHeader *type_header, char, int);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 int cxx_begin_full_expression(void);
 int *new_scoped_symbol(int *, char *Source, char);
@@ -156,7 +155,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
         symbol_view->type_header = type_header;
       constant_type = type_header;
       if ( initializer_space_kind == 4 )
-        add_type_qualifier(&constant_type, 64, 1);
+        add_type_qualifier(&constant_type, CCM1Q_TYPE_CONST, SDS_DERIVATION_CONST);
       initializer_value = (SdsTypeHeader *)make_symbol_value((SdsDerivationEntry *)constant_symbol_slot, &constant_type, 0);
       if ( compiler_options.dialect )
         cxx_begin_full_expression();

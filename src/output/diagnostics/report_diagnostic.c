@@ -20,7 +20,7 @@ extern char *alternate_diagnostic_kind_text;
 int flush_stdout(void);
 char diagnostic_text_hook(char *Str, int);
 extern char diagnostic_stream_start[];
-int put_stderr_string(char *);
+int put_stderr_string(const char *text);
 extern const char *report_program_name;
 extern char diagnostic_program_name_colon[];
 extern char diagnostic_location_colon[];
@@ -152,7 +152,7 @@ char report_diagnostic(unsigned int flags)
     }
     if ( diagnostic_function_name )
     {
-      put_stderr_string((char *)diagnostic_function_name);
+      put_stderr_string(diagnostic_function_name);
       put_stderr_string(diagnostic_function_name_separator);
     }
     if ( (flags & 0x80u) == 0 )

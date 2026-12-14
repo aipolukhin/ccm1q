@@ -1,37 +1,29 @@
-#include "compiler_abi.h"
 #include "record_copy.h"
+#include "type_queries.h"
 
-int derivation_kind_at(SdsTypeHeader *type_header, int index);
-unsigned int derivation_payload_at(SdsTypeHeader *type_header, int index);
-SdsTypeHeader *add_type_qualifier(SdsTypeHeader *type_header, char base_qualifier, int pointer_qualifier)
+int derivation_kind_at(SdsTypeHeader *type, int depth);
+unsigned int derivation_payload_at(SdsTypeHeader *type, int depth);
+
+void add_type_qualifier(SdsTypeHeader *type, unsigned char base_mask, int derivation_mask)
 {
-  SdsTypeHeader *result;
-  int derivation_payload;
-  int index;
-  SdsTypeHeader saved_type;
-  SdsTypeHeader *derivation_kind_value;
-
-  index = 0;
-  for ( result = (SdsTypeHeader *)derivation_kind_at(type_header, 0);
-        ;
-        result = (SdsTypeHeader *)derivation_kind_at(type_header, index) )
-  {
-    derivation_kind_value = result;
-    if ( !result )
-    {
-      type_header->kind_qualifiers |= base_qualifier;
-      return type_header;
-    }
-    if ( derivation_kind_value == (SdsTypeHeader *)2 )
-      return result;
-    if ( derivation_kind_value != (SdsTypeHeader *)3 )
-      break;
-    ++index;
+  int depth = 0;
+  int kind = derivation_kind_at(type, depth);
+  while (kind == SDS_DERIVATION_ARRAY)
+    kind = derivation_kind_at(type, ++depth);
+  if (!kind) {
+    type->kind_qualifiers |= base_mask;
+    return;
   }
-  copy_type_header(&saved_type, type_header);
-  copy_type_derivations(&saved_type, type_header, 0);
-  if ( ((unsigned char)derivation_kind_value & 0x10) == 0 )
-    return (SdsTypeHeader *)set_derivation(type_header, index, (unsigned int)derivation_kind_value | pointer_qualifier, 0);
-  derivation_payload = derivation_payload_at(&saved_type, index);
-  return (SdsTypeHeader *)set_derivation_at(type_header, index, (unsigned int)derivation_kind_value | pointer_qualifier, derivation_payload);
+  if (kind == SDS_DERIVATION_FUNCTION)
+    return;
+
+  SdsTypeHeader original;
+  copy_type_header(&original, type);
+  copy_type_derivations(&original, type, 0);
+  if (kind & SDS_DERIVATION_MEMBER_POINTER) {
+    int payload = derivation_payload_at(&original, depth);
+    set_derivation_at(type, depth, kind | derivation_mask, payload);
+  } else {
+    set_derivation(type, depth, kind | derivation_mask, 0);
+  }
 }

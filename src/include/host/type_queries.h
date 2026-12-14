@@ -23,5 +23,6 @@ int type_is_aggregate_or_function(const SdsTypeHeader *type);
 int types_assignable(const void *target_header, const void *source_header, int mode);
 
 void clear_qualifiers(SdsTypeHeader *type, unsigned char base_mask, int derivation_mask);
+void add_type_qualifier(SdsTypeHeader *type, unsigned char base_mask, int derivation_mask);
 
 #endif

@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "ascii_text.h"
 
-int compare_folded_n(unsigned char *, char *, int);
 extern char m32r_selector_text[];
 int find_target_entry(char *);
 extern char target_entry_family_bytes[];

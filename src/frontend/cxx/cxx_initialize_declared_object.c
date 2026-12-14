@@ -1,5 +1,6 @@
 /* Builds constructor expressions for an object declaration and calls the destruction bookkeeping for its scope. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
@@ -23,7 +24,6 @@ int cxx_default_construct_array(int destination_object, SdsTypeHeader *array_typ
 SdsExpression *make_int_constant(unsigned int);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 int cxx_has_virtual_base(SdsSymbol *class_or_base);
-SdsExpression *cxx_call_with_implicit_object(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree);
 int check_const_assignments(int);
 SdsExpression *effects_of(int);
 SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);

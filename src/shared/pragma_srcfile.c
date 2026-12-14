@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "listing_text.h"
+#include "driver_source.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
 #include "source_listing.h"
@@ -6,7 +8,6 @@
 
 short ccm_scan_token(unsigned int *, int);
 short scan_signed_decimal(unsigned int *);
-unsigned int listing_source_line(int);
 extern int diagnostic_position;
 SdsAction *add_listing_suspend(void);
 extern char home_frames_wanted;
@@ -20,10 +21,8 @@ extern int presumed_name_depth;
 SdsAction *add_listing_resume(void);
 int close_unit_symbol(void);
 void lib_free(void *Block);
-extern char source_file_name;
 int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
 int join_path(char *Str, char *Source);
-extern char srcpath_directory;
 int is_absolute_path(char *Str);
 SdsAction *bb_aopen(char *Source);
 int begin_unit(char *Source, int);
@@ -87,7 +86,7 @@ short pragma_srcfile(void)
           include_stack = include_entry->previous;
           lib_free(include_entry);
           if ( !presumed_name_known )
-            source_file_name = 0;
+            source_file_name[0] = 0;
         }
         copy_string_token(&token_record.token, file_name, 1026);
         if ( home_frames_wanted && (compiler_options.force_listing_source_updates || !presumed_name_known) )
@@ -95,7 +94,7 @@ short pragma_srcfile(void)
           if ( is_absolute_path(file_name) )
             listing_path = file_name;
           else
-            listing_path = (char *)join_path(&srcpath_directory, file_name);
+            listing_path = (char *)join_path(srcpath_directory, file_name);
           if ( listing_path )
           {
             source_listing_open = 1;

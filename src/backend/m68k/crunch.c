@@ -42,7 +42,6 @@ int simple_address_operand(SdsExpression *node);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 int ccm_is_temporary_register_node(int);
 extern short register_type_class_masks[];
-SdsExpression *backend_clone_expression_form(ccm1q_expression_view *, int);
 extern char split_constant_compound_assignments;
 int unary_float_conversion(int opcode, int type_class);
 int operand_reusable(int);
@@ -548,7 +547,7 @@ int crunch(
             snapshot_node.opcode = EXPR_ASSIGN;
             snapshot_node.flags = 0;
             snapshot_node.value_or_left = (ccm1q_u32)backend_clone_expression_form(
-                                                        (ccm1q_expression_view *)snapshot_node.value_or_left,
+                                                        (SdsExpression *)snapshot_node.value_or_left,
                                                         0);
             copy_expression_record((ccm1q_expression_view *)node, &snapshot_node);
             opcode = 51;
@@ -1022,7 +1021,7 @@ int crunch(
                 saved_context.region_begin = stack_pop_region_begin;
                 saved_context.region_end = stack_pop_region_end;
                 backend_begin_saved_codegen_context();
-                second_operand_node = backend_clone_expression_form((ccm1q_expression_view *)BACKEND_LEFT_WORD(*context_operand_slot), 0);
+                second_operand_node = backend_clone_expression_form((SdsExpression *)BACKEND_LEFT_WORD(*context_operand_slot), 0);
                 backend_end_saved_codegen_context();
                 pending_stack_pop_bytes = saved_context.byte_count;
                 stack_pop_region_begin = saved_context.region_begin;
@@ -1073,7 +1072,7 @@ int crunch(
           BACKEND_NODE_OPCODE(node_or_type_view) = EXPR_INDIRECTION;
           BACKEND_NODE_FLAGS(node_or_type_view) = 0;
           if ( context_opcode == EXPR_ASSIGN && context_operand_slot && BACKEND_OPCODE_U(*context_operand_slot) == EXPR_INDIRECTION )
-            operand_node = backend_clone_expression_form((ccm1q_expression_view *)BACKEND_LEFT_WORD(*context_operand_slot), 0);
+            operand_node = backend_clone_expression_form((SdsExpression *)BACKEND_LEFT_WORD(*context_operand_slot), 0);
           else
             ccm_template_error(str_bad_non_register_return_value);
           node_or_type_view = &node->type_header;

@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "ascii_text.h"
 
 #include "driver_diagnostics.h"
 #include "driver_options.h"
@@ -6,7 +7,6 @@
 
 char *lib_strchr(const char *text, int character);
 size_t lib_strlen(const char *text);
-int compare_folded_n(unsigned char *left, char *right, int count);
 int init_base_register_node(int register_index);
 int init_const_base_register_node(int register_index);
 
@@ -36,7 +36,7 @@ int reserve_register_option(int option, char *text)
     int register_index = 0;
     while (target_register_names[register_index]) {
         const char *name = target_register_names[register_index];
-        if (!compare_folded_n((unsigned char *)name, text, (int)name_length)
+        if (!compare_folded_n(name, text, (int)name_length)
             && !name[name_length]) {
             break;
         }

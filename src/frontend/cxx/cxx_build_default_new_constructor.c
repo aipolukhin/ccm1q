@@ -1,5 +1,6 @@
 /* Build the accessible default constructor call for the allocated object, or synthesize the initialization of its subobjects. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -8,7 +9,6 @@ char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, Sds
 int cxx_has_virtual_base(SdsSymbol *class_or_base);
 SdsExpression *make_int_constant(unsigned int value);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
-SdsExpression *cxx_call_with_implicit_object(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree);
 int check_const_assignments(int tree);
 int effects_of(int effects_expression);
 SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);

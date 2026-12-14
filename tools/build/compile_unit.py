@@ -20,12 +20,15 @@ def compile_command(unit,native,obj):
             *toolchain.system_includes(libc_headers=row.get('direct', False)),
             '-c', str(native), '-o', str(obj)]
 
-def compile_source(unit,source,work,*,shared_headers):
+def compile_source(unit, source, work, *, shared_headers):
     source = Path(source).resolve()
     obj = Path(work) / (unit + '.o')
     command = compile_command(unit, source, obj)
     if not compile_rows()[unit].get('direct'):
         command[1:1] = ['-iquote', str(shared_headers)]
-    result=subprocess.run(command,capture_output=True,text=True,env=toolchain.compile_environment())
-    if result.returncode:raise RuntimeError(result.stderr[-2000:])
-    return obj
+    result = subprocess.run(command, capture_output=True, text=True,
+                            env=toolchain.compile_environment())
+    if result.returncode:
+        diagnostic = result.stderr.rstrip()
+        raise RuntimeError(f"Clang exited with status {result.returncode} compiling {source}\n{diagnostic}")
+    return obj, result.stderr

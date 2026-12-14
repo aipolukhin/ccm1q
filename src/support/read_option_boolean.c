@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "ascii_text.h"
 
 extern char *option_true_spellings[];
 extern char *option_false_spellings[];
-int compare_folded(unsigned char *, char *);
 char report_fatal_with_two_values(char *, int, int);
 extern char str_requires_a_boolean_val[];
 int read_option_boolean(char *value, int letter, const char *name)
@@ -12,10 +12,10 @@ int read_option_boolean(char *value, int letter, const char *name)
   if (value[0] == '0' && !value[1])
     return 0;
   for (char **spelling = option_true_spellings; *spelling; ++spelling)
-    if (!compare_folded((unsigned char *)*spelling, value))
+    if (!compare_folded(*spelling, value))
       return 1;
   for (char **spelling = option_false_spellings; *spelling; ++spelling)
-    if (!compare_folded((unsigned char *)*spelling, value))
+    if (!compare_folded(*spelling, value))
       return 0;
   return report_fatal_with_two_values(str_requires_a_boolean_val, letter, (int)name);
 }

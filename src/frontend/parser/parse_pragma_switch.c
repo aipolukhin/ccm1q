@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
 #include "scanner_tokens.h"
+#include "switch_strategy.h"
 
 short expect_pragma_open(void);
 short ccm_scan_token(unsigned int *, int);
 unsigned int copy_token_text(unsigned int *, unsigned char *, int);
 int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_argument[];
-unsigned int apply_switch_pragma(unsigned char *, unsigned char *);
 extern char str_invalid_pragma_delimeter[];
 short expect_pragma_close(void);
 short parse_pragma_switch(void)
@@ -30,7 +30,7 @@ short parse_pragma_switch(void)
       if ( token_code == TOKEN_IDENTIFIER )
       {
         copy_token_text(token, setting_word, 256);
-        if ( !apply_switch_pragma(scope_word, setting_word) )
+        if ( !apply_switch_pragma((const char *)scope_word, (const char *)setting_word) )
           ccm_raw_template_message(str_invalid_pragma_argument);
       }
       else

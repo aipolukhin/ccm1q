@@ -1,16 +1,16 @@
 #include "compiler_abi.h"
+#include "ascii_text.h"
 
 extern char *target_parts[8];
 extern char m32r_parts_prefix[];
 extern char str_trgt_strv[];
 char *target_name_text(unsigned short magic);
-int compare_folded_n(unsigned char *left, char *right, int count);
 char *lib_strchr(const char *text, int character);
 char ccm_template_error(char *message);
 char **target_name_parts(unsigned short magic)
 {
     char *part = target_name_text(magic);
-    int m32r = compare_folded_n((unsigned char *)part, m32r_parts_prefix, 4) == 0;
+    int m32r = compare_folded_n(part, m32r_parts_prefix, 4) == 0;
     unsigned int count = 0;
     const unsigned int limit = sizeof(target_parts) / sizeof(*target_parts) - 1;
 

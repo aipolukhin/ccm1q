@@ -1,5 +1,6 @@
 /* Copies missing default argument expressions into the call and recreates their saved parameter scope. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 
@@ -9,7 +10,6 @@ extern SdsNameListBlock *cxx_default_argument_fragments;
 extern int default_argument_count;
 extern SdsNameListBlock *cxx_default_argument_scope_markers;
 int cxx_copy_saved_argument_parameters(SdsSymbol *);
-SdsExpression *cxx_copy_saved_argument_tree(unsigned int *, SdsSymbol *, SdsSymbol **);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsExpression *cxx_append_default_call_arguments(SdsExpression *argument_tree, int formal_index, int formal_count, SdsTypeHeader *function_type);
@@ -23,7 +23,7 @@ SdsExpression *cxx_append_default_call_arguments(
   SdsSymbol **active_formals;
   SdsSymbol *saved_formals;
   int default_slot;
-  unsigned int *saved_expression;
+  const SdsExpression *saved_expression;
   SdsExpression *default_expression;
   SdsSymbol *cursor;
 
@@ -31,7 +31,7 @@ SdsExpression *cxx_append_default_call_arguments(
   while ( formal_index < formal_count )
   {
     default_slot = cursor->default_argument_slot;
-    saved_expression = (unsigned int *)get_compiler_list_entry(cxx_default_argument_fragments, default_slot, default_argument_count, 0);
+    saved_expression = (const SdsExpression *)get_compiler_list_entry(cxx_default_argument_fragments, default_slot, default_argument_count, 0);
     saved_formals = (SdsSymbol *)get_compiler_list_entry(
                                         cxx_default_argument_scope_markers,
                                         default_slot,

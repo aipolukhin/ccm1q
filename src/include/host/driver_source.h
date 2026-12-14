@@ -15,7 +15,8 @@ extern SourcePositionHook source_position_hook;
 char *set_presumed_source(char *name);
 int format_current_position(unsigned int flags);
 void clear_source_name_hook(void);
-char *begin_source_file(CompilerStream *stream, char *presumed_source, int keyword_mode);
+extern char srcpath_directory[1028];
+void begin_source_file(CompilerStream *stream, char *presumed_source, int keyword_mode);
 int note_source_directory(char *source);
 
 #endif

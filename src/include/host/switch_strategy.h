@@ -13,6 +13,7 @@ SdsSwitchCaseChunk **allocate_block128(SdsSwitchCaseChunk **allocation_out);
 void copy_block_list(const SdsSwitchCaseChunk *source, SdsSwitchCaseChunk **head,
                      SdsSwitchCaseChunk **tail, int copy_entries);
 int compare_case_values(const void *first, const void *second);
+int apply_switch_pragma(const char *scope, const char *setting);
 int build_case_table(const SdsSourceFlowBlock *switch_block, SdsSourceBranchTable *cases);
 
 typedef struct SdsSwitchCaseIterator {

@@ -1,6 +1,7 @@
 /* Clone an expression form after resolving addressing forms that require rewriting,
  * subject to tracking mode. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
@@ -22,12 +23,11 @@ SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tr
   SdsExpression *scale_copy;
   char merged_class;
   ccm1q_u32 register_index;
-  const void *index_right;
+  SdsExpression *index_right;
   unsigned int index_type[2];
-  unsigned int *index_left;
+  SdsExpression *index_left;
   SdsExpression *rebuilt_index;
   SdsExpression *operand_clone;
-  SdsTypeHeader *copy_type;
   SdsExpression *node_copy;
   int opcode;
 
@@ -40,8 +40,8 @@ SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tr
       return 0;
     if ( opcode == EXPR_DECREMENT_IN_PLACE || opcode == EXPR_INCREMENT_IN_PLACE )
     {
-      index_left = (unsigned int *)clone_source->value_or_left;
-      index_right = (const void *)clone_source->high_word_or_right;
+      index_left = clone_source->left_operand;
+      index_right = clone_source->right_operand;
       copy_type_header(index_type, index_left);
       rebuilt_index = make_node(EXPR_ADD_ASSIGN, (unsigned int)index_left, (unsigned int)index_right, index_type);
       if ( opcode == EXPR_DECREMENT_IN_PLACE )
@@ -80,37 +80,36 @@ SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tr
     }
   }
   node_copy = backend_copy_expression_node(clone_source);
-  copy_type = &node_copy->type_header;
   opcode = (char)node_copy->opcode;
   if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF) == 0 )
   {
     if ( tracking_mode
       && opcode == EXPR_INDIRECTION
-      && (*(unsigned short *)&copy_type[1].kind_qualifiers & 3) == 0
-      && !ccm_qualifier_test(copy_type, 0x40u, 1u) )
+      && (node_copy->flags & 3) == 0
+      && !ccm_qualifier_test(&node_copy->type_header, CCM1Q_TYPE_CONST, 1u) )
     {
-      if ( (*(unsigned short *)&copy_type[1].kind_qualifiers & 4) != 0 )
-        merged_class = (char)copy_type[5].derivation_table;
+      if ( (node_copy->flags & EXPR_SAVED_ADDRESS_CONVERSION) != 0 )
+        merged_class = (char)node_copy->saved_type_class;
       else
-        merged_class = backend_type_class(copy_type);
+        merged_class = backend_type_class(&node_copy->type_header);
       clone_memory_class = alias_class_merge(clone_memory_class, merged_class);
     }
-    operand_clone = backend_clone_expression_form((ccm1q_expression_view *)clone_source->value_or_left, tracking_mode);
+    operand_clone = backend_clone_expression_form(clone_source->left_operand, tracking_mode);
     if ( tracking_mode && !operand_clone )
       return 0;
-    node_copy->value_or_left = (unsigned int)operand_clone;
+    node_copy->left_operand = operand_clone;
     if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) == 0 )
     {
-      operand_clone = backend_clone_expression_form((ccm1q_expression_view *)clone_source->high_word_or_right, tracking_mode);
+      operand_clone = backend_clone_expression_form(clone_source->right_operand, tracking_mode);
       if ( tracking_mode && !operand_clone )
         return 0;
-      node_copy->high_word_or_right = (unsigned int)operand_clone;
+      node_copy->right_operand = operand_clone;
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) == 0 )
       {
-        operand_clone = backend_clone_expression_form((ccm1q_expression_view *)clone_source->flags_or_third, tracking_mode);
+        operand_clone = backend_clone_expression_form(clone_source->third_operand, tracking_mode);
         if ( tracking_mode && !operand_clone )
           return 0;
-        node_copy->flags_or_third = (unsigned int)operand_clone;
+        node_copy->third_operand = operand_clone;
       }
     }
   }

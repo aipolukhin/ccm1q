@@ -1,11 +1,10 @@
 #include "compiler_abi.h"
+#include "ascii_text.h"
 #include "target_profile.h"
 
 extern const SdsTargetEntry target_table[];
-unsigned int compare_folded_n(char *, char *, int);
 extern char m32r_target_name[];
 size_t lib_strlen(const char *Str);
-unsigned int ascii_lower(unsigned int);
 extern char target_family_filter;
 int find_target_entry(char *name)
 {

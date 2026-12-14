@@ -1,22 +1,18 @@
 #include "compiler_abi.h"
 #include "driver_streams.h"
+#include "listing_text.h"
 
 extern char source_listing_open;
 extern int listing_line_offset;
-SdsAction *add_listing_line(unsigned int);
 extern int listing_last_line;
-SdsAction *listing_source_line(unsigned int source_line)
-{
-  SdsAction *result;
+SdsAction *add_listing_line(unsigned int line);
 
-  result = (SdsAction *)source_listing_open;
-  if ( source_listing_open && asm_output )
-  {
-    if ( source_line != -1 )
-      source_line += listing_line_offset;
-    result = (SdsAction *)source_line;
-    if ( listing_last_line < source_line )
-      return add_listing_line(source_line);
-  }
-  return result;
+void listing_source_line(unsigned int source_line)
+{
+  if (!source_listing_open || !asm_output)
+    return;
+  if (source_line != (unsigned int)-1)
+    source_line += listing_line_offset;
+  if ((unsigned int)listing_last_line < source_line)
+    add_listing_line(source_line);
 }

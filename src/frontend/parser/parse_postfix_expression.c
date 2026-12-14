@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ascii_text.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -92,7 +93,6 @@ int ccm1q_table_failure(char *Format, int);
 extern char str_primary_3[];
 int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
 SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
-unsigned int add_type_qualifier(SdsTypeHeader *type_header, char, int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 unsigned int make_member_offset_constant(int, SdsTypeHeader *source);
 unsigned int make_increment(int, unsigned int, int);
@@ -132,7 +132,6 @@ extern char str_constant_invalid_or_overflow[];
 int double_is_infinite(const unsigned int *);
 int double_is_denormal(const unsigned int *);
 char *lib_strchr(const char *Str, int Val);
-unsigned int ascii_lower(unsigned int);
 extern char ccm_digit_values[256];
 int fits_signed(int, int);
 extern short int_type_width;
@@ -645,9 +644,9 @@ set_implicit_call_object:
                 type_header->derivation_index = -4;
                 copy_type_header(&member_type, &found_symbol->type_header);
                 if ( ccm_qualifier_test(&destination, 0x40u, 1u) )
-                  add_type_qualifier(&member_type, 64, 1);
+                  add_type_qualifier(&member_type, CCM1Q_TYPE_CONST, SDS_DERIVATION_CONST);
                 if ( ccm_qualifier_test(&destination, 0x80u, 2u) )
-                  add_type_qualifier(&member_type, 128, 2);
+                  add_type_qualifier(&member_type, CCM1Q_TYPE_VOLATILE, SDS_DERIVATION_VOLATILE);
                 offset_constant = (SdsExpression *)make_member_offset_constant(member_offset, &member_type);
                 member_sum = make_addition_expression((SdsExpression *)source, offset_constant);
                 source = (SdsTypeHeader *)make_indirection(member_sum);

@@ -9,7 +9,7 @@ const char *format_source_object_name(const SdsSourceScopeOwner *, char *);
 
 const char *format_source_object_name(const SdsSourceScopeOwner *owner, char *buffer)
 {
-    const SdsSymbol *symbol = owner->source_analysis_or_payload;
+    SdsSymbol *symbol = owner->source_analysis_or_payload;
     SdsExpression *expression = owner->promotion_expression;
     if (!symbol) {
         if (expression->opcode == EXPR_CONSTANT)

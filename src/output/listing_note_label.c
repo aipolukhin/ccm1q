@@ -1,12 +1,11 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "listing_text.h"
 
 extern char position_saved;
 extern char saved_name_known;
 extern char presumed_name_known;
 extern int token_position;
-extern char listing_line_cache[];
-unsigned short *format_listing_line_number(unsigned short, char *);
 extern FILE *listing_stream;
 int lib_fputs(const char *, FILE *);
 int lib_fputc(int, FILE *);
@@ -30,7 +29,7 @@ int listing_note_label(char *identifier, int is_definition)
       return listing_status;
   }
 
-  line_number_text = (const char *)format_listing_line_number(token_position, listing_line_cache);
+  line_number_text = format_listing_line_number(token_position, &listing_line_cache);
   while ( *line_number_text == ' ' )
     ++line_number_text;
   lib_fputs(identifier, listing_stream);

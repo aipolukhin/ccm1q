@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
 
 int put_stderr_char(int Character);
-int put_stderr_string(char *text)
+int put_stderr_string(const char *text)
 {
   int result;
-  char *character_at;
+  const char *character_at;
 
   while ( 1 )
   {

@@ -1,12 +1,12 @@
 /* Builds and checks a constructor call, adding the virtual base argument for classes that require it. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 
 SdsSymbol *first_constructor_record(SdsSymbol *);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
 SdsExpression *make_int_constant(unsigned int);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 int cxx_has_virtual_base(SdsSymbol *);
-SdsExpression *cxx_call_with_implicit_object(SdsSymbol *, SdsExpression *, SdsExpression *);
 int check_const_assignments(int);
 int effects_of(int);
 char *cxx_class_name_text(SdsSymbol *);

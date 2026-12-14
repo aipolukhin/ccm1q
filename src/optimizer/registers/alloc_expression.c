@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 
 int cost_threshold(int signed_kind, int signed_marker);
 int weighted_cost(const SdsCostPair *scales_or_null, const SdsCostPair *coefficients);
@@ -10,7 +11,6 @@ int allocate_rule_register(char, int, char *Source);
 int backend_type_class(SdsTypeHeader *type_header);
 void consume_parent_cost(SdsSourceBinding *binding, int consumed_first, int consumed_second);
 int record_allocation(int, char, int);
-int backend_clone_expression_form(int, int);
 int ccm_make_register_load(int, int);
 SdsAction *bb_acexp(unsigned int event_index, SdsExpression *expression, unsigned int sequence);
 extern unsigned int expression_action_sequence;
@@ -18,7 +18,7 @@ int mark_register_lives(int, int);
 int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char *already_placed)
 {
   int register_choice;
-  int expression_clone;
+  SdsExpression *expression_clone;
   int consumed_first;
   SdsSourceScopeOwner *owner;
   char expression_class;
@@ -59,8 +59,8 @@ int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char
   owner = binding->scope_or_alias_owner_candidate;
   owner->binding_success_flags |= 0x10u;
   owner->selected_register = chosen_register;
-  expression_clone = backend_clone_expression_form((int)node, 1);
-  register_load = (SdsExpression *)ccm_make_register_load(expression_clone, chosen_register);
+  expression_clone = backend_clone_expression_form(node, 1);
+  register_load = (SdsExpression *)ccm_make_register_load((int)expression_clone, chosen_register);
   bb_acexp(owner->location_event_index, register_load, ++expression_action_sequence);
   mark_register_lives(0, chosen_register);
   if ( *already_placed )

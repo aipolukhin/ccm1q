@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "listing_text.h"
 #include "scanner_text.h"
 #include "cxx_parse_state.h"
 
@@ -12,7 +13,6 @@ extern int token_position;
 extern int diagnostic_position;
 extern char position_saved;
 int get_token(void);
-unsigned int listing_source_line(unsigned int);
 extern int scanned_token;
 SdsSavedToken *record_scanned_token(SdsTokenReplay *, int);
 extern SdsTokenReplay *token_recording_stream;

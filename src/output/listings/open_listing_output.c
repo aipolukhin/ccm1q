@@ -1,9 +1,8 @@
 #include "compiler_abi.h"
 #include "driver_streams.h"
+#include "listing_text.h"
 
 extern char listing_open;
-unsigned int format_listing_line_number(unsigned int, void *);
-extern char listing_line_cache;
 extern FILE *listing_stream;
 extern char *listing_file_name;
 extern char listing_append_mode[];

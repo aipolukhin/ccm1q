@@ -16,7 +16,6 @@ SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpr
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
 unsigned int cxx_reference_to_pointer_type(SdsExpression *, SdsExpression *);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
-SdsExpression *cxx_call_with_implicit_object(SdsSymbol *, SdsExpression *, SdsExpression *);
 int check_const_assignments(int);
 SdsExpression *effects_of(int);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
@@ -82,7 +81,7 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int
           generated_body = cxx_prepend_call_argument((unsigned int)virtual_base_flag, (unsigned int)source_argument);
         }
 build_method_call:
-        method_call = cxx_call_with_implicit_object(original_method, (int)object_expression, generated_body);
+        method_call = cxx_call_with_implicit_object(original_method, object_expression, generated_body);
         checked_call = check_const_assignments(method_call);
         generated_body = effects_of(checked_call);
       }

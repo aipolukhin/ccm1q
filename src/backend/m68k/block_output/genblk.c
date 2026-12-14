@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "register_text.h"
 #include "driver_streams.h"
 #include "register_reuse.h"
@@ -37,7 +38,6 @@ extern char str_using_fp_and_notreg_inconsistent_3[];
 extern unsigned int scratch_registers_used;
 void codexp(SdsInstructionRule *, SdsTypeHeader *);
 long long record_statement_allocation(long long context_pair, void *source_context, unsigned int previous_committed_mask);
-SdsExpression *backend_clone_expression_form(SdsExpression *, int);
 extern char str_gen_unknown_action[];
 extern char str_gen_bad_exp2[];
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
@@ -405,7 +405,7 @@ finish_pending_label:
           case SDS_ACTION_ASSIGN_PARAMETER:
             loaded_tree = current_action->expression;
             temp_register = ((SdsExpression *)loaded_tree->value_or_left)->value_or_left;
-            loaded_tree = backend_clone_expression_form((SdsExpression *)loaded_tree->high_word_or_right, 1);
+            loaded_tree = backend_clone_expression_form(loaded_tree->right_operand, 1);
             context_found = 0;
             for ( context_action = action; !context_found && context_action; context_action = context_action->next )
             {
