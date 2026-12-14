@@ -1,6 +1,7 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
 #include "instruction_rules.h"
+#include "inline_assembly.h"
 #include "options_file.h"
 
 extern char *align_directive_text;
@@ -32,40 +33,24 @@ char *target_name_text(unsigned short);
 extern short target_magic;
 int report_format_0x12(char *Format, int);
 extern char str_code_for_a_function_must_fit_i[];
-extern char *a6_offset_forms;
-extern char a6_form_text_0;
-extern char *a6_offset_form_1;
-extern char a6_form_text_1[];
-extern char *a6_offset_form_4;
-extern char a6_form_text_4;
-extern int a6_offset_form_5;
-extern char a6_form_text_5[];
-extern char *a6_offset_form_2;
-extern char a6_form_text_2[];
-extern char *a6_offset_form_3;
-extern char a6_form_text_3[];
-extern int a6_offset_form_6;
-extern char a6_form_text_6;
-extern int a6_offset_form_7;
-extern char a6_form_text_7[];
-extern char *a7_offset_forms;
-extern char a7_form_text_0[];
-extern char str_998_3[];
-extern char *a7_offset_form_1;
-extern char a7_form_text_1[];
-extern char *a7_offset_form_4;
-extern char a7_form_text_4[];
-extern char str_998_5[];
-extern int a7_offset_form_5;
-extern char a7_form_text_5[];
-extern char *a7_offset_form_2;
-extern char a7_form_text_2[];
-extern char *a7_offset_form_3;
-extern char a7_form_text_3[];
-extern int a7_offset_form_6;
-extern char a7_form_text_6[];
-extern int a7_offset_form_7;
-extern char a7_form_text_7[];
+extern const char a6_local_equate_prefix_text[];
+extern const char a6_local_equate_suffix_text[];
+extern const char a6_argument_equate_prefix_text[];
+extern const char a6_argument_equate_suffix_text[];
+extern const char a6_negative_operand_prefix_text[];
+extern const char a6_negative_operand_suffix_text[];
+extern const char a6_nonnegative_operand_prefix_text[];
+extern const char a6_nonnegative_operand_suffix_text[];
+extern const char a7_local_equate_prefix_text[];
+extern const char a7_local_equate_suffix_text[];
+extern const char a7_argument_equate_prefix_text[];
+extern const char a7_argument_equate_suffix_text[];
+extern const char a7_negative_operand_prefix_text[];
+extern const char a7_negative_operand_suffix_text[];
+extern const char a7_nonnegative_operand_prefix_text[];
+extern const char a7_nonnegative_operand_suffix_text[];
+extern const char a7_dynamic_frame_local_equate_prefix_text[];
+extern const char a7_dynamic_frame_negative_operand_prefix_text[];
 extern int function_alignment;
 extern int stack_alignment;
 extern int formal_area_bias;
@@ -156,28 +141,28 @@ int init_target_description(void)
       report_format_0x12(str_code_for_a_function_must_fit_i, (int)target_name);
     }
   }
-  a6_offset_forms = &a6_form_text_0;
-  a6_offset_form_1 = a6_form_text_1;
-  a6_offset_form_4 = (char *)&a6_form_text_4;
-  a6_offset_form_5 = (int)a6_form_text_5;
-  a6_offset_form_2 = a6_form_text_2;
-  a6_offset_form_3 = a6_form_text_3;
-  a6_offset_form_6 = (int)&a6_form_text_6;
-  a6_offset_form_7 = (int)a6_form_text_7;
+  a6_frame_offset_syntax.local_equate_prefix = a6_local_equate_prefix_text;
+  a6_frame_offset_syntax.local_equate_suffix = a6_local_equate_suffix_text;
+  a6_frame_offset_syntax.negative_operand_prefix = a6_negative_operand_prefix_text;
+  a6_frame_offset_syntax.negative_operand_suffix = a6_negative_operand_suffix_text;
+  a6_frame_offset_syntax.argument_equate_prefix = a6_argument_equate_prefix_text;
+  a6_frame_offset_syntax.argument_equate_suffix = a6_argument_equate_suffix_text;
+  a6_frame_offset_syntax.nonnegative_operand_prefix = a6_nonnegative_operand_prefix_text;
+  a6_frame_offset_syntax.nonnegative_operand_suffix = a6_nonnegative_operand_suffix_text;
   if ( compiler_options.use_fixed_frame_layout )
-    a7_offset_forms = a7_form_text_0;
+    a7_frame_offset_syntax.local_equate_prefix = a7_local_equate_prefix_text;
   else
-    a7_offset_forms = str_998_3;
-  a7_offset_form_1 = a7_form_text_1;
+    a7_frame_offset_syntax.local_equate_prefix = a7_dynamic_frame_local_equate_prefix_text;
+  a7_frame_offset_syntax.local_equate_suffix = a7_local_equate_suffix_text;
   if ( compiler_options.use_fixed_frame_layout )
-    a7_offset_form_4 = a7_form_text_4;
+    a7_frame_offset_syntax.negative_operand_prefix = a7_negative_operand_prefix_text;
   else
-    a7_offset_form_4 = str_998_5;
-  a7_offset_form_5 = (int)a7_form_text_5;
-  a7_offset_form_2 = a7_form_text_2;
-  a7_offset_form_3 = a7_form_text_3;
-  a7_offset_form_6 = (int)a7_form_text_6;
-  a7_offset_form_7 = (int)a7_form_text_7;
+    a7_frame_offset_syntax.negative_operand_prefix = a7_dynamic_frame_negative_operand_prefix_text;
+  a7_frame_offset_syntax.negative_operand_suffix = a7_negative_operand_suffix_text;
+  a7_frame_offset_syntax.argument_equate_prefix = a7_argument_equate_prefix_text;
+  a7_frame_offset_syntax.argument_equate_suffix = a7_argument_equate_suffix_text;
+  a7_frame_offset_syntax.nonnegative_operand_prefix = a7_nonnegative_operand_prefix_text;
+  a7_frame_offset_syntax.nonnegative_operand_suffix = a7_nonnegative_operand_suffix_text;
   function_alignment = 2;
   stack_alignment = 2;
   formal_area_bias = 4;

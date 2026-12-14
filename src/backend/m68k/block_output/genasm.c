@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
 #include "inline_assembly.h"
 
-extern char *a6_offset_forms;
-extern char *a7_offset_forms;
 extern char frame_pointer_mode;
 int genasm_put_raw(const char *text, unsigned char *written, unsigned char *begun, char raw_mode);
 void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
@@ -28,15 +26,15 @@ int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
   char offset_text[20];
   SdsSourceVariableAnalysis *source_analysis;
   unsigned int location_value;
-  char **offset_forms;
+  const SdsFrameOffsetSyntax *offset_syntax;
   char piece_raw_mode = 0;
   unsigned char any_written = 0;
   unsigned char line_begun = 0;
 
   if ( frame_pointer_mode == 3 )
-    offset_forms = &a6_offset_forms;
+    offset_syntax = &a6_frame_offset_syntax;
   else
-    offset_forms = &a7_offset_forms;
+    offset_syntax = &a7_frame_offset_syntax;
   for ( const SdsAsmTextRecord *piece = pieces; piece; piece = piece->next )
   {
     piece_raw_mode = piece->raw_mode;
@@ -76,19 +74,19 @@ int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
           if ( (source_analysis->flags & 0x100) != 0 )
           {
             format_number(offset_text, -location_value, 0);
-            genasm_put_raw(offset_forms[4], &any_written, &line_begun, piece_raw_mode);
+            genasm_put_raw(offset_syntax->negative_operand_prefix, &any_written, &line_begun, piece_raw_mode);
             genasm_put_raw(asm_negative_offset_sign, &any_written, &line_begun, piece_raw_mode);
             genasm_put_raw(offset_text, &any_written, &line_begun, piece_raw_mode);
-            genasm_put_raw(offset_forms[5], &any_written, &line_begun, piece_raw_mode);
+            genasm_put_raw(offset_syntax->negative_operand_suffix, &any_written, &line_begun, piece_raw_mode);
             if ( frame_pointer_mode != 3 )
               ccm_adjusted_negative_constant = 1;
           }
           else
           {
             format_number(offset_text, location_value, 0);
-            genasm_put_raw(offset_forms[6], &any_written, &line_begun, piece_raw_mode);
+            genasm_put_raw(offset_syntax->nonnegative_operand_prefix, &any_written, &line_begun, piece_raw_mode);
             genasm_put_raw(offset_text, &any_written, &line_begun, piece_raw_mode);
-            genasm_put_raw(offset_forms[7], &any_written, &line_begun, piece_raw_mode);
+            genasm_put_raw(offset_syntax->nonnegative_operand_suffix, &any_written, &line_begun, piece_raw_mode);
           }
           break;
         case 0x61:

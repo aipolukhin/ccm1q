@@ -25,6 +25,24 @@ _Static_assert(__builtin_offsetof(SdsAsmTextRecord, raw_mode) == 5
                && __builtin_offsetof(SdsAsmTextRecord, text) == 8
                && sizeof(SdsAsmTextRecord) == 68, "inline assembly record");
 
+typedef struct SdsFrameOffsetSyntax {
+    const char *local_equate_prefix;
+    const char *local_equate_suffix;
+    const char *argument_equate_prefix;
+    const char *argument_equate_suffix;
+    const char *negative_operand_prefix;
+    const char *negative_operand_suffix;
+    const char *nonnegative_operand_prefix;
+    const char *nonnegative_operand_suffix;
+} SdsFrameOffsetSyntax;
+
+_Static_assert(sizeof(SdsFrameOffsetSyntax) == 32 &&
+               __builtin_offsetof(SdsFrameOffsetSyntax, negative_operand_prefix) == 16,
+               "frame offset syntax layout");
+
+extern SdsFrameOffsetSyntax a6_frame_offset_syntax;
+extern SdsFrameOffsetSyntax a7_frame_offset_syntax;
+
 SdsAsmTextRecord *allocate_asm_text_record(void);
 SdsAsmTextRecord *new_asm_text_record(char raw_mode);
 SdsAsmTextRecord *append_asm_text_char(SdsAsmTextRecord *record, char character);

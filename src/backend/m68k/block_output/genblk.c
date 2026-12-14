@@ -7,8 +7,6 @@
 #include "symbol_kinds.h"
 
 extern char frame_pointer_mode;
-extern char *a6_offset_forms;
-extern char *a7_offset_forms;
 int ccm_template_error(char *Source);
 extern char str_using_fp_and_notreg_inconsistent[];
 extern unsigned int register_masks[24];
@@ -147,7 +145,7 @@ int genblk(SdsBasicBlock *first_block)
   SdsAction *current_action;
   SdsBasicBlock *label_start_block;
   SdsAction *label_start_action;
-  const char **offset_forms;
+  const SdsFrameOffsetSyntax *offset_syntax;
   SdsBasicBlock *block;
   SdsSourceStatement *source_context;
   int temp_register;
@@ -168,12 +166,12 @@ int genblk(SdsBasicBlock *first_block)
   return_value = (unsigned char)frame_pointer_mode;
   if ( frame_pointer_mode == 3 )
   {
-    offset_forms = (const char **)&a6_offset_forms;
+    offset_syntax = &a6_frame_offset_syntax;
   }
   else
   {
-    return_value = (int)&a7_offset_forms;
-    offset_forms = (const char **)&a7_offset_forms;
+    return_value = (int)&a7_frame_offset_syntax;
+    offset_syntax = &a7_frame_offset_syntax;
   }
   if ( !error_count )
   {
@@ -544,11 +542,15 @@ finish_pending_label:
                 break;
               case SDS_HOME_FRAME:
                 format_number(negative_offset_text, current_action->home_stack_offset, 0);
-                lib_fprintf(asm_output, str_empty_10, *offset_forms, negative_offset_text, offset_forms[1], current_action->home_name);
+                lib_fprintf(asm_output, str_empty_10,
+                            offset_syntax->local_equate_prefix, negative_offset_text,
+                            offset_syntax->local_equate_suffix, current_action->home_name);
                 break;
               case SDS_HOME_ARGUMENT:
                 format_number(positive_offset_text, current_action->home_stack_offset, 0);
-                lib_fprintf(asm_output, str_empty_12, offset_forms[2], positive_offset_text, offset_forms[3], current_action->home_name);
+                lib_fprintf(asm_output, str_empty_12,
+                            offset_syntax->argument_equate_prefix, positive_offset_text,
+                            offset_syntax->argument_equate_suffix, current_action->home_name);
                 break;
               case SDS_HOME_UNUSED:
                 lib_fprintf(asm_output, str_unused, current_action->home_name);
@@ -615,14 +617,18 @@ finish_pending_label:
             format_number(param_offset_text, param_symbol->parameter_offset, 0);
             if ( param_symbol->storage_class == SDS_SYMBOL_REGISTER_OBJECT )
             {
-              lib_fprintf(asm_output, str_empty_14, offset_forms[2], param_offset_text, offset_forms[3], param_symbol->name);
+              lib_fprintf(asm_output, str_empty_14,
+                          offset_syntax->argument_equate_prefix, param_offset_text,
+                          offset_syntax->argument_equate_suffix, param_symbol->name);
               param_name = param_symbol->name;
               param_register_text = ccm_register_text(param_symbol->storage_value);
               lib_fprintf(asm_output, str_empty_16, shift_registers == 0 ? 9 : 63, param_register_text, param_name);
             }
             else
             {
-              lib_fprintf(asm_output, str_empty_18, offset_forms[2], param_offset_text, offset_forms[3], param_symbol->name);
+              lib_fprintf(asm_output, str_empty_18,
+                          offset_syntax->argument_equate_prefix, param_offset_text,
+                          offset_syntax->argument_equate_suffix, param_symbol->name);
             }
 check_emitted_output:
             check_output_stream((int)asm_output);
