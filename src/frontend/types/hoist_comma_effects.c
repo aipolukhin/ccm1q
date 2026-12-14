@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "compiler_operators.h"
 #include "expression_splitting.h"
 
-SdsAction *bb_aen_blk(int block, SdsExpression *tree, int split_effects);
 int header_is_void(unsigned char *header_bytes);
 
-SdsExpression *hoist_comma_effects(int *block_slot, SdsExpression *tree, int parent_opcode)
+SdsExpression *hoist_comma_effects(SdsSourceFlowBlock **block_slot, SdsExpression *tree, int parent_opcode)
 {
   const int opcode = tree->opcode;
   if ( opcode == EXPR_COMMA )

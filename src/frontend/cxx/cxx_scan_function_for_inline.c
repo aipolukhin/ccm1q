@@ -1,5 +1,6 @@
 /* Scans a function body, records the inline candidate and restores the enclosing function and parser state. */
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "record_copy.h"
 #include "ir_actions.h"
 #include "goto_labels.h"
@@ -22,7 +23,6 @@ extern int block_nesting_depth;
 extern short scope_initializer_counts[64];
 extern SdsTypeHeader function_type;
 
-extern int current_block;
 SdsExpression **node_allocate(SdsExpression **output);
 extern SdsTokenReplay *token_recording_stream;
 extern unsigned int cxx_saved_member_replay[5];

@@ -1,9 +1,9 @@
 /* Emit the destructor null-object return and vtable initializers, or retain the initializer expression during the scan pass. */
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "record_copy.h"
 
 extern SdsSymbol *cxx_current_class;
-extern int current_block;
 extern int home_frames_off;
 extern SdsExpression *single_expression_record;
 SdsSymbol *cxx_this_symbol(void);
@@ -38,7 +38,7 @@ void cxx_begin_destructor_body(void)
     bb_beg();
     bb_eret(0);
     bb_beg();
-    set_jump_target(body_branch, current_block);
+    set_jump_target(body_branch, (int)current_block);
     if (vtable_initializers)
         add_statement_expression((int)vtable_initializers);
 }

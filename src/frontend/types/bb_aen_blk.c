@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "expression_evaluation.h"
 #include "expression_splitting.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
-extern int current_block;
 int lib_printf(const char *const Format, ...);
 extern char str_presented_to_bb_aen_blk[];
 int dump_expression_node(int);
@@ -28,7 +28,7 @@ SdsAction *add_statement_expression(int);
 int ccm1q_record_existing(int);
 void set_jump_target(int, int);
 SdsAction *bb_iexp(unsigned int *, int);
-SdsAction *bb_aen_blk(int target_block, SdsExpression *statement_tree, int split_effects)
+SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement_tree, int split_effects)
 {
   SdsExpression *negated_test;
   SdsExpression *then_statement;
@@ -40,7 +40,7 @@ SdsAction *bb_aen_blk(int target_block, SdsExpression *statement_tree, int split
   SdsExpression *split_off_effects;
   int opcode;
   SdsAction *appended_action;
-  int *block_slot;
+  SdsSourceFlowBlock **block_slot;
 
   if ( target_block == current_block )
     block_slot = &current_block;
@@ -105,13 +105,13 @@ SdsAction *bb_aen_blk(int target_block, SdsExpression *statement_tree, int split
         bb_beg();
         then_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->high_word_or_right, (unsigned int *)&value_type);
         add_statement_expression((int)then_statement);
-        end_jump = ccm1q_record_existing(current_block);
+        end_jump = ccm1q_record_existing((int)current_block);
         bb_beg();
-        set_jump_target(false_jump, current_block);
+        set_jump_target(false_jump, (int)current_block);
         else_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->flags_or_third, (unsigned int *)&value_type);
         add_statement_expression((int)else_statement);
         bb_beg();
-        set_jump_target(end_jump, current_block);
+        set_jump_target(end_jump, (int)current_block);
         return 0;
       }
     }

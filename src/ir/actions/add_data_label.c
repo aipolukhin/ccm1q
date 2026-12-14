@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_actions.h"
 #include "ir_data_actions.h"
 #include "ir_action_codes.h"
@@ -10,7 +11,6 @@ size_t lib_strlen(const char *Str);
 int *allocate_action_bytes(int *, short);
 char *lib_strcpy(char *Destination, const char *Source);
 
-extern int current_block;
 
 SdsAction *add_data_label(int section, int alignment, char *label)
 {

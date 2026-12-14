@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 
 int new_label_symbol(int);
 SdsAction *add_label_action(unsigned int *, unsigned int);
-extern int current_block;
 unsigned int place_new_label(int symbol_class)
 {
   unsigned int label;

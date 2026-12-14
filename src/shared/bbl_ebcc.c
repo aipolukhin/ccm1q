@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_action_codes.h"
 #include "options_file.h"
 
@@ -10,13 +11,12 @@ extern FILE debug_output_file;
 extern char str_en[];
 extern char bbl_ebcc_trace_end[];
 int dump_expression_node(int);
-extern int current_block;
 int bb_ebcc(ccm1q_expression_view *);
 int ccm_template_error(char *Source);
 extern char str_bbl_ebcc[];
 int bbl_ebcc(int branch_block, ccm1q_expression_view *condition, unsigned int *block_after)
 {
-  int saved_block;
+  SdsSourceFlowBlock *saved_block;
   int true_jump;
 
   reset_expression_rewrite_state((int)condition);
@@ -32,9 +32,9 @@ int bbl_ebcc(int branch_block, ccm1q_expression_view *condition, unsigned int *b
   if ( ((const SdsSourceFlowBlock *)branch_block)->branch_kind == SDS_BRANCH_FALL_THROUGH )
   {
     saved_block = current_block;
-    current_block = branch_block;
+    current_block = (SdsSourceFlowBlock *)branch_block;
     true_jump = bb_ebcc(condition);
-    *block_after = current_block;
+    *block_after = (int)current_block;
     current_block = saved_block;
   }
   else

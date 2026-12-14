@@ -1,6 +1,7 @@
 /* Query available assignments
  * over the lifetime bitmap when the descriptor has a nonzero context count. */
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "statement_allocation.h"
 #include "flow_lists.h"
 #include "options_file.h"
@@ -17,7 +18,6 @@ int make_lifetimes(SdsSourceFlowBlock *first_block);
 SdsSourceBinding *cost_order_raise(SdsSourceBinding *binding);
 int dump_binding_allocations(void);
 SdsSourceBinding *group_disjoint_bindings(void);
-extern int current_block;
 extern char shift_registers;
 int allocfreq(unsigned int ignored_argument, signed char already_placed);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -73,7 +73,7 @@ void opt_freq(void *phase_graph)
   SdsSourceVariableAnalysis *unscoped_variable;
   SdsSourceVariableAnalysis *address_taken_variable;
   SdsSourceVariableAnalysis *spilled_variable;
-  int saved_current_block;
+  SdsSourceFlowBlock *saved_current_block;
   SdsSourceVariableAnalysis *source_variable;
   int frame_offset;
 
@@ -95,7 +95,7 @@ void opt_freq(void *phase_graph)
   if ( compiler_options.dump_function_passes )
     dump_binding_allocations();
   saved_current_block = current_block;
-  current_block = (int)phase_graph;
+  current_block = phase_graph;
   already_placed = shift_registers != 0;
   if ( compiler_options.allocate_registers_by_frequency )
     allocfreq((unsigned int)ccm1q_cost_head, already_placed);

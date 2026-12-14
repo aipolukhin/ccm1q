@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 
-extern int current_block;
 extern SdsBasicBlock *unit_block;
 int genblk(SdsBasicBlock *first_block);
 int init_generation(struct SdsBasicBlock *);

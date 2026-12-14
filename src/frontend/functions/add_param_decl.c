@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_actions.h"
 #include "ir_action_codes.h"
 
 SdsAction **alloc_action(SdsAction **output);
 
-extern int current_block;
 SdsAction *add_param_decl(SdsSourceVariableAnalysis *parameter, int parameter_slot)
 {
   SdsAction *parameter_action;

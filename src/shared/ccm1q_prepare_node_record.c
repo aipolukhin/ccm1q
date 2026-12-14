@@ -1,12 +1,12 @@
 /* Close the current block and attach the condition when it needs no further evaluation. */
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_action_codes.h"
 
 int has_side_effects(int expression);
 int expression_has_inline_call(SdsExpression *expression);
 unsigned short *copy_expression_tree(unsigned int *expression);
 
-extern SdsSourceFlowBlock *current_block;
 int ccm1q_prepare_record(unsigned int *jump_pair, int label);
 
 unsigned int ccm1q_prepare_node_record(unsigned int *jump_pair, SdsExpression *condition)

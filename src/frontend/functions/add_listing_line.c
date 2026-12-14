@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_actions.h"
 #include "ir_action_codes.h"
 
-extern int current_block;
 extern int last_listing_line_number;
 SdsAction **alloc_action(SdsAction **output);
 

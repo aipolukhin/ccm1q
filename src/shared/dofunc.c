@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "record_copy.h"
 #include "expression_splitting.h"
 #include "expression_evaluation.h"
@@ -142,7 +143,6 @@ int report_warning_with_text(char *Format, int);
 extern char implicit_int_return_warning;
 extern char missing_return_warning;
 unsigned int return_memory_without_value(int);
-extern int current_block;
 unsigned int place_new_label(int);
 extern char str_goto_label_was_not_defined[];
 extern char shift_registers_allowed;
@@ -633,7 +633,7 @@ compare_definition_with_declaration:
       }
     }
     if ( return_in_memory )
-      return_memory_without_value(current_block);
+      return_memory_without_value((int)current_block);
   }
   if ( compiler_options.dialect && cxx_function_record && (cxx_function_record->member_function_flags & SDS_MEMBER_CONSTRUCTOR) != 0 )
   {

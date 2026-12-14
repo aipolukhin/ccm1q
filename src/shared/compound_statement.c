@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "symbol_kinds.h"
 #include "ir_action_codes.h"
 #include "scanner_tokens.h"
@@ -12,7 +13,6 @@ int cxx_queue_parameter_destructors(void);
 int expect_token(int);
 SdsAction *add_scope_begin(void);
 unsigned int place_new_label(int);
-extern int current_block;
 int bb_beg(void);
 int declaration_statement(int, int);
 void cxx_begin_constructor_body(void);
@@ -65,7 +65,7 @@ int compound_statement(int parse_flags)
   first_block = (unsigned int *)current_block;
   if ( function_body && (statement_flags & 0x200) == 0 )
   {
-    ((SdsSourceFlowBlock *)current_block)->flags |= SDS_BLOCK_ENDED;
+    current_block->flags |= SDS_BLOCK_ENDED;
     bb_beg();
   }
   if ( !compiler_options.dialect && declaration_statement((statement_flags & 0x40) == 0 ? 4 : 2, 0) )
@@ -96,9 +96,9 @@ int compound_statement(int parse_flags)
     add_scope_end();
     if ( !function_body
       && (is_empty_jump_block((int)first_block) || is_empty_void_return_block((int)first_block))
-      && falls_into(first_block, current_block)
-      && block_is_empty(current_block)
-      && !block_has_label_action(current_block) )
+      && falls_into(first_block, (int)current_block)
+      && block_is_empty((int)current_block)
+      && !block_has_label_action((int)current_block) )
     {
       end_label = new_label_symbol(19);
       add_label_action(first_block, end_label);

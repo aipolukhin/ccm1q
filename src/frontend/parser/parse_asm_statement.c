@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "scanner_tokens.h"
 #include "inline_assembly.h"
 
@@ -22,7 +23,6 @@ int ccm_find_internal_symbol(char);
 int report_error_with_text(char *Format, int);
 extern char str_undeclared_symbol[];
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
-extern int current_block;
 int parse_asm_statement(char kind, int no_action)
 {
   int identifier_continue_class;
@@ -138,7 +138,7 @@ int parse_asm_statement(char kind, int no_action)
   {
     terminate_counted_text(current_text_record);
     if ( !no_action )
-      add_asm_action(current_block, first_text_record, current_text_record);
+      add_asm_action((int)current_block, first_text_record, current_text_record);
   }
   return expect_token(TOKEN_RIGHT_PAREN);
 }

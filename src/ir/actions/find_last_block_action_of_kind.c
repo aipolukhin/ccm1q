@@ -1,7 +1,7 @@
 /* Find the last action of the requested kind in the current block. */
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 
-extern SdsBasicBlock *current_block;
 SdsAction *find_last_block_action_of_kind(int action_kind)
 {
     SdsAction *last = current_block->last_action;

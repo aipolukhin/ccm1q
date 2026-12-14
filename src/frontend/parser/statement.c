@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "frontend_scope.h"
@@ -24,7 +25,6 @@ int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern int token_position;
 extern char labels_used;
 SdsAction *add_label_action(unsigned int *, unsigned int);
-extern int current_block;
 int listing_note_label(char *Buffer, int);
 extern char listing_open;
 int name_in_list(char *Str2);
@@ -316,7 +316,7 @@ read_label_colon:
         define_label_here(label_record, label_flags);
         if ( (label_flags & 0x200) == 0 )
         {
-          ((SdsSourceFlowBlock *)current_block)->flags |= SDS_BLOCK_ENDED;
+          current_block->flags |= SDS_BLOCK_ENDED;
           bb_beg();
         }
       }
@@ -482,7 +482,7 @@ parse_declaration_or_expression:
                   }
                   case_chunk = case_scan;
                 }
-                case_chunk->entries[case_chunk->count].target = current_block;
+                case_chunk->entries[case_chunk->count].target = (int)current_block;
                 case_chunk->entries[case_chunk->count++].value = case_value;
                 case_switch_table = (SdsSourceBranchTable *)switch_table;
                 case_switch_table->combined_case_bits |= case_value;
@@ -515,7 +515,7 @@ parse_declaration_or_expression:
                 {
                   place_new_label(56);
                   record_switch_case_value(case_value);
-                  add_predecessors(current_block, 1);
+                  add_predecessors((int)current_block, 1);
                 }
                 if ( loop_body_flag )
                   statement_flags |= 0x100u;
@@ -570,7 +570,7 @@ consume_statement_semicolon:
           else if ( (default_flags & 0x200) == 0 )
           {
             bb_beg();
-            set_jump_target(switch_block, current_block);
+            set_jump_target(switch_block, (int)current_block);
             place_new_label(44);
           }
           switch_default_seen = 1;
@@ -770,16 +770,16 @@ consume_statement_semicolon:
           {
             if ( condition_constant )
             {
-              ccm1q_record_existing(current_block);
+              ccm1q_record_existing((int)current_block);
             }
             else
             {
               for_condition_copy = copy_expression_tree(condition);
               for_copy_negated = make_logical_not(for_condition_copy);
               for_copy_condition = make_logical_not(for_copy_negated);
-              ccm1q_set_node_record((SdsSourceFlowBlock *)current_block, for_copy_condition);
+              ccm1q_set_node_record(current_block, for_copy_condition);
             }
-            branch_block = current_block;
+            branch_block = (int)current_block;
           }
           join_block = bb_beg();
         }
@@ -833,7 +833,7 @@ consume_statement_semicolon:
           if ( !condition_constant || !constant_truth[0] )
           {
             bb_beg();
-            set_jump_target(branch_block, current_block);
+            set_jump_target(branch_block, (int)current_block);
             add_label_action((unsigned int *)current_block, for_test_label);
             add_label_action((unsigned int *)current_block, for_break_label);
           }
@@ -841,8 +841,8 @@ consume_statement_semicolon:
           {
             if ( constant_truth[0] )
             {
-              ccm1q_record_existing(current_block);
-              set_jump_target(current_block, join_block);
+              ccm1q_record_existing((int)current_block);
+              set_jump_target((int)current_block, join_block);
             }
           }
           else
@@ -886,20 +886,20 @@ consume_statement_semicolon:
           {
             place_new_label(65);
             label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
-            close_with_labelled_jump(current_block, label_symbol);
+            close_with_labelled_jump((int)current_block, label_symbol);
           }
           goto_label_record = find_label_record(&identifier_text);
           if ( goto_label_record->state == SDS_GOTO_LABEL_DEFINED )
           {
             if ( (goto_flags & 0x200) == 0 )
-              set_jump_target(current_block, (int)goto_label_record->target);
+              set_jump_target((int)current_block, (int)goto_label_record->target);
             if ( compiler_options.dialect )
               cxx_note_defined_goto(goto_label_record, goto_flags);
           }
           else
           {
             pending_goto = allocate_pending_goto();
-            pending_goto->source = (SdsSourceFlowBlock *)current_block;
+            pending_goto->source = current_block;
             pending_goto->scope_mark = compiler_options.dialect ? cxx_current_scope_mark() : 0;
             pending_goto->next = goto_label_record->pending;
             goto_label_record->pending = pending_goto;
@@ -935,8 +935,8 @@ consume_statement_semicolon:
             }
             else
             {
-              ccm1q_record_existing(current_block);
-              branch_block = current_block;
+              ccm1q_record_existing((int)current_block);
+              branch_block = (int)current_block;
             }
           }
           else
@@ -967,11 +967,11 @@ consume_statement_semicolon:
             }
             else
             {
-              ccm1q_record_existing(current_block);
-              join_block = current_block;
+              ccm1q_record_existing((int)current_block);
+              join_block = (int)current_block;
             }
             bb_beg();
-            set_jump_target(branch_block, current_block);
+            set_jump_target(branch_block, (int)current_block);
             branch_block = join_block;
           }
           if ( (if_flags & 0x200) == 0 )
@@ -997,7 +997,7 @@ consume_statement_semicolon:
         if ( (if_flags & 0x200) == 0 && branch_block )
         {
           bb_beg();
-          set_jump_target(branch_block, current_block);
+          set_jump_target(branch_block, (int)current_block);
         }
         return result_flags;
       case TOKEN_KEYWORD_RETURN:
@@ -1042,7 +1042,7 @@ consume_statement_semicolon:
             }
             else
             {
-              return_memory_without_value(current_block);
+              return_memory_without_value((int)current_block);
             }
             bb_beg();
           }
@@ -1169,13 +1169,13 @@ consume_statement_semicolon:
         if ( (switch_flags & 0x200) != 0 )
         {
           switch_value = (int)condition;
-          switch_block = current_block;
+          switch_block = (int)current_block;
         }
         else
         {
           bb_esw((int)switch_table_record, (SdsExpression *)condition);
-          switch_value = (int)((SdsSourceFlowBlock *)current_block)->branch_expression;
-          switch_block = current_block;
+          switch_value = (int)current_block->branch_expression;
+          switch_block = (int)current_block;
           bb_beg();
         }
         switch_case_type.kind_qualifiers = arithmetic_conversion_code(&target_type, &target_type);
@@ -1207,7 +1207,7 @@ consume_statement_semicolon:
         if ( !switch_default_seen )
         {
           if ( (switch_flags & 0x200) == 0 )
-            set_jump_target(switch_block, current_block);
+            set_jump_target(switch_block, (int)current_block);
           body_flags |= 2u;
         }
         switch_record = switch_table_record;
@@ -1276,8 +1276,8 @@ consume_statement_semicolon:
               result_flags = 64;
               if ( (while_flags & 0x200) == 0 )
               {
-                ccm1q_record_existing(current_block);
-                set_jump_target(current_block, current_block);
+                ccm1q_record_existing((int)current_block);
+                set_jump_target((int)current_block, (int)current_block);
               }
             }
             else if ( warning_enabled(compiler_options.additional_warning_level, &no_effect_warning) )
@@ -1287,7 +1287,7 @@ consume_statement_semicolon:
           }
           else if ( (while_flags & 0x200) == 0 )
           {
-            while_body_block = current_block;
+            while_body_block = (int)current_block;
             while_test_negated = make_logical_not((SdsExpression *)condition);
             while_test_condition = make_logical_not(while_test_negated);
             while_test_branch = bb_ebcc((ccm1q_expression_view *)while_test_condition);
@@ -1306,7 +1306,7 @@ consume_statement_semicolon:
             if ( condition_constant )
             {
               bb_beg();
-              continue_block = current_block;
+              continue_block = (int)current_block;
               add_label_action((unsigned int *)current_block, test_label);
               reserved_label = add_label_action((unsigned int *)current_block, 0);
               if ( !constant_truth[0] )
@@ -1320,7 +1320,7 @@ consume_statement_semicolon:
               ccm1q_prepare_node_record((unsigned int *)&continue_jumps, while_copy_condition);
             }
             bb_beg();
-            branch_block = current_block;
+            branch_block = (int)current_block;
           }
           if ( !condition_constant || constant_truth[0] )
             while_body_unreached = 0;

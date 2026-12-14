@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "expression_evaluation.h"
 #include "expression_splitting.h"
 #include "compiler_operators.h"
@@ -6,7 +7,6 @@
 
 unsigned short *copy_expression_tree(unsigned int *);
 SdsAction *append_expression(int, int);
-extern int current_block;
 int is_simple_address(int);
 unsigned int make_comma_expression(int, int, int);
 int ccm_template_error(char *Source);
@@ -39,14 +39,14 @@ unsigned int *bb_esw(int switch_record, SdsExpression *selector)
     if ( (backend_opcode_class_flags[value_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address(selector->value_or_left) )
     {
       operand_copy = (SdsExpression *)copy_expression_tree((unsigned int *)selector->value_or_left);
-      append_expression(current_block, (int)selector);
+      append_expression((int)current_block, (int)selector);
       selector = operand_copy;
       value_opcode = (char)operand_copy->opcode;
     }
     if ( value_opcode == EXPR_COMMA_KEEP_OPERANDS || value_opcode == EXPR_COMMA )
     {
       pending_effects = selector->pending_effects;
-      append_expression(current_block, selector->value_or_left);
+      append_expression((int)current_block, selector->value_or_left);
       comma_tail = (SdsExpression *)selector->high_word_or_right;
       if ( pending_effects )
       {
@@ -79,18 +79,18 @@ unsigned int *bb_esw(int switch_record, SdsExpression *selector)
     temporary_copy = copy_expression_tree((unsigned int *)value_temporary);
     saved_value = make_assignment(EXPR_ASSIGN, temporary_copy, selector);
     saved_with_effects = make_comma_expression(EXPR_COMMA, saved_value, split_off_effects);
-    append_expression(current_block, saved_with_effects);
+    append_expression((int)current_block, saved_with_effects);
     selector = value_temporary;
   }
   if ( selector && (backend_opcode_class_flags[(char)selector->opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address(selector->value_or_left) )
   {
     address_copy = (SdsExpression *)copy_expression_tree((unsigned int *)selector->value_or_left);
-    append_expression(current_block, (int)selector);
+    append_expression((int)current_block, (int)selector);
     selector = address_copy;
   }
-  exit_block = (SdsSourceFlowBlock *)current_block;
+  exit_block = current_block;
   exit_block->branch_kind = SDS_BRANCH_SWITCH;
-  branch_value = (SdsExpression *)return_third(current_block, 0, (int)selector);
+  branch_value = (SdsExpression *)return_third((int)current_block, 0, (int)selector);
   exit_block->branch_expression = branch_value;
   exit_block->case_table = (SdsSourceBranchTable *)switch_record;
   exit_block->flags |= SDS_BLOCK_ENDED;

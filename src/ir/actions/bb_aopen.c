@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_actions.h"
 #include "ir_action_codes.h"
 
@@ -9,7 +10,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 SdsAction **alloc_action(SdsAction **output);
 unsigned int allocate_action_bytes(unsigned int *, signed int);
 
-extern int current_block;
 SdsAction *bb_aopen(char *text)
 {
   SdsAction *action;

@@ -10699,7 +10699,7 @@ static uint32_t owner_ordinal_count CCM1Q_DATA_AT(owner_ordinal_count) = 0;
 static uint32_t definition_set_bits CCM1Q_DATA_AT(definition_set_bits) = 0;
 static SdsStatementAllocationChunk *statement_allocation_chunk_storage
     CCM1Q_DATA_AT(statement_allocation_chunk_storage) = 0;
-static uint32_t current_block CCM1Q_DATA_AT(current_block) = 0;
+static SdsSourceFlowBlock *current_block_storage CCM1Q_DATA_AT(current_block) = 0;
 static uint32_t unit_block CCM1Q_DATA_AT(unit_block) = 0;
 static uint32_t function_call_count CCM1Q_DATA_AT(function_call_count) = 0;
 CCM1Q_ZERO_SPAN(8);

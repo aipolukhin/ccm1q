@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "expression_evaluation.h"
 #include "expression_splitting.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 
 SdsAction *append_expression(int, int);
-extern int current_block;
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 int ccm_template_error(char *Source);
 extern char str_bb_ebcc_unexpected_side[];
@@ -47,7 +47,7 @@ int bb_ebcc(ccm1q_expression_view *condition)
   if ( condition_opcode == EXPR_COMMA_KEEP_OPERANDS || condition_opcode == EXPR_COMMA )
   {
     pending_effects = (SdsExpression *)condition->pending_effects;
-    append_expression(current_block, condition->value_or_left);
+    append_expression((int)current_block, condition->value_or_left);
     comma_tail = (SdsExpression *)condition->high_word_or_right;
     if ( pending_effects )
     {
@@ -65,16 +65,16 @@ int bb_ebcc(ccm1q_expression_view *condition)
     bb_beg();
     else_jump = bb_ebcc((ccm1q_expression_view *)condition->third_or_mode);
     bb_beg();
-    else_exit = ccm1q_record_existing(current_block);
+    else_exit = ccm1q_record_existing((int)current_block);
     bb_beg();
-    true_block = current_block;
-    true_jump = ccm1q_record_existing(current_block);
+    true_block = (int)current_block;
+    true_jump = ccm1q_record_existing((int)current_block);
     bb_beg();
-    set_jump_target(test_jump, current_block);
+    set_jump_target(test_jump, (int)current_block);
     then_jump = bb_ebcc((ccm1q_expression_view *)condition->high_word_or_right);
     bb_beg();
     set_jump_target(else_jump, true_block);
-    set_jump_target(else_exit, current_block);
+    set_jump_target(else_exit, (int)current_block);
     set_jump_target(then_jump, true_block);
     return true_jump;
   }
@@ -89,9 +89,9 @@ int bb_ebcc(ccm1q_expression_view *condition)
     if ( constant_condition((int)hoisted_condition, constant_value) )
     {
       if ( split_off_effects )
-        append_expression(current_block, (int)split_off_effects);
+        append_expression((int)current_block, (int)split_off_effects);
       if ( constant_value[0] )
-        return ccm1q_record_existing(current_block);
+        return ccm1q_record_existing((int)current_block);
       else
         return 0;
     }
@@ -106,8 +106,8 @@ int bb_ebcc(ccm1q_expression_view *condition)
           condition_temporary = make_temporary(&condition_type);
           operand_temporary_copy = copy_expression_tree((unsigned int *)condition_temporary);
           saved_operand = make_assignment(EXPR_ASSIGN, operand_temporary_copy, negated_operand);
-          append_expression(current_block, (int)saved_operand);
-          append_expression(current_block, (int)split_off_effects);
+          append_expression((int)current_block, (int)saved_operand);
+          append_expression((int)current_block, (int)split_off_effects);
           hoisted_condition->value_or_left = (unsigned int)condition_temporary;
         }
         else
@@ -116,17 +116,17 @@ int bb_ebcc(ccm1q_expression_view *condition)
           condition_temporary = make_temporary(&condition_type);
           temporary_copy = copy_expression_tree((unsigned int *)condition_temporary);
           saved_condition = make_assignment(EXPR_ASSIGN, temporary_copy, hoisted_condition);
-          append_expression(current_block, (int)saved_condition);
-          append_expression(current_block, (int)split_off_effects);
+          append_expression((int)current_block, (int)saved_condition);
+          append_expression((int)current_block, (int)split_off_effects);
           hoisted_condition = condition_temporary;
         }
       }
-      branch_block = (SdsSourceFlowBlock *)current_block;
+      branch_block = (int)current_block;
       branch_block->branch_kind = SDS_BRANCH_CONDITIONAL;
-      branch_condition = (SdsExpression *)return_third(current_block, 0, (int)hoisted_condition);
+      branch_condition = (SdsExpression *)return_third((int)current_block, 0, (int)hoisted_condition);
       branch_block->branch_expression = branch_condition;
       branch_block->flags |= SDS_BLOCK_ENDED;
-      return current_block;
+      return (int)current_block;
     }
   }
 }

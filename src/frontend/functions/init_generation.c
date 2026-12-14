@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_action_codes.h"
 #include "memory_options.h"
 #include "statement_allocation.h"
@@ -6,7 +7,6 @@
 unsigned int reset_analysis_state(void);
 extern SdsBasicBlock *unit_block;
 SdsAction *init_block_tail(int);
-extern int current_block;
 int vfree(char *, unsigned int);
 extern SdsVirtualPool *block_part_pool;
 extern SdsVirtualPool *action_part_pool;
@@ -41,7 +41,7 @@ int init_generation(struct SdsBasicBlock *resume_block)
       {
         unit_block->target_block = 0;
         init_block_tail((int)unit_block);
-        current_block = (int)unit_block;
+        current_block = (SdsSourceFlowBlock *)unit_block;
       }
     }
     else if ( unit_block->next == resume_block )
@@ -62,7 +62,7 @@ int init_generation(struct SdsBasicBlock *resume_block)
       reset_state();
       reset_pred_chunk_free_list();
       init_block_tail((int)unit_block);
-      current_block = (int)unit_block;
+      current_block = (SdsSourceFlowBlock *)unit_block;
       unit_block->next = 0;
       statement_allocation_chunks = NULL;
     }
@@ -72,7 +72,7 @@ int init_generation(struct SdsBasicBlock *resume_block)
         ;
       if ( !predecessor )
         ccm_template_error(str_initgen);
-      current_block = (int)predecessor;
+      current_block = (SdsSourceFlowBlock *)predecessor;
       predecessor->next = 0;
     }
   }
@@ -83,7 +83,7 @@ int init_generation(struct SdsBasicBlock *resume_block)
     ((SdsSourceFlowBlock *)new_unit_block)->flags |= SDS_BLOCK_ENDED;
     ((SdsSourceFlowBlock *)new_unit_block)->first_statement = 0;
     ((SdsSourceFlowBlock *)new_unit_block)->statement_tail = 0;
-    current_block = (int)unit_block;
+    current_block = (SdsSourceFlowBlock *)unit_block;
   }
   reset_listing_action_state();
   reuse_reset_result = reuse_entries_clear(1);

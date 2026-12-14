@@ -1,5 +1,6 @@
 /* Emit allocation and ordered virtual-base, direct-base, vtable, and member initialization before the constructor body. */
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -8,7 +9,6 @@
 extern SdsSymbol *cxx_current_class;
 extern unsigned int cxx_constructor_initializer_count;
 extern SdsNameListBlock *cxx_constructor_initializer_list;
-extern int current_block;
 extern int home_frames_off;
 extern char str_ivbp[];
 extern char str_vbst[];
@@ -136,8 +136,8 @@ static void emit_constructor_allocation(SdsSymbol *this_symbol, SdsExpression *t
     bb_beg();
     bb_eret(backend_convert_expression_type(make_int_constant(0), this_type));
     bb_beg();
-    set_jump_target(existing_object, current_block);
-    set_jump_target(new_object, current_block);
+    set_jump_target(existing_object, (int)current_block);
+    set_jump_target(new_object, (int)current_block);
 }
 
 static SdsExpression *virtual_base_initialization(SdsSymbol *this_symbol, SdsExpression *this_value, const SdsNameListBlock *explicit_initializers, SdsTypeHeader *class_type)

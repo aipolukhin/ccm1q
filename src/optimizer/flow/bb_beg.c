@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_action_codes.h"
 
 int new_block(void);
 int ccm_template_error(char *source);
 extern char str_bb_beg[];
-extern SdsSourceFlowBlock *current_block;
 
 int bb_beg(void)
 {

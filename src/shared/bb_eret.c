@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "expression_evaluation.h"
 #include "expression_splitting.h"
 #include "compiler_operators.h"
@@ -8,7 +9,6 @@ SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *copy_expression_tree(SdsExpression *);
 SdsExpression *make_assignment(int, SdsExpression *, SdsExpression *node);
 SdsAction *add_statement_expression(int);
-extern int current_block;
 int return_third(int, int, int);
 SdsAction *append_expression(int, int);
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
@@ -41,15 +41,15 @@ preserve_return_value_during_effects:
       saved_value = make_assignment(EXPR_ASSIGN, temporary_copy, return_value);
       add_statement_expression((int)saved_value);
       add_statement_expression((int)split_off_effects);
-      return_block = (SdsSourceFlowBlock *)current_block;
+      return_block = current_block;
       return_block->branch_kind = SDS_BRANCH_RETURN_VALUE;
-      return_block->branch_expression = (SdsExpression *)return_third(current_block, 0, (int)value_temporary);
+      return_block->branch_expression = (SdsExpression *)return_third((int)current_block, 0, (int)value_temporary);
     }
     else
     {
-      return_block = (SdsSourceFlowBlock *)current_block;
+      return_block = current_block;
       return_block->branch_kind = SDS_BRANCH_RETURN_VALUE;
-      return_block->branch_expression = (SdsExpression *)return_third(current_block, 0, (int)return_value);
+      return_block->branch_expression = (SdsExpression *)return_third((int)current_block, 0, (int)return_value);
     }
     return_block->flags |= SDS_BLOCK_ENDED;
     return (int)return_block;
@@ -58,7 +58,7 @@ preserve_return_value_during_effects:
   if ( value_opcode == EXPR_COMMA_KEEP_OPERANDS || value_opcode == EXPR_COMMA )
   {
     pending_effects = (SdsExpression *)return_value->pending_effects;
-    append_expression(current_block, return_value->value_or_left);
+    append_expression((int)current_block, return_value->value_or_left);
     comma_tail = (SdsExpression *)return_value->high_word_or_right;
     if ( pending_effects )
     {
@@ -81,6 +81,6 @@ preserve_return_value_during_effects:
   bb_beg();
   bb_eret((SdsExpression *)return_value->flags_or_third);
   bb_beg();
-  set_jump_target(false_jump, current_block);
+  set_jump_target(false_jump, (int)current_block);
   return bb_eret((SdsExpression *)return_value->high_word_or_right);
 }
