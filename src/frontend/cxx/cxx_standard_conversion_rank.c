@@ -8,12 +8,10 @@ void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
 int derivation_has_kind8(SdsTypeHeader *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int header_is_function(SdsTypeHeader *);
-int base_type_is_array(unsigned char *);
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 int cxx_integral_promotion_code(SdsTypeHeader *);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);
-int backend_type_size_bytes(SdsTypeHeader *);
 int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *parameter_type, SdsExpression *argument)
 {
   enum { NO_CONVERSION = 0, EXACT_MATCH = 1, QUALIFICATION_MATCH = 2, PROMOTION = 3, OTHER_CONVERSION = 4 };

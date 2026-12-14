@@ -1,5 +1,6 @@
 /* Read the byte size of a type. Diagnose zero size and substitute one. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 
 int sizeof_units(SdsTypeHeader *type_header);

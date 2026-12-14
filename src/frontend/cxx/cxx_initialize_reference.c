@@ -16,18 +16,14 @@ int derivation_has_kind8(SdsTypeHeader *);
 extern char str_incompatible_type_for_referenc[];
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 void cxx_normalize_member_or_constant_operand(SdsExpression **);
-int derivation_has_kind16(SdsTypeHeader *);
 SdsExpression *cxx_member_address(SdsExpression *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char temporary_reference_name[4];
 int ccm_new_internal_name_id(void);
-int make_temporary(SdsTypeHeader *);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
-SdsExpression *make_variable_node(int);
 int cxx_queue_declared_object_destructor(SdsSymbol *, int);
 int cxx_type_needs_destruction(SdsTypeHeader *);
-SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
 int cxx_is_class_temporary(const SdsExpression *);
 int cxx_passes_class_copy(const SdsTypeHeader *);
@@ -37,7 +33,6 @@ extern SdsNameListBlock *cxx_static_constructor_list;
 extern int initializer_not_file_scope;
 SdsExpression *backend_copy_expression_node(const void *);
 int header_is_function(SdsTypeHeader *);
-int base_type_is_array(unsigned char *);
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int cxx_conditional_binds_reference(const SdsExpression *, SdsTypeHeader *);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
@@ -108,11 +103,11 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
   else
   {
     if ( declaration_initializer || !is_struct_or_union_type(&temporary_type) )
-      temporary = (SdsExpression *)make_temporary(&temporary_type);
+      temporary = make_temporary(&temporary_type);
     else
     {
       SdsSymbol *temporary_symbol = cxx_make_object_temporary(&temporary_type);
-      temporary = make_indirection(make_variable_node((int)temporary_symbol));
+      temporary = make_indirection(make_variable_node(temporary_symbol));
     }
     if ( declaration_initializer && cxx_type_needs_destruction(&temporary_type) )
     {
@@ -123,7 +118,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
 
   initializer = backend_convert_expression_type(initializer, &temporary_type);
   if ( cxx_is_class_temporary(initializer) || cxx_passes_class_copy(&temporary_type) )
-    initializer = cxx_copy_construct(make_address_of_function((int)temporary), initializer);
+    initializer = cxx_copy_construct(make_address_of_function(temporary), initializer);
   else
   {
     SdsExpression *converted = backend_convert_expression_type(initializer, &temporary_type);
@@ -132,7 +127,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
   if ( !initializer_aggregate )
   {
     SdsExpression *copy = copy_expression_tree(temporary);
-    SdsExpression *address = make_address_of_function((int)copy);
+    SdsExpression *address = make_address_of_function(copy);
     return make_comma_expression(EXPR_COMMA, (unsigned char *)initializer, (unsigned char *)address);
   }
   if ( initializer_not_file_scope )
@@ -144,5 +139,5 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
     append_symbol_to_block_list((SdsSymbol *)initializer, &cxx_static_constructor_list);
   if ( cxx_type_needs_destruction(&temporary_type) )
     cxx_queue_declared_object_destructor(initializer_aggregate, initializer_not_file_scope == 0 ? 1 : 4);
-  return make_address_of_function((int)backend_copy_expression_node(temporary));
+  return make_address_of_function(backend_copy_expression_node(temporary));
 }

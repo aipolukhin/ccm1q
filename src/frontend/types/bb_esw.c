@@ -10,7 +10,6 @@
 SdsAction *append_expression(int, int);
 int is_simple_address(int);
 extern char str_bb_esw_unexpected_side[];
-unsigned int make_temporary(SdsTypeHeader *type_header);
 SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *selector)
 {
   SdsExpression *temporary_copy;
@@ -69,7 +68,7 @@ SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *s
   if ( split_off_effects )
   {
     value_type = selector->type_header;
-    value_temporary = (SdsExpression *)make_temporary(&value_type);
+    value_temporary = make_temporary(&value_type);
     temporary_copy = copy_expression_tree(value_temporary);
     saved_value = make_assignment(EXPR_ASSIGN, temporary_copy, selector);
     saved_with_effects = make_comma_expression(EXPR_COMMA, saved_value, split_off_effects);

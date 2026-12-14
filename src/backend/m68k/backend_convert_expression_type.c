@@ -1,5 +1,6 @@
 /* Convert an expression to the requested type, folding constant casts in place. */
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -9,12 +10,9 @@
 
 extern char address_conversion;
 int derivation_has_kind8(SdsTypeHeader *type_header);
-int derivation_has_kind16(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 void cxx_check_member_function_address(SdsExpression *node, int mode, int context);
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
-int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
-int backend_type_class(SdsTypeHeader *type_header);
 unsigned int fold_constant_to_pointer_class(unsigned int *constant_word, int target_type_class);
 int cxx_convert_class_pointer(SdsExpression **node, SdsTypeHeader *target_type);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
@@ -24,11 +22,9 @@ int enum_kind_code(SdsTypeHeader *type_header);
 unsigned int double_to_integer(unsigned int *destination, const unsigned int *words);
 void normalize_constant(SdsExpression *node);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
-int register_class_fits(SdsTypeHeader *type_header, SdsExpression *node);
 SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second);
 int low_part_offset(SdsTypeHeader *narrow_type, SdsTypeHeader *wide_type);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 int integer_kind_code(SdsTypeHeader *type_header);
 unsigned int fold_pointer_constant(unsigned int *constant_word, int source_type_class, int target_size);
 int cxx_convert_class_value(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsExpression **node);

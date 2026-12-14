@@ -18,4 +18,8 @@ static inline int abs32(int value)
     return value < 0 ? (int)(0U - (unsigned int)value) : value;
 }
 
+int fits_signed(int number, int width);
+int fits_unsigned(int number, int width);
+int constant_fits_width(int number, int width);
+
 #endif

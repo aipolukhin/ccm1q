@@ -1,5 +1,6 @@
 /* Resolve the current allocation of an automatic object before loading it. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -18,16 +19,13 @@ extern char str_action_index_name[];
 extern char str_repl_auto_variant_not_allocate[];
 extern char str_repl_auto_bad_class[];
 extern char str_repl_freq_bad_ent[];
-int backend_type_class(SdsTypeHeader *type_header);
 extern char str_repl_freq_bad_offset[];
-int class_size_bytes(unsigned int type_class);
 extern int register_part_layout[];
 extern char str_repl_auto_bad_optimization[];
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
 extern char str_bad_objref_list[];
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
 extern char auto_load_flags;
-int frame_off(int, int);
 void repl_auto(unsigned int event_index, SdsExpression *load_parent, SdsExpression *address_node, int allow_direct);
 
 void repl_auto(
@@ -157,7 +155,7 @@ void repl_auto(
       {
         if ( load_parent )
           load_parent->flags |= auto_load_flags;
-        node = (SdsExpression *)frame_off(address_offset + location_value, (int)&variable->type_header);
+        node = frame_off(address_offset + location_value, &variable->type_header);
         copy_expression_record((SdsExpression *)address_node, (const SdsExpression *)node);
       }
       else

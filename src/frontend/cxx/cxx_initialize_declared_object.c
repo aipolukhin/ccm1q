@@ -11,10 +11,7 @@ extern SdsSymbol *cxx_current_class;
 extern SdsClassLookupState name_lookup_cache;
 extern int cxx_explicit_scope;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int base_type_is_array(SdsTypeHeader *);
-SdsExpression *make_variable_node(int);
 SdsExpression *make_address_of(SdsExpression *);
-SdsExpression *make_address_of_function(int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
@@ -61,13 +58,13 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
       descriptor = (SdsSymbol *)struct_descriptor(&type_header);
     if ( declared_record->record_class == SDS_SYMBOL_FRAME_OBJECT )
     {
-      variable_node = make_variable_node((int)declared_record);
+      variable_node = make_variable_node(declared_record);
       object_type = (SdsTypeHeader *)make_address_of(variable_node);
     }
     else
     {
       symbol_node = make_symbol_value(declared_record, &type_header, 0);
-      object_type = (SdsTypeHeader *)make_address_of_function((int)symbol_node);
+      object_type = (SdsTypeHeader *)make_address_of_function(symbol_node);
     }
     if ( ccm_qualifier_test(&type_header, 0xC0u, 3u) )
     {

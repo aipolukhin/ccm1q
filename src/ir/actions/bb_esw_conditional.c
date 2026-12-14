@@ -4,7 +4,6 @@
 #include "record_copy.h"
 #include "compiler_operators.h"
 
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int bb_ebcc(int);
 int bb_beg(void);
 SdsAction *add_statement_expression(int);

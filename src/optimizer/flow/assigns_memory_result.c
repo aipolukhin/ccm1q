@@ -7,7 +7,6 @@
 
 extern char backend_opcode_class_flags[98];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int backend_type_class(SdsTypeHeader *type_header);
 int assigns_memory_result(int assignment_address)
 {
     const SdsExpression *assignment = (const SdsExpression *)assignment_address;

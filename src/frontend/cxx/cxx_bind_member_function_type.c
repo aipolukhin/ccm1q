@@ -1,6 +1,7 @@
 /* Turn a function typedef declared in class scope into a member
  * function type with a new parameter scope and an implicit this argument. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
@@ -8,7 +9,6 @@
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
 int push_numbered_scope(void);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
-int make_tagged_type(int, int);
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
 extern char implicit_this_name[];
 extern char copied_parameter_name[];
@@ -24,7 +24,7 @@ void cxx_bind_member_function_type(SdsTypeHeader *type, SdsSymbol *owner)
     ccm_create_internal_symbol((unsigned int *)&new_parameter, implicit_this_name, SDS_SYMBOL_FRAME_OBJECT, 0);
     new_parameter->flags |= 0x200u;
     SdsTypeHeader member_type;
-    make_tagged_type((int)&member_type, (int)owner);
+    make_tagged_type(&member_type, owner);
     member_type.derivation_count = 1;
     member_type.derivation_index = -5;
     copy_type_header(&new_parameter->type_header, &member_type);

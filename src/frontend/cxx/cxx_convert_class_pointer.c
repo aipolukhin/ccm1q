@@ -14,7 +14,6 @@ int header_is_function(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
 SdsExpression *cxx_convert_member_pointer_base(SdsExpression *operand, SdsSymbol *derived_class, SdsSymbol *base_record, int reverse_conversion);
-int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern char str_cannot_resolve_cast_of_overloade[];
@@ -25,9 +24,7 @@ int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char str_cannot_convert_virtual_base_to_d[];
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 extern char str_cxxcast_base[];
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 int cxx_convert_class_pointer(SdsExpression **expression_slot, SdsTypeHeader *target_type)
 {
   int source_is_function;

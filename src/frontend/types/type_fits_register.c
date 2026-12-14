@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "instruction_rules.h"
 
-int backend_type_class(SdsTypeHeader *type_header);
 int type_fits_register(SdsTypeHeader *type_header)
 {
   int type_class;

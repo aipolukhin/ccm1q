@@ -7,7 +7,6 @@
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsAction *add_statement_expression(int);
 SdsAction *append_expression(int, int);
 extern char str_bb_eret_unexpected_side[];

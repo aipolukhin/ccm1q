@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
 #include "register_text.h"
@@ -8,7 +9,6 @@
 
 extern short function_pointer_width;
 extern char str_switch_range_too_large_for_force[];
-int fits_signed(int, int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_move_pc_3[];
 extern char str_add[];

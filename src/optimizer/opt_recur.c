@@ -23,9 +23,7 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 extern char str_opt_recur_no_barg[];
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-SdsExpression *make_variable_node(int);
 int count_expression_occurrences(SdsExpression *node, int);
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsAction *add_svstk_push(int, int);
 SdsAction *add_svstk_pop(int, int);
 int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpression *call)
@@ -113,7 +111,7 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
   }
   for ( index = 0; formal_count > index; ++index )
   {
-    formal_variable_node = make_variable_node((int)slots[index].formal);
+    formal_variable_node = make_variable_node(slots[index].formal);
     for ( earlier = 0; index > earlier && !count_expression_occurrences(slots[earlier].argument, (int)formal_variable_node); ++earlier )
       ;
     formal_read_node = make_indirection(formal_variable_node);

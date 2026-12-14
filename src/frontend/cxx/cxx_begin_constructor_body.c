@@ -21,7 +21,6 @@ extern char str_ctorbgn[];
 SdsSymbol *cxx_this_symbol(void);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
-SdsExpression *make_variable_node(int symbol_entry);
 int cxx_allocate_single_object(SdsTypeHeader *type_header);
 int bb_ebcc(SdsExpression *condition);
 int bb_beg(void);
@@ -33,7 +32,6 @@ int lib_strcmp(const char *left, const char *right);
 int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 int cxx_build_subobject_constructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int constructor_mode);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
-SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsExpression *cxx_build_vtable_initializers(SdsSymbol *class_record, SdsExpression *object);
 int header_is_function(SdsTypeHeader *type_header);
@@ -107,7 +105,7 @@ void cxx_begin_constructor_body(void)
 
 static SdsExpression *constructor_this_value(SdsSymbol *this_symbol)
 {
-    return make_indirection(make_variable_node((int)this_symbol));
+    return make_indirection(make_variable_node(this_symbol));
 }
 
 static void emit_constructor_allocation(SdsSymbol *this_symbol, SdsExpression *this_value, SdsTypeHeader *this_type, SdsTypeHeader *class_type)
@@ -172,5 +170,5 @@ static SdsExpression *virtual_base_initialization(SdsSymbol *this_symbol, SdsExp
     SdsExpression *skip = backend_convert_expression_type(make_int_constant(0), class_type);
     sequence = backend_convert_expression_type(sequence, class_type);
     SdsExpression *should_initialize = make_logical_not(flags_value);
-    return make_conditional((unsigned char *)should_initialize, sequence, skip);
+    return make_conditional(should_initialize, sequence, skip);
 }

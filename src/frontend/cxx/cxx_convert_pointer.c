@@ -10,13 +10,11 @@ void cxx_check_member_function_address(SdsExpression *, int, int);
 int derivation_kind_at(SdsTypeHeader *, int);
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
 extern char str_incompatible_pointer_types[];
-int derivation_has_kind16(SdsTypeHeader *);
 int header_is_function(SdsTypeHeader *);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 extern char str_incompatible_function_pointers[];
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-int backend_type_size_bytes(SdsTypeHeader *);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 SdsExpression *cxx_convert_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index)
 {

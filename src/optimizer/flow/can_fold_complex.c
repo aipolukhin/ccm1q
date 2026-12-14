@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
@@ -6,7 +7,6 @@
 
 unsigned int statements_alias(int, unsigned int);
 int actions_between_have_kind2(int start_handle_address, int end_handle_address);
-int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 int count_flagged_nodes(SdsExpression *node, short);
 int count_expression_occurrences(int, int);
 int can_fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,

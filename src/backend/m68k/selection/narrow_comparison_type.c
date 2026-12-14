@@ -1,12 +1,11 @@
 #include "type_queries.h"
+#include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 
 extern short ccm_type_widths[];
 extern char str_variable_being_compared_to_ou[];
 extern char str_signed[];
-int fits_signed(int, int);
 extern char str_unsigned_6[];
-int fits_unsigned(int, int);
 char narrow_comparison_type(unsigned char *kind_byte, int constant, int constant_unsigned, char other_kind)
 {
   char result_code;

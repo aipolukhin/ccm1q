@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -7,10 +8,7 @@
 
 SdsExpression *cxx_member_address(SdsExpression *);
 int ispvol(SdsTypeHeader *source);
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 extern char str_invalid_operand_for_or[];
-int header_is_scalar(SdsTypeHeader *type_header);
-int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int cxx_is_class_conditional(const SdsExpression *);
 SdsExpression *make_increment(SdsExpression *operand, int increment_up, int postfix)

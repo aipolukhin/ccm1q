@@ -10,7 +10,6 @@
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern char str_too_many_arguments[];
 void cxx_check_member_function_address(SdsExpression *, int, int);
-int derivation_has_kind16(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
 int argument_promotion_code(SdsTypeHeader *type_header);
@@ -19,7 +18,6 @@ int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allo
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsTypeHeader signed_char_type_header;
-unsigned int make_temporary(SdsTypeHeader *type_header);
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
 extern unsigned int long_type_header[2];
 SdsExpression *backend_copy_expression_node(const void *);

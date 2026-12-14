@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 #include "driver_streams.h"
 #include "target_profile.h"
 #include "options_file.h"
 #include "symbol_lookup.h"
 
-int fits_signed(int, int);
 int restore_registers(int);
 extern int registers_taken;
 int lib_fputc(int Character, FILE *Stream);

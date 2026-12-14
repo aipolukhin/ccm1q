@@ -13,7 +13,6 @@ enum { TEMPLATE_STACK_COUNT_DECLARED = 0x200000 };
 
 extern SdsExpression *ccm_current_node;
 int ccm_lowest_set_bit(int);
-unsigned int ccm_adjust_constant_bits(int, unsigned char *);
 char *ccm_emit_constant_part(int);
 extern char ccm_error_wide_constant[];
 char *lib_strcpy(char *Destination, const char *Source);
@@ -55,7 +54,6 @@ int *ccm_create_internal_symbol(int *, char *Source, char, int);
 int ccm_install_internal_symbol(int, int);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 extern char ccm_error_directive_K[];
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern SdsTypeHeader right_operand_type;
 extern char ccm_error_duplicate_name[];
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
@@ -147,7 +145,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
             else if (cursor[0] == ':' && cursor[1] == 's') {
               cursor += 2;
               constant_bits =
-                  (int)ccm_adjust_constant_bits((int)node->constant_word, (unsigned char *)header);
+                  (int)ccm_adjust_constant_bits((int)node->constant_word, header);
             } else
               constant_bits = (int)node->constant_word;
             modifier = 0;

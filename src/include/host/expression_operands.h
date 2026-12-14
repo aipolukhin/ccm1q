@@ -60,4 +60,12 @@ void ccm_walk_tree_preorder(SdsExpression *node, void (*visit)(SdsExpression *))
 int tree_has_opcode(SdsExpression *node, char wanted_opcode);
 int expression_has_indirection(SdsExpression *node);
 
+SdsExpression *make_variable_node(SdsSymbol *symbol);
+SdsExpression *make_temporary(SdsTypeHeader *type_header);
+SdsExpression *make_address_of_function(SdsExpression *operand);
+SdsExpression *make_conditional(SdsExpression *condition, SdsExpression *first_value,
+                                SdsExpression *second_value);
+SdsExpression *make_negate(SdsExpression *node);
+SdsExpression *frame_off(unsigned int offset, SdsTypeHeader *type_header);
+
 #endif

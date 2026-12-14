@@ -30,12 +30,10 @@ int cxx_type_name_follows(void);
 SdsExpression *parse_expression(int parser_flags);
 int expect_token(int token);
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_class_out, unsigned char *inline_out, unsigned char *linkage_out);
-int base_type_is_array(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int header_is_function(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
@@ -45,11 +43,9 @@ SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *cl
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_probe_class_operator_new(SdsTypeHeader *type_header);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
-int make_temporary(SdsTypeHeader *type_header);
 char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsExpression *cxx_build_default_new_constructor(SdsTypeHeader *object_type, SdsExpression *object_address);
-SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
 SdsExpression *cxx_parse_new_expression(int global_scope);
 
 enum { TOKEN_OPEN_PAREN = 13, TOKEN_CLOSE_PAREN = 14, TOKEN_OPEN_BRACKET = 15 };
@@ -184,7 +180,7 @@ static SdsExpression *build_class_allocation(SdsTypeHeader *object_type, SdsExpr
             arguments = cxx_prepend_call_argument((unsigned int)arguments, (unsigned int)placement_arguments);
         allocation = cxx_call_operator_new(arguments, global_scope ? 0 : owner);
         allocation = backend_convert_expression_type(allocation, &pointer_type);
-        temporary = (SdsExpression *)make_temporary(&pointer_type);
+        temporary = make_temporary(&pointer_type);
         allocation = make_assignment(EXPR_ASSIGN, temporary, allocation);
         object_address = copy_expression_tree((unsigned int *)temporary);
         cxx_suppress_lifetime_inlining = 0;
@@ -227,7 +223,7 @@ static SdsExpression *build_class_allocation(SdsTypeHeader *object_type, SdsExpr
     result = make_comma_expression(EXPR_COMMA, result, value);
     value = backend_convert_expression_type(copy_expression_tree((unsigned int *)temporary), &pointer_type);
     result = backend_convert_expression_type(result, &pointer_type);
-    return make_conditional((unsigned char *)allocation, result, value);
+    return make_conditional(allocation, result, value);
 }
 
 static SdsExpression *build_plain_allocation(SdsTypeHeader *object_type, SdsExpression *size, SdsExpression *placement_arguments, SdsExpression *initializer, int global_scope)
@@ -256,7 +252,7 @@ static SdsExpression *build_plain_allocation(SdsTypeHeader *object_type, SdsExpr
         copy_type_header(&allocation->type_header, &writable_pointer_type);
     }
 
-    SdsExpression *temporary = (SdsExpression *)make_temporary(&writable_pointer_type);
+    SdsExpression *temporary = make_temporary(&writable_pointer_type);
     allocation = make_assignment(EXPR_ASSIGN, temporary, allocation);
     SdsExpression *condition_value = copy_expression_tree((unsigned int *)temporary);
     SdsExpression *target = make_indirection(copy_expression_tree((unsigned int *)temporary));
@@ -265,5 +261,5 @@ static SdsExpression *build_plain_allocation(SdsTypeHeader *object_type, SdsExpr
     SdsExpression *value = backend_convert_expression_type(copy_expression_tree((unsigned int *)temporary), &result_type);
     initialization = check_const_assignments(initialization);
     initialization = backend_convert_expression_type(initialization, &result_type);
-    return make_conditional((unsigned char *)allocation, initialization, value);
+    return make_conditional(allocation, initialization, value);
 }

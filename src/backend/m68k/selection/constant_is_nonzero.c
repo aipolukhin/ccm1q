@@ -2,10 +2,8 @@
 #include "type_queries.h"
 #include "compiler_operators.h"
 
-int header_is_scalar(SdsTypeHeader *type_header);
 int nonzero(unsigned int *);
 extern short long_type_width;
-int backend_type_class(SdsTypeHeader *type_header);
 unsigned int fold_pointer_constant(unsigned int *constant_word, int source_type_class, int target_size);
 int constant_is_nonzero(int node_address)
 {

@@ -9,7 +9,6 @@ extern short int_type_width;
 extern char identifier_text;
 int add_member_symbol(SdsSymbol *owner_record, SdsTypeHeader *member_type,
                                      int member_flags);
-int type_alignment(SdsTypeHeader *type_header);
 unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *name,
                                                     char symbol_class, int hash_it);
 extern char anonymous_bit_field_alignment_marker[];

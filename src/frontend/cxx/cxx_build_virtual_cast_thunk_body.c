@@ -8,7 +8,6 @@
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-SdsExpression *make_variable_node(int);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern SdsScopeEntry *scope_stack_top;
@@ -35,7 +34,7 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int
 
   cursor = (SdsSymbol *)ccm_function_descriptor(type_header);
   next_parameter_record(&cursor, &cursor);
-  object_parameter = make_variable_node((int)cursor);
+  object_parameter = make_variable_node(cursor);
   object_expression = make_indirection(object_parameter);
   ccm_header_base_step(&cursor->type_header, &destination);
   class_descriptor = struct_descriptor(&destination);
@@ -64,7 +63,7 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int
     case 3:
     case 4:
       next_parameter_record(&cursor, &cursor);
-      source_parameter = make_variable_node((int)cursor);
+      source_parameter = make_variable_node(cursor);
       generated_body = make_indirection(source_parameter);
       source_reference = generated_body;
       cxx_reference_to_pointer_type(&generated_body->type_header, &generated_body->type_header);

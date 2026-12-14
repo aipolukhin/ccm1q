@@ -18,7 +18,6 @@ int unget_token(void);
 SdsExpression *parse_expression(int);
 int expect_token(int);
 int next_token(void);
-SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 SdsExpression *cxx_resolve_member_call(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
@@ -148,7 +147,7 @@ int cxx_find_operator_overload(
         if ( *left_reference )
         {
             left_value = make_indirection(*left_slot);
-            argument_tree = make_address_of_function((int)left_value);
+            argument_tree = make_address_of_function(left_value);
             *left_reference = 0;
         }
         else

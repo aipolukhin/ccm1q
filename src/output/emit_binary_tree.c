@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "switch_strategy.h"
 #include "compiler_operators.h"
@@ -12,7 +13,6 @@ extern int branch_always_code;
 SdsExpression *backend_copy_expression_node(const void *);
 extern unsigned int int_type_header[2];
 int emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
-int backend_type_class(SdsTypeHeader *type_header);
 int backend_lower_condition_selector(int condition_code, signed char type_class, int *auxiliary_output);
 int ccm_new_internal_name_id(void);
 extern char str_0x_0x[];

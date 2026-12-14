@@ -4,7 +4,6 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *backend_copy_expression_node(const void *);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 

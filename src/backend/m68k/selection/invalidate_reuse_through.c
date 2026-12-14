@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "memory_options.h"
@@ -7,7 +8,6 @@
 int invalidate_reuse_of(int);
 extern SdsReuseEntry *reuse_entries;
 SdsExpression *backend_copy_expression_node(const void *);
-int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
 extern SdsVirtualPool *node_pool;
 int invalidate_reuse_through(int invalid_through)
 {

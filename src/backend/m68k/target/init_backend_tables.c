@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "options_file.h"
 #include "driver_regions.h"
@@ -38,7 +39,6 @@ extern int reserved_registers;
 extern unsigned int scratch_registers;
 extern int reserved_register_mask;
 extern unsigned int shift_count_type_class;
-int backend_type_class(SdsTypeHeader *type_header);
 extern SdsTypeHeader shift_count_type;
 extern SdsTypeHeader signed_char_type_header;
 extern unsigned int char_type_class;

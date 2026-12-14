@@ -14,7 +14,6 @@ extern char str_ivbp[];
 extern char str_vbst[];
 extern char str_vbas[];
 SdsSymbol *cxx_this_symbol(void);
-SdsExpression *make_variable_node(int symbol_entry);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *left, const char *right);
@@ -22,7 +21,6 @@ int cxx_build_subobject_destructor(SdsTypeHeader *source, SdsSymbol *member_reco
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 SdsExpression *make_bitwise_expression(int operation, SdsTypeHeader *left, SdsTypeHeader *right);
-SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 int header_is_function(SdsTypeHeader *type_header);
 int cxx_type_needs_destruction(SdsTypeHeader *type_header);
@@ -38,7 +36,7 @@ void cxx_finish_destructor_body(void)
 {
     int cleanup_flags = 0;
     SdsSymbol *this_symbol = cxx_this_symbol();
-    SdsExpression *object = make_indirection(make_variable_node((int)this_symbol));
+    SdsExpression *object = make_indirection(make_variable_node(this_symbol));
     SdsNameListBlock *destructors = queue_virtual_base_destructors(this_symbol, object, &cleanup_flags);
 
     for (SdsSymbol *base = next_base_class_record(cxx_current_class);
@@ -78,11 +76,11 @@ void cxx_finish_destructor_body(void)
     SdsExpression *receiver = cxx_copy_stable_object_expression((unsigned int *)object);
     SdsExpression *delete_call = backend_convert_expression_type(cxx_call_operator_delete(receiver, owner), &void_type_header);
     SdsExpression *should_delete = destructor_flag_condition(hidden_flags, 1);
-    append_expression_sequence(&sequence, make_conditional((unsigned char *)should_delete, delete_call, skip));
+    append_expression_sequence(&sequence, make_conditional(should_delete, delete_call, skip));
     if (cleanup_flags && sequence) {
         SdsExpression *skip_cleanup = backend_convert_expression_type(make_int_constant(0), &void_type_header);
         sequence = backend_convert_expression_type(sequence, &void_type_header);
-        sequence = make_conditional((unsigned char *)object, sequence, skip_cleanup);
+        sequence = make_conditional(object, sequence, skip_cleanup);
     }
     add_or_note_expression((int)sequence);
 }
@@ -99,7 +97,7 @@ static SdsExpression *reverse_destruction_sequence(SdsNameListBlock *head)
 static SdsExpression *destructor_flag_condition(SdsSymbol *hidden_flags, unsigned int mask)
 {
     SdsExpression *mask_value = make_int_constant(mask);
-    SdsExpression *flags_value = make_indirection(make_variable_node((int)hidden_flags));
+    SdsExpression *flags_value = make_indirection(make_variable_node(hidden_flags));
     return make_bitwise_expression(EXPR_BITWISE_AND, &flags_value->type_header, &mask_value->type_header);
 }
 
@@ -129,7 +127,7 @@ static SdsNameListBlock *queue_virtual_base_destructors(SdsSymbol *this_symbol, 
         SdsExpression *skip = backend_convert_expression_type(make_int_constant(0), &void_type_header);
         sequence = backend_convert_expression_type(sequence, &void_type_header);
         SdsExpression *should_destroy_virtual_bases = destructor_flag_condition(this_symbol->next, 2);
-        sequence = make_conditional((unsigned char *)should_destroy_virtual_bases, sequence, skip);
+        sequence = make_conditional(should_destroy_virtual_bases, sequence, skip);
         append_symbol_to_block_list((SdsSymbol *)sequence, &head);
     }
     return head;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "ir_action_codes.h"
 #include "expression_operands.h"
 #include "label_text.h"
@@ -8,13 +9,10 @@
 #include "compiler_operators.h"
 
 extern int statement_kinds_seen;
-int backend_type_size_bytes(SdsTypeHeader *type_header);
-int type_alignment(SdsTypeHeader *type_header);
 extern int home_frames_off;
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *);
 SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *);
 void add_or_note_expression(int);
-SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 void finish_initializer(void)
 {
   unsigned int alignment;

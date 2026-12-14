@@ -1,5 +1,6 @@
 /* Follows the primary table chain, resolves overrides, and emits direct entries, pure handlers or adjustment thunks. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
 #include "record_copy.h"
@@ -15,7 +16,6 @@ SdsSymbol *next_base_class_record(SdsSymbol *record);
 extern char str_vt_gen[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 char *lib_strcpy(char *Destination, const char *Source);
@@ -28,11 +28,9 @@ size_t lib_strlen(const char *Str);
 char cxx_append_identifier_component(char *name_component);
 extern char str_vtbl[];
 SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *, int, const SdsTypeHeader *);
-int type_alignment(SdsTypeHeader *type_header);
 extern char str_vtable_pure_entry_prefix[];
 int cxx_get_pure_virtual_handler(void);
 char *lib_strcat(char *Destination, const char *Source);
-int backend_type_class(SdsTypeHeader *type_header);
 int cxx_base_offset(SdsSymbol *, SdsSymbol *, int *, int *);
 extern SdsScopeEntry *scope_stack_top;
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *, SdsClassLookupState *);

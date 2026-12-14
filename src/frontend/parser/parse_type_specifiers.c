@@ -18,7 +18,6 @@ extern int cxx_access_symbol;
 int listing_note_label(char *Buffer, int);
 extern char identifier_text;
 extern char listing_open;
-int make_tagged_type(int, int);
 void *cxx_record_pending_name(SdsNameListBlock **);
 extern int cxx_pending_names;
 extern int cxx_pending_names_count;
@@ -62,7 +61,6 @@ unsigned int parse_enum_body(int);
 int parse_member_declarations(int allocation_mode, SdsSymbol *, int, int, int);
 void advance_scope_stack(void);
 extern char tag_mark_name_b[4];
-int type_alignment(SdsTypeHeader *type_header);
 extern char str_illegal_use_of_inline[];
 extern char str_template_preceded_by_illegal_s[];
 int cxx_skip_unsupported_template(void);
@@ -148,7 +146,7 @@ resolve_typedef_name:
           if ( tag_record->record_class == SDS_SYMBOL_TYPEDEF )
             *type_header = tag_record->type_header;
           else
-            make_tagged_type((int)type_header, tag_symbol);
+            make_tagged_type(type_header, (SdsSymbol *)tag_symbol);
           if ( cxx_pending_names_count )
             cxx_record_pending_name((SdsNameListBlock **)&cxx_pending_names);
           continue;
@@ -442,7 +440,7 @@ start_tagged_type:
               ccm_create_internal_symbol((int *)&cursor, tag_mark_name_a, tag_end_kind, 0);
               cursor->payload = 0;
             }
-            make_tagged_type((int)type_header, tag_symbol);
+            make_tagged_type(type_header, (SdsSymbol *)tag_symbol);
             continue;
           }
           if ( nominal_record_unflagged() )
@@ -503,7 +501,7 @@ start_tagged_type:
             tag_record->flags |= SDS_CLASS_VIRTUAL_INHERITANCE;
           }
         }
-        make_tagged_type((int)type_header, tag_symbol);
+        make_tagged_type(type_header, (SdsSymbol *)tag_symbol);
         if ( outer_tag )
         {
           tag_record = outer_tag;
@@ -540,7 +538,7 @@ start_tagged_type:
         ccm_create_internal_symbol((int *)&cursor, tag_mark_name_b, tag_end_kind, 0);
         cursor->payload = 0;
         if ( compiler_options.dialect && cxx_current_class )
-          make_tagged_type((int)&cursor->type_header, (int)cxx_current_class);
+          make_tagged_type(&cursor->type_header, cxx_current_class);
         if ( aggregate_keyword != TOKEN_KEYWORD_ENUM )
         {
           tag_record = (SdsSymbol *)tag_symbol;

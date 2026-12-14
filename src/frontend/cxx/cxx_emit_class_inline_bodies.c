@@ -35,7 +35,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern int copy_operation_synthesis_state;
 extern char anonymous_inline_class_name[];
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-SdsExpression *make_variable_node(int);
 void *cxx_store_default_argument(SdsSymbol *expression_record, SdsSymbol *declaration, SdsNameListBlock **expression_blocks, SdsNameListBlock **scope_blocks, int argument_index, int existing_count);
 extern SdsNameListBlock *cxx_inline_fragments;
 extern SdsNameListBlock *cxx_inline_scope_markers;
@@ -177,7 +176,7 @@ void cxx_emit_class_inline_bodies(SdsSymbol *parent_class)
         {
           copy_operation_synthesis_state = 0;
           next_parameter_record(&parameter_or_symbol, &parameter_or_symbol);
-          first_expression = make_variable_node((int)parameter_or_symbol);
+          first_expression = make_variable_node(parameter_or_symbol);
           if ( synthesized_body )
           {
             dereferenced_parameter = make_indirection(first_expression);

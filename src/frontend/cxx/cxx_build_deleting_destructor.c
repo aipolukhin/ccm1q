@@ -7,10 +7,8 @@
 extern SdsTypeHeader void_type_header;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
-int make_temporary(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
-SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
 SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address)
 {
     unsigned int cleanup_flags = 0;
@@ -21,7 +19,7 @@ SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpr
     if (destructor) {
         cxx_check_member_access(destructor, 0, owner, 0, 0, 0, 0);
         if (has_side_effects(object_address)) {
-            SdsExpression *temporary = (SdsExpression *)make_temporary(&object_address->type_header);
+            SdsExpression *temporary = make_temporary(&object_address->type_header);
             SdsExpression *target = copy_expression_tree((unsigned int *)temporary);
             setup = make_assignment(EXPR_ASSIGN, target, object_address);
             object_address = temporary;
@@ -36,7 +34,7 @@ SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpr
     if (cleanup_flags && cleanup) {
         SdsExpression *skip = backend_convert_expression_type(make_int_constant(0), &void_type_header);
         cleanup = backend_convert_expression_type(cleanup, &void_type_header);
-        cleanup = make_conditional((unsigned char *)object_address, cleanup, skip);
+        cleanup = make_conditional(object_address, cleanup, skip);
     }
     if (setup)
         return cleanup ? make_comma_expression(EXPR_COMMA, setup, cleanup) : setup;

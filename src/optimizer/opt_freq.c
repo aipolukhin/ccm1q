@@ -1,6 +1,7 @@
 /* Query available assignments
  * over the lifetime bitmap when the descriptor has a nonzero context count. */
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "statement_allocation.h"
@@ -36,7 +37,6 @@ extern char str_opt_freq_bad_locvar[];
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
 extern int registers_taken;
 extern int allocation_size;
-int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
 int alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSourceBinding *binding);
 extern char str_bad_objn_address[];
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);

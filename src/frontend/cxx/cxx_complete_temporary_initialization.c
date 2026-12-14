@@ -4,7 +4,6 @@
 #include "compiler_operators.h"
 
 SdsSymbol *cxx_find_temporary_companion(const SdsSymbol *temporary);
-SdsExpression *make_variable_node(int);
 
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *temporary, SdsExpression *initialization);
 
@@ -15,13 +14,13 @@ SdsExpression *cxx_complete_temporary_initialization(
     if (lifetime_guard) {
         /* Arm the destructor guard only after the initialization has succeeded. */
         SdsExpression *one = make_int_constant(1u);
-        SdsExpression *guard_symbol = make_variable_node((int)lifetime_guard);
+        SdsExpression *guard_symbol = make_variable_node(lifetime_guard);
         SdsExpression *guard_lvalue = make_indirection(guard_symbol);
         SdsExpression *arm_guard = make_assignment(EXPR_ASSIGN, guard_lvalue, one);
         initialization = make_comma_expression(EXPR_COMMA, initialization, arm_guard);
     }
 
-    SdsExpression *temporary_symbol = make_variable_node((int)temporary);
+    SdsExpression *temporary_symbol = make_variable_node(temporary);
     SdsExpression *temporary_value = make_indirection(temporary_symbol);
     return make_comma_expression(EXPR_COMMA, initialization, temporary_value);
 }

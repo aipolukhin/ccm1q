@@ -3,8 +3,6 @@
 #include "compiler_operators.h"
 #include "expression_operands.h"
 
-int types_compatible(unsigned char *, unsigned char *);
-int same_type_class(unsigned char *left_address, unsigned char *right_address);
 extern int compare_saw_volatile;
 unsigned int ispvol(unsigned int);
 int ccm_compare_fp(int, int);
@@ -21,9 +19,9 @@ int expressions_equal(const SdsExpression *left, const SdsExpression *right, int
     return 0;
   if ( opcode == EXPR_LOGICAL_NOT && right->logical_not_options != left->logical_not_options )
     return 0;
-  if ( !comparison_mode && !types_compatible((unsigned char *)&right->type_header, (unsigned char *)&left->type_header) )
+  if ( !comparison_mode && !types_compatible((SdsTypeHeader *)&right->type_header, (SdsTypeHeader *)&left->type_header) )
     return 0;
-  if ( comparison_mode == 1 && !same_type_class((unsigned char *)&right->type_header, (unsigned char *)&left->type_header) )
+  if ( comparison_mode == 1 && !same_type_class((SdsTypeHeader *)&right->type_header, (SdsTypeHeader *)&left->type_header) )
     return 0;
   if ( opcode == EXPR_INDIRECTION )
   {
@@ -42,7 +40,7 @@ int expressions_equal(const SdsExpression *left, const SdsExpression *right, int
     case EXPR_CONDITION_CODES:
       return right->condition_code == left->condition_code;
     case EXPR_CONSTANT:
-      if ( ccm_header_is_floating((unsigned char *)&left->type_header) )
+      if ( ccm_header_is_floating((SdsTypeHeader *)&left->type_header) )
         return ccm_compare_fp((int)left->constant_words, (int)right->constant_words) == 0;
       else
         return ((left->flags ^ right->flags) & 8) == 0

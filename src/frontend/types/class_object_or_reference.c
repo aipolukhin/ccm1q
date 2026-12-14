@@ -1,7 +1,6 @@
 #include "compiler_abi.h"
 #include "type_queries.h"
 
-int derivation_has_kind16(SdsTypeHeader *type_header);
 int class_object_or_reference(SdsTypeHeader *type_header, int allow_reference)
 {
   return derivation_has_kind16(type_header)

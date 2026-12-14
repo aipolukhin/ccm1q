@@ -9,7 +9,6 @@ int integer_kind_code(SdsTypeHeader *type_header);
 int fits_kind(int, int, int);
 extern short ccm_type_widths[];
 extern int low_bit_masks[34];
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int make_complement(SdsExpression *node);
 int nonzero(unsigned int *);
 extern int add_constant_first_threshold;

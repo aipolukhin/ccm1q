@@ -6,9 +6,7 @@
 
 int ccm1q_table_failure(char *Format, int);
 extern char str_tcode[];
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
-int derivation_has_kind16(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 int backend_type_class(SdsTypeHeader *type_header)

@@ -16,16 +16,12 @@ extern int initializer_has_code;
 extern int cxx_temporaries_pending;
 extern char str_cannot_use_initializer_with_a_2[];
 extern char str_constructor_conversion_ambiguity[];
-int base_type_is_array(SdsTypeHeader *type_header);
 int layout_initializer_type(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_begin_full_expression(void);
-SdsExpression *make_variable_node(int symbol_entry);
 int make_address_of(unsigned char *expression);
 void redirect_static_initializer_actions(int action_kind);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsAction *add_data_pad(unsigned int space, unsigned int size);
-SdsExpression *make_address_of_function(int value);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -60,7 +56,7 @@ void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized)
     cxx_begin_full_expression();
     SdsExpression *object_address;
     if (initializer_symbol->record_class == SDS_SYMBOL_FRAME_OBJECT) {
-        SdsExpression *object = make_variable_node((int)initializer_symbol);
+        SdsExpression *object = make_variable_node(initializer_symbol);
         object_address = (SdsExpression *)make_address_of((unsigned char *)object);
     } else {
         if (initializer_space_kind == 4)
@@ -70,7 +66,7 @@ void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized)
             add_data_pad(initializer_space_kind, size);
         }
         SdsExpression *value = make_symbol_value(initializer_symbol, object_type, 0);
-        object_address = make_address_of_function((int)value);
+        object_address = make_address_of_function(value);
     }
     if (initializer_offset || base_type_is_array(&initializer_symbol->type_header))
         object_address = cxx_make_offset_argument_pair(object_address, initializer_offset, object_type);

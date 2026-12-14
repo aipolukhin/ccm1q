@@ -1,5 +1,6 @@
 /* Emit pending static objects, deferred definitions, and adjustment thunks. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "label_text.h"
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"
@@ -11,8 +12,6 @@ extern int cxx_active_thunk_kind;
 extern SdsSymbol *cxx_active_thunk_original_method;
 extern char identifier_text[256];
 char *lib_strcpy(char *destination, const char *source);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
-int type_alignment(SdsTypeHeader *type_header);
 SdsAction *add_data_int(unsigned int space, unsigned int value, unsigned int width);
 char cxx_emit_deferred_definition(SdsSymbol *function_record);
 int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);

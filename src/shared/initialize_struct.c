@@ -28,7 +28,6 @@ extern SdsVirtualPool *node_pool;
 unsigned int describe_type_text(SdsTypeHeader *);
 extern char str_unknown_dimension_of_array_in[];
 int layout_initializer_type(SdsTypeHeader *type_header);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int expect_token(int);
 int peek_token(void);

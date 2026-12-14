@@ -8,7 +8,6 @@
 int poll_break(void);
 extern int poll_break_counter;
 int sizeof_units(SdsTypeHeader *type_header);
-int backend_type_class(SdsTypeHeader *type_header);
 int note_alias_definition(unsigned int alias_class, SdsExpression *expression_or_null);
 SdsExpression *count_type_class_use(SdsExpression *type_header);
 void note_use_multiplicity(SdsExpression *expression_or_null, void *owner_identity, int);

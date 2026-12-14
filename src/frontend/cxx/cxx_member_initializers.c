@@ -36,7 +36,6 @@ SdsExpression *parse_expression(int precedence);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int header_is_function(SdsTypeHeader *type_header);
-int base_type_is_array(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 SdsSymbol *cxx_find_named_base_for_initializer(SdsSymbol *class_record);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
@@ -44,7 +43,6 @@ int cxx_has_direct_base_record(SdsSymbol *target_base, SdsSymbol *base_scan);
 int cxx_argument_tree_count(const SdsExpression *arguments);
 SdsSymbol *cxx_this_symbol(void);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *make_variable_node(int symbol_entry);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
@@ -117,7 +115,7 @@ void cxx_member_initializers(void)
             SdsSymbol *this_symbol = cxx_this_symbol();
             SdsTypeHeader object_type;
             ccm_header_base_step(&this_symbol->type_header, &object_type);
-            SdsExpression *object = make_indirection(make_variable_node((int)this_symbol));
+            SdsExpression *object = make_indirection(make_variable_node(this_symbol));
             if (member)
                 record_initializer(member, build_member_initializer(member, object, arguments, argument_count));
             if (base) {

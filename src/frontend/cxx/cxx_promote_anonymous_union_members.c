@@ -1,6 +1,7 @@
 /* Expose anonymous union members in the surrounding class or
  * scope. Outside a class the member names share one storage declaration. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
@@ -12,8 +13,6 @@
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
 int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-int backend_type_size_bytes(SdsTypeHeader *);
-int type_alignment(SdsTypeHeader *);
 int header_is_function(SdsTypeHeader *);
 char *lib_strcpy(char *, const char *);
 int nominal_record_unflagged(void);

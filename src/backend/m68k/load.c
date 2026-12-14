@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "register_reuse.h"
@@ -22,8 +23,6 @@ extern SdsVirtualPool *node_pool;
 extern unsigned int ccm_busy_register_mask;
 extern int registers_taken;
 void invalidate_dependency_mask(unsigned int invalidated_mask);
-int backend_type_class(SdsTypeHeader *type_header);
-int backend_query_type_selector(SdsTypeHeader *type_header);
 int backend_count_required_temporaries(int selector, unsigned int excluded_mask);
 int ccm_rule_list_accepts_register(int, SdsInstructionRule *const *, int, int);
 char *lib_strchr(const char *Str, int Val);

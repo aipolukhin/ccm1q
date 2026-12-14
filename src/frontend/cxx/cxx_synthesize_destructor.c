@@ -5,7 +5,6 @@
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 unsigned int cxx_build_subobject_destructor(SdsTypeHeader *source, SdsSymbol *, SdsSymbol *base_record, int, int *, int);
@@ -21,7 +20,6 @@ int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
 unsigned int cxx_call_operator_delete(SdsExpression *node, SdsFunctionDescriptor *descriptor);
 extern SdsTypeHeader void_type_header;
-SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 
 SdsExpression *cxx_synthesize_destructor(

@@ -5,7 +5,6 @@
 #include "compiler_operators.h"
 
 extern unsigned int initializer_offset;
-SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
 extern int cxx_temporaries_pending;
@@ -26,7 +25,7 @@ void cxx_queue_static_initialization(
     if (initializer_offset) {
         unsigned int byte_offset = initializer_offset;
         SdsExpression *base = make_symbol_value(symbol, initializer_type, 0);
-        SdsExpression *base_address = make_address_of_function((int)base);
+        SdsExpression *base_address = make_address_of_function(base);
         SdsExpression *member_address = (SdsExpression *)
             cxx_make_offset_argument_pair(base_address, byte_offset, initializer_type);
         destination = make_indirection(member_address);

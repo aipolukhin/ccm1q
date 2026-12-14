@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "flow_lists.h"
 #include "options_file.h"
 
@@ -7,7 +8,6 @@ long long avail_asn(void *selection_bitmap, int reset_event_flags);
 int record_allocation(int, char, int);
 extern unsigned int register_masks[24];
 extern int allocation_size;
-int backend_type_class(SdsTypeHeader *type_header);
 int allocate_rule_register(char, int, char *Source);
 int mark_register_lives(int, int);
 int alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSourceBinding *binding)

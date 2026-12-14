@@ -1,10 +1,9 @@
 /* Align the next virtual member, reserve its storage, and return its offset. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
-int type_alignment(SdsTypeHeader *type_header);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);

@@ -10,7 +10,6 @@ typedef struct SdsExpression SdsExpression;
 SdsExpression *parse_unary(int parse_flags, ccm1q_u8 *pending_indirection);
 SdsExpression *parse_nested(int minimum_precedence, int parse_flags);
 SdsExpression *apply_pending_indirection(SdsExpression *node, ccm1q_u8 *pending_indirection);
-SdsExpression *make_conditional(SdsExpression *first, SdsExpression *second, SdsExpression *third);
 SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_pointer, int through_pointer);
 unsigned int filter_operator_token(int minimum_precedence);
 int next_token(void);

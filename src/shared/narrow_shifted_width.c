@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 
 extern char narrow_8_allowed;
-int fits_unsigned(int, int);
 extern char allow_narrow_unsigned_shift_mode;
 int narrow_shifted_width(unsigned int number, int width, int shift_count)
 {

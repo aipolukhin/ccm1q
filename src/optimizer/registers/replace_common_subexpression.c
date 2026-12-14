@@ -11,7 +11,6 @@ extern SdsSubexpression *subexpression_tail;
 int lib_printf(const char *const format, ...);
 extern char str_replacing_common_subexpression[];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 int item_tree(int item_address);
 int refind_item_objects(void *item, SdsExpression *expression);

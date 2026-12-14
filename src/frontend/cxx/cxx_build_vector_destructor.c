@@ -1,16 +1,15 @@
 /* Finds or synthesizes the class destructor and constructs the vector destruction expression. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 
-int make_tagged_type(int, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *, int);
 SdsExpression *backend_copy_expression_node(const void *);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
 SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern SdsTypeHeader *sizeof_result_type;
 unsigned int cxx_build_vector_new_delete_call(int, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *, int);
 int cxx_build_vector_destructor(const void *object_expression, SdsTypeHeader *type_header, int destructor_flags)
@@ -27,7 +26,7 @@ int cxx_build_vector_destructor(const void *object_expression, SdsTypeHeader *ty
   SdsSymbol *class_record;
 
   class_record = (SdsSymbol *)cxx_underlying_class_descriptor(type_header);
-  make_tagged_type((int)&target_type, (int)class_record);
+  make_tagged_type(&target_type, class_record);
   make_pointer_type(&target_type, &target_type);
   class_destructor = cxx_find_class_destructor(class_record);
   if ( !class_destructor )

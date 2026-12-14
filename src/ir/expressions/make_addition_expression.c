@@ -13,7 +13,6 @@ extern int size_type;
 void normalize_constant(SdsExpression *node);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsExpression *make_multiplication_expression(SdsExpression *, SdsExpression *);
 extern char no_pointer_scaling;
 extern char str_invalid_type_for[];

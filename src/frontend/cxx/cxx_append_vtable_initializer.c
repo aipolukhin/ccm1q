@@ -22,7 +22,6 @@ extern SdsNameListBlock *cxx_deferred_definitions;
 SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
 int symbol_list_contains(const SdsSymbol *, SdsNameListBlock *const *);
 SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up_in_class_scope, const SdsTypeHeader *table_type);
-SdsExpression *make_address_of_function(int);
 int cxx_vtable_pointer_offset(SdsSymbol *record);
 SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -83,7 +82,7 @@ find_virtual_method:
   table_symbol = cxx_get_or_declare_vtable_symbol(table_owner, 0, &source);
   identifier_text[class_name_length] = 0;
   table_value = make_symbol_value(table_symbol, &source, 0);
-  table_address = make_address_of_function((int)table_value);
+  table_address = make_address_of_function(table_value);
   byte_offset = cxx_vtable_pointer_offset(class_record);
   first = cxx_copy_stable_object_expression((unsigned int *)object_expression);
   if ( base_subobject )

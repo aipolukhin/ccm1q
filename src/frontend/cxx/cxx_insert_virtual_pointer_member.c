@@ -1,5 +1,6 @@
 /* Inserts the hidden virtual table or virtual base pointer member and allocates its offset. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 
@@ -10,7 +11,6 @@ int header_is_function(SdsTypeHeader *type_header);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_vptr[];
 extern char str_ivbp[];
-int make_tagged_type(int, int);
 unsigned int cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
 SdsSymbol *cxx_insert_virtual_pointer_member(SdsSymbol *insertion_point, SdsSymbol *base_type, int *pointer_bytes)
 {
@@ -46,7 +46,7 @@ SdsSymbol *cxx_insert_virtual_pointer_member(SdsSymbol *insertion_point, SdsSymb
   pointer_type.derivation_index = -4;
   pointer_type.derivation_table = 0;
   if ( base_type )
-    make_tagged_type((int)&inserted_member->type_header, (int)base_type);
+    make_tagged_type(&inserted_member->type_header, base_type);
   else
     copy_type_header(&inserted_member->type_header.kind_qualifiers, &pointer_type);
   next_offset = member_area_start + *pointer_bytes;

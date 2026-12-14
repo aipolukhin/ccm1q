@@ -12,12 +12,10 @@ extern const unsigned char cxx_simple_cast_type_kinds[];
 extern char str_too_many_arguments_for_simple_ty[];
 int next_token(void);
 int unget_token(void);
-int make_tagged_type(int type_header, int descriptor);
 SdsExpression *parse_expression(int parser_flags);
 int expect_token(int token);
 int cxx_argument_tree_count(const SdsExpression *arguments);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type);
-SdsExpression *make_variable_node(int symbol_entry);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *temporary, SdsExpression *initialization);
@@ -42,7 +40,7 @@ int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_
         if (type_name->record_class == SDS_SYMBOL_TYPEDEF)
             copy_type_header(&type, &type_name->type_header);
         else
-            make_tagged_type((int)&type, (int)type_name);
+            make_tagged_type(&type, type_name);
     } else {
         type.kind_qualifiers = cxx_simple_cast_type_kinds[builtin];
     }
@@ -60,7 +58,7 @@ int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_
             *result = backend_convert_expression_type(arguments, &type);
         } else {
             SdsSymbol *temporary = cxx_make_object_temporary(&type);
-            SdsExpression *destination = make_variable_node((int)temporary);
+            SdsExpression *destination = make_variable_node(temporary);
             SdsSymbol *owner = (SdsSymbol *)struct_descriptor(&type);
             SdsExpression *initialization = cxx_build_constructor_call(owner, destination, arguments, 0, 1);
             if (!initialization)

@@ -62,7 +62,6 @@ extern char current_storage_class;
 extern SdsSymbol *cxx_function_record;
 int put_function_label(char *Buffer, int);
 int reset_spill_records(void);
-int backend_type_class(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
 SdsExpression *make_register_pointer_node(unsigned int register_id, SdsTypeHeader *source);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
@@ -122,7 +121,6 @@ void cxx_member_initializers(void);
 int peek_token(void);
 void cxx_finish_destructor_body(void);
 SdsSymbol *cxx_this_symbol(void);
-SdsExpression *make_variable_node(int);
 int bb_eret(SdsExpression *);
 extern char str_no_return_value_at_closing_brace[];
 extern char implicit_int_return_warning;
@@ -413,7 +411,7 @@ static int parse_and_close_function_body(SdsFunctionDescriptor *function_descrip
         if ( cxx_function_record && (cxx_function_record->member_function_flags & SDS_MEMBER_CONSTRUCTOR) != 0 )
         {
           constructed_object = cxx_this_symbol();
-          constructed_object_node = make_variable_node((int)constructed_object);
+          constructed_object_node = make_variable_node(constructed_object);
           constructed_object_value = make_indirection(constructed_object_node);
           bb_eret(constructed_object_value);
         }

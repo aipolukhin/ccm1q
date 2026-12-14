@@ -1,19 +1,18 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 
 void cxx_lower_member_pointer_condition(SdsExpression **operand);
-int derivation_has_kind16(int);
 extern SdsTypeHeader int_type_header;
 int constant_is_nonzero(int node_address);
 extern char str_cannot_test_non_scalar_type[];
-unsigned int header_is_scalar(unsigned char *header);
 
 SdsExpression *make_logical_not(void *operand)
 {
   SdsExpression *node = decay_operand(operand);
-  if (!header_is_scalar(&node->type_header.kind_qualifiers)) {
+  if (!header_is_scalar(&node->type_header)) {
     ccm_raw_template_message(str_cannot_test_non_scalar_type);
     return make_int_constant(0);
   }
@@ -46,7 +45,7 @@ SdsExpression *make_logical_not(void *operand)
       break;
     }
     default:
-      if (derivation_has_kind16((int)node))
+      if (derivation_has_kind16(&node->type_header))
         cxx_lower_member_pointer_condition(&node);
       node = make_unary_node(EXPR_LOGICAL_NOT, node, &int_type_header);
       node->logical_not_options = 1;

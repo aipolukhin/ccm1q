@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "expression_operands.h"
@@ -61,8 +62,6 @@ int new_label_symbol(int);
 extern char str_break_found_outside_all_switches[];
 extern char str_jump_past_initializer[];
 extern char unreachable_case_warning[];
-int fits_unsigned(int, int);
-int fits_signed(int, int);
 extern char str_case_value_or_default_already_us[];
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
@@ -101,7 +100,6 @@ extern char implicit_int_return_warning;
 extern char str_return_without_expression[];
 void cxx_finish_destructor_body(void);
 SdsSymbol *cxx_this_symbol(void);
-SdsExpression *make_variable_node(int);
 int bb_eret(SdsExpression *);
 unsigned int return_memory_without_value(int);
 extern char str_void_function_cannot_return_a_va[];
@@ -122,7 +120,6 @@ SdsSourceBranchTable **allocate_switch_table(SdsSourceBranchTable **);
 int reset_current_mode(void);
 int take_pending_mode_flag(void);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern char str_blknest_2[];
 extern char str_switch[];
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
@@ -1012,7 +1009,7 @@ static unsigned int parse_return_statement(unsigned int statement_flags)
         if ( compiler_options.dialect && cxx_function_record && (((const SdsSymbol *)cxx_function_record)->member_function_flags & SDS_MEMBER_CONSTRUCTOR) != 0 )
         {
           constructed_object = cxx_this_symbol();
-          constructed_object_node = make_variable_node((int)constructed_object);
+          constructed_object_node = make_variable_node(constructed_object);
           condition = make_indirection(constructed_object_node);
         }
         bb_eret(condition);

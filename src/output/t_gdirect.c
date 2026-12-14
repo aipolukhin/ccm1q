@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "register_text.h"
 #include "driver_streams.h"
@@ -6,12 +8,9 @@
 #include "options_file.h"
 
 extern short function_pointer_width;
-int backend_type_class(SdsTypeHeader *type_header);
-int class_size_bytes(unsigned int type_class);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_and_w_0xff[];
 extern char str_ext_w[];
-int fits_signed(int, int);
 char *emit_switch_jump(unsigned int, int, int, char);
 extern char str_and_w_0xffff[];
 extern char str_ext_l[];

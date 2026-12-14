@@ -8,8 +8,6 @@
 
 extern int backend_context_register_mask;
 extern int registers_taken;
-int backend_type_class(SdsTypeHeader *type_header);
-int backend_query_type_selector(SdsTypeHeader *type_header);
 char *lib_strchr(const char *Str, int type_selector);
 extern unsigned int register_masks[24];
 extern unsigned int ccm_busy_register_mask;

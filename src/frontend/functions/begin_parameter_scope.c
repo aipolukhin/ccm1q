@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "frontend_scope.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
@@ -6,7 +7,6 @@
 int push_numbered_scope(void);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 extern char implicit_object_parameter_name[];
-unsigned int make_tagged_type(SdsTypeHeader *, SdsSymbol *);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_dtor[];
 extern char str_ctor[];

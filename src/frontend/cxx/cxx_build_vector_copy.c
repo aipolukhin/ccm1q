@@ -1,9 +1,9 @@
 /* Selects or creates a class copy helper and builds the vector apply call. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 
-int make_tagged_type(int, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
@@ -11,10 +11,8 @@ SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *, int);
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
 SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_vector_apply_call(SdsExpression *node, SdsExpression *counterpart, int element_size, int array_bytes, SdsSymbol *symbol, SdsSymbol *class_record);
 SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, int assignment_operation)
 {
@@ -37,7 +35,7 @@ SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpre
   int needs_thunk = 1;
 
   descriptor = (SdsSymbol *)cxx_underlying_class_descriptor(type_header);
-  make_tagged_type((int)&target_type, (int)descriptor);
+  make_tagged_type(&target_type, descriptor);
   make_pointer_type(&target_type, &target_type);
   if ( assignment_operation )
     declared_copy_method = cxx_find_copy_assignment(descriptor);
@@ -63,7 +61,7 @@ SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpre
         destination_probe_copy = backend_copy_expression_node(destination_object);
         converted_destination = backend_convert_expression_type(destination_probe_copy, &target_type);
         source_probe_copy = backend_copy_expression_node(source_object);
-        source_probe_address = make_address_of_function((int)source_probe_copy);
+        source_probe_address = make_address_of_function(source_probe_copy);
         converted_probe_address = backend_convert_expression_type(source_probe_address, &target_type);
         probe_source_lvalue = make_indirection(converted_probe_address);
         if ( !cxx_synthesize_copy_operation(descriptor, converted_destination, probe_source_lvalue, 0, assignment_operation) )
@@ -74,7 +72,7 @@ SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpre
   }
   stable_destination = cxx_copy_stable_object_expression((unsigned int *)destination_object);
   converted_destination = backend_convert_expression_type(stable_destination, &target_type);
-  source_address = make_address_of_function((int)source_object);
+  source_address = make_address_of_function(source_object);
   stable_source_address = cxx_copy_stable_object_expression((unsigned int *)source_address);
   converted_source = backend_convert_expression_type(stable_source_address, &target_type);
   array_bytes = backend_type_size_bytes(type_header);

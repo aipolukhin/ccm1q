@@ -12,7 +12,6 @@ int integer_kind_code(SdsTypeHeader *type_header);
 extern short char_type_width;
 extern short short_type_width;
 extern short ccm_type_widths[];
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern char str_variable_being_compared_to_ou[];
 extern char str_unsigned_4[];
 extern unsigned int int_type_header[2];

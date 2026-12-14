@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "switch_cost.h"
 
 extern const SdsSwitchCostRow shift_cost_rows[];
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 int offset_pair_width(int first, int last, int base, int shift);
 int first_minimum_of_five(int, int, int, int, int);
 

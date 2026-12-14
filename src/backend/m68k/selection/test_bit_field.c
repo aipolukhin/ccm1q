@@ -5,7 +5,6 @@
 #include "record_copy.h"
 #include "compiler_operators.h"
 
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);

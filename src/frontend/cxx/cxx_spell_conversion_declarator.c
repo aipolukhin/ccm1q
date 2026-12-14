@@ -16,7 +16,6 @@ void cxx_append_conversion_spelling(char *, const char *);
 extern char str_cxx_conversion_array_group_close[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern char str_cxx_conversion_function_group_open[];
 extern char str_cxx_conversion_function_group_close[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);

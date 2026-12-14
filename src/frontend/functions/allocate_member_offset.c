@@ -4,8 +4,6 @@
 #include "cxx_parse_state.h"
 #include "options_file.h"
 
-int backend_type_size_bytes(SdsTypeHeader *type_header);
-int type_alignment(SdsTypeHeader *type_header);
 extern short data_pointer_width;
 int nominal_record_unflagged(void);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);

@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
+#include "m68k_selection.h"
 #include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "statement_allocation.h"
@@ -12,8 +14,6 @@ void repl_param(SdsAction *parameter_context);
 extern char str_unknown_action_3[];
 extern int registers_taken;
 extern int allocation_size;
-int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
-SdsExpression *frame_off(unsigned int, SdsTypeHeader *);
 int *repl_actions(int *blocks)
 {
   int *result;

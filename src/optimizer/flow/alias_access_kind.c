@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "symbol_kinds.h"
 
-int backend_type_class(SdsTypeHeader *type_header);
 char alias_access_kind(int object_address, SdsTypeHeader *type_header)
 {
   int type_class;

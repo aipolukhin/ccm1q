@@ -1,20 +1,19 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "m68k_selection.h"
 #include "instruction_rules.h"
 
-unsigned int backend_type_class(int);
-int register_class_fits(int target_type, int register_node)
+int register_class_fits(SdsTypeHeader *target_type, SdsExpression *node)
 {
   int register_class;
   int target_class;
   SdsInstructionRule **rule_cursor;
   const SdsInstructionRule *rule;
-  SdsExpression *node = (SdsExpression *)register_node;
 
   if ( node->opcode == EXPR_REGISTER )
   {
     target_class = backend_type_class(target_type);
-    register_class = backend_type_class(register_node);
+    register_class = backend_type_class(&node->type_header);
     if ( !register_class_conversion(register_class, target_class) )
     {
       rule_cursor = backend_parent_rules_by_opcode[EXPR_EXTEND_IN_PLACE];

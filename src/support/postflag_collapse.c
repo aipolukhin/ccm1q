@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "flow_lists.h"
 #include "statement_allocation.h"
@@ -12,7 +13,6 @@ SdsExpression *backend_copy_expression_node(const void *);
 int lib_printf(const char *const Format, ...);
 extern char str_postflag_collapse_action_index[];
 extern char str_preflag_ba_last_action_index[];
-int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 int find_single_occurrence(SdsExpression *node, int);
 extern char str_preflag_not_last_action_index[];
 int postflag_collapse(int *block_list)

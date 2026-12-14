@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 
-int fits_unsigned(int, int);
 int offset_pair_width(int first_value, int second_value, int base_value, int shift_count)
 {
   unsigned int first_offset;

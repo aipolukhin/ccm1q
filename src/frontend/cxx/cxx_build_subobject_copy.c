@@ -20,7 +20,6 @@ SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int 
 SdsExpression *cxx_member_address(SdsExpression *);
 SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, int assignment_operation);
 SdsExpression *cxx_call_or_synthesize_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, unsigned int copy_flags, int assignment_operation, int access_checked);
-int base_type_is_array(SdsTypeHeader *);
 int cxx_build_subobject_copy(SdsTypeHeader *source, SdsExpression *first, SdsSymbol *subobject_record, SdsSymbol *base_record, int copy_flags, int assignment_operation);
 
 int cxx_build_subobject_copy(

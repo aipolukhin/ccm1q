@@ -1,14 +1,13 @@
 /* Builds base and member initialization, virtual base pointers and virtual table assignments for a default constructor. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-int make_tagged_type(int, int);
 unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int cxx_build_subobject_constructor(SdsTypeHeader *source, SdsSymbol *, SdsSymbol *base_record, int);
@@ -22,7 +21,6 @@ int header_is_function(SdsTypeHeader *type_header);
 extern char str_ivbp[];
 int cxx_is_constructed_aggregate(SdsTypeHeader *type);
 unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
-SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode)
 {
   SdsExpression *allocation_destination;
@@ -44,7 +42,7 @@ SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpr
   stabilize_object = 0;
   if ( !object_expression )
   {
-    make_tagged_type((int)&source, (int)descriptor);
+    make_tagged_type(&source, descriptor);
     node = (SdsExpression *)cxx_allocate_single_object(&source);
     if ( node )
     {

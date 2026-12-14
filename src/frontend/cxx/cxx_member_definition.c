@@ -31,7 +31,6 @@ SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_deferred_definitions;
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-int base_type_is_array(SdsTypeHeader *);
 extern char str_type_mismatch_on[];
 extern char str_not_static_or_function_memb[];
 extern char str_invalid_storage_class_for_member_2[];

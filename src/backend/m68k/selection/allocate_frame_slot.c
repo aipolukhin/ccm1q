@@ -1,14 +1,14 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
+#include "type_queries.h"
 #include "driver_streams.h"
 
 extern int allocation_size;
-int backend_type_size_bytes(unsigned char *);
-int type_alignment(unsigned char *);
 extern int stack_alignment;
 SdsAction *add_home_frame(int offset, const char *home_name);
 extern char home_frames_wanted;
 extern int home_frames_off;
-int allocate_frame_slot(unsigned char *slot_type, char *home_name)
+int allocate_frame_slot(SdsTypeHeader *slot_type, const char *home_name)
 {
   int alignment;
   int alignment_mask;

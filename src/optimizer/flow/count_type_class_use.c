@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-int backend_type_class(SdsTypeHeader *type_header);
 int note_alias_read(unsigned int alias_class, SdsExpression *expression);
 SdsExpression *count_type_class_use(SdsExpression *type_header)
 {

@@ -6,7 +6,6 @@
 
 int tmpreg(SdsInstructionRule *rule, int allow_busy_special);
 SdsExpression *backend_copy_expression_node(const void *source);
-SdsExpression *make_address_of_function(int expression);
 int load(SdsInstructionRule *rule, SdsExpression *node, int flags);
 int store_arm_through_rule(SdsInstructionRule *rule, SdsExpression *arm)
 {
@@ -15,7 +14,7 @@ int store_arm_through_rule(SdsInstructionRule *rule, SdsExpression *arm)
   SdsExpression *value = backend_copy_expression_node(arm);
   if (value->opcode == EXPR_CONSTANT)
     backend_materialize_expression(value, 0);
-  value = make_address_of_function((int)value);
+  value = make_address_of_function(value);
 
   unsigned int value_type[2];
   copy_type_header(value_type, &value->type_header);

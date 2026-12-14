@@ -23,7 +23,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
 int header_is_arithmetic(SdsTypeHeader *);
 void cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *, int);
-int make_temporary(SdsTypeHeader *);
 int cxx_copy_saved_argument_parameters(SdsSymbol *);
 SdsExpression *cxx_substitute_inline_arguments(SdsExpression *, SdsSymbol *const *, SdsExpression *const *, int, int *);
 extern SdsTypeHeader void_type_header;
@@ -93,7 +92,7 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
           {
             if ( needs_temporary[index] )
             {
-              SdsExpression *temporary = (SdsExpression *)make_temporary(&arguments[index]->type_header);
+              SdsExpression *temporary = make_temporary(&arguments[index]->type_header);
               SdsExpression *original_argument = arguments[index];
               unsigned char *temporary_copy = (unsigned char *)copy_expression_tree((unsigned int *)temporary);
               SdsExpression *assignment = make_assignment(EXPR_ASSIGN, temporary_copy, original_argument);

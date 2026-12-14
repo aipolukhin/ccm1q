@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 
 int cost_threshold(int signed_kind, int signed_marker);
@@ -8,7 +9,6 @@ extern int registers_taken;
 extern int allocation_size;
 long long avail_asn(void *selection_bitmap, int reset_event_flags);
 int allocate_rule_register(char, int, char *Source);
-int backend_type_class(SdsTypeHeader *type_header);
 void consume_parent_cost(SdsSourceBinding *binding, int consumed_first, int consumed_second);
 int record_allocation(int, char, int);
 SdsAction *bb_acexp(unsigned int event_index, SdsExpression *expression, unsigned int sequence);

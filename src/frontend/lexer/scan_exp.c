@@ -1,5 +1,6 @@
 /* Weigh expressions that can be shared within the current block. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "subexpression_analysis.h"
 #include "compiler_operators.h"
@@ -7,7 +8,6 @@
 SdsSubexpressionOccurrence *note_subexpression(SdsExpression *expression, int weight);
 
 int ispvol(int type_header_address);
-int backend_type_class(SdsTypeHeader *type_header);
 extern char str_scan_exp[];
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int header_is_function(SdsTypeHeader *type_header);

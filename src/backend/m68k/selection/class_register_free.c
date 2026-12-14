@@ -1,8 +1,8 @@
 #include "declarator_types.h"
+#include "type_queries.h"
 
 extern int allocation_size;
 extern int registers_taken;
-int backend_type_class(SdsTypeHeader *type_header);
 int allocate_rule_register(char, int, char *Source);
 int class_register_free(SdsTypeHeader *type_header)
 {

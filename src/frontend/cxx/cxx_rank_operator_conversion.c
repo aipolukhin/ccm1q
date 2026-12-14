@@ -5,7 +5,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *return_type);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern int cxx_operator_conversion_mask;
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
-int derivation_has_kind16(SdsTypeHeader *type_header);
 int header_is_arithmetic(SdsTypeHeader *type_header);
 int cxx_rank_operator_conversion(SdsSymbol *conversion_member)
 {

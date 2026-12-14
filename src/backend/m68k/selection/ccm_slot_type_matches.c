@@ -5,8 +5,6 @@
 #include "compiler_operators.h"
 
 extern SdsReuseEntry *reuse_entries;
-int backend_type_class(SdsTypeHeader *type);
-int class_size_bytes(unsigned int type_class);
 int ccm_slot_type_matches(int register_id, SdsExpression *slot_expression)
 {
   SdsReuseEntry *entry = reuse_entries;

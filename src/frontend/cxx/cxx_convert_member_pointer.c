@@ -12,7 +12,6 @@ extern char str_virtual_bases[];
 extern char str_cannot_convert_member_pointer_of[];
 extern char str_incompatible_function_pointers_2[];
 void cxx_check_member_function_address(SdsExpression *function_expression, int argument_index, int address_mode);
-int derivation_has_kind16(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);

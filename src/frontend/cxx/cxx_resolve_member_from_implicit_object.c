@@ -11,7 +11,6 @@ extern char identifier_text;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern char str_mptrthis[];
 extern SdsSymbol *cxx_current_class;
-SdsExpression *make_variable_node(int);
 extern int cxx_call_object_flags;
 extern int cxx_call_object;
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -63,7 +62,7 @@ SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
       cxx_report_ambiguous_lookup(cxx_current_class, class_record);
     if ( !path_out )
       path_out = inherited_path;
-    this_reference = make_variable_node((int)member_or_this_record);
+    this_reference = make_variable_node(member_or_this_record);
     object_address = make_indirection(this_reference);
     if ( header_is_function(&member_out->type_header) )
     {

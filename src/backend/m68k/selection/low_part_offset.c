@@ -6,7 +6,6 @@ int enum_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
 extern int register_part_layout[];
 extern int low_bit_masks[34];
-int type_alignment(SdsTypeHeader *type_header);
 int low_part_offset(SdsTypeHeader *narrow_type, SdsTypeHeader *wide_type)
 {
   int layout;

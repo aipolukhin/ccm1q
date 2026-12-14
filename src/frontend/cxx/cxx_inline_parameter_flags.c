@@ -9,7 +9,6 @@ int derivation_kind_at(SdsTypeHeader *type_header, int index);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int derivation_has_kind16(SdsTypeHeader *type_header);
 
 int cxx_inline_parameter_flags(void)
 {

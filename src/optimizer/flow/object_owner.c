@@ -1,13 +1,11 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 #include "expression_operands.h"
 #include "object_uses.h"
 #include "symbol_kinds.h"
 
 char alias_access_kind(int, SdsTypeHeader *type_header);
-int base_type_is_array(unsigned char *);
-int backend_type_class(SdsTypeHeader *type_header);
-int class_size_bytes(unsigned int type_class);
 int leaf_operand_class(SdsExpression *node, void **payload_output);
 int is_opc(int);
 int operand_cost(SdsExpression *node, void **payload_output, SdsCostPair *cost_output);

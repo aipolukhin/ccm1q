@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -17,7 +18,6 @@ extern char str_invalid[];
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index);
 extern char str_incompatible_type_3[];
-int derivation_has_kind16(SdsTypeHeader *type_header);
 unsigned int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
 extern char str_incompatible_type[];
 unsigned int describe_type_for_message(SdsTypeHeader *type_header);
@@ -28,7 +28,6 @@ extern char str_no_conversion_to_enumeration_t[];
 int argument_promotion_code(SdsTypeHeader *type_header);
 int integer_kind_code(SdsTypeHeader *type_header);
 extern char truncation_warning;
-int constant_fits_width(int, int);
 extern short ccm_type_widths[];
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int argument_index)
 {

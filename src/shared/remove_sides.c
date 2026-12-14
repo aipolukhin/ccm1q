@@ -14,8 +14,6 @@ int lib_printf(const char *const Format, ...);
 extern char str_remove_sides[];
 int dump_expression_node(int);
 SdsExpression *backend_copy_expression_node(const void *);
-int make_temporary(SdsTypeHeader *type_header);
-int header_is_scalar(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char str_remove_sides_ecalli_agg[];
 extern char str_remove_sides_ecalli_other[];
@@ -23,11 +21,9 @@ extern char str_remove_sides_unknown_op[];
 extern char str_remove_sides_unexpected_side[];
 int type_fits_register(SdsTypeHeader *type_header);
 int is_simple_address(int);
-int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 int is_foldable_leaf(int);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int backend_type_class(SdsTypeHeader *type_header);
 int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int parent_opcode,
                  SdsExpression **assigned_slot)
 {
@@ -188,7 +184,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
       {
         scalar_side_effects = 0;
         scalar_changed = remove_sides(tree_node, &scalar_side_effects, EXPR_VOID, 0);
-        scalar_temporary = (SdsExpression *)make_temporary(&type_header);
+        scalar_temporary = make_temporary(&type_header);
         scalar_call_copy = backend_copy_expression_node(tree_node);
         scalar_temporary_copy = copy_expression_tree(scalar_temporary);
         operand_node = make_assignment(EXPR_ASSIGN, scalar_temporary_copy, scalar_call_copy);
@@ -219,7 +215,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
         if ( branch_side_effects )
         {
           copy_type_header(&not_test_type, branch_operand);
-          branch_temporary = (SdsExpression *)make_temporary(&not_test_type);
+          branch_temporary = make_temporary(&not_test_type);
           not_effects = branch_side_effects;
           not_value = branch_operand;
           not_temporary_copy = copy_expression_tree(branch_temporary);
@@ -237,7 +233,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
         if ( branch_side_effects )
         {
           copy_type_header(&test_type, branch_operand);
-          branch_temporary = (SdsExpression *)make_temporary(&test_type);
+          branch_temporary = make_temporary(&test_type);
           test_effects = branch_side_effects;
           test_value = branch_operand;
           test_temporary_copy = copy_expression_tree(branch_temporary);
@@ -256,7 +252,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
         if ( branch_side_effects )
         {
           copy_type_header(&then_type, branch_operand);
-          branch_temporary = (SdsExpression *)make_temporary(&then_type);
+          branch_temporary = make_temporary(&then_type);
           then_effects = branch_side_effects;
           then_value = branch_operand;
           then_temporary_copy = copy_expression_tree(branch_temporary);
@@ -278,7 +274,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
           if ( branch_temporary )
             copy_type_header(branch_temporary, &else_type);
           else
-            branch_temporary = (SdsExpression *)make_temporary(&else_type);
+            branch_temporary = make_temporary(&else_type);
           else_effects = branch_side_effects;
           else_value = branch_operand;
           else_temporary_copy = copy_expression_tree(branch_temporary);
@@ -440,7 +436,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
             return 0;
           }
           copy_type_header(&temporary_type, tree_node);
-          result_value = (SdsExpression *)make_temporary(&temporary_type);
+          result_value = make_temporary(&temporary_type);
           temporary_store_copy = copy_expression_tree(result_value);
           copy_type_header(temporary_store_copy, second);
           second = make_assignment(EXPR_ASSIGN, temporary_store_copy, second);
@@ -463,7 +459,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
             address_symbol->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
           }
           copy_type_header(&address_type, address_operand);
-          result_value = (SdsExpression *)make_temporary(&address_type);
+          result_value = make_temporary(&address_type);
           address_value = address_operand;
           address_temporary_copy = copy_expression_tree(result_value);
           address_operand = make_assignment(EXPR_ASSIGN, address_temporary_copy, address_value);
@@ -548,7 +544,7 @@ finish_assignment_value:
       {
         if ( tree_opcode != EXPR_CALL_WITH_RESULT_ADDRESS )
         {
-          memory_temporary = (SdsExpression *)make_temporary(&destination);
+          memory_temporary = make_temporary(&destination);
           memory_call_copy = backend_copy_expression_node(tree_node);
           memory_temporary_copy = copy_expression_tree(memory_temporary);
           rebuilt_node = make_assignment(EXPR_ASSIGN, memory_temporary_copy, memory_call_copy);
@@ -587,7 +583,7 @@ finish_assignment_value:
   {
     operand_value = operand->left_operand;
     copy_type_header(&operand_type, operand_value);
-    value_temporary = (SdsExpression *)make_temporary(&operand_type);
+    value_temporary = make_temporary(&operand_type);
     operand_effects = operand_side_effects;
     operand_temporary_copy = copy_expression_tree(value_temporary);
     operand_saved = make_assignment(EXPR_ASSIGN, operand_temporary_copy, operand_value);
@@ -601,7 +597,7 @@ finish_assignment_value:
     tree_node->left_operand = operand;
   if ( (backend_opcode_class_flags[parent_opcode] & EXPR_CLASS_ASSIGNMENT) == 0 && !header_is_void(&tree_node->type_header) )
   {
-    value_temporary = (SdsExpression *)make_temporary(&tree_node->type_header);
+    value_temporary = make_temporary(&tree_node->type_header);
     result_temporary_value = value_temporary;
     result_value_copy = backend_copy_expression_node(tree_node);
     result_temporary_copy = copy_expression_tree(value_temporary);

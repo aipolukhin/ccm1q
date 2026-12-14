@@ -1,5 +1,6 @@
 /* Intern a floating constant in the pool for its storage width. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 typedef struct SdsFloatConstantEntry {
     struct SdsFloatConstantEntry *next;
@@ -12,12 +13,10 @@ _Static_assert(sizeof(SdsFloatConstantEntry) == 16 &&
     __builtin_offsetof(SdsFloatConstantEntry, label) == 12,
     "floating literal pool entry layout");
 
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern SdsFloatConstantEntry *float_constants_4;
 extern SdsFloatConstantEntry *float_constants_8;
 int ccm_compare_fp(const unsigned int *left, const unsigned int *right);
 unsigned int *allocate_block16(unsigned int *slot);
-int type_alignment(SdsTypeHeader *type_header);
 int emit_aligned_label(int section, int alignment);
 void emit_float_constant(int section, unsigned int *words, int width);
 SdsSymbol *float_constant_label(SdsTypeHeader *constant_type, unsigned int *words);

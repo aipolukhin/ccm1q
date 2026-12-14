@@ -21,7 +21,6 @@ int expect_token(int);
 int peek_token(void);
 int layout_initializer_type(SdsTypeHeader *type_header);
 void finish_initializer(void);
-SdsExpression *make_variable_node(int);
 SdsExpression *parse_postfix_value(int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char str_cannot_use_initializer_with_a[];
@@ -29,18 +28,14 @@ int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char anonymous_name_a[4];
 int ccm_new_internal_name_id(void);
 extern int initializer_space_kind;
-int type_alignment(SdsTypeHeader *type_header);
 int cxx_begin_full_expression(void);
 int *new_scoped_symbol(int *, char *Source, char);
 extern char anonymous_name_b[4];
-int backend_type_size_bytes(SdsTypeHeader *type_header);
-int make_tagged_type(int, int);
 short push_new_scope(void);
 int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
 void advance_scope_stack(void);
 extern char anonymous_name_c[4];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *make_address_of_function(int);
 SdsExpression *parse_nested(int, int);
 unsigned int place_new_label(int);
 extern int home_frames_off;
@@ -68,7 +63,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
   SdsTypeHeader struct_type;
   SdsTypeHeader constant_type;
   int in_braces;
-  SdsTypeHeader *initializer_value;
+  SdsExpression *initializer_value;
   int constant_symbol_slot;
   SdsExpression *initialized_target;
   SdsSymbol *constant_symbol;
@@ -120,7 +115,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
   initializer_has_code = 1;
   if ( derivation_has_kind8(&type_header) )
   {
-    reference_variable = make_variable_node(declared_symbol);
+    reference_variable = make_variable_node(symbol_view);
     initialized_target = make_indirection(reference_variable);
     cxx_reference_to_pointer_type(&type_header, &initialized_target->type_header);
   }
@@ -151,7 +146,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
       constant_type = type_header;
       if ( initializer_space_kind == 4 )
         add_type_qualifier(&constant_type, CCM1Q_TYPE_CONST, SDS_DERIVATION_CONST);
-      initializer_value = (SdsTypeHeader *)make_symbol_value(constant_symbol, &constant_type, 0);
+      initializer_value = make_symbol_value(constant_symbol, &constant_type, 0);
       if ( compiler_options.dialect )
         cxx_begin_full_expression();
       if ( base_code == 768 )
@@ -160,7 +155,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
         struct_bytes = backend_type_size_bytes(&type_header);
         symbol_view->payload = struct_bytes;
         symbol_view->flags |= 0x88u;
-        make_tagged_type((int)&struct_type, declared_symbol);
+        make_tagged_type(&struct_type, symbol_view);
         push_new_scope();
         member_slot = add_member_symbol((SdsSymbol *)declared_symbol, &type_header, 0);
         symbol_view = (SdsSymbol *)member_slot;
@@ -171,12 +166,12 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
         symbol_view->payload = 0;
         symbol_view->flags |= 8u;
         make_pointer_type(&struct_type, &type_header);
-        target_address = make_address_of_function((int)initialized_target);
+        target_address = make_address_of_function(initialized_target);
         target_pointer = backend_convert_expression_type(target_address, &type_header);
         initialized_target = make_indirection(target_pointer);
-        value_address = make_address_of_function((int)initializer_value);
+        value_address = make_address_of_function(initializer_value);
         value_pointer = backend_convert_expression_type(value_address, &type_header);
-        initializer_value = (SdsTypeHeader *)make_indirection(value_pointer);
+        initializer_value = make_indirection(value_pointer);
       }
     }
     else
@@ -189,7 +184,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
       }
       if ( compiler_options.dialect )
         cxx_begin_full_expression();
-      initializer_value = (SdsTypeHeader *)parse_nested(2, 4);
+      initializer_value = parse_nested(2, 4);
       if ( in_braces )
       {
         if ( compiler_options.dialect && next_token() != TOKEN_COMMA )
@@ -203,10 +198,10 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
       place_new_label(32);
     finish_initializer();
     if ( derivation_has_kind8(&type_header) )
-      initializer_value = (SdsTypeHeader *)cxx_initialize_reference(&type_header, (SdsExpression *)initializer_value, -1);
+      initializer_value = cxx_initialize_reference(&type_header, initializer_value, -1);
     if ( ccm_qualifier_test(&type_header, 0x40u, 1u) )
       const_assignment_allowed = 1;
-    initializing_assignment = make_assignment(EXPR_ASSIGN, initialized_target, (SdsExpression *)initializer_value);
+    initializing_assignment = make_assignment(EXPR_ASSIGN, initialized_target, initializer_value);
     initialized_target = check_const_assignments(initializing_assignment);
     if ( compiler_options.dialect && cxx_temporaries_pending )
       cxx_destroy_temporaries(&initialized_target, 0);
@@ -216,10 +211,10 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
     if ( compiler_options.dialect
       && ccm_qualifier_test(&type_header, 0x40u, 1u)
       && ccm_header_is_integer(&type_header)
-      && ((const SdsExpression *)initializer_value)->opcode == EXPR_CONSTANT
+      && initializer_value->opcode == EXPR_CONSTANT
       && ccm_header_is_integer(initializer_value) )
     {
-      cxx_record_const_value(&type_header, ((const SdsExpression *)initializer_value)->constant_word);
+      cxx_record_const_value(&type_header, initializer_value->constant_word);
     }
     return initializer_not_file_scope && initializer_has_code;
   }

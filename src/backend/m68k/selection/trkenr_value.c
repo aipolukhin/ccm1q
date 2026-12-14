@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "register_text.h"
@@ -9,7 +10,6 @@
 
 extern char str_trkenr[];
 extern SdsReuseEntry *reuse_entries;
-int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_trkenr_r_rdmem_used[];
 void dump_assembly_expression(const SdsExpression *);

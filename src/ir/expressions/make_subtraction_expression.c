@@ -10,11 +10,9 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void normalize_constant(SdsExpression *node);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader *pointer_difference_type;
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 int make_division_expression(SdsExpression *node, SdsExpression *, int);
 extern char str_cannot_subtract_pointers_to_diff[];
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-unsigned int make_negate(SdsExpression *node);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 extern char str_invalid_type_for[];
 extern char str_op_sub[];
@@ -86,7 +84,7 @@ SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *
     {
       pointee_or_common_type.derivation_count = 0;
       converted_right = backend_convert_expression_type(right_node, &pointee_or_common_type);
-      negated_right = (SdsExpression *)make_negate(converted_right);
+      negated_right = make_negate(converted_right);
       converted_left = backend_convert_expression_type(left_node, &pointee_or_common_type);
       return make_addition_expression(converted_left, negated_right);
     }
@@ -94,7 +92,7 @@ SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *
     {
       offset_int_type = integer_type_like(&left_node->type_header, 1);
       right_as_offset = backend_convert_expression_type(right_node, offset_int_type);
-      negated_offset = (SdsExpression *)make_negate(right_as_offset);
+      negated_offset = make_negate(right_as_offset);
       return make_addition_expression(left_node, negated_offset);
     }
     else

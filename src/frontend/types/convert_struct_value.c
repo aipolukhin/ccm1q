@@ -7,7 +7,6 @@
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
-SdsExpression *make_variable_node(int);
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);
 int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
@@ -33,7 +32,7 @@ int convert_struct_value(SdsTypeHeader *type_header, SdsExpression **value_slot,
   if ( target_descriptor == struct_descriptor(&value_type) )
   {
     temporary_symbol = cxx_make_object_temporary(type_header);
-    variable_node = make_variable_node((int)temporary_symbol);
+    variable_node = make_variable_node(temporary_symbol);
     *value_slot = cxx_copy_construct(variable_node, *value_slot);
     *value_slot = cxx_complete_temporary_initialization(temporary_symbol, *value_slot);
     return 1;

@@ -1,5 +1,6 @@
 /* Checks an address operand, selects its matching declaration when needed, and marks or queues the addressed symbol. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
@@ -10,7 +11,6 @@
 extern char str_inappropriate_use_of_address_of_t[];
 int cxx_is_class_temporary(const SdsExpression *);
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
-int derivation_has_kind16(SdsTypeHeader *);
 extern char str_cannot_call_or_take_address_of[];
 int lib_strcmp(const char *, const char *);
 extern char str_main_symbol[];

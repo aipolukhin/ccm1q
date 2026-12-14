@@ -1,5 +1,6 @@
 /* Builds memberwise construction or assignment through bases and data members, including virtual base handling. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
@@ -13,10 +14,8 @@ extern char str_assignment_operator[];
 extern char str_copy_constructor[];
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int cxx_subobjects_can_copy_const(SdsSymbol *, int);
-int make_tagged_type(int, int);
 unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *cxx_member_address(SdsExpression *);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -35,10 +34,8 @@ int cxx_is_constructed_aggregate(SdsTypeHeader *type);
 unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-int base_type_is_array(SdsTypeHeader *);
 SdsExpression *cxx_build_reference_member_copy(const SdsTypeHeader *, SdsExpression *, SdsExpression *);
 int header_is_function(SdsTypeHeader *type_header);
-SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *destination_object, SdsExpression *source_object, int copy_flags, int assignment_operation);
 
 SdsExpression *cxx_synthesize_copy_operation(
@@ -94,7 +91,7 @@ SdsExpression *cxx_synthesize_copy_operation(
   }
   if ( !destination_object )
   {
-    make_tagged_type((int)&source, (int)descriptor);
+    make_tagged_type(&source, descriptor);
     node = (SdsExpression *)cxx_allocate_single_object(&source);
     if ( node )
     {

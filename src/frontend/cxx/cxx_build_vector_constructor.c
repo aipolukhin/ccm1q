@@ -1,5 +1,6 @@
 /* Finds a class constructor or synthesizes one and constructs the vector initialization expression. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "cxx_record_types.h"
@@ -13,7 +14,6 @@ SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int l
 char *cxx_class_name_text(SdsSymbol *class_record);
 extern char str_no_default_constructor_defined_f[];
 char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
-int make_tagged_type(int, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *, int);
 unsigned int cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, unsigned int);
@@ -23,7 +23,6 @@ unsigned int cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *clas
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 extern SdsTypeHeader *sizeof_result_type;
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int cxx_build_vector_new_delete_call(unsigned int, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *, int);
 int cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeader *type_header, int construction_mode, unsigned int existing_arguments)
 {
@@ -75,7 +74,7 @@ int cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeade
     }
     cxx_replay_member_access(member_record, record);
   }
-  make_tagged_type((int)&source, (int)descriptor);
+  make_tagged_type(&source, descriptor);
   make_pointer_type(&source, &source);
   element_constructor = record;
   if ( !record || marked_count || hidden_constructor_parameter_count )

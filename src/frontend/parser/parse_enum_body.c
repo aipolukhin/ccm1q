@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include <limits.h>
@@ -13,7 +14,6 @@
 extern int allocation_size;
 extern char str_invalid_enum_list[];
 int peek_token(void);
-int make_tagged_type(int, int);
 char *copy_token_name(void);
 char *backend_save_operand_text(char *Source);
 extern char identifier_text;
@@ -21,7 +21,6 @@ SdsExpression *parse_nested(int, int);
 extern char str_invalid_enum_value[];
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 extern char str_enum_values_overflowed[];
-int fits_signed(int, int);
 int unget_token(void);
 int next_token(void);
 extern short int_type_width;
@@ -52,7 +51,7 @@ int parse_enum_body(int tag_record)
   allocation_size = compiler_options.enum_width;
   if ( peek_token() == TOKEN_RIGHT_BRACE && !compiler_options.dialect )
     ccm_raw_template_message(str_invalid_enum_list);
-  make_tagged_type((int)&enum_type, tag_record);
+  make_tagged_type(&enum_type, (SdsSymbol *)tag_record);
   after_member = 1;
   while ( next_token() == TOKEN_IDENTIFIER )
   {

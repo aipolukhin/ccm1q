@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "switch_cost.h"
 
-int fits_unsigned(int, int);
 extern const SdsSwitchCostRow shift_cost_rows[];
 extern int function_alignment;
 

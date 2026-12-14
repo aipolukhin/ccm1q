@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsTypeHeader *integer_type_of_size(int object_size, int signed_requested);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested)
 {

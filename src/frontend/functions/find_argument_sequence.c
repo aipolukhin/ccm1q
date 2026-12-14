@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
 unsigned int arguments_include_class_copy(unsigned int);
-int backend_type_class(SdsTypeHeader *type_header);
 unsigned int float_classes_allowed(int, int, int);
 int find_argument_sequence(int expression_address, unsigned char *conflict)
 {

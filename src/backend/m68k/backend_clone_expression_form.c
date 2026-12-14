@@ -1,6 +1,7 @@
 /* Clone an expression form after resolving addressing forms that require rewriting,
  * subject to tracking mode. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "m68k_selection.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -10,7 +11,6 @@ SdsExpression *backend_copy_expression_node(const void *);
 extern int clone_dependency_mask;
 extern unsigned int register_masks[24];
 extern int registers_taken;
-int backend_type_class(SdsTypeHeader *type_header);
 extern char clone_memory_class;
 unsigned int alias_class_merge(int, int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "expression_evaluation.h"
 #include "fold_analysis.h"
@@ -8,7 +9,6 @@
 int item_tree(int);
 extern char str_fold_exp[];
 int find_single_occurrence(SdsExpression *node, int);
-int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 int lib_printf(const char *format, ...);
 extern char str_fold_exp_action[];

@@ -1,5 +1,6 @@
 /* Assigns virtual base and member offsets, synthesizes the needed copy declaration, and updates the class flags for the selected member-pointer representation. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -17,10 +18,8 @@ SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
 void cxx_collect_virtual_base_types(SdsSymbol *, SdsSymbol **, int *);
 void cxx_insert_virtual_base_pointer_members(SdsSymbol *, SdsSymbol **, int *, SdsSymbol **, int *);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-int type_alignment(SdsTypeHeader *type_header);
 int header_is_function(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
-int make_tagged_type(int, int);
 SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
@@ -107,7 +106,7 @@ void cxx_complete_virtual_class_layout(SdsSymbol *defining_class)
       cursor = cxx_find_copy_assignment(defining_class);
       if ( !cursor )
       {
-        make_tagged_type((int)&type_header, (int)defining_class);
+        make_tagged_type(&type_header, defining_class);
         type_header.derivation_table = cxx_make_thunk_parameter_table(&type_header, 4, 3);
         type_header.derivation_count = 2;
         set_derivation(&type_header, 1, 8, 0);

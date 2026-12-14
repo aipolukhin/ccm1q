@@ -11,8 +11,7 @@ extern char str_different_structure_types_at[];
 extern char str_pointers_have_different_types_at[];
 extern char str_member_pointers_have_different_t[];
 extern char str_invalid_type_combination_at[];
-int derivation_has_kind16(SdsTypeHeader *type_header);
-SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value)
+SdsExpression *make_conditional(SdsExpression *condition, SdsExpression *first_value, SdsExpression *second_value)
 {
   SdsExpression *negated_condition;
   SdsExpression *swapped_condition;

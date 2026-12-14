@@ -2,11 +2,8 @@
 #include "type_queries.h"
 #include "symbol_kinds.h"
 
-int make_tagged_type(int type_address, int tag_address)
+void make_tagged_type(SdsTypeHeader *type, const SdsSymbol *tag)
 {
-  SdsTypeHeader *type = (SdsTypeHeader *)type_address;
-  const SdsSymbol *tag = (const SdsSymbol *)tag_address;
-
   switch ( tag->record_class )
   {
     case SDS_SYMBOL_STRUCT_TAG:
@@ -22,5 +19,5 @@ int make_tagged_type(int type_address, int tag_address)
   type->derivation_count = 0;
   type->derivation_table = allocate_derivation_table(1);
   type->derivation_index = 0;
-  return set_derivation_at(type, 0, 0, tag_address);
+  set_derivation_at(type, 0, 0, (int)tag);
 }

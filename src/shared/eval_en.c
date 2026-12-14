@@ -10,10 +10,8 @@ int fold_constant_node(const SdsExpression *node);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char no_pointer_scaling;
 int is_reference_expression(int);
-SdsExpression *make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
 SdsExpression *make_comparison_expression(int opcode, SdsExpression *left, SdsExpression *right);
 extern char str_eval_en_unknown_binary_op[];
-SdsExpression *make_negate(SdsExpression *node);
 SdsExpression *make_complement(SdsExpression *node);
 extern char str_eval_en_unknown_unary_op[];
 
@@ -171,7 +169,7 @@ int eval_en(SdsExpression *tree)
     eval_en(false_operand);
     if ( !constant || result_is_void )
       return 0;
-    *tree = *make_conditional((unsigned char *)condition, true_operand, false_operand);
+    *tree = *make_conditional(condition, true_operand, false_operand);
     return fold_constant_node(tree);
   }
   else

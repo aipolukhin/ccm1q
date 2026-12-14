@@ -9,7 +9,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern int cxx_operator_conversion_mask;
 int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
 int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
-int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
 extern int cxx_temporaries_pending;
 

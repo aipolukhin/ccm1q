@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 
 SdsExpression *take_address(SdsExpression *operand);
-SdsExpression *make_address_of_function(int function_address)
+SdsExpression *make_address_of_function(SdsExpression *operand)
 {
-  return take_address((SdsExpression *)function_address);
+  return take_address(operand);
 }

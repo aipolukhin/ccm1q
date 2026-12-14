@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 
@@ -14,7 +15,6 @@ int derivation_has_kind8(SdsTypeHeader *type_header);
 int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
-SdsExpression *make_variable_node(int);
 SdsExpression *cxx_build_constructor_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int, int);
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot, int build_copy, unsigned int *ambiguous_out)
@@ -80,7 +80,7 @@ restore_identifier:
   {
     record = (SdsSymbol *)cxx_make_object_temporary(type_header);
     temporary_symbol = (int)*value_slot;
-    variable_node = make_variable_node((int)record);
+    variable_node = make_variable_node(record);
     *value_slot = (unsigned int *)cxx_build_constructor_call(descriptor, variable_node, (SdsExpression *)temporary_symbol, 0, 1);
     *value_slot = (unsigned int *)cxx_complete_temporary_initialization(record, (SdsExpression *)*value_slot);
   }

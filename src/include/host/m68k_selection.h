@@ -60,4 +60,7 @@ void select_bit_set_rules(int use_volatile_rules);
 void select_bit_toggle_rules(int use_volatile_rules);
 void select_zero_assignment_rules(int use_volatile_rules);
 
+int allocate_frame_slot(SdsTypeHeader *type, const char *home_name);
+int register_class_fits(SdsTypeHeader *target_type, SdsExpression *node);
+
 #endif

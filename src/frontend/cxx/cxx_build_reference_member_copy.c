@@ -1,13 +1,12 @@
 /* Creates a temporary internal record view to copy the stored address in a reference member. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
 int *new_scoped_symbol(int *, char *Source, char);
 extern char reference_wrapper_tag_name[4];
-int backend_type_size_bytes(SdsTypeHeader *type_header);
-int make_tagged_type(int, int);
 short push_new_scope(void);
 int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
 void advance_scope_stack(void);
@@ -32,7 +31,7 @@ SdsExpression *cxx_build_reference_member_copy(const SdsTypeHeader *member_type,
   record_bytes = backend_type_size_bytes(&type_header);
   current_record->payload = record_bytes;
   current_record->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT | 0x80u;
-  make_tagged_type((int)&source, wrapper_record);
+  make_tagged_type(&source, current_record);
   push_new_scope();
   temporary_symbol = add_member_symbol((SdsSymbol *)wrapper_record, &type_header, 0);
   current_record = (SdsSymbol *)temporary_symbol;

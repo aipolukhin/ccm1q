@@ -1,5 +1,6 @@
 /* Lower an indirect member reference or constant symbol for the backend. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -7,7 +8,6 @@
 
 SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand);
 extern char second_frame_used;
-int derivation_has_kind16(SdsTypeHeader *type_header);
 void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot)
 {
   SdsExpression *indirection = *operand_slot;

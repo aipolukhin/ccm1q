@@ -6,8 +6,6 @@
 #include "compiler_operators.h"
 
 extern int allocation_size;
-int allocate_frame_slot(unsigned char *, char *Source);
-SdsExpression *frame_off(unsigned int member_offset, SdsTypeHeader *offset_type);
 SdsSpillBookkeeping *new_closed_spill(int stack_offset, int stack_delta);
 SdsSpillBookkeeping *new_open_spill(void);
 SdsExpression *backend_copy_expression_node(const void *);
@@ -40,7 +38,7 @@ void backend_materialize_expression(SdsExpression *node, int mode)
     materialized = node;
     slot_type = node->type_header;
     stack_delta = allocation_size;
-    stack_offset = allocate_frame_slot(&slot_type.kind_qualifiers, 0);
+    stack_offset = allocate_frame_slot(&slot_type, 0);
     stack_delta -= allocation_size;
     frame_address = frame_off(stack_offset, &slot_type);
     materialized = (SdsExpression *)make_indirection(&frame_address->type_header.kind_qualifiers);

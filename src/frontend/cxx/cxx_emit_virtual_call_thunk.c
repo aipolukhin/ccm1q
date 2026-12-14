@@ -23,7 +23,6 @@ int cxx_vtable_pointer_offset(SdsSymbol *);
 extern int cxx_virtual_call_thunk_class;
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_this_symbol(void);
-SdsExpression *make_variable_node(int);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int, SdsTypeHeader *);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -98,7 +97,7 @@ int cxx_emit_virtual_call_thunk(int mode)
   helper_type.derivation_count = 0;
   virtual_slot_node = make_typed_constant(virtual_slot, &helper_type);
   this_symbol = cxx_this_symbol();
-  this_symbol_node = make_variable_node((int)this_symbol);
+  this_symbol_node = make_variable_node(this_symbol);
   this_argument_node = make_indirection(this_symbol_node);
   offset_pair = cxx_make_offset_argument_pair(this_argument_node, vtable_offset, &offset_type);
   wrapped_offset_pair = make_indirection(offset_pair);

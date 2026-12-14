@@ -1,5 +1,6 @@
 /* Parses base class access, virtual qualification and names, allocates base members, and reports the primary base derivation index. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "scanner_tokens.h"
@@ -18,7 +19,6 @@ extern char identifier_text;
 extern char str_inaccessible_base_of_previ[];
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char anonymous_base_record_name[4];
-int make_tagged_type(int, int);
 unsigned int cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
 extern int allocation_size;
 extern char str_invalid_base_class_name[];
@@ -113,7 +113,7 @@ int cxx_parse_base_classes(SdsSymbol *derived_class, int private_default)
             if ( (((const SdsTypeDescriptor *)target_class)->class_flags & SDS_TYPE_CLASS_ABSTRACT) != 0 )
               inherited_pure_count = 1;
             base_member_view = (SdsSymbol *)*ccm_create_internal_symbol((int *)&record, anonymous_base_record_name, SDS_SYMBOL_BASE_CLASS, 0);
-            make_tagged_type((int)&base_member_view->type_header, target_class);
+            make_tagged_type(&base_member_view->type_header, (SdsSymbol *)target_class);
             base_member_view = record;
             if ( !access_token && private_default || access_token == 119 )
             {

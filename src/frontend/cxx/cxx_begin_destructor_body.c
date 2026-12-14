@@ -8,7 +8,6 @@ extern SdsSymbol *cxx_current_class;
 extern int home_frames_off;
 extern SdsExpression *single_expression_record;
 SdsSymbol *cxx_this_symbol(void);
-SdsExpression *make_variable_node(int symbol_entry);
 SdsExpression *cxx_build_vtable_initializers(SdsSymbol *class_record, SdsExpression *object);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 int bb_ebcc(SdsExpression *condition);
@@ -21,9 +20,9 @@ void cxx_begin_destructor_body(void)
     SdsSymbol *this_symbol = cxx_this_symbol();
     SdsTypeHeader this_type;
     copy_type_header(&this_type, &this_symbol->type_header);
-    SdsExpression *this_value = make_indirection(make_variable_node((int)this_symbol));
+    SdsExpression *this_value = make_indirection(make_variable_node(this_symbol));
     SdsExpression *is_null = make_logical_not((unsigned char *)this_value);
-    SdsExpression *vtable_target = make_indirection(make_variable_node((int)this_symbol));
+    SdsExpression *vtable_target = make_indirection(make_variable_node(this_symbol));
     SdsExpression *vtable_initializers = cxx_build_vtable_initializers(cxx_current_class, vtable_target);
     if (home_frames_off) {
         if (vtable_initializers)

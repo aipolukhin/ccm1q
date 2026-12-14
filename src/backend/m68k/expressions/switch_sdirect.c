@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "label_text.h"
 #include "driver_streams.h"
 #include "switch_strategy.h"
 
-int fits_unsigned(int, int);
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
 int ccm_new_internal_name_id(void);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "m68k_selection.h"
 #include "driver_diagnostics.h"
 #include "instruction_rules.h"
@@ -9,9 +10,6 @@
 
 extern unsigned int ccm_busy_register_mask;
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
-int backend_type_class(SdsTypeHeader *type_header);
-int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
-SdsExpression *frame_off(unsigned int, SdsTypeHeader *);
 SdsDerivationEntry *condition_code(SdsTypeHeader *, int *);
 extern char str_codexp[];
 void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)

@@ -1,4 +1,5 @@
 #include "expression_operands.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "flow_lists.h"
 #include "instruction_rules.h"
@@ -8,7 +9,6 @@
 
 unsigned int ccm_header_grouping_key(SdsTypeHeader *type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int backend_type_class(SdsTypeHeader *type);
 int ccm_source_lookup(SdsSourceVariableAnalysis *variable, int require_register_lookup, int force_policy);
 extern SdsVirtualPool *ccm_owner_pool;
 extern char ccm_missing_owner_source[];

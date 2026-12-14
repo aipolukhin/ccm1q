@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-int backend_type_class(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second)
 {

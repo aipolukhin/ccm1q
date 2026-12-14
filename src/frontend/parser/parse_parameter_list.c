@@ -11,7 +11,6 @@ extern char in_parameter_list;
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 int stack_top_mode(void);
 extern char str_this[];
-int make_tagged_type(int, int);
 extern char str_dtor[];
 extern char str_ctor[];
 extern int cxx_lookup_pending;
@@ -69,7 +68,7 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
   {
     ccm_create_internal_symbol((int *)&scratch_symbol, str_this, SDS_SYMBOL_FRAME_OBJECT, 0);
     scratch_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
-    make_tagged_type((int)&parameter_type, (int)member_class);
+    make_tagged_type(&parameter_type, member_class);
     parameter_type.derivation_count = 1;
     parameter_type.derivation_index = -5;
     scratch_symbol->type_header = parameter_type;

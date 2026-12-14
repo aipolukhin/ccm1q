@@ -10,7 +10,6 @@ SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char encoded_argument_object_name[];

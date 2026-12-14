@@ -15,11 +15,8 @@ extern SdsTypeHeader cxx_member_function_pointer_address_type;
 extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 extern SdsTypeHeader cxx_member_data_pointer_offset_type;
 int header_is_function(SdsTypeHeader *type_header);
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type);
-SdsExpression *make_variable_node(int);
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);
-int derivation_has_kind16(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 
 void cxx_after_call(SdsExpression **result_slot)
@@ -61,7 +58,7 @@ void cxx_after_call(SdsExpression **result_slot)
         copy_type_header(&object_type.kind_qualifiers, &result_type->kind_qualifiers);
         SdsSymbol *temporary = cxx_make_object_temporary(&object_type);
         SdsExpression *call_result = *result_slot;
-        SdsExpression *temporary_symbol = make_variable_node((int)temporary);
+        SdsExpression *temporary_symbol = make_variable_node(temporary);
         SdsExpression *destination = make_indirection(temporary_symbol);
         SdsExpression *assignment = make_assignment(EXPR_ASSIGN, destination, call_result);
         *result_slot = cxx_complete_temporary_initialization(temporary, assignment);

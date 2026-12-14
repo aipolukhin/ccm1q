@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -12,7 +13,6 @@ extern unsigned int int_type_header[2];
 void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char str_default[];
 extern unsigned int register_masks[24];
-int backend_type_class(SdsTypeHeader *type_header);
 SdsInstructionRule *switch_rules(int selector_class);
 void codexp(SdsInstructionRule *, SdsTypeHeader *);
 extern int registers_taken;

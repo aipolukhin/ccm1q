@@ -1,5 +1,6 @@
 /* Reports undefined static functions and emits pending virtual tables, adjustment thunks, and module initialization and destruction routines. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
 #include "ir_data_actions.h"
@@ -20,7 +21,6 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *);
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 extern SdsNameListBlock *cxx_virtual_call_classes;
 extern int cxx_virtual_call_thunk_class;
-int make_tagged_type(int, int);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 extern int cxx_virtual_call_thunk_member;
 SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *, int, short);
@@ -35,11 +35,9 @@ int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_init[];
 int ccm_new_internal_name_id(void);
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_module_initializer_prefix[];
 char *lib_strcat(char *Destination, const char *Source);
-int backend_type_class(SdsTypeHeader *type_header);
 int cxx_emit_module_initializers(int);
 extern char str_exit[];
 extern char str_module_destructor_prefix[];
@@ -126,7 +124,7 @@ void cxx_finalize_translation_unit(void)
         for ( m = 0; virtual_thunk_class_block->count > m; ++m )
         {
           cxx_virtual_call_thunk_class = (int)virtual_thunk_class_block->records[m];
-          make_tagged_type((int)&type_header, cxx_virtual_call_thunk_class);
+          make_tagged_type(&type_header, (SdsSymbol *)cxx_virtual_call_thunk_class);
           cursor = (SdsSymbol *)cxx_virtual_call_thunk_class;
           while ( 1 )
           {

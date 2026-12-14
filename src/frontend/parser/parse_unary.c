@@ -10,10 +10,8 @@ int next_token(void);
 unsigned int parse_unary_value(int);
 unsigned int make_unary_plus(SdsExpression *node);
 int cxx_resolve_unary_operator(int, SdsExpression **, unsigned char *, int);
-unsigned int make_negate(SdsExpression *node);
 extern char str_cannot_take_the_address_of_a_cas[];
 unsigned int make_address_of(SdsExpression *);
-unsigned int make_address_of_function(SdsExpression *);
 unsigned int make_increment(SdsExpression *, unsigned int, unsigned int);
 unsigned int make_complement(SdsExpression *node);
 SdsExpression *cxx_parse_new_expression(int global_scope);
@@ -67,7 +65,7 @@ SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
       if ( compiler_options.dialect && cxx_resolve_unary_operator(token, &operand, pending_indirection, 0) )
         result = operand;
       else
-        result = (SdsExpression *)make_negate(operand);
+        result = make_negate(operand);
       break;
     case TOKEN_AMPERSAND:
       operand = (SdsExpression *)parse_unary(operand_flags, operand_indirection);
@@ -82,7 +80,7 @@ SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
         if ( operand_indirection[0] )
           operand = (SdsExpression *)make_address_of(operand);
         else
-          operand = (SdsExpression *)make_address_of_function(operand);
+          operand = make_address_of_function(operand);
         result = operand;
       }
       break;

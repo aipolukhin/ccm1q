@@ -11,7 +11,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-SdsExpression *make_variable_node(int);
 SdsExpression *make_address_of(SdsExpression *);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
@@ -19,7 +18,6 @@ SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 extern SdsTypeHeader void_type_header;
-SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 extern int cxx_parameter_destructor_count;
@@ -61,7 +59,7 @@ int cxx_queue_parameter_destructors(void)
     {
       cleanup_result = 0;
       declaring_class = (SdsSymbol *)struct_descriptor(&cursor->type_header);
-      parameter_reference = make_variable_node((int)cursor);
+      parameter_reference = make_variable_node(cursor);
       parameter_object_type = (SdsTypeHeader *)make_address_of(parameter_reference);
       if ( ccm_qualifier_test(&cursor->type_header, 0xC0u, 3u) )
       {

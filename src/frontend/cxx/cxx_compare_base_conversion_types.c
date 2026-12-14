@@ -3,7 +3,6 @@
 #include "type_queries.h"
 #include "record_copy.h"
 
-int derivation_has_kind16(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_base_class_distance(SdsSymbol *, const SdsSymbol *);

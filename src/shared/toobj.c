@@ -31,7 +31,6 @@ SdsObjectRecordHeader *reset_object_record_encoding(SdsObjectRecordHeader *);
 extern int encoded_name_length;
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_toobj_no_barg[];
 int encode_argument_types(SdsSymbol *, int, int, int, int);

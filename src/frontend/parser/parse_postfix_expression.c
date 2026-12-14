@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 #include "instruction_rules.h"
 #include "ir_action_codes.h"
@@ -32,7 +33,6 @@ int cxx_call_operator(SdsExpression **, unsigned char *);
 unsigned int apply_pending_indirection(SdsTypeHeader *, unsigned char *);
 extern char str_expected_function_to_left_of_par[];
 int unget_token(void);
-int derivation_has_kind16(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_function(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -45,13 +45,10 @@ SdsExpression *cxx_resolve_call(SdsTypeHeader *function_type, SdsExpression *arg
 extern int diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 void cxx_after_call(SdsExpression **);
-int backend_type_class(SdsTypeHeader *type_header);
 extern int frame_object_bytes;
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 int cxx_resolve_binary_operator(int, SdsExpression **, unsigned char *, SdsExpression **);
 SdsExpression *cxx_member_address(SdsExpression *);
-unsigned int make_address_of_function(int);
 int cxx_resolve_unary_operator(int, SdsExpression **, unsigned char *, int);
 void cxx_report_bad_member_access(SdsTypeHeader *);
 extern char str_structure_pointer_should_precede[];
@@ -73,7 +70,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *);
 extern unsigned int int_type_header[2];
 void normalize_constant(SdsExpression *node);
-unsigned int make_variable_node(int);
 extern SdsClassLookupState cxx_class_depth;
 SdsSymbol *cxx_this_symbol(void);
 SdsExpression *cxx_static_member_value(SdsSymbol *member);
@@ -106,13 +102,11 @@ int peek_token(void);
 extern int char_kind_code;
 int ccm_new_internal_name_id(void);
 unsigned int new_valued_label_symbol(int, char);
-int type_alignment(SdsTypeHeader *type_header);
 unsigned int emit_string_data(int, int, int, unsigned int);
 extern int statement_kinds_seen;
 extern short char_type_width;
 void begin_char_constant(void);
 unsigned int next_char_constant_char(char *);
-int fits_unsigned(int, int);
 extern char str_invalid_character_value[];
 extern char identifier_text_second;
 int convert_decimal_double(unsigned int *, char **, int);
@@ -121,7 +115,6 @@ int double_is_infinite(const unsigned int *);
 int double_is_denormal(const unsigned int *);
 char *lib_strchr(const char *Str, int Val);
 extern char ccm_digit_values[256];
-int fits_signed(int, int);
 extern short int_type_width;
 extern short ccm_type_widths[];
 extern char str_this_illegal_outside_nonstatic[];
@@ -139,7 +132,7 @@ SdsTypeHeader *parse_postfix_expression(int parse_flags, unsigned char *pending_
   SdsExpression *subscript_base;
   SdsExpression *subscript_sum;
   SdsTypeHeader *cxx_address_operand;
-  int address_operand;
+  SdsExpression *address_operand;
   unsigned char *arrow_operand;
   SdsTypeDescriptor *member_struct_descriptor;
   int type_description;
@@ -162,7 +155,7 @@ SdsTypeHeader *parse_postfix_expression(int parse_flags, unsigned char *pending_
   SdsSymbol *cxx_scope_symbol;
   char type_storage_flag_2[4];
   char char_constant_end[4];
-  SdsTypeHeader *cxx_descriptor;
+  SdsSymbol *cxx_descriptor;
   int cxx_scope_flags;
   int cxx_call_flags;
   SdsTypeHeader *source;
@@ -349,7 +342,7 @@ clear_overloaded_call_symbol:
               }
               else
               {
-                address_operand = apply_pending_indirection(source, pending_indirection);
+                address_operand = (SdsExpression *)apply_pending_indirection(source, pending_indirection);
                 source = (SdsTypeHeader *)make_address_of_function(address_operand);
               }
               goto check_callable_type;
@@ -457,10 +450,10 @@ finish_primary_expression:
               {
                 name_lookup_cache.depth = 0;
                 if ( cxx_scope_symbol )
-                  cxx_descriptor = (SdsTypeHeader *)ccm_function_descriptor(&cxx_scope_symbol->type_header);
+                  cxx_descriptor = (SdsSymbol *)ccm_function_descriptor(&cxx_scope_symbol->type_header);
                 else
-                  cxx_descriptor = (SdsTypeHeader *)struct_descriptor(&destination);
-                cxx_push_class_scope(&name_lookup_cache, (SdsSymbol *)cxx_descriptor);
+                  cxx_descriptor = (SdsSymbol *)struct_descriptor(&destination);
+                cxx_push_class_scope(&name_lookup_cache, cxx_descriptor);
 lookup_qualified_identifier:
                 cxx_prefix_scope_to_identifier(&name_lookup_cache);
                 copy_type_header(&destination, &found_symbol->type_header);
@@ -519,10 +512,10 @@ build_typed_constant:
                     }
                     if ( !cxx_explicit_scope
                       && cxx_class_depth.depth == name_lookup_cache.depth
-                      && (cxx_descriptor = (SdsTypeHeader *)cxx_this_symbol()) != 0 )
+                      && (cxx_descriptor = cxx_this_symbol()) != 0 )
                     {
-                      ccm_header_base_step(&((SdsSymbol *)cxx_descriptor)->type_header, &destination);
-                      this_object_node = (unsigned char *)make_variable_node((int)cxx_descriptor);
+                      ccm_header_base_step(&cxx_descriptor->type_header, &destination);
+                      this_object_node = (unsigned char *)make_variable_node(cxx_descriptor);
                       source = (SdsTypeHeader *)make_indirection(this_object_node);
                     }
                     else
@@ -579,7 +572,7 @@ build_anonymous_union_reference:
                       else
                       {
                         found_symbol->flags |= SDS_SYMBOL_REFERENCED;
-                        source = (SdsTypeHeader *)make_variable_node((int)found_symbol);
+                        source = (SdsTypeHeader *)make_variable_node(found_symbol);
                         *pending_indirection = 1;
                       }
                     }
@@ -597,19 +590,19 @@ set_implicit_call_object:
                 cxx_call_scope_explicit = cxx_explicit_scope;
                 if ( cxx_scope_symbol )
                 {
-                  cxx_descriptor = (SdsTypeHeader *)ccm_function_descriptor(&cxx_scope_symbol->type_header);
+                  cxx_descriptor = (SdsSymbol *)ccm_function_descriptor(&cxx_scope_symbol->type_header);
                 }
                 else if ( source )
                 {
-                  cxx_descriptor = (SdsTypeHeader *)struct_descriptor(&destination);
+                  cxx_descriptor = (SdsSymbol *)struct_descriptor(&destination);
                 }
                 else
                 {
-                  cxx_descriptor = (SdsTypeHeader *)name_lookup_cache.scopes[name_lookup_cache.depth - 1];
+                  cxx_descriptor = name_lookup_cache.scopes[name_lookup_cache.depth - 1];
                 }
                 copy_type_header(&destination, &found_symbol->type_header);
                 source = (SdsTypeHeader *)make_symbol_reference(found_symbol, &destination, 0);
-                cxx_bind_member_function(source, &destination, (SdsSymbol *)cxx_descriptor);
+                cxx_bind_member_function(source, &destination, cxx_descriptor);
                 ccm_header_base_step(&destination, source);
                 source = (SdsTypeHeader *)make_indirection(source);
               }
@@ -917,7 +910,7 @@ choose_integer_constant_type:
       found_symbol = cxx_this_symbol();
       if ( found_symbol )
       {
-        source = (SdsTypeHeader *)make_variable_node((int)found_symbol);
+        source = (SdsTypeHeader *)make_variable_node(found_symbol);
         *pending_indirection = 1;
       }
       else

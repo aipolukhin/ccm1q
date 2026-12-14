@@ -19,7 +19,6 @@ SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpress
 extern SdsSymbol *diagnostic_function_symbol;
 extern SdsTypeHeader void_type_header;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
-SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 short push_numbered_scope(void);
 SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
 int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);

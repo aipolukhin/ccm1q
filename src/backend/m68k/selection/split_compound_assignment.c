@@ -5,7 +5,6 @@
 #include "compiler_operators.h"
 
 int header_is_arithmetic(SdsTypeHeader *header);
-int backend_type_class(SdsTypeHeader *header);
 extern char backend_normalized_opcodes[];
 
 int split_compound_assignment(SdsExpression *assignment)

@@ -4,23 +4,21 @@
 #include "record_copy.h"
 #include "compiler_operators.h"
 
-SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int cxx_is_class_conditional(const SdsExpression *);
-int make_temporary(SdsTypeHeader *);
 int cxx_note_addressed_symbol(SdsExpression *, int);
 SdsExpression *cxx_member_address(SdsExpression *expression)
 {
   if ( expression->opcode == EXPR_INDIRECTION )
-    return make_address_of_function((int)expression);
+    return make_address_of_function(expression);
 
   SdsTypeHeader pointer_type;
   SdsExpression *address = cxx_find_indirection_operand(expression);
   if ( !address )
   {
     if ( !cxx_is_class_conditional(expression) )
-      return make_address_of_function((int)expression);
+      return make_address_of_function(expression);
     expression->right_operand = cxx_member_address(expression->right_operand);
     expression->third_operand = cxx_member_address(expression->third_operand);
     copy_type_header(&pointer_type, &expression->type_header);
@@ -31,7 +29,7 @@ SdsExpression *cxx_member_address(SdsExpression *expression)
   make_pointer_type(&expression->type_header, &pointer_type);
   if ( has_side_effects(address) )
   {
-    SdsExpression *temporary = (SdsExpression *)make_temporary(&pointer_type);
+    SdsExpression *temporary = make_temporary(&pointer_type);
     SdsExpression *address_copy = copy_expression_tree((unsigned int *)address);
     unsigned char *temporary_copy = (unsigned char *)copy_expression_tree((unsigned int *)temporary);
     SdsExpression *assignment = make_assignment(EXPR_ASSIGN, temporary_copy, address_copy);

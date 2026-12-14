@@ -10,7 +10,6 @@ extern char str_returning_reference_to_auto[];
 int derivation_has_kind8(SdsTypeHeader *);
 int cxx_passes_class_copy(const SdsTypeHeader *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-int make_temporary(SdsTypeHeader *);
 extern int home_frames_off;
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
 SdsAction *add_statement_expression(int);
@@ -45,7 +44,7 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
   {
     SdsTypeHeader destination_type;
     make_pointer_type(&return_type, &destination_type);
-    SdsExpression *destination = (SdsExpression *)make_temporary(&destination_type);
+    SdsExpression *destination = make_temporary(&destination_type);
     if ( home_frames_off )
       destination = 0;
     SdsExpression *construction = cxx_copy_construct(destination, *return_value);
@@ -91,7 +90,7 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
     {
       if ( !cxx_temporaries_pending && *return_value && (*return_value)->opcode != EXPR_CONSTANT && (*return_value)->opcode != EXPR_SYMBOL )
       {
-        SdsExpression *temporary = (SdsExpression *)make_temporary(&(*return_value)->type_header);
+        SdsExpression *temporary = make_temporary(&(*return_value)->type_header);
         SdsExpression *value = *return_value;
         unsigned char *destination = (unsigned char *)copy_expression_tree((unsigned int *)temporary);
         SdsExpression *assignment = make_assignment(EXPR_ASSIGN, destination, value);

@@ -21,8 +21,6 @@ extern char str_wantpl_0x_flags_0x[];
 int dump_expression_node(int);
 extern char str_inst_0[];
 extern short register_type_class_masks[];
-int backend_type_class(SdsTypeHeader *type);
-int backend_query_type_selector(SdsTypeHeader *type);
 extern unsigned int register_masks[24];
 extern int registers_taken;
 extern int backend_context_register_mask;

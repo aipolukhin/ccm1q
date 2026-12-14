@@ -6,16 +6,13 @@
 
 extern SdsNameListBlock *cxx_expression_destructor_records;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
-SdsExpression *make_variable_node(int);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int *);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *, SdsExpression *, char, int, unsigned int *);
 extern SdsTypeHeader void_type_header;
-SdsExpression *make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
 SdsSymbol *cxx_find_temporary_companion(const SdsSymbol *);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
 extern int cxx_temporaries_pending;
-int make_temporary(SdsTypeHeader *);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value)
 {
   SdsExpression *guard_initializers = 0;
@@ -30,7 +27,7 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int pres
       unsigned int call_flags = 0;
       temporary_symbol->flags |= 0x8000000;
       SdsSymbol *declaring_class = (SdsSymbol *)struct_descriptor(&temporary_symbol->type_header);
-      SdsExpression *object_address = make_variable_node((int)temporary_symbol);
+      SdsExpression *object_address = make_variable_node(temporary_symbol);
       SdsSymbol *destructor = cxx_find_class_destructor(declaring_class);
       SdsExpression *destruction;
       if ( destructor )
@@ -52,7 +49,7 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int pres
         SdsExpression *zero = make_int_constant(0);
         SdsExpression *empty = backend_convert_expression_type(zero, &void_type_header);
         SdsExpression *body = backend_convert_expression_type(destruction, &void_type_header);
-        destruction = make_conditional((unsigned char *)object_address, body, empty);
+        destruction = make_conditional(object_address, body, empty);
       }
       if ( !destruction )
         continue;
@@ -60,15 +57,15 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int pres
       if ( guard )
       {
         SdsExpression *zero = make_int_constant(0);
-        unsigned char *guard_address = (unsigned char *)make_variable_node((int)guard);
-        unsigned char *guard_value = (unsigned char *)make_indirection(guard_address);
+        SdsExpression *guard_address = make_variable_node(guard);
+        SdsExpression *guard_value = make_indirection(guard_address);
         SdsExpression *clear_guard = make_assignment(EXPR_ASSIGN, guard_value, zero);
         append_expression_sequence(&guard_initializers, clear_guard);
         zero = make_int_constant(0);
         SdsExpression *empty = backend_convert_expression_type(zero, &void_type_header);
         SdsExpression *body = backend_convert_expression_type(destruction, &void_type_header);
-        guard_address = (unsigned char *)make_variable_node((int)guard);
-        guard_value = (unsigned char *)make_indirection(guard_address);
+        guard_address = make_variable_node(guard);
+        guard_value = make_indirection(guard_address);
         destruction = make_conditional(guard_value, body, empty);
       }
       append_expression_sequence(&destructions, destruction);
@@ -95,7 +92,7 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int pres
     }
     else
     {
-      saved_value = (SdsExpression *)make_temporary(&(*expression_slot)->type_header);
+      saved_value = make_temporary(&(*expression_slot)->type_header);
       unsigned char *destination = (unsigned char *)copy_expression_tree((unsigned int *)saved_value);
       SdsExpression *assignment = make_assignment(EXPR_ASSIGN, destination, expression);
       expression = make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)destructions);

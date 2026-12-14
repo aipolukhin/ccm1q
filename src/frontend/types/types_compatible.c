@@ -2,7 +2,6 @@
 #include "type_queries.h"
 
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
-int backend_type_class(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int always_true(SdsTypeHeader *ignored_type_header);

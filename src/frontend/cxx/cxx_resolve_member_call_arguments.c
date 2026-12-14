@@ -46,7 +46,6 @@ extern char str_pure_virtual_function_calle[];
 extern SdsSymbol *cxx_function_record;
 int cxx_is_this_indirection(int);
 int cxx_vtable_pointer_offset(SdsSymbol *record);
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);

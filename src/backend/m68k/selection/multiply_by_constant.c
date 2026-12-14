@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
-int backend_type_size_bytes(SdsTypeHeader *type);
 extern int multiply_method_a;
 extern int multiply_method_b;
-SdsExpression *make_negate(SdsExpression *node);
-SdsExpression *make_temporary(SdsTypeHeader *type);
 extern char temporaries_closed;
 SdsExpression *make_addition_expression(SdsExpression *left, SdsExpression *right);
 SdsExpression *multiply_by_constant(SdsExpression *constant_node, SdsExpression *operand)

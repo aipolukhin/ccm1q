@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "driver_streams.h"
 #include "record_copy.h"
@@ -6,7 +7,6 @@
 #include "nominal_record_fields.h"
 #include "switch_strategy.h"
 
-int backend_type_class(SdsTypeHeader *type_header);
 SdsInstructionRule *switch_rules(int selector_class);
 void codexp(SdsInstructionRule *, SdsTypeHeader *);
 int select_section(int);

@@ -6,10 +6,8 @@
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsTypeHeader cxx_member_function_pointer_virtual_base_type;
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 int header_is_function(SdsTypeHeader *type_header);
-SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -18,7 +16,6 @@ SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int 
 extern SdsTypeHeader *sizeof_result_type;
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
-SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *, SdsSymbol *, SdsSymbol *, SdsTypeHeader *);
 SdsExpression *backend_copy_expression_node(const void *);
 SdsExpression *cxx_build_member_pointer_conversion(SdsExpression *operand, SdsSymbol *source_class, SdsSymbol *target_class, unsigned int first_adjustment, unsigned int second_adjustment, int conversion_mode);
@@ -109,7 +106,7 @@ SdsExpression *cxx_build_member_pointer_conversion(
     }
     temporary = new_temporary;
     temporary_copy = copy_expression_tree(new_temporary);
-    temporary_address = make_address_of_function((int)temporary_copy);
+    temporary_address = make_address_of_function(temporary_copy);
     operand_address = cxx_member_address(operand);
     sequence = 0;
     cxx_stabilize_member_pointer_address(operand_address, &sequence);

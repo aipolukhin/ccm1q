@@ -1,10 +1,9 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "register_text.h"
 #include "driver_streams.h"
 
-int backend_type_class(SdsTypeHeader *type_header);
-int class_size_bytes(unsigned int type_class);
 extern char str_t_gror_1[];
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_ror_b[];

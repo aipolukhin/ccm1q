@@ -10,7 +10,6 @@ extern char str_ambiguous_conversions_from_class[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_docnvop[];
-SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *);
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
 extern int diagnostic_function_symbol;
@@ -52,7 +51,7 @@ int convert_by_conversion_operator(int class_record, int rank_callback, SdsExpre
     if ( reference_flag && *reference_flag )
     {
       object_value = make_indirection(*node_slot);
-      object_node = make_address_of_function((int)object_value);
+      object_node = make_address_of_function(object_value);
       *reference_flag = 0;
     }
     else

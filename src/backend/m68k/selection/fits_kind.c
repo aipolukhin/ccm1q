@@ -1,8 +1,6 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 
-int fits_unsigned(int, int);
-int fits_signed(int, int);
-int constant_fits_width(int, int);
 int fits_kind(int number, int width, int kind)
 {
   if ( !kind )

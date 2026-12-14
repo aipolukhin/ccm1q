@@ -51,7 +51,6 @@ extern int allocation_size;
 void cxx_promote_anonymous_union_members(int, int, SdsTypeHeader *, SdsNameListBlock *const *, const short *);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern int cxx_destructor_seen;
-int make_tagged_type(int, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
@@ -105,7 +104,6 @@ int begin_parameter_scope(SdsSymbol *);
 int cxx_type_needs_destruction(SdsTypeHeader *);
 void cxx_complete_virtual_class_layout(SdsSymbol *);
 extern int cxx_class_pending_names;
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern SdsTypeHeader signed_char_type_header;
 const char *aggregate_kind_text(int allocation_mode);
 extern char str_invalid_empty[];
@@ -299,7 +297,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
           destination.derivation_count = 0;
           if ( untyped_declarator == 1 && identifier_pending && !lib_strcmp(struct_record->name, &identifier_text) )
           {
-            make_tagged_type((int)&destination, (int)struct_record);
+            make_tagged_type(&destination, struct_record);
             make_pointer_type(&destination, &destination);
           }
         }

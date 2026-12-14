@@ -8,7 +8,6 @@
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern int cxx_operator_conversion_mask;
-int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
 int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
@@ -19,8 +18,6 @@ extern char cxx_selected_operator_right_rank;
 SdsExpression *cxx_member_address(SdsExpression *expression);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_is_class_temporary(const SdsExpression *expression);
-SdsExpression *make_address_of_function(int);
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *destination_object, SdsExpression *source_object, int copy_flags, int assignment_operation);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *declared_type);
@@ -246,7 +243,7 @@ allow_arithmetic:
                 if ( *left_reference )
                 {
                     left_value = make_indirection(*left_slot);
-                    object_address = make_address_of_function((int)left_value);
+                    object_address = make_address_of_function(left_value);
                 }
                 else
                 {

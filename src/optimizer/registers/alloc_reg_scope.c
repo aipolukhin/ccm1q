@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "flow_lists.h"
 #include "symbol_kinds.h"
@@ -6,7 +7,6 @@
 extern int registers_taken;
 extern int allocation_size;
 long long avail_asn(void *selection_bitmap, int reset_event_flags);
-int backend_type_class(SdsTypeHeader *type_header);
 int allocate_rule_register(char, int, char *Source);
 extern char str_alloc_reg_scope_not_auto[];
 int record_allocation(int, char, int);

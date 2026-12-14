@@ -8,7 +8,6 @@
 
 int item_tree(int);
 extern char temporaries_closed;
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 extern char str_move_invar_temp[];
 unsigned int *rebuild_items(unsigned int *);
 int refind_item_objects(void *, SdsExpression *);

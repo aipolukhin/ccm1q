@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
+#include "host_scalar_types.h"
 #include "instruction_rules.h"
 
-unsigned int ccm_adjust_constant_bits(int, int);
-unsigned int constant_fits_width(int, int);
-unsigned int fits_signed(int, int);
-unsigned int fits_unsigned(int, int);
 int is_single_bit_in(int constant_word, int selector, int type_header_address);
 int ccm1q_table_failure(char *Format, int);
 extern char str_chkcon[];
@@ -43,16 +41,16 @@ int chkcon(int constant_word, int selector, int type_header_address)
       result = constant_word == 32;
       break;
     case M68K_CONST_ADJUSTED_MINUS_ONE:
-      result = ccm_adjust_constant_bits(constant_word, type_header_address) == -1;
+      result = ccm_adjust_constant_bits(constant_word, (SdsTypeHeader *)type_header_address) == -1;
       break;
     case M68K_CONST_ADJUSTED_MINUS_TWO:
-      result = ccm_adjust_constant_bits(constant_word, type_header_address) == -2;
+      result = ccm_adjust_constant_bits(constant_word, (SdsTypeHeader *)type_header_address) == -2;
       break;
     case M68K_CONST_ADJUSTED_MINUS_FOUR:
-      result = ccm_adjust_constant_bits(constant_word, type_header_address) == -4;
+      result = ccm_adjust_constant_bits(constant_word, (SdsTypeHeader *)type_header_address) == -4;
       break;
     case M68K_CONST_ADJUSTED_MINUS_EIGHT:
-      result = ccm_adjust_constant_bits(constant_word, type_header_address) == -8;
+      result = ccm_adjust_constant_bits(constant_word, (SdsTypeHeader *)type_header_address) == -8;
       break;
     case M68K_CONST_BYTE_WITH_SIGN:
       result = constant_fits_width(constant_word, 8);
@@ -85,7 +83,7 @@ int chkcon(int constant_word, int selector, int type_header_address)
       result = fits_unsigned(constant_word - 1, 3);
       break;
     case M68K_CONST_ADJUSTED_MINUS_EIGHT_THROUGH_MINUS_ONE:
-      adjusted_word = ccm_adjust_constant_bits(constant_word, type_header_address);
+      adjusted_word = ccm_adjust_constant_bits(constant_word, (SdsTypeHeader *)type_header_address);
       result = fits_unsigned(-adjusted_word - 1, 3);
       break;
     case M68K_CONST_ONE_THROUGH_SIXTEEN:

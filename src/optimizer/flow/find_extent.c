@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
@@ -8,7 +9,6 @@
 
 extern char str_find_extent_bn1_exit[];
 extern char str_find_extent_bn2_exit[];
-int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 extern int tail_match_svstk;
 void find_extent(SdsTailMatch *extent_out, SdsSourceFlowBlock *first_block, SdsSourceFlowBlock *second_block)
 {

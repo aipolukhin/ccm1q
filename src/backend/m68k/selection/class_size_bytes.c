@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 int class_size_bytes(unsigned int type_class)
 {

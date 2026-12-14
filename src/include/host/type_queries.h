@@ -30,4 +30,17 @@ int types_assignable(const void *target_header, const void *source_header, int m
 void clear_qualifiers(SdsTypeHeader *type, unsigned char base_mask, int derivation_mask);
 void add_type_qualifier(SdsTypeHeader *type, unsigned char base_mask, int derivation_mask);
 
+int backend_type_class(SdsTypeHeader *type_header);
+int backend_type_size_bytes(SdsTypeHeader *type_header);
+int type_alignment(SdsTypeHeader *type_header);
+int backend_query_type_selector(SdsTypeHeader *type_header);
+int base_type_is_array(const void *type_header);
+int derivation_has_kind16(const void *type_header);
+int header_is_scalar(SdsTypeHeader *type_header);
+int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
+int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
+int class_size_bytes(unsigned int type_class);
+unsigned int ccm_adjust_constant_bits(int value, SdsTypeHeader *type_header);
+void make_tagged_type(SdsTypeHeader *type, const SdsSymbol *tag);
+
 #endif

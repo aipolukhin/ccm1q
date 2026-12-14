@@ -9,7 +9,6 @@
 #include "ir_data_actions.h"
 #include "expression_operands.h"
 
-int backend_type_size_bytes(SdsTypeHeader *type_header);
 int parse_initializer_element(void);
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
@@ -18,7 +17,6 @@ int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, 
 int cxx_record_const_value(SdsTypeHeader *, unsigned int);
 SdsAction *add_data_float(unsigned int, unsigned int *, unsigned int);
 extern int initializer_space_kind;
-int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsAction *add_data_int(unsigned int, unsigned int, unsigned int);
 extern char str_invalid_type_for_initialization[];
 void *cxx_emit_member_pointer_initializer(SdsExpression *value, SdsTypeHeader *type_header);
@@ -28,7 +26,6 @@ char *lib_strcat(char *Destination, const char *Source);
 extern char scalar_initializer_offset_sign[];
 char *lib_strchr(const char *Str, int Val);
 char *format_number(char *Destination, unsigned int, int);
-int backend_type_class(SdsTypeHeader *type_header);
 extern char str_cannot_compute_initializer_at_co[];
 extern char third_frame_used;
 extern char second_frame_used;

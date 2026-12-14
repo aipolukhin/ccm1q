@@ -7,7 +7,6 @@
 int enum_kind_code(SdsTypeHeader *type_header);
 unsigned int t_gror(SdsTypeHeader *type_header, int);
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *make_negate(SdsExpression *node);
 void codexp(SdsInstructionRule *, SdsTypeHeader *);
 void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char str_default[];

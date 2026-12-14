@@ -18,7 +18,6 @@ extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 extern SdsTypeHeader *sizeof_result_type;
 extern int cxx_call_object;
 
-int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *cxx_member_address(SdsExpression *expression);
@@ -28,7 +27,6 @@ char *cxx_class_name_text(SdsSymbol *class_record);
 int cxx_base_is_inaccessible(SdsSymbol *derived_class, SdsSymbol *base, int diagnose);
 SdsExpression *cxx_build_base_object_argument(SdsExpression *object_address, SdsSymbol *derived_class, SdsSymbol *base_record);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
 int header_is_function(SdsTypeHeader *type_header);
@@ -36,8 +34,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *backend_copy_expression_node(const void *source);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
-SdsExpression *make_conditional(SdsExpression *test, SdsExpression *true_value, SdsExpression *false_value);
-int make_tagged_type(int type_header, int class_record);
 
 SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_pointer, int through_pointer)
 {
@@ -169,7 +165,7 @@ SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_p
             SdsExpression *function_address = cxx_make_offset_argument_pair(member_address, 0, &member_pointer_type);
             result->left_operand = make_indirection(function_address);
         }
-        make_tagged_type((int)&member_type, (int)declaring_class);
+        make_tagged_type(&member_type, declaring_class);
         make_pointer_type(&member_type, &address_type);
         object_address = backend_convert_expression_type(object_address, &address_type);
         if (address_to_save) {

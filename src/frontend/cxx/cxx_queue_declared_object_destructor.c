@@ -9,17 +9,13 @@
 
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int base_type_is_array(SdsTypeHeader *);
-SdsExpression *make_variable_node(int);
 SdsExpression *make_address_of(SdsExpression *);
-SdsExpression *make_address_of_function(int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 extern SdsTypeHeader void_type_header;
-SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_parameter_destructors;
 SdsSymbol *set_reverse_compiler_list_entry(SdsNameListBlock *block, int index, int count, SdsSymbol *value);
@@ -59,13 +55,13 @@ int cxx_queue_declared_object_destructor(SdsSymbol *symbol, int scope_kind)
     declaring_class = (SdsSymbol *)struct_descriptor(&type_header);
   if ( symbol->record_class == SDS_SYMBOL_FRAME_OBJECT )
   {
-    variable_node = make_variable_node((int)symbol);
+    variable_node = make_variable_node(symbol);
     object_type = (SdsTypeHeader *)make_address_of(variable_node);
   }
   else
   {
     symbol_node = make_symbol_value(symbol, &type_header, 0);
-    object_type = (SdsTypeHeader *)make_address_of_function((int)symbol_node);
+    object_type = (SdsTypeHeader *)make_address_of_function(symbol_node);
   }
   if ( ccm_qualifier_test(&type_header, 0xC0u, 3u) )
   {

@@ -13,7 +13,6 @@ int bb_beg(void);
 int ccm1q_record_existing(int);
 void set_jump_target(int, int);
 extern char str_bb_ebcc[];
-SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int bb_ebcc(SdsExpression *condition)
 {
   SdsExpression *temporary_copy;

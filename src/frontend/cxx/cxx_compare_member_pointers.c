@@ -9,7 +9,6 @@
 extern SdsTypeHeader void_type_header;
 extern char str_invalid_pointer_comparison[];
 extern char str_invalid_member_pointer_compariso[];
-int derivation_has_kind16(SdsTypeHeader *type_header);
 int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);

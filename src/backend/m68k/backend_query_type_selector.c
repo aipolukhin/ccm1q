@@ -1,10 +1,9 @@
 /* Map a type header and its derivation to the selector used by backend rules. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "instruction_rules.h"
 
-unsigned int backend_type_size_bytes(int);
-unsigned int type_alignment(int);
-int backend_query_type_selector(int selector_type)
+int backend_query_type_selector(SdsTypeHeader *selector_type)
 {
   int selector_size;
 
