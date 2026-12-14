@@ -47,7 +47,7 @@ void emit_stack_pop(int pop_bytes)
     saved_crunching_stack_pop = crunching_stack_pop;
     codegen_expression_root = &adjust_assignment->type_header;
     crunching_stack_pop = 1;
-    crunch(adjust_assignment, 0, 0, 0, 4, 0);
+    select_expression(adjust_assignment, 0, 0, 0, 4, 0);
     ccm_release_tree_registers((int)adjust_assignment);
     crunching_stack_pop = saved_crunching_stack_pop;
     codegen_expression_root = saved_expression_root;

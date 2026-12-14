@@ -42,7 +42,7 @@ int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *pa
     copy_type_header(&scratch, &actual);
     make_pointer_type(&scratch, &actual);
     if ( argument && argument->opcode == EXPR_INDIRECTION )
-      argument = (SdsExpression *)argument->value_or_left;
+      argument = argument->left_operand;
   }
   if ( derivation_has_kind8(parameter_type) )
   {

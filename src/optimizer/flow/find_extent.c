@@ -102,13 +102,13 @@ merge_first_extent_action:
         goto return_extent;
       if ( !same_type_class(&first->type_header, &second->type_header) )
         goto return_extent;
-      first_indirection = (SdsExpression *)first->value_or_left;
-      second_indirection = (SdsExpression *)second->value_or_left;
+      first_indirection = first->left_operand;
+      second_indirection = second->left_operand;
       if ( first_indirection->opcode != EXPR_INDIRECTION
         || second_indirection->opcode != EXPR_INDIRECTION
         || !same_type_class(&first_indirection->type_header, &second_indirection->type_header)
-        || (first_variable = (SdsExpression *)first_indirection->value_or_left,
-            second_variable = (SdsExpression *)second_indirection->value_or_left,
+        || (first_variable = first_indirection->left_operand,
+            second_variable = second_indirection->left_operand,
             first_variable->opcode != EXPR_VARIABLE)
         || second_variable->opcode != EXPR_VARIABLE
         || !same_type_class(&first_variable->type_header, &second_variable->type_header)

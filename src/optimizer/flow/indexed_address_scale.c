@@ -13,8 +13,8 @@ SdsSourceScopeOwner *indexed_address_scale(SdsExpression *expression, bool *nonn
   if (!expression || expression->opcode != EXPR_ADD_ASSIGN || header_is_bit_field(&expression->type_header))
     return 0;
   SdsTypeHeader source = expression->type_header;
-  const SdsExpression *right = (const SdsExpression *)expression->high_word_or_right;
-  const SdsExpression *left = (const SdsExpression *)expression->value_or_left;
+  const SdsExpression *right = expression->right_operand;
+  const SdsExpression *left = expression->left_operand;
   const SdsExpression *address;
   int step;
 
@@ -26,7 +26,7 @@ SdsSourceScopeOwner *indexed_address_scale(SdsExpression *expression, bool *nonn
         right->opcode == EXPR_CONSTANT && !(right->flags & 8) &&
         (step = (int)right->value_or_left, is_small_scale(step)) &&
         left->opcode == EXPR_INDIRECTION &&
-        (address = (const SdsExpression *)left->value_or_left,
+        (address = left->left_operand,
          backend_opcode_class_flags[(signed char)address->opcode] & EXPR_CLASS_LEAF))
     {
       /* A size mismatch leaves the pointed type for the integer fallback. */
@@ -41,7 +41,7 @@ SdsSourceScopeOwner *indexed_address_scale(SdsExpression *expression, bool *nonn
   step = (int)right->value_or_left;
   if ((step != 1 && step != -1) || left->opcode != EXPR_INDIRECTION)
     return 0;
-  address = (const SdsExpression *)left->value_or_left;
+  address = left->left_operand;
   if (!(backend_opcode_class_flags[(signed char)address->opcode] & EXPR_CLASS_LEAF))
     return 0;
 

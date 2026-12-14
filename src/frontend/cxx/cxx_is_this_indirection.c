@@ -12,7 +12,7 @@ int cxx_is_this_indirection(int expression)
     return 0;
 
   SdsTypeHeader dereferenced_type = node->type_header;
-  const SdsExpression *address = (const SdsExpression *)node->value_or_left;
+  const SdsExpression *address = node->left_operand;
   if (address->opcode != EXPR_VARIABLE)
     return 0;
 

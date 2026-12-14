@@ -92,7 +92,7 @@ SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_p
     SdsExpression *address_to_save = 0;
     SdsExpression *address_temporary = 0;
     if (!(backend_opcode_class_flags[(signed char)object_address->opcode] & EXPR_CLASS_LEAF)) {
-        const SdsExpression *child = (const SdsExpression *)object_address->value_or_left;
+        const SdsExpression *child = object_address->left_operand;
         if (object_address->opcode != EXPR_INDIRECTION || !(backend_opcode_class_flags[(signed char)child->opcode] & EXPR_CLASS_LEAF)) {
             address_to_save = object_address;
             address_temporary = make_temporary(&address_type);

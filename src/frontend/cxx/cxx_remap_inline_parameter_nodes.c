@@ -21,10 +21,10 @@ void cxx_remap_inline_parameter_nodes(SdsExpression *node, SdsSymbol *const *old
   }
   if ( backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF )
     return;
-  cxx_remap_inline_parameter_nodes((SdsExpression *)node->value_or_left, old_parameters, new_parameters, count);
+  cxx_remap_inline_parameter_nodes(node->left_operand, old_parameters, new_parameters, count);
   if ( backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY )
     return;
-  cxx_remap_inline_parameter_nodes((SdsExpression *)node->high_word_or_right, old_parameters, new_parameters, count);
+  cxx_remap_inline_parameter_nodes(node->right_operand, old_parameters, new_parameters, count);
   if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
-    cxx_remap_inline_parameter_nodes((SdsExpression *)node->flags_or_third, old_parameters, new_parameters, count);
+    cxx_remap_inline_parameter_nodes(node->third_operand, old_parameters, new_parameters, count);
 }

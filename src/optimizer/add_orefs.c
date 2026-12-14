@@ -25,12 +25,12 @@ void add_orefs(SdsSubexpression *candidate, SdsExpression *expression)
   int opcode = (signed char)expression->opcode;
   if (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY)
   {
-    add_orefs(candidate, (SdsExpression *)expression->value_or_left);
+    add_orefs(candidate, expression->left_operand);
   }
   else if (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY)
   {
-    add_orefs(candidate, (SdsExpression *)expression->high_word_or_right);
-    add_orefs(candidate, (SdsExpression *)expression->value_or_left);
+    add_orefs(candidate, expression->right_operand);
+    add_orefs(candidate, expression->left_operand);
   }
   else if (opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS)
   {

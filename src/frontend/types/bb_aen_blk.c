@@ -89,7 +89,7 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
     }
     if ( opcode == EXPR_PUSH_ARGUMENT )
     {
-      conditional_value = (SdsExpression *)statement_tree->value_or_left;
+      conditional_value = statement_tree->left_operand;
       opcode = (signed char)conditional_value->opcode;
       if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
       {
@@ -98,7 +98,7 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
         if ( split_off_effects )
           report_internal_error(str_bb_aen_blk_2_bad_side);
         value_type = statement_tree->type_header;
-        negated_test = make_logical_not((SdsExpression *)conditional_value->value_or_left);
+        negated_test = make_logical_not(conditional_value->left_operand);
         false_jump = bb_ebcc((int)negated_test);
         bb_beg();
         then_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->right_operand, &value_type);
@@ -106,7 +106,7 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
         end_jump = ccm1q_record_existing((int)current_block);
         bb_beg();
         set_jump_target(false_jump, (int)current_block);
-        else_statement = make_unary_node(EXPR_PUSH_ARGUMENT, (SdsExpression *)conditional_value->flags_or_third, &value_type);
+        else_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->third_operand, &value_type);
         add_statement_expression((int)else_statement);
         bb_beg();
         set_jump_target(end_jump, (int)current_block);

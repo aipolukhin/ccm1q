@@ -37,7 +37,7 @@ int eval_en(SdsExpression *tree)
   SdsExpression *rebuilt;
   if ( (opcode_class & EXPR_CLASS_UNARY) && !(opcode_class & EXPR_CLASS_CHANGES_OPERAND) )
   {
-    SdsExpression *operand = (SdsExpression *)tree->value_or_left;
+    SdsExpression *operand = tree->left_operand;
     if ( !eval_en(operand) || result_is_void )
       return 0;
     switch ( opcode )
@@ -73,8 +73,8 @@ int eval_en(SdsExpression *tree)
   }
   else if ( (opcode_class & EXPR_CLASS_BINARY) && !(opcode_class & EXPR_CLASS_CHANGES_OPERAND) )
   {
-    SdsExpression *left = (SdsExpression *)tree->value_or_left;
-    SdsExpression *right = (SdsExpression *)tree->high_word_or_right;
+    SdsExpression *left = tree->left_operand;
+    SdsExpression *right = tree->right_operand;
     int left_constant = eval_en(left);
     int right_constant = eval_en(right);
     if ( (!left_constant && !right_constant) || (opcode != EXPR_COMMA && result_is_void) )
@@ -135,8 +135,8 @@ int eval_en(SdsExpression *tree)
   }
   else if ( (opcode_class & EXPR_CLASS_BINARY) && (opcode_class & EXPR_CLASS_ASSIGNMENT) )
   {
-    eval_en((SdsExpression *)tree->value_or_left);
-    if ( !eval_en((SdsExpression *)tree->high_word_or_right) || result_is_void )
+    eval_en(tree->left_operand);
+    if ( !eval_en(tree->right_operand) || result_is_void )
       return 0;
     switch ( opcode )
     {
@@ -153,8 +153,8 @@ int eval_en(SdsExpression *tree)
         if ( is_reference_expression(tree->value_or_left) )
         {
           no_pointer_scaling = 1;
-          SdsExpression *assignment = make_assignment(opcode, (SdsExpression *)tree->value_or_left,
-                                                      (SdsExpression *)tree->high_word_or_right);
+          SdsExpression *assignment = make_assignment(opcode, tree->left_operand,
+                                                      tree->right_operand);
           no_pointer_scaling = 0;
           *tree = *backend_convert_expression_type(assignment, &result_type);
         }
@@ -165,9 +165,9 @@ int eval_en(SdsExpression *tree)
   }
   else if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
   {
-    SdsExpression *condition = (SdsExpression *)tree->value_or_left;
-    SdsExpression *true_operand = (SdsExpression *)tree->high_word_or_right;
-    SdsExpression *false_operand = (SdsExpression *)tree->flags_or_third;
+    SdsExpression *condition = tree->left_operand;
+    SdsExpression *true_operand = tree->right_operand;
+    SdsExpression *false_operand = tree->third_operand;
     int constant = eval_en(condition);
     eval_en(true_operand);
     eval_en(false_operand);

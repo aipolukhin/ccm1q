@@ -14,7 +14,7 @@ void conditional_statement_value(int conditional_tree)
   int false_jump;
   int end_jump;
 
-  negated_test = make_logical_not((SdsExpression *)conditional->value_or_left);
+  negated_test = make_logical_not(conditional->left_operand);
   false_jump = bb_ebcc((int)negated_test);
   bb_beg();
   add_statement_expression(conditional->high_word_or_right);

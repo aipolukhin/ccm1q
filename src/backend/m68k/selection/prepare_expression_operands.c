@@ -3,7 +3,7 @@
 #include "record_copy.h"
 #include "instruction_rules.h"
 
-void crunch_node_operands(SdsExpression *node)
+void prepare_expression_operands(SdsExpression *node)
 {
   SdsTypeHeader negate_type;
   SdsExpression *negated_operand;
@@ -28,7 +28,7 @@ void crunch_node_operands(SdsExpression *node)
     }
   }
   if ( (backend_opcode_class_flags[(char)snapshot.opcode] & EXPR_CLASS_BINARY) != 0 )
-    crunch(
+    select_expression(
       snapshot.right_operand,
       0,
       0,
@@ -36,7 +36,7 @@ void crunch_node_operands(SdsExpression *node)
       (char)snapshot.opcode,
       &snapshot.left_operand);
   if ( (backend_opcode_class_flags[(char)snapshot.opcode] & EXPR_CLASS_UNARY) == 0 || (backend_opcode_class_flags[(char)snapshot.opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 )
-    crunch(
+    select_expression(
       snapshot.left_operand,
       0,
       16,
@@ -44,7 +44,7 @@ void crunch_node_operands(SdsExpression *node)
       (char)snapshot.opcode,
       0);
   else
-    crunch(
+    select_expression(
       snapshot.left_operand,
       0,
       0,

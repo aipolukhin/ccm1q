@@ -62,7 +62,7 @@ static uint32_t wanted_register_mask CCM1Q_DATA_AT(wanted_register_mask) = 0;
 static uint16_t wanted_node_flags CCM1Q_DATA_AT(wanted_node_flags) = 0;
 CCM1Q_ZERO_SPAN(2);
 static uint32_t first_flagged_node CCM1Q_DATA_AT(first_flagged_node) = 0;
-static uint32_t found_register_node CCM1Q_DATA_AT(found_register_node) = 0;
+static SdsExpression *found_register_node CCM1Q_DATA_AT(found_register_node) = 0;
 static uint32_t flagged_node_count CCM1Q_DATA_AT(flagged_node_count) = 0;
 static uint32_t wanted_register_node_value CCM1Q_DATA_AT(wanted_register_node_value) = 0;
 static uint32_t tree_node_count CCM1Q_DATA_AT(tree_node_count) = 0;

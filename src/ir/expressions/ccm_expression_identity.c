@@ -34,10 +34,10 @@ unsigned int ccm_expression_identity(const SdsExpression *tree)
     return key;
   }
 
-  unsigned int key = prefix + ccm_expression_identity((const SdsExpression *)tree->value_or_left);
+  unsigned int key = prefix + ccm_expression_identity(tree->left_operand);
   if ( !(opcode_class & EXPR_CLASS_UNARY) )
-    key += ccm_expression_identity((const SdsExpression *)tree->high_word_or_right);
+    key += ccm_expression_identity(tree->right_operand);
   if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
-    key += ccm_expression_identity((const SdsExpression *)tree->flags_or_third);
+    key += ccm_expression_identity(tree->third_operand);
   return key;
 }

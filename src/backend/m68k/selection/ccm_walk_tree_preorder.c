@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
 void ccm_walk_tree_preorder(SdsExpression *node, void (*callback)(SdsExpression *))
@@ -11,11 +12,11 @@ void ccm_walk_tree_preorder(SdsExpression *node, void (*callback)(SdsExpression 
     opcode = (char)node->opcode;
     if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF) == 0 )
     {
-      ccm_walk_tree_preorder((SdsExpression *)node->value_or_left, callback);
+      ccm_walk_tree_preorder(node->left_operand, callback);
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) == 0 )
-        ccm_walk_tree_preorder((SdsExpression *)node->high_word_or_right, callback);
+        ccm_walk_tree_preorder(node->right_operand, callback);
       if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
-        ccm_walk_tree_preorder((SdsExpression *)node->flags_or_third, callback);
+        ccm_walk_tree_preorder(node->third_operand, callback);
     }
   }
 }

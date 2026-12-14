@@ -36,7 +36,6 @@
     "host"
   ],
   "include_profiles": {
-    "backend-views": "include/compat/backend-views",
     "compiler-records": "include/compat/compiler-records",
     "host": "include/host",
     "basic-records": "include/compat/basic-records",

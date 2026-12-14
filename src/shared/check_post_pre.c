@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -19,7 +20,6 @@ extern char address_update_before_trace_end[];
 SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-int backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int flags);
 extern SdsInstructionRule *operand_decrement_in_place_or_increment_in_place_rules;
 extern char str_check_post_pre_done[];
 int check_post_pre(void)

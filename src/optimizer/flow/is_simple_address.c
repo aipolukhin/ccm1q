@@ -16,14 +16,14 @@ int is_simple_address(int expression)
     return 1;
   if ( expression_opcode != EXPR_INDIRECTION || ispvol((int)node->value_or_left) )
     return 0;
-  indirect_address = (const SdsExpression *)node->value_or_left;
+  indirect_address = node->left_operand;
   address_opcode = (signed char)indirect_address->opcode;
   if ( (backend_opcode_class_flags[address_opcode] & EXPR_CLASS_LEAF) != 0 )
     return 1;
   if ( address_opcode == EXPR_ADD )
   {
-    const SdsExpression *left = (const SdsExpression *)indirect_address->value_or_left;
-    const SdsExpression *right = (const SdsExpression *)indirect_address->high_word_or_right;
+    const SdsExpression *left = indirect_address->left_operand;
+    const SdsExpression *right = indirect_address->right_operand;
     left_opcode = (signed char)left->opcode;
     right_opcode = (signed char)right->opcode;
     if ( right_opcode == EXPR_CONSTANT && left_opcode == EXPR_VARIABLE )

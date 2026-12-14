@@ -28,12 +28,9 @@ extern int registers_taken;
 void invalidate_dependency_mask(unsigned int invalidated_mask);
 int backend_type_class(SdsTypeHeader *type_header);
 int backend_query_type_selector(SdsTypeHeader *type_header);
-int backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node, unsigned int operand_mask, int wanted_register, unsigned int flags);
 int backend_count_required_temporaries(int selector, unsigned int excluded_mask);
-extern int backend_operand_mask;
 int ccm_rule_list_accepts_register(int, SdsInstructionRule *const *, int, int);
 char *lib_strchr(const char *Str, int Val);
-int inst(SdsInstructionRule **records, SdsExpression *node, SdsInstructionRule *wanted_record, unsigned int flags);
 int ccm1q_table_failure(char *Format, int);
 extern char str_load_0x[];
 static SdsExpression *lower_in_place_update(const SdsExpression *update)
@@ -56,12 +53,12 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
 {
   SdsInstructionRule *records[2];
   int released_copy;
-  unsigned char node_after_spill[48];
+  SdsExpression node_after_spill;
   int old_tree_copy;
-  unsigned char loaded_node[48];
+  SdsExpression loaded_node;
   int load_done;
   unsigned int loaded_register;
-  unsigned char node_before[48];
+  SdsExpression node_before;
   int type_selector;
   int operands_matched;
   int temporaries_needed;
@@ -72,7 +69,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
   unsigned int target_register;
   SdsInstructionRule *load_rule;
   int load_opcode;
-  ccm1q_expression_view *node_copy;
+  SdsExpression *node_copy;
   int type_class_bit;
   unsigned int effective_flags;
 
@@ -92,75 +89,75 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
     if ( argument->opcode == EXPR_DECREMENT_IN_PLACE || argument->opcode == EXPR_INCREMENT_IN_PLACE )
       argument = lower_in_place_update(argument);
     node->left_operand = argument;
-    crunch(node, 0, effective_flags, 0, 0, 0);
+    select_expression(node, 0, effective_flags, 0, 0, 0);
     return 1;
   }
   if ( node->opcode == EXPR_DECREMENT_IN_PLACE || node->opcode == EXPR_INCREMENT_IN_PLACE )
     *node = *lower_in_place_update(node);
-  crunch(node, rule, effective_flags, 0, 0, 0);
-  while ( 2 )
+  select_expression(node, rule, effective_flags, 0, 0, 0);
+  for (;;)
   {
     target_register = rule->opcode_dependent_aux;
     type_header = &node->type_header;
     load_opcode = (char)node->opcode;
     if ( load_opcode == EXPR_REGISTER )
     {
-      if ( type_header[3].derivation_table == (SdsDerivationEntry *)target_register )
+      if ( node->register_id == target_register )
         return 1;
-      if ( type_header[3].derivation_table == (SdsDerivationEntry *)-1
-        || reuse_register_matches((SdsExpression *)node, target_register) )
+      if ( node->register_id == (unsigned int)-1
+        || reuse_register_matches(node, target_register) )
       {
-        if ( type_header[3].derivation_table != (SdsDerivationEntry *)-1 )
+        if ( node->register_id != (unsigned int)-1 )
           ccm_release_tree_registers((int)node);
         tmpreg(rule, 0);
-        node->value_or_left = target_register;
+        node->register_id = target_register;
         return 1;
       }
       if ( load_hook_false() )
       {
         tmpreg(rule, 0);
-        copy_register_reuse_entries(target_register, node->value_or_left);
+        copy_register_reuse_entries(target_register, node->register_id);
         type_header = &node->type_header;
         node->opcode = EXPR_REGISTER;
-        type_header[3].derivation_table = (SdsDerivationEntry *)target_register;
+        node->register_id = target_register;
         return 1;
       }
     }
     if ( load_opcode != EXPR_REGISTER && (effective_flags & 0x80u) == 0 )
     {
-      ccm_copy_bytes_forward(node_before, node, sizeof(node_before));
+      copy_expression_record(&node_before, node);
       reuse_register_value((unsigned int)node);
       if ( node->opcode == EXPR_REGISTER )
       {
-        loaded_register = node->value_or_left;
+        loaded_register = node->register_id;
         if ( (register_masks[loaded_register] & ccm_busy_register_mask) != 0
           && (register_masks[loaded_register] & registers_taken) == 0 )
         {
           if ( loaded_register == target_register )
           {
-            ccm_copy_bytes_forward(loaded_node, node, sizeof(loaded_node));
-            ccm_copy_bytes_forward(node, node_before, sizeof(SdsExpression));
+            copy_expression_record(&loaded_node, node);
+            copy_expression_record(node, &node_before);
             conflict_register_mask = register_masks[target_register];
             ccm_walk_temporary_register_nodes(
               (int)codegen_expression_root,
               ccm_spill_if_conflicting,
               0);
-            ccm_copy_bytes_forward(node, loaded_node, sizeof(SdsExpression));
+            copy_expression_record(node, &loaded_node);
             load_done = 1;
           }
           else
           {
             if ( (register_masks[target_register] & ccm_busy_register_mask) != 0 )
             {
-              ccm_copy_bytes_forward(node_after_spill, node, sizeof(node_after_spill));
-              ccm_copy_bytes_forward(node, node_before, sizeof(SdsExpression));
+              copy_expression_record(&node_after_spill, node);
+              copy_expression_record(node, &node_before);
               conflict_register_mask = register_masks[target_register];
               ccm_walk_temporary_register_nodes(
                 (int)codegen_expression_root,
                 ccm_spill_if_conflicting,
                 0);
-              ccm_copy_bytes_forward(node, node_after_spill, sizeof(SdsExpression));
-              old_tree_copy = (int)backend_copy_expression_node(node_before);
+              copy_expression_record(node, &node_after_spill);
+              old_tree_copy = (int)backend_copy_expression_node(&node_before);
               ccm_release_tree_registers(old_tree_copy);
               vfree(node_pool, old_tree_copy);
             }
@@ -171,19 +168,19 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
           }
           if ( load_done )
           {
-            released_copy = (int)backend_copy_expression_node(node_before);
+            released_copy = (int)backend_copy_expression_node(&node_before);
             ccm_release_tree_registers(released_copy);
             vfree(node_pool, released_copy);
             return 1;
           }
         }
       }
-      ccm_copy_bytes_forward(node, node_before, sizeof(SdsExpression));
+      copy_expression_record(node, &node_before);
       type_header = &node->type_header;
     }
     type_selector = backend_type_class(type_header);
     type_class_bit = 1 << type_selector;
-    if ( type_selector == 19 )
+    if ( type_selector == M68K_TYPE_CLASS_AGGREGATE_OR_MEMBER_POINTER )
       type_selector = backend_query_type_selector(type_header);
     else
       type_selector = 0;
@@ -207,21 +204,21 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
                   node,
                   register_masks[target_register],
                   -1,
-                  0x20u);
+                  M68K_MATCH_ALLOW_DESTRUCTIVE_OPERAND);
           temporaries_needed = backend_count_required_temporaries(
                   load_rule->temporary_selector_or_busy_preserve,
-                  backend_operand_mask | register_masks[rule->opcode_dependent_aux]);
-          if ( temporaries_needed != -1 && (!temporaries_needed || (effective_flags & 0x40) == 0) )
+                  matched_operand.register_mask | register_masks[rule->opcode_dependent_aux]);
+          if ( temporaries_needed != -1 && (!temporaries_needed || (effective_flags & M68K_SELECT_REQUIRE_DIRECT_MATCH) == 0) )
           {
             if ( operands_matched )
               goto build_load_rule_list;
-            if ( !fallback_rule && backend_pending_node && backend_pending_node != node )
+            if ( !fallback_rule && matched_operand.deferred_node && matched_operand.deferred_node != node )
               fallback_rule = load_rule;
           }
         }
       }
     }
-    if ( (effective_flags & 0x40) == 0 )
+    if ( (effective_flags & M68K_SELECT_REQUIRE_DIRECT_MATCH) == 0 )
     {
       load_rule = fallback_rule;
       if ( fallback_rule )
@@ -230,11 +227,11 @@ build_load_rule_list:
         records[0] = load_rule;
         records[1] = 0;
         tmpreg(rule, 0);
-        node_copy = (ccm1q_expression_view *)backend_copy_expression_node(node);
-        node_copy = (ccm1q_expression_view *)make_register_load(node_copy, target_register);
+        node_copy = backend_copy_expression_node(node);
+        node_copy = make_register_load(node_copy, target_register);
         type_header = &node->type_header;
-        copy_expression_record((ccm1q_expression_view *)node, node_copy);
-        inst(records, node, 0, effective_flags | 0x14);
+        copy_expression_record(node, node_copy);
+        emit_instruction(records, node, 0, effective_flags | M68K_SELECT_KEEP_ASSIGNMENT | M68K_SELECT_OPERANDS_LOADED);
         continue;
       }
     }
@@ -242,7 +239,7 @@ build_load_rule_list:
   }
   if ( !nested_load )
   {
-    if ( (effective_flags & 0x40) == 0 )
+    if ( (effective_flags & M68K_SELECT_REQUIRE_DIRECT_MATCH) == 0 )
     {
       for ( rule_cursor = backend_parent_rules_by_opcode[EXPR_ASSIGN]; ; ++rule_cursor )
       {
@@ -258,14 +255,14 @@ build_load_rule_list:
               node,
               register_masks[target_register],
               -1,
-              0x20u);
+              M68K_MATCH_ALLOW_DESTRUCTIVE_OPERAND);
             if ( backend_count_required_temporaries(
                    load_rule->temporary_selector_or_busy_preserve,
-                   backend_operand_mask | register_masks[rule->opcode_dependent_aux]) != -1
-              && backend_pending_node
+                   matched_operand.register_mask | register_masks[rule->opcode_dependent_aux]) != -1
+              && matched_operand.deferred_node
               && load(
-                   backend_pending_rule,
-                   backend_pending_node,
+                   matched_operand.deferred_rule,
+                   matched_operand.deferred_node,
                    128) )
             {
               goto build_load_rule_list;

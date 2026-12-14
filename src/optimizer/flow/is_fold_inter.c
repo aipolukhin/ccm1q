@@ -26,8 +26,8 @@ int is_fold_inter(SdsSourceFlowBlock *fold_block, SdsSourceStatement *definition
     || assigns_memory_result((int)assignment) )
     return 0;
 
-  SdsExpression *indirection = (SdsExpression *)assignment->value_or_left;
-  SdsExpression *variable = (SdsExpression *)indirection->value_or_left;
+  SdsExpression *indirection = assignment->left_operand;
+  SdsExpression *variable = indirection->left_operand;
   const SdsSourceScopeOwner *owner = (const SdsSourceScopeOwner *)variable->rewrite_owner;
   if ( !fold_block->live_in || bv_test(fold_block->live_in, owner->membership_index) )
     return 0;

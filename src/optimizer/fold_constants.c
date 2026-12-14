@@ -35,7 +35,7 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
 {
   void *owner_identity = definition_use->owner_identity;
   unsigned int assigned_variable = assignment->value_or_left;
-  SdsExpression *assigned_constant = (SdsExpression *)assignment->high_word_or_right;
+  SdsExpression *assigned_constant = assignment->right_operand;
   int folded = 0;
 
   for (SdsSourceStatement *statement = definition->next; statement; statement = statement->next) {
@@ -53,10 +53,10 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
           !is_foldable_leaf((int)tree->high_word_or_right))
         break;
 
-      SdsExpression *read = (SdsExpression *)tree->value_or_left;
+      SdsExpression *read = tree->left_operand;
       if (header_is_pointer(&read->type_header) || read->opcode != EXPR_INDIRECTION)
         break;
-      const SdsExpression *address = (const SdsExpression *)read->value_or_left;
+      const SdsExpression *address = read->left_operand;
       void *read_identity = (void *)address->rewrite_owner;
       if (!read_identity || owner_identity != read_identity)
         break;
@@ -72,7 +72,7 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
         report_internal_error(str_fold_constants_bad_aop);
 
       SdsTypeHeader constant_type = assigned_constant->type_header;
-      SdsExpression *right_copy = copy_expression_tree((SdsExpression *)tree->high_word_or_right);
+      SdsExpression *right_copy = copy_expression_tree(tree->right_operand);
       SdsExpression *constant_copy = copy_expression_tree(assigned_constant);
       SdsExpression *operation = make_binary_node(normalized_opcode, constant_copy, right_copy, &constant_type);
       SdsExpression *replacement = make_binary_node(EXPR_ASSIGN, read, operation, &assignment_type);

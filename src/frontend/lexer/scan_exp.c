@@ -39,16 +39,16 @@ int scan_exp(SdsExpression *expression)
   }
   else if (flags & 0x20)
   {
-    SdsExpression *operand = (SdsExpression *)expression->value_or_left;
+    SdsExpression *operand = expression->left_operand;
     left_weight = opcode == EXPR_INDIRECTION && ispvol((int)operand) ? -1 : scan_exp(operand);
     if (opcode == EXPR_INDIRECTION && left_weight == 3 && operand->opcode == EXPR_ADD)
     {
-      SdsExpression *offset = (SdsExpression *)operand->value_or_left;
-      SdsExpression *variable = (SdsExpression *)operand->high_word_or_right;
+      SdsExpression *offset = operand->left_operand;
+      SdsExpression *variable = operand->right_operand;
       if (offset->opcode != EXPR_CONSTANT)
       {
         variable = offset;
-        offset = (SdsExpression *)operand->high_word_or_right;
+        offset = operand->right_operand;
       }
       if (offset->opcode == EXPR_CONSTANT && variable->opcode == EXPR_VARIABLE)
       {
@@ -61,12 +61,12 @@ int scan_exp(SdsExpression *expression)
   }
   else if (flags & 0x40)
   {
-    right_weight = scan_exp((SdsExpression *)expression->high_word_or_right);
-    SdsExpression *left = (SdsExpression *)expression->value_or_left;
+    right_weight = scan_exp(expression->right_operand);
+    SdsExpression *left = expression->left_operand;
     if (flags & 0x84)
     {
       if (left->opcode == EXPR_INDIRECTION)
-        scan_exp((SdsExpression *)left->value_or_left);
+        scan_exp(left->left_operand);
       left_weight = -1;
     }
     else

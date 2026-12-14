@@ -71,7 +71,7 @@ int find_reused_register(SdsExpression *tree, int skip_search, enum SdsReuseLook
       return cached_register(tree, entry, mode);
     if ( opcode == EXPR_INDIRECTION )
     {
-      const SdsExpression *address = (const SdsExpression *)tree->value_or_left;
+      const SdsExpression *address = tree->left_operand;
       if ( address->opcode == EXPR_REGISTER )
       {
         SdsTypeHeader base_type = address->type_header;
@@ -94,6 +94,6 @@ int find_reused_register(SdsExpression *tree, int skip_search, enum SdsReuseLook
   }
   if ( mode == SDS_REUSE_USE_REGISTER && opcode == EXPR_INDIRECTION
     && (tree->flags & (EXPR_STACK_OFFSET | 1)) == 0 )
-    claim_reused_registers_in_tree((SdsExpression *)tree->value_or_left, 0, tree->opcode, 1);
+    claim_reused_registers_in_tree(tree->left_operand, 0, tree->opcode, 1);
   return -1;
 }

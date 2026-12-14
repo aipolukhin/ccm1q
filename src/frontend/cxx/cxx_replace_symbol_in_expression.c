@@ -27,18 +27,18 @@ SdsExpression *cxx_replace_symbol_in_expression(SdsExpression *expression, const
     }
     return expression;
   }
-  child = cxx_replace_symbol_in_expression((SdsExpression *)expression->value_or_left, symbol, replacement, &child_replaced);
+  child = cxx_replace_symbol_in_expression(expression->left_operand, symbol, replacement, &child_replaced);
   if ( child_replaced )
     expression->value_or_left = (unsigned int)child;
   if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) == 0 )
   {
-    child = cxx_replace_symbol_in_expression((SdsExpression *)expression->high_word_or_right, symbol, replacement, &child_replaced);
+    child = cxx_replace_symbol_in_expression(expression->right_operand, symbol, replacement, &child_replaced);
     if ( child_replaced )
       expression->high_word_or_right = (unsigned int)child;
   }
   if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
   {
-    child = cxx_replace_symbol_in_expression((SdsExpression *)expression->flags_or_third, symbol, replacement, &child_replaced);
+    child = cxx_replace_symbol_in_expression(expression->third_operand, symbol, replacement, &child_replaced);
     if ( child_replaced )
       expression->flags_or_third = (unsigned int)child;
   }

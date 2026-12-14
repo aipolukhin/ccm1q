@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 
 extern int flagged_node_count;
 extern short wanted_node_flags;
 extern int first_flagged_node;
-void ccm_walk_tree_preorder(SdsExpression *node, void (*callback)(SdsExpression *));
 void flagged_node_callback(SdsExpression *);
 int count_flagged_nodes(SdsExpression *node, short node_flags)
 {

@@ -8,8 +8,8 @@ int is_variable_address(const SdsExpression *tree, SdsSymbol **symbol_out)
   const SdsExpression *variable = tree;
   if ( tree->opcode == EXPR_ADD )
   {
-    const SdsExpression *left = (const SdsExpression *)tree->value_or_left;
-    const SdsExpression *right = (const SdsExpression *)tree->high_word_or_right;
+    const SdsExpression *left = tree->left_operand;
+    const SdsExpression *right = tree->right_operand;
     if ( left->opcode == EXPR_CONSTANT && right->opcode == EXPR_VARIABLE )
       variable = right;
     else if ( right->opcode == EXPR_CONSTANT && left->opcode == EXPR_VARIABLE )

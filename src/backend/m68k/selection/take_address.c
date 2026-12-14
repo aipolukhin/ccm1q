@@ -24,7 +24,7 @@ SdsExpression *take_address(SdsExpression *operand)
 
   if ( operand->opcode == EXPR_INDIRECTION )
   {
-    SdsExpression *address = (SdsExpression *)operand->value_or_left;
+    SdsExpression *address = operand->left_operand;
     SdsExpression *symbol_expression = 0;
 
     if ( address->opcode == EXPR_VARIABLE
@@ -35,8 +35,8 @@ SdsExpression *take_address(SdsExpression *operand)
     }
     else if ( address->opcode == EXPR_ADD )
     {
-      SdsExpression *left = (SdsExpression *)address->value_or_left;
-      SdsExpression *right = (SdsExpression *)address->high_word_or_right;
+      SdsExpression *left = address->left_operand;
+      SdsExpression *right = address->right_operand;
       if ( left->opcode == EXPR_VARIABLE && right->opcode == EXPR_CONSTANT )
         symbol_expression = left;
       else if ( right->opcode == EXPR_VARIABLE && left->opcode == EXPR_CONSTANT )

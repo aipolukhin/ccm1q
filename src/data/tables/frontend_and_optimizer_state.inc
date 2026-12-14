@@ -200,22 +200,10 @@ static uint32_t cxx_access_class CCM1Q_DATA_AT(cxx_access_class) = 0;
 static uint32_t copy_operation_synthesis_state_storage CCM1Q_DATA_AT(copy_operation_synthesis_state_storage) = 0;
 static uint32_t ccm_busy_register_mask CCM1Q_DATA_AT(ccm_busy_register_mask) = 0;
 CCM1Q_ZERO_SPAN(4);
-static uint32_t backend_operand_text CCM1Q_DATA_AT(backend_operand_text) = 0;
-CCM1Q_ZERO_SPAN(4);
-static uint32_t backend_operand_mask CCM1Q_DATA_AT(backend_operand_mask) = 0;
-static uint32_t backend_operand_header_words[2] CCM1Q_DATA_AT(backend_operand_header_words) = {0};
-static SdsExpression *backend_pending_node CCM1Q_DATA_AT(backend_pending_node) = 0;
-static SdsInstructionRule *backend_pending_rule CCM1Q_DATA_AT(backend_pending_rule) = 0;
-static SdsMatchScore backend_pending_score CCM1Q_DATA_AT(backend_pending_score) = {0};
+static SdsMatchResult matched_operand_storage CCM1Q_DATA_AT(matched_operand) = {0};
 static uint32_t conflict_register_mask CCM1Q_DATA_AT(conflict_register_mask) = 0;
 CCM1Q_ZERO_SPAN(12);
-static char *backend_auxiliary_operand_text CCM1Q_DATA_AT(backend_auxiliary_operand_text) = 0;
-CCM1Q_ZERO_SPAN(4);
-static uint32_t backend_auxiliary_operand_mask CCM1Q_DATA_AT(backend_auxiliary_operand_mask) = 0;
-CCM1Q_ZERO_SPAN(8);
-static SdsExpression *backend_auxiliary_node CCM1Q_DATA_AT(backend_auxiliary_node) = 0;
-static SdsInstructionRule *backend_auxiliary_rule CCM1Q_DATA_AT(backend_auxiliary_rule) = 0;
-static SdsMatchScore backend_auxiliary_score CCM1Q_DATA_AT(backend_auxiliary_score) = {0};
+static SdsMatchResult matched_auxiliary_operand_storage CCM1Q_DATA_AT(matched_auxiliary_operand) = {0};
 static uint32_t codegen_expression_root CCM1Q_DATA_AT(codegen_expression_root) = 0;
 static uint32_t scratch_registers_used CCM1Q_DATA_AT(scratch_registers_used) = 0;
 static uint32_t cxx_user_assignment_operator CCM1Q_DATA_AT(cxx_user_assignment_operator) = 0;
@@ -469,18 +457,18 @@ CCM1Q_DATA_ALIAS(cxx_access_flags, cxx_access_flags, 0)
 CCM1Q_DATA_ALIAS(cxx_access_class, cxx_access_class, 0)
 CCM1Q_DATA_ALIAS(copy_operation_synthesis_state, copy_operation_synthesis_state_storage, 0)
 CCM1Q_DATA_ALIAS(ccm_busy_register_mask, ccm_busy_register_mask, 0)
-CCM1Q_DATA_ALIAS(backend_operand_text, backend_operand_text, 0)
-CCM1Q_DATA_ALIAS(backend_operand_mask, backend_operand_mask, 0)
-CCM1Q_DATA_ALIAS(backend_operand_header_words, backend_operand_header_words, 0)
-CCM1Q_DATA_ALIAS(backend_pending_node, backend_pending_node, 0)
-CCM1Q_DATA_ALIAS(backend_pending_rule, backend_pending_rule, 0)
-CCM1Q_DATA_ALIAS(backend_pending_score, backend_pending_score, 0)
+CCM1Q_DATA_ALIAS(matched_operand, matched_operand, 0)
+CCM1Q_DATA_ALIAS(backend_operand_mask, matched_operand, 8)
+CCM1Q_DATA_ALIAS(backend_operand_header_words, matched_operand, 12)
+CCM1Q_DATA_ALIAS(backend_pending_node, matched_operand, 20)
+CCM1Q_DATA_ALIAS(backend_pending_rule, matched_operand, 24)
+CCM1Q_DATA_ALIAS(backend_pending_score, matched_operand, 28)
 CCM1Q_DATA_ALIAS(conflict_register_mask, conflict_register_mask, 0)
-CCM1Q_DATA_ALIAS(backend_auxiliary_operand_text, backend_auxiliary_operand_text, 0)
-CCM1Q_DATA_ALIAS(backend_auxiliary_operand_mask, backend_auxiliary_operand_mask, 0)
-CCM1Q_DATA_ALIAS(backend_auxiliary_node, backend_auxiliary_node, 0)
-CCM1Q_DATA_ALIAS(backend_auxiliary_rule, backend_auxiliary_rule, 0)
-CCM1Q_DATA_ALIAS(backend_auxiliary_score, backend_auxiliary_score, 0)
+CCM1Q_DATA_ALIAS(matched_auxiliary_operand, matched_auxiliary_operand, 0)
+CCM1Q_DATA_ALIAS(backend_auxiliary_operand_mask, matched_auxiliary_operand, 8)
+CCM1Q_DATA_ALIAS(backend_auxiliary_node, matched_auxiliary_operand, 20)
+CCM1Q_DATA_ALIAS(backend_auxiliary_rule, matched_auxiliary_operand, 24)
+CCM1Q_DATA_ALIAS(backend_auxiliary_score, matched_auxiliary_operand, 28)
 CCM1Q_DATA_ALIAS(codegen_expression_root, codegen_expression_root, 0)
 CCM1Q_DATA_ALIAS(scratch_registers_used, scratch_registers_used, 0)
 CCM1Q_DATA_ALIAS(cxx_user_assignment_operator, cxx_user_assignment_operator, 0)

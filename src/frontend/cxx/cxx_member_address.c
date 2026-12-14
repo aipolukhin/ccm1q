@@ -23,8 +23,8 @@ SdsExpression *cxx_member_address(SdsExpression *expression)
   {
     if ( !cxx_is_class_conditional(expression) )
       return make_address_of_function((int)expression);
-    expression->high_word_or_right = (unsigned int)cxx_member_address((SdsExpression *)expression->high_word_or_right);
-    expression->flags_or_third = (unsigned int)cxx_member_address((SdsExpression *)expression->flags_or_third);
+    expression->high_word_or_right = (unsigned int)cxx_member_address(expression->right_operand);
+    expression->flags_or_third = (unsigned int)cxx_member_address(expression->third_operand);
     copy_type_header(&pointer_type, &expression->type_header);
     make_pointer_type(&pointer_type, &expression->type_header);
     return expression;

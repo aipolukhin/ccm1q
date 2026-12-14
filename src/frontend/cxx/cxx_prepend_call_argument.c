@@ -18,7 +18,7 @@ SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int
   while ( leading_argument && leading_argument->opcode == EXPR_COMMA_KEEP_OPERANDS )
   {
     leading_pair = leading_argument;
-    leading_argument = (SdsExpression *)leading_argument->value_or_left;
+    leading_argument = leading_argument->left_operand;
   }
   if ( !leading_argument )
     report_internal_error(str_insea);

@@ -31,10 +31,10 @@ SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpress
   }
   if ( cxx_is_class_temporary(source_expression) )
   {
-    SdsExpression *indirection = (SdsExpression *)source_expression->high_word_or_right;
-    SdsExpression *symbol_expression = (SdsExpression *)indirection->value_or_left;
+    SdsExpression *indirection = source_expression->right_operand;
+    SdsExpression *symbol_expression = indirection->left_operand;
     SdsSymbol *temporary = (SdsSymbol *)symbol_expression->value_or_left;
-    SdsExpression *initialization = (SdsExpression *)source_expression->value_or_left;
+    SdsExpression *initialization = source_expression->left_operand;
     int replaced;
     cxx_unqueue_temporary_destructor(temporary);
     return cxx_replace_symbol_in_expression(initialization, temporary, destination_address, &replaced);

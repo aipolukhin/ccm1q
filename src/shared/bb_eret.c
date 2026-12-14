@@ -56,7 +56,7 @@ preserve_return_value_during_effects:
   {
     pending_effects = (SdsExpression *)return_value->pending_effects;
     append_expression((int)current_block, return_value->value_or_left);
-    comma_tail = (SdsExpression *)return_value->high_word_or_right;
+    comma_tail = return_value->right_operand;
     if ( pending_effects )
     {
       if ( comma_tail->pending_effects )
@@ -76,8 +76,8 @@ preserve_return_value_during_effects:
     report_internal_error(str_bb_eret_unexpected_side);
   false_jump = bb_ebcc((ccm1q_expression_view *)return_value->value_or_left);
   bb_beg();
-  bb_eret((SdsExpression *)return_value->flags_or_third);
+  bb_eret(return_value->third_operand);
   bb_beg();
   set_jump_target(false_jump, (int)current_block);
-  return bb_eret((SdsExpression *)return_value->high_word_or_right);
+  return bb_eret(return_value->right_operand);
 }

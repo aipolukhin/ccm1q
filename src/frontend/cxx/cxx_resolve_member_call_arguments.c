@@ -110,12 +110,12 @@ SdsExpression *cxx_resolve_member_call_arguments(
   supplied_arguments = 0;
   /* Comma nodes hold the last argument on the right. Save the receiver
      after the arguments, including in the extra slot for a full call. */
-  for ( i = argument_tree; i; i = (SdsExpression *)i->value_or_left )
+  for ( i = argument_tree; i; i = i->left_operand )
   {
     if ( i->opcode != EXPR_COMMA_KEEP_OPERANDS )
       break;
     if ( supplied_arguments < CXX_CALL_ARGUMENT_LIMIT )
-      argument_nodes[supplied_arguments++] = (SdsExpression *)i->high_word_or_right;
+      argument_nodes[supplied_arguments++] = i->right_operand;
   }
   if ( supplied_arguments == CXX_CALL_ARGUMENT_LIMIT )
   {
@@ -210,7 +210,7 @@ search_overload_group:
     if ( *selected_symbol != symbol )
     {
       copy_type_header(callee_type, &type_header);
-      i = (SdsExpression *)callee_node->value_or_left;
+      i = callee_node->left_operand;
       i->value_or_left = (unsigned int)symbol;
       make_pointer_type(&type_header, &i->type_header);
       *selected_symbol = symbol;
@@ -291,7 +291,7 @@ count_formal_parameters:
         cxx_copy_lookup_state(&lookup_state, &name_lookup_cache);
       }
       *selected_symbol = cxx_find_or_declare_qualified_method(*selected_symbol, &lookup_state);
-      i = (SdsExpression *)callee_node->value_or_left;
+      i = callee_node->left_operand;
       i->value_or_left = (unsigned int)*selected_symbol;
     }
     else
@@ -307,7 +307,7 @@ count_formal_parameters:
         cxx_report_qualified_call_error(*selected_symbol, str_pure_virtual_function_calle, (SdsTypeHeader *)object_expression);
       }
       byte_offset = cxx_vtable_pointer_offset(record);
-      i = (SdsExpression *)callee_node->value_or_left;
+      i = callee_node->left_operand;
       copy_type_header(&method_type, i);
       make_pointer_type(&method_type, &type_header);
       destination.kind_qualifiers = CCM1Q_TYPE_KIND_LONG;

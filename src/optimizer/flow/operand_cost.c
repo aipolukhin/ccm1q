@@ -22,7 +22,7 @@ int operand_cost(SdsExpression *node, void **payload_output, SdsCostPair *cost_o
   {
     if ( is_opc((int)node) )
     {
-      leaf_class = operand_cost((SdsExpression *)node->value_or_left, payload_output, &left_cost);
+      leaf_class = operand_cost(node->left_operand, payload_output, &left_cost);
       if ( leaf_class == -2 )
         return -2;
       left_cost.first += unary_primary_cost_increment;
@@ -30,9 +30,9 @@ int operand_cost(SdsExpression *node, void **payload_output, SdsCostPair *cost_o
       if ( (backend_opcode_class_flags[(char)node->opcode] & EXPR_CLASS_UNARY) == 0 )
       {
         if ( payload_output && *payload_output )
-          right_class = operand_cost((SdsExpression *)node->high_word_or_right, 0, &right_cost);
+          right_class = operand_cost(node->right_operand, 0, &right_cost);
         else
-          right_class = operand_cost((SdsExpression *)node->high_word_or_right, payload_output, &right_cost);
+          right_class = operand_cost(node->right_operand, payload_output, &right_cost);
         if ( right_class == -2 )
           return -2;
         left_cost.first += right_cost.first;

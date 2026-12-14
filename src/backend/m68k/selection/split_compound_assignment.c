@@ -18,8 +18,8 @@ int split_compound_assignment(int assignment_address)
   if (!(category & EXPR_CLASS_BINARY) || !(category & EXPR_CLASS_ASSIGNMENT))
     return 0;
 
-  SdsExpression *left = (SdsExpression *)assignment->value_or_left;
-  SdsExpression *right = (SdsExpression *)assignment->high_word_or_right;
+  SdsExpression *left = assignment->left_operand;
+  SdsExpression *right = assignment->right_operand;
   if ((opcode == EXPR_SHIFT_RIGHT_ASSIGN || opcode == EXPR_SHIFT_LEFT_ASSIGN) &&
       !header_is_bit_field(&left->type_header.kind_qualifiers))
     return 0;
@@ -46,6 +46,6 @@ int split_compound_assignment(int assignment_address)
   right = backend_convert_expression_type(operation, &left_type);
   assignment->opcode = EXPR_ASSIGN;
   assignment->high_word_or_right = (unsigned int)right;
-  crunch(assignment, 0, 16, 0, 0, 0);
+  select_expression(assignment, 0, 16, 0, 0, 0);
   return 1;
 }

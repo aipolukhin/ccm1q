@@ -40,11 +40,11 @@ void cxx_rebind_initializer_symbols(SdsExpression *expression)
     }
     else
     {
-      cxx_rebind_initializer_symbols((SdsExpression *)expression->value_or_left);
+      cxx_rebind_initializer_symbols(expression->left_operand);
       if ( (backend_opcode_class_flags[node_opcode] & EXPR_CLASS_UNARY) == 0 )
-        cxx_rebind_initializer_symbols((SdsExpression *)expression->high_word_or_right);
+        cxx_rebind_initializer_symbols(expression->right_operand);
       if ( node_opcode == EXPR_CONDITIONAL || node_opcode == EXPR_CONDITIONAL_EFFECTS )
-        cxx_rebind_initializer_symbols((SdsExpression *)expression->flags_or_third);
+        cxx_rebind_initializer_symbols(expression->third_operand);
     }
   }
 }

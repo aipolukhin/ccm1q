@@ -27,7 +27,7 @@ int invalidate_reuse_through(int invalid_through)
   if ( result == EXPR_INDIRECTION )
   {
     indirection_copy = 0;
-    operand = (SdsExpression *)indirection->value_or_left;
+    operand = indirection->left_operand;
     if ( operand->opcode == EXPR_REGISTER )
     {
       register_number = operand->value_or_left;

@@ -123,7 +123,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
     }
     if ( declaration_initializer && cxx_type_needs_destruction(&temporary_type) )
     {
-      SdsExpression *symbol_expression = (SdsExpression *)temporary->value_or_left;
+      SdsExpression *symbol_expression = temporary->left_operand;
       cxx_queue_declared_object_destructor((SdsSymbol *)symbol_expression->value_or_left, 4);
     }
   }

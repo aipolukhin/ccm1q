@@ -15,7 +15,7 @@ int block_tests_symbol(const SdsSourceFlowBlock *block,
   if (block->branch_kind == SDS_BRANCH_CONDITIONAL) {
     const SdsExpression *condition = block->branch_expression;
     if (condition->opcode == EXPR_LOGICAL_NOT) {
-      const SdsExpression *operand = (const SdsExpression *)condition->value_or_left;
+      const SdsExpression *operand = condition->left_operand;
       condition_owner = operand->rewrite_owner;
       if (condition_owner == (unsigned int)tested_owner)
         return 1;
@@ -30,7 +30,7 @@ int block_tests_symbol(const SdsSourceFlowBlock *block,
 
   const SdsExpression *assignment = (const SdsExpression *)item_tree((int)definition);
   if (assignment->opcode == EXPR_ASSIGN) {
-    const SdsExpression *source = (const SdsExpression *)assignment->high_word_or_right;
+    const SdsExpression *source = assignment->right_operand;
     if (source->rewrite_owner && condition_owner == source->rewrite_owner)
       return 2;
   }

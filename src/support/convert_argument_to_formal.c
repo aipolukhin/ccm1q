@@ -19,7 +19,7 @@ SdsExpression *convert_argument_to_formal(const SdsExpression *formal, SdsExpres
 
   if ( argument->opcode == EXPR_CONVERT )
   {
-    SdsExpression *original = (SdsExpression *)argument->value_or_left;
+    SdsExpression *original = argument->left_operand;
     value_type = original->type_header;
     if ( types_assignable((unsigned int *)&formal_type, (unsigned int *)&value_type, 0) )
       return original;

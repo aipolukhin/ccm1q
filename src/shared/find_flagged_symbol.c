@@ -10,7 +10,7 @@ enum SdsSymbolOperand find_flagged_symbol(const SdsExpression *node, SdsSymbol *
   if ( node->opcode == EXPR_INDIRECTION )
   {
     SdsSymbol *underlying_symbol;
-    if ( find_flagged_symbol((const SdsExpression *)node->value_or_left,
+    if ( find_flagged_symbol(node->left_operand,
                             &underlying_symbol, flags_mask) == SDS_DIRECT_SYMBOL_OPERAND )
     {
       *symbol_out = underlying_symbol;
@@ -25,8 +25,8 @@ enum SdsSymbolOperand find_flagged_symbol(const SdsExpression *node, SdsSymbol *
   }
   else if ( node->opcode == EXPR_ADD )
   {
-    const SdsExpression *left = (const SdsExpression *)node->value_or_left;
-    const SdsExpression *right = (const SdsExpression *)node->high_word_or_right;
+    const SdsExpression *left = node->left_operand;
+    const SdsExpression *right = node->right_operand;
     if ( left->opcode == EXPR_CONSTANT && right->opcode == EXPR_VARIABLE )
       variable = right;
     else if ( right->opcode == EXPR_CONSTANT && left->opcode == EXPR_VARIABLE )

@@ -97,7 +97,7 @@ int bb_ebcc(ccm1q_expression_view *condition)
       {
         if ( hoisted_condition->opcode == EXPR_LOGICAL_NOT )
         {
-          negated_operand = (SdsExpression *)hoisted_condition->value_or_left;
+          negated_operand = hoisted_condition->left_operand;
           condition_type = negated_operand->type_header;
           condition_temporary = make_temporary(&condition_type);
           operand_temporary_copy = copy_expression_tree((unsigned int *)condition_temporary);

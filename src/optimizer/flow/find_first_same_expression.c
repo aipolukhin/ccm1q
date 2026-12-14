@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 
 extern int same_expression_count;
 extern int same_expression_target;
 extern int first_same_expression;
-void ccm_walk_tree_preorder(SdsExpression *node, void (*callback)(SdsExpression *));
 void count_same_expression(SdsExpression *);
 int find_first_same_expression(SdsExpression *node, int target_expression)
 {

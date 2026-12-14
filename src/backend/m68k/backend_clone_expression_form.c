@@ -52,7 +52,7 @@ SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tr
       ccm_copy_bytes_forward(clone_source, rebuilt_index, sizeof(SdsExpression));
       opcode = (char)clone_source->opcode;
     }
-    crunch(clone_source, 0, 0, 0, 0, 0);
+    select_expression(clone_source, 0, 0, 0, 0, 0);
     opcode = (char)clone_source->opcode;
   }
   if ( opcode == EXPR_REGISTER )

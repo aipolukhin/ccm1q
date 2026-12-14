@@ -8,8 +8,8 @@ int cxx_is_class_conditional(const SdsExpression *expression)
 {
   if ( expression->opcode != EXPR_CONDITIONAL )
     return 0;
-  SdsExpression *true_operand = (SdsExpression *)expression->high_word_or_right;
-  SdsExpression *false_operand = (SdsExpression *)expression->flags_or_third;
+  SdsExpression *true_operand = expression->right_operand;
+  SdsExpression *false_operand = expression->third_operand;
   return types_assignable((unsigned int *)true_operand, (unsigned int *)false_operand, 1)
       && cxx_find_indirection_operand(true_operand)
       && cxx_find_indirection_operand(false_operand);

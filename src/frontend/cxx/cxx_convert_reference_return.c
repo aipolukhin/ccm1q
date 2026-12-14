@@ -11,8 +11,8 @@ SdsExpression *cxx_convert_reference_return(SdsTypeHeader *target, SdsExpression
     if (value->opcode != EXPR_CONDITIONAL && value->opcode != EXPR_CONDITIONAL_EFFECTS)
         return convert_for_assignment(target, value, argument_index);
 
-    SdsExpression *true_value = cxx_convert_reference_return(target, (SdsExpression *)value->high_word_or_right, argument_index);
-    SdsExpression *false_value = cxx_convert_reference_return(target, (SdsExpression *)value->flags_or_third, argument_index);
+    SdsExpression *true_value = cxx_convert_reference_return(target, value->right_operand, argument_index);
+    SdsExpression *false_value = cxx_convert_reference_return(target, value->third_operand, argument_index);
     value->high_word_or_right = (unsigned int)true_value;
     value->flags_or_third = (unsigned int)false_value;
     return value;

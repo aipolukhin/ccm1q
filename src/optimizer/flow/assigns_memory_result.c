@@ -12,7 +12,7 @@ int assigns_memory_result(int assignment_address)
     enum { ASSIGN = 51, DIRECT_CALL = 31, CALL_CLASS = 2 };
     const SdsExpression *assignment = (const SdsExpression *)assignment_address;
     int assignment_opcode = (signed char)assignment->opcode;
-    const SdsExpression *call = (const SdsExpression *)assignment->high_word_or_right;
+    const SdsExpression *call = assignment->right_operand;
     if (assignment_opcode != ASSIGN)
         return 0;
 

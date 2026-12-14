@@ -244,7 +244,7 @@ allow_arithmetic:
             {
                 copy_source = *right_slot;
                 if ( cxx_is_class_temporary(*right_slot) )
-                    copy_source = (SdsExpression *)copy_source->high_word_or_right;
+                    copy_source = copy_source->right_operand;
                 if ( *left_reference )
                 {
                     left_value = make_indirection(*left_slot);

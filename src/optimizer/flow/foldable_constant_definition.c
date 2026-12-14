@@ -18,7 +18,7 @@ int foldable_constant_definition(int definition_item, int definition_reference)
   {
     if ( assignment->opcode == EXPR_ASSIGN )
     {
-      SdsExpression *value = (SdsExpression *)assignment->high_word_or_right;
+      SdsExpression *value = assignment->right_operand;
       if ( is_foldable_leaf((int)value) )
       {
         if ( !header_is_pointer(&value->type_header) || value->opcode != EXPR_CONSTANT )

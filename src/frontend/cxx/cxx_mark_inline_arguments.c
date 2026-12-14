@@ -16,7 +16,7 @@ void cxx_mark_inline_arguments(const SdsExpression *expression, SdsSymbol *const
   cxx_mark_inline_arguments((const SdsExpression *)expression->pending_effects, formals, needs_temporary, argument_count);
   SdsSymbol *symbol;
   const enum SdsSymbolOperand use = find_flagged_symbol(expression, &symbol, SDS_SYMBOL_FORMAL_PARAMETER);
-  if ( use == SDS_INDIRECT_SYMBOL_OPERAND && ((const SdsExpression *)expression->value_or_left)->opcode == EXPR_VARIABLE )
+  if ( use == SDS_INDIRECT_SYMBOL_OPERAND && (expression->left_operand)->opcode == EXPR_VARIABLE )
     return;
   if ( use == SDS_DIRECT_SYMBOL_OPERAND || use == SDS_INDIRECT_SYMBOL_OPERAND )
   {
@@ -36,8 +36,8 @@ void cxx_mark_inline_arguments(const SdsExpression *expression, SdsSymbol *const
   if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_ASSIGNMENT) != 0 )
   {
     /* Visit the right operand before recording uses of the destination. */
-    cxx_mark_inline_arguments((const SdsExpression *)expression->high_word_or_right, formals, needs_temporary, argument_count);
-    const SdsExpression *left = (const SdsExpression *)expression->value_or_left;
+    cxx_mark_inline_arguments(expression->right_operand, formals, needs_temporary, argument_count);
+    const SdsExpression *left = expression->left_operand;
     const enum SdsSymbolOperand destination_use = find_flagged_symbol(left, &symbol, SDS_SYMBOL_FORMAL_PARAMETER);
     if ( destination_use == SDS_NO_SYMBOL_OPERAND || destination_use == SDS_DIRECT_SYMBOL_OPERAND )
       cxx_mark_inline_arguments(left, formals, needs_temporary, argument_count);
@@ -54,9 +54,9 @@ void cxx_mark_inline_arguments(const SdsExpression *expression, SdsSymbol *const
     }
     return;
   }
-  cxx_mark_inline_arguments((const SdsExpression *)expression->value_or_left, formals, needs_temporary, argument_count);
+  cxx_mark_inline_arguments(expression->left_operand, formals, needs_temporary, argument_count);
   if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) == 0 )
-    cxx_mark_inline_arguments((const SdsExpression *)expression->high_word_or_right, formals, needs_temporary, argument_count);
+    cxx_mark_inline_arguments(expression->right_operand, formals, needs_temporary, argument_count);
   if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
-    cxx_mark_inline_arguments((const SdsExpression *)expression->flags_or_third, formals, needs_temporary, argument_count);
+    cxx_mark_inline_arguments(expression->third_operand, formals, needs_temporary, argument_count);
 }

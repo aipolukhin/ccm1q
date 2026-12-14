@@ -14,7 +14,7 @@ void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot)
   if ( indirection->opcode != EXPR_INDIRECTION )
     return;
 
-  SdsExpression *address = (SdsExpression *)indirection->value_or_left;
+  SdsExpression *address = indirection->left_operand;
   if ( address->opcode == EXPR_SYMBOL && derivation_has_kind16(&address->type_header) )
   {
     SdsExpression *member = cxx_resolve_member_from_implicit_object(address);
@@ -29,7 +29,7 @@ void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot)
   {
     if ( !second_frame_used || address->opcode != EXPR_ADD )
       return;
-    address = (SdsExpression *)address->high_word_or_right;
+    address = address->right_operand;
     if ( address->opcode != EXPR_SYMBOL )
       return;
   }

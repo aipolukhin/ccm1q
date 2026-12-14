@@ -40,7 +40,7 @@ SdsExpression *make_logical_not(void *operand)
     case EXPR_CONDITIONAL:
     case EXPR_CONDITIONAL_EFFECTS: {
       SdsExpression *true_arm = (SdsExpression *)make_logical_not(node->right_operand);
-      SdsExpression *false_arm = (SdsExpression *)make_logical_not((SdsExpression *)node->flags_or_third);
+      SdsExpression *false_arm = (SdsExpression *)make_logical_not(node->third_operand);
       node->high_word_or_right = (unsigned int)true_arm;
       node->flags_or_third = (unsigned int)false_arm;
       node->type_header = true_arm->type_header;

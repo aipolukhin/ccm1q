@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "expression_operands.h"
 #include "register_text.h"
 #include "options_file.h"
@@ -15,7 +16,6 @@ int dump_expression_node(int);
 SdsReuseEntry *reuse_entry_allocate(void);
 SdsReuseEntry *reuse_list_push(SdsReuseEntry **head, SdsReuseEntry *entry);
 extern SdsReuseEntry *reuse_entries;
-int find_register_node(SdsExpression *node, int);
 void trkreg(int tracked_register, SdsExpression *tracked_expression, int duplicate, char entry_memory_class,
             unsigned int entry_dependency_mask)
 {

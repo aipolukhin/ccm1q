@@ -63,7 +63,7 @@ int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceSc
 
       if (indirect_count == 2)
       {
-        SdsExpression *target = (SdsExpression *)other_tree->value_or_left;
+        SdsExpression *target = other_tree->left_operand;
         if (other_tree->opcode != EXPR_ASSIGN || !is_flagged_variable_indirection((int)target))
           return 0;
         SdsExpression *last_tree = (SdsExpression *)item_tree((int)((SdsSourceFlowBlock *)block)->statement_tail);
@@ -72,7 +72,7 @@ int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceSc
 
         SdsTypeHeader saved_type;
         copy_type_header(&saved_type, indirection);
-        const SdsExpression *step_value = (const SdsExpression *)step_tree->high_word_or_right;
+        const SdsExpression *step_value = step_tree->right_operand;
         unsigned int negated_step = 0u - step_value->value_or_left;
         SdsExpression *step_constant = make_typed_constant((int)negated_step, &saved_type);
         SdsExpression *step_copy = copy_expression_tree(step_tree);

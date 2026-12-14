@@ -37,7 +37,7 @@ int check_const_assignments(int tree)
       const_assignment_allowed = 0;
       check_const_assignments(node->high_word_or_right);
       enum SdsSymbolOperand operand_kind = find_flagged_symbol(
-        (const SdsExpression *)node->value_or_left, &flagged_symbol, SDS_SYMBOL_LOCAL_OBJECT);
+        node->left_operand, &flagged_symbol, SDS_SYMBOL_LOCAL_OBJECT);
       if ( operand_kind == SDS_INDIRECT_SYMBOL_OPERAND )
         flagged_symbol->flags |= SDS_OBJECT_ASSIGNED_INDIRECTLY;
       else

@@ -311,8 +311,8 @@ codexp
 condition_code
 test_condition
 constant_condition
-crunch
-crunch_node_operands
+select_expression
+prepare_expression_operands
 copy_expression_record
 copy_derivations
 copy_type_header
@@ -508,7 +508,7 @@ initialize_struct
 load
 backend_count_required_temporaries
 ccm_rule_list_accepts_register
-inst
+emit_instruction
 is_direct_operand_opcode
 split_compound_assignment
 test_bit_field

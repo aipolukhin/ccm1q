@@ -7,10 +7,10 @@ int cxx_is_class_temporary(const SdsExpression *expression)
 {
   if ( !is_struct_or_union_type(&expression->type_header) || expression->opcode != EXPR_COMMA )
     return 0;
-  const SdsExpression *indirection = (const SdsExpression *)expression->high_word_or_right;
+  const SdsExpression *indirection = expression->right_operand;
   if ( indirection->opcode != EXPR_INDIRECTION )
     return 0;
-  const SdsExpression *symbol_expression = (const SdsExpression *)indirection->value_or_left;
+  const SdsExpression *symbol_expression = indirection->left_operand;
   if ( symbol_expression->opcode != EXPR_VARIABLE )
     return 0;
   const SdsSymbol *symbol = (const SdsSymbol *)symbol_expression->value_or_left;

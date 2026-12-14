@@ -82,9 +82,9 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
       {
         if ( opcode == EXPR_ADD && ccm_header_is_integer(&first_node->type_header) && first_node->opcode == EXPR_ADD )
         {
-          addend_constant = (SdsExpression *)first_node->high_word_or_right;
+          addend_constant = first_node->right_operand;
           if ( !expression_is_literal(addend_constant) )
-            addend_constant = (SdsExpression *)first->value_or_left;
+            addend_constant = first->left_operand;
           if ( expression_is_literal(addend_constant) )
           {
             folded_addend = (int)addend_constant->value_or_left + second->value_or_left;
@@ -135,12 +135,12 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
     {
       break;
     }
-    inner_operand = (SdsExpression *)first_node->value_or_left;
-    inner_constant = (SdsExpression *)first_node->high_word_or_right;
+    inner_operand = first_node->left_operand;
+    inner_constant = first_node->right_operand;
     if ( inner_operand->opcode == EXPR_CONSTANT )
     {
-      inner_operand = (SdsExpression *)first_node->high_word_or_right;
-      inner_constant = (SdsExpression *)first_node->value_or_left;
+      inner_operand = first_node->right_operand;
+      inner_constant = first_node->left_operand;
     }
     if ( !expression_is_literal(inner_constant) )
       break;

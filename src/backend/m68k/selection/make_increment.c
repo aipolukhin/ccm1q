@@ -60,7 +60,7 @@ SdsExpression *make_increment(SdsExpression *operand, int increment_up, int post
        && !has_side_effects((int)address_operand);
     if ( postfix && has_side_effects((int)lvalue) )
     {
-      address_tree = (SdsExpression *)lvalue->value_or_left;
+      address_tree = lvalue->left_operand;
       if ( volatile_address )
       {
         address_assignment = 0;

@@ -26,6 +26,6 @@ int store_arm_through_rule(SdsInstructionRule *rule, SdsExpression *arm)
   arm->opcode = EXPR_INDIRECTION;
   arm->value_or_left = (unsigned int)assignment;
   arm->flags = 0;
-  crunch(assignment, 0, 16, 0, 19, 0);
+  select_expression(assignment, 0, 16, 0, 19, 0);
   return load(rule, assignment, 0);
 }

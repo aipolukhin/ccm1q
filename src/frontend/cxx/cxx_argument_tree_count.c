@@ -10,7 +10,7 @@ int cxx_argument_tree_count(const SdsExpression *arguments)
   while ( arguments && arguments->opcode == EXPR_COMMA_KEEP_OPERANDS )
   {
     ++count;
-    arguments = (const SdsExpression *)arguments->high_word_or_right;
+    arguments = arguments->right_operand;
   }
   return count;
 }

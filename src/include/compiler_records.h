@@ -504,6 +504,9 @@ struct SdsMatchResult
 
 _Static_assert(sizeof(SdsMatchScore) == 4 &&
                __builtin_offsetof(SdsMatchScore, destructive) == 2 &&
+               __builtin_offsetof(SdsMatchResult, expansion) == 0 &&
+               __builtin_offsetof(SdsMatchResult, register_mask) == 8 &&
+               __builtin_offsetof(SdsMatchResult, matched_type) == 12 &&
                __builtin_offsetof(SdsMatchResult, deferred_node) == 20 &&
                __builtin_offsetof(SdsMatchResult, deferred_rule) == 24 &&
                __builtin_offsetof(SdsMatchResult, score) == 28 &&

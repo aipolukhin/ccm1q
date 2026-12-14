@@ -2912,15 +2912,15 @@
       ]
     },
     {
-      "link_key": "crunch",
-      "file": "backend/m68k/crunch.c",
+      "link_key": "select_expression",
+      "file": "backend/m68k/select_expression.c",
       "include_profile": [
-        "backend-views"
+        "compiler-records"
       ]
     },
     {
-      "link_key": "crunch_node_operands",
-      "file": "backend/m68k/selection/crunch_node_operands.c",
+      "link_key": "prepare_expression_operands",
+      "file": "backend/m68k/selection/prepare_expression_operands.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -5618,10 +5618,10 @@
       ]
     },
     {
-      "link_key": "inst",
-      "file": "backend/m68k/inst.c",
+      "link_key": "emit_instruction",
+      "file": "backend/m68k/emit_instruction.c",
       "include_profile": [
-        "backend-views"
+        "compiler-records"
       ]
     },
     {
@@ -6810,7 +6810,7 @@
       "link_key": "backend_match_operand_rule_list",
       "file": "backend/m68k/backend_match_operand_rule_list.c",
       "include_profile": [
-        "backend-views"
+        "compiler-records"
       ]
     },
     {

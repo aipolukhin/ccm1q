@@ -90,10 +90,10 @@ int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
         continue;
 
       SdsExpression *assignment = action->expression;
-      const SdsExpression *destination = (const SdsExpression *)assignment->value_or_left;
+      const SdsExpression *destination = assignment->left_operand;
       if ( destination->opcode == EXPR_INDIRECTION )
       {
-        const SdsExpression *address = (const SdsExpression *)destination->value_or_left;
+        const SdsExpression *address = destination->left_operand;
         if ( address->opcode == EXPR_VARIABLE )
         {
           SdsSymbol *variable = (SdsSymbol *)address->value_or_left;

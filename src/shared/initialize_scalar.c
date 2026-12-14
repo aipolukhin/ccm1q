@@ -138,13 +138,13 @@ emit_member_pointer_initializer:
     if ( static_value->opcode == EXPR_PC_RELATIVE_SYMBOL
       || (third_frame_used || second_frame_used)
       && static_value->opcode == EXPR_ADD
-      && (frame_operand = (const SdsExpression *)static_value->value_or_left, frame_operand->opcode == EXPR_REGISTER)
+      && (frame_operand = static_value->left_operand, frame_operand->opcode == EXPR_REGISTER)
       && (third_frame_used && frame_operand->value_or_left == third_frame_register
        || second_frame_used && frame_operand->value_or_left == second_frame_register)
-      && (static_value = (SdsExpression *)static_value->high_word_or_right,
+      && (static_value = static_value->right_operand,
           static_value->opcode == EXPR_SYMBOL)
       || static_value->opcode == EXPR_CONVERT
-      && (static_value = (SdsExpression *)static_value->value_or_left,
+      && (static_value = static_value->left_operand,
           static_value->opcode == EXPR_SYMBOL) )
     {
       report_message_0x12(str_cannot_compute_initializer_at_co);
@@ -157,7 +157,7 @@ release_initializer_nodes:
     return;
   }
   value_node = (SdsExpression *)check_const_assignments((int)value_node);
-  if ( derivation_has_kind16(&type_header) && value_node->opcode == EXPR_CONVERT && ((const SdsExpression *)value_node->value_or_left)->opcode == EXPR_SYMBOL )
+  if ( derivation_has_kind16(&type_header) && value_node->opcode == EXPR_CONVERT && (value_node->left_operand)->opcode == EXPR_SYMBOL )
   {
     cxx_emit_member_pointer_initializer(value_node, &type_header);
     return;

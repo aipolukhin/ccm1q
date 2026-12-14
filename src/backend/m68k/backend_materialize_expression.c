@@ -61,7 +61,7 @@ void backend_materialize_expression(SdsExpression *node, int mode)
       copy_expression_record(node, spill_assignment);
       select_section(0);
       before_position = begin_drop_region();
-      crunch(node, 0, 80, 0, 0, 0);
+      select_expression(node, 0, 80, 0, 0, 0);
       delta_argument = stack_delta;
       drop_end_position = end_drop_region();
       spill_record_set(record, before_position, drop_end_position, stack_offset, delta_argument);

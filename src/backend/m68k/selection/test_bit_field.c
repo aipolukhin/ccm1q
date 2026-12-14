@@ -43,6 +43,6 @@ int test_bit_field(SdsExpression *test_node, int crunch_flags)
   copy_type_header(&container_type, &test_node->type_header);
   copy_expression_record(test_node, truth_value);
   copy_type_header(&test_node->type_header, &container_type);
-  crunch(test_node, 0, crunch_flags, 0, 0, 0);
+  select_expression(test_node, 0, crunch_flags, 0, 0, 0);
   return 1;
 }

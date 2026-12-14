@@ -208,7 +208,7 @@ static SdsExpression *build_member_initializer(SdsSymbol *member, SdsExpression 
         arguments = make_int_constant(0);
     } else if (argument_count != 1) {
         ccm_raw_template_message(str_too_many_arguments_for_member_in);
-        arguments = (SdsExpression *)arguments->high_word_or_right;
+        arguments = arguments->right_operand;
     }
     if (derivation_has_kind8(&member->type_header)) {
         arguments = cxx_initialize_reference(&member->type_header, arguments, 0);

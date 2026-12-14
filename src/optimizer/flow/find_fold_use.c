@@ -69,7 +69,7 @@ enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
   {
     if ( item_expression->opcode == EXPR_ASSIGN )
     {
-      assigned = (SdsExpression *)item_expression->high_word_or_right;
+      assigned = item_expression->right_operand;
       if ( assigned->opcode == EXPR_REGISTER && assigned->value_or_left == (unsigned int)stack_pointer_register )
         return SDS_FOLD_USE_REJECTED;
     }

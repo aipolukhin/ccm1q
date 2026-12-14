@@ -27,7 +27,7 @@ int fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
 {
   SdsSourceStatement *source = block->last_action->source_statement;
   const SdsExpression *value = assignment->opcode == EXPR_ASSIGN
-      ? (const SdsExpression *)assignment->high_word_or_right : 0;
+      ? assignment->right_operand : 0;
   if (value && value->opcode == EXPR_CONSTANT && !(value->flags & 8u)) {
     SdsExpression *node = backend_copy_expression_node(value);
     SdsTypeHeader target_type = destination->type_header;

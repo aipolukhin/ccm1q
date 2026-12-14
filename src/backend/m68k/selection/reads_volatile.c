@@ -18,7 +18,7 @@ int reads_volatile(SdsExpression *tree)
   unsigned char opcode = tree->opcode;
   if ( opcode == EXPR_INDIRECTION )
   {
-    const SdsExpression *address = (const SdsExpression *)tree->value_or_left;
+    const SdsExpression *address = tree->left_operand;
     SdsTypeHeader pointed_type = address->type_header;
     if ( header_is_pointer(&pointed_type) ? ispvol((int)&pointed_type)
       : ccm_qualifier_test(&tree->type_header, CCM1Q_TYPE_VOLATILE, 2) )
@@ -28,11 +28,11 @@ int reads_volatile(SdsExpression *tree)
   unsigned int opcode_class = backend_opcode_class_flags[opcode];
   if ( opcode_class & EXPR_CLASS_LEAF )
     return ccm_qualifier_test(&tree->type_header, CCM1Q_TYPE_VOLATILE, 2);
-  if ( reads_volatile((SdsExpression *)tree->value_or_left) )
+  if ( reads_volatile(tree->left_operand) )
     return 1;
-  if ( !(opcode_class & EXPR_CLASS_UNARY) && reads_volatile((SdsExpression *)tree->high_word_or_right) )
+  if ( !(opcode_class & EXPR_CLASS_UNARY) && reads_volatile(tree->right_operand) )
     return 1;
   if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
-    return reads_volatile((SdsExpression *)tree->flags_or_third);
+    return reads_volatile(tree->third_operand);
   return ccm_qualifier_test(&tree->type_header, CCM1Q_TYPE_VOLATILE, 2);
 }

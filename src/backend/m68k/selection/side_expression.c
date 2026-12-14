@@ -41,19 +41,19 @@ void side_expression(SdsExpression *tree, int indent, FILE *stream)
   const unsigned char opcode = tree->opcode;
   if ( backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY )
   {
-    side_expression((SdsExpression *)tree->value_or_left, indent + 2, stream);
+    side_expression(tree->left_operand, indent + 2, stream);
     const char *text = (const char *)hex_text_slot_b(opcode);
     dump_type_line(tree, indent, stream, text);
-    side_expression((SdsExpression *)tree->high_word_or_right, indent + 2, stream);
+    side_expression(tree->right_operand, indent + 2, stream);
     return;
   }
   if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
   {
-    side_expression((SdsExpression *)tree->value_or_left, indent + 2, stream);
+    side_expression(tree->left_operand, indent + 2, stream);
     dump_type_line(tree, indent, stream, conditional_type_dump_then);
-    side_expression((SdsExpression *)tree->high_word_or_right, indent + 2, stream);
+    side_expression(tree->right_operand, indent + 2, stream);
     dump_type_line(tree, indent, stream, conditional_type_dump_else);
-    side_expression((SdsExpression *)tree->flags_or_third, indent + 2, stream);
+    side_expression(tree->third_operand, indent + 2, stream);
     return;
   }
 
@@ -67,5 +67,5 @@ void side_expression(SdsExpression *tree, int indent, FILE *stream)
   else
     *stream->_ptr++ = '\n';
   if ( unary )
-    side_expression((SdsExpression *)tree->value_or_left, indent + 2, stream);
+    side_expression(tree->left_operand, indent + 2, stream);
 }

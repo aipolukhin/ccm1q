@@ -94,8 +94,8 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
   type_header = &node->type_header;
   if ( node->opcode == EXPR_CONDITIONAL || node->opcode == EXPR_CONDITIONAL_EFFECTS )
   {
-    then_value = (SdsExpression *)node->high_word_or_right;
-    else_value = (SdsExpression *)node->flags_or_third;
+    then_value = node->right_operand;
+    else_value = node->third_operand;
     if ( then_value )
     {
       address_conversion = saved_address_conversion;
@@ -104,7 +104,7 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
     if ( else_value )
     {
       address_conversion = saved_address_conversion;
-      else_value = backend_convert_expression_type((SdsExpression *)node->flags_or_third, target_type);
+      else_value = backend_convert_expression_type(node->third_operand, target_type);
     }
     type_header = &node->type_header;
     node->high_word_or_right = (unsigned int)then_value;
@@ -138,7 +138,7 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
       {
         if ( target_base == 1 || derivation_has_kind8(target_type) || source_base != 768 && source_base != 512 )
         {
-          for ( inner_node = node; inner_node->opcode == EXPR_COMMA; inner_node = (SdsExpression *)inner_node->high_word_or_right )
+          for ( inner_node = node; inner_node->opcode == EXPR_COMMA; inner_node = inner_node->right_operand )
             ;
           type_header = &inner_node->type_header;
           if ( (inner_node->opcode != EXPR_CONSTANT || !ccm_header_is_integer(type_header) && !header_is_pointer(type_header))
@@ -362,14 +362,14 @@ convert_by_node_opcode:
                         if ( ccm_type_widths[source_base] > target_size )
                         {
                           work_type = (SdsTypeHeader){.kind_qualifiers = target_base | target_type->kind_qualifiers & CCM1Q_TYPE_UNSIGNED};
-                          inner_node = backend_convert_expression_type((SdsExpression *)node->value_or_left, &work_type);
+                          inner_node = backend_convert_expression_type(node->left_operand, &work_type);
                           type_header = &node->type_header;
                           node->value_or_left = (unsigned int)inner_node;
                           if ( (backend_opcode_class_flags[(signed char)node->opcode] & EXPR_CLASS_BINARY) != 0
                             && node->opcode != EXPR_SHIFT_LEFT )
                           {
                             opcode = (signed char)node->opcode;
-                            converted_right = backend_convert_expression_type((SdsExpression *)node->high_word_or_right, &work_type);
+                            converted_right = backend_convert_expression_type(node->right_operand, &work_type);
                             inner_node = make_binary_folded(opcode, inner_node, converted_right);
                             type_header = &node->type_header;
                             copy_expression_record((ccm1q_expression_view *)node, (const ccm1q_expression_view *)inner_node);
@@ -381,14 +381,14 @@ convert_by_node_opcode:
                         target_size = low_part_offset(target_type, type_header);
                         if ( target_size < 0 )
                           goto convert_pointer_type;
-                        copy_type_header(&work_type, &((SdsExpression *)node->value_or_left)->type_header);
+                        copy_type_header(&work_type, &(node->left_operand)->type_header);
                         inner_node = make_typed_constant(target_size, &work_type);
                         work_type.kind_qualifiers = CCM1Q_TYPE_KIND_UNSPECIFIED;
                         work_type.derivation_count = 1;
                         work_type.derivation_index = -4;
                         type_header = &node->type_header;
                         copy_type_header((unsigned int *)node->value_or_left, &work_type);
-                        inner_node = make_addition_expression((SdsExpression *)node->value_or_left, inner_node);
+                        inner_node = make_addition_expression(node->left_operand, inner_node);
                         type_header = &node->type_header;
                         node->value_or_left = (unsigned int)inner_node;
                         copy_type_header(type_header, target_type);
@@ -397,7 +397,7 @@ convert_by_node_opcode:
                       case EXPR_CONVERT:
                         if ( ccm_type_widths[source_base] > target_size )
                         {
-                          inner_node = (SdsExpression *)node->value_or_left;
+                          inner_node = node->left_operand;
                           copy_type_header(&work_type, inner_node);
                           if ( !ccm_header_is_integer(&work_type) || header_is_bit_field(&work_type) )
                           {

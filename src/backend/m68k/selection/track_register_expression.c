@@ -45,7 +45,7 @@ void track_register_expression(int tracked_register, SdsExpression *tree)
     return;
   }
 
-  SdsExpression *address = (SdsExpression *)tree->value_or_left;
+  SdsExpression *address = tree->left_operand;
   if ( tree->opcode != EXPR_INDIRECTION || address->opcode != EXPR_REGISTER )
   {
     trkreg(tracked_register, tree, 1, 0, 0);

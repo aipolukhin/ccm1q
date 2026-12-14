@@ -35,8 +35,8 @@ int find_argument_sequence(int expression_address, unsigned char *conflict)
       return find_argument_sequence(expression->value_or_left, &discarded_conflict);
     return 0;
   }
-  left_type_class = backend_type_class(&((SdsExpression *)expression->value_or_left)->type_header);
-  right_type_class = backend_type_class(&((SdsExpression *)expression->high_word_or_right)->type_header);
+  left_type_class = backend_type_class(&(expression->left_operand)->type_header);
+  right_type_class = backend_type_class(&(expression->right_operand)->type_header);
   if ( !float_classes_allowed(opcode, left_type_class, right_type_class) )
     return 0;
   if ( opcode == EXPR_COMMA )

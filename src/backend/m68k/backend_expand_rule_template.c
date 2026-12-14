@@ -46,7 +46,7 @@ unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpress
     if (ccm_special_temporary_mode) {
       slot_header = node->type_header;
       slot_expression = make_typed_constant(
-          ((SdsExpression *)node->high_word_or_right)->value_or_left, &slot_header);
+          (node->right_operand)->value_or_left, &slot_header);
       for (candidates = *slot_lists;
            *candidates &&
            !ccm_slot_type_matches((*candidates)->opcode_dependent_aux, slot_expression);

@@ -15,6 +15,6 @@ int test_condition(SdsExpression *node, int *jump_labels)
     return condition_never_code;
   }
 
-  crunch(node, 0, 1, jump_labels, 0, 0);
+  select_expression(node, 0, 1, jump_labels, 0, 0);
   return node->value_or_left;
 }

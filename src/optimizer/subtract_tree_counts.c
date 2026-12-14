@@ -17,11 +17,11 @@ void subtract_tree_counts(SdsExpression *tree, int decrement)
     return;
   if (flags & 0x20)
   {
-    subtract_tree_counts((SdsExpression *)tree->value_or_left, decrement);
+    subtract_tree_counts(tree->left_operand, decrement);
   }
   else if (flags & 0x40)
   {
-    subtract_tree_counts((SdsExpression *)tree->value_or_left, decrement);
-    subtract_tree_counts((SdsExpression *)tree->high_word_or_right, decrement);
+    subtract_tree_counts(tree->left_operand, decrement);
+    subtract_tree_counts(tree->right_operand, decrement);
   }
 }

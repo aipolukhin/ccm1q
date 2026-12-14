@@ -15,8 +15,8 @@ int split_calls_in_tree(SdsSourceFlowBlock **block_slot, SdsAction *split_item, 
   if ( !sequence )
     return marked != 0;
 
-  *block_slot = split_argument_sequence(*block_slot, split_item, (SdsExpression *)sequence->value_or_left, 0);
-  split_calls_in_tree(block_slot, split_item, (SdsExpression *)sequence->high_word_or_right);
+  *block_slot = split_argument_sequence(*block_slot, split_item, sequence->left_operand, 0);
+  split_calls_in_tree(block_slot, split_item, sequence->right_operand);
   sequence->opcode = EXPR_CALL_NO_ARGUMENTS;
   sequence->value_or_left = sequence->high_word_or_right;
   return 1;

@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "instruction_rules.h"
 
 unsigned int backend_type_class(int);
-int backend_match_operand_rule_list(SdsInstructionRule **, SdsExpression *, unsigned int, int, unsigned int);
 unsigned int register_class_conversion(int, int);
 int register_class_fits(int target_type, int register_node)
 {

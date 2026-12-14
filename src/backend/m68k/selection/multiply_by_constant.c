@@ -117,7 +117,7 @@ int multiply_by_constant(int constant_node, int operand)
           || !add_terms
           || !sub_terms
           || !has_side_effects(operand)
-          && (multiplicand->opcode != EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)((const SdsExpression *)multiplicand->value_or_left)->opcode] & EXPR_CLASS_LEAF) != 0)
+          && (multiplicand->opcode != EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)(multiplicand->left_operand)->opcode] & EXPR_CLASS_LEAF) != 0)
           && (multiplicand->opcode == EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)multiplicand->opcode] & EXPR_CLASS_LEAF) != 0) )
         {
           product = (unsigned int)copy_expression_tree((const void *)operand);

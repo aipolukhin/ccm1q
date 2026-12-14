@@ -6,10 +6,10 @@ SdsExpression *cxx_find_indirection_operand(const SdsExpression *expression)
 {
   const int opcode = (signed char)expression->opcode;
   if ( opcode == EXPR_COMMA )
-    return cxx_find_indirection_operand((const SdsExpression *)expression->high_word_or_right);
+    return cxx_find_indirection_operand(expression->right_operand);
   if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_ASSIGNMENT) != 0 || opcode == EXPR_NEGATE_IN_PLACE || opcode == EXPR_COMPLEMENT_IN_PLACE || opcode == EXPR_EXTEND_IN_PLACE )
-    return cxx_find_indirection_operand((const SdsExpression *)expression->value_or_left);
+    return cxx_find_indirection_operand(expression->left_operand);
   if ( opcode == EXPR_INDIRECTION )
-    return (SdsExpression *)expression->value_or_left;
+    return expression->left_operand;
   return 0;
 }

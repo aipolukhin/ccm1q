@@ -39,25 +39,25 @@ void print_expression_tree(FILE *stream, SdsExpression *node)
   if ( operand_class & EXPR_CLASS_BINARY )
   {
     lib_fputs(expression_open_parenthesis, stream);
-    print_expression_tree(stream, (SdsExpression *)node->value_or_left);
+    print_expression_tree(stream, node->left_operand);
     lib_fprintf(stream, binary_operator_format, rule_kind_name(opcode));
-    print_expression_tree(stream, (SdsExpression *)node->high_word_or_right);
+    print_expression_tree(stream, node->right_operand);
     lib_fputs(expression_close_parenthesis, stream);
   }
   else if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
   {
     lib_fputs(conditional_open_parenthesis, stream);
-    print_expression_tree(stream, (SdsExpression *)node->value_or_left);
+    print_expression_tree(stream, node->left_operand);
     lib_fputs(conditional_then_separator, stream);
-    print_expression_tree(stream, (SdsExpression *)node->high_word_or_right);
+    print_expression_tree(stream, node->right_operand);
     lib_fputs(conditional_else_separator, stream);
-    print_expression_tree(stream, (SdsExpression *)node->flags_or_third);
+    print_expression_tree(stream, node->third_operand);
     lib_fputs(conditional_close_parenthesis, stream);
   }
   else if ( operand_class & EXPR_CLASS_UNARY )
   {
     lib_fprintf(stream, unary_operator_format, operator_name(opcode, node->flags, node->flags_or_third));
-    print_expression_tree(stream, (SdsExpression *)node->value_or_left);
+    print_expression_tree(stream, node->left_operand);
   }
   else
   {

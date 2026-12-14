@@ -17,13 +17,13 @@ void close_call_spills(SdsExpression *tree)
     }
     else if ( (backend_opcode_class_flags[visited_opcode] & EXPR_CLASS_LEAF) == 0 )
     {
-      close_call_spills((SdsExpression *)tree->value_or_left);
+      close_call_spills(tree->left_operand);
       if ( spill_open_records )
       {
-        if ( (backend_opcode_class_flags[visited_opcode] & EXPR_CLASS_UNARY) != 0 || (close_call_spills((SdsExpression *)tree->high_word_or_right), spill_open_records) )
+        if ( (backend_opcode_class_flags[visited_opcode] & EXPR_CLASS_UNARY) != 0 || (close_call_spills(tree->right_operand), spill_open_records) )
         {
           if ( visited_opcode == EXPR_CONDITIONAL || visited_opcode == EXPR_CONDITIONAL_EFFECTS )
-            close_call_spills((SdsExpression *)tree->flags_or_third);
+            close_call_spills(tree->third_operand);
         }
       }
     }

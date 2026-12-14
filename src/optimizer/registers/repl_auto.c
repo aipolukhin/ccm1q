@@ -71,10 +71,10 @@ void repl_auto(
     }
     else if ( opcode == EXPR_ADD )
     {
-      if ( (node = (SdsExpression *)address_node->high_word_or_right, node->opcode == EXPR_VARIABLE)
-        && (offset = (const SdsExpression *)address_node->value_or_left, offset->opcode == EXPR_CONSTANT)
-        || (node = (SdsExpression *)address_node->value_or_left, node->opcode == EXPR_VARIABLE)
-        && (offset = (const SdsExpression *)address_node->high_word_or_right, offset->opcode == EXPR_CONSTANT) )
+      if ( (node = address_node->right_operand, node->opcode == EXPR_VARIABLE)
+        && (offset = address_node->left_operand, offset->opcode == EXPR_CONSTANT)
+        || (node = address_node->left_operand, node->opcode == EXPR_VARIABLE)
+        && (offset = address_node->right_operand, offset->opcode == EXPR_CONSTANT) )
       {
         source_variable = (SdsSourceVariableAnalysis *)node->value_or_left;
         address_offset = offset->value_or_left;

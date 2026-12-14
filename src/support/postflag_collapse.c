@@ -49,13 +49,13 @@ int postflag_collapse(int *block_list)
         continue;
       const SdsExpression *assignment = neighbor_action->expression;
       SdsExpression *read = pending->indirection;
-      const SdsExpression *operand = (const SdsExpression *)read->value_or_left;
+      const SdsExpression *operand = read->left_operand;
       const SdsExpression *address = operand->left_operand;
       if ( pending->flags & SDS_INCREMENT_EXPANDED )
         address = address->left_operand;
       if ( assignment->opcode != EXPR_ASSIGN )
         continue;
-      const SdsExpression *associated_read = (const SdsExpression *)assignment->value_or_left;
+      const SdsExpression *associated_read = assignment->left_operand;
       if ( associated_read->opcode == EXPR_INDIRECTION && same_expression(associated_read->left_operand, address) )
       {
         neighbor_action->kind = SDS_ACTION_COLLAPSED_INCREMENT;
@@ -79,7 +79,7 @@ int postflag_collapse(int *block_list)
       {
         use_action = use->action_or_context;
         const SdsExpression *assignment = use_action->expression;
-        if ( assignment->opcode == EXPR_ASSIGN && (SdsExpression *)assignment->value_or_left == second )
+        if ( assignment->opcode == EXPR_ASSIGN && assignment->left_operand == second )
         {
           use_action->kind = SDS_ACTION_COLLAPSED_INCREMENT;
           copy_statement_allocation(neighbor, use);
@@ -96,11 +96,11 @@ int postflag_collapse(int *block_list)
       SdsAction *increment_action = increment->action_or_context;
       SdsExpression *increment_expression = increment_action->expression;
       const SdsExpression *read = pending->indirection;
-      if ( increment_expression->opcode == EXPR_INCREMENT_REFERENCE && (const SdsExpression *)increment_expression->value_or_left == read )
+      if ( increment_expression->opcode == EXPR_INCREMENT_REFERENCE && increment_expression->left_operand == read )
       {
         SdsExpression *pattern = backend_copy_expression_node(read);
-        const SdsExpression *address = (const SdsExpression *)read->value_or_left;
-        pattern->value_or_left = (unsigned int)backend_copy_expression_node((const SdsExpression *)address->value_or_left);
+        const SdsExpression *address = read->left_operand;
+        pattern->value_or_left = (unsigned int)backend_copy_expression_node(address->left_operand);
         SdsExpression *occurrence = (SdsExpression *)find_single_occurrence(neighbor_action->expression, (int)pattern);
         if ( occurrence )
         {

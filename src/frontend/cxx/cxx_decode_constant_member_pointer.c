@@ -18,7 +18,7 @@ int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbo
         return 1;
     }
     if (expression->opcode == EXPR_CONVERT) {
-        SdsExpression *operand = (SdsExpression *)expression->value_or_left;
+        SdsExpression *operand = expression->left_operand;
         if (operand->opcode == EXPR_SYMBOL) {
             *member = cxx_resolve_member_pointer_constant(operand, owner, member_offset, virtual_offset);
             copy_type_header(&operand->type_header, &expression->type_header);

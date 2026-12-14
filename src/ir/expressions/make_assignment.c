@@ -120,8 +120,8 @@ SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, vo
       if ( derivation_has_kind16(&left_type) )
         return (SdsExpression *)cxx_assign_member_pointer(left_operand, right_operand, &left_type);
       right_node = right_operand;
-      nested_assign_left = (SdsExpression *)right_operand->value_or_left;
-      nested_assign_right = (SdsExpression *)right_operand->high_word_or_right;
+      nested_assign_left = right_operand->left_operand;
+      nested_assign_right = right_operand->right_operand;
       if ( right_operand->opcode == EXPR_ASSIGN )
       {
         if ( cxx_is_class_temporary((const SdsExpression *)&right_operand->type_header) )
@@ -133,7 +133,7 @@ SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, vo
             {
               if ( !cxx_type_needs_destruction(&nested_assign_left->type_header) )
               {
-                nested_left_address = (SdsExpression *)nested_assign_left->value_or_left;
+                nested_left_address = nested_assign_left->left_operand;
                 if ( nested_left_address->opcode == EXPR_VARIABLE
                   && (((const SdsSymbol *)nested_left_address->value_or_left)->flags & SDS_SYMBOL_TEMPORARY) != 0 )
                 {
@@ -313,7 +313,7 @@ report_division_by_zero:
           {
             left_opcode = (signed char)left_operand->opcode;
             if ( !has_side_effects((int)left_operand)
-              && (left_opcode != EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)((const SdsExpression *)left_operand->value_or_left)->opcode] & EXPR_CLASS_LEAF) != 0)
+              && (left_opcode != EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)(left_operand->left_operand)->opcode] & EXPR_CLASS_LEAF) != 0)
               && (left_opcode == EXPR_INDIRECTION || (backend_opcode_class_flags[left_opcode] & EXPR_CLASS_LEAF) != 0) )
             {
               product_left_copy = copy_expression_tree((unsigned int *)left_operand);

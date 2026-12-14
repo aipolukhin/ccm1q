@@ -70,9 +70,9 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
   {
     *changed_flags |= 1u;
     comma_tail_block = bbl_split(*block_slot, split_item);
-    bbl_aexp((int)*block_slot, (SdsExpression *)tree_node->value_or_left);
+    bbl_aexp((int)*block_slot, tree_node->left_operand);
     *block_slot = comma_tail_block;
-    comma_right = (SdsExpression *)tree_node->high_word_or_right;
+    comma_right = tree_node->right_operand;
     if ( !header_is_void((unsigned char *)&tree_node->type_header) )
       comma_right->type_header = tree_node->type_header;
     return split_conditional_values(block_slot, split_item, comma_right, tree_opcode, changed_flags);
@@ -86,15 +86,15 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
     else if ( (backend_opcode_class_flags[tree_opcode] & EXPR_CLASS_UNARY) != 0 )
     {
       if ( tree_opcode != EXPR_PUSH_ARGUMENT || !(tree_node->flags & EXPR_ARGUMENT_CLASS_COPY) )
-        tree_node->value_or_left = (unsigned int)split_conditional_values(block_slot, split_item, (SdsExpression *)tree_node->value_or_left, tree_opcode, changed_flags);
+        tree_node->value_or_left = (unsigned int)split_conditional_values(block_slot, split_item, tree_node->left_operand, tree_opcode, changed_flags);
       return tree_node;
     }
     else
     {
       if ( (backend_opcode_class_flags[tree_opcode] & EXPR_CLASS_BINARY) != 0 )
       {
-        tree_node->value_or_left = (unsigned int)split_conditional_values(block_slot, split_item, (SdsExpression *)tree_node->value_or_left, tree_opcode, changed_flags);
-        tree_node->high_word_or_right = (unsigned int)split_conditional_values(block_slot, split_item, (SdsExpression *)tree_node->high_word_or_right, tree_opcode, changed_flags);
+        tree_node->value_or_left = (unsigned int)split_conditional_values(block_slot, split_item, tree_node->left_operand, tree_opcode, changed_flags);
+        tree_node->high_word_or_right = (unsigned int)split_conditional_values(block_slot, split_item, tree_node->right_operand, tree_opcode, changed_flags);
       }
       return tree_node;
     }
@@ -103,10 +103,10 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
   {
     *changed_flags |= 1u;
     continuation_block = bbl_split(*block_slot, split_item);
-    negated_test = make_logical_not((SdsExpression *)tree_node->value_or_left);
+    negated_test = make_logical_not(tree_node->left_operand);
     test_branch_block = bbl_ebcc((int)*block_slot, (ccm1q_expression_view *)negated_test, &test_false_block);
     then_block = bbl_beg(test_false_block);
-    then_value = (SdsExpression *)tree_node->high_word_or_right;
+    then_value = tree_node->right_operand;
     via_pointer = 0;
     if ( !then_value || header_is_void((unsigned char *)&then_value->type_header) )
     {
@@ -125,7 +125,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
         result_temporary = make_temporary(&pointer_type);
         if ( then_value->opcode == EXPR_INDIRECTION )
         {
-          then_value = (SdsExpression *)then_value->value_or_left;
+          then_value = then_value->left_operand;
           then_value->type_header = pointer_type;
         }
         else
@@ -141,7 +141,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
             then_copy_value = then_value;
             then_copy_store = copy_expression_tree(then_copy_temporary);
             then_value = make_assignment(EXPR_ASSIGN, then_copy_store, then_copy_value);
-            then_copy_variable = (SdsExpression *)then_copy_temporary->value_or_left;
+            then_copy_variable = then_copy_temporary->left_operand;
             if ( then_copy_variable->opcode == EXPR_VARIABLE )
             {
               then_copy_symbol = (SdsSymbol *)then_copy_variable->value_or_left;
@@ -175,7 +175,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
     then_end_block = ccm1q_record_existing(then_block);
     else_block = bbl_beg(then_end_block);
     set_jump_target(test_branch_block, else_block);
-    else_value = (SdsExpression *)tree_node->flags_or_third;
+    else_value = tree_node->third_operand;
     if ( !else_value || header_is_void((unsigned char *)&else_value->type_header) )
     {
       else_block = bbl_aexp(else_block, else_value);
@@ -195,7 +195,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
         else_result_copy->type_header = else_pointer_type;
         if ( else_value->opcode == EXPR_INDIRECTION )
         {
-          else_value = (SdsExpression *)else_value->value_or_left;
+          else_value = else_value->left_operand;
           else_value->type_header = else_pointer_type;
         }
         else if ( (backend_opcode_class_flags[(char)else_value->opcode] & EXPR_CLASS_LEAF) != 0 )
@@ -208,7 +208,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
           else_copy_value = else_value;
           else_copy_store = copy_expression_tree(else_copy_temporary);
           else_value = make_assignment(EXPR_ASSIGN, else_copy_store, else_copy_value);
-          else_copy_variable = (SdsExpression *)else_copy_temporary->value_or_left;
+          else_copy_variable = else_copy_temporary->left_operand;
           if ( else_copy_variable->opcode == EXPR_VARIABLE )
           {
             else_copy_symbol = (SdsSymbol *)else_copy_variable->value_or_left;

@@ -29,7 +29,7 @@ int fold_exp(SdsSourceStatement *definition, const SdsSourceUseRecord *use)
   if (!occurrence || !same_type_class(&occurrence->type_header, &assignment->type_header))
     return 0;
 
-  SdsExpression *value = (SdsExpression *)assignment->high_word_or_right;
+  SdsExpression *value = assignment->right_operand;
   SdsTypeHeader target_type = occurrence->type_header;
   if (!same_type_class(&target_type, &value->type_header))
     value = convert_for_address(value, &target_type);

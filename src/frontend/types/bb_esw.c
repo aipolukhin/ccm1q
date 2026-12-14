@@ -43,7 +43,7 @@ SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *s
     {
       pending_effects = (SdsExpression *)selector->pending_effects;
       append_expression((int)current_block, selector->value_or_left);
-      comma_tail = (SdsExpression *)selector->high_word_or_right;
+      comma_tail = selector->right_operand;
       if ( pending_effects )
       {
         if ( comma_tail->pending_effects )

@@ -74,7 +74,7 @@ int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_
             arguments = make_int_constant(0);
         } else if (argument_count != 1) {
             ccm_raw_template_message(str_too_many_arguments_for_simple_ty);
-            arguments = (SdsExpression *)arguments->high_word_or_right;
+            arguments = arguments->right_operand;
         }
         *result = backend_convert_expression_type(arguments, &type);
     }

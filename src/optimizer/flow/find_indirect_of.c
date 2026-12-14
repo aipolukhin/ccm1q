@@ -14,12 +14,12 @@ int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner
     return 0;
 
   int opcode = (signed char)expression->opcode;
-  SdsExpression *left = (SdsExpression *)expression->value_or_left;
+  SdsExpression *left = expression->left_operand;
   if (opcode == EXPR_INDIRECTION)
   {
     if (class_size_bytes(backend_type_class(&expression->type_header)) == byte_width && left->opcode == EXPR_INDIRECTION)
     {
-      const SdsExpression *address = (const SdsExpression *)left->value_or_left;
+      const SdsExpression *address = left->left_operand;
       if (address->rewrite_owner == (unsigned int)owner)
       {
         *result = expression;
@@ -41,13 +41,13 @@ int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner
     return match;
   if (!(backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY))
   {
-    match = find_indirect_of((SdsExpression *)expression->high_word_or_right,
+    match = find_indirect_of(expression->right_operand,
                              owner, result, byte_width);
     if (match)
       return match;
   }
   if (opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS)
-    return find_indirect_of((SdsExpression *)expression->flags_or_third,
+    return find_indirect_of(expression->third_operand,
                             owner, result, byte_width);
   return 0;
 }

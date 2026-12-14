@@ -10,7 +10,7 @@ void register_operand_in_mask_callback(SdsExpression *node)
 
   if ( (backend_opcode_class_flags[(char)node->opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 )
   {
-    operand = (const SdsExpression *)node->value_or_left;
+    operand = node->left_operand;
     if ( operand->opcode == EXPR_REGISTER
       && operand->value_or_left != (unsigned int)-1
       && (register_masks[operand->value_or_left] & wanted_register_mask) != 0 )

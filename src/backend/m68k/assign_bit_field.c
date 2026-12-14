@@ -100,12 +100,12 @@ int assign_bit_field(SdsExpression *assignment)
     }
     assignment->left_operand = destination_field;
     assignment->right_operand = assigned_value;
-    crunch(assigned_value, 0, 0, 0, 0, 0);
-    crunch(destination_field, 0, 16, 0, 0, 0);
+    select_expression(assigned_value, 0, 0, 0, 0, 0);
+    select_expression(destination_field, 0, 16, 0, 0, 0);
     merged_assignment = make_assignment(EXPR_OR_ASSIGN, destination_field, assigned_value);
     target_type = assignment->type_header;
     *assignment = *merged_assignment;
-    crunch(assignment, 0, 16, 0, 0, 0);
+    select_expression(assignment, 0, 16, 0, 0, 0);
     assignment->type_header = target_type;
   }
   else
@@ -122,7 +122,7 @@ int assign_bit_field(SdsExpression *assignment)
     field_width_constant = (SdsExpression *)make_int_constant(field_bits);
     extract_node = make_binary_node(EXPR_BIT_FIELD_EXTRACT, source_field, field_width_constant, &target_type);
     assigned_value->left_operand = extract_node;
-    crunch(assignment, 0, 16, 0, 0, 0);
+    select_expression(assignment, 0, 16, 0, 0, 0);
   }
   return 1;
 }

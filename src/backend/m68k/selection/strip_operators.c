@@ -1,13 +1,13 @@
 #include "compiler_abi.h"
 #include "driver_diagnostics.h"
 #include "record_copy.h"
+#include "m68k_selection.h"
 #include "compiler_operators.h"
 
 extern char str_noside[];
-void strip_operators(ccm1q_expression_view *expression)
+void strip_operators(SdsExpression *expression)
 {
-  ccm1q_type_header_view saved_type;
-  ccm1q_expression_view *destination;
+  SdsTypeHeader saved_type;
   int opcode;
 
   if ( expression )
@@ -19,28 +19,27 @@ void strip_operators(ccm1q_expression_view *expression)
         report_internal_error(str_noside);
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_CHANGES_OPERAND) == 0 && opcode != EXPR_DECREMENT_IN_PLACE && opcode != EXPR_INCREMENT_IN_PLACE )
         break;
-      destination = expression;
       if ( opcode == EXPR_DECREMENT_IN_PLACE )
       {
         expression->opcode = EXPR_ADD;
-        SdsExpression *constant = (SdsExpression *)destination->high_word_or_right;
-        constant->value_or_left = -constant->value_or_left;
+        SdsExpression *constant = expression->right_operand;
+        constant->constant_word = -constant->constant_word;
       }
       else
       {
         copy_type_header(&saved_type, &expression->type_header);
-        copy_expression_record(destination, (ccm1q_expression_view *)destination->value_or_left);
-        copy_type_header(&destination->type_header, &saved_type);
+        copy_expression_record(expression, expression->left_operand);
+        copy_type_header(&expression->type_header, &saved_type);
       }
     }
     if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF) == 0 )
     {
-      strip_operators((ccm1q_expression_view *)expression->value_or_left);
+      strip_operators(expression->left_operand);
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) == 0 )
       {
-        strip_operators((ccm1q_expression_view *)expression->high_word_or_right);
+        strip_operators(expression->right_operand);
         if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) == 0 )
-          strip_operators((ccm1q_expression_view *)expression->third_or_mode);
+          strip_operators(expression->third_operand);
       }
     }
   }

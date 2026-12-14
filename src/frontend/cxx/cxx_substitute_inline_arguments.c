@@ -36,7 +36,7 @@ SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSym
       }
     }
   }
-  else if ( use == SDS_INDIRECT_SYMBOL_OPERAND && ((const SdsExpression *)expression->value_or_left)->opcode == EXPR_VARIABLE )
+  else if ( use == SDS_INDIRECT_SYMBOL_OPERAND && (expression->left_operand)->opcode == EXPR_VARIABLE )
   {
     for ( int index = 0; index < argument_count; ++index )
     {
@@ -58,18 +58,18 @@ SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSym
   const int opcode = (signed char)expression->opcode;
   if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF) != 0 )
     return expression;
-  child = cxx_substitute_inline_arguments((SdsExpression *)expression->value_or_left, formals, arguments, argument_count, &child_replaced);
+  child = cxx_substitute_inline_arguments(expression->left_operand, formals, arguments, argument_count, &child_replaced);
   if ( child_replaced )
     expression->value_or_left = (unsigned int)child;
   if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) == 0 )
   {
-    child = cxx_substitute_inline_arguments((SdsExpression *)expression->high_word_or_right, formals, arguments, argument_count, &child_replaced);
+    child = cxx_substitute_inline_arguments(expression->right_operand, formals, arguments, argument_count, &child_replaced);
     if ( child_replaced )
       expression->high_word_or_right = (unsigned int)child;
   }
   if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
   {
-    child = cxx_substitute_inline_arguments((SdsExpression *)expression->flags_or_third, formals, arguments, argument_count, &child_replaced);
+    child = cxx_substitute_inline_arguments(expression->third_operand, formals, arguments, argument_count, &child_replaced);
     if ( child_replaced )
       expression->flags_or_third = (unsigned int)child;
   }

@@ -66,15 +66,15 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
           while ( remaining > 1 && argument && argument->opcode == EXPR_COMMA_KEEP_OPERANDS )
           {
             SdsExpression *list = argument;
-            argument = (SdsExpression *)list->value_or_left;
+            argument = list->left_operand;
             if ( argument->opcode != EXPR_PUSH_ARGUMENT )
               report_internal_error(str_cxxinlf);
-            arguments[--remaining] = (SdsExpression *)argument->value_or_left;
-            argument = (SdsExpression *)list->high_word_or_right;
+            arguments[--remaining] = argument->left_operand;
+            argument = list->right_operand;
           }
           if ( !argument || argument->opcode != EXPR_PUSH_ARGUMENT )
             report_internal_error(str_cxxinlf_2);
-          arguments[--remaining] = (SdsExpression *)argument->value_or_left;
+          arguments[--remaining] = argument->left_operand;
 
           SdsSymbol *cursor = (SdsSymbol *)ccm_function_descriptor(&diagnostic_function_symbol->type_header);
           for ( int index = 0; ; ++index )

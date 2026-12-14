@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
-unsigned int tree_has_opcode(int, char);
-int expression_has_indirection(int tree)
+int expression_has_indirection(SdsExpression *tree)
 {
   return tree_has_opcode(tree, EXPR_INDIRECTION);
 }

@@ -59,13 +59,13 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
     return 0;
   if ( call->opcode == EXPR_CALL_NO_ARGUMENTS )
   {
-    callee = (SdsExpression *)call->value_or_left;
+    callee = call->left_operand;
     argument_list = 0;
   }
   else
   {
-    callee = (SdsExpression *)call->high_word_or_right;
-    argument_list = (SdsExpression *)call->value_or_left;
+    callee = call->right_operand;
+    argument_list = call->left_operand;
   }
   callee_type = callee->type_header;
   own_function_value = make_symbol_value((SdsDerivationEntry *)current_function_symbol, &callee_type, 0);
@@ -75,8 +75,8 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
     return 1;
   if ( argument_list->opcode == EXPR_COMMA )
   {
-    argument_effects = (SdsExpression *)argument_list->high_word_or_right;
-    argument_list = (SdsExpression *)argument_list->value_or_left;
+    argument_effects = argument_list->right_operand;
+    argument_list = argument_list->left_operand;
   }
   else
   {
@@ -103,8 +103,8 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
     {
       if ( argument_list->opcode != EXPR_COMMA_KEEP_OPERANDS )
         return 0;
-      slots[index].argument = (SdsExpression *)argument_list->value_or_left;
-      argument_list = (SdsExpression *)argument_list->high_word_or_right;
+      slots[index].argument = argument_list->left_operand;
+      argument_list = argument_list->right_operand;
     }
     else
     {
@@ -165,8 +165,8 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
     add_svstk_push((int)flow_block, (int)before_action);
     while ( argument_effects->opcode == EXPR_COMMA )
     {
-      effect_tree = (SdsExpression *)argument_effects->value_or_left;
-      argument_effects = (SdsExpression *)argument_effects->high_word_or_right;
+      effect_tree = argument_effects->left_operand;
+      argument_effects = argument_effects->right_operand;
       reset_expression_rewrite_state((int)effect_tree);
       bb_iexp_an((int)flow_block, (int)before_action, (int)effect_tree);
     }

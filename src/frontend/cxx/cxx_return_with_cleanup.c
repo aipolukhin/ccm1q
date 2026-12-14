@@ -25,13 +25,13 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
   {
     SdsExpression *value = *return_value;
     while ( value->opcode == EXPR_COMMA )
-      value = (SdsExpression *)value->high_word_or_right;
+      value = value->right_operand;
     SdsExpression *symbol_expression = value;
     if ( value->opcode == EXPR_ADD )
     {
-      symbol_expression = (SdsExpression *)value->value_or_left;
+      symbol_expression = value->left_operand;
       if ( symbol_expression->opcode != EXPR_VARIABLE )
-        symbol_expression = (SdsExpression *)value->high_word_or_right;
+        symbol_expression = value->right_operand;
     }
     if ( symbol_expression->opcode == EXPR_VARIABLE )
     {

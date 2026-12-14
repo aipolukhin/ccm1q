@@ -35,7 +35,7 @@ void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
     codegen_expression_root = expression_tree;
     if ( wanted_rule )
     {
-      crunch(
+      select_expression(
         (SdsExpression *)codegen_expression_root,
         wanted_rule,
         0,
@@ -64,7 +64,7 @@ void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
     }
     else
     {
-      crunch(
+      select_expression(
         (SdsExpression *)codegen_expression_root,
         0,
         0,
