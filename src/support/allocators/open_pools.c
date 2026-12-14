@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "statement_allocation.h"
 #include "memory_options.h"
 
@@ -33,7 +34,6 @@ extern SdsVirtualPool *object_reference_pool;
 void fatal_object_reference_pool_limit(void);
 extern SdsVirtualPool *tail_merge_pool;
 void fatal_tail_merge_pool_limit(void);
-int init_generation(struct SdsBasicBlock *);
 void __stdcall reset_state(void);
 void reset_pred_chunk_free_list(void);
 

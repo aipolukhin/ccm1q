@@ -31,9 +31,7 @@ int push_diagnostic_position(int);
 extern int registers_taken;
 extern int allocation_size;
 int restore_reuse_list(SdsReuseSnapshot *snapshot);
-void reuse_entries_clear(int);
 int block_count_expected(SdsBasicBlock *block);
-unsigned int emit_pending_label(unsigned int, unsigned int, int);
 int put_stk_directive(void);
 extern unsigned int ccm_internal_stack_adjustment;
 extern char str_using_fp_and_notreg_inconsistent_3[];
@@ -82,7 +80,6 @@ extern char str_gen_bad_action[];
 extern char str_using_fp_and_notreg_inconsistent_5[];
 extern int branch_always_code;
 extern char jump_comment_none[4];
-void emit_folded_exit(SdsSymbol *, SdsTypeHeader *, unsigned int, char *source);
 extern char folded_exit_comment_none[4];
 extern char branch_comment_none[4];
 SdsReuseSnapshot *save_reuse_list(void);
@@ -693,7 +690,7 @@ check_emitted_output:
             set_statement_position(fold_label_symbol);
             emit_folded_exit(
               fold_label_symbol,
-              (SdsTypeHeader *)((const SdsSourceFlowBlock *)block)->branch_expression,
+              ((const SdsSourceFlowBlock *)block)->branch_expression,
               block->target_block->emission_label,
               folded_exit_comment_none);
             fold_label_symbol->flags |= SDS_SYMBOL_SOURCE_LABEL;
@@ -702,7 +699,7 @@ check_emitted_output:
           else
           {
             emit_conditional_branch(
-              (SdsTypeHeader *)((const SdsSourceFlowBlock *)block)->branch_expression,
+              ((const SdsSourceFlowBlock *)block)->branch_expression,
               block->target_block->emission_label,
               branch_comment_none);
           }

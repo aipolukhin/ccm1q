@@ -22,7 +22,7 @@ enum M68kSelectionFlags {
 int backend_match_operand_rule_list(SdsInstructionRule **records, SdsExpression *node,
                                     unsigned int operand_mask, int wanted_register,
                                     unsigned int flags);
-int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request_flags,
+void select_expression(SdsExpression *node, SdsInstructionRule *rule, int request_flags,
            int *jump_pair, int context_opcode, SdsExpression *const *context_operand_slot);
 int emit_instruction(SdsInstructionRule **rule_list, SdsExpression *node,
          SdsInstructionRule *wanted_rule, unsigned int flags);

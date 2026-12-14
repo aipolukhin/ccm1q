@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "register_reuse.h"
 #include "assembly_output.h"
 #include "stream_io.h"
 #include "declarator_types.h"
@@ -36,10 +37,8 @@ extern int tail_merged_flag;
 extern int stack_directive_emitted;
 extern int ccm_adjusted_negative_constant;
 extern char temporaries_closed;
-void reuse_entries_clear(int);
 int genblk(SdsBasicBlock *first_block);
 extern SdsBasicBlock *unit_block;
-void init_generation(struct SdsBasicBlock *);
 SdsPendingAddressIncrement *reset_counter_once(int reset);
 extern char has_inline_asm;
 extern int function_call_count;

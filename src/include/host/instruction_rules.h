@@ -290,4 +290,10 @@ void select_fpu_assign_tables(void);
 struct SdsTypeHeader;
 int constant_matches_constraint(int constant_word, int selector, struct SdsTypeHeader *type);
 
+extern struct SdsInstructionRule d0_operand_rule;
+extern struct SdsInstructionRule d1_operand_rule;
+extern struct SdsInstructionRule a0_operand_rule;
+extern struct SdsInstructionRule fp0_operand_rule;
+extern struct SdsInstructionRule *result_rule_override_operand_rules[];
+
 #endif

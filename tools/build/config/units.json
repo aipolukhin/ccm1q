@@ -5674,8 +5674,8 @@
       ]
     },
     {
-      "link_key": "emit_label_symbol",
-      "file": "output/emit_label_symbol.c",
+      "link_key": "emit_internal_code_label",
+      "file": "output/emit_internal_code_label.c",
       "include_profile": [
         "compiler-records"
       ]

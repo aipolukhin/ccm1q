@@ -99,7 +99,7 @@ void switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch
         compare_node = backend_copy_expression_node(selector);
         single_constant = make_typed_constant(shifted_value, &selector_type);
         compare_node = make_binary_node(compare_opcode, compare_node, single_constant, int_type_header);
-        emit_conditional_branch(&compare_node->type_header, target_label, target_label == default_label ? str_default : comment_text);
+        emit_conditional_branch(compare_node, target_label, target_label == default_label ? str_default : comment_text);
         if ( target_label == default_label )
         {
           lib_fputs(case_comment_indent, asm_output);
@@ -118,7 +118,7 @@ void switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch
           compare_node = backend_copy_expression_node(selector);
           low_constant = make_typed_constant(shifted_value, &selector_type);
           compare_node = make_binary_node(EXPR_LESS, compare_node, low_constant, int_type_header);
-          emit_conditional_branch(&compare_node->type_header, default_label, str_default);
+          emit_conditional_branch(compare_node, default_label, str_default);
         }
         run_last = switch_case_value(&cursor);
         shifted_value = run_last >> value_shift;
@@ -141,7 +141,7 @@ void switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch
         compare_node = backend_copy_expression_node(selector);
         run_constant = make_typed_constant(shifted_value, &selector_type);
         compare_node = make_binary_node(compare_opcode, compare_node, run_constant, int_type_header);
-        emit_conditional_branch(&compare_node->type_header, target_label, target_label == default_label ? str_default : comment_text);
+        emit_conditional_branch(compare_node, target_label, target_label == default_label ? str_default : comment_text);
         if ( target_label == default_label )
         {
           lib_fputs(cases_comment_indent, asm_output);

@@ -3,7 +3,6 @@
 
 extern SdsBasicBlock *unit_block;
 int genblk(SdsBasicBlock *first_block);
-int init_generation(struct SdsBasicBlock *);
 int flush_unit_block(void)
 {
   if ( (SdsBasicBlock *)current_block != unit_block )

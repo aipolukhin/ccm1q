@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "listing_text.h"
 #include "stream_io.h"
 #include "compiler_operators.h"
 #include "expression_listing.h"
@@ -12,12 +13,9 @@ extern char str_s[];
 extern char side_expression_label[];
 extern char expression_type_comment_separator[];
 extern char str_side_expression[];
-unsigned int hex_text_slot_b(int);
 int dump_type_line(SdsExpression *node, int indent, FILE *stream, const char *symbol);
 extern char conditional_type_dump_then[];
 extern char conditional_type_dump_else[];
-unsigned int hex_text_slot_c(unsigned int);
-char *hex_byte_text(char *Buffer, int);
 void side_expression(SdsExpression *tree, int indent, FILE *stream)
 {
   if ( !tree )
@@ -42,7 +40,7 @@ void side_expression(SdsExpression *tree, int indent, FILE *stream)
   if ( backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY )
   {
     side_expression(tree->left_operand, indent + 2, stream);
-    const char *text = (const char *)hex_text_slot_b(opcode);
+    const char *text = hex_text_slot_b(opcode);
     dump_type_line(tree, indent, stream, text);
     side_expression(tree->right_operand, indent + 2, stream);
     return;
@@ -60,7 +58,7 @@ void side_expression(SdsExpression *tree, int indent, FILE *stream)
   dump_type_line(tree, indent, stream, 0);
   int unary = (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) != 0;
   char opcode_text[28];
-  const char *text = unary ? (const char *)hex_text_slot_c(opcode) : hex_byte_text(opcode_text, opcode);
+  const char *text = unary ? hex_text_slot_c(opcode) : hex_byte_text(opcode_text, opcode);
   lib_fputs(text, stream);
   stream_write_byte(stream, '\n');
   if ( unary )

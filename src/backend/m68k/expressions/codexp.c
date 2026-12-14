@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "m68k_conditions.h"
 #include "type_queries.h"
 #include "m68k_selection.h"
 #include "driver_diagnostics.h"
@@ -10,7 +11,6 @@
 
 extern unsigned int ccm_busy_register_mask;
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
-SdsDerivationEntry *condition_code(SdsTypeHeader *, int *);
 extern char str_codexp[];
 void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
 {
@@ -55,7 +55,7 @@ void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
       }
       else
       {
-        condition_code(expression_tree, 0);
+        condition_code(codegen_expression_root, 0);
       }
     }
     else

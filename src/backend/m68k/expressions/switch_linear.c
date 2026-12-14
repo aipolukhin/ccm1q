@@ -45,7 +45,7 @@ void switch_linear(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block,
       SdsExpression *condition = make_binary_node(EXPR_EQUAL, copy, constant, &int_type_header);
       char comment[68];
       lib_sprintf(comment, str_case_0x, value << shift, value << shift);
-      emit_conditional_branch(&condition->type_header, label, comment);
+      emit_conditional_branch(condition, label, comment);
     }
   }
 

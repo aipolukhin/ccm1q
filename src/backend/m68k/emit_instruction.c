@@ -39,11 +39,9 @@ extern SdsTypeHeader left_operand_type;
 extern SdsTypeHeader right_operand_type;
 int restore_registers(int);
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
-int invalidate_reuse_through(int);
 int invalidate_memory_class(int write_type_class);
 extern char str_return_from_inst_en_0x[];
 extern char str_paren_colon_newline[];
-SdsReuseEntry *invalidate_flagged_expressions(unsigned short);
 extern char str_inst_data[];
 extern char str_coding[];
 extern FILE error_output_file;
@@ -151,7 +149,7 @@ static int emit_matched_rule(SdsExpression *node, SdsInstructionRule *candidate_
     {
       if ( left_node->opcode == EXPR_INDIRECTION && (left_node->flags & 3) != 0 )
       {
-        invalidate_reuse_through((int)left_node);
+        invalidate_reuse_through(left_node);
       }
       else if ( (left_node->flags & 4) != 0 )
       {
@@ -195,7 +193,7 @@ static int emit_matched_rule(SdsExpression *node, SdsInstructionRule *candidate_
     if ( ccm_internal_stack_adjustment )
     {
       backend_invalidate_register_mask(ccm_internal_stack_adjustment);
-      invalidate_flagged_expressions(8u);
+      invalidate_flagged_expressions(EXPR_STACK_OFFSET);
     }
     ccm_release_tree_registers(left_node);
     node->opcode = EXPR_NO_VALUE;

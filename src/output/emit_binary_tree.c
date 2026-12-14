@@ -181,7 +181,7 @@ void emit_binary_tree(
       {
         case 0:
           compare_node->opcode = EXPR_NOT_EQUAL;
-          emit_conditional_branch(&compare_node->type_header, default_label, str_default);
+          emit_conditional_branch(compare_node, default_label, str_default);
           case_target = switch_case_target(&run_first);
           emit_jump_to_label(branch_always_code, case_target->emission_label, comment_text);
           break;
@@ -190,12 +190,12 @@ void emit_binary_tree(
           {
             compare_node->opcode = EXPR_EQUAL;
             case_target = switch_case_target(&run_first);
-            emit_conditional_branch(&compare_node->type_header, case_target->emission_label, comment_text);
+            emit_conditional_branch(compare_node, case_target->emission_label, comment_text);
           }
           else
           {
             compare_node->opcode = EXPR_GREATER;
-            emit_conditional_branch(&compare_node->type_header, default_label, str_default);
+            emit_conditional_branch(compare_node, default_label, str_default);
             case_target = switch_case_target(&run_first);
             case_label_high = case_target->emission_label;
             switch_case_value(&run_first);
@@ -213,11 +213,11 @@ void emit_binary_tree(
           {
             compare_node->opcode = EXPR_EQUAL;
             case_target = switch_case_target(&run_first);
-            emit_conditional_branch(&compare_node->type_header, case_target->emission_label, comment_text);
+            emit_conditional_branch(compare_node, case_target->emission_label, comment_text);
           }
           else
           {
-            emit_conditional_branch(&compare_node->type_header, default_label, str_default);
+            emit_conditional_branch(compare_node, default_label, str_default);
             case_target = switch_case_target(&run_first);
             case_label_low = case_target->emission_label;
             switch_case_value(&run_first);
@@ -238,7 +238,7 @@ void emit_binary_tree(
             low_comment_value = switch_case_value(&low);
             lib_sprintf(comment_text, str_case_0x, low_comment_value, low_comment_hex);
             case_target = switch_case_target(&low);
-            emit_conditional_branch(&compare_node->type_header, case_target->emission_label, comment_text);
+            emit_conditional_branch(compare_node, case_target->emission_label, comment_text);
           }
           else if ( above_high_bound == above_low_bound )
           {
@@ -247,7 +247,7 @@ void emit_binary_tree(
             high_comment_value = switch_case_value(&high);
             lib_sprintf(comment_text, str_case_0x, high_comment_value, high_comment_hex);
             case_target = switch_case_target(&high);
-            emit_conditional_branch(&compare_node->type_header, case_target->emission_label, comment_text);
+            emit_conditional_branch(compare_node, case_target->emission_label, comment_text);
             above_done = 1;
           }
           else
@@ -262,7 +262,7 @@ void emit_binary_tree(
             else
               split_low_text = below_low_bound << shift;
             lib_sprintf(comment_text, str_0x_0x, split_low_text, split_high_text);
-            emit_conditional_branch(&compare_node->type_header, below_label, comment_text);
+            emit_conditional_branch(compare_node, below_label, comment_text);
           }
           middle_comment_hex = switch_case_value(&run_first);
           middle_comment_value = switch_case_value(&run_first);
@@ -323,7 +323,7 @@ void emit_binary_tree(
       }
       run_first_test = switch_case_value(&run_first);
       if ( run_first_test != low_bound )
-        emit_conditional_branch(&compare_node->type_header, below_label, comment_text);
+        emit_conditional_branch(compare_node, below_label, comment_text);
       compare_node = backend_copy_expression_node(selector);
       run_last_compare_word = switch_case_value(&run_last);
       run_last_constant = make_typed_constant(run_last_compare_word >> shift, &selector_type);
@@ -367,7 +367,7 @@ void emit_binary_tree(
         }
       }
       if ((unsigned int)switch_case_value(&run_last) != high_bound)
-        emit_conditional_branch(&compare_node->type_header, above_label, comment_text);
+        emit_conditional_branch(compare_node, above_label, comment_text);
       if ( above_kind >= 0 )
       {
         run_jump_comment_last_hex = switch_case_value(&run_last);

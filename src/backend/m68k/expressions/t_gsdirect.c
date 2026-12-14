@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "instruction_rules.h"
+#include "register_reuse.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
 #include "register_text.h"
@@ -11,9 +13,6 @@ extern char dc_byte_text[];
 extern char dc_word_text[];
 extern char dc_long_text[];
 extern char str_t_gsdirect[];
-int spill_temporary_register(int);
-extern char d1_operand_rule;
-extern char a0_operand_rule;
 int ccm_new_internal_name_id(void);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_move_l[];
@@ -64,8 +63,8 @@ char *t_gsdirect(const SdsExpression *selector, unsigned int offsets_label, unsi
       report_internal_error(str_t_gsdirect);
       break;
   }
-  spill_temporary_register((int)&d1_operand_rule);
-  spill_temporary_register((int)&a0_operand_rule);
+  spill_temporary_register(&d1_operand_rule);
+  spill_temporary_register(&a0_operand_rule);
   loop_label = ccm_new_internal_name_id();
   search_label = ccm_new_internal_name_id();
   values_text = format_internal_label(values_label);

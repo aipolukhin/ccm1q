@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "listing_text.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 
-char *hex_text_slot_a(int number);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char type_dump_comment_prefix[];
 int print_hex_word(FILE *Stream, int);

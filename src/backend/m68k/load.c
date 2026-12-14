@@ -15,7 +15,6 @@ extern FILE debug_output_file;
 extern char str_flags_0x[];
 SdsExpression *backend_copy_expression_node(const void *);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
-void reuse_register_value(unsigned int);
 extern int conflict_register_mask;
 extern unsigned int register_masks[24];
 extern SdsVirtualPool *node_pool;
@@ -111,7 +110,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
     if ( load_opcode != EXPR_REGISTER && (effective_flags & 0x80u) == 0 )
     {
       copy_expression_record(&node_before, node);
-      reuse_register_value((unsigned int)node);
+      reuse_register_value(node);
       if ( node->opcode == EXPR_REGISTER )
       {
         loaded_register = node->register_id;

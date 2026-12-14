@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "register_reuse.h"
 #include "expression_operands.h"
 #include "register_text.h"
 #include "options_file.h"
@@ -12,30 +13,26 @@ int dump_expression_node(int);
 extern SdsReuseEntry *reuse_entries;
 extern char str_invexp1[];
 int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
-SdsReuseEntry *invalidate_reuse_of(int invalid_expression)
+void invalidate_reuse_of(const SdsExpression *invalid_expression)
 {
-  SdsReuseEntry *result;
   SdsReuseEntry *next;
   SdsReuseEntry *entry;
 
   if ( compiler_options.trace_instruction_selection )
   {
     lib_printf(str_invexp1_en);
-    print_hex_word(&debug_output_file, invalid_expression);
+    print_hex_word(&debug_output_file, (int)invalid_expression);
     lib_printf(invalidated_register_trace_end);
-    dump_expression_node(invalid_expression);
+    dump_expression_node((int)invalid_expression);
   }
-  result = reuse_entries;
   for ( entry = reuse_entries; entry; entry = next )
   {
     next = entry->next;
-    if ( count_expression_occurrences(entry->expression, (const SdsExpression *)invalid_expression) )
+    if ( count_expression_occurrences(entry->expression, invalid_expression) )
     {
       if ( compiler_options.trace_instruction_selection )
         lib_printf(str_invexp1, register_names[entry->register_id]);
       reuse_list_remove(&reuse_entries, entry);
     }
-    result = next;
   }
-  return result;
 }

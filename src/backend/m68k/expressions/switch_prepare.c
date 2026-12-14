@@ -21,7 +21,7 @@ int switch_prepare(SdsSourceFlowBlock *block, unsigned int *base_out, int *bias_
   SdsTypeHeader *destination;
   SdsTypeHeader target_type;
   SdsTypeHeader *type_header;
-  SdsTypeHeader *selector_copy;
+  SdsExpression *selector_copy;
   unsigned int default_label;
   int bias;
 
@@ -55,17 +55,17 @@ int switch_prepare(SdsSourceFlowBlock *block, unsigned int *base_out, int *bias_
     t_gror(destination, bias);
   if ( *base_out )
   {
-    selector_copy = (SdsTypeHeader *)backend_copy_expression_node(destination);
+    selector_copy = backend_copy_expression_node(destination);
     base_constant = make_typed_constant(*base_out, (unsigned int *)&target_type);
     negated_base = make_negate(base_constant);
-    selector_copy = (SdsTypeHeader *)make_assignment(EXPR_ADD_ASSIGN, (SdsExpression *)selector_copy, negated_base);
-    codexp(0, selector_copy);
+    selector_copy = make_assignment(EXPR_ADD_ASSIGN, selector_copy, negated_base);
+    codexp(0, &selector_copy->type_header);
   }
   if ( bias && range->subtract_before_shift )
     t_gror(destination, bias);
-  selector_copy = (SdsTypeHeader *)backend_copy_expression_node(destination);
+  selector_copy = backend_copy_expression_node(destination);
   limit_constant = make_typed_constant(range->span, (unsigned int *)&target_type);
-  selector_copy = (SdsTypeHeader *)make_binary_node(EXPR_GREATER, selector_copy, limit_constant, &target_type);
+  selector_copy = make_binary_node(EXPR_GREATER, selector_copy, limit_constant, &target_type);
   default_label = block->branch_target->emission_label;
   emit_conditional_branch(selector_copy, default_label, str_default);
   return bias;

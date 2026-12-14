@@ -520,7 +520,7 @@ jump_on_condition
 jump_pair_first_label
 jump_pair_second_label
 negate_in_place
-emit_label_symbol
+emit_internal_code_label
 analyze_flow
 find_inv_lives
 first_statement_with_use

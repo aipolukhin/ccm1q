@@ -1,13 +1,12 @@
 #include "compiler_abi.h"
+#include "m68k_conditions.h"
 #include "assembly_output.h"
 
-int condition_code(SdsTypeHeader *condition, int jump_pair);
 int set_statement_position(SdsSymbol *);
-unsigned int emit_pending_label(unsigned int, unsigned int, int);
-void emit_folded_exit(SdsSymbol *statement, SdsTypeHeader *condition, unsigned int target_label, char *branch_comment)
+void emit_folded_exit(SdsSymbol *statement, SdsExpression *condition, unsigned int target_label, char *branch_comment)
 {
-  unsigned int jump_pair[2] = { target_label, 0 };
-  int branch_code = condition_code(condition, (int)jump_pair);
+  int jump_pair[2] = { target_label, 0 };
+  int branch_code = condition_code(condition, jump_pair);
   if ( statement )
   {
     set_statement_position(statement);

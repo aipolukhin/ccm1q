@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "listing_text.h"
 #include "expression_operands.h"
 #include "label_text.h"
 #include "register_text.h"
@@ -25,7 +26,6 @@ extern char str_ereg_unchosen[];
 extern char pc_relative_operand_prefix[];
 extern char symbol_addend_format[];
 extern char stack_value_text[];
-char *hex_byte_text(char *buffer, int);
 
 void print_expression_tree(FILE *stream, SdsExpression *node)
 {

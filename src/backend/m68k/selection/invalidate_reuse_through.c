@@ -1,17 +1,16 @@
 #include "compiler_abi.h"
+#include "register_reuse.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "memory_options.h"
 #include "compiler_operators.h"
 
-int invalidate_reuse_of(int);
 extern SdsReuseEntry *reuse_entries;
 SdsExpression *backend_copy_expression_node(const void *);
 extern SdsVirtualPool *node_pool;
-int invalidate_reuse_through(int invalid_through)
+void invalidate_reuse_through(const SdsExpression *indirection)
 {
-  int result;
   SdsTypeHeader register_type;
   SdsExpression *operand;
   SdsReuseEntry *entry_match;
@@ -19,12 +18,9 @@ int invalidate_reuse_through(int invalid_through)
   SdsExpression *operand_copy;
   int register_number;
   SdsExpression *indirection_copy;
-  const SdsExpression *indirection;
 
-  invalidate_reuse_of(invalid_through);
-  indirection = (const SdsExpression *)invalid_through;
-  result = (signed char)indirection->opcode;
-  if ( result == EXPR_INDIRECTION )
+  invalidate_reuse_of(indirection);
+  if (indirection->opcode == EXPR_INDIRECTION)
   {
     indirection_copy = 0;
     operand = indirection->left_operand;
@@ -32,7 +28,6 @@ int invalidate_reuse_through(int invalid_through)
     {
       register_number = operand->register_id;
       register_type = operand->type_header;
-      result = (int)reuse_entries;
       for ( entry = reuse_entries; entry; entry = entry->next )
       {
         entry_match = entry;
@@ -44,19 +39,17 @@ int invalidate_reuse_through(int invalid_through)
           }
           else
           {
-            indirection_copy = backend_copy_expression_node((const void *)invalid_through);
+            indirection_copy = backend_copy_expression_node(indirection);
             operand_copy = backend_copy_expression_node(entry_match->expression);
             indirection_copy->left_operand = operand_copy;
           }
           operand_copy->type_header = register_type;
-          invalidate_reuse_of((int)indirection_copy);
+          invalidate_reuse_of(indirection_copy);
         }
-        result = (int)entry->next;
       }
     }
     else
     {
-      result = (int)reuse_entries;
       for ( entry = reuse_entries; entry; entry = entry->next )
       {
         if ( same_expression(operand, entry->expression) )
@@ -67,17 +60,15 @@ int invalidate_reuse_through(int invalid_through)
           }
           else
           {
-            indirection_copy = backend_copy_expression_node((const void *)invalid_through);
+            indirection_copy = backend_copy_expression_node(indirection);
             operand_copy = make_register_node(entry->register_id, &operand->type_header);
             indirection_copy->left_operand = operand_copy;
           }
-          invalidate_reuse_through((int)indirection_copy);
+          invalidate_reuse_through(indirection_copy);
         }
-        result = (int)entry->next;
       }
     }
     if ( indirection_copy )
-      return vfree(node_pool, (unsigned int)indirection_copy);
+      vfree(node_pool, (unsigned int)indirection_copy);
   }
-  return result;
 }

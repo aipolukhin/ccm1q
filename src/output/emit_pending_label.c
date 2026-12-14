@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "assembly_output.h"
 
-int emit_pending_label(int current_label, int pending, int statement_label)
+unsigned int emit_pending_label(unsigned int current_label, unsigned int pending, int statement_label)
 {
   if ( pending && pending != current_label )
   {

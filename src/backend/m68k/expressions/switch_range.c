@@ -30,7 +30,7 @@ int switch_range(SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range)
   SdsExpression *node;
   SdsTypeHeader target_type;
   SdsTypeHeader *type_header;
-  SdsTypeHeader *limit_compare;
+  SdsExpression *limit_compare;
 
   node = block->branch_expression;
   type_header = &node->type_header;
@@ -57,9 +57,9 @@ int switch_range(SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range)
     SdsTypeHeader range_type = {
       .kind_qualifiers = integer_class_of_size(range->entry_bytes) | CCM1Q_TYPE_UNSIGNED
     };
-    limit_compare = (SdsTypeHeader *)backend_copy_expression_node(node);
+    limit_compare = backend_copy_expression_node(node);
     limit_constant = make_typed_constant(high_bound, (unsigned int *)&target_type);
-    limit_compare = (SdsTypeHeader *)make_binary_node(EXPR_GREATER_EQUAL, limit_compare, limit_constant, int_type_header);
+    limit_compare = make_binary_node(EXPR_GREATER_EQUAL, limit_compare, limit_constant, int_type_header);
     emit_conditional_branch(limit_compare, block->branch_target->emission_label, str_default);
     old_mask = register_masks[node->register_id];
     target_type = range_type;

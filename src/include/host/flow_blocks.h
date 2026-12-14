@@ -79,4 +79,6 @@ extern SdsSourceNeighborChunk *pred_chunk_free_list;
 extern SdsSourceFlowBlock *invariant_analysis_first_block;
 #endif
 
+void init_generation(SdsBasicBlock *resume_block);
+
 #endif

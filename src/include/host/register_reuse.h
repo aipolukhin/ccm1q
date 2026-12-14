@@ -23,4 +23,11 @@ void close_call_spills(SdsExpression *tree);
 void claim_reused_registers_in_tree(SdsExpression *tree, int skip_search, int parent_opcode,
                                     int operand_in_place);
 
+void reuse_entries_clear(int reset_pool);
+void reuse_register_value(SdsExpression *node);
+void invalidate_reuse_of(const SdsExpression *expression);
+void invalidate_flagged_expressions(unsigned short node_flags);
+void spill_temporary_register(SdsInstructionRule *rule);
+void invalidate_reuse_through(const SdsExpression *expression);
+
 #endif

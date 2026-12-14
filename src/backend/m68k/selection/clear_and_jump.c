@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "register_reuse.h"
 #include "assembly_output.h"
 
-void reuse_entries_clear(int);
 void clear_and_jump(int condition, int label_number, char *suffix)
 {
   reuse_entries_clear(0);

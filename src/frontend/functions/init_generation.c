@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "register_reuse.h"
 #include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "ir_action_codes.h"
@@ -23,12 +24,10 @@ void reset_pred_chunk_free_list(void);
 extern char str_initgen[];
 int new_block(void);
 void reset_listing_action_state(void);
-int reuse_entries_clear(int);
 extern char shift_registers;
-int init_generation(struct SdsBasicBlock *resume_block)
+void init_generation(SdsBasicBlock *resume_block)
 {
   int new_unit_block;
-  int reuse_reset_result;
   SdsBasicBlock *predecessor;
 
   reset_analysis_state();
@@ -85,7 +84,6 @@ int init_generation(struct SdsBasicBlock *resume_block)
     current_block = (SdsSourceFlowBlock *)unit_block;
   }
   reset_listing_action_state();
-  reuse_reset_result = reuse_entries_clear(1);
+  reuse_entries_clear(1);
   shift_registers = 0;
-  return reuse_reset_result;
 }

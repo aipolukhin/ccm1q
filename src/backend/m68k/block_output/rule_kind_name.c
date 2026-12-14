@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "listing_text.h"
 
 extern char assign_operator_text[];
 extern char add_assign_operator_text[];
@@ -27,7 +28,6 @@ extern char less_operator_text[];
 extern char greater_operator_text[];
 extern char less_equal_operator_text[];
 extern char greater_equal_operator_text[];
-int hex_byte_text(char *Buffer, int);
 extern char rule_kind_hex_buffer[24];
 char *rule_kind_name(int rule_kind)
 {
@@ -119,7 +119,7 @@ char *rule_kind_name(int rule_kind)
       name = greater_equal_operator_text;
       break;
     default:
-      name = (char *)hex_byte_text(rule_kind_hex_buffer, rule_kind);
+      name = hex_byte_text(rule_kind_hex_buffer, rule_kind);
       break;
   }
   return name;

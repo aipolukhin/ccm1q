@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "flow_blocks.h"
 #include "object_type_encoding.h"
 #include "assembly_output.h"
 #include "symbol_kinds.h"
@@ -22,7 +23,6 @@ int declaration_statement(int scope_kind, int initializer_flags);
 void cxx_finalize_translation_unit(void);
 int genblk(struct SdsBasicBlock *first_block);
 extern struct SdsBasicBlock *unit_block;
-int init_generation(struct SdsBasicBlock *resume_block);
 extern char duplicate_expressions_message[];
 extern int duplicate_expression_detected;
 extern int current_section;

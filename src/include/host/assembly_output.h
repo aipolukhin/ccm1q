@@ -23,7 +23,6 @@ void emit_bit_field_fill(unsigned int count);
 void emit_labelled_block(const char *name, int alignment, unsigned int size);
 void emit_data_word(int section, unsigned int value, int size);
 
-void emit_conditional_branch(SdsTypeHeader *condition, unsigned int target, const char *comment);
 void emit_jump_to_label(int condition, unsigned int target, const char *comment);
 void emit_target_options(void);
 void open_assembly_output(void);
@@ -31,5 +30,10 @@ void listing_note_label(const char *name, int is_definition);
 void peep_flush_pending_label(void);
 void peep_flush_pending_text(void);
 void rputs(const char *text, CompilerStream *stream);
+
+void emit_internal_code_label(unsigned int label);
+unsigned int emit_pending_label(unsigned int current_label, unsigned int label, int statement_label);
+void emit_conditional_branch(SdsExpression *condition, unsigned int target_label, const char *comment);
+void emit_folded_exit(SdsSymbol *statement, SdsExpression *condition, unsigned int target_label, char *comment);
 
 #endif

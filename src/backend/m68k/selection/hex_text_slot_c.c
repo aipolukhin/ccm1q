@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "listing_text.h"
 
-char *hex_byte_text(char *Buffer, int);
 extern char third_hex_text_buffer[24];
 char *hex_text_slot_c(int number)
 {

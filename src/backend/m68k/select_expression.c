@@ -49,7 +49,6 @@ extern char str_crunch_notcrunched[];
 extern char ccm_drop_left_fragment;
 int backend_lower_condition_selector(int condition_code, signed char type_class, int *auxiliary_output);
 SdsInstructionRule **backend_condition_preparation_rules(void);
-int spill_temporary_register(int);
 int ccm_any_register_rule_free(SdsInstructionRule **records);
 void ccm_spill_all_temporaries(void);
 SdsInstructionRule **backend_alternate_preparation_rules(void);
@@ -82,7 +81,6 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int);
 extern char str_crunch_3[];
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
 int ccm_new_internal_name_id(void);
-void *negate_in_place(void *);
 void jump_on_condition(int, int, char *Source);
 extern char str_empty_inverted_jump[4];
 int jump_pair_first_label(int);
@@ -90,7 +88,6 @@ extern char str_empty_second_operand_jump[4];
 int jump_pair_second_label(unsigned int labels[2]);
 void clear_and_jump(int, int, char *Source);
 extern char str_empty_always_jump[4];
-int emit_label_symbol(int, int);
 extern char str_empty_selected_jump[4];
 extern char str_empty_inverted_jump_2[4];
 SdsInstructionRule *backend_select_arm_result_rule(int type_class, int *requires_nonregister_path);
@@ -135,7 +132,7 @@ static void prepare_condition_registers(SdsInstructionRule **rules)
   if (!rules)
     ccm_spill_all_temporaries();
   else if (!ccm_any_register_rule_free(rules))
-    spill_temporary_register((int)*rules);
+    spill_temporary_register(*rules);
 }
 
 static int narrow_masked_operand(SdsExpression *node, SdsExpression *snapshot)
@@ -481,7 +478,7 @@ static void emit_conditional_expression(SdsExpression *node, SdsExpression *snap
           end_nested_output(saved_stack);
           second_jump_label = jump_pair_second_label((unsigned int *)jump_pair);
           clear_and_jump(branch_always_code, second_jump_label, str_empty_always_jump);
-          emit_label_symbol(branch_label, 8);
+          emit_internal_code_label(branch_label);
           saved_stack = begin_nested_output();
           true_condition = test_condition(false_arm, jump_pair);
           end_nested_output(saved_stack);
@@ -567,7 +564,7 @@ static void emit_conditional_expression(SdsExpression *node, SdsExpression *snap
     copy_expression_record(snapshot, node);
     join_label = ccm_new_internal_name_id();
     clear_and_jump(branch_always_code, join_label, str_empty_join_jump);
-    emit_label_symbol(branch_label, 8);
+    emit_internal_code_label(branch_label);
     if ( false_arm )
     {
       saved_stack = begin_nested_output();
@@ -618,7 +615,7 @@ static void emit_conditional_expression(SdsExpression *node, SdsExpression *snap
       node->opcode = EXPR_VOID;
       copy_expression_record(snapshot, node);
     }
-    emit_label_symbol(join_label, 8);
+    emit_internal_code_label(join_label);
   }
 }
 
@@ -836,46 +833,318 @@ static void emit_parent_rule(SdsExpression *node, SdsExpression *snapshot,
   copy_expression_record(snapshot, node);
 }
 
-int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request_flags,
+static void swap_selected_operands(SdsExpression *node, SdsExpression *snapshot)
+{
+  node->left_operand = snapshot->right_operand;
+  node->right_operand = snapshot->left_operand;
+  copy_expression_record(snapshot, node);
+}
+
+static int rewrite_test_expression(SdsExpression *node, SdsExpression *snapshot, int opcode)
+{
+  SdsExpression *negated;
+  SdsTypeHeader type;
+
+  if (opcode == EXPR_BITWISE_AND && backend_parent_rules_by_opcode[EXPR_TEST_BIT]) {
+    node->opcode = EXPR_TEST_BIT;
+    copy_expression_record(snapshot, node);
+    return EXPR_TEST_BIT;
+  }
+  if (opcode == EXPR_ADD && snapshot->right_operand->opcode == EXPR_NEGATE) {
+    negated = snapshot->right_operand;
+    copy_type_header(&type, &negated->type_header);
+    copy_expression_record(negated, negated->left_operand);
+    copy_type_header(&negated->type_header, &type);
+    node->opcode = EXPR_NOT_EQUAL;
+    copy_type_header(&node->type_header, int_type_header);
+    copy_expression_record(snapshot, node);
+    return EXPR_NOT_EQUAL;
+  }
+  return opcode;
+}
+
+static int materialize_converted_operation(SdsExpression *node, SdsExpression *snapshot, int opcode)
+{
+  int result_class = backend_type_class(&snapshot->type_header);
+  int first_class = backend_type_class(&snapshot->left_operand->type_header);
+  int binary = (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0;
+  int second_class;
+  SdsExpression *load_expression;
+
+  if (binary)
+    second_class = backend_type_class(&snapshot->right_operand->type_header);
+  if (!backend_normalized_opcodes[opcode])
+    return 0;
+  if ((opcode != EXPR_CONVERT || !register_class_conversion(first_class, result_class)) &&
+      (!binary || !binary_float_conversion(opcode, first_class, second_class)))
+    return 0;
+
+  prepare_expression_operands(node);
+  load_expression = make_register_load(backend_copy_expression_node(node), 0xFFFFFFFFu);
+  copy_expression_record(node, load_expression);
+  copy_expression_record(snapshot, node);
+  return 1;
+}
+
+static int normalize_in_register(int opcode, const SdsExpression *snapshot)
+{
+  return backend_normalized_opcodes[opcode] ||
+         (opcode == EXPR_COMPARE && (snapshot->comparison_options & COMPARE_REGISTER_OPERAND));
+}
+
+/* Reuse the surrounding assignment's address register when the source fits. */
+static int try_address_assignment(SdsExpression *node, SdsExpression *snapshot,
+                                   const struct SelectionContext *context,
+                                   SdsExpression *const *operand_slot)
+{
+  SdsExpression *destination;
+  SdsExpression *load;
+  SdsTypeHeader type;
+
+  if (!ccm_is_address_register_id(-1) || !simple_address_operand(node) ||
+      context->opcode != EXPR_ASSIGN || !operand_slot)
+    return 0;
+  destination = *operand_slot;
+  if (destination->opcode != EXPR_REGISTER || !ccm_is_address_register_id(destination->register_id))
+    return 0;
+
+  copy_type_header(&type, &destination->type_header);
+  load = make_binary_node(EXPR_ASSIGN, backend_copy_expression_node(destination), node, &type);
+  select_expression(load, 0, context->flags, 0, EXPR_ASSIGN, operand_slot);
+  copy_expression_record(node, load);
+  copy_expression_record(snapshot, node);
+  return 1;
+}
+
+static int select_register_operation(SdsExpression *node, SdsExpression *snapshot, int opcode,
+                                      SdsInstructionRule *rule, int request_flags, int track_context,
+                                      int *children_prepared)
+{
+  SdsExpression *operand;
+  SdsInstructionRule *operand_rule;
+  unsigned short allowed_classes;
+  int right_opcode;
+
+  if (opcode == EXPR_ADD || opcode == EXPR_MULTIPLY || opcode == EXPR_BITWISE_AND ||
+      opcode == EXPR_BITWISE_XOR || opcode == EXPR_BITWISE_OR) {
+    right_opcode = (signed char)snapshot->right_operand->opcode;
+    if (right_opcode != EXPR_REGISTER && right_opcode != EXPR_NEGATE && right_opcode != EXPR_CONSTANT) {
+      if (snapshot->left_operand->opcode == EXPR_REGISTER ||
+          (track_context &&
+           find_reused_register(snapshot->left_operand, request_flags & M68K_SELECT_KEEP_ASSIGNMENT,
+                                SDS_REUSE_CHECK_REGISTER, (signed char)snapshot->opcode, 1) != -1))
+        swap_selected_operands(node, snapshot);
+    }
+  }
+
+  if ((backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) &&
+      (snapshot->left_operand->opcode == EXPR_CONSTANT || snapshot->left_operand->opcode == EXPR_SYMBOL)) {
+    select_expression(snapshot->right_operand, 0, 0, 0, (signed char)snapshot->opcode, &snapshot->left_operand);
+    if (track_context)
+      find_reused_register(snapshot->left_operand, request_flags & M68K_SELECT_KEEP_ASSIGNMENT,
+                           SDS_REUSE_USE_REGISTER, (signed char)snapshot->opcode, 1);
+    *children_prepared = 1;
+  }
+  if (ccm_is_temporary_register_node(snapshot->left_operand)) {
+    operand = snapshot->left_operand;
+  } else if ((opcode == EXPR_ADD || opcode == EXPR_BITWISE_AND || opcode == EXPR_BITWISE_OR ||
+              opcode == EXPR_BITWISE_XOR) && ccm_is_temporary_register_node(snapshot->right_operand)) {
+    operand = snapshot->right_operand;
+    node->right_operand = snapshot->left_operand;
+  } else {
+    operand = make_register_load(snapshot->left_operand, 0xFFFFFFFFu);
+  }
+  opcode = opcode == EXPR_COMPARE ? EXPR_COMPARE_REGISTER : backend_normalized_opcodes[opcode];
+  node->opcode = opcode;
+  node->flags = 0;
+  node->left_operand = operand;
+  copy_expression_record(snapshot, node);
+
+  if (*children_prepared) {
+    operand_rule = rule;
+    if (!rule ||
+        (allowed_classes = backend_opcode_register_classes[opcode], !allowed_classes) ||
+        !((unsigned short)register_type_class_masks[rule->opcode_dependent_aux] & allowed_classes))
+      operand_rule = 0;
+    select_expression(snapshot->left_operand, operand_rule, M68K_SELECT_KEEP_ASSIGNMENT, 0,
+                      (signed char)snapshot->opcode, 0);
+  }
+  return opcode;
+}
+
+static int split_reusable_compound_assignment(SdsExpression *node, SdsExpression *snapshot, int opcode,
+                                              int request_flags, int track_context)
+{
+  SdsExpression *operation;
+  int right_opcode;
+
+  if (!split_constant_compound_assignments || opcode == EXPR_ASSIGN ||
+      !(backend_opcode_class_flags[opcode] & EXPR_CLASS_ASSIGNMENT))
+    return opcode;
+  right_opcode = (signed char)snapshot->right_operand->opcode;
+  if (!(backend_opcode_class_flags[right_opcode] & EXPR_CLASS_LEAF) ||
+      snapshot->left_operand->opcode != EXPR_INDIRECTION || !track_context ||
+      find_reused_register(snapshot->left_operand, request_flags & M68K_SELECT_KEEP_ASSIGNMENT,
+                           SDS_REUSE_FIND_FREE_REGISTER, (signed char)snapshot->opcode, 1) == -1)
+    return opcode;
+
+  operation = backend_copy_expression_node(snapshot);
+  snapshot->right_operand = operation;
+  snapshot->opcode = EXPR_ASSIGN;
+  snapshot->flags = 0;
+  snapshot->left_operand = backend_clone_expression_form(snapshot->left_operand, 0);
+  copy_expression_record(node, snapshot);
+  find_reused_register(operation->left_operand, request_flags & M68K_SELECT_KEEP_ASSIGNMENT,
+                       SDS_REUSE_USE_REGISTER, (signed char)operation->opcode, 1);
+  return EXPR_ASSIGN;
+}
+
+static int normalize_unary_assignment(SdsExpression *node, SdsExpression *snapshot)
+{
+  SdsExpression *right = snapshot->right_operand;
+  int right_opcode = (signed char)right->opcode;
+  int replacement;
+
+  if (right_opcode != EXPR_NEGATE && right_opcode != EXPR_COMPLEMENT)
+    return EXPR_ASSIGN;
+  if (snapshot->left_operand->opcode != EXPR_REGISTER &&
+      !unary_float_conversion(right_opcode, backend_type_class(&right->type_header)))
+    return EXPR_ASSIGN;
+  replacement = backend_normalized_opcodes[right_opcode];
+  if (!replacement)
+    return EXPR_ASSIGN;
+
+  right->opcode = EXPR_ASSIGN;
+  right->right_operand = right->left_operand;
+  copy_type_header(&right->type_header, &snapshot->type_header);
+  right->left_operand = snapshot->left_operand;
+  node->opcode = replacement;
+  node->left_operand = right;
+  copy_expression_record(snapshot, node);
+  return replacement;
+}
+
+/* Return true once the right operand is prepared for its own rule list. */
+static int prepare_assignment_rhs(SdsExpression *node, SdsExpression *snapshot, int track_context)
+{
+  SdsExpression *right = snapshot->right_operand;
+  int opcode;
+  int left_class;
+  int result_class;
+  int binary;
+  int right_class;
+  int conversion = 0;
+  int save_bit_field;
+  int prepared;
+
+  if (!backend_normalized_opcodes[(signed char)right->opcode])
+    return 0;
+  save_bit_field = header_is_bit_field(&snapshot->type_header);
+  copy_expression_record(snapshot, right);
+  opcode = (signed char)snapshot->opcode;
+  result_class = backend_type_class(&snapshot->type_header);
+  left_class = backend_type_class(&snapshot->left_operand->type_header);
+  binary = (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0;
+  if (binary)
+    right_class = backend_type_class(&snapshot->right_operand->type_header);
+  if (opcode == EXPR_CONVERT && !save_bit_field)
+    conversion = register_class_conversion(left_class, result_class);
+  if (!conversion && binary)
+    conversion = binary_float_conversion(opcode, left_class, right_class);
+  prepared = conversion && (conversion == 1 || operand_reusable(node));
+  if (prepared) {
+    prepare_expression_operands(right);
+    if (track_context)
+      find_reused_register(node->left_operand, 1, SDS_REUSE_USE_REGISTER, (signed char)node->opcode, 1);
+  }
+  copy_expression_record(snapshot, node);
+  return prepared;
+}
+
+static int normalize_register_assignment(SdsExpression *node, SdsExpression *snapshot)
+{
+  SdsExpression *destination = snapshot->left_operand;
+  SdsExpression *operation = snapshot->right_operand;
+  SdsExpression *first;
+  SdsExpression *second = 0;
+  SdsExpression *load;
+  SdsTypeHeader destination_type;
+  int register_id;
+  int opcode;
+  int replacement;
+  int first_class;
+  int second_class;
+  int destination_class;
+
+  if (destination->opcode != EXPR_REGISTER)
+    return EXPR_ASSIGN;
+  register_id = destination->register_id;
+  opcode = (signed char)operation->opcode;
+  if (register_id == -1 || (!(backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) && opcode != EXPR_CONVERT))
+    return EXPR_ASSIGN;
+  replacement = backend_normalized_opcodes[opcode];
+  if (!replacement ||
+      !((unsigned short)backend_opcode_register_classes[replacement] & (unsigned short)register_type_class_masks[register_id]) ||
+      !operand_reusable(node) ||
+      (ccm_is_address_register_id(register_id) && simple_address_operand(operation)))
+    return EXPR_ASSIGN;
+
+  first = operation->left_operand;
+  first_class = backend_type_class(&first->type_header);
+  if (opcode != EXPR_CONVERT) {
+    second = operation->right_operand;
+    second_class = backend_type_class(&second->type_header);
+  }
+  copy_type_header(&destination_type, &destination->type_header);
+  destination_class = backend_type_class(&destination_type);
+  if (opcode == EXPR_CONVERT) {
+    if (register_class_conversion(first_class, destination_class) ||
+        backend_type_class(&snapshot->type_header) != destination_class ||
+        backend_type_class(&operation->type_header) != destination_class ||
+        !rule_register_supports(register_id, first_class))
+      return EXPR_ASSIGN;
+  } else {
+    if (second_class != first_class)
+      return EXPR_ASSIGN;
+    if (destination_class != first_class) {
+      destination_type.kind_qualifiers ^= CCM1Q_TYPE_UNSIGNED;
+      if (backend_type_class(&destination_type) != first_class)
+        return EXPR_ASSIGN;
+    }
+    if (binary_float_conversion(opcode, first_class, second_class))
+      return EXPR_ASSIGN;
+  }
+
+  copy_type_header(&destination_type, &first->type_header);
+  copy_type_header(&destination->type_header, &destination_type);
+  load = make_binary_node(EXPR_ASSIGN, destination, first, &destination_type);
+  node->opcode = replacement;
+  node->left_operand = load;
+  if (opcode != EXPR_CONVERT)
+    node->right_operand = second;
+  copy_expression_record(snapshot, node);
+  return replacement;
+}
+
+void select_expression(SdsExpression *node, SdsInstructionRule *rule, int request_flags,
            int *jump_pair, int context_opcode, SdsExpression *const *context_operand_slot)
 {
-  SdsExpression *copied_operand;
-  int queried_type_class_1;
-  int queried_type_class_2;
-  int queried_type_class_3;
-  int queried_type_class_4;
   SdsExpression *snapshot_copy_node;
   SdsExpression *zero_value_node;
   SdsExpression *one_value_node;
   SdsExpression *typed_one_value_node;
-  int result;
   SdsExpression *typed_zero_value_node;
-  int can_swap_operands;
   SdsSymbol *literal_symbol;
   unsigned char condition_probe;
-  SdsInstructionRule *prepared_child_rule;
-  SdsExpression *temporary_assignment_node;
   int children_prepared;
   int use_rhs_rule_list;
-  int right_type_class;
-  int other_opcode;
-  SdsExpression *operand_node;
-  int saved_operand_predicate;
   SdsInstructionRule **condition_rules;
-  int first_type_class;
   bool track_node_context;
-  SdsTypeHeader conversion_type;
-  unsigned int class_size_or_flags;
-  char restore_policy_on_exit;
+  int restore_policy_on_exit = 0;
   SdsExpression *work_node;
-  int replacement_opcode;
-  unsigned short allowed_register_mask;
-  SdsExpression *third_arm;
   SdsInstructionRule *result_rule;
   int opcode;
   SdsExpression *rewritten_operand;
-  SdsExpression *second_operand_node;
-  int operand_register_id;
   SdsExpression snapshot_node;
   struct SelectionContext context = {request_flags, context_opcode};
 
@@ -886,17 +1155,10 @@ int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request
     lib_printf(str_wantpl_0x_flags_0x_jump, rule, request_flags, jump_pair, context_opcode, context_operand_slot);
     dump_expression_node((int)codegen_expression_root);
   }
-  if ( compiler_options.select_volatile_instruction_rules )
-  {
-    if ( get_instruction_rule_mode() || !reads_volatile(node) )
-    {
-      restore_policy_on_exit = 0;
-    }
-    else
-    {
-      restore_policy_on_exit = 1;
-      set_instruction_rule_mode(1);
-    }
+  if (compiler_options.select_volatile_instruction_rules &&
+      !get_instruction_rule_mode() && reads_volatile(node)) {
+    restore_policy_on_exit = 1;
+    set_instruction_rule_mode(1);
   }
   track_node_context = context_opcode != EXPR_CALL_WITH_RESULT_ADDRESS || !context_operand_slot || *context_operand_slot != node;
   if ( track_node_context )
@@ -919,333 +1181,59 @@ int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request
         break;
       children_prepared = 0;
       use_rhs_rule_list = 0;
-      if ( opcode == EXPR_ADD
-        && snapshot_node.left_operand->opcode == EXPR_NEGATE
-        && snapshot_node.right_operand->opcode != EXPR_NEGATE )
-      {
-        work_node = node;
-        node->left_operand = snapshot_node.right_operand;
-        work_node->right_operand = snapshot_node.left_operand;
-        copy_expression_record(&snapshot_node, work_node);
-      }
+      if (opcode == EXPR_ADD && snapshot_node.left_operand->opcode == EXPR_NEGATE &&
+          snapshot_node.right_operand->opcode != EXPR_NEGATE)
+        swap_selected_operands(node, &snapshot_node);
 
-      if (request_flags & M68K_SELECT_TEST_VALUE)
-      {
+      if (request_flags & M68K_SELECT_TEST_VALUE) {
         if (opcode == EXPR_BITWISE_AND)
           opcode = narrow_masked_operand(node, &snapshot_node);
         if (backend_opcode_class_flags[opcode] & EXPR_CLASS_COMPARISON)
           narrow_masked_comparison(node, &snapshot_node);
       }
-      if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF) != 0 || opcode == EXPR_INDIRECTION )
+      if ((backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF) || opcode == EXPR_INDIRECTION)
         break;
-      if ( (request_flags & M68K_SELECT_TEST_VALUE) != 0 && (request_flags & M68K_SELECT_DIRECT_TEST) == 0 )
-      {
-        if ( opcode == EXPR_BITWISE_AND && backend_parent_rules_by_opcode[EXPR_TEST_BIT] )
-        {
-          work_node = node;
-          opcode = EXPR_TEST_BIT;
-          node->opcode = EXPR_TEST_BIT;
-          copy_expression_record(&snapshot_node, work_node);
-        }
-        else if ( opcode == EXPR_ADD )
-        {
-          work_node = snapshot_node.right_operand;
-          if ( snapshot_node.right_operand->opcode == EXPR_NEGATE )
-          {
-            copy_type_header(&conversion_type, &work_node->type_header);
-            copy_expression_record(work_node, work_node->left_operand);
-            copy_type_header(&work_node->type_header, &conversion_type);
-            work_node = node;
-            opcode = EXPR_NOT_EQUAL;
-            node->opcode = EXPR_NOT_EQUAL;
-            copy_type_header(&work_node->type_header, int_type_header);
-            copy_expression_record(&snapshot_node, work_node);
-          }
-        }
-      }
-      class_size_or_flags = backend_type_class(&snapshot_node.type_header);
-      work_node = snapshot_node.left_operand;
-      first_type_class = backend_type_class(&snapshot_node.left_operand->type_header);
-      if ( work_node->opcode == EXPR_REGISTER )
-        operand_register_id = (int)work_node->register_id;
-      else
-        operand_register_id = -1;
-      if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
-        right_type_class = backend_type_class(&snapshot_node.right_operand->type_header);
-      if ( backend_normalized_opcodes[opcode]
-        && (opcode == EXPR_CONVERT && register_class_conversion(first_type_class, class_size_or_flags)
-         || (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 && binary_float_conversion(opcode, first_type_class, right_type_class)) )
-      {
-        prepare_expression_operands(node);
+      if ((request_flags & M68K_SELECT_TEST_VALUE) && !(request_flags & M68K_SELECT_DIRECT_TEST))
+        opcode = rewrite_test_expression(node, &snapshot_node, opcode);
+
+      if (materialize_converted_operation(node, &snapshot_node, opcode)) {
         use_rhs_rule_list = 1;
         children_prepared = 1;
-        rewritten_operand = backend_copy_expression_node(node);
-        rewritten_operand = make_register_load(rewritten_operand, 0xFFFFFFFF);
-        work_node = node;
-        copy_expression_record(node, rewritten_operand);
-        copy_expression_record(&snapshot_node, work_node);
         opcode = EXPR_ASSIGN;
       }
-      if ( rule && rule->node_opcode == EXPR_REGISTER && ccm_is_address_register_id(rule->opcode_dependent_aux) && simple_address_operand(node) )
-      {
+      if (rule && rule->node_opcode == EXPR_REGISTER &&
+          ccm_is_address_register_id(rule->opcode_dependent_aux) && simple_address_operand(node)) {
         tmpreg(rule, 0);
-        rewritten_operand = backend_copy_expression_node(node);
-        rewritten_operand = make_register_load(rewritten_operand, rule->opcode_dependent_aux);
+        rewritten_operand = make_register_load(backend_copy_expression_node(node), rule->opcode_dependent_aux);
         copy_expression_record(node, rewritten_operand);
         select_expression(node, rule, request_flags, 0, context_opcode, context_operand_slot);
         copy_expression_record(&snapshot_node, node);
         break;
       }
-      if ( backend_normalized_opcodes[opcode] || opcode == EXPR_COMPARE && (snapshot_node.comparison_options & COMPARE_REGISTER_OPERAND) != 0 )
-      {
-        if ( ccm_is_address_register_id(-1) )
-        {
-          if ( simple_address_operand(node) )
-          {
-            if ( context_opcode == EXPR_ASSIGN )
-            {
-              if ( context_operand_slot )
-              {
-                work_node = *context_operand_slot;
-                if ( work_node->opcode == EXPR_REGISTER )
-                {
-                  if ( ccm_is_address_register_id((int)work_node->register_id) )
-                  {
-                    copy_type_header(&conversion_type, &work_node->type_header);
-                    copied_operand = backend_copy_expression_node(work_node);
-                    temporary_assignment_node = make_binary_node(EXPR_ASSIGN, copied_operand, node, &conversion_type);
-                    select_expression(temporary_assignment_node, 0, request_flags, 0, 51, context_operand_slot);
-                    copy_expression_record(node, temporary_assignment_node);
-                    copy_expression_record(&snapshot_node, node);
-                    opcode = (char)snapshot_node.opcode;
-                    children_prepared = 1;
-                    if ( (backend_opcode_class_flags[(char)snapshot_node.opcode] & EXPR_CLASS_LEAF) != 0 )
-                      break;
-                  }
-                }
-              }
-            }
-          }
+      if (normalize_in_register(opcode, &snapshot_node)) {
+        if (try_address_assignment(node, &snapshot_node, &context, context_operand_slot)) {
+          opcode = (signed char)snapshot_node.opcode;
+          children_prepared = 1;
+          if (backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF)
+            break;
         }
-        if ( backend_normalized_opcodes[opcode] || opcode == EXPR_COMPARE && (snapshot_node.comparison_options & COMPARE_REGISTER_OPERAND) != 0 )
-        {
-          if ( opcode == EXPR_ADD || opcode == EXPR_MULTIPLY || opcode == EXPR_BITWISE_AND || opcode == EXPR_BITWISE_XOR || opcode == EXPR_BITWISE_OR )
-          {
-            other_opcode = (signed char)snapshot_node.right_operand->opcode;
-            if ( other_opcode != EXPR_REGISTER && other_opcode != EXPR_NEGATE && other_opcode != EXPR_CONSTANT )
-            {
-              if ( snapshot_node.left_operand->opcode == EXPR_REGISTER
-                || (!track_node_context
-                  ? (can_swap_operands = 0)
-                  : (can_swap_operands = find_reused_register(snapshot_node.left_operand, request_flags & M68K_SELECT_KEEP_ASSIGNMENT, SDS_REUSE_CHECK_REGISTER, (char)snapshot_node.opcode, 1) != -1),
-                    can_swap_operands) )
-              {
-                work_node = node;
-                node->left_operand = snapshot_node.right_operand;
-                work_node->right_operand = snapshot_node.left_operand;
-                copy_expression_record(&snapshot_node, work_node);
-              }
-            }
-          }
-          if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
-          {
-            class_size_or_flags = (signed char)snapshot_node.left_operand->opcode;
-            if ( class_size_or_flags == 8 || class_size_or_flags == 12 )
-            {
-              select_expression(
-                snapshot_node.right_operand,
-                0,
-                0,
-                0,
-                (char)snapshot_node.opcode,
-                &snapshot_node.left_operand);
-              if ( track_node_context )
-                find_reused_register(snapshot_node.left_operand, request_flags & M68K_SELECT_KEEP_ASSIGNMENT, SDS_REUSE_USE_REGISTER, (char)snapshot_node.opcode, 1);
-              children_prepared = 1;
-            }
-          }
-          if ( ccm_is_temporary_register_node(snapshot_node.left_operand) )
-          {
-            rewritten_operand = snapshot_node.left_operand;
-          }
-          else if ( (opcode == EXPR_ADD || opcode == EXPR_BITWISE_AND || opcode == EXPR_BITWISE_OR || opcode == EXPR_BITWISE_XOR)
-                 && ccm_is_temporary_register_node(snapshot_node.right_operand) )
-          {
-            rewritten_operand = snapshot_node.right_operand;
-            node->right_operand = snapshot_node.left_operand;
-          }
-          else
-          {
-            rewritten_operand = make_register_load(snapshot_node.left_operand, 0xFFFFFFFF);
-          }
-          if ( opcode == EXPR_COMPARE )
-            opcode = EXPR_COMPARE_REGISTER;
-          else
-            opcode = backend_normalized_opcodes[opcode];
-          work_node = node;
-          node->opcode = opcode;
-          work_node->flags = 0;
-          work_node->left_operand = rewritten_operand;
-          copy_expression_record(&snapshot_node, work_node);
-          if ( children_prepared )
-          {
-            prepared_child_rule = rule;
-            if ( !rule
-              || (allowed_register_mask = backend_opcode_register_classes[opcode], !allowed_register_mask)
-              || ((unsigned short)register_type_class_masks[rule->opcode_dependent_aux] & allowed_register_mask) == 0 )
-            {
-              prepared_child_rule = 0;
-            }
-            select_expression(
-              snapshot_node.left_operand,
-              prepared_child_rule,
-              16,
-              0,
-              (char)snapshot_node.opcode,
-              0);
-          }
-        }
+        if (normalize_in_register(opcode, &snapshot_node))
+          opcode = select_register_operation(node, &snapshot_node, opcode, rule, request_flags,
+                                             track_node_context, &children_prepared);
       }
-      if ( split_constant_compound_assignments )
-      {
-        if ( opcode != EXPR_ASSIGN && (backend_opcode_class_flags[opcode] & EXPR_CLASS_ASSIGNMENT) != 0 )
-        {
-          other_opcode = (signed char)snapshot_node.right_operand->opcode;
-          if ( (backend_opcode_class_flags[other_opcode] & EXPR_CLASS_LEAF) != 0
-            && snapshot_node.left_operand->opcode == EXPR_INDIRECTION
-            && track_node_context
-            && find_reused_register(snapshot_node.left_operand, request_flags & M68K_SELECT_KEEP_ASSIGNMENT, SDS_REUSE_FIND_FREE_REGISTER, (char)snapshot_node.opcode, 1) != -1 )
-          {
-            rewritten_operand = backend_copy_expression_node(&snapshot_node);
-            snapshot_node.right_operand = rewritten_operand;
-            snapshot_node.opcode = EXPR_ASSIGN;
-            snapshot_node.flags = 0;
-            snapshot_node.left_operand = backend_clone_expression_form(
-                                                        snapshot_node.left_operand,
-                                                        0);
-            copy_expression_record(node, &snapshot_node);
-            opcode = EXPR_ASSIGN;
-            if ( track_node_context )
-              find_reused_register(rewritten_operand->left_operand, request_flags & M68K_SELECT_KEEP_ASSIGNMENT, SDS_REUSE_USE_REGISTER, (char)rewritten_operand->opcode, 1);
-          }
+
+      opcode = split_reusable_compound_assignment(node, &snapshot_node, opcode, request_flags, track_node_context);
+      if (opcode == EXPR_ASSIGN && !use_rhs_rule_list)
+        opcode = normalize_unary_assignment(node, &snapshot_node);
+      if (opcode == EXPR_ASSIGN && !use_rhs_rule_list) {
+        if (prepare_assignment_rhs(node, &snapshot_node, track_node_context)) {
+          use_rhs_rule_list = 1;
+          children_prepared = 1;
         }
+        opcode = (signed char)snapshot_node.opcode;
       }
-      if ( opcode == EXPR_ASSIGN && !use_rhs_rule_list )
-      {
-        work_node = snapshot_node.right_operand;
-        other_opcode = (signed char)snapshot_node.right_operand->opcode;
-        if ( other_opcode == EXPR_NEGATE || other_opcode == EXPR_COMPLEMENT )
-        {
-          if ( snapshot_node.left_operand->opcode == EXPR_REGISTER
-            || (queried_type_class_1 = backend_type_class(&work_node->type_header), unary_float_conversion(other_opcode, queried_type_class_1)) )
-          {
-            if ( backend_normalized_opcodes[other_opcode] )
-            {
-              second_operand_node = snapshot_node.right_operand;
-              work_node = snapshot_node.right_operand;
-              second_operand_node->opcode = EXPR_ASSIGN;
-              work_node->right_operand = work_node->left_operand;
-              copy_type_header(&work_node->type_header, &snapshot_node.type_header);
-              work_node->left_operand = snapshot_node.left_operand;
-              work_node = node;
-              node->opcode = backend_normalized_opcodes[other_opcode];
-              opcode = (signed char)work_node->opcode;
-              work_node->left_operand = second_operand_node;
-              copy_expression_record(&snapshot_node, work_node);
-            }
-          }
-        }
-      }
-      if ( opcode == EXPR_ASSIGN && !use_rhs_rule_list )
-      {
-        second_operand_node = snapshot_node.right_operand;
-        work_node = snapshot_node.right_operand;
-        if ( backend_normalized_opcodes[(signed char)snapshot_node.right_operand->opcode] )
-        {
-          saved_operand_predicate = header_is_bit_field(&snapshot_node);
-          copy_expression_record(&snapshot_node, work_node);
-          opcode = (char)snapshot_node.opcode;
-          class_size_or_flags = backend_type_class(&snapshot_node.type_header);
-          work_node = snapshot_node.left_operand;
-          first_type_class = backend_type_class(&snapshot_node.left_operand->type_header);
-          if ( work_node->opcode == EXPR_REGISTER )
-            operand_register_id = (int)work_node->register_id;
-          else
-            operand_register_id = -1;
-          if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
-            right_type_class = backend_type_class(&snapshot_node.right_operand->type_header);
-          if ( (opcode == EXPR_CONVERT && !saved_operand_predicate && (class_size_or_flags = register_class_conversion(first_type_class, class_size_or_flags)) != 0
-             || (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0
-             && (class_size_or_flags = binary_float_conversion(opcode, first_type_class, right_type_class)) != 0)
-            && (class_size_or_flags == 1 || operand_reusable(node)) )
-          {
-            prepare_expression_operands(second_operand_node);
-            if ( track_node_context )
-              find_reused_register(node->left_operand, 1, SDS_REUSE_USE_REGISTER, (char)node->opcode, 1);
-            use_rhs_rule_list = 1;
-            children_prepared = 1;
-          }
-          copy_expression_record(&snapshot_node, node);
-          opcode = (char)snapshot_node.opcode;
-        }
-      }
-      if ( opcode == EXPR_ASSIGN && !use_rhs_rule_list )
-      {
-        work_node = snapshot_node.left_operand;
-        if ( snapshot_node.left_operand->opcode == EXPR_REGISTER )
-        {
-          operand_register_id = (int)work_node->register_id;
-          other_opcode = (signed char)snapshot_node.right_operand->opcode;
-          if ( operand_register_id != -1 && ((backend_opcode_class_flags[other_opcode] & EXPR_CLASS_BINARY) != 0 || other_opcode == EXPR_CONVERT) )
-          {
-            replacement_opcode = backend_normalized_opcodes[other_opcode];
-            if ( replacement_opcode )
-            {
-              if ( ((unsigned short)backend_opcode_register_classes[replacement_opcode]
-                  & (unsigned short)register_type_class_masks[operand_register_id]) != 0
-                && operand_reusable(node)
-                && (!ccm_is_address_register_id(operand_register_id) || !simple_address_operand(snapshot_node.right_operand)) )
-              {
-                work_node = snapshot_node.right_operand;
-                second_operand_node = work_node->left_operand;
-                first_type_class = backend_type_class(&second_operand_node->type_header);
-                if ( other_opcode != EXPR_CONVERT )
-                {
-                  third_arm = work_node->right_operand;
-                  right_type_class = backend_type_class(&third_arm->type_header);
-                }
-                operand_node = snapshot_node.left_operand;
-                copy_type_header(&conversion_type, &snapshot_node.left_operand->type_header);
-                class_size_or_flags = backend_type_class(&conversion_type);
-                if ( other_opcode == EXPR_CONVERT
-                  && !register_class_conversion(first_type_class, class_size_or_flags)
-                  && (queried_type_class_2 = backend_type_class(&snapshot_node.type_header), queried_type_class_2 == class_size_or_flags)
-                  && (queried_type_class_3 = backend_type_class(&snapshot_node.right_operand->type_header), queried_type_class_3 == class_size_or_flags)
-                  && rule_register_supports(operand_register_id, first_type_class)
-                  || other_opcode != EXPR_CONVERT
-                  && right_type_class == first_type_class
-                  && (class_size_or_flags == first_type_class
-                   || (conversion_type.kind_qualifiers ^= CCM1Q_TYPE_UNSIGNED,
-                       queried_type_class_4 = backend_type_class(&conversion_type),
-                       queried_type_class_4 == first_type_class))
-                  && !binary_float_conversion(other_opcode, first_type_class, right_type_class) )
-                {
-                  copy_type_header(&conversion_type, second_operand_node);
-                  copy_type_header(operand_node, &conversion_type);
-                  operand_node = make_binary_node(EXPR_ASSIGN, operand_node, second_operand_node, &conversion_type);
-                  work_node = node;
-                  opcode = replacement_opcode;
-                  node->opcode = replacement_opcode;
-                  work_node->left_operand = operand_node;
-                  if ( other_opcode != EXPR_CONVERT )
-                    work_node->right_operand = third_arm;
-                  copy_expression_record(&snapshot_node, work_node);
-                }
-              }
-            }
-          }
-        }
-      }
+      if (opcode == EXPR_ASSIGN && !use_rhs_rule_list)
+        opcode = normalize_register_assignment(node, &snapshot_node);
       if (backend_parent_rules_by_opcode[opcode] &&
           opcode != EXPR_CALL_NO_ARGUMENTS && opcode != EXPR_CALL_WITH_RESULT_ADDRESS)
       {
@@ -1299,7 +1287,7 @@ int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request
         snapshot_copy_node = backend_copy_expression_node(&snapshot_node);
         work_node->left_operand = snapshot_copy_node;
         copy_type_header(&work_node->type_header, int_type_header);
-        select_expression(node, 0, 1, 0, context_opcode, context_operand_slot);
+        select_expression(node, 0, M68K_SELECT_TEST_VALUE, 0, context_opcode, context_operand_slot);
         copy_expression_record(&snapshot_node, node);
       }
       else
@@ -1335,7 +1323,7 @@ int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request
     if ( matched_operand.deferred_node && matched_operand.deferred_rule->node_opcode == EXPR_REGISTER )
     {
       result_rule = matched_operand.deferred_rule;
-      load(matched_operand.deferred_rule, matched_operand.deferred_node, 64);
+      load(matched_operand.deferred_rule, matched_operand.deferred_node, M68K_SELECT_REQUIRE_DIRECT_MATCH);
       if ( !backend_match_operand_rule_list(condition_rules, rewritten_operand, 0, -1, 0) )
         report_internal_error(str_crunch_3);
       backend_invalidate_register_mask(register_masks[result_rule->opcode_dependent_aux]);
@@ -1379,12 +1367,6 @@ emit_conditional_result:
     copy_expression_record(&snapshot_node, work_node);
   }
 restore_policy_and_return:
-  result = compiler_options.select_volatile_instruction_rules;
-  if ( compiler_options.select_volatile_instruction_rules )
-  {
-    result = restore_policy_on_exit;
-    if ( restore_policy_on_exit )
-      return set_instruction_rule_mode(0);
-  }
-  return result;
+  if (compiler_options.select_volatile_instruction_rules && restore_policy_on_exit)
+    set_instruction_rule_mode(0);
 }

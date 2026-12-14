@@ -84,6 +84,10 @@ void count_same_expression(SdsExpression *node);
 extern SdsExpression *first_same_expression;
 extern const SdsExpression *same_expression_target;
 extern int same_expression_count;
+SdsExpression *negate_in_place(SdsExpression *destination);
+
 #endif
+
+SdsExpression *negate_in_place(SdsExpression *destination);
 
 #endif
