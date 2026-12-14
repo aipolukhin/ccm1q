@@ -11,7 +11,6 @@
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *);
 int header_is_function(SdsTypeHeader *);
 char *lib_strcpy(char *, const char *);
 int nominal_record_unflagged(void);
@@ -45,7 +44,7 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
 {
     enum { FILE_SCOPE = 1, STRUCT_MEMBER = 5, UNION_MEMBER = 6 };
     enum { STATIC_STORAGE = 'Y', TYPEDEF_STORAGE = '\\' };
-    SdsSymbol *descriptor = (SdsSymbol *)ccm_function_descriptor(union_type);
+    SdsSymbol *descriptor = type_derivation_symbol(union_type);
     if (storage_class == TYPEDEF_STORAGE) {
         ccm_raw_template_message("typedef must declare a name");
         int depth = 1;

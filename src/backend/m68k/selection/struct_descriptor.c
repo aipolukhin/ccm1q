@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header)
 {
   SdsTypeDescriptor *descriptor;
 
-  descriptor = (SdsTypeDescriptor *)ccm_function_descriptor(type_header);
+  descriptor = type_derivation_record(type_header);
   if ( !descriptor->size && descriptor->alias_type.kind_qualifiers )
-    return (SdsTypeDescriptor *)ccm_function_descriptor(&descriptor->alias_type);
+    return type_derivation_record(&descriptor->alias_type);
   return descriptor;
 }

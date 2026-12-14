@@ -1,10 +1,10 @@
 /* Walks direct bases and compiler-created virtual base records to append virtual base pointer initializers. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_record_types.h"
 #include "symbol_kinds.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_ivbp[];
@@ -37,7 +37,7 @@ void cxx_append_virtual_base_initializers(
     else
     {
       direct_base_offset = base_offset + record->payload;
-      direct_base_type = (SdsSymbol *)ccm_function_descriptor(&record->type_header);
+      direct_base_type = type_derivation_symbol(&record->type_header);
       cxx_append_virtual_base_initializers(initializer_chain, object_expression, descriptor, direct_base_type, direct_base_offset);
     }
   }
@@ -70,7 +70,7 @@ void cxx_append_virtual_base_initializers(
         if ( !lib_strcmp(record->name, str_vbas) )
         {
           virtual_base_offset = record->payload;
-          virtual_base_type = (SdsSymbol *)ccm_function_descriptor(&record->type_header);
+          virtual_base_type = type_derivation_symbol(&record->type_header);
           cxx_append_virtual_base_initializers(initializer_chain, object_expression, descriptor, virtual_base_type, virtual_base_offset);
         }
       }

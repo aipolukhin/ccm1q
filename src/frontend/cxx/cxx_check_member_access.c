@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -13,7 +14,6 @@ SdsExpression *backend_copy_expression_node(const void *);
 extern int cxx_deferred_static_context;
 extern int cxx_replaying_access_check;
 int header_is_function(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_has_direct_base_record(SdsSymbol *, SdsSymbol *);
@@ -74,7 +74,7 @@ char cxx_check_member_access(
     else
       effective_access = 1;
   }
-  if ( check_static_context && qualified_lookup && member_record->record_class == SDS_SYMBOL_MEMBER && (member_record->flags & 0x02000000) != 0 && base_path && (SdsSymbol *)ccm_function_descriptor(&base_path->type_header) == declaring_class )
+  if ( check_static_context && qualified_lookup && member_record->record_class == SDS_SYMBOL_MEMBER && (member_record->flags & 0x02000000) != 0 && base_path && type_derivation_symbol(&base_path->type_header) == declaring_class )
   {
     receiver_type = 0;
     inherited_access = 0;
@@ -100,7 +100,7 @@ char cxx_check_member_access(
     }
     if ( base_path )
     {
-      member_owner = (SdsSymbol *)ccm_function_descriptor(&base_path->type_header);
+      member_owner = type_derivation_symbol(&base_path->type_header);
       if ( effective_access && !cxx_has_direct_base_record(base_path, receiver_class) && cxx_indirect_base_access((int)base_path, receiver_class) )
         declared_access = effective_access;
     }

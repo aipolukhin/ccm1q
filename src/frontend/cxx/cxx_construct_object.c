@@ -21,7 +21,6 @@ extern int initializer_has_code;
 extern int cxx_temporaries_pending;
 extern char str_cannot_use_initializer_with_a_2[];
 extern char str_constructor_conversion_ambiguity[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_begin_full_expression(void);
 void redirect_static_initializer_actions(int action_kind);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
@@ -49,7 +48,7 @@ void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized)
         return;
     }
 
-    SdsSymbol *owner = (SdsSymbol *)ccm_function_descriptor(object_type);
+    SdsSymbol *owner = type_derivation_symbol(object_type);
     cxx_begin_full_expression();
     SdsExpression *object_address;
     if (initializer_symbol->record_class == SDS_SYMBOL_FRAME_OBJECT) {

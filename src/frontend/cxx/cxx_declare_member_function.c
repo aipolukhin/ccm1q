@@ -15,7 +15,6 @@
 extern SdsSymbol *cxx_current_class;
 extern SdsClassLookupState name_lookup_cache;
 extern int cxx_explicit_scope;
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern char str_constructor_destructor_cannot_be[];
 extern char str_destructor_cannot_be_declared_wi[];
@@ -113,7 +112,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
   {
     if ( declaration_scope && !lib_strcmp(&identifier_text, declaration_scope->name) )
     {
-      record_cursor = (SdsSymbol *)ccm_function_descriptor(function_type);
+      record_cursor = type_derivation_symbol(function_type);
       record_view = *next_parameter_record(&record_cursor, &record_cursor);
       if ( record_view->record_class != SDS_SYMBOL_FORMAL_END && (record_view->type_header.kind_qualifiers & 0xC0) != 0 )
         ccm_raw_template_message(str_constructor_destructor_cannot_be);
@@ -141,7 +140,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
             if ( record_view->record_class == SDS_SYMBOL_FORMAL_END )
               break;
             if ( plain_tagged_type(&record_view->type_header)
-              && (SdsSymbol *)ccm_function_descriptor(&record_view->type_header) == cxx_current_class )
+              && type_derivation_symbol(&record_view->type_header) == cxx_current_class )
             {
               ccm_raw_template_message(str_constructor_has_argument_of_its_o);
               break;
@@ -181,7 +180,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
               int return_derivation = ccm_derivation_kind(&conversion_type_copy);
               if ( return_derivation == 2 || (return_derivation & 0x10) != 0 )
               {
-                return_type_referent = ccm_function_descriptor(&conversion_type_copy);
+                return_type_referent = type_derivation_word(&conversion_type_copy);
                 set_derivation_at(&rebuilt_function_type, work_count, return_derivation, return_type_referent);
               }
               else
@@ -276,8 +275,8 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
       && header_is_function(function_type)
       && header_is_function(&record_cursor->type_header) )
     {
-      old_formals = (SdsSymbol *)ccm_function_descriptor(&record_cursor->type_header);
-      new_formals = (SdsSymbol *)ccm_function_descriptor(function_type);
+      old_formals = type_derivation_symbol(&record_cursor->type_header);
+      new_formals = type_derivation_symbol(function_type);
       if ( !parameters_assignable(new_formals, old_formals, 9) )
       {
         ccm_raw_template_message(str_parameter_list_not_sufficiently_d);

@@ -1,9 +1,9 @@
 /* Traverses base subobjects and emits their needed virtual tables while restoring the qualified table name. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 size_t lib_strlen(const char *Str);
 extern char identifier_text[256];
 char *cxx_class_name_text(SdsSymbol *class_record);
@@ -28,7 +28,7 @@ SdsSymbol *cxx_emit_base_virtual_tables(
     base_cursor = result;
     if ( !result )
       return result;
-    class_record = (SdsSymbol *)ccm_function_descriptor(&result->type_header);
+    class_record = type_derivation_symbol(&result->type_header);
     if ( (class_record->flags & 0x10) == 0 )
       goto visit_nested_bases;
     if ( emit_tables )

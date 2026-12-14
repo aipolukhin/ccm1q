@@ -14,7 +14,6 @@
 SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 extern char str_vt_gen[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
 SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -90,7 +89,7 @@ int cxx_emit_virtual_table_entries(
     cursor = next_base_class_record(record);
     if ( !cursor )
       report_internal_error(str_vt_gen);
-    primary_base_type = (SdsSymbol *)ccm_function_descriptor(&cursor->type_header);
+    primary_base_type = type_derivation_symbol(&cursor->type_header);
     next_slot = cxx_emit_virtual_table_entries(table_owner, primary_base_type, cursor, visited, count, emit_entries);
     *count = saved_count_or_name_length;
   }
@@ -165,7 +164,7 @@ int cxx_emit_virtual_table_entries(
             override_offset = 0;
           this_adjustment = base_offset - override_offset;
           if ( override_base )
-            class_record = (SdsSymbol *)ccm_function_descriptor(&override_base->type_header);
+            class_record = type_derivation_symbol(&override_base->type_header);
           else
             class_record = table_owner;
           lib_strcpy(saved_identifier, identifier_text);

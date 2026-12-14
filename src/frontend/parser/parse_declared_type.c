@@ -28,7 +28,6 @@ extern int cxx_destructor_seen;
 SdsSymbol *cxx_member_function_scope(const SdsDerivationEntry *, int);
 void cxx_bind_member_function_type(SdsTypeHeader *, SdsSymbol *);
 unsigned int unmark_parameters(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
@@ -93,7 +92,7 @@ int parse_declared_type(const SdsTypeHeader *specifier, SdsTypeHeader *declared,
             cxx_bind_member_function_type(&frame.input.source, member_function_owner);
         }
         unmark_parameters(&frame.input.source);
-        function_descriptor_word = ccm_function_descriptor(&frame.input.source);
+        function_descriptor_word = type_derivation_word(&frame.input.source);
         frame.rows[row_count].polymorphic_payload = function_descriptor_word;
       }
       else if ( (frame.rows[row_count].kind_or_flags & SDS_DERIVATION_MEMBER_POINTER) != 0 )
@@ -106,7 +105,7 @@ int parse_declared_type(const SdsTypeHeader *specifier, SdsTypeHeader *declared,
         if ( (frame.rows[row_count].kind_or_flags & SDS_DERIVATION_POINTER) != 0 )
         {
           ccm_header_base_step(&frame.input.source, &destination);
-          base_word = ccm_function_descriptor(&destination);
+          base_word = type_derivation_word(&destination);
         }
         else
         {

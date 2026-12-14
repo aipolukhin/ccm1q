@@ -1,8 +1,8 @@
 /* Indexes the formal parameter chain and can skip the hidden this entry, stopping at the parameter-list terminator. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "symbol_kinds.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_hidden_this_index[];
@@ -16,7 +16,7 @@ SdsSymbol *cxx_find_formal_parameter(
   int index = 0;
   int skip_this = (flags & 8) != 0;
   SdsSymbol *parameter =
-    (SdsSymbol *)ccm_function_descriptor((SdsTypeHeader *)function_type);
+    type_derivation_symbol((SdsTypeHeader *)function_type);
   while ( 1 )
   {
     next_parameter_record(&parameter, &parameter);

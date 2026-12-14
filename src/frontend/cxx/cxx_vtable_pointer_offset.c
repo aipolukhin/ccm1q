@@ -1,9 +1,9 @@
 /* Resolves the offset of the virtual table pointer through the primary base chain. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
 extern char str_vtpoff[];
 int cxx_vtable_pointer_offset(SdsSymbol *record)
@@ -17,7 +17,7 @@ int cxx_vtable_pointer_offset(SdsSymbol *record)
   {
     if ( (primary_base->flags & 0x2000000) == 0 )
     {
-      primary_base_type = (SdsSymbol *)ccm_function_descriptor(&primary_base->type_header);
+      primary_base_type = type_derivation_symbol(&primary_base->type_header);
       if ( (primary_base_type->flags & 0x10) != 0 )
         return cxx_vtable_pointer_offset(primary_base_type);
     }

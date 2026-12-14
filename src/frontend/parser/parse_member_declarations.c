@@ -51,7 +51,6 @@ void flush_bit_fields(SdsSymbol **first_member, int *byte_count,
                                      signed char *used_bits, int allocation_mode);
 extern int allocation_size;
 void cxx_promote_anonymous_union_members(int, int, SdsTypeHeader *, SdsNameListBlock *const *, const short *);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern int cxx_destructor_seen;
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int lib_strcmp(const char *Str1, const char *Str2);
@@ -259,7 +258,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, Sds
           if ( peek_token() == TOKEN_SEMICOLON )
           {
             next_token();
-            if ( aggregate_kind != 12 || (member_symbol = ccm_function_descriptor(&destination), ((const SdsSymbol *)member_symbol)->name[0]) )
+            if ( aggregate_kind != 12 || (member_symbol = type_derivation_word(&destination), ((const SdsSymbol *)member_symbol)->name[0]) )
             {
               if ( (char)member_storage == 115 )
                 friend_list = cxx_add_friend(friend_list, &destination);

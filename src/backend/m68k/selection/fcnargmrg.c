@@ -1,9 +1,9 @@
 /* Reconcile argument size and prototype information across redeclarations. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "declarator_types.h"
 #include "driver_diagnostics.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_fcnargmrg_no_barg1[];
 extern char str_fcnargmrg_no_barg2[];
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
@@ -21,8 +21,8 @@ void fcnargmrg(SdsTypeHeader *first_header, SdsTypeHeader *second_header)
   const SdsFunctionDescriptor *first_descriptor;
   int first_class;
 
-  first_descriptor = (const SdsFunctionDescriptor *)ccm_function_descriptor(first_header);
-  descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(second_header);
+  first_descriptor = function_type_descriptor(first_header);
+  descriptor = function_type_descriptor(second_header);
   if ( !first_descriptor )
     report_internal_error(str_fcnargmrg_no_barg1);
   if ( !descriptor )

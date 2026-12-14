@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int header_is_function(SdsTypeHeader *type_header);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int lib_strcmp(const char *Str1, const char *Str2);
 
 SdsSymbol *find_conversion_operator(
@@ -62,7 +62,7 @@ SdsSymbol *find_conversion_operator(
       cursor = next_base_class_record(cursor);
       if ( !cursor )
         break;
-      base_descriptor = (SdsSymbol *)ccm_function_descriptor(&cursor->type_header);
+      base_descriptor = type_derivation_symbol(&cursor->type_header);
       if ( !cxx_visit_base_once(base_descriptor, visited, visited_count) )
       {
         base_operator = find_conversion_operator(base_descriptor, rank_callback, ambiguous_out, visited, visited_count);

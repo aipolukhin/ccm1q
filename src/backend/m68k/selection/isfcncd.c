@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 
 int header_is_function(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_isfcncd_no_barg[];
 int isfcncd(SdsTypeHeader *type_header)
 {
@@ -10,7 +10,7 @@ int isfcncd(SdsTypeHeader *type_header)
 
   if ( !header_is_function(type_header) )
     return 0;
-  descriptor = (const SdsFunctionDescriptor *)ccm_function_descriptor(type_header);
+  descriptor = function_type_descriptor(type_header);
   if ( !descriptor )
     report_internal_error(str_isfcncd_no_barg);
   return (descriptor->flags_and_parameter_count & SDS_FUNCTION_CALLEE_POPS_ARGUMENTS) != 0;

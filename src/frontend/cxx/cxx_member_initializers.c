@@ -50,7 +50,6 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_virtual_base_member(SdsSymbol *descriptor, SdsSymbol *base_type);
 char *cxx_class_name_text(SdsSymbol *class_record);
 void cxx_member_initializers(void);
@@ -217,7 +216,7 @@ static SdsExpression *build_base_initializer(SdsSymbol *base_path, SdsSymbol **b
     if (byte_offset == -1)
         report_internal_error(str_ctinit);
 
-    SdsSymbol *base_class = (SdsSymbol *)ccm_function_descriptor(&base_path->type_header);
+    SdsSymbol *base_class = type_derivation_symbol(&base_path->type_header);
     if (base_path->flags & 0x2000000) {
         *base_entry = cxx_find_virtual_base_member(cxx_current_class, base_class);
         if (cxx_current_class->flags & 0x8000)

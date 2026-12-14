@@ -2,7 +2,6 @@
 #include "type_queries.h"
 #include "record_copy.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
 int isfcncd(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -52,9 +51,9 @@ int function_pointer_conversion_check(const SdsTypeHeader *target_header, const 
         --pointer_levels;
       goto descend_pointer_headers;
     }
-    target_signature = (const SdsFunctionDescriptor *)ccm_function_descriptor(&target_step);
+    target_signature = function_type_descriptor(&target_step);
     target_count = descriptor_argument_count(target_signature);
-    source_signature = (const SdsFunctionDescriptor *)ccm_function_descriptor(&source_step);
+    source_signature = function_type_descriptor(&source_step);
     source_count = descriptor_argument_count(source_signature);
     source_has_prototype = isfcncd(&source_step);
     prototypes = isfcncd(&target_step) + source_has_prototype;
@@ -92,12 +91,12 @@ compare_prototype_arguments:
   {
     if ( target_count )
     {
-      source_to_complete = (SdsFunctionDescriptor *)ccm_function_descriptor(&source_step);
+      source_to_complete = function_type_descriptor(&source_step);
       ccm_set_descriptor_count(source_to_complete, target_count, complete_source_argument_context, 0);
     }
     else if ( source_count )
     {
-      target_to_complete = (SdsFunctionDescriptor *)ccm_function_descriptor(&target_step);
+      target_to_complete = function_type_descriptor(&target_step);
       ccm_set_descriptor_count(target_to_complete, source_count, complete_target_argument_context, 0);
     }
     else
@@ -109,12 +108,12 @@ compare_prototype_arguments:
       }
       if ( isfcncd(&target_step) )
       {
-        target_empty_signature = (SdsFunctionDescriptor *)ccm_function_descriptor(&target_step);
+        target_empty_signature = function_type_descriptor(&target_step);
         ccm_set_descriptor_count(target_empty_signature, 0, empty_target_signature_context, 0);
       }
       else
       {
-        source_empty_signature = (SdsFunctionDescriptor *)ccm_function_descriptor(&source_step);
+        source_empty_signature = function_type_descriptor(&source_step);
         ccm_set_descriptor_count(source_empty_signature, 0, empty_source_signature_context, 0);
       }
     }

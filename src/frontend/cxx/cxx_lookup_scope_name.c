@@ -1,5 +1,6 @@
 /* Consumes class qualifiers before ::, resolving each name through the active scope list, base classes and access checks. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
@@ -12,7 +13,6 @@ int next_token(void);
 extern char str_invalid_type_name_before[];
 extern char identifier_text;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_maximum_number_of_class_qualifie[];
 int unget_token(void);
 
@@ -104,7 +104,7 @@ int cxx_lookup_scope_name_with_unqualified_token(SdsClassLookupState *lookup_sta
     else
     {
       if ( !scope_record->payload && scope_record->type_header.kind_qualifiers )
-        scope_record = (SdsSymbol *)ccm_function_descriptor(&scope_record->type_header);
+        scope_record = type_derivation_symbol(&scope_record->type_header);
       if ( local_lookup_state.depth == CXX_CLASS_SCOPE_LIMIT )
       {
         ccm_raw_template_message(str_maximum_number_of_class_qualifie);

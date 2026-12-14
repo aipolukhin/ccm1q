@@ -26,6 +26,28 @@ int type_base_code(const void *record);
 const char *describe_type_text(const SdsTypeHeader *type);
 const char *describe_type_for_message(const SdsTypeHeader *type);
 int type_is_aggregate_or_function(const SdsTypeHeader *type);
+/* The current derivation holds a bound, encoded mode or record pointer. */
+static inline const SdsDerivationEntry *current_type_derivation(const SdsTypeHeader *type)
+{
+  return &type->derivation_table[type->derivation_index];
+}
+
+static inline SdsSymbol *type_derivation_symbol(const SdsTypeHeader *type)
+{
+  return current_type_derivation(type)->symbol_record;
+}
+
+static inline SdsTypeDescriptor *type_derivation_record(const SdsTypeHeader *type)
+{
+  return current_type_derivation(type)->type_record;
+}
+
+static inline SdsFunctionDescriptor *function_type_descriptor(const SdsTypeHeader *type)
+{
+  return current_type_derivation(type)->function_descriptor;
+}
+
+unsigned int type_derivation_word(const SdsTypeHeader *type);
 SdsDerivationEntry *allocate_derivation_table(int entry_count);
 SdsDerivationEntry *implicit_function_derivations(void);
 int function_pointer_conversion_check(const SdsTypeHeader *target, const SdsTypeHeader *source,

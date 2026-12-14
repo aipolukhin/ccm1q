@@ -1,11 +1,11 @@
 /* Appends enclosing classes recursively, then adds the class to the active lookup scopes. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_maximum_number_of_class_qualifie[];
 SdsClassLookupState *cxx_push_class_scope(SdsClassLookupState *lookup_state, SdsSymbol *class_record)
 {
@@ -27,10 +27,10 @@ SdsClassLookupState *cxx_push_class_scope(SdsClassLookupState *lookup_state, Sds
       if ( record_scan->type_header.kind_qualifiers )
       {
         if ( !lookup_state->depth
-          || (record_scan = (SdsSymbol *)ccm_function_descriptor(&record_scan->type_header),
+          || (record_scan = type_derivation_symbol(&record_scan->type_header),
               lookup_state->scopes[lookup_state->depth - 1] != record_scan) )
         {
-          enclosing_class = (SdsSymbol *)ccm_function_descriptor(&end_record->type_header);
+          enclosing_class = type_derivation_symbol(&end_record->type_header);
           cxx_push_class_scope(lookup_state, enclosing_class);
         }
       }

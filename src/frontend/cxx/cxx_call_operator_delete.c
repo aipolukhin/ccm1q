@@ -15,7 +15,6 @@ extern char identifier_text;
 extern char str_operator_delete_2[];
 extern SdsTypeHeader *sizeof_result_type;
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
 extern SdsTypeHeader void_type_header;
@@ -63,7 +62,7 @@ SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descript
       size_argument = 0;
     callee_node = make_symbol_value(member_out, &operator_type, 0);
     if ( path_out )
-      descriptor = (SdsSymbol *)ccm_function_descriptor(&path_out->type_header);
+      descriptor = type_derivation_symbol(&path_out->type_header);
     name_lookup_cache.depth = 0;
     cxx_push_class_scope(&name_lookup_cache, descriptor);
     argument_tree = copy_expression_tree(node);

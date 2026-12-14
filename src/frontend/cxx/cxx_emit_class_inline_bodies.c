@@ -1,5 +1,6 @@
 /* Walks nested classes, replays recorded inline method bodies and records synthesized definitions. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "symbol_lookup.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
@@ -29,7 +30,6 @@ void cxx_scan_function_for_inline(SdsTypeHeader *, int, int);
 short queue_cxx_static_initializer(SdsSymbol *symbol);
 extern SdsSymbol *cxx_inline_method_static_record;
 extern SdsScopeEntry *scope_stack_top;
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern int copy_operation_synthesis_state;
 extern char anonymous_inline_class_name[];
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -160,7 +160,7 @@ void cxx_emit_class_inline_bodies(SdsSymbol *parent_class)
       else
       {
         declaration_tail = internal_symbol_tail;
-        parameter_or_symbol = (SdsSymbol *)ccm_function_descriptor(&member_view->type_header);
+        parameter_or_symbol = type_derivation_symbol(&member_view->type_header);
         copy_operation_synthesis_state = 1;
         synthesized_body = cxx_build_virtual_cast_thunk_body(&member_view->type_header, 4, 0);
         if ( copy_operation_synthesis_state == 2 )
@@ -192,7 +192,7 @@ void cxx_emit_class_inline_bodies(SdsSymbol *parent_class)
           append_symbol_to_block_list(0, &cxx_inline_owner_records);
           lib_strcpy(identifier_text, cursor->name);
           cxx_prefix_scope_to_identifier(&cxx_class_depth);
-          method_formals = (SdsSymbol *)ccm_function_descriptor(&cursor->type_header);
+          method_formals = type_derivation_symbol(&cursor->type_header);
           parameter_or_symbol = ccm_create_internal_symbol(identifier_text, 8, 1);
           ccm_install_internal_symbol(parameter_or_symbol, cxx_symbol_scope_id(method_formals));
           member_view = parameter_or_symbol;

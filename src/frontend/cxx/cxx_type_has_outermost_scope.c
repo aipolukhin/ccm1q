@@ -1,10 +1,10 @@
 /* Resolves nested class owners and matches the outermost class against the first active scope entry. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
-unsigned int ccm_function_descriptor(SdsTypeHeader *);
 int cxx_type_has_outermost_scope(SdsSymbol *descriptor, const SdsClassLookupState *scope)
 {
   if ( !scope->depth )
@@ -19,7 +19,7 @@ int cxx_type_has_outermost_scope(SdsSymbol *descriptor, const SdsClassLookupStat
 
     if ( !cursor || !cursor->type_header.kind_qualifiers || !scope->depth )
       return 0;
-    descriptor = (SdsSymbol *)ccm_function_descriptor(&cursor->type_header);
+    descriptor = type_derivation_symbol(&cursor->type_header);
   }
   return scope->scopes[0] == descriptor;
 }

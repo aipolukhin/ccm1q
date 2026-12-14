@@ -471,8 +471,8 @@
       ]
     },
     {
-      "link_key": "init_block_tail",
-      "file": "optimizer/flow/init_block_tail.c",
+      "link_key": "flow_construction",
+      "file": "optimizer/flow/flow_construction.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -485,22 +485,8 @@
       ]
     },
     {
-      "link_key": "new_block",
-      "file": "optimizer/flow/new_block.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "begin_flow_block",
-      "file": "optimizer/flow/begin_flow_block.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "adjust_incoming_branch_count",
-      "file": "optimizer/flow/adjust_incoming_branch_count.c",
+      "link_key": "branch_edges",
+      "file": "optimizer/flow/branch_edges.c",
       "include_profile": [
         "basic-records"
       ]
@@ -569,8 +555,8 @@
       ]
     },
     {
-      "link_key": "conditional_statement_value",
-      "file": "shared/conditional_statement_value.c",
+      "link_key": "flow_expression_statements",
+      "file": "optimizer/flow/flow_expression_statements.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -730,13 +716,6 @@
       ]
     },
     {
-      "link_key": "set_jump_target",
-      "file": "optimizer/flow/set_jump_target.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
       "link_key": "add_home_reg",
       "file": "ir/actions/add_home_reg.c",
       "include_profile": [
@@ -863,48 +842,6 @@
       ]
     },
     {
-      "link_key": "block_ends_in_jump",
-      "file": "optimizer/flow/block_ends_in_jump.c",
-      "include_profile": [
-        "basic-records"
-      ]
-    },
-    {
-      "link_key": "block_is_empty",
-      "file": "optimizer/flow/block_is_empty.c",
-      "include_profile": [
-        "basic-records"
-      ]
-    },
-    {
-      "link_key": "is_empty_jump_block",
-      "file": "optimizer/flow/is_empty_jump_block.c",
-      "include_profile": [
-        "basic-records"
-      ]
-    },
-    {
-      "link_key": "is_empty_void_return_block",
-      "file": "shared/is_empty_void_return_block.c",
-      "include_profile": [
-        "basic-records"
-      ]
-    },
-    {
-      "link_key": "is_empty_fall_block",
-      "file": "optimizer/flow/is_empty_fall_block.c",
-      "include_profile": [
-        "basic-records"
-      ]
-    },
-    {
-      "link_key": "falls_into",
-      "file": "optimizer/flow/falls_into.c",
-      "include_profile": [
-        "basic-records"
-      ]
-    },
-    {
       "link_key": "block_has_label_action",
       "file": "shared/block_has_label_action.c",
       "include_profile": [
@@ -919,8 +856,8 @@
       ]
     },
     {
-      "link_key": "move_deferred_branch_labels",
-      "file": "optimizer/flow/move_deferred_branch_labels.c",
+      "link_key": "branch_labels",
+      "file": "optimizer/flow/branch_labels.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -947,22 +884,8 @@
       ]
     },
     {
-      "link_key": "drop_label_actions",
-      "file": "optimizer/flow/drop_label_actions.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "save_action_context",
-      "file": "ir/actions/save_action_context.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "restore_action_context",
-      "file": "ir/actions/restore_action_context.c",
+      "link_key": "action_context",
+      "file": "ir/actions/action_context.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -1040,27 +963,6 @@
     {
       "link_key": "bbl_split",
       "file": "frontend/functions/bbl_split.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "end_branch_at_block",
-      "file": "shared/end_branch_at_block.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "begin_successor_block",
-      "file": "frontend/functions/begin_successor_block.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "append_expression_at_block",
-      "file": "shared/append_expression_at_block.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -1409,36 +1311,15 @@
       ]
     },
     {
-      "link_key": "save_jump_list",
-      "file": "shared/save_jump_list.c",
+      "link_key": "statement_jump_context",
+      "file": "optimizer/flow/statement_jump_context.c",
       "include_profile": [
         "basic-records"
       ]
     },
     {
-      "link_key": "restore_jump_list",
-      "file": "shared/restore_jump_list.c",
-      "include_profile": [
-        "basic-records"
-      ]
-    },
-    {
-      "link_key": "patch_jumps",
-      "file": "shared/patch_jumps.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "queue_statement_jump",
-      "file": "shared/queue_statement_jump.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "queue_conditional_statement_jump",
-      "file": "shared/queue_conditional_statement_jump.c",
+      "link_key": "statement_jumps",
+      "file": "optimizer/flow/statement_jumps.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -4511,15 +4392,8 @@
       ]
     },
     {
-      "link_key": "save_function_name",
-      "file": "frontend/functions/save_function_name.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "restore_function_name",
-      "file": "frontend/functions/restore_function_name.c",
+      "link_key": "declarator_name",
+      "file": "frontend/parser/declarator_name.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -4539,22 +4413,8 @@
       ]
     },
     {
-      "link_key": "build_depth_first_order",
-      "file": "optimizer/flow/build_depth_first_order.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "append_flow_order_block",
-      "file": "optimizer/flow/append_flow_order_block.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "flow_order_dfs",
-      "file": "optimizer/flow/flow_order_dfs.c",
+      "link_key": "flow_order",
+      "file": "optimizer/flow/flow_order.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -5059,13 +4919,6 @@
     {
       "link_key": "opt_fold",
       "file": "optimizer/opt_fold.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "clear_folded_exit_action",
-      "file": "optimizer/flow/clear_folded_exit_action.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -7961,8 +7814,8 @@
       ]
     },
     {
-      "link_key": "hex_byte_text",
-      "file": "backend/m68k/selection/hex_byte_text.c",
+      "link_key": "hex_operand_text",
+      "file": "backend/m68k/selection/hex_operand_text.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -7991,27 +7844,6 @@
     {
       "link_key": "dump_type_line",
       "file": "backend/m68k/selection/dump_type_line.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "hex_text_slot_a",
-      "file": "backend/m68k/selection/hex_text_slot_a.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "hex_text_slot_b",
-      "file": "backend/m68k/selection/hex_text_slot_b.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "hex_text_slot_c",
-      "file": "backend/m68k/selection/hex_text_slot_c.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -8412,8 +8244,8 @@
       ]
     },
     {
-      "link_key": "switch_range",
-      "file": "backend/m68k/expressions/switch_range.c",
+      "link_key": "switch_selector",
+      "file": "backend/m68k/expressions/switch_selector.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -8440,13 +8272,6 @@
       ]
     },
     {
-      "link_key": "switch_prepare",
-      "file": "backend/m68k/expressions/switch_prepare.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
       "link_key": "jump_table_cost",
       "file": "shared/jump_table_cost.c",
       "include_profile": [
@@ -8461,22 +8286,8 @@
       ]
     },
     {
-      "link_key": "push_scope_same",
-      "file": "frontend/symbols/push_scope_same.c",
-      "include_profile": [
-        "basic-records"
-      ]
-    },
-    {
-      "link_key": "push_scope_entry",
-      "file": "frontend/symbols/push_scope_entry.c",
-      "include_profile": [
-        "basic-records"
-      ]
-    },
-    {
-      "link_key": "push_numbered_scope",
-      "file": "frontend/functions/push_numbered_scope.c",
+      "link_key": "scope_stack",
+      "file": "frontend/symbols/scope_stack.c",
       "include_profile": [
         "basic-records"
       ]
@@ -8515,13 +8326,6 @@
       "file": "frontend/symbols/reset_symbol_tables.c",
       "include_profile": [
         "compiler-records"
-      ]
-    },
-    {
-      "link_key": "reset_scope_stack",
-      "file": "frontend/symbols/reset_scope_stack.c",
-      "include_profile": [
-        "basic-records"
       ]
     },
     {
@@ -9506,8 +9310,8 @@
       ]
     },
     {
-      "link_key": "ccm_function_descriptor",
-      "file": "backend/m68k/selection/ccm_function_descriptor.c",
+      "link_key": "type_derivation_word",
+      "file": "backend/m68k/selection/type_derivation_word.c",
       "include_profile": [
         "basic-records"
       ]
@@ -11172,15 +10976,8 @@
       ]
     },
     {
-      "link_key": "write_pager_byte",
-      "file": "support/write_pager_byte.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "write_pager_string",
-      "file": "support/write_pager_string.c",
+      "link_key": "pager_output",
+      "file": "output/diagnostics/pager_output.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -11216,27 +11013,6 @@
     {
       "link_key": "read_console_input_byte",
       "file": "support/read_console_input_byte.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "write_pager_format",
-      "file": "support/write_pager_format.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "write_single_pager_format",
-      "file": "support/write_single_pager_format.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "write_paged_message_list",
-      "file": "support/write_paged_message_list.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -11487,16 +11263,8 @@
       ]
     },
     {
-      "link_key": "dump_live_variables_sweep",
-      "file": "support/dump_live_variables_sweep.c",
-      "include_profile": [
-        "host",
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "dump_live_variables_actions",
-      "file": "support/dump_live_variables_actions.c",
+      "link_key": "live_variable_dump",
+      "file": "optimizer/flow/live_variable_dump.c",
       "include_profile": [
         "host",
         "compiler-records"
@@ -11511,16 +11279,8 @@
       ]
     },
     {
-      "link_key": "dump_reaching_definitions_sweep",
-      "file": "support/dump_reaching_definitions_sweep.c",
-      "include_profile": [
-        "host",
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "dump_reaching_definitions_actions",
-      "file": "support/dump_reaching_definitions_actions.c",
+      "link_key": "reaching_definition_dump",
+      "file": "optimizer/flow/reaching_definition_dump.c",
       "include_profile": [
         "host",
         "compiler-records"
@@ -11575,8 +11335,8 @@
       ]
     },
     {
-      "link_key": "dump_variant_frequencies",
-      "file": "support/dump_variant_frequencies.c",
+      "link_key": "frequency_dumps",
+      "file": "optimizer/flow/frequency_dumps.c",
       "include_profile": [
         "host",
         "compiler-records"
@@ -11609,14 +11369,6 @@
     {
       "link_key": "count_variant_uses",
       "file": "support/count_variant_uses.c",
-      "include_profile": [
-        "host",
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "dump_invariant_frequencies",
-      "file": "support/dump_invariant_frequencies.c",
       "include_profile": [
         "host",
         "compiler-records"

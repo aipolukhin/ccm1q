@@ -1,5 +1,6 @@
 /* Reports whether any table must be emitted and whether the primary class needs its own table. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_record_types.h"
 #include "symbol_kinds.h"
 
@@ -7,7 +8,6 @@ SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int header_is_function(SdsTypeHeader *type_header);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 int cxx_base_has_virtual_table_mark(SdsSymbol *);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbst[];
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
@@ -38,7 +38,7 @@ int cxx_needs_virtual_tables(SdsSymbol *record, int *needs_primary_table)
     cursor = next_base_class_record(record);
     if ( (cursor->flags & 0x2000000) != 0 )
       return cxx_base_has_virtual_table_mark(record);
-    primary_base_type = (SdsSymbol *)ccm_function_descriptor(&cursor->type_header);
+    primary_base_type = type_derivation_symbol(&cursor->type_header);
     base_table_offset = primary_base_type->payload;
     cursor = next_base_class_record(primary_base_type);
     if ( cursor )

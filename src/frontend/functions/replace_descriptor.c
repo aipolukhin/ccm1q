@@ -3,7 +3,6 @@
 #include "record_copy.h"
 #include "symbol_kinds.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 
 void replace_descriptor(SdsSymbol *symbols, SdsSymbol *replacement, const SdsSymbol *previous)
@@ -24,7 +23,7 @@ void replace_descriptor(SdsSymbol *symbols, SdsSymbol *replacement, const SdsSym
     {
       if ((derivation == SDS_DERIVATION_FUNCTION ||
            (derivation >= SDS_DERIVATION_MEMBER_POINTER && derivation <= SDS_DERIVATION_MEMBER_POINTER + 3)) &&
-          ccm_function_descriptor(&type) == (unsigned int)previous)
+          type_derivation_word(&type) == (unsigned int)previous)
         set_derivation_at(&type, 0, derivation, (int)replacement);
 
       ccm_header_base_step(&type, &type);
@@ -33,7 +32,7 @@ void replace_descriptor(SdsSymbol *symbols, SdsSymbol *replacement, const SdsSym
     base_kind = type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
     if ((base_kind == CCM1Q_TYPE_KIND_ENUM || base_kind == CCM1Q_TYPE_KIND_STRUCT ||
          base_kind == CCM1Q_TYPE_KIND_UNION) &&
-        ccm_function_descriptor(&type) == (unsigned int)previous)
+        type_derivation_word(&type) == (unsigned int)previous)
       set_derivation_at(&type, 0, 0, (int)replacement);
   }
 }

@@ -3,7 +3,6 @@
 #include "type_queries.h"
 #include "record_copy.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void fcnargmrg(SdsTypeHeader *type_header, SdsTypeHeader *);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -31,7 +30,7 @@ int types_assignable(const void *target_header, const void *source_header, int m
   copy_type_header(&source, source_header);
   level_difference = 0;
   pointer_level = 0;
-  while ( 2 )
+  for (;;)
   {
     if ( !type_header.derivation_count )
       goto compare_remaining_derivations;
@@ -59,8 +58,8 @@ int types_assignable(const void *target_header, const void *source_header, int m
       switch ( kind_case )
       {
         case 0:
-          source_parameters = (SdsSymbol *)ccm_function_descriptor(&source);
-          target_parameters = (SdsSymbol *)ccm_function_descriptor(&type_header);
+          source_parameters = type_derivation_symbol(&source);
+          target_parameters = type_derivation_symbol(&type_header);
           if ( parameters_assignable(target_parameters, source_parameters, mode) )
           {
             if ( (mode & 0x40) != 0 )

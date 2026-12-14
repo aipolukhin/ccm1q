@@ -40,7 +40,6 @@ char *backend_save_operand_text(char *Source);
 extern char identifier_text[256];
 char *lib_strncpy(char *Destination, const char *Source, size_t Count);
 extern char ccm_error_internal_symbol[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char ccm_error_descriptor[];
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count,
                               const char *diagnostic_context, int diagnostic_mode);
@@ -231,7 +230,7 @@ static const char *write_template_stack_count(const char *cursor, const char *in
         symbol->flags |= TEMPLATE_STACK_COUNT_DECLARED;
         symbol->payload = (unsigned int)requested_count;
       }
-      descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&symbol->type_header);
+      descriptor = function_type_descriptor(&symbol->type_header);
       if (!descriptor)
         report_internal_error(ccm_error_descriptor);
       ccm_set_descriptor_count(descriptor, requested_count, identifier_text, 1);

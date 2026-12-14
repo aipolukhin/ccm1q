@@ -1,5 +1,6 @@
 /* Updates the stored fields of a member pointer and builds the null-preserving or virtual-base conversion sequence. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -10,7 +11,6 @@ extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 int header_is_function(SdsTypeHeader *type_header);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 extern SdsTypeHeader *sizeof_result_type;
@@ -111,7 +111,7 @@ SdsExpression *cxx_build_member_pointer_conversion(
     sequence = 0;
     cxx_stabilize_member_pointer_address(operand_address, &sequence);
     cxx_stabilize_member_pointer_address(temporary_address, &sequence);
-    storage_fields = (unsigned int *)ccm_function_descriptor(storage_type);
+    storage_fields = (unsigned int *)type_derivation_word(storage_type);
     if ( header_is_function(&pointee_type) )
     {
       make_pointer_type(&pointee_type, &field_pointer_type);

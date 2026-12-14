@@ -1,10 +1,19 @@
+/* Save and restore action generation state. */
 #include "compiler_abi.h"
-#include "driver_diagnostics.h"
 #include "ir_actions.h"
+#include "driver_diagnostics.h"
 
+extern int last_listing_line_number;
 extern char str_restore_action_context[];
 extern int last_action_kind;
-extern int last_listing_line_number;
+
+int save_action_context(SdsBasicBlock *block, SdsActionContext *context)
+{
+  context->block = block;
+  context->tail = block->last_action;
+  context->listing_line = last_listing_line_number;
+  return last_listing_line_number;
+}
 
 int restore_action_context(SdsBasicBlock *block, const SdsActionContext *context)
 {

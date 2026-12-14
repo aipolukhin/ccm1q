@@ -8,7 +8,6 @@
 #include "symbol_kinds.h"
 
 extern SdsNameListBlock *cxx_parameter_destructors;
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -47,7 +46,7 @@ int cxx_queue_parameter_destructors(void)
   cxx_parameter_destructors = 0;
   destruction_blocks = 0;
   destructor_count = 0;
-  cursor = (SdsSymbol *)ccm_function_descriptor(&function_type);
+  cursor = type_derivation_symbol(&function_type);
   while ( 1 )
   {
     parameter = *next_parameter_record(&cursor, &cursor);

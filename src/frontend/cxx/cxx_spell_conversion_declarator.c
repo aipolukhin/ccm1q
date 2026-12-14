@@ -18,7 +18,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern char str_cxx_conversion_function_group_open[];
 extern char str_cxx_conversion_function_group_close[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void cxx_spell_conversion_formals(char *Destination, SdsSymbol *cursor);
 extern char str_cxx_conversion_member_prefix_separator[];
 void cxx_spell_conversion_declarator(char *spelling, SdsTypeHeader *type_header)
@@ -103,7 +102,7 @@ void cxx_spell_conversion_declarator(char *spelling, SdsTypeHeader *type_header)
         cxx_append_conversion_spelling(spelling, digit_buffer);
         cxx_append_conversion_spelling(spelling, str_cxx_conversion_function_group_close);
       }
-      parameters = (SdsSymbol *)ccm_function_descriptor(type_header);
+      parameters = type_derivation_symbol(type_header);
       cxx_spell_conversion_formals(digit_buffer, parameters);
       cxx_append_conversion_spelling(spelling, digit_buffer);
       standalone_declarator = 1;

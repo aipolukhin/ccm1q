@@ -6,7 +6,6 @@
 #include "symbol_kinds.h"
 
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 
@@ -19,7 +18,7 @@ int cxx_inline_parameter_flags(void)
         return 0x80;
 
     SdsSymbol *cursor =
-        (SdsSymbol *)ccm_function_descriptor(&function_type);
+        type_derivation_symbol(&function_type);
     for (;;) {
         SdsSymbol *parameter = *next_parameter_record(&cursor, &cursor);
         if (parameter->record_class == SDS_SYMBOL_FORMAL_END)

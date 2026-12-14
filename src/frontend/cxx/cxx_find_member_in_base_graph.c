@@ -1,10 +1,10 @@
 /* Searches the class and its bases, recording the member, base path, effective access and virtual owner. Returns -1 for no match, 0 for a unique match and 1 for ambiguity. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 struct CxxLookupPath
 {
@@ -93,8 +93,8 @@ static int find_member_in_base_graph(
     record_view = base_record;
     if ( base_record->record_class == SDS_SYMBOL_MEMBER && (record_view->flags & 0x2000) != 0 )
     {
-      *path_out = (SdsSymbol *)ccm_function_descriptor(&record_view->type_header);
-      alias_scope = (SdsSymbol *)ccm_function_descriptor(&(*path_out)->type_header);
+      *path_out = type_derivation_symbol(&record_view->type_header);
+      alias_scope = type_derivation_symbol(&(*path_out)->type_header);
       base_record = cxx_find_nested_tag(alias_scope, lookup_mode);
     }
     if ( base_record )
@@ -119,7 +119,7 @@ static int find_member_in_base_graph(
     if ( !base_record )
       break;
     is_virtual_base = (base_record->flags & 0x2000000) >> 25;
-    base_class = (SdsSymbol *)ccm_function_descriptor(&base_record->type_header);
+    base_class = type_derivation_symbol(&base_record->type_header);
     child_status = find_member_in_base_graph(base_class, is_virtual_base, &child_member, &child_path, &child_access, lookup_mode, &scope_path, &child_virtual_owner, 0);
     if ( child_status >= 0 )
     {
@@ -146,8 +146,8 @@ static int find_member_in_base_graph(
       }
       if ( selected_member )
       {
-        candidate_base = (SdsSymbol *)ccm_function_descriptor(&child_path->type_header);
-        selected_base = (SdsSymbol *)ccm_function_descriptor(&selected_path->type_header);
+        candidate_base = type_derivation_symbol(&child_path->type_header);
+        selected_base = type_derivation_symbol(&selected_path->type_header);
         if ( selected_base == candidate_base )
         {
           if ( child_virtual_owner && selected_virtual_owner )

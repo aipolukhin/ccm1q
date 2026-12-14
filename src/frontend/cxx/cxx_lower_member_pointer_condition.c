@@ -1,8 +1,8 @@
 /* Copy a member-pointer operand and use the type of its leading field. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader cxx_member_function_pointer_address_type;
 extern SdsTypeHeader cxx_member_data_pointer_offset_type;
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
@@ -17,7 +17,7 @@ void cxx_lower_member_pointer_condition(SdsExpression **operand_slot)
         storage_type = &cxx_member_data_pointer_offset_type;
 
     const SdsSymbol *const *storage_record =
-            (const SdsSymbol *const *)ccm_function_descriptor(storage_type);
+            (const SdsSymbol *const *)type_derivation_word(storage_type);
     const SdsSymbol *record = *storage_record;
     *operand_slot = backend_copy_expression_node(*operand_slot);
     copy_type_header(&(*operand_slot)->type_header.kind_qualifiers,

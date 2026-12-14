@@ -1,12 +1,12 @@
 /* Builds a synthesized body for construction, destruction, copy construction or assignment. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -28,7 +28,7 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int
   SdsExpression *source_reference;
   SdsTypeDescriptor *class_descriptor;
 
-  cursor = (SdsSymbol *)ccm_function_descriptor(type_header);
+  cursor = type_derivation_symbol(type_header);
   next_parameter_record(&cursor, &cursor);
   object_parameter = make_variable_node(cursor);
   object_expression = make_indirection(object_parameter);

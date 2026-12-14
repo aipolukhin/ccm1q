@@ -34,7 +34,7 @@ short skip_white_and_comments(int first_char, int stop_at_newline)
     state = 1;
   if ( first_char == SCANNER_LINE_COMMENT )
     state = 4;
-  while ( 2 )
+  for (;;)
   {
     next_char = source_getc();
     switch ( state )

@@ -1,11 +1,11 @@
 /* Calls a matching copy operation or synthesizes the required memberwise copy. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_record_types.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
 extern int copy_operation_synthesis_state;
@@ -34,7 +34,7 @@ SdsExpression *cxx_call_or_synthesize_copy(
   SdsExpression *destination_lvalue;
   SdsExpression *stable_source;
 
-  descriptor = (SdsSymbol *)ccm_function_descriptor(type_header);
+  descriptor = type_derivation_symbol(type_header);
   if ( assignment_operation )
     copy_operation = cxx_find_copy_assignment(descriptor);
   else

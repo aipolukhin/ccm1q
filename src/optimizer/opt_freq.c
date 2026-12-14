@@ -1,6 +1,7 @@
 /* Query available assignments
  * over the lifetime bitmap when the descriptor has a nonzero context count. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "m68k_selection.h"
 #include "driver_diagnostics.h"
 #include "flow_blocks.h"
@@ -21,7 +22,6 @@ int dump_binding_allocations(void);
 SdsSourceBinding *group_disjoint_bindings(void);
 extern char shift_registers;
 int allocfreq(unsigned int ignored_argument, signed char already_placed);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 int record_allocation(int, char, int);
@@ -100,7 +100,7 @@ void opt_freq(void *phase_graph)
     allocfreq((unsigned int)ccm1q_cost_head, already_placed);
   if ( !compiler_options.allocate_registers_by_frequency || has_inline_asm )
   {
-    source_variable = (SdsSourceVariableAnalysis *)ccm_function_descriptor(&function_type);
+    source_variable = (SdsSourceVariableAnalysis *)type_derivation_word(&function_type);
     while ( 1 )
     {
       register_parameter_slot = next_parameter_record((SdsSymbol **)&source_variable, (SdsSymbol **)&source_variable);
@@ -135,7 +135,7 @@ void opt_freq(void *phase_graph)
       }
     }
   }
-  source_variable = (SdsSourceVariableAnalysis *)ccm_function_descriptor(&function_type);
+  source_variable = (SdsSourceVariableAnalysis *)type_derivation_word(&function_type);
   while ( 1 )
   {
     frame_parameter_slot = next_parameter_record((SdsSymbol **)&source_variable, (SdsSymbol **)&source_variable);

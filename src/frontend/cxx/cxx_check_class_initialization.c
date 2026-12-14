@@ -8,7 +8,6 @@ extern char str_requires_constructor[];
 extern char str_must_be_initialized[];
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *descriptor);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_virtual_base[];
 int cxx_default_constructor_missing(SdsTypeHeader *type_header, int *);
 int lib_strcmp(const char *Str1, const char *Str2);
@@ -51,7 +50,7 @@ void cxx_check_class_initialization(SdsSymbol *class_record, int completing_clas
           {
             if ( cxx_default_constructor_missing(&member->type_header, &constructor_access) )
             {
-              base_class = (SdsSymbol *)ccm_function_descriptor(&member->type_header);
+              base_class = type_derivation_symbol(&member->type_header);
               report_error_with_two_texts(str_virtual_base, base_class->name, requirement_text);
             }
           }
@@ -68,7 +67,7 @@ void cxx_check_class_initialization(SdsSymbol *class_record, int completing_clas
         && !member->constructor_initializer_slot
         && cxx_default_constructor_missing(&member->type_header, &constructor_access) )
       {
-        base_class = (SdsSymbol *)ccm_function_descriptor(&member->type_header);
+        base_class = type_derivation_symbol(&member->type_header);
         report_error_with_two_texts(str_base_class, base_class->name, requirement_text);
       }
     }

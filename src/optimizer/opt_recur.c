@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "ir_actions.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
@@ -19,7 +20,6 @@ typedef struct SdsTailCallArgument {
 } SdsTailCallArgument;
 
 extern char has_inline_asm;
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 extern char str_opt_recur_no_barg[];
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -79,7 +79,7 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
   }
   if ( argument_list->opcode != EXPR_COMMA_KEEP_OPERANDS && argument_list->opcode != EXPR_PUSH_ARGUMENT )
     return 0;
-  function_descriptor = (SdsSymbol *)ccm_function_descriptor(&function_type);
+  function_descriptor = type_derivation_symbol(&function_type);
   if ( !function_descriptor )
     report_internal_error(str_opt_recur_no_barg);
   cursor = function_descriptor;

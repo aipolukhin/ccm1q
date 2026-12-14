@@ -1,10 +1,10 @@
 /* Walks base classes once, recognizes matching virtual methods, and reports virtual and pure-override flags. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char cxx_base_override_marks[];
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
@@ -30,7 +30,7 @@ int cxx_scan_virtual_overrides(SdsSymbol *base_cursor, SdsTypeHeader *requested_
     base_cursor = next_base_class_record(base_cursor);
     if ( !base_cursor )
       break;
-    base_class = (SdsSymbol *)ccm_function_descriptor(&base_cursor->type_header);
+    base_class = type_derivation_symbol(&base_cursor->type_header);
     visited_index = cxx_visit_base_once(base_class, visited_bases, visited_count);
     if ( visited_index )
     {

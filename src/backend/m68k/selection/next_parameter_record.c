@@ -6,7 +6,7 @@ SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start)
 {
   *cursor = *start;
 find_next_parameter:
-  while ( 2 )
+  for (;;)
   {
     *cursor = (*cursor)->next;
     if ( !*cursor )

@@ -62,7 +62,6 @@ int ccm_note_call_clobbers(void);
 int invalidate_memory_class(int write_type_class);
 extern unsigned int char_type_class;
 extern char str_bad_non_register_return_value[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *type);
 extern char str_crunch_no_barg[];
 char *format_number(char *stack_offset_text, unsigned int, int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
@@ -403,7 +402,7 @@ static void emit_function_call(SdsExpression *node, SdsExpression *snapshot,
     node->register_id = (unsigned int)result_rule->opcode_dependent_aux;
     tmpreg(result_rule, 0);
   }
-  descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&source_type);
+  descriptor = function_type_descriptor(&source_type);
   if ( !descriptor )
     report_internal_error(str_crunch_no_barg);
   if ( (descriptor->flags_and_parameter_count & SDS_FUNCTION_CALLEE_POPS_ARGUMENTS) != 0 )

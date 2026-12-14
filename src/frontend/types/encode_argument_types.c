@@ -11,7 +11,6 @@ SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int lib_strcmp(const char *first, const char *second);
 extern char encoded_argument_object_name[];
 
@@ -72,7 +71,7 @@ static int encode_parameter_derivations(SdsTypeHeader *type, unsigned char *buff
         return -1;
       include_array_extent = 1;
     } else {
-      SdsFunctionDescriptor *function = (SdsFunctionDescriptor *)ccm_function_descriptor(type);
+      SdsFunctionDescriptor *function = function_type_descriptor(type);
 
       offset = encode_argument_types(function, buffer, offset, capacity, require_formals);
       if (offset < 0)

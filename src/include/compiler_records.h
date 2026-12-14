@@ -407,6 +407,8 @@ struct SdsDerivationEntry
     unsigned int polymorphic_payload;
     unsigned int array_bound;
     SdsFunctionDescriptor *function_descriptor;
+    SdsSymbol *symbol_record;
+    SdsTypeDescriptor *type_record;
   };
 };
 

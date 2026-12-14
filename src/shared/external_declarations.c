@@ -25,7 +25,6 @@ extern char str_friend[];
 extern char current_storage_class;
 extern char str_file_scope_identifiers_cannot_be[];
 extern char str_templates_must_be_declared_globa[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_complete_class_members(SdsSymbol *);
 extern int identifier_pending;
 int unget_token(void);
@@ -331,7 +330,7 @@ static void finish_tag_only_declaration(SdsTypeHeader *specifier_type, int stora
   if (storage_class == TOKEN_KEYWORD_TYPEDEF || specifier_type->derivation_count) {
     ccm_raw_template_message(str_name_missing_for_declaration);
   } else if (base_kind == CCM1Q_TYPE_KIND_UNION &&
-             !((SdsSymbol *)ccm_function_descriptor(specifier_type))->name[0]) {
+             !(type_derivation_symbol(specifier_type))->name[0]) {
     cxx_promote_anonymous_union_members(scope_kind, storage_class, specifier_type, 0, 0);
   } else if (kind_qualifiers && base_kind != CCM1Q_TYPE_KIND_STRUCT &&
              base_kind != CCM1Q_TYPE_KIND_UNION && base_kind != CCM1Q_TYPE_KIND_ENUM) {
@@ -435,7 +434,7 @@ int external_declarations(int scope_kind, char default_storage, int inside_linka
           int base_kind = specifier_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
           if ( base_kind == CCM1Q_TYPE_KIND_STRUCT || base_kind == CCM1Q_TYPE_KIND_UNION )
           {
-            cxx_complete_class_members((SdsSymbol *)ccm_function_descriptor(&specifier_type));
+            cxx_complete_class_members(type_derivation_symbol(&specifier_type));
           }
         }
       }

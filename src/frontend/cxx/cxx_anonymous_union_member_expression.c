@@ -8,7 +8,6 @@
 #include "symbol_kinds.h"
 
 int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
-unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
 int lib_strcmp(const char *, const char *);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *, unsigned int, SdsTypeHeader *);
@@ -32,7 +31,7 @@ SdsExpression *cxx_anonymous_union_member_expression(const SdsSymbol *alias)
         base_address = make_address_of_function(make_symbol_value(backing, &union_type, 0));
     }
 
-    SdsSymbol *member = (SdsSymbol *)ccm_function_descriptor(&union_type);
+    SdsSymbol *member = type_derivation_symbol(&union_type);
     do {
         next_member_record(&member, &member);
         if (!member || member->record_class != SDS_SYMBOL_MEMBER) {

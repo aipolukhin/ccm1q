@@ -21,7 +21,6 @@ extern SdsTypeHeader *sizeof_result_type;
 extern char str_adjustment_helper_second_parameter[8];
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
 extern SdsExpression *cxx_saved_adjustment_expression;
 char cxx_compile_synthesized_function(int, int, SdsSymbol *, SdsDerivationEntry *, int (*)(int));
@@ -89,7 +88,7 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
     mark_parameters(&result_type);
     adjustment_helper = declare_implicit_with_storage(&result_type, 0, 1, 0);
   }
-  formal_cursor = (void *)ccm_function_descriptor(&adjustment_helper->type_header);
+  formal_cursor = (void *)type_derivation_word(&adjustment_helper->type_header);
   result_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
   result_type.derivation_count = 1;
   result_type.derivation_table = cxx_default_function_derivation_table();
@@ -100,7 +99,7 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
   argument_ordinal = 1;
   argument_tree = convert_call_argument(argument_tree, &argument_bytes, &formal_cursor, &argument_ordinal);
   result_type.derivation_count = 0;
-  helper_formals = (SdsFunctionDescriptor *)ccm_function_descriptor(&adjustment_helper->type_header);
+  helper_formals = function_type_descriptor(&adjustment_helper->type_header);
   helper_argument_layout = parameter_bytes(helper_formals);
   helper_designator = make_symbol_value(adjustment_helper, &adjustment_helper->type_header, 0);
   cxx_saved_adjustment_expression = make_call_node(EXPR_CALL_WITH_ARGUMENTS, helper_designator, argument_tree, helper_argument_layout, &result_type);

@@ -1,11 +1,11 @@
 /* Builds a call to a declared destructor or a generated destructor sequence. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "driver_diagnostics.h"
 #include "record_copy.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsExpression *cxx_resolve_member_call_arguments(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int, unsigned int *);
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
@@ -29,7 +29,7 @@ SdsExpression *cxx_call_or_synthesize_destructor(
   SdsSymbol *class_destructor;
 
   call_cleanup_flags = 0;
-  class_record = (SdsSymbol *)ccm_function_descriptor(type_header);
+  class_record = type_derivation_symbol(type_header);
   class_destructor = cxx_find_class_destructor(class_record);
   if ( class_destructor )
   {

@@ -1,9 +1,9 @@
 /* Walks base subobjects, avoiding duplicate virtual bases, and appends needed table pointer assignments. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 size_t lib_strlen(const char *Str);
 extern char identifier_text[256];
 char *cxx_class_name_text(SdsSymbol *class_record);
@@ -29,7 +29,7 @@ SdsSymbol *cxx_build_base_vtable_initializers(
     base_cursor = result;
     if ( !result )
       return result;
-    class_record = (SdsSymbol *)ccm_function_descriptor(&result->type_header);
+    class_record = type_derivation_symbol(&result->type_header);
     if ( (class_record->flags & 0x10) == 0 )
       goto visit_base_subobjects;
     parent_name_length = lib_strlen(identifier_text);

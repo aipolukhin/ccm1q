@@ -26,7 +26,6 @@ extern char str_call_to_function_is_ambiguo[];
 extern char str_cxxcall_local[];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_function(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -210,7 +209,7 @@ search_overload_group:
     goto count_formal_parameters;
   }
   candidate_count = header_is_function(&(*selected_symbol)->type_header)
-     && (record = (SdsSymbol *)ccm_function_descriptor(&(*selected_symbol)->type_header)) != 0
+     && (record = type_derivation_symbol(&(*selected_symbol)->type_header)) != 0
      && (record->parameter_flags & SDS_NOMINAL_UNCHECKED_PARAMETERS) != 0;
   copy_type_header(&type_header, &(*selected_symbol)->type_header.kind_qualifiers);
 count_formal_parameters:
@@ -255,13 +254,13 @@ count_formal_parameters:
       if ( implicit_base_record )
       {
         object_expression = cxx_build_base_object_argument(object_expression, record, implicit_base_record);
-        record = (SdsSymbol *)ccm_function_descriptor(&implicit_base_record->type_header);
+        record = type_derivation_symbol(&implicit_base_record->type_header);
       }
     }
     else if ( is_static_method )
     {
       if ( implicit_base_record )
-        record = (SdsSymbol *)ccm_function_descriptor(&implicit_base_record->type_header);
+        record = type_derivation_symbol(&implicit_base_record->type_header);
     }
     else
     {

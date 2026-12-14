@@ -4,7 +4,6 @@
 #include "cxx_parse_state.h"
 #include "type_queries.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsSymbol *cxx_operator_new_candidate;
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
@@ -22,7 +21,7 @@ int cxx_probe_class_operator_new(SdsTypeHeader *type_header)
   SdsSymbol *class_record;
   SdsSymbol *record;
 
-  class_record = (SdsSymbol *)ccm_function_descriptor(type_header);
+  class_record = type_derivation_symbol(type_header);
   cxx_operator_new_candidate = 0;
   lib_strcpy(&identifier_text, str_operator_new_2);
   cxx_operator_new_lookup_result = cxx_find_member_in_class(class_record, &record, &cxx_operator_new_base_path, &cxx_operator_new_access, 0);

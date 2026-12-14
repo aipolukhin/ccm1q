@@ -1,5 +1,6 @@
 /* Finds and checks the class operator new, or uses the global allocation function. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_record_types.h"
 #include "symbol_lookup.h"
 #include "expression_operands.h"
@@ -10,7 +11,6 @@
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_operator_new_2[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
@@ -38,7 +38,7 @@ SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *cl
     copy_type_header(&operator_type, &member_out->type_header.kind_qualifiers);
     callee_node = make_symbol_value(member_out, &operator_type, 0);
     if ( path_out )
-      class_record = (SdsSymbol *)ccm_function_descriptor(&path_out->type_header);
+      class_record = type_derivation_symbol(&path_out->type_header);
     name_lookup_cache.depth = 0;
     cxx_push_class_scope(&name_lookup_cache, class_record);
     class_arguments = (SdsExpression *)cxx_resolve_member_call(&member_out, &callee_node->type_header, argument_tree, 0, 0, 0);

@@ -11,7 +11,6 @@ extern SdsClassLookupState cxx_class_depth;
 extern SdsSymbol *cxx_current_class;
 SdsSymbol *cxx_next_nested_class(SdsSymbol *, SdsSymbol *);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern SdsTokenReplay *token_replay_list;
 extern SdsTokenReplay cxx_saved_member_replay;
@@ -70,7 +69,7 @@ void cxx_complete_class_default_arguments(SdsSymbol *class_record)
     {
       argument_position = 1;
       needs_layout = 0;
-      function_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&record_view->type_header);
+      function_descriptor = function_type_descriptor(&record_view->type_header);
       formal_cursor = (SdsSymbol *)function_descriptor;
       while ( 1 )
       {
@@ -111,7 +110,7 @@ void cxx_complete_class_default_arguments(SdsSymbol *class_record)
         }
         if ( is_struct_or_union_type(&record_view->type_header) )
         {
-          SdsSymbol *class_type = (SdsSymbol *)ccm_function_descriptor(&record_view->type_header);
+          SdsSymbol *class_type = type_derivation_symbol(&record_view->type_header);
           if ( cxx_type_has_outermost_scope(class_type, &cxx_class_depth) )
             needs_layout = 1;
         }

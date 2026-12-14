@@ -10,7 +10,6 @@ extern char str_cannot_use_static_member_funct[];
 extern char str_cannot_take_address_of_destruc[];
 extern char str_cannot_use_nonstatic_member_fu[];
 extern char str_cxxfptr[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *, SdsClassLookupState *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 short queue_cxx_static_initializer(SdsSymbol *);
@@ -51,7 +50,7 @@ void cxx_check_member_function_address(SdsExpression *function_expression, int a
     }
     SdsClassLookupState lookup_state;
     lookup_state.depth = 0;
-    SdsSymbol *owner = (SdsSymbol *)ccm_function_descriptor(&owner_type);
+    SdsSymbol *owner = type_derivation_symbol(&owner_type);
     cxx_push_class_scope(&lookup_state, owner);
     SdsSymbol *qualified_symbol = cxx_find_or_declare_qualified_method(symbol, &lookup_state);
     if ( (symbol->flags & 0x2000000) != 0 )

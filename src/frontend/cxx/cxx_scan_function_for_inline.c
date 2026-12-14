@@ -38,7 +38,6 @@ extern char position_saved;
 int ccm_new_internal_name_id(void);
 extern char current_storage_class;
 extern SdsSymbol *cxx_function_record;
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_dofunc_no_barg_2[];
 unsigned int unmark_parameters(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -177,7 +176,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
       function_label = ccm_new_internal_name_id();
   }
   copy_type_derivations(definition_type, &function_type, 2);
-  definition_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&function_type);
+  definition_descriptor = function_type_descriptor(&function_type);
   if ( !definition_descriptor )
     report_internal_error(str_dofunc_no_barg_2);
   unmark_parameters(&function_type);
@@ -237,7 +236,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
       copy_type_header(&comparison_type, &symbol->type_header.kind_qualifiers);
       if ( !types_assignable(&function_type, &comparison_type, 1) )
         goto incompatible_prototype;
-      prior_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&comparison_type);
+      prior_descriptor = function_type_descriptor(&comparison_type);
       if ( !prior_descriptor )
         report_internal_error(str_dofunc_no_barg2_2);
       if ( ((definition_descriptor->flags_and_parameter_count & 2 ^ (unsigned char)prior_descriptor->flags_and_parameter_count) & 2) != 0 )

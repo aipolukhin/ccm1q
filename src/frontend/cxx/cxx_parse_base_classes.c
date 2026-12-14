@@ -14,7 +14,6 @@ int next_token(void);
 extern char str_multiple_access_specifier_for_ba[];
 SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_global_scope, int *qualification_out);
 extern char str_union_cannot_be_base_class[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 extern char str_specified_as_base_class_mor[];
 extern char identifier_text;
@@ -85,14 +84,14 @@ int cxx_parse_base_classes(SdsSymbol *derived_class, int private_default)
           ccm_raw_template_message(str_union_cannot_be_base_class);
         base_member_view = (SdsSymbol *)target_class;
         if ( !((const SdsTypeDescriptor *)target_class)->size && base_member_view->type_header.kind_qualifiers )
-          target_class = ccm_function_descriptor(&base_member_view->type_header);
+          target_class = type_derivation_word(&base_member_view->type_header);
         record = derived_class;
         while ( 1 )
         {
           record = next_base_class_record(record);
           if ( !record )
             break;
-          existing_base_type = ccm_function_descriptor(&record->type_header);
+          existing_base_type = type_derivation_word(&record->type_header);
           if ( existing_base_type == target_class )
           {
             report_error_with_text(str_specified_as_base_class_mor, &identifier_text);
@@ -167,7 +166,7 @@ finish_base_list:
   base_member_view = record;
   if ( (record->flags & 0x2000000) != 0 )
     return 0;
-  record = (SdsSymbol *)ccm_function_descriptor(&base_member_view->type_header);
+  record = type_derivation_symbol(&base_member_view->type_header);
   if ( (record->flags & 0x10) == 0 )
     return 0;
   derived_class->flags |= 0x10u;

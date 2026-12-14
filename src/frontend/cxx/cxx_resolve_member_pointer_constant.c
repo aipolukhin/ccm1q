@@ -1,5 +1,6 @@
 /* Resolve the named member and compute its fixed and virtual offsets. Choose the qualified method or virtual-call thunk for a function member. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 
@@ -12,7 +13,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int header_is_function(SdsTypeHeader *type_header);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base, int *fixed_offset, int *virtual_offset);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member, SdsClassLookupState *scope);
 SdsSymbol *cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSymbol *expected_owner, int *member_offset, int *virtual_offset)
@@ -68,7 +68,7 @@ SdsSymbol *cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSym
     if (!header_is_function(&member->type_header))
         return member;
     if (!reverse_path && base_path)
-        declaring_class = (SdsSymbol *)ccm_function_descriptor(&base_path->type_header);
+        declaring_class = type_derivation_symbol(&base_path->type_header);
 
     SdsSymbol *call_owner = reverse_path ? expected_owner : declaring_class;
     if (member->member_function_flags & 1)

@@ -7,7 +7,7 @@ SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start)
 {
   *cursor = *start;
 find_next_member:
-  while ( 2 )
+  for (;;)
   {
     *cursor = (*cursor)->next;
     if ( !*cursor )

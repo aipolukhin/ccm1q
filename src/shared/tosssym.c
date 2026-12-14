@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "assembly_output.h"
 #include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "driver_streams.h"
 #include "options_file.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_tosssym_no_barg2[];
 extern char unknown_function_argument_size_warning;
 int descriptor_count_applies(unsigned int flags_and_parameter_count);
@@ -37,7 +37,7 @@ unsigned int *tosssym(void)
                 {
                     if (header_is_function(type_header))
                     {
-                        unsigned int descriptor = ccm_function_descriptor(type_header);
+                        unsigned int descriptor = type_derivation_word(type_header);
                         if (!descriptor)
                             report_internal_error(str_tosssym_no_barg2);
                         if (!descriptor_count_applies(((const SdsFunctionDescriptor *)descriptor)->flags_and_parameter_count))
@@ -63,7 +63,7 @@ unsigned int *tosssym(void)
                     goto scoped_symbol;
                 if (compiler_options.emit_debug_info && header_is_function(type_header))
                 {
-                    unsigned int descriptor = ccm_function_descriptor(type_header);
+                    unsigned int descriptor = type_derivation_word(type_header);
                     if (!descriptor)
                         report_internal_error(str_tosssym_no_barg);
                     if (!descriptor_count_applies(((const SdsFunctionDescriptor *)descriptor)->flags_and_parameter_count))

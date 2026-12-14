@@ -1,5 +1,6 @@
 /* Checks overload redeclarations and merges default arguments from an earlier declaration, updating inline parameter references when needed. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "frontend_scope.h"
 #include "symbol_lookup.h"
@@ -23,7 +24,6 @@ extern char current_storage_class;
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
 int header_is_function(SdsTypeHeader *type_header);
 void *rt_memmove(void *, const void *, size_t);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void cxx_update_inline_parameters(int, SdsSymbol *, SdsSymbol *);
 extern SdsScopeEntry *scope_stack_top;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -113,17 +113,17 @@ merge_defaults:
     {
       if ( (declaration->flags & 0x4000) != 0 && declaration->record_class == SDS_SYMBOL_DEFINITION )
       {
-        SdsSymbol *new_parameters = (SdsSymbol *)ccm_function_descriptor(type_header);
-        SdsSymbol *old_parameters = (SdsSymbol *)ccm_function_descriptor(&declaration->type_header);
+        SdsSymbol *new_parameters = type_derivation_symbol(type_header);
+        SdsSymbol *old_parameters = type_derivation_symbol(&declaration->type_header);
         cxx_update_inline_parameters(declaration->payload, old_parameters, new_parameters);
       }
-      new_function_descriptor = ccm_function_descriptor(type_header);
+      new_function_descriptor = type_derivation_word(type_header);
       set_derivation_at(&declaration->type_header, 0, 2, new_function_descriptor);
     }
     misplaced_default_boundary = 0;
     seen_default = 0;
     parameter_number = 0;
-    declaration = (SdsSymbol *)ccm_function_descriptor(type_header);
+    declaration = type_derivation_symbol(type_header);
     skip_this = 1;
     while ( 1 )
     {
@@ -164,7 +164,7 @@ merge_defaults:
     if ( misplaced_default_boundary )
     {
       parameter_index = 0;
-      declaration = (SdsSymbol *)ccm_function_descriptor(type_header);
+      declaration = type_derivation_symbol(type_header);
       skip_this = 1;
       while ( 1 )
       {

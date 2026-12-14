@@ -1,9 +1,9 @@
 /* Walks direct bases to find the requested inherited base record and compute its access. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_find_base_record_access(SdsSymbol *, SdsSymbol *, unsigned int *);
 extern char str_getibclacc[];
 int cxx_indirect_base_access(int target_base_address, SdsSymbol *owner_class)
@@ -19,7 +19,7 @@ int cxx_indirect_base_access(int target_base_address, SdsSymbol *owner_class)
     base_scan = next_base_class_record(base_scan);
     if ( !base_scan )
       break;
-    base_class = (SdsSymbol *)ccm_function_descriptor(&base_scan->type_header);
+    base_class = type_derivation_symbol(&base_scan->type_header);
     if ( cxx_find_base_record_access((SdsSymbol *)target_base_address, base_class, (unsigned int *)&inherited_access) )
       return inherited_access;
   }

@@ -1,5 +1,6 @@
 /* Adds the virtual-base start marker, records each virtual base once and allocates its object offset. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "cxx_record_types.h"
 #include "symbol_lookup.h"
@@ -7,7 +8,6 @@
 #include "symbol_kinds.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_vbst[];
 extern int allocation_size;
 extern SdsSymbol *cxx_current_class;
@@ -33,7 +33,7 @@ void cxx_place_virtual_base_members(
     record = result;
     if ( !result )
       break;
-    base = (SdsSymbol *)ccm_function_descriptor(&record->type_header);
+    base = type_derivation_symbol(&record->type_header);
     cxx_place_virtual_base_members(base, visited, count);
     if ( (record->flags & 0x2000000) != 0 && !cxx_visit_base_once(base, visited, count) )
     {

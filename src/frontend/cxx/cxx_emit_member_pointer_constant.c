@@ -10,7 +10,6 @@ extern char member_pointer_address_prefix[];
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_function(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 char *lib_strcpy(char *destination, const char *source);
 char *lib_strcat(char *destination, const char *source);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -24,7 +23,7 @@ void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointe
     SdsSymbol *field;
     int position = 0;
     if (header_is_function(&member_type)) {
-        field = *(SdsSymbol **)ccm_function_descriptor(&cxx_member_function_pointer_virtual_base_type);
+        field = *(SdsSymbol **)type_derivation_word(&cxx_member_function_pointer_virtual_base_type);
         position = backend_type_size_bytes(&field->type_header);
         if (member) {
             char address[20];
@@ -41,7 +40,7 @@ void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointe
             return owner;
         field = field->next;
     } else {
-        field = *(SdsSymbol **)ccm_function_descriptor(&cxx_member_data_pointer_virtual_base_type);
+        field = *(SdsSymbol **)type_derivation_word(&cxx_member_data_pointer_virtual_base_type);
     }
 
     /* The representation's fields supply their byte offsets, including any padding. */

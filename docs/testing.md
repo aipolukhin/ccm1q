@@ -15,7 +15,9 @@ make -j4 build test
 The runner checks exit status, diagnostics, and output files for 45 C and
 C++ configurations, 10 driver fixtures, and one options fixture. It also
 checks malformed options, assembly tracing, and source listing failures.
-Generator tests check a byte-exact default profile, custom settings,
-invalid input, and that the field reference matches the generator.
+Generator tests run `ccm1q-options` without arguments and compare
+`options.bin` byte for byte with the bundled CPU32 profile. They
+also check custom settings, invalid input, and that the field reference
+matches the generator.
 [Fixtures](../tests/fixtures).
 

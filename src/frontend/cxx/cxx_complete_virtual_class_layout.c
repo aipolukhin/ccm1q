@@ -13,7 +13,6 @@ extern int cxx_base_classes;
 extern int cxx_base_flags;
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsSymbol *cxx_insert_virtual_pointer_member(SdsSymbol *, SdsSymbol *, int *);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_deferred_definitions;
 SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
@@ -64,7 +63,7 @@ void cxx_complete_virtual_class_layout(SdsSymbol *defining_class)
     member_record = first_member;
     if ( first_member->record_class == SDS_SYMBOL_BASE_CLASS
       && (member_record->flags & 0x2000000) == 0
-      && (cursor = (SdsSymbol *)ccm_function_descriptor(&member_record->type_header), (cursor->flags & 0x10) != 0) )
+      && (cursor = type_derivation_symbol(&member_record->type_header), (cursor->flags & 0x10) != 0) )
     {
       if ( first_member->record_class == SDS_SYMBOL_BASE_CLASS )
         first_member->flags |= 0x4000u;
@@ -118,7 +117,7 @@ void cxx_complete_virtual_class_layout(SdsSymbol *defining_class)
         copy_type_header(&member_record->type_header.kind_qualifiers, &type_header);
         if ( cxx_subobjects_can_copy_const(defining_class, 1) )
         {
-          cursor = (SdsSymbol *)ccm_function_descriptor(&type_header);
+          cursor = type_derivation_symbol(&type_header);
           next_parameter_record(&cursor, &cursor);
           next_parameter_record(&cursor, &cursor);
           cursor->type_header.kind_qualifiers |= CCM1Q_TYPE_CONST;

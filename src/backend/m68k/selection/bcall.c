@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "driver_diagnostics.h"
 #include "options_file.h"
@@ -6,7 +7,6 @@
 #include "symbol_kinds.h"
 
 extern char str_empty_name;
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_bcall_no_barg[];
 extern char str_without_prototype;
 extern char str_call[];
@@ -39,7 +39,7 @@ SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
   else
     callee_name = (char *)&str_empty_name;
   callee_type = callee_node->type_header;
-  function_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&callee_type);
+  function_descriptor = function_type_descriptor(&callee_type);
   if ( !function_descriptor )
     report_internal_error(str_bcall_no_barg);
   has_prototype = (function_descriptor->flags_and_parameter_count & SDS_FUNCTION_HAS_PROTOTYPE) != 0;

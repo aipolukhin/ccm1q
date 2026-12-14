@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "declarator_types.h"
 #include "driver_diagnostics.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_fcnargtyp_no_barg1[];
 extern char str_fcnargtyp_no_barg2[];
 extern char str_fcnargtyp_xxxcbp[];
@@ -21,8 +21,8 @@ SdsTypeHeader *fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *second_heade
   const SdsFunctionDescriptor *first_descriptor;
   int first_class;
 
-  first_descriptor = (const SdsFunctionDescriptor *)ccm_function_descriptor(type_header);
-  descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(second_header);
+  first_descriptor = function_type_descriptor(type_header);
+  descriptor = function_type_descriptor(second_header);
   if ( !first_descriptor )
     report_internal_error(str_fcnargtyp_no_barg1);
   if ( !descriptor )

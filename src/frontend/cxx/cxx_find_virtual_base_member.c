@@ -1,12 +1,12 @@
 /* Finds a base-class member record for the given virtual base type. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "symbol_kinds.h"
 
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbas[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_virtual_base_member(SdsSymbol *descriptor, SdsSymbol *base_type)
 {
   SdsSymbol *cursor;
@@ -19,7 +19,7 @@ SdsSymbol *cxx_find_virtual_base_member(SdsSymbol *descriptor, SdsSymbol *base_t
     next_member_record(&cursor, &cursor);
     if ( !cursor || cursor->record_class != SDS_SYMBOL_MEMBER )
       break;
-    if ( !lib_strcmp(cursor->name, str_vbas) && (SdsSymbol *)ccm_function_descriptor(&cursor->type_header) == base_type )
+    if ( !lib_strcmp(cursor->name, str_vbas) && type_derivation_symbol(&cursor->type_header) == base_type )
       return cursor;
   }
   return 0;

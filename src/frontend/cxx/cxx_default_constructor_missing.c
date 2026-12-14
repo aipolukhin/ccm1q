@@ -1,7 +1,7 @@
 /* Searches constructor overloads for one callable with no explicit arguments and reports the matched constructor access. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *descriptor);
 extern char identifier_text;
@@ -19,7 +19,7 @@ int cxx_default_constructor_missing(SdsTypeHeader *class_type, int *access_out)
   int implicit_parameter_count;
 
   *access_out = 0;
-  class_record = (SdsSymbol *)ccm_function_descriptor(class_type);
+  class_record = type_derivation_symbol(class_type);
   constructor = first_constructor_record(class_record);
   if ( !constructor )
     return 0;

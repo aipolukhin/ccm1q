@@ -1,6 +1,7 @@
 /* Compare the code address and displacements of two member pointers.
    Save operands with side effects before comparing their components. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -15,7 +16,6 @@ int header_is_function(SdsTypeHeader *type_header);
 int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_comparison_expression(int comparison, SdsExpression *left, SdsExpression *right);
 SdsExpression *cxx_build_member_pointer_comparison(int comparison, SdsExpression *left, SdsExpression *right);
@@ -45,7 +45,7 @@ SdsExpression *cxx_build_member_pointer_comparison(int comparison, SdsExpression
     decode_comparison_operand(&rhs, owner, &sequence);
 
     SdsExpression *method_comparison = 0;
-    SdsSymbol **fields = (SdsSymbol **)ccm_function_descriptor(&cxx_member_data_pointer_virtual_base_type);
+    SdsSymbol **fields = (SdsSymbol **)type_derivation_word(&cxx_member_data_pointer_virtual_base_type);
     if (header_is_function(&member_type)) {
         SdsTypeHeader code_pointer_type;
         make_pointer_type(&member_type, &code_pointer_type);
@@ -58,7 +58,7 @@ SdsExpression *cxx_build_member_pointer_comparison(int comparison, SdsExpression
         }
         if (!(owner->flags & 0x6000000))
             return method_comparison;
-        SdsSymbol *first_field = *(SdsSymbol **)ccm_function_descriptor(&cxx_member_function_pointer_virtual_base_type);
+        SdsSymbol *first_field = *(SdsSymbol **)type_derivation_word(&cxx_member_function_pointer_virtual_base_type);
         fields = &first_field->next;
     }
 

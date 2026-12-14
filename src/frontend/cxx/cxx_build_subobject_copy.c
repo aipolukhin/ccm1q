@@ -8,7 +8,6 @@
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
 extern char str_cpysub[];
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
@@ -70,7 +69,7 @@ SdsExpression *cxx_build_subobject_copy(
     {
       access_checked = 1;
       derived_class = (SdsSymbol *)complete_struct_descriptor(&destination);
-      virtual_base_class = ccm_function_descriptor(&subobject_record->type_header);
+      virtual_base_class = type_derivation_word(&subobject_record->type_header);
       base_record = cxx_resolve_accessible_base_path((int)virtual_base_class, derived_class, &ambiguous_base, &base_access);
       if ( !base_record || cxx_base_offset(derived_class, base_record, &fixed_offset, &virtual_pointer_offset) == -1 )
         report_internal_error(str_cpysub);

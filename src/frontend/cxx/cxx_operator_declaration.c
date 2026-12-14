@@ -10,7 +10,6 @@ int header_is_function(SdsTypeHeader *type_header);
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 extern char str_member_operator_function_cannot_b[];
 extern int cxx_operator_symbol;
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern char str_class_argument_required_for_glob[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -55,7 +54,7 @@ void cxx_operator_declaration(SdsSymbol *declaring_class, int method_specifier, 
     ccm_raw_template_message(str_member_operator_function_cannot_b);
   if ( !declaring_class && cxx_operator_symbol != TOKEN_KEYWORD_NEW && cxx_operator_symbol != TOKEN_KEYWORD_DELETE )
   {
-    formal_cursor = (SdsSymbol *)ccm_function_descriptor(declared_type);
+    formal_cursor = type_derivation_symbol(declared_type);
     while ( 1 )
     {
       parameter = *next_parameter_record(&formal_cursor, &formal_cursor);
@@ -180,7 +179,7 @@ check_binary_parameter_count:
     case TOKEN_KEYWORD_DELETE:
       if ( is_current_class && ((inspected_return_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) != CCM1Q_TYPE_KIND_VOID || inspected_return_type.derivation_count) )
         ccm_raw_template_message(str_return_type_for_operator_delete_m);
-      formal_cursor = (SdsSymbol *)ccm_function_descriptor(declared_type);
+      formal_cursor = type_derivation_symbol(declared_type);
       parameter = *next_parameter_record(&formal_cursor, &formal_cursor);
       if ( parameter->record_class == SDS_SYMBOL_FORMAL_END
         || (parameter->type_header.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) != CCM1Q_TYPE_KIND_VOID
@@ -231,7 +230,7 @@ check_binary_parameter_count:
       {
         ccm_raw_template_message(str_return_type_for_operator_new_mus);
       }
-      formal_cursor = (SdsSymbol *)ccm_function_descriptor(declared_type);
+      formal_cursor = type_derivation_symbol(declared_type);
       parameter = *next_parameter_record(&formal_cursor, &formal_cursor);
       if ( parameter->record_class == SDS_SYMBOL_FORMAL_END || !ccm_header_is_integer(&parameter->type_header) )
         ccm_raw_template_message(str_first_argument_to_operator_new_m);

@@ -7,13 +7,12 @@
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
 extern char implicit_this_name[];
 extern char copied_parameter_name[];
 void cxx_bind_member_function_type(SdsTypeHeader *type, SdsSymbol *owner)
 {
-    SdsSymbol *parameter = (SdsSymbol *)ccm_function_descriptor(type);
+    SdsSymbol *parameter = type_derivation_symbol(type);
     SdsSymbol *scope_start;
     SdsSymbol *new_parameter;
     push_numbered_scope();

@@ -56,7 +56,6 @@ extern char listing_open;
 extern char str_type_name_invalid_in_expression[];
 int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_name, int parser_flags);
 int derivation_has_kind8(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern unsigned int int_type_header[2];
 void normalize_constant(SdsExpression *node);
@@ -567,7 +566,7 @@ finish_primary_expression:
               {
                 name_lookup_cache.depth = 0;
                 if ( cxx_scope_symbol )
-                  cxx_descriptor = (SdsSymbol *)ccm_function_descriptor(&cxx_scope_symbol->type_header);
+                  cxx_descriptor = type_derivation_symbol(&cxx_scope_symbol->type_header);
                 else
                   cxx_descriptor = (SdsSymbol *)struct_descriptor(&destination);
                 cxx_push_class_scope(&name_lookup_cache, cxx_descriptor);
@@ -707,7 +706,7 @@ set_implicit_call_object:
                 call.explicitly_qualified = cxx_explicit_scope;
                 if ( cxx_scope_symbol )
                 {
-                  cxx_descriptor = (SdsSymbol *)ccm_function_descriptor(&cxx_scope_symbol->type_header);
+                  cxx_descriptor = type_derivation_symbol(&cxx_scope_symbol->type_header);
                 }
                 else if ( source )
                 {
@@ -801,7 +800,7 @@ record_identifier_reference:
           if ( cxx_scope_symbol )
           {
             name_lookup_cache.depth = 0;
-            cxx_class_descriptor = ccm_function_descriptor(&cxx_scope_symbol->type_header);
+            cxx_class_descriptor = type_derivation_word(&cxx_scope_symbol->type_header);
             cxx_push_class_scope(&name_lookup_cache, (SdsSymbol *)cxx_class_descriptor);
           }
           goto lookup_qualified_identifier;

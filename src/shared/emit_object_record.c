@@ -28,7 +28,6 @@ SdsObjectRecordHeader *reset_object_record_encoding(SdsObjectRecordHeader *);
 extern int encoded_name_length;
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_toobj_no_barg[];
 char *cxx_function_signature_text(SdsSymbol *);
 extern char str_argument_types_too_long_for_func[];
@@ -227,7 +226,7 @@ static void encode_object_record_type(SdsSymbol *record, const SdsObjectRecordSc
     }
     else if ( derivation_kind == SDS_DERIVATION_FUNCTION )
     {
-      function_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&type_header);
+      function_descriptor = function_type_descriptor(&type_header);
       encoding->type_records[reference_count] = (SdsSymbol *)function_descriptor;
       if ( !function_descriptor )
         report_internal_error(str_toobj_no_barg);

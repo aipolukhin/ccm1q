@@ -7,7 +7,6 @@
 
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 extern char str_mptrcast[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_member_pointer_conversion(SdsExpression *operand, SdsSymbol *source_class, SdsSymbol *target_class, unsigned int first_adjustment, unsigned int second_adjustment, int conversion_mode);
 SdsExpression *cxx_convert_member_pointer_base(SdsExpression *operand, SdsSymbol *derived_class, SdsSymbol *base_record, int reverse_conversion);
 
@@ -27,7 +26,7 @@ SdsExpression *cxx_convert_member_pointer_base(
   nonvirtual_offset = cxx_base_offset(derived_class, base_record, &fixed_offset, &virtual_pointer_offset);
   if ( nonvirtual_offset == -1 )
     report_internal_error(str_mptrcast);
-  base_class = (SdsSymbol *)ccm_function_descriptor(&base_record->type_header);
+  base_class = type_derivation_symbol(&base_record->type_header);
   /* Virtual-base conversions use a different physical member-pointer layout. */
   if ( reverse_conversion )
   {

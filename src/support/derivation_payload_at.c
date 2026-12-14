@@ -1,13 +1,13 @@
 /* Read a derivation payload from either a linked list or a direct table. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 unsigned int derivation_payload_at(SdsTypeHeader *type_header, int index)
 {
     if (type_header->derivation_count <= index)
         return 0;
     if (!index)
-        return ccm_function_descriptor(type_header);
+        return type_derivation_word(type_header);
 
     const int table_index = type_header->derivation_index >= 0
                           ? type_header->derivation_index + index

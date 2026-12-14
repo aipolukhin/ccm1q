@@ -5,7 +5,6 @@
 #include "options_file.h"
 #include "symbol_kinds.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *Str1, const char *Str2);
@@ -28,7 +27,7 @@ int cxx_allocate_virtual_member_offset(int *next_offset, SdsTypeHeader *type_hea
   occupied_bytes = backend_type_size_bytes(type_header);
   if ( !type_header->derivation_count && type_header->kind_qualifiers == 10 )
   {
-    class_record = (SdsSymbol *)ccm_function_descriptor(type_header);
+    class_record = type_derivation_symbol(type_header);
     record = next_base_class_record(class_record);
     if ( record )
     {

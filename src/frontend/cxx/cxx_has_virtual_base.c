@@ -1,9 +1,9 @@
 /* Tests whether any direct or inherited base of the class is marked virtual. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_record_types.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_has_virtual_base(SdsSymbol *class_or_base)
 {
   SdsSymbol *inherited_type;
@@ -13,7 +13,7 @@ int cxx_has_virtual_base(SdsSymbol *class_or_base)
     class_or_base = next_base_class_record(class_or_base);
     if ( !class_or_base )
       break;
-    inherited_type = (SdsSymbol *)ccm_function_descriptor(&class_or_base->type_header);
+    inherited_type = type_derivation_symbol(&class_or_base->type_header);
     if ( (class_or_base->flags & 0x2000000) != 0 || cxx_has_virtual_base(inherited_type) )
       return 1;
   }

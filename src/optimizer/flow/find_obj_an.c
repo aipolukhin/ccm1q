@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "symbol_kinds.h"
 #include "object_uses.h"
 #include "ir_action_codes.h"
 
 extern char str_find_obj_an[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern unsigned int alias_definition_index_limit;
@@ -55,7 +55,7 @@ clear_action_uses:
       clear_use_list(statement);
       break;
     case SDS_ACTION_FUNCTION_ENTRY:
-      cursor = (SdsSymbol *)ccm_function_descriptor(&function_type);
+      cursor = type_derivation_symbol(&function_type);
       while ( 1 )
       {
         parameter_slot = next_parameter_record(&cursor, &cursor);

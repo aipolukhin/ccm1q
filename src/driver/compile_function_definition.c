@@ -46,7 +46,6 @@ extern char shift_registers;
 int exchange_unit_flag(char);
 extern unsigned int scratch_registers_used;
 extern SdsTypeHeader function_type;
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_dofunc_no_barg[];
 unsigned int unmark_parameters(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -246,7 +245,7 @@ static SdsSymbol *match_function_declaration(SdsTypeHeader *declarator_type, Sds
           lib_fputs(str_equ, asm_output);
           put_internal_label_line(linkage_symbol);
         }
-        previous_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&type_header);
+        previous_descriptor = function_type_descriptor(&type_header);
         if ( !previous_descriptor )
           report_internal_error(str_dofunc_no_barg2);
         if ( ((function_descriptor->flags_and_parameter_count & 2 ^ (unsigned char)previous_descriptor->flags_and_parameter_count) & 2) != 0 )
@@ -870,7 +869,7 @@ char compile_function_definition(SdsTypeHeader *declarator_type, int storage_cla
   if ( storage_class == TOKEN_KEYWORD_EXTERN )
     storage_class = 0;
   copy_type_derivations(declarator_type, &function_type, 2);
-  function_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&function_type);
+  function_descriptor = function_type_descriptor(&function_type);
   if ( !function_descriptor )
     report_internal_error(str_dofunc_no_barg);
   unmark_parameters(&function_type);

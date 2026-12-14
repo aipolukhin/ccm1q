@@ -22,7 +22,6 @@ extern char str_operator_applies_only_to_funct[];
 extern char str_conversion_function_cannot_have_r[];
 extern int cxx_scope_qualifier;
 extern int cxx_operator_symbol;
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern char member_definition_object_parameter_name[];
 SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
@@ -109,7 +108,7 @@ SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int
     {
       if ( (matching_member_function->flags & 0x2000000) != 0 )
       {
-        start = (SdsSymbol *)ccm_function_descriptor(function_type);
+        start = type_derivation_symbol(function_type);
         formal_record = *next_parameter_record(&cursor, &start);
         if ( formal_record->record_class != SDS_SYMBOL_FORMAL_END && !lib_strcmp(formal_record->name, member_definition_object_parameter_name) )
         {

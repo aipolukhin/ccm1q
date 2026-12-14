@@ -18,7 +18,6 @@ extern SdsNameListBlock *cxx_inline_scope_markers;
 int cxx_count_function_parameters(int *, const SdsTypeHeader *, unsigned int);
 extern char str_cxxinlf[];
 extern char str_cxxinlf_2[];
-unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
 int header_is_arithmetic(SdsTypeHeader *);
 void cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *, int);
@@ -70,7 +69,7 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
             report_internal_error(str_cxxinlf_2);
           arguments[--remaining] = argument->left_operand;
 
-          SdsSymbol *cursor = (SdsSymbol *)ccm_function_descriptor(&diagnostic_function_symbol->type_header);
+          SdsSymbol *cursor = type_derivation_symbol(&diagnostic_function_symbol->type_header);
           for ( int index = 0; ; ++index )
           {
             SdsSymbol *formal = *next_parameter_record(&cursor, &cursor);

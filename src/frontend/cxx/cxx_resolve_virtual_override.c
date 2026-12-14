@@ -1,11 +1,11 @@
 /* Finds the requested method across base paths and identifies ambiguous overrides. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 
 SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
 extern char str_vlookup[];
 int cxx_resolve_virtual_override(SdsSymbol *lookup_class, SdsSymbol **matching_method, SdsSymbol **matching_base, SdsTypeHeader *requested_type, SdsSymbol **visited_bases, int visited_count);
@@ -57,7 +57,7 @@ int cxx_resolve_virtual_override(
       {
         for ( i = 0; i < visited_count; ++i )
         {
-          visited_type = (SdsSymbol *)ccm_function_descriptor(&visited_bases[i]->type_header);
+          visited_type = type_derivation_symbol(&visited_bases[i]->type_header);
           record = cxx_find_matching_member_function(visited_type, requested_type);
           if ( record && !cxx_compare_function_types(&record->type_header, requested_type, 8, 1) )
           {
@@ -75,7 +75,7 @@ int cxx_resolve_virtual_override(
       record = next_base_class_record(record);
       if ( !record )
         break;
-      base_type = (SdsSymbol *)ccm_function_descriptor(&record->type_header);
+      base_type = type_derivation_symbol(&record->type_header);
       match_kind = cxx_resolve_virtual_override(base_type, &method_in_base, &origin_in_base, requested_type, visited_bases, visited_count);
       if ( match_kind >= 0 )
       {
@@ -97,8 +97,8 @@ int cxx_resolve_virtual_override(
           prefer_virtual_match = selected_match_kind == 2 && !match_kind;
           current_origin = origin_in_base;
           selected_origin = selected_base;
-          target_class = (SdsSymbol *)ccm_function_descriptor(&origin_in_base->type_header);
-          base_scan = (SdsSymbol *)ccm_function_descriptor(&selected_origin->type_header);
+          target_class = type_derivation_symbol(&origin_in_base->type_header);
+          base_scan = type_derivation_symbol(&selected_origin->type_header);
           if ( base_scan == target_class )
           {
             if ( ((current_origin->flags & 0x2000000) == 0 || (selected_origin->flags & 0x2000000) == 0) && !prefer_virtual_match )

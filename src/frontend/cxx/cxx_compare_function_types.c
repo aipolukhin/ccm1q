@@ -5,7 +5,6 @@
 #include "record_copy.h"
 
 int header_is_function(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved)
 {
@@ -18,8 +17,8 @@ int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_
     return -1;
   copy_type_header(&first_return_type, (const unsigned int *)first_type);
   copy_type_header(&second_return_type, (const unsigned int *)second_type);
-  second_formals = (SdsSymbol *)ccm_function_descriptor(second_type);
-  first_formals = (SdsSymbol *)ccm_function_descriptor(first_type);
+  second_formals = type_derivation_symbol(second_type);
+  first_formals = type_derivation_symbol(first_type);
   if ( !parameters_assignable(first_formals, second_formals, comparison_flags | 1) )
     return -1;
   if ( (comparison_flags & 2) != 0 )

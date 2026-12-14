@@ -15,12 +15,13 @@ make -j4 build test
 ```
 
 The compiler is `build/ccm1q`. Try it with the default CPU32 profile
-using the [first compilation example](docs/guide.md#compile-a-file). For
-your own inputs, generate an options file and pass it before the
+using the [first compilation example](docs/guide.md#compile-a-file).
+Run the options generator without arguments to write the default
+`options.bin` in the current directory. Then pass it before your
 preprocessed source.
 
 ```sh
-build/ccm1q-options -o options.bin --target 32 --set int_width=4
+build/ccm1q-options
 build/ccm1q options.bin input.i
 ```
 

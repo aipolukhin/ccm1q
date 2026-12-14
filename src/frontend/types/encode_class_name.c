@@ -1,8 +1,8 @@
 #include "declarator_types.h"
+#include "type_queries.h"
 #include "symbol_kinds.h"
 
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 size_t lib_strlen(const char *text);
 char *lib_strcpy(char *destination, const char *source);
 
@@ -37,7 +37,7 @@ int encode_class_name(SdsSymbol *symbol, char *buffer, int position, int buffer_
 
   if (end_kind != SDS_SYMBOL_ENUM_END && cursor && cursor->type_header.kind_qualifiers)
   {
-    SdsSymbol *enclosing = (SdsSymbol *)ccm_function_descriptor(&cursor->type_header);
+    SdsSymbol *enclosing = type_derivation_symbol(&cursor->type_header);
     int end = encode_class_name(enclosing, buffer, position, buffer_size);
     if (end < 0 || end + 1 > buffer_size)
       return -1;

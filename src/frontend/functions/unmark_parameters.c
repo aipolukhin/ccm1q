@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 unsigned int unmark_parameters(SdsTypeHeader *type_header)
 {
@@ -8,7 +8,7 @@ unsigned int unmark_parameters(SdsTypeHeader *type_header)
   SdsSymbol *parameter_record;
   SdsSymbol *cursor;
 
-  result = ccm_function_descriptor(type_header);
+  result = type_derivation_word(type_header);
   for ( cursor = (SdsSymbol *)result; cursor; result = (unsigned int)next_parameter_record(&cursor, &cursor) )
   {
     parameter_record = cursor;

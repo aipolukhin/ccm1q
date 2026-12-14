@@ -1,9 +1,9 @@
 /* Uses the declared constructor when present and otherwise builds the default constructor body. */
 #include "cxx_record_types.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "expression_operands.h"
 
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
 SdsExpression *cxx_call_or_synthesize_constructor(SdsExpression *object_expression, SdsTypeHeader *type_header, unsigned int constructor_mode)
 {
@@ -14,7 +14,7 @@ SdsExpression *cxx_call_or_synthesize_constructor(SdsExpression *object_expressi
   SdsSymbol *descriptor;
   SdsSymbol *member_record;
 
-  descriptor = (SdsSymbol *)ccm_function_descriptor(type_header);
+  descriptor = type_derivation_symbol(type_header);
   member_record = first_constructor_record(descriptor);
   if ( member_record )
   {

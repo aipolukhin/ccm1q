@@ -1,9 +1,9 @@
 /* Walks base paths, propagates access restrictions and detects ambiguity between distinct base subobjects. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out)
 {
   SdsSymbol *chosen_base;
@@ -24,7 +24,7 @@ SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *deriv
     record = next_base_class_record(record);
     if ( !record )
       break;
-    base_type = (SdsSymbol *)ccm_function_descriptor(&record->type_header);
+    base_type = type_derivation_symbol(&record->type_header);
     if ( (SdsSymbol *)requested_base == base_type )
     {
       candidate_base = record;

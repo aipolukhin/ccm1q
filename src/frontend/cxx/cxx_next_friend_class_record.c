@@ -7,7 +7,7 @@ SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsSymbol *cxx_next_friend_class_record(SdsSymbol *record_scan)
 {
 next_record:
-  while ( 2 )
+  for (;;)
   {
     record_scan = record_scan->next;
     if ( !record_scan )

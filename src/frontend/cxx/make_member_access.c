@@ -29,7 +29,6 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
 int header_is_function(SdsTypeHeader *type_header);
-unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *backend_copy_expression_node(const void *source);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
@@ -103,7 +102,7 @@ SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_p
 
     const int is_method = header_is_function(&member_type);
     SdsTypeHeader *storage_type = is_method ? &cxx_member_function_pointer_virtual_base_type : &cxx_member_data_pointer_virtual_base_type;
-    SdsSymbol **storage_fields = (SdsSymbol **)ccm_function_descriptor(storage_type);
+    SdsSymbol **storage_fields = (SdsSymbol **)type_derivation_word(storage_type);
     if (declaring_class->flags & 0x4000000) {
         if (is_fixed) {
             if (fixed_virtual_displacement) {
@@ -144,7 +143,7 @@ SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_p
                     object_address = make_indirection(offset_address);
                 }
             } else {
-                SdsSymbol **method_fields = (SdsSymbol **)ccm_function_descriptor(&cxx_member_function_pointer_virtual_base_type);
+                SdsSymbol **method_fields = (SdsSymbol **)type_derivation_word(&cxx_member_function_pointer_virtual_base_type);
                 const unsigned int delta_offset = (*method_fields)->next->payload;
                 SdsExpression *member_address = cxx_copy_stable_object_expression(member_pointer);
                 SdsExpression *delta_address = cxx_make_offset_argument_pair(member_address, delta_offset, sizeof_result_type);
