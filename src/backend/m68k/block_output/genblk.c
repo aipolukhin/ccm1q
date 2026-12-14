@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "register_text.h"
+#include "driver_streams.h"
 #include "register_reuse.h"
 #include "inline_assembly.h"
 #include "statement_allocation.h"
@@ -38,9 +40,7 @@ long long record_statement_allocation(long long context_pair, void *source_conte
 SdsExpression *backend_clone_expression_form(SdsExpression *, int);
 extern char str_gen_unknown_action[];
 extern char str_gen_bad_exp2[];
-char *ccm_register_text(unsigned char);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_temp[];
 extern char shift_registers;
 void print_expression_tree(FILE *, SdsExpression *);
@@ -123,9 +123,9 @@ extern int error_count;
 int genblk(SdsBasicBlock *first_block)
 {
   int return_value;
-  char *temp_register_text;
-  char *home_register_text;
-  char *param_register_text;
+  const char *temp_register_text;
+  const char *home_register_text;
+  const char *param_register_text;
   unsigned int temp_number;
   const char *home_name;
   const char *param_name;

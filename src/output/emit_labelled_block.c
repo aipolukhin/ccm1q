@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int put_label(char *Buffer);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *align_directive_text;
-extern FILE *asm_output;
 int lib_flsbuf(int Ch, FILE *File);
 extern char block_alignment_flush_digits[];
 extern char block_alignment_digits[];

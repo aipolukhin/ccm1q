@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int lib_ftell(FILE *Stream);
-extern FILE *asm_output;
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char end_drop_region_marker[4];
 int lib_fputc(int Character, FILE *Stream);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "peephole_state.h"
 
 extern enum PeepholeState peephole_state;
@@ -19,7 +20,6 @@ int peep_abort_window(int);
 char *lib_strcat(char *Destination, const char *Source);
 size_t lib_strlen(const char *Str);
 int lib_fputc(int Character, FILE *Stream);
-extern FILE *asm_output;
 char *peepcmtc(char character)
 {
   char *result;

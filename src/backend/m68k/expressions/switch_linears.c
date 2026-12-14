@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "switch_strategy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -14,7 +15,6 @@ int emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char str_default[];
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char case_comment_indent[];
-extern FILE *asm_output;
 extern char case_comment_end[];
 extern char str_cases_0x_to_0x[];
 extern char cases_comment_indent[];

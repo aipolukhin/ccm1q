@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "register_text.h"
 
 char *lib_strcpy(char *Destination, const char *Source);
-extern char *register_names;
 int format_register_list(char *list_at, int mask, int first_register, int last_register)
 {
   int first_name;
@@ -17,7 +17,7 @@ int format_register_list(char *list_at, int mask, int first_register, int last_r
       if ( !first_name )
         *list_at++ = 47;
       first_name = 0;
-      lib_strcpy(list_at, (&register_names)[first_register]);
+      lib_strcpy(list_at, register_names[first_register]);
       while ( *list_at )
         ++list_at;
     }

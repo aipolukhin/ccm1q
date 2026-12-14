@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "register_text.h"
 #include "options_file.h"
 
 int lib_printf(const char *const Format, ...);
 extern char str_inveflag_eflag_0x[];
 extern SdsReuseEntry *reuse_entries;
 extern char str_inveflag[];
-extern char *register_names;
 int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
 int count_flagged_nodes(SdsExpression *node, short node_flags);
 SdsReuseEntry *invalidate_flagged_expressions(short node_flags)
@@ -23,7 +23,7 @@ SdsReuseEntry *invalidate_flagged_expressions(short node_flags)
     if ( count_flagged_nodes(entry->expression, node_flags) )
     {
       if ( compiler_options.trace_instruction_selection )
-        lib_printf(str_inveflag, (&register_names)[entry->register_id]);
+        lib_printf(str_inveflag, register_names[entry->register_id]);
       reuse_list_remove(&reuse_entries, entry);
     }
     result = next;

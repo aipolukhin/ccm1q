@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int lib_flsbuf(int Ch, FILE *File);
-extern FILE *asm_output;
 int lib_fputs(const char *Buffer, FILE *Stream);
 int check_output_stream(int);
 int put_label(char *name)

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "register_text.h"
 #include "options_file.h"
 
 int lib_printf(const char *const Format, ...);
@@ -9,7 +10,6 @@ extern char invalidated_register_trace_end[];
 int dump_expression_node(int);
 extern SdsReuseEntry *reuse_entries;
 extern char str_invexp1[];
-extern char *register_names;
 int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
 int count_expression_occurrences(SdsExpression *node, int);
 SdsReuseEntry *invalidate_reuse_of(int invalid_expression)
@@ -32,7 +32,7 @@ SdsReuseEntry *invalidate_reuse_of(int invalid_expression)
     if ( count_expression_occurrences(entry->expression, invalid_expression) )
     {
       if ( compiler_options.trace_instruction_selection )
-        lib_printf(str_invexp1, (&register_names)[entry->register_id]);
+        lib_printf(str_invexp1, register_names[entry->register_id]);
       reuse_list_remove(&reuse_entries, entry);
     }
     result = next;

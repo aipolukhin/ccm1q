@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "register_text.h"
+#include "driver_streams.h"
 #include "options_file.h"
 
 extern SdsReuseEntry *reuse_entries;
@@ -7,11 +9,9 @@ SdsReuseEntry *copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source
 int ccm_template_error(char *Source);
 extern char str_settrklist[];
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_settrklist_theass_regs_0x[];
 extern int registers_taken;
 extern char str_settrklist_r_rdmem_use[];
-extern char *register_names;
 void dump_assembly_expression(const SdsExpression *);
 int flush_stream(FILE *Stream);
 int restore_reuse_list(SdsReuseSnapshot *snapshot)
@@ -52,7 +52,7 @@ int restore_reuse_list(SdsReuseSnapshot *snapshot)
     for ( printed = reuse_entries; printed; printed = printed_next )
     {
       printed_next = printed->next;
-      lib_fprintf(asm_output, str_settrklist_r_rdmem_use, (&register_names)[printed->register_id], printed->memory_class, printed->dependency_mask);
+      lib_fprintf(asm_output, str_settrklist_r_rdmem_use, register_names[printed->register_id], printed->memory_class, printed->dependency_mask);
       dump_assembly_expression(printed->expression);
     }
     return flush_stream(asm_output);

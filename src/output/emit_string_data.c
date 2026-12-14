@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_character_classes.h"
 #include "flow_blocks.h"
 #include "ir_actions.h"
 
@@ -11,7 +12,6 @@ unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_re
 char *format_number(char *Destination, unsigned int, int);
 size_t lib_strlen(const char *Str);
 extern int ctype_maximum_bytes;
-extern char *native_ctype_table;
 int lib_isctype(int C, int Type);
 unsigned int emit_string_data(int data_space, int alignment, int label_number, unsigned int byte_limit)
 {
@@ -56,7 +56,7 @@ unsigned int emit_string_data(int data_space, int alignment, int label_number, u
       }
       if ( character_width != 1
         || (unsigned int)character >= 0x80
-        || (ctype_maximum_bytes <= 1 ? (character_class = *((unsigned short *)native_ctype_table + character) & 0x157) : (character_class = lib_isctype(character, 343)),
+        || (ctype_maximum_bytes <= 1 ? (character_class = native_ctype_table[character] & 0x157) : (character_class = lib_isctype(character, 343)),
             !character_class || character == 92 || character == 36 || character == 34) )
       {
         if ( in_quotes )

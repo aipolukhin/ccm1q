@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "options_file.h"
 
 extern char keep_output_flag;
@@ -7,7 +8,6 @@ extern char suppress_info;
 char *target_name_text(unsigned short);
 extern short target_magic;
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_target_flags[];
 extern char *option_directive;
 extern char str_symlength[];

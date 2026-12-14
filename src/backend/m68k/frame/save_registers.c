@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "options_file.h"
 #include "m68k_register_mask.h"
 #include "symbol_lookup.h"
@@ -11,7 +12,6 @@ int format_register_list(char *Destination, int, int, int);
 char *lib_strcat(char *Destination, const char *Source);
 extern char str_a7[];
 int lib_fputs(const char *Buffer, FILE *Stream);
-extern FILE *asm_output;
 extern char str_movem_l[];
 extern char str_a7_3[];
 extern char str_fmovem_x_3[];

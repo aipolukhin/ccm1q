@@ -1847,7 +1847,7 @@ extern const unsigned char no_0_text[];
 extern const unsigned char data_false_text[];
 extern const unsigned char n_text[];
 extern const unsigned char pager_stream_buffer_data[];
-extern const unsigned char crt_character_classes_data[];
+extern const unsigned short crt_character_classes_data[];
 _Noreturn void compiler_quick_exit(int status);
 extern const unsigned char null_text[];
 extern const unsigned char a_null_0_text[];
@@ -2181,9 +2181,9 @@ static uint8_t listing_open CCM1Q_DATA_AT(listing_open) = 0;
 CCM1Q_ZERO_SPAN(3);
 static uint8_t output_file_given CCM1Q_DATA_AT(output_file_given) = 0;
 CCM1Q_ZERO_SPAN(3);
-static uint32_t ccm1q_active_stream CCM1Q_DATA_AT(ccm1q_active_stream) = 0;
+static CompilerStream *active_stream_storage CCM1Q_DATA_AT(ccm1q_active_stream) = 0;
 static CompilerStream *final_output CCM1Q_DATA_AT(final_output) = 0;
-static uint32_t asm_output CCM1Q_DATA_AT(asm_output) = 0;
+static CompilerStream *assembly_output_storage CCM1Q_DATA_AT(asm_output) = 0;
 static uint8_t ccm1q_output_pending CCM1Q_DATA_AT(ccm1q_output_pending) = 0;
 CCM1Q_ZERO_SPAN(3);
 static char *output_file_name CCM1Q_DATA_AT(output_file_name) = 0;
@@ -9868,7 +9868,7 @@ static uint8_t error_output_file[32] CCM1Q_DATA_AT(error_output_file) = {
 CCM1Q_ZERO_SPAN(544);
 static uint32_t native_buffer_allocations CCM1Q_DATA_AT(native_buffer_allocations) = 0;
 CCM1Q_ZERO_SPAN(12);
-static const void * lib_pctype[2] CCM1Q_DATA_AT(lib_pctype) = { crt_character_classes_data, crt_character_classes_data };
+static const unsigned short *lib_pctype[2] CCM1Q_DATA_AT(lib_pctype) = { crt_character_classes_data, crt_character_classes_data };
 static uint16_t crt_byte_classification[258] CCM1Q_DATA_AT(crt_byte_classification) = {
     0x0000, 0x0020, 0x0020, 0x0020, 0x0020, 0x0020, 0x0020, 0x0020,
     0x0020, 0x0020, 0x0028, 0x0028, 0x0028, 0x0028, 0x0028, 0x0020,

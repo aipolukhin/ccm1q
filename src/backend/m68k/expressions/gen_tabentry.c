@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "switch_strategy.h"
 
 char ccm_template_error(char *message);
 extern char str_gen_tabentry[];
 unsigned char *gensym(unsigned int);
 int lib_fprintf(FILE *stream, const char *format, ...);
-extern FILE *asm_output;
 extern char str_empty_24[];
 extern char str_case_0x[];
 extern char tabentry_line_end[];

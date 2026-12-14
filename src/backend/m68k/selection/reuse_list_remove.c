@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "register_text.h"
+#include "driver_streams.h"
 #include "options_file.h"
 
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_removing_r_rdmem_used[];
-extern char *register_names;
 void dump_assembly_expression(const SdsExpression *);
 int flush_stream(FILE *Stream);
 SdsReuseEntry *reuse_entry_free(SdsReuseEntry *entry);
@@ -15,7 +15,7 @@ int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry)
 
   if ( compiler_options.trace_register_value_reuse )
   {
-    lib_fprintf(asm_output, str_removing_r_rdmem_used, (&register_names)[entry->register_id], entry->memory_class, entry->dependency_mask);
+    lib_fprintf(asm_output, str_removing_r_rdmem_used, register_names[entry->register_id], entry->memory_class, entry->dependency_mask);
     dump_assembly_expression(entry->expression);
     flush_stream(asm_output);
   }

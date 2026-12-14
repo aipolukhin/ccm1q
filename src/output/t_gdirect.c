@@ -1,13 +1,13 @@
 #include "compiler_abi.h"
+#include "register_text.h"
+#include "driver_streams.h"
 #include "target_profile.h"
 #include "options_file.h"
 
-extern char *register_names;
 extern short function_pointer_width;
 int backend_type_class(SdsTypeHeader *type_header);
 int class_size_bytes(unsigned int type_class);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_and_w_0xff[];
 extern char str_ext_w[];
 int fits_signed(int, int);
@@ -28,7 +28,7 @@ char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_spa
   char operation_size;
 
   register_index = (int)selector->value_or_left;
-  register_name = (&register_names)[register_index];
+  register_name = register_names[register_index];
   if ( compiler_options.use_long_branches && function_pointer_width != 2 && (target_profile.cpu_flags & M68K_CPU_LONG_BRANCH_AND_LINK) != 0 )
     operation_size = 76;
   else

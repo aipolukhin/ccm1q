@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "nominal_record_fields.h"
@@ -15,7 +16,6 @@ int trailing_zeros(unsigned int);
 int poll_break(void);
 extern int poll_break_counter;
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_score_space_time_x[];
 extern char str_smallest_best[];
 extern char selected_switch_strategy_format[];

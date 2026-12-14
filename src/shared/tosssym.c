@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "options_file.h"
 
 extern ccm1q_symbol_view *internal_symbol_head;
@@ -12,7 +13,6 @@ int header_is_function(SdsTypeHeader *type_header);
 char *format_number(char *Destination, unsigned int, int);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char str_fref[];
-extern FILE *asm_output;
 int put_label(char *Buffer);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char function_reference_suffix_format[];

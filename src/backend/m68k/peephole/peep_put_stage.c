@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "peephole_state.h"
 
 size_t lib_strlen(const char *Str);
 int lib_fputs(const char *Buffer, FILE *Stream);
-extern FILE *asm_output;
 int lib_fputc(int Character, FILE *Stream);
 
 int peep_put_stage(PeepholeStage *stage, int newline_before, int newline_after)

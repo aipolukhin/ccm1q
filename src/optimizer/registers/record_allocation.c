@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "register_text.h"
 #include "symbol_kinds.h"
 #include "options_file.h"
 
@@ -7,7 +8,6 @@ extern char str_allocating[];
 int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_reg[];
-extern const char *register_names[25];
 extern char str_offset[];
 int append_allocation(int);
 int record_allocation(int binding, char binding_class, int binding_value)

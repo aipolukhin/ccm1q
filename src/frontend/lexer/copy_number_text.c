@@ -1,5 +1,6 @@
 /* Copies a preprocessing number through the same identifier, dot and exponent-sign tests, then pushes back the first nonmatching character. */
 #include "compiler_abi.h"
+#include "scanner_character_classes.h"
 #include "scanner_token_source.h"
 
 void out_align(int alignment);
@@ -8,7 +9,6 @@ int source_getc(void);
 int src_push(int character);
 extern unsigned char identifier_extra_char;
 extern int ctype_maximum_bytes;
-extern const unsigned short *native_ctype_table;
 int lib_isctype(int character, int flags);
 int copy_number_text(const ccm1q_scanner_token_view *token, int first_character)
 {

@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "register_text.h"
+#include "driver_streams.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -8,9 +10,7 @@ extern char str_trkenr[];
 extern SdsReuseEntry *reuse_entries;
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_trkenr_r_rdmem_used[];
-extern char *register_names;
 void dump_assembly_expression(const SdsExpression *);
 int flush_stream(FILE *Stream);
 SdsExpression *backend_clone_expression_form(unsigned int *, int);
@@ -38,7 +38,7 @@ SdsExpression *trkenr_value(int register_node)
   }
   if ( compiler_options.trace_register_value_reuse )
   {
-    lib_fprintf(asm_output, str_trkenr_r_rdmem_used, (&register_names)[found_entry->register_id], found_entry->memory_class, found_entry->dependency_mask);
+    lib_fprintf(asm_output, str_trkenr_r_rdmem_used, register_names[found_entry->register_id], found_entry->memory_class, found_entry->dependency_mask);
     dump_assembly_expression(found_entry->expression);
     flush_stream(asm_output);
   }

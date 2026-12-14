@@ -1,10 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
-extern FILE *asm_output;
 extern FILE *final_output;
 extern char ccm1q_output_pending;
 int flush_stream(FILE *Stream);
-extern FILE *ccm1q_active_stream;
 int lib_fseek(FILE *Stream, int Offset, int Origin);
 int peep(FILE *File);
 int stream_close_checked(FILE *Stream);

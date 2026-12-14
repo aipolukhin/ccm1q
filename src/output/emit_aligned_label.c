@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "symbol_kinds.h"
 
 int select_section(int);
@@ -6,7 +7,6 @@ int ccm_new_internal_name_id(void);
 int put_internal_label(unsigned int);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *align_directive_text;
-extern FILE *asm_output;
 int lib_flsbuf(int Ch, FILE *File);
 extern char label_alignment_flush_digits[];
 extern char label_alignment_digits[];

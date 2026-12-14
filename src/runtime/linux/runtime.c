@@ -5,6 +5,7 @@
 #define _FILE_OFFSET_BITS 64
 #define _TIME_BITS 64
 #include <stdio.h>
+#include "../../include/host/scanner_character_classes.h"
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
@@ -1108,7 +1109,6 @@ rt_unsigned_remainder64(unsigned long long dividend, unsigned long long divisor)
 /* The CRT formatting table stores a character class in the low nibble
  * and its transition in the high nibble. */
 extern const unsigned char crt_format_table[89];
-extern const uint16_t *native_ctype_table;
 extern const char *crt_null_text;
 extern const uint16_t *crt_null_wide_text;
 

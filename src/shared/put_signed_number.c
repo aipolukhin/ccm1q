@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 char *format_number(char *Destination, unsigned int, int);
 int lib_fputs(const char *Buffer, FILE *Stream);
-extern FILE *asm_output;
 int check_output_stream(int);
 int put_signed_number(unsigned int number)
 {

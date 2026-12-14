@@ -1,25 +1,25 @@
 #include "compiler_abi.h"
+#include "register_text.h"
 
 char *lib_strchr(const char *Str, int Val);
 char ccm_template_error(char *Source);
 extern char str_zapreg_zap_bad_partition[];
 char *copy_register_name(const char *source, size_t count, char *destination, int buffer_size);
 size_t lib_strlen(const char *Str);
-extern const char *register_names[];
 int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char register_count;
 void backend_invalidate_register_mask(unsigned int mask);
 extern unsigned int register_masks[24];
 char ccm_template_diagnostic(char *Format, int);
 extern char str_zapreg_bad_zap[];
-int zapreg(char *text)
+int zapreg(const char *text)
 {
   int letter;
   size_t name_length;
   int register_index;
   char *close;
   char name_copy[20];
-  char *name;
+  const char *name;
 
   name = lib_strchr(text, 123);
   if ( name )

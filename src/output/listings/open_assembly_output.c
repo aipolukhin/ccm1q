@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "driver_diagnostics.h"
 
 _Noreturn void rt_quick_exit(int status);
@@ -15,7 +16,6 @@ extern char write_mode_text[];
 unsigned int report_output_open_failure(char *Source);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char standard_stream_name[];
-extern FILE *asm_output;
 #ifdef CCM1Q_TRACE
 void ccm_trace_register_assembly(const void *stream);
 #endif

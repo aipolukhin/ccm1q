@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "register_text.h"
 #include "options_file.h"
 #include "register_reuse.h"
 
@@ -7,7 +8,6 @@ extern int clone_dependency_mask;
 SdsExpression *backend_clone_expression_form(SdsExpression *source, int tracking_mode);
 int lib_printf(const char *const Format, ...);
 extern char str_trkreg_r_en[];
-extern char *register_names;
 int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_dupflg_eind_regs[];
@@ -36,7 +36,7 @@ void trkreg(int tracked_register, SdsExpression *tracked_expression, int duplica
 
   if ( compiler_options.trace_instruction_selection )
   {
-    lib_printf(str_trkreg_r_en, (&register_names)[tracked_register]);
+    lib_printf(str_trkreg_r_en, register_names[tracked_register]);
     print_hex_word(&debug_output_file, (int)tracked_expression);
     lib_printf(str_dupflg_eind_regs, duplicate, clone_memory_class, clone_dependency_mask);
     dump_expression_node((int)tracked_expression);

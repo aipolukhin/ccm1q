@@ -78,7 +78,7 @@ unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpress
   ccm_internal_name_ids[0] = 0;
   ccm_temporary_count = count;
   ccm_selected_temporaries = choices;
-  sds_replace((char *)record->template_pointer, 0, 0);
+  sds_replace(record->template_pointer, 0, 0);
   if (ccm_special_temporary_mode) {
     if (!ccm_special_temporary_selected)
       ccm_bind_special_temporary(choices[0]->opcode_dependent_aux, slot_expression);

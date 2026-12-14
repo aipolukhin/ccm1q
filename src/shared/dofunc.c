@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "type_queries.h"
 #include "flow_blocks.h"
 #include "record_copy.h"
@@ -59,7 +60,6 @@ int put_export_line(char *Buffer);
 extern char current_storage_class;
 extern SdsSymbol *cxx_function_record;
 int put_function_label(char *Buffer, int);
-FILE *ccm1q_output_begin(void);
 int reset_spill_records(void);
 int backend_type_class(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
@@ -90,7 +90,6 @@ int put_internal_label(unsigned int);
 int put_label(char *Buffer);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char str_equ[];
-extern FILE *asm_output;
 int put_internal_label_line(unsigned int);
 extern char str_dofunc_no_barg2[];
 unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);

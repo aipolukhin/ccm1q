@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "options_file.h"
@@ -18,7 +19,6 @@ int enum_kind_code(SdsTypeHeader *type_header);
 extern int stack_alignment;
 SdsAction *add_param_decl(SdsSourceVariableAnalysis *, int);
 SdsAction *add_home_arg(int offset, const char *home_name);
-extern FILE *asm_output;
 extern char home_frames_wanted;
 extern int home_frames_off;
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "target_profile.h"
 #include "options_file.h"
 #include "symbol_lookup.h"
@@ -7,7 +8,6 @@ int fits_signed(int, int);
 int restore_registers(int);
 extern int registers_taken;
 int lib_fputc(int Character, FILE *Stream);
-extern FILE *asm_output;
 extern int allocation_size;
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char str_unlk_a6[];

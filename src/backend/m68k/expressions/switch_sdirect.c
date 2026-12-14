@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "switch_strategy.h"
 
 int fits_unsigned(int, int);
@@ -12,7 +13,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 int emit_value_table_entry(const char *, int, int);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *align_directive_text;
-extern FILE *asm_output;
 int lib_flsbuf(int Ch, FILE *File);
 extern char switch_alignment_flush_digits[];
 extern int function_alignment;

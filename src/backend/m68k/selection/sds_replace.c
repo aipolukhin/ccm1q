@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "register_text.h"
 #include "type_queries.h"
 #include "template_output.h"
 #include "options_file.h"
@@ -34,10 +35,7 @@ int ccm_template_diagnostic(char *Format, int);
 extern char ccm_error_temporary[];
 extern int ccm_temporary_count;
 extern SdsInstructionRule **ccm_selected_temporaries;
-char *ccm_register_text(unsigned char);
-int zapreg(char *);
 extern char *ccm_left_operand;
-unsigned char *ccm_skip_fragment(unsigned char *, int);
 extern char ccm_drop_left_fragment;
 int ccm_raw_template_message(char *Source);
 char *lib_strchr(const char *Str, int Val);
@@ -87,15 +85,15 @@ extern char ccm_error_missing_template[];
 
 /* Track the temporary registers used while expanding a replacement template. */
 
-char *sds_replace(char *text, int target_region, int skip_quoted_text) {
-  char *cursor = text;
-  char *fragment;
+char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
+  const char *cursor = text;
+  const char *fragment;
   char *fragment_start;
-  char *internal_name = 0;
-  char *closing_percent;
+  const char *internal_name = 0;
+  const char *closing_percent;
   char *saved_diagnostic;
   char *symbol_name;
-  char *register_name;
+  const char *register_name;
   SdsSymbol *symbol;
   SdsFunctionDescriptor *descriptor;
   SdsExpression *node;
@@ -260,23 +258,23 @@ char *sds_replace(char *text, int target_region, int skip_quoted_text) {
         temporary_seen[index] = 1;
         if (index >= ccm_temporary_count)
           ccm_template_diagnostic(ccm_error_temporary, (int)text);
-        fragment = (char *)ccm_selected_temporaries[index]->template_pointer;
+        fragment = ccm_selected_temporaries[index]->template_pointer;
         if (!fragment)
           fragment = ccm_register_text(ccm_selected_temporaries[index]->opcode_dependent_aux);
         goto expand_operand;
       case 'C':
         if (ccm_drop_left_fragment) {
           zapreg(ccm_left_operand);
-          cursor = (char *)ccm_skip_fragment((unsigned char *)cursor, 'Z');
+          cursor = ccm_skip_fragment(cursor, 'Z');
         }
         continue;
       case 'E':
-        ccm_raw_template_message(cursor);
+        ccm_raw_template_message((char *)cursor);
         cursor = lib_strchr(cursor, 0);
         continue;
       case 'I':
         if (ccm_special_temporary_selected)
-          cursor = (char *)ccm_skip_fragment((unsigned char *)cursor, 'Z');
+          cursor = ccm_skip_fragment(cursor, 'Z');
         continue;
       case 'J':
         if (*cursor < '0' || *cursor > '9')
@@ -345,7 +343,7 @@ char *sds_replace(char *text, int target_region, int skip_quoted_text) {
         if (internal_name)
           ccm_template_error(ccm_error_duplicate_name);
         internal_name = cursor;
-        cursor = (char *)ccm_skip_fragment((unsigned char *)cursor, 0);
+        cursor = ccm_skip_fragment(cursor, 0);
         internal_name_length = (unsigned int)(cursor - internal_name);
         lib_strncpy(asm_template_cursor, internal_name, internal_name_length);
         asm_template_cursor += internal_name_length;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "peephole_state.h"
 #include "options_file.h"
 
@@ -13,7 +14,6 @@ extern PeepholeStage peephole_after_test_of_move_destination;
 int peep_emit_rewrite_prefix(void);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char peep_rewrite_text[];
-extern FILE *asm_output;
 int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char str_beq[];
 int ccm_new_internal_name_id(void);

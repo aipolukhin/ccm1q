@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+#include "register_text.h"
+#include "driver_streams.h"
 #include "switch_strategy.h"
 
-extern const char *register_names[25];
 extern char index_scratch_register;
 extern char count_scratch_register;
 extern char dc_byte_text[];
@@ -15,7 +16,6 @@ extern char a0_operand_rule;
 int ccm_new_internal_name_id(void);
 unsigned char *gensym(unsigned int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_move_l[];
 extern char str_empty_6[];
 extern char str_move_l_0x[];

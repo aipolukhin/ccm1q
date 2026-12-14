@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "register_text.h"
 #include "compiler_operators.h"
 
 int lib_fputs(const char *text, FILE *stream);
@@ -20,7 +21,6 @@ extern char *branch_condition_names[];
 char *constant_text(char *buffer, SdsTypeHeader *type_header, int);
 extern char expression_variable_format[];
 extern char str_ereg_unchosen[];
-char *ccm_register_text(unsigned char);
 extern char pc_relative_operand_prefix[];
 unsigned char *ccm_symbol_text(int);
 extern char symbol_addend_format[];

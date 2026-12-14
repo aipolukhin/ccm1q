@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int put_data_directive(int);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char single_zero_fill_text[];
-extern FILE *asm_output;
 int lib_flsbuf(int Ch, FILE *File);
 int put_number(signed int);
 extern char repeated_zero_fill_suffix[];

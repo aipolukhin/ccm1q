@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int put_label_line(char *Buffer);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char str_stk_2[];
-extern FILE *asm_output;
 int put_function_label(char *Buffer, int emit_stack_adjustment)
 {
   int result;

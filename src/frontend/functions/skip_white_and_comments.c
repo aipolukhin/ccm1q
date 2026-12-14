@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_character_classes.h"
 #include "scanner_text.h"
 #include "scanner_tokens.h"
 
@@ -6,7 +7,6 @@ int source_getc(void);
 int line_comments_allowed(void);
 int src_push(int);
 extern int ctype_maximum_bytes;
-extern char *native_ctype_table;
 int lib_isctype(int C, int Type);
 extern int diagnostic_position;
 int source_char_line(void);
@@ -59,7 +59,7 @@ short skip_white_and_comments(int unused, int first_char, int stop_at_newline)
           }
           if ( next_char < 0x80 )
           {
-            if ( ctype_maximum_bytes <= 1 ? *((unsigned short *)native_ctype_table + next_char) & 8 : lib_isctype(next_char, 8) )
+            if ( ctype_maximum_bytes <= 1 ? native_ctype_table[next_char] & 8 : lib_isctype(next_char, 8) )
               continue;
           }
           goto put_back_delimiter;

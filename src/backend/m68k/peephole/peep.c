@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "driver_regions.h"
 
 size_t lib_strlen(const char *Str);
@@ -20,7 +21,6 @@ extern char str_compiler_comment_start[];
 int peep_flush_pending_label(void);
 int peeplab(char *Source, size_t Count);
 int lib_flsbuf(int Ch, FILE *File);
-extern FILE *asm_output;
 int lib_fgetc(FILE *Stream);
 int check_output_stream(int);
 unsigned int peep_subst_registers(char *);

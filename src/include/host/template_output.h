@@ -13,10 +13,11 @@ extern char *branch_condition_text;
 
 unsigned int backend_expand_rule_template(SdsInstructionRule *rule, SdsExpression *node,
                                           unsigned int excluded_mask, char *left, char *right);
-char *sds_replace(char *text, int target_region, int skip_quoted_text);
+char *sds_replace(const char *text, int target_region, int skip_quoted_text);
+const char *ccm_skip_fragment(const char *text, int selector);
 char *ccm_edit_displacement(unsigned int displacement, char *operand, char **end,
                             const char *limit);
-void ccm_edit_address_fragment(char *source, int source_length, char *operand, char **end,
+void ccm_edit_address_fragment(const char *source, int source_length, char *operand, char **end,
                                const char *limit);
 
 #endif

@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int lib_flsbuf(int Ch, FILE *File);
-extern FILE *asm_output;
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char asm_raw_marker_line_end[];
 int genasm_put_raw(const char *raw_text, unsigned char *any_written, unsigned char *line_begun, char raw_mode)

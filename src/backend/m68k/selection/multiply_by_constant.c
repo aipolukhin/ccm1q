@@ -126,7 +126,7 @@ int multiply_by_constant(int constant_node, int operand)
         }
         else
         {
-          copy_type_header(operand_type, operand);
+          copy_type_header(operand_type, (const void *)operand);
           operand_temporary = make_temporary(operand_type);
           temporary_copy = copy_expression_tree(operand_temporary);
           product = make_assignment(EXPR_ASSIGN, temporary_copy, operand);

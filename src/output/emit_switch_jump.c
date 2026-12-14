@@ -1,15 +1,15 @@
 #include "compiler_abi.h"
+#include "register_text.h"
+#include "driver_streams.h"
 #include "target_profile.h"
 #include "options_file.h"
 
-extern char *register_names;
 extern short function_pointer_width;
 int ccm_raw_template_message(char *Source);
 extern char str_switch_range_too_large_for_force[];
 int fits_signed(int, int);
 unsigned char *gensym(unsigned int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_move_pc_3[];
 extern char str_add[];
 extern char str_add_3[];
@@ -25,7 +25,7 @@ char *emit_switch_jump(unsigned int label, int range, int register_index, char i
   const char *register_name;
   char operation_size;
 
-  register_name = (&register_names)[register_index];
+  register_name = register_names[register_index];
   if ( compiler_options.use_long_branches && function_pointer_width != 2 && (target_profile.cpu_flags & M68K_CPU_LONG_BRANCH_AND_LINK) != 0 )
     operation_size = 76;
   else

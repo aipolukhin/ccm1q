@@ -12,7 +12,7 @@ extern char str_per_adjust_2_3[];
 char *lib_strncpy(char *destination, const char *source, size_t count);
 void *rt_memmove(void *destination, const void *source, size_t count);
 
-void ccm_edit_address_fragment(char *source, int source_length, char *operand,
+void ccm_edit_address_fragment(const char *source, int source_length, char *operand,
                                char **operand_end, const char *limit)
 {
   if (!source_length)

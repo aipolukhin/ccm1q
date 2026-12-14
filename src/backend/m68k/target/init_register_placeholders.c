@@ -1,9 +1,9 @@
 /* Assign register bit masks and format the template placeholders. */
 #include "compiler_abi.h"
+#include "register_text.h"
 #include "options_file.h"
 
 extern unsigned int register_masks[24];
-extern char *register_placeholders[];
 extern unsigned char register_count;
 extern unsigned int register_mask_flagged;
 int init_register_placeholders(void);

@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int select_section(int);
 int put_data_directive(int);
 unsigned int put_number(int);
 int lib_flsbuf(int Ch, FILE *File);
-extern FILE *asm_output;
 FILE *emit_data_word(int section, int data_value, int data_size)
 {
   FILE *result;

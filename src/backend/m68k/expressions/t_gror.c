@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
+#include "register_text.h"
+#include "driver_streams.h"
 
 int backend_type_class(SdsTypeHeader *type_header);
 int class_size_bytes(unsigned int type_class);
-extern char *register_names;
 int ccm_template_error(char *Source);
 extern char str_t_gror_1[];
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_ror_b[];
 extern char str_ro_w[];
 extern char str_swap[];
@@ -23,7 +23,7 @@ int t_gror(SdsTypeHeader *selector_header, int rotate_count)
 
   selector_class = backend_type_class(selector_header);
   width_bytes = class_size_bytes(selector_class);
-  register_text = (&register_names)[(int)selector_header[3].derivation_table];
+  register_text = register_names[((const SdsExpression *)selector_header)->value_or_left];
   if ( 8 * width_bytes <= rotate_count )
     ccm_template_error(str_t_gror_1);
   switch ( width_bytes )

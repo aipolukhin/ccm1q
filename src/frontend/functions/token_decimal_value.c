@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "scanner_character_classes.h"
 #include "scanner_text.h"
 
 extern int ctype_maximum_bytes;
-extern char *native_ctype_table;
 int lib_isctype(int character, int mask);
 
 enum { CTYPE_DECIMAL_DIGIT = 4 };
@@ -28,7 +28,7 @@ unsigned int token_decimal_value(const SdsScannedTokenText *token, unsigned int 
     }
     if ( *text >= 0x80u )
       break;
-    if ( !(ctype_maximum_bytes <= 1 ? ((unsigned short *)native_ctype_table)[*text] & CTYPE_DECIMAL_DIGIT : lib_isctype(*text, CTYPE_DECIMAL_DIGIT)) )
+    if ( !(ctype_maximum_bytes <= 1 ? native_ctype_table[*text] & CTYPE_DECIMAL_DIGIT : lib_isctype(*text, CTYPE_DECIMAL_DIGIT)) )
       break;
     digit = (unsigned char)ccm_digit_values[*text];
     value = digit + 10 * value;

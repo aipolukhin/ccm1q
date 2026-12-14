@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int put_label(char *Buffer);
 int lib_flsbuf(int Ch, FILE *File);
-extern FILE *asm_output;
 int check_output_stream(int);
 int put_label_line(char *name)
 {

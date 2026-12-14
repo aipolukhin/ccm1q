@@ -26,7 +26,6 @@ int select_section(int section);
 extern int current_section;
 int lib_fputs(const char *text, CompilerStream *stream);
 extern char *option_directive;
-extern CompilerStream *asm_output;
 extern char list_off_directive[];
 unsigned int *tosssym(void);
 extern InternalSymbolHeader *internal_symbol_head;

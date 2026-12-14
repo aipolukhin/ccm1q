@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "switch_strategy.h"
 
 unsigned char *gensym(unsigned int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_empty_20[];
 extern char str_case_0x[];
 extern char emit_case_entry_trace_end[];

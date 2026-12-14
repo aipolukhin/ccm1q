@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "peephole_state.h"
 
 extern char peep_label_dangling;
 int lib_fputc(int Character, FILE *Stream);
-extern FILE *asm_output;
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char peep_window_move_w_line[256];
 extern PeepholeStage peephole_after_word_move;

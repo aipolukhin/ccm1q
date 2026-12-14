@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "peephole_state.h"
 
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char peep_window_move_w_line[256];
-extern FILE *asm_output;
 extern PeepholeStage peephole_after_word_move;
 extern PeepholeStage peephole_after_move_and_increment;
 extern PeepholeStage peephole_after_test_of_move_destination;

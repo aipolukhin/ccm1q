@@ -2,6 +2,7 @@
 
 
 #include "ccm_backend_views.h"
+#include "driver_streams.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "template_output.h"
@@ -85,7 +86,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *snapshot_node);
 extern char str_crunch_no_barg[];
 char *format_number(char *stack_offset_text, unsigned int, int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_stk[];
 extern unsigned int ccm_internal_stack_adjustment;
 void emit_stack_pop(int);

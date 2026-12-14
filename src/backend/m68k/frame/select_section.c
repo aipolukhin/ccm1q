@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "driver_regions.h"
 
 extern int current_section;
@@ -7,7 +8,6 @@ extern char str_doreg[];
 extern char drop_region_open;
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *region_directive;
-extern FILE *asm_output;
 int lib_flsbuf(int Ch, FILE *File);
 unsigned int check_output_stream(FILE *);
 int select_section(int section)

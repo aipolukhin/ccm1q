@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_0x_3[];
 extern char str_case_0x[];
 extern char value_entry_line_end[];

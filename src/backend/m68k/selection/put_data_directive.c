@@ -1,9 +1,9 @@
 /* DB/DW/DL directive for sizes 1/2/4 to asm_output */
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *dc_b_directive;
-extern FILE *asm_output;
 extern char *dc_w_directive;
 extern char *dc_l_directive;
 int check_output_stream(int);

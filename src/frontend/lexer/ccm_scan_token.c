@@ -1,6 +1,7 @@
 /* Scan the next token into its source record. Ordinary and wide literals share the
  * text writers. */
 #include "compiler_abi.h"
+#include "scanner_character_classes.h"
 #include "scanner_tokens.h"
 #include "scanner_text.h"
 
@@ -12,7 +13,6 @@ int source_char_line(void);
 extern int previous_token_line;
 extern int current_token_line;
 extern int ctype_maximum_bytes;
-extern char *native_ctype_table;
 int lib_isctype(int C, int Type);
 int copy_white_and_comments(int first_character);
 short skip_white_and_comments(int, int C, int);
@@ -82,7 +82,7 @@ start_next_token:
         }
         if ( ch >= 0x80 )
           goto check_comment_start;
-        if ( !(ctype_maximum_bytes <= 1 ? *((unsigned short *)native_ctype_table + ch) & 8 : lib_isctype(ch, 8)) )
+        if ( !(ctype_maximum_bytes <= 1 ? native_ctype_table[ch] & 8 : lib_isctype(ch, 8)) )
           goto check_comment_start;
         while ( 1 )
         {
@@ -135,7 +135,7 @@ check_wide_literal:
       }
       src_push(after_l);
 scan_token_body:
-      if ( ch < 0x80 && (ctype_maximum_bytes <= 1 ? (letter_class = *((unsigned short *)native_ctype_table + ch) & 0x103) : (letter_class = lib_isctype(ch, 259)), letter_class)
+      if ( ch < 0x80 && (ctype_maximum_bytes <= 1 ? (letter_class = native_ctype_table[ch] & 0x103) : (letter_class = lib_isctype(ch, 259)), letter_class)
         || ch == 95
         || (unsigned char)identifier_extra_char == ch )
       {
@@ -148,7 +148,7 @@ scan_token_body:
             if ( ch >= 0x80 )
               break;
           }
-          while ( ctype_maximum_bytes <= 1 ? *((unsigned short *)native_ctype_table + ch) & 0x107 : lib_isctype(ch, 263) );
+          while ( ctype_maximum_bytes <= 1 ? native_ctype_table[ch] & 0x107 : lib_isctype(ch, 263) );
         }
         while ( ch == 95 || (unsigned char)identifier_extra_char == ch );
         src_push(ch);
@@ -157,11 +157,11 @@ scan_token_body:
       }
       if ( ch != 46
         || (after_dot = source_getc(), src_push(after_dot), after_dot >= 0x80)
-        || (ctype_maximum_bytes <= 1 ? (digit_class = *((unsigned short *)native_ctype_table + after_dot) & 4) : (digit_class = lib_isctype(after_dot, 4)), !digit_class) )
+        || (ctype_maximum_bytes <= 1 ? (digit_class = native_ctype_table[after_dot] & 4) : (digit_class = lib_isctype(after_dot, 4)), !digit_class) )
       {
         if ( ch >= 0x80 )
           break;
-        if ( !(ctype_maximum_bytes <= 1 ? *((unsigned short *)native_ctype_table + ch) & 4 : lib_isctype(ch, 4)) )
+        if ( !(ctype_maximum_bytes <= 1 ? native_ctype_table[ch] & 4 : lib_isctype(ch, 4)) )
           break;
       }
       if ( mode )

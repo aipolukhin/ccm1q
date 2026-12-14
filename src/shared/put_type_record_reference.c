@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "symbol_kinds.h"
 
 int lib_flsbuf(int character, FILE *stream);
-extern FILE *asm_output;
 int check_output_stream(int);
 int ccm_new_internal_name_id(void);
 int put_stmt_label(unsigned int);

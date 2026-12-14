@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "options_file.h"
 
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_cpytrklist[];
 SdsReuseEntry *copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list);
 extern SdsReuseEntry *reuse_entries;

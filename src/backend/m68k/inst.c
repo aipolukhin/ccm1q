@@ -1,5 +1,6 @@
 /* Match instruction rules for the entire expression and materialize deferred operands. */
 #include "ccm_backend_views.h"
+#include "driver_streams.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "template_output.h"
@@ -43,7 +44,6 @@ extern SdsTypeHeader left_operand_type;
 extern SdsTypeHeader right_operand_type;
 int save_registers(int);
 int lib_flsbuf(int Ch, FILE *File);
-extern FILE *asm_output;
 int rputs(const char *, FILE *File);
 int restore_registers(int);
 int check_output_stream(int);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_character_classes.h"
 #include "flow_blocks.h"
 #include "scanner_tokens.h"
 #include "inline_assembly.h"
@@ -17,7 +18,6 @@ extern char identifier_text[256];
 extern char asm_symbol_close;
 extern char identifier_extra_char;
 extern int ctype_maximum_bytes;
-extern char *native_ctype_table;
 int lib_isctype(int C, int Type);
 int ccm_find_internal_symbol(char);
 int report_error_with_text(char *Format, int);
@@ -88,7 +88,7 @@ int parse_asm_statement(char kind, int no_action)
           if ( at_symbol_start )
           {
             if ( (unsigned int)character >= 0x80
-              || (ctype_maximum_bytes <= 1 ? (identifier_start_class = *((unsigned short *)native_ctype_table + character) & 0x103) : (identifier_start_class = lib_isctype(character, 259)), !identifier_start_class) )
+              || (ctype_maximum_bytes <= 1 ? (identifier_start_class = native_ctype_table[character] & 0x103) : (identifier_start_class = lib_isctype(character, 259)), !identifier_start_class) )
             {
               if ( character != 95 && (unsigned char)identifier_extra_char != character )
                 break;
@@ -96,7 +96,7 @@ int parse_asm_statement(char kind, int no_action)
             at_symbol_start = 0;
           }
           else if ( (unsigned int)character >= 0x80
-                 || (ctype_maximum_bytes <= 1 ? (identifier_continue_class = *((unsigned short *)native_ctype_table + character) & 0x107) : (identifier_continue_class = lib_isctype(character, 263)), !identifier_continue_class) )
+                 || (ctype_maximum_bytes <= 1 ? (identifier_continue_class = native_ctype_table[character] & 0x107) : (identifier_continue_class = lib_isctype(character, 263)), !identifier_continue_class) )
           {
             if ( character != 95 && (unsigned char)identifier_extra_char != character )
               break;

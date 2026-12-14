@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "driver_diagnostics.h"
 
 int run_code_peepholer(void);
-extern FILE *asm_output;
 extern FILE *final_output;
 extern FILE debug_output_file;
 int stream_close_checked(FILE *Stream);

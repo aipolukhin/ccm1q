@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "instruction_rules.h"
 
 extern SdsInstructionRule *register_rules[REGISTER_RULE_LIST_CAPACITY];
@@ -7,7 +8,6 @@ extern unsigned int ccm_busy_register_mask;
 extern int registers_taken;
 int add_home_reg(int, char *Source);
 extern char home_frames_wanted;
-extern FILE *asm_output;
 extern int home_frames_off;
 int allocate_rule_register(char type_class, int wanted_register, char *home_name)
 {

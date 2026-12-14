@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "register_text.h"
 
 char *lib_strchr(const char *Str, int Val);
 char *lib_strncpy(char *Destination, const char *Source, size_t Count);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char register_substitution_suffix_buffer[256];
-extern char *register_names;
 extern int register_shift_map[24];
 size_t lib_strlen(const char *Str);
 extern char register_count;
@@ -50,7 +50,7 @@ char *peep_subst_registers(char *line)
         index = ampersand[1] - 97;
       else
         index = ampersand[1] - 65;
-      lib_strcpy(name_at, (&register_names)[register_shift_map[index]]);
+      lib_strcpy(name_at, register_names[register_shift_map[index]]);
       written_end = &name_at[lib_strlen(name_at)];
     }
     else

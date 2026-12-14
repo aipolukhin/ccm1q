@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int lib_fputc(int Character, FILE *Stream);
-extern FILE *asm_output;
 extern char peep_label_dangling;
 int peep_put_label_field(unsigned char *line)
 {

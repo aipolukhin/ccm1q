@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int lib_filbuf(FILE *File);
 extern FILE *source_listing_stream;
 extern int listing_last_line;
 int lib_flsbuf(int Ch, FILE *File);
-extern FILE *asm_output;
 int check_output_stream(int);
 void copy_source_lines(unsigned int wanted_line)
 {

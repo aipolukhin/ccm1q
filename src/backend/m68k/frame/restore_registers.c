@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "options_file.h"
 #include "m68k_register_mask.h"
 #include "symbol_lookup.h"
 
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
-extern FILE *asm_output;
 extern char str_move_w_d0_2[];
 extern char saved_register_label_prefix[];
 char *lib_strcpy(char *Destination, const char *Source);

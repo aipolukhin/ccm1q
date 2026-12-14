@@ -121,7 +121,7 @@ int bb_ebcc(ccm1q_expression_view *condition)
           hoisted_condition = condition_temporary;
         }
       }
-      branch_block = (int)current_block;
+      branch_block = current_block;
       branch_block->branch_kind = SDS_BRANCH_CONDITIONAL;
       branch_condition = (SdsExpression *)return_third((int)current_block, 0, (int)hoisted_condition);
       branch_block->branch_expression = branch_condition;

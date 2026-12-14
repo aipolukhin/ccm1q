@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "register_text.h"
+#include "driver_streams.h"
 #include "inline_assembly.h"
 
 extern char frame_pointer_mode;
@@ -9,18 +11,16 @@ unsigned char *gensym(unsigned int);
 char *format_number(char *offset_text, unsigned int, int);
 extern char asm_negative_offset_sign[];
 extern int ccm_adjusted_negative_constant;
-char *ccm_register_text(unsigned char);
 int ccm_template_error(char *Source);
 extern char str_genasm_bad_symbol[];
 extern char str_genasm_bad_type[];
 int lib_flsbuf(int Ch, FILE *File);
-extern FILE *asm_output;
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char asm_marker_line_end[];
 int check_output_stream(int);
 int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
 {
-  char *register_name;
+  const char *register_name;
   unsigned char *gensym_text;
   signed char location_class;
   char offset_text[20];

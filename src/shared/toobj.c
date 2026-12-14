@@ -1,5 +1,6 @@
 /* Emit the assembler record for a symbol and its encoded type. */
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -8,7 +9,6 @@
 
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char global_record_directive[];
-extern FILE *asm_output;
 int put_type_record_reference(SdsSymbol *record);
 extern char type_record_directive[];
 char push_object_mode(char);
