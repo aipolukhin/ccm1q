@@ -1,49 +1,40 @@
 #include "compiler_abi.h"
+#include "dominator_links.h"
 #include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
-unsigned int attach_dom_block(SdsSourceFlowBlock *first, SdsSourceFlowBlock *second);
 extern char str_build_dom_branch[];
-int build_dom_branch(SdsSourceFlowBlock *block)
+void build_dom_branch(SdsSourceFlowBlock *block)
 {
-  int result;
-  unsigned int target_count;
+  const SdsSwitchCaseChunk *chunk;
   unsigned int target_at;
-  int *target_chunk;
 
-  result = block->branch_kind;
   switch ( block->branch_kind )
   {
     case SDS_BRANCH_NONE:
-      return result;
+      break;
     case SDS_BRANCH_FALL_THROUGH:
-      result = (int)block;
       if ( block->next )
-        result = attach_dom_block(block, block->next);
+        attach_dom_block(block, block->next);
       break;
     case SDS_BRANCH_JUMP:
     case SDS_BRANCH_RETURN_VALUE:
     case SDS_BRANCH_RETURN_MEMORY:
     case SDS_BRANCH_JUMP_WITH_CONDITION:
-      result = attach_dom_block(block, block->branch_target);
+      attach_dom_block(block, block->branch_target);
       break;
     case SDS_BRANCH_CONDITIONAL:
       attach_dom_block(block, block->next);
-      result = attach_dom_block(block, block->branch_target);
+      attach_dom_block(block, block->branch_target);
       break;
     case SDS_BRANCH_SWITCH:
       attach_dom_block(block, block->branch_target);
-      result = (int)block->case_table->targets;
-      for ( target_chunk = (int *)result; target_chunk; target_chunk = (int *)*target_chunk )
-      {
-        target_count = target_chunk[1];
-        for ( target_at = 0; target_count > target_at; ++target_at )
-          attach_dom_block(block, (SdsSourceFlowBlock *)target_chunk[2 * target_at + 3]);
-        result = *target_chunk;
+      for (chunk = block->case_table->targets; chunk; chunk = chunk->next) {
+        for (target_at = 0; target_at < chunk->count; ++target_at)
+          attach_dom_block(block, chunk->entries[target_at].target_block);
       }
       break;
     default:
       report_internal_error(str_build_dom_branch);
   }
-  return result;
 }

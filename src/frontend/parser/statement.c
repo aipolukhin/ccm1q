@@ -65,7 +65,6 @@ extern char str_case_value_or_default_already_us[];
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
 int record_switch_case_value(int);
-int add_predecessors(int, int);
 extern char str_case_value_must_be_a_constant_in[];
 extern char str_case_or_default_found_outside_al[];
 extern short continue_scope_depth;
@@ -370,7 +369,7 @@ static unsigned int parse_case_statement(unsigned int statement_flags, unsigned 
           {
             place_new_label(SDS_SYMBOL_CASE_LABEL);
             record_switch_case_value(case_value);
-            add_predecessors((int)current_block, 1);
+            adjust_incoming_branch_count(current_block, 1);
           }
           if ( controlled_statement )
             statement_flags |= SDS_PARSE_CONTROLLED_STATEMENT;

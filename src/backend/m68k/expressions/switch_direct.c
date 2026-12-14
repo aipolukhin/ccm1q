@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "assembly_output.h"
 #include "label_text.h"
 #include "switch_strategy.h"
@@ -11,13 +12,12 @@ extern int sign_bit_masks[34];
 int emit_default_entry(const char *, const char *, unsigned int);
 extern int branch_always_code;
 extern char str_default[];
-int falls_into(unsigned int *, int);
 void switch_direct(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, const SdsSwitchOffset *range)
 {
   unsigned int default_label = block->branch_target->emission_label;
   if ( !cases->sorted_case_count )
   {
-    if ( !falls_into((unsigned int *)block, (int)block->branch_target) )
+    if ( !falls_into(block, block->branch_target) )
       emit_jump_to_label(branch_always_code, default_label, str_default);
     return;
   }

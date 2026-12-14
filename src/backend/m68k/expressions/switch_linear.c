@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "assembly_output.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
@@ -11,7 +12,6 @@ int lib_sprintf(char *buffer, const char *format, ...);
 extern char str_case_0x[];
 extern int branch_always_code;
 extern char str_default[];
-int falls_into(unsigned int *block, int next_block);
 
 void switch_linear(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block,
                    const SdsSwitchNarrowing *range)
@@ -49,6 +49,6 @@ void switch_linear(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block,
     }
   }
 
-  if (!compiler_options.fold_branches || !falls_into((unsigned int *)block, (int)default_target))
+  if (!compiler_options.fold_branches || !falls_into(block, default_target))
     emit_jump_to_label(branch_always_code, default_target->emission_label, str_default);
 }

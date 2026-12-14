@@ -55,4 +55,7 @@ static inline int ccm_subexpression_profitable(unsigned int count, unsigned int 
   return (int)benefit > (int)cost;
 }
 
+int single_use_reference(const SdsSourceStatement *statement);
+void mark_objects_of_item(const SdsSourceStatement *statement);
+
 #endif

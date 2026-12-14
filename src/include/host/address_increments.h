@@ -2,7 +2,7 @@
 #define CCM1Q_ADDRESS_INCREMENTS_H
 
 typedef struct SdsPendingAddressIncrement {
-  SdsBasicBlock *block;
+  SdsSourceFlowBlock *block;
   SdsSourceStatement *increment_item;
   SdsSourceScopeOwner *owner;
   SdsSourceStatement *use_item;
@@ -18,6 +18,10 @@ enum {
   SDS_INCREMENT_MATCHED = 2,
   SDS_INCREMENT_EXPANDED = 4,
 };
+
+int absorb_increment(SdsSourceFlowBlock *block, SdsSourceStatement *item, SdsSourceScopeOwner *owner,
+                     int step, int backward, SdsExpression *step_tree);
+int scrub_expressions(SdsSourceFlowBlock *first_block);
 
 _Static_assert(sizeof(SdsPendingAddressIncrement) == 36 &&
                __builtin_offsetof(SdsPendingAddressIncrement, use_item) == 12 &&

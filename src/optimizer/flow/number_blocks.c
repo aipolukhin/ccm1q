@@ -1,30 +1,22 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_action_codes.h"
 
-void mark_reachable(unsigned int *);
-unsigned int *number_blocks(unsigned int *first_block)
+void number_blocks(SdsSourceFlowBlock *first)
 {
-  unsigned int *result;
-  unsigned int *block;
-  unsigned int *labelled_block;
-  int ordinal;
+  unsigned int ordinal = 0;
+  SdsSourceFlowBlock *block;
 
-  ordinal = 0;
-  for ( block = first_block; block; block = (unsigned int *)*block )
-  {
-    block[14] = ordinal++;
-    ((SdsSourceFlowBlock *)block)->flags &= ~(SDS_BLOCK_REACHABLE | SDS_BLOCK_PRESERVED_REACHABILITY_ROOT);
+  for (block = first; block; block = block->next) {
+    block->block_number = ordinal++;
+    block->flags &= ~(SDS_BLOCK_REACHABLE | SDS_BLOCK_PRESERVED_REACHABILITY_ROOT);
   }
-  mark_reachable(first_block);
-  result = first_block;
-  for ( labelled_block = first_block; labelled_block; labelled_block = (unsigned int *)*labelled_block )
-  {
-    if ( (((const SdsSourceFlowBlock *)labelled_block)->flags & SDS_BLOCK_PRESERVE_ENTRY) != 0 )
-    {
-      ((SdsSourceFlowBlock *)labelled_block)->flags |= SDS_BLOCK_PRESERVED_REACHABILITY_ROOT;
-      mark_reachable(labelled_block);
+
+  mark_reachable(first);
+  for (block = first; block; block = block->next) {
+    if (block->flags & SDS_BLOCK_PRESERVE_ENTRY) {
+      block->flags |= SDS_BLOCK_PRESERVED_REACHABILITY_ROOT;
+      mark_reachable(block);
     }
-    result = (unsigned int *)*labelled_block;
   }
-  return result;
 }

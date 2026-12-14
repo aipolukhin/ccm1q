@@ -10,7 +10,6 @@
 
 extern char temporaries_closed;
 extern char str_move_invar_temp[];
-unsigned int *rebuild_items(unsigned int *);
 extern char str_move_invar_temp_bad_def_chunk[];
 extern char str_move_invar_temp_bad_vndx[];
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
@@ -20,7 +19,6 @@ extern char str_move_invar_temp_no_def[];
 extern unsigned int membership_set_bits;
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_clear(SdsBitmapChunk *destination);
-int lv_repair_block(int);
 int rd_repair_block(int);
 int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item)
 {
@@ -66,7 +64,7 @@ int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant
   assignment_action->inherited_action_word = ((const SdsAction *)invariant_item->action_or_context)->inherited_action_word;
   temp_item = assignment_action->source_statement;
   temp_item->diagnostic_position = invariant_item->diagnostic_position;
-  rebuild_items((unsigned int *)invariant_item->owner_block);
+  rebuild_items(invariant_item->owner_block);
   refind_item_objects(temp_item, new_assign);
   refind_item_objects(invariant_item, item_expression);
   for ( new_use = temp_item->first_use; new_use; new_use = new_use->next )
@@ -115,7 +113,7 @@ int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant
   bv_set(invariant_item->live_gen, bit_index, 1);
   bv_set(temp_item->live_kill, bit_index, 1);
   bv_set(temp_item->generated_definitions, record_index, 1);
-  lv_repair_block((int)invariant_item->owner_block);
+  lv_repair_block(invariant_item->owner_block);
   rd_repair_block((int)invariant_item->owner_block);
   return move_invariant(preheader, temp_item);
 }

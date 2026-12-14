@@ -6,10 +6,10 @@
 int mark_objects_aliasing(int alias_class);
 int mark_objects_using(const void *source_owner);
 
-int *mark_objects_of_item(const SdsSourceStatement *item)
+void mark_objects_of_item(const SdsSourceStatement *item)
 {
-  if (!item->next && ((const SdsBasicBlock *)item->owner_block)->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION)
-    return item->owner_block;
+  if (!item->next && item->owner_block->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION)
+    return;
 
   for (const SdsSourceUseRecord *reference = item->first_use; reference; reference = reference->next)
   {
@@ -24,5 +24,4 @@ int *mark_objects_of_item(const SdsSourceStatement *item)
       mark_objects_using(reference->owner_identity);
     }
   }
-  return 0;
 }

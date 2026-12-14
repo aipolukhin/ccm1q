@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "flow_lists.h"
 #include "options_file.h"
 
@@ -7,7 +8,6 @@ extern char str_lv_solve_loop_pre_header[];
 extern int liveness_sweep_header;
 extern int liveness_sweep_block_list;
 int lv_solve(void);
-extern SdsSourceFlowBlock *ccm1q_flow_tail;
 unsigned int live_out_backward(SdsSourceFlowBlock *block);
 unsigned int dump_live_variables_actions(SdsSourceFlowBlock *);
 int lv_solve_loop(int filter_record, int filter_block)

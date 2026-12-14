@@ -7,8 +7,6 @@ extern SdsSourceStatement *subexpression_item;
 int scan_exp(SdsExpression *expression);
 
 int contains_conditional(SdsExpression *expression);
-int single_use_reference(const SdsSourceStatement *item);
-int *mark_objects_of_item(const SdsSourceStatement *item);
 int scan_block_subexpressions(const SdsSourceFlowBlock *block)
 {
   for (SdsSourceStatement *item = block->first_statement; item; item = item->next)

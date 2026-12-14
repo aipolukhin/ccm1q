@@ -56,7 +56,7 @@ init_block_tail
 add_entry_action
 new_block
 bb_beg
-add_predecessors
+adjust_incoming_branch_count
 bb_iexp_an
 type_fits_register
 is_simple_address
@@ -112,7 +112,7 @@ is_empty_fall_block
 falls_into
 block_has_label_action
 bbc_hascode
-bb_aire
+move_deferred_branch_labels
 move_labels
 unlink_action
 remove_code
@@ -391,8 +391,8 @@ parse_declarator
 save_function_name
 restore_function_name
 slot_flag_or_empty
-find_dfst
-ccm1q_flow_append
+build_depth_first_order
+append_flow_order_block
 flow_order_dfs
 set_instruction_rule_mode
 get_instruction_rule_mode
@@ -443,7 +443,7 @@ remove_tail_recursion
 fold_branches
 warn_unreachable_code
 opt_fold
-take_pending_flag2
+clear_folded_exit_action
 merge_empty_chain
 no_code_after
 is_code_action

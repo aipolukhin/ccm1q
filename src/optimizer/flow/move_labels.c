@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "flow_labels.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
 
-int bb_aire(int destination, int source);
 unsigned int *unlink_action(int block, int *action);
 
 void move_labels(SdsSourceFlowBlock *destination, SdsSourceFlowBlock *source,
@@ -12,7 +12,7 @@ void move_labels(SdsSourceFlowBlock *destination, SdsSourceFlowBlock *source,
   if ( !destination || source == destination )
     return;
   if ( !from_action )
-    bb_aire((int)destination, (int)source);
+    move_deferred_branch_labels(destination, source);
 
   SdsAction *moved_head = 0;
   SdsAction *moved_tail = 0;

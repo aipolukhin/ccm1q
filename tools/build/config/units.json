@@ -499,8 +499,8 @@
       ]
     },
     {
-      "link_key": "add_predecessors",
-      "file": "optimizer/flow/add_predecessors.c",
+      "link_key": "adjust_incoming_branch_count",
+      "file": "optimizer/flow/adjust_incoming_branch_count.c",
       "include_profile": [
         "basic-records"
       ]
@@ -919,8 +919,8 @@
       ]
     },
     {
-      "link_key": "bb_aire",
-      "file": "optimizer/flow/bb_aire.c",
+      "link_key": "move_deferred_branch_labels",
+      "file": "optimizer/flow/move_deferred_branch_labels.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -4539,17 +4539,17 @@
       ]
     },
     {
-      "link_key": "find_dfst",
-      "file": "optimizer/flow/find_dfst.c",
+      "link_key": "build_depth_first_order",
+      "file": "optimizer/flow/build_depth_first_order.c",
       "include_profile": [
         "compiler-records"
       ]
     },
     {
-      "link_key": "ccm1q_flow_append",
-      "file": "optimizer/flow/ccm1q_flow_append.c",
+      "link_key": "append_flow_order_block",
+      "file": "optimizer/flow/append_flow_order_block.c",
       "include_profile": [
-        "nominal-types"
+        "compiler-records"
       ]
     },
     {
@@ -5064,8 +5064,8 @@
       ]
     },
     {
-      "link_key": "take_pending_flag2",
-      "file": "optimizer/flow/take_pending_flag2.c",
+      "link_key": "clear_folded_exit_action",
+      "file": "optimizer/flow/clear_folded_exit_action.c",
       "include_profile": [
         "compiler-records"
       ]

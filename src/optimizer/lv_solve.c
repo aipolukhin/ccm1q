@@ -1,14 +1,13 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "flow_lists.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
 
-extern SdsSourceFlowBlock *ccm1q_flow_tail;
 void bv_clear(SdsBitmapChunk *destination);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int membership_set_bits;
 unsigned int dump_live_variables_sweep(SdsSourceFlowBlock *, int);
-extern SdsSourceFlowBlock *ccm1q_flow_head;
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);

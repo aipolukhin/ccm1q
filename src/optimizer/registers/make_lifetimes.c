@@ -2,6 +2,7 @@
 #include "driver_diagnostics.h"
 #include "cost_order.h"
 #include "options_file.h"
+#include "ir_action_codes.h"
 
 extern char str_make_lifetimes[];
 extern char str_make_lifetimes_inv[];
@@ -27,7 +28,7 @@ int make_lifetimes(SdsSourceFlowBlock *first_block)
       weight_or_dominator_rank = 1;
     for ( j = i->first_statement; j; j = j->next )
     {
-      if ( j->next || *((unsigned char *)j->owner_block + 36) != 7 )
+      if ( j->next || j->owner_block->branch_kind != SDS_BRANCH_JUMP_WITH_CONDITION )
       {
         for ( k = j->first_use; k; k = k->next )
         {

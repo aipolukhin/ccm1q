@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "options_file.h"
 
@@ -12,16 +13,13 @@ void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int free_bitmap(SdsBitmapChunk *bitmap);
-int lv_repair_block(int block_address)
+void lv_repair_block(SdsSourceFlowBlock *block)
 {
-  int result;
-  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
   SdsSourceStatement *statement;
   SdsBitmapChunk *work_mask;
   SdsBitmapChunk *seen_definitions;
   SdsBitmapChunk *seen_uses;
 
-  result = compiler_options.track_scope_lifetimes;
   if ( compiler_options.track_scope_lifetimes )
   {
     if ( compiler_options.dump_function_passes )
@@ -50,7 +48,6 @@ int lv_repair_block(int block_address)
       bv_or(block->live_gen, work_mask);
     }
     /* Rewind the temporary bitmap pool to the first allocation. */
-    return free_bitmap(seen_uses);
+    free_bitmap(seen_uses);
   }
-  return result;
 }

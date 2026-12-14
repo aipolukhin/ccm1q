@@ -14,7 +14,6 @@ int lib_printf(const char *const format, ...);
 extern char str_replacing_common_subexpression[];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-int *rebuild_block_items(void *block);
 
 int replace_common_subexpression(void)
 {

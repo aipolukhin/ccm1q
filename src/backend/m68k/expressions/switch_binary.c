@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "assembly_output.h"
 #include "switch_strategy.h"
 
-int falls_into(unsigned int *, int);
 extern int branch_always_code;
 extern char str_default[];
 void switch_binary(SdsSourceBranchTable *table, SdsSourceFlowBlock *switch_node, const SdsSwitchNarrowing *range_info)
@@ -21,7 +21,7 @@ void switch_binary(SdsSourceBranchTable *table, SdsSourceFlowBlock *switch_node,
     emit_binary_tree(table, switch_node->branch_expression,
                             first_case, last_case, default_label, 0, -1, range_shift);
   }
-  else if (!falls_into((unsigned int *)switch_node, (int)switch_node->branch_target))
+  else if (!falls_into(switch_node, switch_node->branch_target))
   {
     emit_jump_to_label(branch_always_code, default_label, str_default);
   }

@@ -26,10 +26,7 @@ void cxx_emit_scope_destructors(int);
 SdsAction *add_scope_end(void);
 int new_label_symbol(int);
 SdsAction *add_label_action(unsigned int *, unsigned int);
-int is_empty_jump_block(int);
 int is_empty_void_return_block(int);
-int falls_into(unsigned int *, int);
-int block_is_empty(int);
 int block_has_label_action(int);
 int compound_statement(int parse_flags)
 {
@@ -95,9 +92,9 @@ int compound_statement(int parse_flags)
       cxx_emit_scope_destructors((unsigned short)scope_frame_bytes[block_nesting_depth]);
     add_scope_end();
     if ( !function_body
-      && (is_empty_jump_block((int)first_block) || is_empty_void_return_block((int)first_block))
-      && falls_into(first_block, (int)current_block)
-      && block_is_empty((int)current_block)
+      && (is_empty_jump_block((const SdsSourceFlowBlock *)first_block) || is_empty_void_return_block((int)first_block))
+      && falls_into((const SdsSourceFlowBlock *)first_block, current_block)
+      && block_is_empty(current_block)
       && !block_has_label_action((int)current_block) )
     {
       end_label = new_label_symbol(SDS_SYMBOL_SCOPE_EXIT);

@@ -1,10 +1,9 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 
-int is_code_action(int action_address);
-int no_code_after(unsigned int *action_words)
+int no_code_after(const SdsAction *action)
 {
-  const SdsAction *action = (const SdsAction *)action_words;
-  while ( action && !is_code_action((int)action) )
+  while ( action && !is_code_action(action) )
     action = action->next;
   return action == 0;
 }

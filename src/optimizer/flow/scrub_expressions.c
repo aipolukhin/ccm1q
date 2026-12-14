@@ -1,22 +1,20 @@
 /* Fold address increments into neighbouring expressions. */
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "options_file.h"
 #include "address_increments.h"
 #include "ir_action_codes.h"
 
 SdsPendingAddressIncrement *reset_counter_once(int reset);
 SdsSourceScopeOwner *indexed_address_scale(SdsExpression *expression, bool *nonnegative, int *step_out);
-int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceScopeOwner *owner,
-                                    int step, int backward, SdsExpression *step_tree);
-int lv_repair_block(int block);
-int scrub_expressions(SdsBasicBlock *first_block)
+int scrub_expressions(SdsSourceFlowBlock *first_block)
 {
   int any_absorbed = 0;
   if (!compiler_options.optimize_expressions)
     return 0;
 
   reset_counter_once(0);
-  for (SdsBasicBlock *block = first_block; block; block = block->next)
+  for (SdsSourceFlowBlock *block = first_block; block; block = block->next)
   {
     int absorbed = 0;
     for (SdsAction *action = block->first_action; action; action = action->next)
@@ -33,7 +31,7 @@ int scrub_expressions(SdsBasicBlock *first_block)
     }
     if (absorbed)
     {
-      lv_repair_block((int)block);
+      lv_repair_block(block);
       any_absorbed = 1;
     }
   }

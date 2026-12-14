@@ -37,7 +37,34 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *block, SdsExpression *expression,
                       int split_effects);
 
 SdsExpression *item_tree(const SdsSourceStatement *statement);
+void adjust_incoming_branch_count(SdsSourceFlowBlock *block, int delta);
+int block_ends_in_jump(const SdsSourceFlowBlock *block);
+int block_is_empty(const SdsSourceFlowBlock *block);
+int is_empty_jump_block(const SdsSourceFlowBlock *block);
+int is_empty_fall_block(const SdsSourceFlowBlock *block);
+int falls_into(const SdsSourceFlowBlock *block, const SdsSourceFlowBlock *next);
+void clear_folded_exit_action(SdsSourceFlowBlock *block);
+void move_deferred_branch_labels(SdsSourceFlowBlock *destination, SdsSourceFlowBlock *source);
+void drop_label_actions(SdsSourceFlowBlock *block);
+int no_code_after(const SdsAction *action);
+int is_code_action(const SdsAction *action);
+void remove_code(SdsSourceFlowBlock *block, SdsAction *first);
+
 void find_block_predecessors(SdsSourceFlowBlock *first);
+void number_blocks(SdsSourceFlowBlock *first);
+void mark_reachable(SdsSourceFlowBlock *first);
+void rebuild_block_items(SdsSourceFlowBlock *block);
+void rebuild_items(SdsSourceFlowBlock *first);
+SdsSourceFlowBlock *allocate_flow_block(void);
+void build_depth_first_order(SdsSourceFlowBlock *first);
+void flow_order_dfs(SdsSourceFlowBlock *block);
+void append_flow_order_block(SdsSourceFlowBlock *block);
+void lv_repair_block(SdsSourceFlowBlock *block);
+#ifndef CCM1Q_DATA_SECTION
+extern SdsSourceFlowBlock *ccm1q_flow_head;
+extern SdsSourceFlowBlock *ccm1q_flow_tail;
+extern unsigned int ccm1q_flow_ordinal;
+#endif
 void add_predecessor(SdsSourceFlowBlock *successor, SdsSourceFlowBlock *predecessor);
 SdsSourceNeighborChunk *new_pred_chunk(void);
 void free_pred_chunk(SdsSourceNeighborChunk *chunk);

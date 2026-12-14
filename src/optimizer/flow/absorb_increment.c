@@ -23,16 +23,13 @@ SdsPendingAddressIncrement **allocate_pending_address_increment(SdsPendingAddres
 SdsPendingAddressIncrement *append_pending_address_increment(SdsPendingAddressIncrement *increment);
 extern char str_ignoring_expression_post_pre_a[];
 extern char absorbed_address_increment_trace_end[];
-int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceScopeOwner *owner,
-                             int step, int backward, SdsExpression *step_tree);
-
-int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceScopeOwner *owner,
+int absorb_increment(SdsSourceFlowBlock *block, SdsSourceStatement *item, SdsSourceScopeOwner *owner,
                              int step, int backward, SdsExpression *step_tree)
 {
   SdsSourceStatement *other = backward ? item->previous : item->next;
   for (; other; other = backward ? other->previous : other->next)
   {
-    if (!other->next && ((SdsBasicBlock *)other->owner_block)->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION)
+    if (!other->next && other->owner_block->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION)
       continue;
 
     for (SdsSourceUseRecord *use = other->first_use; use; use = use->next)

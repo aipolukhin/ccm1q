@@ -1,15 +1,14 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_action_codes.h"
 
-int *rebuild_block_items(unsigned int *block)
+void rebuild_block_items(SdsSourceFlowBlock *owner)
 {
-  SdsSourceFlowBlock *owner = (SdsSourceFlowBlock *)block;
-  SdsAction *result;
+  SdsAction *action;
 
   owner->first_statement = 0;
   owner->statement_tail = 0;
-  result = owner->first_action;
-  for ( SdsAction *action = result; action; action = action->next )
+  for (action = owner->first_action; action; action = action->next)
   {
     if ( action->kind == SDS_ACTION_ELIDED_EXPRESSION )
     {
@@ -28,7 +27,5 @@ int *rebuild_block_items(unsigned int *block)
         owner->first_statement = item;
       owner->statement_tail = item;
     }
-    result = action->next;
   }
-  return (int *)result;
 }

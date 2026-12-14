@@ -1,16 +1,16 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_action_codes.h"
 
-struct SdsSourceFlowBlock *ccm1q_flow_append(struct SdsSourceFlowBlock *);
 void flow_order_dfs(struct SdsSourceFlowBlock *block)
 {
   int case_count;
   int case_index;
   SdsSwitchCaseChunk *case_chunk;
 
-  if ( block && (block->flags & 0x100) == 0 )
+  if ( block && (block->flags & SDS_BLOCK_CHAIN_VISITED) == 0 )
   {
-    block->flags |= 0x100u;
+    block->flags |= SDS_BLOCK_CHAIN_VISITED;
     switch ( block->branch_kind )
     {
       case SDS_BRANCH_FALL_THROUGH:
@@ -38,6 +38,6 @@ void flow_order_dfs(struct SdsSourceFlowBlock *block)
       default:
         break;
     }
-    ccm1q_flow_append(block);
+    append_flow_order_block(block);
   }
 }

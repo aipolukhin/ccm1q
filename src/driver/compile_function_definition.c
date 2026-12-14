@@ -139,7 +139,6 @@ unsigned int dump_variant_frequencies(SdsBasicBlock *);
 unsigned int dump_invariant_frequencies(SdsBasicBlock *);
 int refresh_loop_analysis(void *source_context);
 extern char str_scrubbing_expressions[];
-int scrub_expressions(SdsBasicBlock *first_block);
 unsigned int copy_definition_ranges(SdsBasicBlock *);
 extern char str_early_code_forced_a_frame_p[];
 extern char str_trying_frame_pointer_elimin[];
@@ -511,7 +510,7 @@ static int analyze_function_objects(SdsBasicBlock *first_block)
       dump_blocks((const SdsSourceFlowBlock *)first_block);
     if ( compiler_options.report_phase_timing )
       phase_begin(str_scrubbing_expressions, current_function_symbol->name);
-    scrub_expressions(first_block);
+    scrub_expressions((SdsSourceFlowBlock *)first_block);
     fold_expressions_all(first_block, 0, &fold_changes);
     copy_definition_ranges(first_block);
     if ( compiler_options.report_phase_timing )

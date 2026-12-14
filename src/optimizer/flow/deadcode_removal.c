@@ -20,7 +20,6 @@ extern FILE debug_output_file;
 extern char newline_text[];
 int bbc_hascode(int block);
 int assigns_memory_result(int expression);
-int lv_repair_block(int block);
 
 int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
 {
@@ -130,7 +129,7 @@ int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
     if ( block_changed )
     {
       removed_any = 1;
-      lv_repair_block((int)block);
+      lv_repair_block(block);
     }
   }
 

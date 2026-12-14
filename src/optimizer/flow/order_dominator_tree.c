@@ -2,7 +2,6 @@
 #include "dominator_links.h"
 #include "ir_action_codes.h"
 
-int build_dom_branch(SdsSourceFlowBlock *root);
 
 static void add_dominator_root(SdsSourceFlowBlock *block)
 {

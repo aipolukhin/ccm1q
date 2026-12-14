@@ -1,16 +1,10 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 
-int *rebuild_block_items(unsigned int *);
-unsigned int *rebuild_items(unsigned int *first_block)
+void rebuild_items(SdsSourceFlowBlock *first)
 {
-  unsigned int *result;
-  unsigned int *block;
+  SdsSourceFlowBlock *block;
 
-  result = first_block;
-  for ( block = first_block; block; block = (unsigned int *)*block )
-  {
+  for (block = first; block; block = block->next)
     rebuild_block_items(block);
-    result = (unsigned int *)*block;
-  }
-  return result;
 }

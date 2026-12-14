@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_action_codes.h"
 
-int is_empty_fall_block(int block_address)
+int is_empty_fall_block(const SdsSourceFlowBlock *block)
 {
-  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
-  return (block->flags & SDS_BLOCK_HAS_CODE) == 0 && (block->branch_kind == SDS_BRANCH_FALL_THROUGH || block->branch_kind == SDS_BRANCH_NONE);
+  return block_is_empty(block) && (block->branch_kind == SDS_BRANCH_FALL_THROUGH || block->branch_kind == SDS_BRANCH_NONE);
 }

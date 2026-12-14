@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "flow_lists.h"
 #include "options_file.h"
 
 extern int current_flow_block;
 extern int active_loop_record;
 unsigned int rd_solve(void);
-extern SdsSourceFlowBlock *ccm1q_flow_tail;
 unsigned int records_forward(SdsSourceFlowBlock *block);
 unsigned int dump_reaching_definitions_actions(SdsSourceFlowBlock *);
 int rd_solve_loop(int filter_record, int filter_block)

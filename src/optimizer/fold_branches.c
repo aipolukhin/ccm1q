@@ -1,18 +1,13 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "options_file.h"
 #include "branch_folding.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
 
-unsigned int number_blocks(unsigned int *);
 extern int unreachable_last_line;
 extern int unreachable_first_line;
-int bb_aire(int, int);
-unsigned int no_code_after(int *);
-int block_ends_in_jump(int);
-int warn_unreachable_code(void);
-unsigned int *rebuild_items(unsigned int *);
 int fold_branches(unsigned int *first_block, int fold_mode, int tail_pass)
 {
   SdsAction *next_action;
@@ -39,7 +34,7 @@ int fold_branches(unsigned int *first_block, int fold_mode, int tail_pass)
   do
   {
     tail_changed = 0;
-    number_blocks(first_block);
+    number_blocks(entry);
     unreachable_last_line = 0;
     unreachable_first_line = 0;
     if ( !fold_mode )
@@ -54,10 +49,10 @@ int fold_branches(unsigned int *first_block, int fold_mode, int tail_pass)
     {
       for ( jump_block = entry; jump_block; jump_block = jump_block->next )
       {
-        if ( block_ends_in_jump((int)jump_block) )
+        if ( block_ends_in_jump(jump_block) )
         {
           jump_target = jump_block->branch_target;
-          bb_aire((int)jump_target, (int)jump_block);
+          move_deferred_branch_labels(jump_target, jump_block);
           if ( jump_block != jump_target )
           {
 merge_jump_block_actions:
@@ -66,7 +61,7 @@ merge_jump_block_actions:
             {
               if ( label_action->kind == SDS_ACTION_SOURCE_LABEL
                 && label_action->source_label->record_class == SDS_SYMBOL_USER_LABEL
-                && no_code_after((int *)label_action) )
+                && no_code_after(label_action) )
               {
                 next_action = label_action->next;
                 if ( previous_action )
@@ -104,6 +99,6 @@ merge_jump_block_actions:
     }
   }
   while ( tail_changed );
-  rebuild_items(first_block);
+  rebuild_items(entry);
   return any_changes;
 }

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "object_uses.h"
 #include "driver_diagnostics.h"
 #include "ir_action_codes.h"
@@ -6,10 +7,8 @@
 unsigned int *unlink_action(int, int *);
 extern char str_unknown_action_2[];
 int bbc_hascode(int);
-int remove_code(int block_address, int action_address)
+void remove_code(SdsSourceFlowBlock *block, SdsAction *action)
 {
-  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
-  SdsAction *action = (SdsAction *)action_address;
   SdsSourceStatement *statement;
   SdsAction *next_action;
 
@@ -29,7 +28,7 @@ int remove_code(int block_address, int action_address)
         case SDS_ACTION_COLLAPSED_INCREMENT:
         case SDS_ACTION_ELIDED_EXPRESSION:
           next_action = action->next;
-          unlink_action(block_address, (int *)action);
+          unlink_action((int)block, (int *)action);
           statement = action->source_statement;
           if ( statement )
             clear_use_list(statement);
@@ -67,5 +66,5 @@ int remove_code(int block_address, int action_address)
   }
   block->branch_kind = SDS_BRANCH_NONE;
   block->branch_target = 0;
-  return bbc_hascode(block_address);
+  bbc_hascode((int)block);
 }

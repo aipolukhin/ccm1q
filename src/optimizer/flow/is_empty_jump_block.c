@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_action_codes.h"
 
-int block_ends_in_jump(int);
-int is_empty_jump_block(int block)
+int is_empty_jump_block(const SdsSourceFlowBlock *block)
 {
-  return (((const SdsBasicBlock *)block)->flags & SDS_BLOCK_HAS_CODE) == 0 && block_ends_in_jump(block);
+  return block_is_empty(block) && block_ends_in_jump(block);
 }

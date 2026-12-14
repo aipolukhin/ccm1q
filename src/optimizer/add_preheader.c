@@ -13,7 +13,6 @@ int lib_printf(const char *const Format, ...);
 extern char str_not_adding_preheader_to_very_fir[];
 extern char str_add_preheader_1[];
 void sub_pred(int, int);
-int add_predecessors(int, int);
 int rpl_succ(int, int, int);
 extern char str_add_preheader_2[];
 extern unsigned int block_set_bits;
@@ -87,8 +86,8 @@ int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
         sub_pred((int)header, (int)predecessor);
         add_predecessor(preheader, predecessor);
         if (rpl_succ((int)predecessor, (int)header, (int)preheader)) {
-          add_predecessors((int)header, -1);
-          add_predecessors((int)preheader, 1);
+          adjust_incoming_branch_count(header, -1);
+          adjust_incoming_branch_count(preheader, 1);
         }
       }
     }

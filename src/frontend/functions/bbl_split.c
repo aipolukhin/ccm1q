@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "flow_split.h"
 #include "options_file.h"
 
@@ -9,7 +10,6 @@ extern FILE debug_output_file;
 extern char str_an[];
 extern char bbl_split_trace_end[];
 int bbl_beg(int);
-int *rebuild_block_items(unsigned int *block);
 int bbc_hascode(int block);
 
 SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *original_block, SdsAction *first_moved_action)
@@ -26,8 +26,8 @@ SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *original_block, SdsAction *fir
   SdsSourceFlowBlock *split_block = (SdsSourceFlowBlock *)bbl_beg((int)original_block);
   split_block->flags = SDS_BLOCK_ENDED | SDS_BLOCK_NO_FALL_THROUGH_ENTRY;
   move_block_tail(original_block, split_block, first_moved_action, split_block->first_action);
-  rebuild_block_items((unsigned int *)original_block);
-  rebuild_block_items((unsigned int *)split_block);
+  rebuild_block_items(original_block);
+  rebuild_block_items(split_block);
   bbc_hascode((int)original_block);
   bbc_hascode((int)split_block);
   return split_block;

@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "flow_lists.h"
 #include "options_file.h"
 
-extern SdsSourceFlowBlock *ccm1q_flow_tail;
 void bv_clear(SdsBitmapChunk *destination);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;

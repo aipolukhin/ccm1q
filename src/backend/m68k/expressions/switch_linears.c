@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "assembly_output.h"
 #include "expression_operands.h"
 #include "driver_streams.h"
@@ -6,7 +7,6 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 
-int falls_into(unsigned int *, int);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_case_0x[];
 SdsExpression *backend_copy_expression_node(const void *);
@@ -84,7 +84,7 @@ void switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch
         cursor = run_start;
         single_value = switch_case_value(&cursor);
         shifted_value = single_value >> value_shift;
-        if ( case_table->sorted_case_count - 1 == cursor.case_index && (single_target_record = switch_case_target(&cursor), falls_into((unsigned int *)switch_action, (int)single_target_record)) )
+        if ( case_table->sorted_case_count - 1 == cursor.case_index && (single_target_record = switch_case_target(&cursor), falls_into(switch_action, single_target_record)) )
         {
           compare_opcode = EXPR_NOT_EQUAL;
           target_label = default_label;
@@ -122,7 +122,7 @@ void switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch
         }
         run_last = switch_case_value(&cursor);
         shifted_value = run_last >> value_shift;
-        if ( case_table->sorted_case_count - 1 == cursor.case_index && (last_target_record = switch_case_target(&cursor), falls_into((unsigned int *)switch_action, (int)last_target_record)) )
+        if ( case_table->sorted_case_count - 1 == cursor.case_index && (last_target_record = switch_case_target(&cursor), falls_into(switch_action, last_target_record)) )
         {
           compare_opcode = EXPR_GREATER;
           target_label = default_label;
@@ -153,10 +153,10 @@ void switch_linears(SdsSourceBranchTable *case_table, SdsSourceFlowBlock *switch
     }
     if (target_label != default_label &&
         (!compiler_options.fold_branches ||
-         !falls_into((unsigned int *)switch_action, (int)switch_action->branch_target)))
+         !falls_into(switch_action, switch_action->branch_target)))
       emit_jump_to_label(branch_always_code, default_label, str_default);
   }
-  else if (!falls_into((unsigned int *)switch_action, (int)switch_action->branch_target))
+  else if (!falls_into(switch_action, switch_action->branch_target))
   {
     emit_jump_to_label(branch_always_code, default_label, str_default);
   }

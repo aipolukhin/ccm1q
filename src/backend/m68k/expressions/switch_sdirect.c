@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "assembly_output.h"
 #include "stream_io.h"
 #include "host_scalar_types.h"
@@ -15,7 +16,6 @@ int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *align_directive_text;
 extern int function_alignment;
 extern char switch_alignment_digits[];
-int falls_into(unsigned int *, int);
 extern int branch_always_code;
 extern char str_default[];
 void switch_sdirect(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, const SdsSwitchOffset *range)
@@ -198,7 +198,7 @@ void switch_sdirect(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, cons
       stream_write_byte(asm_output, '\n');
     }
   }
-  else if (!falls_into((unsigned int *)block, (int)block->branch_target))
+  else if (!falls_into(block, block->branch_target))
   {
     emit_jump_to_label(branch_always_code, default_label, str_default);
   }

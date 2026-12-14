@@ -923,7 +923,7 @@ struct SdsSourceStatement
   unsigned int diagnostic_position;
   struct SdsSourceStatement *next;
   struct SdsSourceStatement *previous;
-  void *owner_block;
+  SdsSourceFlowBlock *owner_block;
   void *action_or_context;
   unsigned int statement_context_storage;
   unsigned int statement_index;

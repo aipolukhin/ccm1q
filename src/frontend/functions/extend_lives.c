@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "bitmap.h"
 #include "options_file.h"
@@ -14,7 +15,6 @@ void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int bv_count_bits(unsigned int *);
-extern SdsSourceFlowBlock *ccm1q_flow_tail;
 int print_live_bit(const SdsSourceVariableAnalysis *, unsigned int, const char *);
 extern char str_ldl_1_lbl[];
 unsigned int *remove_life(unsigned int *, unsigned int *);
