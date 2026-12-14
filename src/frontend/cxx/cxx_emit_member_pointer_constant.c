@@ -1,5 +1,6 @@
 /* Emit the function address and displacement fields, including record padding, according to the owner class and the pointer representation. */
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "ir_data_actions.h"
 
 extern SdsTypeHeader cxx_member_function_pointer_virtual_base_type;
@@ -12,7 +13,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 char *lib_strcpy(char *destination, const char *source);
 char *lib_strcat(char *destination, const char *source);
-unsigned char *ccm_symbol_text(int symbol);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_class(SdsTypeHeader *type_header);
 SdsAction *add_data_pad(unsigned int space, unsigned int width);
@@ -32,7 +32,7 @@ void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointe
             char address[20];
             SdsTypeHeader address_type;
             lib_strcpy(address, member_pointer_address_prefix);
-            lib_strcat(address, (const char *)ccm_symbol_text((int)member));
+            lib_strcat(address, ccm_symbol_text(member));
             make_pointer_type(&member_type, &address_type);
             int type_class = backend_type_class(&address_type);
             add_data_address(space, position, type_class, address);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "record_copy.h"
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"
@@ -6,7 +7,6 @@
 
 extern int initializer_aggregate;
 extern int statement_kinds_seen;
-unsigned char *gensym(unsigned int);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int type_alignment(SdsTypeHeader *type_header);
 extern int home_frames_off;
@@ -49,7 +49,7 @@ void finish_initializer(void)
     }
     else
     {
-      data_name = gensym(((const SdsSymbol *)initializer_aggregate)->generated_label);
+      data_name = format_internal_label(((const SdsSymbol *)initializer_aggregate)->generated_label);
       size_bytes = backend_type_size_bytes(&aggregate_type);
       alignment = type_alignment(&aggregate_type);
       add_data_space(3u, 0, alignment, size_bytes, data_name);

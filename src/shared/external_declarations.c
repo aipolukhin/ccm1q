@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "type_queries.h"
 #include "frontend_scope.h"
 #include "symbol_lookup.h"
@@ -73,7 +74,6 @@ int backend_type_size_bytes(SdsTypeHeader *type_header);
 int type_alignment(SdsTypeHeader *type_header);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int ccm_new_internal_name_id(void);
-unsigned char *gensym(unsigned int);
 extern int initializer_space_kind;
 void redirect_static_initializer_actions(int);
 int parse_declaration_initializer(int, int, int);
@@ -455,7 +455,7 @@ determine_declaration_storage:
                 if ( !label_id )
                   label_id = ccm_new_internal_name_id();
                 declared_symbol->generated_label = label_id;
-                static_label_text = (char *)gensym(label_id);
+                static_label_text = format_internal_label(label_id);
                 add_data_space(data_space_kind, 0, data_alignment, data_space_bytes, static_label_text);
               }
               else
@@ -466,7 +466,7 @@ determine_declaration_storage:
             else
             {
               declared_symbol->generated_label = ccm_new_internal_name_id();
-              local_static_label_text = (char *)gensym(declared_symbol->generated_label);
+              local_static_label_text = format_internal_label(declared_symbol->generated_label);
               add_data_space(data_space_kind, 0, data_alignment, data_space_bytes, local_static_label_text);
             }
             if ( has_initializer )

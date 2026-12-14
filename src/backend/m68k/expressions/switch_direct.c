@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "switch_strategy.h"
 
 int ccm_new_internal_name_id(void);
 char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span);
 int select_section(int);
 int put_internal_label_line(unsigned int);
-unsigned char *gensym(unsigned int);
 char *lib_strcpy(char *Destination, const char *Source);
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
@@ -39,7 +39,7 @@ void switch_direct(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, const
   select_section(0);
   put_internal_label_line(table_label);
   char label_name[16];
-  lib_strcpy(label_name, (const char *)gensym(table_label));
+  lib_strcpy(label_name, format_internal_label(table_label));
 
   int value_step = 1 << value_shift;
   if ( needs_signed_order )

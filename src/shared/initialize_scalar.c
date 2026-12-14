@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "type_queries.h"
 #include "memory_options.h"
 #include "options_file.h"
@@ -24,7 +25,6 @@ extern char str_invalid_type_for_initialization[];
 void *cxx_emit_member_pointer_initializer(SdsExpression *value, SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char scalar_initializer_label_prefix[];
-unsigned char *ccm_symbol_text(int);
 char *lib_strcat(char *Destination, const char *Source);
 extern char scalar_initializer_offset_sign[];
 char *lib_strchr(const char *Str, int Val);
@@ -120,7 +120,7 @@ emit_member_pointer_initializer:
     else
     {
       lib_strcpy(address_text, scalar_initializer_label_prefix);
-      symbol_text = ccm_symbol_text((int)static_value->value_or_left);
+      symbol_text = ccm_symbol_text((SdsSymbol *)static_value->value_or_left);
       lib_strcat(address_text, symbol_text);
       if ( (int)static_value->high_word_or_right > 0 )
         lib_strcat(address_text, scalar_initializer_offset_sign);

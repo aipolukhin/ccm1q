@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 
-unsigned char *gensym(unsigned int);
 int put_label(char *Buffer);
 int put_internal_label(unsigned int number)
 {
   char *name;
 
-  name = gensym(number);
+  name = format_internal_label(number);
   return put_label(name);
 }

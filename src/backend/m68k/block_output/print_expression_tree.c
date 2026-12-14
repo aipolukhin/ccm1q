@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "register_text.h"
 #include "compiler_operators.h"
 
@@ -22,7 +23,6 @@ char *constant_text(char *buffer, SdsTypeHeader *type_header, int);
 extern char expression_variable_format[];
 extern char str_ereg_unchosen[];
 extern char pc_relative_operand_prefix[];
-unsigned char *ccm_symbol_text(int);
 extern char symbol_addend_format[];
 extern char stack_value_text[];
 char *hex_byte_text(char *buffer, int);
@@ -91,7 +91,7 @@ void print_expression_tree(FILE *stream, SdsExpression *node)
         /* Fall through to the common symbol spelling. */
       case EXPR_SYMBOL:
         lib_fputc('_', stream);
-        lib_fputs((const char *)ccm_symbol_text(node->value_or_left), stream);
+        lib_fputs(ccm_symbol_text((SdsSymbol *)node->value_or_left), stream);
         if ( (int)node->high_word_or_right >= 0 )
           lib_fputc('+', stream);
         lib_fprintf(stream, symbol_addend_format, node->high_word_or_right);

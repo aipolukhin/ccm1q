@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "register_text.h"
 #include "type_queries.h"
 #include "template_output.h"
@@ -30,7 +31,6 @@ extern SdsInstructionRule *ccm_current_rule;
 int header_is_pointer(SdsTypeHeader *type_header);
 int ccm1q_table_failure(char *Format, int);
 extern char ccm_error_constant_opcode[];
-unsigned char *ccm_symbol_text(int);
 int ccm_template_diagnostic(char *Format, int);
 extern char ccm_error_temporary[];
 extern int ccm_temporary_count;
@@ -66,7 +66,6 @@ unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern SdsTypeHeader left_operand_type;
 extern int ccm_internal_name_ids[];
 int ccm_new_internal_name_id(void);
-unsigned char *gensym(unsigned int);
 extern int stack_alignment;
 extern char *ccm_right_operand;
 extern char *ccm_fragment_x;
@@ -224,7 +223,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
             ccm1q_table_failure(ccm_error_constant_opcode, (signed char)node->opcode);
         } else if (node->opcode == EXPR_SYMBOL || node->opcode == EXPR_PC_RELATIVE_SYMBOL) {
           *asm_template_cursor++ = '_';
-          symbol_name = (char *)ccm_symbol_text((int)node->value_or_left);
+          symbol_name = ccm_symbol_text((SdsSymbol *)node->value_or_left);
           lib_strcpy(asm_template_cursor, symbol_name);
           asm_template_cursor += lib_strlen(asm_template_cursor);
           if ((int)node->high_word_or_right > 0)
@@ -365,7 +364,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
         *asm_template_cursor++ = '_';
         if (!ccm_internal_name_ids[index])
           ccm_internal_name_ids[index] = ccm_new_internal_name_id();
-        symbol_name = (char *)gensym((unsigned int)ccm_internal_name_ids[index]);
+        symbol_name = format_internal_label((unsigned int)ccm_internal_name_ids[index]);
         lib_strcpy(asm_template_cursor, symbol_name);
         asm_template_cursor += lib_strlen(asm_template_cursor);
         continue;

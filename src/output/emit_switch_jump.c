@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "register_text.h"
 #include "driver_streams.h"
 #include "target_profile.h"
@@ -8,7 +9,6 @@ extern short function_pointer_width;
 int ccm_raw_template_message(char *Source);
 extern char str_switch_range_too_large_for_force[];
 int fits_signed(int, int);
-unsigned char *gensym(unsigned int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_move_pc_3[];
 extern char str_add[];
@@ -34,7 +34,7 @@ char *emit_switch_jump(unsigned int label, int range, int register_index, char i
     ccm_raw_template_message(str_switch_range_too_large_for_force);
   if ( (target_profile.addressing_features & M68K_ADDRESS_SCALED_INDEX) != 0 )
   {
-    scaled_label = gensym(label);
+    scaled_label = format_internal_label(label);
     lib_fprintf(asm_output, str_move_pc_3, operation_size, scaled_label, register_name, index_size, operation_size == 76 ? 4 : 2, register_name);
   }
   else
@@ -42,10 +42,10 @@ char *emit_switch_jump(unsigned int label, int range, int register_index, char i
     lib_fprintf(asm_output, str_add, index_size, register_name, register_name);
     if ( operation_size == 76 )
       lib_fprintf(asm_output, str_add_3, index_size, register_name, register_name);
-    move_label = gensym(label);
+    move_label = format_internal_label(label);
     lib_fprintf(asm_output, str_move_pc, operation_size, move_label, register_name, index_size, register_name);
   }
-  jump_label = gensym(label);
+  jump_label = format_internal_label(label);
   lib_fprintf(asm_output, str_jmp_pc, jump_label, register_name, operation_size);
   if ( operation_size == 76 )
     return long_data_directive_text;

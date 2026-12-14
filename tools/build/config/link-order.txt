@@ -32,8 +32,8 @@ repl_auto
 repl_local
 repl_param
 reset_internal_labels
-gensym
-gensym_stmt
+format_internal_label
+format_statement_label
 ccm_new_internal_name_id
 parse_asm_statement
 new_asm_text_record

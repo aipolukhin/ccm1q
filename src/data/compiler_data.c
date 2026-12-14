@@ -10244,7 +10244,7 @@ static uint32_t allocation_list_head CCM1Q_DATA_AT(allocation_list_head) = 0;
 static SdsSourceBinding *ccm1q_cost_head CCM1Q_DATA_AT(ccm1q_cost_head) = 0;
 static uint32_t allocation_list_tail CCM1Q_DATA_AT(allocation_list_tail) = 0;
 CCM1Q_ZERO_SPAN(4);
-static uint8_t generated_label_text_buffer[16] CCM1Q_DATA_AT(generated_label_text_buffer) = {0};
+static char generated_label_text_buffer[16] CCM1Q_DATA_AT(generated_label_text_buffer) = {0};
 static uint32_t internal_label_counter CCM1Q_DATA_AT(internal_label_counter) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint32_t last_action_kind CCM1Q_DATA_AT(last_action_kind) = 0;

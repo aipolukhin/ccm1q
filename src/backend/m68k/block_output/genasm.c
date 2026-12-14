@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "register_text.h"
 #include "driver_streams.h"
 #include "inline_assembly.h"
@@ -7,7 +8,6 @@ extern char frame_pointer_mode;
 int genasm_put_raw(const char *text, unsigned char *written, unsigned char *begun, char raw_mode);
 void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
 extern char asm_base_label_prefix[];
-unsigned char *gensym(unsigned int);
 char *format_number(char *offset_text, unsigned int, int);
 extern char asm_negative_offset_sign[];
 extern int ccm_adjusted_negative_constant;
@@ -21,7 +21,7 @@ int check_output_stream(int);
 int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
 {
   const char *register_name;
-  unsigned char *gensym_text;
+  char *gensym_text;
   signed char location_class;
   char offset_text[20];
   SdsSourceVariableAnalysis *source_analysis;
@@ -62,7 +62,7 @@ int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
           genasm_put_raw(asm_base_label_prefix, &any_written, &line_begun, piece_raw_mode);
           if ( source_analysis->assembly_symbol.generated_label )
           {
-            gensym_text = gensym(source_analysis->assembly_symbol.generated_label);
+            gensym_text = format_internal_label(source_analysis->assembly_symbol.generated_label);
             genasm_put_raw((const char *)gensym_text, &any_written, &line_begun, piece_raw_mode);
           }
           else

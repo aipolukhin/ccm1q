@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "driver_streams.h"
 #include "switch_strategy.h"
 
@@ -8,7 +9,6 @@ extern int sign_bit_masks[34];
 int ccm_new_internal_name_id(void);
 int select_section(int);
 int put_internal_label_line(unsigned int);
-unsigned char *gensym(unsigned int);
 char *lib_strcpy(char *Destination, const char *Source);
 int emit_value_table_entry(const char *, int, int);
 int lib_fputs(const char *Buffer, FILE *Stream);
@@ -112,7 +112,7 @@ int switch_sdirect(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, const
     offset_directive = t_gsdirect(block->branch_expression, offsets_label, values_label, case_count, entry_width, &value_directive, default_label);
     select_section(0);
     put_internal_label_line(offsets_label);
-    label_text = (const char *)gensym(offsets_label);
+    label_text = format_internal_label(offsets_label);
     lib_strcpy(offsets_name, label_text);
     case_chunk = cases->sorted_targets;
     low_index = missing_index;

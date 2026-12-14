@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "register_text.h"
 #include "driver_streams.h"
 #include "switch_strategy.h"
@@ -14,7 +15,6 @@ int spill_temporary_register(int);
 extern char d1_operand_rule;
 extern char a0_operand_rule;
 int ccm_new_internal_name_id(void);
-unsigned char *gensym(unsigned int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_move_l[];
 extern char str_empty_6[];
@@ -68,19 +68,19 @@ char *t_gsdirect(const SdsExpression *selector, unsigned int offsets_label, unsi
   spill_temporary_register((int)&a0_operand_rule);
   loop_label = ccm_new_internal_name_id();
   search_label = ccm_new_internal_name_id();
-  values_text = (const char *)gensym(values_label);
+  values_text = format_internal_label(values_label);
   lib_fprintf(asm_output, str_move_l, values_text);
-  search_text = (const char *)gensym(search_label);
+  search_text = format_internal_label(search_label);
   lib_fprintf(asm_output, str_empty_6, search_text, entry_width, index_register_name);
   lib_fprintf(asm_output, str_move_l_0x, last_index, count_register_name);
-  step_text = (const char *)gensym(loop_label);
+  step_text = format_internal_label(loop_label);
   lib_fprintf(asm_output, str_addq_l, step_text, entry_width, index_register_name);
-  base_text = (const char *)gensym(search_label);
-  compare_text = (const char *)gensym(search_label);
+  base_text = format_internal_label(search_label);
+  compare_text = format_internal_label(search_label);
   lib_fprintf(asm_output, str_cmp_pc_l, compare_text, size_letter, base_text, index_register_name, selector_register_name);
-  loop_text = (const char *)gensym(loop_label);
+  loop_text = format_internal_label(loop_label);
   lib_fprintf(asm_output, str_dbls, count_register_name, loop_text);
-  default_text = (const char *)gensym(default_label);
+  default_text = format_internal_label(default_label);
   lib_fprintf(asm_output, str_bne, default_text);
   return emit_switch_jump(offsets_label, last_index, (unsigned char)count_scratch_register, 'L');
 }

@@ -1,6 +1,7 @@
 /* Expose anonymous union members in the surrounding class or
  * scope. Outside a class the member names share one storage declaration. */
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "frontend_scope.h"
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"
@@ -25,7 +26,6 @@ unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
 SdsAction *add_local_decl(unsigned int);
 int ccm_new_internal_name_id(void);
-unsigned char *gensym(unsigned int);
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
 SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
 SdsNameListBlock *split_symbol_list_at_snapshot(SdsNameListBlock **, SdsNameListBlock *, short);
@@ -149,7 +149,7 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
                     if (allocation_mode != FILE_SCOPE) {
                         const unsigned int name_id = ccm_new_internal_name_id();
                         __builtin_memcpy(&alias->generated_label, &name_id, sizeof(name_id));
-                        backing_name = (char *)gensym(name_id);
+                        backing_name = format_internal_label(name_id);
                     }
                     backing_action = add_data_space(segment_kind, 0, object_alignment,
                                                     object_size_or_member_offset, backing_name);

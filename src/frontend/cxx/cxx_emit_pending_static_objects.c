@@ -1,5 +1,6 @@
 /* Emit pending static objects, deferred definitions, and adjustment thunks. */
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -10,7 +11,6 @@ extern int cxx_active_thunk_kind;
 extern SdsSymbol *cxx_active_thunk_original_method;
 extern char identifier_text[256];
 char *lib_strcpy(char *destination, const char *source);
-unsigned char *ccm_symbol_text(int symbol);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int type_alignment(SdsTypeHeader *type_header);
 SdsAction *add_data_int(unsigned int space, unsigned int value, unsigned int width);
@@ -34,7 +34,7 @@ SdsNameListBlock *cxx_emit_pending_static_objects(SdsNameListBlock **head)
             lib_strcpy(identifier_text, record->name);
             switch (record->record_class) {
             case SDS_SYMBOL_INTEGRAL_CONSTANT: {
-                const char *symbol_text = (const char *)ccm_symbol_text((int)record);
+                const char *symbol_text = ccm_symbol_text(record);
                 lib_strcpy(identifier_text, symbol_text);
                 int width = backend_type_size_bytes(&record->type_header);
                 int alignment = type_alignment(&record->type_header);

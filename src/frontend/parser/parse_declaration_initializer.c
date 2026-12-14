@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "type_queries.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
@@ -30,7 +31,6 @@ int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char anonymous_name_a[4];
 int ccm_new_internal_name_id(void);
 extern int initializer_space_kind;
-unsigned char *gensym(unsigned int);
 int type_alignment(SdsTypeHeader *type_header);
 SdsTypeHeader *add_type_qualifier(SdsTypeHeader *type_header, char, int);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
@@ -72,7 +72,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
   SdsExpression *value_address;
   SdsExpression *value_pointer;
   SdsExpression *initializing_assignment;
-  unsigned char *constant_label_text;
+  char *constant_label_text;
   SdsTypeHeader struct_type;
   SdsTypeHeader constant_type;
   int in_braces;
@@ -150,7 +150,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
       constant_symbol->generated_label = constant_label_id;
       constant_symbol->type_header = type_header;
       initializer_space_kind = 4;
-      constant_label_text = gensym(constant_label_id);
+      constant_label_text = format_internal_label(constant_label_id);
       constant_alignment = type_alignment(&type_header);
       add_data_label(initializer_space_kind, constant_alignment, (char *)constant_label_text);
       initializer_symbol = constant_symbol_slot;

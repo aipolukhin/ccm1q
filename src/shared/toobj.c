@@ -1,5 +1,6 @@
 /* Emit the assembler record for a symbol and its encoded type. */
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "driver_streams.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -17,7 +18,6 @@ extern char symbol_record_directive[];
 void pop_object_mode(void);
 int check_output_stream(int);
 extern char object_mode;
-unsigned char *ccm_symbol_text(int);
 int put_label(char *Buffer);
 extern char plus_one_text[];
 int put_signed_number(signed int);
@@ -173,7 +173,7 @@ enter_nested_object_mode:
     record_class = 106;
   if ( symbol_class >= 8 && symbol_class <= 95 || symbol_class == SDS_SYMBOL_EXTERNAL_DECLARATION )
   {
-    symbol_label_text = (char *)ccm_symbol_text(symbol);
+    symbol_label_text = ccm_symbol_text((SdsSymbol *)symbol);
     put_label(symbol_label_text);
     if ( (record->flags & 0x40000u) != 0 )
       lib_fputs(plus_one_text, asm_output);

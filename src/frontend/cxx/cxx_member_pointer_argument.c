@@ -1,5 +1,6 @@
 /* Lower a member-pointer argument to a scalar field or a representation record and materialize wide constants in data space 2. */
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "record_copy.h"
 #include "ir_data_actions.h"
 #include "nominal_record_fields.h"
@@ -17,7 +18,6 @@ SdsExpression *make_typed_constant(unsigned int value, SdsTypeHeader *type_heade
 SdsExpression *backend_copy_expression_node(const void *source);
 int ccm_new_internal_name_id(void);
 int new_valued_label_symbol(int label_value, int symbol_class);
-unsigned char *gensym(unsigned int label);
 int type_alignment(SdsTypeHeader *type_header);
 SdsExpression *make_symbol_value(SdsDerivationEntry *entry, SdsTypeHeader *type_header, int flags);
 void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset);
@@ -73,7 +73,7 @@ SdsExpression *cxx_member_pointer_argument(SdsExpression *expression, SdsTypeHea
     int label = ccm_new_internal_name_id();
     SdsSymbol *data_label = (SdsSymbol *)new_valued_label_symbol(label, 8);
     data_label->flags = 9;
-    char *label_text = (char *)gensym(*nominal_record_label_slot(data_label));
+    char *label_text = format_internal_label(*nominal_record_label_slot(data_label));
     unsigned int width = type_alignment(argument_type);
     add_data_space(2, 0, width, 0, label_text);
     cxx_emit_member_pointer_constant(2, &lowered_type, member, member_offset, virtual_offset);

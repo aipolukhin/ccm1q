@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "driver_streams.h"
 #include "type_queries.h"
 #include "flow_blocks.h"
@@ -53,7 +54,6 @@ int listing_note_label(char *Buffer, int);
 extern char listing_open;
 int select_section(int);
 char *backend_save_operand_text(char *Source);
-unsigned char *gensym(unsigned int);
 char *lib_strcpy(char *Destination, const char *Source);
 int ccm_new_internal_name_id(void);
 int put_export_line(char *Buffer);
@@ -342,7 +342,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
   saved_name = backend_save_operand_text(&identifier_text);
   if ( storage_class == 66 )
   {
-    static_label_text = gensym(current_function_symbol->generated_label);
+    static_label_text = format_internal_label(current_function_symbol->generated_label);
     lib_strcpy(&identifier_text, static_label_text);
   }
   else if ( compiler_options.dialect && (current_storage_class || cxx_function_record) )
@@ -352,7 +352,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
       linkage_symbol = *nominal_record_label_slot(cursor);
     if ( !linkage_symbol )
       linkage_symbol = ccm_new_internal_name_id();
-    linkage_label_text = gensym(linkage_symbol);
+    linkage_label_text = format_internal_label(linkage_symbol);
     lib_strcpy(&identifier_text, linkage_label_text);
   }
   else if ( storage_class != 89 )

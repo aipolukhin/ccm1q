@@ -1,5 +1,6 @@
 /* Declares the static initializer guard symbol, emits its storage and returns the guard assignment expression. */
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "record_copy.h"
 #include "ir_data_actions.h"
 #include "nominal_record_fields.h"
@@ -14,7 +15,6 @@ int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern SdsSymbol *local_static_guard_symbol;
 extern SdsTypeHeader shift_count_type;
 int ccm_new_internal_name_id(void);
-unsigned char *gensym(unsigned int);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int type_alignment(SdsTypeHeader *type_header);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
@@ -39,7 +39,7 @@ SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *object_record)
   local_static_guard_symbol->flags |= 9u;
   copy_type_header(&guard_record->type_header.kind_qualifiers, &shift_count_type);
   *nominal_record_label_slot(guard_record) = ccm_new_internal_name_id();
-  guard_label = gensym(*nominal_record_label_slot(guard_record));
+  guard_label = format_internal_label(*nominal_record_label_slot(guard_record));
   guard_size = backend_type_size_bytes(&shift_count_type);
   guard_alignment = type_alignment(&shift_count_type);
   add_data_space(3u, 0, guard_alignment, guard_size, guard_label);

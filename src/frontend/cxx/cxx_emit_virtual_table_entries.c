@@ -1,5 +1,6 @@
 /* Follows the primary table chain, resolves overrides, and emits direct entries, pure handlers or adjustment thunks. */
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "ir_data_actions.h"
@@ -28,11 +29,9 @@ size_t lib_strlen(const char *Str);
 char cxx_append_identifier_component(char *name_component);
 extern char str_vtbl[];
 SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *, int, const SdsTypeHeader *);
-unsigned char *gensym(unsigned int);
 int type_alignment(SdsTypeHeader *type_header);
 extern char str_vtable_pure_entry_prefix[];
 int cxx_get_pure_virtual_handler(void);
-unsigned char *ccm_symbol_text(int);
 char *lib_strcat(char *Destination, const char *Source);
 int backend_type_class(SdsTypeHeader *type_header);
 int cxx_base_offset(SdsSymbol *, SdsSymbol *, int *, int *);
@@ -145,7 +144,7 @@ int cxx_emit_virtual_table_entries(
           class_record = cxx_get_or_declare_vtable_symbol(table_owner, 1, &type_header);
           if ( local_table )
             class_record->flags |= 1u;
-          table_label = gensym(*nominal_record_label_slot(class_record));
+          table_label = format_internal_label(*nominal_record_label_slot(class_record));
           table_type_code = type_alignment(&type_header);
           add_data_space(4u, 0, table_type_code, 0, table_label);
           identifier_text[saved_count_or_name_length] = 0;
@@ -154,7 +153,7 @@ int cxx_emit_virtual_table_entries(
         {
           lib_strcpy(saved_identifier, str_vtable_pure_entry_prefix);
           pure_handler_symbol = cxx_get_pure_virtual_handler();
-          pure_handler_name = ccm_symbol_text(pure_handler_symbol);
+          pure_handler_name = ccm_symbol_text((SdsSymbol *)pure_handler_symbol);
           lib_strcat(saved_identifier, pure_handler_name);
           pure_entry_type_code = backend_type_class(&type_header);
           add_data_address(4, entry_type_size, pure_entry_type_code, saved_identifier);
@@ -210,7 +209,7 @@ int cxx_emit_virtual_table_entries(
           }
           lib_strcpy(identifier_text, saved_identifier);
           lib_strcpy(saved_identifier, str_vtable_function_entry_prefix);
-          target_link_name = ccm_symbol_text((int)class_record);
+          target_link_name = ccm_symbol_text(class_record);
           lib_strcat(saved_identifier, target_link_name);
           target_entry_type_code = backend_type_class(&type_header);
           add_data_address(4, entry_type_size, target_entry_type_code, saved_identifier);

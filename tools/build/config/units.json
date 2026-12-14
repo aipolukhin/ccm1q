@@ -295,15 +295,15 @@
       "direct": true
     },
     {
-      "link_key": "gensym",
-      "file": "backend/m68k/peephole/gensym.c",
+      "link_key": "format_internal_label",
+      "file": "backend/m68k/peephole/format_internal_label.c",
       "include_profile": [
         "compiler-records"
       ]
     },
     {
-      "link_key": "gensym_stmt",
-      "file": "backend/m68k/selection/gensym_stmt.c",
+      "link_key": "format_statement_label",
+      "file": "backend/m68k/selection/format_statement_label.c",
       "include_profile": [
         "basic-records"
       ]

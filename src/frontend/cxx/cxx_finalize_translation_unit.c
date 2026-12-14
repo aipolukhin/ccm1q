@@ -1,5 +1,6 @@
 /* Reports undefined static functions and emits pending virtual tables, adjustment thunks, and module initialization and destruction routines. */
 #include "compiler_abi.h"
+#include "label_text.h"
 #include "ir_data_actions.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -37,7 +38,6 @@ SdsDerivationEntry *cxx_default_function_derivation_table(void);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_module_initializer_prefix[];
-unsigned char *ccm_symbol_text(int);
 char *lib_strcat(char *Destination, const char *Source);
 int backend_type_class(SdsTypeHeader *type_header);
 int cxx_emit_module_initializers(int);
@@ -166,7 +166,7 @@ void cxx_finalize_translation_unit(void)
       type_header.derivation_index = -4;
       initializer_type_size = backend_type_size_bytes(&type_header);
       lib_strcpy(emitted_name, str_module_initializer_prefix);
-      initializer_link_name = ccm_symbol_text((int)cursor);
+      initializer_link_name = ccm_symbol_text(cursor);
       lib_strcat(emitted_name, initializer_link_name);
       initializer_type_code = backend_type_class(&type_header);
       add_data_address(5, initializer_type_size, initializer_type_code, emitted_name);
@@ -185,7 +185,7 @@ void cxx_finalize_translation_unit(void)
       type_header.derivation_index = -4;
       destructor_type_size = backend_type_size_bytes(&type_header);
       lib_strcpy(emitted_name, str_module_destructor_prefix);
-      destructor_link_name = ccm_symbol_text((int)cursor);
+      destructor_link_name = ccm_symbol_text(cursor);
       lib_strcat(emitted_name, destructor_link_name);
       destructor_type_code = backend_type_class(&type_header);
       add_data_address(6, destructor_type_size, destructor_type_code, emitted_name);
