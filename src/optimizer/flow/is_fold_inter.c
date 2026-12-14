@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 #include "options_file.h"
 #include "fold_analysis.h"
 #include "compiler_operators.h"
@@ -9,7 +10,6 @@ extern char str_is_fold_inter[];
 int dump_expression_node(int);
 int is_flagged_variable_indirection(int);
 int assigns_memory_result(int);
-int bv_test(unsigned int *, unsigned int);
 int find_single_occurrence(SdsExpression *node, int);
 int chkalias(int, int);
 int actions_between_have_kind2(int, int);
@@ -29,7 +29,7 @@ int is_fold_inter(SdsSourceFlowBlock *fold_block, SdsSourceStatement *definition
   SdsExpression *indirection = (SdsExpression *)assignment->value_or_left;
   SdsExpression *variable = (SdsExpression *)indirection->value_or_left;
   const SdsSourceScopeOwner *owner = (const SdsSourceScopeOwner *)variable->rewrite_owner;
-  if ( !fold_block->live_in || bv_test((unsigned int *)fold_block->live_in, owner->membership_index) )
+  if ( !fold_block->live_in || bv_test(fold_block->live_in, owner->membership_index) )
     return 0;
   if ( fold_block->branch_kind != SDS_BRANCH_CONDITIONAL && fold_block->branch_kind != SDS_BRANCH_RETURN_VALUE )
     return 0;

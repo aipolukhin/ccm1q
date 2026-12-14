@@ -16,7 +16,7 @@ int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second)
       ccm_template_error(str_bv_cmp_count);
     for ( i = 0; first->word_count > i; ++i )
     {
-      if ( *(&first->first_word + i) != *(&second->first_word + i) )
+      if ( first->words[i] != second->words[i] )
         return 1;
     }
     first = first->next;

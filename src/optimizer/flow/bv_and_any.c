@@ -18,8 +18,8 @@ int bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source)
       ccm_template_error(str_bv_and_count_3);
     for ( word_index = 0; destination->word_count > word_index; ++word_index )
     {
-      *(&destination->first_word + word_index) &= *(&source->first_word + word_index);
-      if ( *(&destination->first_word + word_index) )
+      destination->words[word_index] &= source->words[word_index];
+      if ( destination->words[word_index] )
         has_nonzero_word |= 1u;
     }
     destination = destination->next;

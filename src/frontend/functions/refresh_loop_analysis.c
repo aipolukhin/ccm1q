@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 #include "flow_lists.h"
 #include "dominator_links.h"
 #include "options_file.h"
@@ -9,7 +10,6 @@ extern SdsSourceScopeOwner *scope_owner_list;
 SdsSourceBinding *binding_at_or_new(SdsSourceScopeOwner *owner, unsigned int raw_context, int list_selector);
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-int bv_test(unsigned int *, unsigned int);
 int dump_variant_lifetimes(const SdsSourceFlowBlock *);
 int dump_invariant_lifetimes(const SdsSourceFlowBlock *);
 int refresh_loop_analysis(void *source_context)

@@ -61,8 +61,6 @@ int scope_bytes_above(int);
 extern short break_scope_depth;
 void cxx_emit_scope_destructors(int);
 int new_label_symbol(int);
-int ccm1q_prepare_record(unsigned int *, int);
-extern int break_jumps;
 int ccm_raw_template_message(char *Source);
 extern char str_break_found_outside_all_switches[];
 extern char str_jump_past_initializer[];
@@ -85,11 +83,9 @@ int add_predecessors(int, int);
 extern char str_case_value_must_be_a_constant_in[];
 extern char str_case_or_default_found_outside_al[];
 extern short continue_scope_depth;
-extern int continue_jumps;
 extern char str_continue_found_outside_all_loops[];
 void set_jump_target(int, int);
 extern int switch_default_seen;
-unsigned int *save_jump_list(unsigned int *, unsigned int *);
 extern char str_statement_after_cannot_be_d[];
 extern char keyword_do_text[];
 int parse_parenthesized_condition(int);
@@ -98,11 +94,7 @@ int report_syntax_error(char *Source);
 extern char str_missing_while_for_do_stateme[];
 SdsExpression *make_int_constant(unsigned int);
 int constant_condition(int, unsigned char *);
-extern int continue_block;
-unsigned int *patch_jumps(unsigned int *, int);
 int bb_ebcc(ccm1q_expression_view *);
-extern int break_block;
-int restore_jump_list(unsigned int *, unsigned int *);
 SdsAction *add_scope_begin(void);
 extern int internal_symbol_tail;
 int peek_token(void);
@@ -156,7 +148,6 @@ int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern char str_blknest_2[];
 extern char str_switch[];
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
-unsigned int ccm1q_prepare_node_record(unsigned int *, SdsExpression *);
 extern char str_while[];
 int parse_asm_statement(char, int);
 extern SdsClassLookupState name_lookup_cache;
@@ -243,7 +234,7 @@ unsigned int statement(int parse_flags)
   unsigned int test_label;
   SdsAction *reserved_label;
   int frame_bytes_before;
-  unsigned int saved_break_jumps[2];
+  SdsStatementJumpList saved_break_jumps;
   char constant_truth[4];
   int case_value;
   SdsTypeHeader *condition;
@@ -260,7 +251,7 @@ unsigned int statement(int parse_flags)
   SdsExpression *increment;
   int join_block;
   int label_symbol;
-  unsigned int saved_continue_jumps[2];
+  SdsStatementJumpList saved_continue_jumps;
   int body_flags;
   int branch_block;
   unsigned int statement_flags;
@@ -397,7 +388,7 @@ parse_declaration_or_expression:
               cxx_emit_scope_destructors(body_flags);
             place_new_label(70);
             label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
-            ccm1q_prepare_record(&break_jumps, label_symbol);
+            queue_statement_jump(&break_jumps, label_symbol);
           }
         }
         else
@@ -541,7 +532,7 @@ parse_declaration_or_expression:
               cxx_emit_scope_destructors(body_flags);
             place_new_label(68);
             label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
-            ccm1q_prepare_record(&continue_jumps, label_symbol);
+            queue_statement_jump(&continue_jumps, label_symbol);
           }
         }
         else
@@ -580,8 +571,8 @@ consume_statement_semicolon:
         do_flags = clear_unreachable_statement(statement_flags);
         if ( (do_flags & 0x200) == 0 )
         {
-          save_jump_list(&break_jumps, saved_break_jumps);
-          save_jump_list(&continue_jumps, saved_continue_jumps);
+          save_jump_list(&break_jumps, &saved_break_jumps);
+          save_jump_list(&continue_jumps, &saved_continue_jumps);
           saved_break_depth = break_scope_depth;
           saved_continue_depth = continue_scope_depth;
           continue_scope_depth = block_nesting_depth;
@@ -613,8 +604,8 @@ consume_statement_semicolon:
           result_flags = 64;
         if ( (do_flags & 0x200) == 0 )
         {
-          continue_block = bb_beg();
-          patch_jumps((unsigned int *)continue_jumps, continue_block);
+          continue_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+          patch_jumps(&continue_jumps);
           place_new_label(67);
           label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
           do_reserved_label->payload = label_symbol;
@@ -623,10 +614,10 @@ consume_statement_semicolon:
           do_test_condition = make_logical_not(do_test_negated);
           do_back_branch = bb_ebcc((ccm1q_expression_view *)do_test_condition);
           set_jump_target(do_back_branch, do_back_target);
-          break_block = bb_beg();
-          patch_jumps((unsigned int *)break_jumps, break_block);
-          restore_jump_list(&break_jumps, saved_break_jumps);
-          restore_jump_list(&continue_jumps, saved_continue_jumps);
+          break_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+          patch_jumps(&break_jumps);
+          restore_jump_list(&break_jumps, &saved_break_jumps);
+          restore_jump_list(&continue_jumps, &saved_continue_jumps);
           break_scope_depth = saved_break_depth;
           continue_scope_depth = saved_continue_depth;
         }
@@ -636,8 +627,8 @@ consume_statement_semicolon:
         statement_kinds_seen |= 8u;
         if ( (statement_flags & 0x200) == 0 )
         {
-          save_jump_list(&break_jumps, saved_break_jumps);
-          save_jump_list(&continue_jumps, saved_continue_jumps);
+          save_jump_list(&break_jumps, &saved_break_jumps);
+          save_jump_list(&continue_jumps, &saved_continue_jumps);
           saved_break_depth = break_scope_depth;
           saved_continue_depth = continue_scope_depth;
           continue_scope_depth = block_nesting_depth;
@@ -809,8 +800,8 @@ consume_statement_semicolon:
         }
         if ( (for_flags & 0x200) == 0 )
         {
-          continue_block = bb_beg();
-          patch_jumps((unsigned int *)continue_jumps, continue_block);
+          continue_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+          patch_jumps(&continue_jumps);
           add_label_action((unsigned int *)current_block, for_continue_label);
           label_symbol = place_new_label(71);
           ((SdsSymbol *)label_symbol)->label_source_position = 0;
@@ -848,8 +839,8 @@ consume_statement_semicolon:
             for_back_branch = bb_ebcc((ccm1q_expression_view *)for_back_condition);
             set_jump_target(for_back_branch, for_back_target);
           }
-          break_block = bb_beg();
-          patch_jumps((unsigned int *)break_jumps, break_block);
+          break_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+          patch_jumps(&break_jumps);
           if ( for_declares && loop_body_flag )
           {
             frame_bytes_before = local_frame_bytes - frame_bytes_before;
@@ -863,8 +854,8 @@ consume_statement_semicolon:
             label_symbol = place_new_label(19);
             ((SdsSymbol *)label_symbol)->label_source_position = 0;
           }
-          restore_jump_list(&break_jumps, saved_break_jumps);
-          restore_jump_list(&continue_jumps, saved_continue_jumps);
+          restore_jump_list(&break_jumps, &saved_break_jumps);
+          restore_jump_list(&continue_jumps, &saved_continue_jumps);
           break_scope_depth = saved_break_depth;
           continue_scope_depth = saved_continue_depth;
         }
@@ -1146,7 +1137,7 @@ consume_statement_semicolon:
         switch_default_seen = 0;
         if ( (switch_flags & 0x200) == 0 )
         {
-          save_jump_list(&break_jumps, saved_break_jumps);
+          save_jump_list(&break_jumps, &saved_break_jumps);
           saved_break_depth = break_scope_depth;
           break_scope_depth = block_nesting_depth;
         }
@@ -1196,8 +1187,8 @@ consume_statement_semicolon:
           report_error_with_text(str_statement_after_cannot_be_d, (int)str_switch);
         if ( (switch_flags & 0x200) == 0 )
         {
-          break_block = bb_beg();
-          patch_jumps((unsigned int *)break_jumps, break_block);
+          break_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+          patch_jumps(&break_jumps);
         }
         if ( !switch_default_seen )
         {
@@ -1226,7 +1217,7 @@ consume_statement_semicolon:
         }
         if ( (switch_flags & 0x200) == 0 )
         {
-          restore_jump_list(&break_jumps, saved_break_jumps);
+          restore_jump_list(&break_jumps, &saved_break_jumps);
           break_scope_depth = saved_break_depth;
         }
         switch_default_seen = saved_default_seen;
@@ -1241,8 +1232,8 @@ consume_statement_semicolon:
         while_flags = clear_unreachable_statement(statement_flags);
         if ( (while_flags & 0x200) == 0 )
         {
-          save_jump_list(&break_jumps, saved_break_jumps);
-          save_jump_list(&continue_jumps, saved_continue_jumps);
+          save_jump_list(&break_jumps, &saved_break_jumps);
+          save_jump_list(&continue_jumps, &saved_continue_jumps);
           saved_break_depth = break_scope_depth;
           saved_continue_depth = continue_scope_depth;
           continue_scope_depth = block_nesting_depth;
@@ -1301,18 +1292,18 @@ consume_statement_semicolon:
             if ( condition_constant )
             {
               bb_beg();
-              continue_block = (int)current_block;
+              continue_jumps.target = current_block;
               add_label_action((unsigned int *)current_block, test_label);
               reserved_label = add_label_action((unsigned int *)current_block, 0);
               if ( !constant_truth[0] )
-                ccm1q_prepare_record(&break_jumps, 0);
+                queue_statement_jump(&break_jumps, 0);
             }
             else
             {
               while_condition_copy = copy_expression_tree(condition);
               while_copy_negated = make_logical_not(while_condition_copy);
               while_copy_condition = make_logical_not(while_copy_negated);
-              ccm1q_prepare_node_record((unsigned int *)&continue_jumps, while_copy_condition);
+              queue_conditional_statement_jump(&continue_jumps, while_copy_condition);
             }
             bb_beg();
             branch_block = (int)current_block;
@@ -1329,12 +1320,12 @@ consume_statement_semicolon:
             if ( constant_truth[0] && (body_flags & 2) == 0 )
               result_flags = 64;
             if ( (while_flags & 0x200) == 0 )
-              ccm1q_prepare_record(&continue_jumps, 0);
+              queue_statement_jump(&continue_jumps, 0);
           }
           else if ( (while_flags & 0x200) == 0 )
           {
-            continue_block = bb_beg();
-            patch_jumps((unsigned int *)continue_jumps, continue_block);
+            continue_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+            patch_jumps(&continue_jumps);
             add_label_action((unsigned int *)current_block, test_label);
             reserved_label = add_label_action((unsigned int *)current_block, 0);
             while_back_target = branch_block;
@@ -1345,8 +1336,8 @@ consume_statement_semicolon:
           }
           if ( (while_flags & 0x200) == 0 )
           {
-            break_block = bb_beg();
-            patch_jumps((unsigned int *)break_jumps, break_block);
+            break_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+            patch_jumps(&break_jumps);
           }
         }
         if ( (while_flags & 0x200) == 0 )
@@ -1355,8 +1346,8 @@ consume_statement_semicolon:
           ((SdsSymbol *)label_symbol)->label_source_position = 0;
           label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
           reserved_label->payload = label_symbol;
-          restore_jump_list(&break_jumps, saved_break_jumps);
-          restore_jump_list(&continue_jumps, saved_continue_jumps);
+          restore_jump_list(&break_jumps, &saved_break_jumps);
+          restore_jump_list(&continue_jumps, &saved_continue_jumps);
           break_scope_depth = saved_break_depth;
           continue_scope_depth = saved_continue_depth;
         }

@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 #include "flow_lists.h"
 #include "ir_action_codes.h"
 
-int bv_test(unsigned int *, unsigned int);
 extern SdsLoopRecord *current_invariant_loop;
 int successor_has_bit(int block_address, unsigned int membership_index)
 {
@@ -24,34 +24,34 @@ int successor_has_bit(int block_address, unsigned int membership_index)
     case SDS_BRANCH_FALL_THROUGH:
       next_block = block->next;
       if ( !list_contains(current_invariant_loop, block->next) )
-        has_live_successor = bv_test((unsigned int *)next_block->live_in, membership_index);
+        has_live_successor = bv_test(next_block->live_in, membership_index);
       break;
     case SDS_BRANCH_JUMP:
     case SDS_BRANCH_RETURN_VALUE:
     case SDS_BRANCH_RETURN_MEMORY:
     case SDS_BRANCH_JUMP_WITH_CONDITION:
       target_block = block->branch_target;
-      has_live_successor = !list_contains(current_invariant_loop, target_block) && bv_test((unsigned int *)target_block->live_in, membership_index);
+      has_live_successor = !list_contains(current_invariant_loop, target_block) && bv_test(target_block->live_in, membership_index);
       break;
     case SDS_BRANCH_CONDITIONAL:
       branch_block = block->branch_target;
-      has_live_successor = !list_contains(current_invariant_loop, branch_block) && bv_test((unsigned int *)branch_block->live_in, membership_index);
+      has_live_successor = !list_contains(current_invariant_loop, branch_block) && bv_test(branch_block->live_in, membership_index);
       if ( !has_live_successor )
       {
         fallthrough_block = block->next;
-        has_live_successor = !list_contains(current_invariant_loop, block->next) && bv_test((unsigned int *)fallthrough_block->live_in, membership_index);
+        has_live_successor = !list_contains(current_invariant_loop, block->next) && bv_test(fallthrough_block->live_in, membership_index);
       }
       break;
     case SDS_BRANCH_SWITCH:
       default_block = block->branch_target;
-      has_live_successor = !list_contains(current_invariant_loop, default_block) && bv_test((unsigned int *)default_block->live_in, membership_index);
+      has_live_successor = !list_contains(current_invariant_loop, default_block) && bv_test(default_block->live_in, membership_index);
       for ( target_chunk = block->case_table->targets; !has_live_successor && target_chunk; target_chunk = target_chunk->next )
       {
         target_count = target_chunk->count;
         for ( target_index = 0; !has_live_successor && target_count > target_index; ++target_index )
         {
           case_block = target_chunk->entries[target_index].target_block;
-          has_live_successor = !list_contains(current_invariant_loop, case_block) && bv_test((unsigned int *)case_block->live_in, membership_index);
+          has_live_successor = !list_contains(current_invariant_loop, case_block) && bv_test(case_block->live_in, membership_index);
         }
       }
       break;

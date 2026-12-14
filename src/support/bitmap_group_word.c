@@ -8,13 +8,8 @@ unsigned int bitmap_group_word(const SdsBitmapChunk *, unsigned int);
 unsigned int bitmap_group_word(const SdsBitmapChunk *chunk, unsigned int group)
 {
     while (chunk) {
-        if (group < chunk->word_count) {
-            unsigned int word;
-            const unsigned char *start = (const unsigned char *)chunk
-                                         + __builtin_offsetof(SdsBitmapChunk, first_word);
-            __builtin_memcpy(&word, start + group * sizeof(word), sizeof(word));
-            return word;
-        }
+        if (group < chunk->word_count)
+            return chunk->words[group];
         group -= chunk->word_count;
         chunk = chunk->next;
     }

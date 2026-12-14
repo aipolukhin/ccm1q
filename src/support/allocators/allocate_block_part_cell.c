@@ -1,10 +1,9 @@
-/* Allocate 8 bytes from the block part pool and return the output slot. */
-#include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "memory_options.h"
 
 extern SdsVirtualPool *block_part_pool;
-unsigned int *allocate_block_part_cell(unsigned int *allocation_out)
+
+void *allocate_block_part_cell(void)
 {
-  *allocation_out = bufd_ptrs(block_part_pool, 8);
-  return allocation_out;
+  return (void *)bufd_ptrs(block_part_pool, sizeof(SdsDeferredJump));
 }

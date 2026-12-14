@@ -1,6 +1,5 @@
-#include "compiler_abi.h"
+#include "bitmap.h"
 
-unsigned int allocate_bitmap(SdsBitmapChunk **, int);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones)
 {
   int chunk_words;
@@ -23,7 +22,7 @@ SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones)
     if ( low_bits == 32 )
       last_word = fill;
     else
-      last_word = (1 << low_bits) - 1;
+      last_word = (1u << low_bits) - 1;
   }
   else
   {
@@ -51,11 +50,10 @@ SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones)
     chunk->next = 0;
     current->word_count = chunk_words;
     for ( word_position = 0; chunk_words > word_position; ++word_position )
-      *(&current->first_word + word_position) = fill;
+      current->words[word_position] = fill;
     words_left -= chunk_words;
   }
   while ( words_left );
-  current = tail;
-  *(&tail->word_count + tail->word_count) = last_word;
+  tail->words[tail->word_count - 1] = last_word;
   return first_chunk;
 }

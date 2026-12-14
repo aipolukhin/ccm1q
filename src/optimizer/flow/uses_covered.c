@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 #include "flow_lists.h"
 #include "ir_action_codes.h"
 
 extern SdsFlowList invariant_queue;
 extern SdsLoopRecord *current_invariant_loop;
-int bv_test(unsigned int *, unsigned int);
 
 int uses_covered(const SdsSourceStatement *definition)
 {
@@ -20,7 +20,7 @@ int uses_covered(const SdsSourceStatement *definition)
     for (const SdsSourceRelatedRecord *record = owner->related_records; record; record = record->next) {
       if (record->is_free ||
           !list_contains(current_invariant_loop, (const SdsSourceFlowBlock *)record->saved_context_value) ||
-          !bv_test((unsigned int *)definition->reaching_definitions_in, record->record_index))
+          !bv_test(definition->reaching_definitions_in, record->record_index))
         continue;
 
       const SdsInvariantWorkItem *item = (const SdsInvariantWorkItem *)invariant_queue.head;

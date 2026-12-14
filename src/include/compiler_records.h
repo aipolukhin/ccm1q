@@ -575,7 +575,7 @@ struct SdsBitmapChunk
 {
   struct SdsBitmapChunk *next;
   unsigned int word_count;
-  unsigned int first_word;
+  unsigned int words[];
 };
 
 struct SdsSourceRelatedRecord

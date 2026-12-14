@@ -1,11 +1,6 @@
-#include "compiler_abi.h"
+#include "flow_blocks.h"
 
-int restore_jump_list(unsigned int *jump_list, unsigned int *saved_jump_list)
+void restore_jump_list(SdsStatementJumpList *current, const SdsStatementJumpList *saved)
 {
-  int saved_target;
-
-  saved_target = saved_jump_list[1];
-  *jump_list = *saved_jump_list;
-  jump_list[1] = saved_target;
-  return saved_target;
+  *current = *saved;
 }

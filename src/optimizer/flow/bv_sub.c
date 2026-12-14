@@ -15,7 +15,7 @@ void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source)
     if ( destination->word_count != source->word_count )
       ccm_template_error(str_bv_sub_count);
     for ( i = 0; destination->word_count > i; ++i )
-      *(&destination->first_word + i) &= ~*(&source->first_word + i);
+      destination->words[i] &= ~source->words[i];
     destination = destination->next;
     source = source->next;
   }

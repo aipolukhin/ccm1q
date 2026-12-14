@@ -1,7 +1,7 @@
 /* Test the scope bitmap for an object with variant storage. */
 #include "compiler_abi.h"
+#include "bitmap.h"
 
-int bv_test(unsigned int *, unsigned int);
 char ccm_template_error(const char *);
 int dump_object_in_scope(const SdsSourceScopeOwner *, unsigned int);
 
@@ -15,5 +15,5 @@ int dump_object_in_scope(const SdsSourceScopeOwner *owner, unsigned int event_in
         return 0;
     }
     SdsBitmapChunk *bitmap = payload->lifetime_descriptor->bitmap;
-    return !bitmap || bv_test((unsigned int *)bitmap, event_index);
+    return !bitmap || bv_test(bitmap, event_index);
 }

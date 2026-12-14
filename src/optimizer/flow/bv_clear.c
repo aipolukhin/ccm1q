@@ -7,7 +7,7 @@ void bv_clear(SdsBitmapChunk *destination)
   while ( destination )
   {
     for ( i = 0; destination->word_count > i; ++i )
-      *(&destination->first_word + i) = 0;
+      destination->words[i] = 0;
     destination = destination->next;
   }
 }

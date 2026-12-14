@@ -21,11 +21,11 @@ unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_va
   if ( nonzero_value )
   {
     result = bitmap_bit_masks[bit_index & 0x1F];
-    *(&head->first_word + word_in_chunk) |= bit_mask;
+    head->words[word_in_chunk] |= bit_mask;
   }
   else
   {
-    *(&head->first_word + word_in_chunk) &= ~bit_mask;
+    head->words[word_in_chunk] &= ~bit_mask;
     return ~bit_mask;
   }
   return result;

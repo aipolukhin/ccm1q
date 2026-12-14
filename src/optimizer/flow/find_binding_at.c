@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 
-int bv_test(unsigned int *, unsigned int);
 SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int bitmap_position, int list_selector);
 
 SdsSourceBinding *find_binding_at(
@@ -19,7 +19,7 @@ SdsSourceBinding *find_binding_at(
     while ( first_binding )
     {
       if ( !first_binding->statement_index_bitmap
-        || bv_test(&first_binding->statement_index_bitmap->next, bitmap_position) )
+        || bv_test(first_binding->statement_index_bitmap, bitmap_position) )
       {
         break;
       }

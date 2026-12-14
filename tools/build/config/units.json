@@ -1430,15 +1430,15 @@
       ]
     },
     {
-      "link_key": "ccm1q_prepare_record",
-      "file": "shared/ccm1q_prepare_record.c",
+      "link_key": "queue_statement_jump",
+      "file": "shared/queue_statement_jump.c",
       "include_profile": [
         "compiler-records"
       ]
     },
     {
-      "link_key": "ccm1q_prepare_node_record",
-      "file": "shared/ccm1q_prepare_node_record.c",
+      "link_key": "queue_conditional_statement_jump",
+      "file": "shared/queue_conditional_statement_jump.c",
       "include_profile": [
         "compiler-records"
       ]

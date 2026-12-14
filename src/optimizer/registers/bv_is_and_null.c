@@ -18,7 +18,7 @@ int bv_is_and_null(const SdsBitmapChunk *first, const SdsBitmapChunk *second)
       ccm_template_error(str_bv_is_and_null_count);
     for ( i = 0; word_count > i; ++i )
     {
-      if ( (*(&second->first_word + i) & *(&first->first_word + i)) != 0 )
+      if ( (second->words[i] & first->words[i]) != 0 )
         return 0;
     }
     first = first->next;

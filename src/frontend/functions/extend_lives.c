@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 #include "options_file.h"
 #include "statement_allocation.h"
 #include "flow_lists.h"
@@ -37,7 +38,6 @@ extern char str_dbb_1_dld[];
 extern char str_dbe_1_dld[];
 int ccm_template_error(char *Source);
 extern char str_extend_lives[];
-int bv_test(unsigned int *, unsigned int);
 int home_fits_entry(int, int, int, unsigned int *, int *);
 int lib_printf(const char *const Format, ...);
 extern char str_variants_passes_cha[];
@@ -101,7 +101,7 @@ int extend_lives(void)
               for ( statement = block->first_statement; statement; statement = statement->next )
               {
                 bit_index = statement->statement_index;
-                if ( bv_test((unsigned int *)destination, bit_index)
+                if ( bv_test(destination, bit_index)
                   && ((SdsAction *)statement->action_or_context)->kind != SDS_ACTION_INLINE_ASSEMBLY
                   && ((chosen_binding = common_binding_of_sources(block, statement->previous, scope_owner)) != 0 && home_fits_entry((int)scope_owner, (int)chosen_binding, (int)statement, (unsigned int *)&home_kind, &home_place)
                    || (chosen_binding = successor_binding(block, statement, scope_owner)) != 0 && home_fits_entry((int)scope_owner, (int)chosen_binding, (int)statement, (unsigned int *)&home_kind, &home_place)) )

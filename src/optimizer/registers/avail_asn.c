@@ -33,7 +33,7 @@ long long avail_asn(void *selection_bitmap, int reset_event_flags)
   while ( statements_left && selection )
   {
     words = selection->word_count;
-    const unsigned int *selection_words = &selection->first_word;
+    const unsigned int *selection_words = selection->words;
     for ( word_position = 0; statements_left && words > word_position; ++word_position )
     {
       bits = selection_words[word_position];

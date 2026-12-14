@@ -1,9 +1,10 @@
-#include "compiler_abi.h"
+#include "bitmap.h"
 #include "memory_options.h"
 
 extern SdsVirtualPool *bitmap_pool;
-unsigned int *allocate_bitmap(unsigned int *result_slot, int words)
+
+SdsBitmapChunk **allocate_bitmap(SdsBitmapChunk **slot, unsigned int words)
 {
-  *result_slot = bufd_ptrs(bitmap_pool, 4 * words - 4 + 12);
-  return result_slot;
+  *slot = (SdsBitmapChunk *)bufd_ptrs(bitmap_pool, sizeof(SdsBitmapChunk) + words * sizeof(unsigned int));
+  return slot;
 }

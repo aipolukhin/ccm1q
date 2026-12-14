@@ -14,7 +14,7 @@ int bv_test_set(SdsBitmapChunk *bitmap, unsigned int bit_index)
   if (!bitmap)
     ccm_template_error(invalid_bitmap_index);
 
-  unsigned int *word = &bitmap->first_word + word_index;
+  unsigned int *word = bitmap->words + word_index;
   unsigned int mask = bitmap_bit_masks[bit_index & 31];
   int was_set = (*word & mask) != 0;
   *word |= mask;

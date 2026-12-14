@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 #include "liveness_actions.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
@@ -19,7 +20,6 @@ int print_hex_word(FILE *stream, int);
 extern FILE debug_output_file;
 extern char newline_text[];
 int bbc_hascode(int block);
-int bv_test(unsigned int *, unsigned int);
 int assigns_memory_result(int expression);
 int lv_repair_block(int block);
 
@@ -73,7 +73,7 @@ int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
         continue;
 
       const SdsSourceScopeOwner *defined_object = sole_definition->owner_identity;
-      if ( bv_test((unsigned int *)statement->live_out, defined_object->membership_index)
+      if ( bv_test(statement->live_out, defined_object->membership_index)
         || assigns_memory_result((int)expression) )
         continue;
 

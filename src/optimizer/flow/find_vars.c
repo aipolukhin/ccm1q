@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 extern SdsSourceScopeOwner *scope_owner_list;
-int bv_test(unsigned int *, unsigned int);
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bind_use_life(SdsSourceStatement *statement, SdsSourceScopeOwner *owner);
 int bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
@@ -44,8 +44,8 @@ void find_vars(SdsSourceFlowBlock *first_block)
       {
         if ( owner_entry->membership_index != -1 )
         {
-          live_in = bv_test(&statement_entry->live_in->next, owner_entry->membership_index);
-          live_out = bv_test(&statement_entry->live_out->next, owner_entry->membership_index);
+          live_in = bv_test(statement_entry->live_in, owner_entry->membership_index);
+          live_out = bv_test(statement_entry->live_out, owner_entry->membership_index);
           if ( live_in || live_out )
           {
             live_records = 0;

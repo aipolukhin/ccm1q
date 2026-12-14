@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 
 int bv_is_and_null(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-int bv_test(unsigned int *, unsigned int);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
@@ -24,7 +24,7 @@ SdsSourceBinding *merge_record_binding(
         binding
      && (binding->redirect_binding
       || (!binding->related_record_bitmap || bv_is_and_null(incoming_owner_mask, binding->related_record_bitmap))
-      && !bv_test(&binding->statement_index_bitmap->next, statement_index));
+      && !bv_test(binding->statement_index_bitmap, statement_index));
         binding = binding->next_in_owner_list_candidate )
   {
     ;
@@ -60,7 +60,7 @@ SdsSourceBinding *merge_record_binding(
     binding->related_record_bitmap = bv_new(definition_set_bits, 0);
     bv_cpy(binding->related_record_bitmap, incoming_owner_mask);
   }
-  if ( !bv_test(&binding->statement_index_bitmap->next, statement_index) )
+  if ( !bv_test(binding->statement_index_bitmap, statement_index) )
   {
     bv_set(binding->statement_index_bitmap, statement_index, 1);
     ++binding->unsigned_cost_tie;

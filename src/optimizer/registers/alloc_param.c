@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 #include "options_file.h"
 
 int ccm_template_error(char *Source);
@@ -6,7 +7,6 @@ extern char str_alloc_param[];
 int record_allocation(int, char, int);
 int test_and_mark_binding(int);
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
-int bv_test(unsigned int *, unsigned int);
 int cost_threshold(int signed_kind, int signed_marker);
 extern char has_inline_asm;
 int alloc_register_binding(SdsSourceVariableAnalysis *source_variable, SdsSourceBinding *binding);
@@ -54,12 +54,12 @@ int alloc_param(
         for ( alias = binding->alias_next_candidate; !first_bit && alias; alias = alias->alias_next_candidate )
         {
           if ( (alias->binding_flags & 0x81) == 0 )
-            first_bit = bv_test(&alias->statement_index_bitmap->next, 0);
+            first_bit = bv_test(alias->statement_index_bitmap, 0);
         }
       }
       else
       {
-        first_bit = bv_test(&binding->statement_index_bitmap->next, 0);
+        first_bit = bv_test(binding->statement_index_bitmap, 0);
       }
       weighted_score = binding->weighted_score;
       if ( !first_bit && cost_threshold(binding->cost_kind & 7 | 8, *already_placed) < weighted_score

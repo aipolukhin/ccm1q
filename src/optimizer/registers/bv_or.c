@@ -17,7 +17,7 @@ void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source)
     if ( source->word_count != word_count )
       ccm_template_error(str_bv_or_count);
     for ( i = 0; word_count > i; ++i )
-      *(&destination->first_word + i) |= *(&source->first_word + i);
+      destination->words[i] |= source->words[i];
     destination = destination->next;
     source = source->next;
   }

@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 
-int bv_test(unsigned int *, unsigned int);
 SdsSourceBinding *new_binding_at(SdsSourceScopeOwner *owner, unsigned int raw_context, int list_selector);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
@@ -12,7 +12,7 @@ SdsSourceBinding *statement_binding(SdsSourceScopeOwner *owner, unsigned int sta
   for ( binding = owner->first_binding;
         binding
      && (binding->redirect_binding
-      || binding->related_record_bitmap && !bv_test(&binding->statement_index_bitmap->next, statement_index));
+      || binding->related_record_bitmap && !bv_test(binding->statement_index_bitmap, statement_index));
         binding = binding->next_in_owner_list_candidate )
   {
     ;
@@ -24,7 +24,7 @@ SdsSourceBinding *statement_binding(SdsSourceScopeOwner *owner, unsigned int sta
     binding->unsigned_cost_tie = 0;
     binding->related_record_bitmap = 0;
   }
-  if ( !bv_test(&binding->statement_index_bitmap->next, statement_index) )
+  if ( !bv_test(binding->statement_index_bitmap, statement_index) )
   {
     bv_set(binding->statement_index_bitmap, statement_index, 1);
     ++binding->unsigned_cost_tie;

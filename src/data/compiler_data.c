@@ -11,6 +11,7 @@
 #include "driver_registers.h"
 #include "driver_source.h"
 #include "driver_streams.h"
+#include "flow_blocks.h"
 #include "flow_lists.h"
 #include "frontend_scope.h"
 #include "instruction_rules.h"
@@ -10253,8 +10254,7 @@ static uint8_t diagnostic_context_buffer CCM1Q_DATA_AT(diagnostic_context_buffer
 CCM1Q_ZERO_SPAN(55);
 static uint8_t type_text_buffer CCM1Q_DATA_AT(type_text_buffer) = 0;
 CCM1Q_ZERO_SPAN(55);
-static uint32_t break_jumps CCM1Q_DATA_AT(break_jumps) = 0;
-static int32_t break_block CCM1Q_DATA_AT(break_block) = 0;
+static SdsStatementJumpList break_jumps_storage CCM1Q_DATA_AT(break_jumps) = {0};
 static uint16_t break_scope_depth CCM1Q_DATA_AT(break_scope_depth) = 0;
 CCM1Q_ZERO_SPAN(6);
 static uint8_t switch_case_type[8] CCM1Q_DATA_AT(switch_case_type) = {0};
@@ -10263,8 +10263,7 @@ CCM1Q_ZERO_SPAN(3);
 static int32_t switch_block CCM1Q_DATA_AT(switch_block) = 0;
 static uint32_t switch_table CCM1Q_DATA_AT(switch_table) = 0;
 static uint32_t switch_value CCM1Q_DATA_AT(switch_value) = 0;
-static uint32_t continue_jumps CCM1Q_DATA_AT(continue_jumps) = 0;
-static int32_t continue_block CCM1Q_DATA_AT(continue_block) = 0;
+static SdsStatementJumpList continue_jumps_storage CCM1Q_DATA_AT(continue_jumps) = {0};
 static uint16_t continue_scope_depth CCM1Q_DATA_AT(continue_scope_depth) = 0;
 CCM1Q_ZERO_SPAN(2);
 static uint32_t switch_default_seen CCM1Q_DATA_AT(switch_default_seen) = 0;

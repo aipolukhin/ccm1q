@@ -1,16 +1,9 @@
-#include "compiler_abi.h"
+#include "flow_blocks.h"
 
-void set_jump_target(int, int);
-unsigned int *patch_jumps(unsigned int *pending_jumps, int target_block)
+void set_jump_target(int source, int target);
+
+void patch_jumps(const SdsStatementJumpList *jumps)
 {
-  unsigned int *result;
-  unsigned int *jump_link;
-
-  result = pending_jumps;
-  for ( jump_link = pending_jumps; jump_link; jump_link = (unsigned int *)*jump_link )
-  {
-    set_jump_target(jump_link[1], target_block);
-    result = (unsigned int *)*jump_link;
-  }
-  return result;
+  for (const SdsDeferredJump *jump = jumps->pending; jump; jump = jump->next)
+    set_jump_target((int)jump->source, (int)jumps->target);
 }

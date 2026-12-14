@@ -179,8 +179,8 @@ clear_unreachable_statement
 save_jump_list
 restore_jump_list
 patch_jumps
-ccm1q_prepare_record
-ccm1q_prepare_node_record
+queue_statement_jump
+queue_conditional_statement_jump
 find_label_record
 define_label_here
 scope_bytes_above

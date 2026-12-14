@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "bitmap.h"
 #include "options_file.h"
 #include "fold_analysis.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 
-int bv_test(unsigned int *, unsigned int);
 int item_tree(int);
 extern int stack_pointer_register;
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
@@ -12,7 +12,6 @@ int block_tests_symbol(const SdsSourceFlowBlock *block,
                        const SdsSourceScopeOwner *tested_owner,
                        const SdsSourceStatement *definition,
                        unsigned int caller_comparison_word);
-int bv_test_with_word_index(unsigned int *vector, unsigned int bit, int *chunk_word_index);
 int actions_between_have_kind2(int, int);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int membership_set_bits;
@@ -64,7 +63,7 @@ enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
   *use_out = 0;
   owner_identity = definition_use->owner_identity;
   membership = owner_identity->membership_index;
-  if ( !definition_item->live_in || membership == (unsigned int)-1 || bv_test((unsigned int *)definition_item->live_in, membership) )
+  if ( !definition_item->live_in || membership == (unsigned int)-1 || bv_test(definition_item->live_in, membership) )
     return SDS_FOLD_USE_REJECTED;
   item_expression = (SdsExpression *)item_tree((int)definition_item);
   if ( item_expression )
@@ -89,7 +88,7 @@ enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
         if ( fold_use->use_count == 1 )
         {
           int caller_comparison_word = (int)fold_use;
-          if ( fold_item->live_out && !bv_test_with_word_index((unsigned int *)fold_item->live_out, membership, &caller_comparison_word) )
+          if ( fold_item->live_out && !bv_test_with_word_index(fold_item->live_out, membership, &caller_comparison_word) )
           {
             fold_class = SDS_FOLD_ONE_USE;
           }
@@ -161,8 +160,8 @@ enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
           lib_printf(str_rejecting_fold_exp_due_to_variab);
           for ( var_index = 0; var_index < membership_set_bits; ++var_index )
           {
-            needed_bit = bv_test((unsigned int *)live_needed, var_index);
-            kept_bit = bv_test((unsigned int *)live_kept, var_index);
+            needed_bit = bv_test(live_needed, var_index);
+            kept_bit = bv_test(live_kept, var_index);
             if ( kept_bit != needed_bit )
               lib_printf(definition_bits_mismatch_message, var_index, needed_bit, kept_bit);
           }
