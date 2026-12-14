@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_splitting.h"
 #include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "flow_lists.h"
@@ -23,7 +24,6 @@ int live_at_exit(unsigned int *);
 int unlink_block_list(unsigned int *, int);
 int append_block_list(unsigned int *, int);
 int uses_covered(const SdsSourceStatement *definition);
-int is_simple_address(int);
 int add_preheader(SdsSourceFlowBlock *, SdsLoopRecord *);
 int lv_solve_loop(int, int);
 int rd_solve_loop(int, int);
@@ -110,7 +110,7 @@ void loop_invariants(SdsLoopRecord *loop)
         SdsExpression *tree = item_tree(&item->statement);
         if ( definition_set_bits > definition_count
           && (item->state == SDS_INVARIANT_CANDIDATE || item->state == SDS_INVARIANT_SOLE_DEFINITION)
-          && !is_simple_address((int)tree->right_operand)
+          && !is_simple_address(tree->right_operand)
           && !expression_has_division_or_remainder(tree)
           && uses_covered(&item->statement) )
         {

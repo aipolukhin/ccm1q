@@ -93,7 +93,7 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
             {
               SdsExpression *temporary = make_temporary(&arguments[index]->type_header);
               SdsExpression *original_argument = arguments[index];
-              unsigned char *temporary_copy = (unsigned char *)copy_expression_tree((unsigned int *)temporary);
+              SdsExpression *temporary_copy = copy_expression_tree(temporary);
               SdsExpression *assignment = make_assignment(EXPR_ASSIGN, temporary_copy, original_argument);
               arguments[index] = temporary;
               if ( expression )

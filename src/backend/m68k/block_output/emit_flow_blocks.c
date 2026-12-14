@@ -376,7 +376,7 @@ static void emit_data_action(SdsAction *current_action)
         stream_write_byte(asm_output, '\n');
       }
       put_data_directive(char_type_width);
-      lib_fputs((const char *)current_action->data_text_address, asm_output);
+      lib_fputs(current_action->data_text, asm_output);
       stream_write_byte(asm_output, '\n');
       check_stream_error(asm_output);
       break;
@@ -392,17 +392,17 @@ static void emit_data_action(SdsAction *current_action)
       break;
     case SDS_ACTION_DATA_ADDRESS:
       select_section(current_action->payload);
-      put_data_line((char *)current_action->data_text_address, current_action->address_size);
+      put_data_line(current_action->data_text, current_action->address_size);
       break;
     case SDS_ACTION_DATA_LABEL:
       select_section(current_action->payload);
-      emit_labelled_block((char *)current_action->sequence_or_payload, current_action->label_alignment, 0);
+      emit_labelled_block(current_action->data_label_name, current_action->label_alignment, 0);
       break;
     case SDS_ACTION_DATA_SPACE:
       select_section(current_action->payload);
       if ( current_action->export_symbol )
-        put_export_line((char *)current_action->space_name_address);
-      emit_labelled_block((char *)current_action->space_name_address, current_action->sequence_or_payload, current_action->space_size);
+        put_export_line(current_action->data_space_name);
+      emit_labelled_block(current_action->data_space_name, current_action->sequence_or_payload, current_action->space_size);
       break;
     default:
       report_internal_error(str_gen_bad_action);
@@ -717,7 +717,7 @@ void emit_flow_blocks(SdsBasicBlock *first_block)
             set_statement_position(label_symbol);
           break;
         case SDS_ACTION_LISTING_OPEN:
-          open_source_listing((char *)current_action->payload);
+          open_source_listing(current_action->listing_source_path);
           break;
         case SDS_ACTION_LISTING_SUSPEND:
           push_source_listing();

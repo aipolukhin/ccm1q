@@ -20,7 +20,6 @@ extern char str_bb_aen_blk_2[];
 extern char str_bb_aen_blk_2_bad_side[];
 int bb_ebcc(int);
 int bb_beg(void);
-SdsAction *add_statement_expression(int);
 int ccm1q_record_existing(int);
 void set_jump_target(int, int);
 SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement_tree, int split_effects)
@@ -99,12 +98,12 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
         false_jump = bb_ebcc((int)negated_test);
         bb_beg();
         then_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->right_operand, &value_type);
-        add_statement_expression((int)then_statement);
+        add_statement_expression(then_statement);
         end_jump = ccm1q_record_existing((int)current_block);
         bb_beg();
         set_jump_target(false_jump, (int)current_block);
         else_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->third_operand, &value_type);
-        add_statement_expression((int)else_statement);
+        add_statement_expression(else_statement);
         bb_beg();
         set_jump_target(end_jump, (int)current_block);
         return 0;

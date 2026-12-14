@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "scanner_token_source.h"
 #include "expression_parser.h"
 #include "assembly_output.h"
@@ -48,8 +49,6 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
 extern int cxx_temporaries_pending;
 unsigned int place_new_label(int);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
-extern int single_expression_record;
-SdsAction *add_statement_expression(int);
 extern char no_effect_warning;
 int cxx_declaration_follows(int, int);
 extern char str_blknest[];
@@ -96,7 +95,6 @@ extern char str_return_without_expression[];
 void cxx_finish_destructor_body(void);
 SdsSymbol *cxx_this_symbol(void);
 int bb_eret(SdsExpression *);
-unsigned int return_memory_without_value(int);
 extern char str_void_function_cannot_return_a_va[];
 extern char str_constructor_cannot_return_a_valu[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -161,9 +159,9 @@ static unsigned int parse_expression_or_declaration_statement(unsigned int state
     if ( condition )
     {
       if ( (expression_flags & SDS_PARSE_NO_ACTIONS) != 0 && !statement_kinds_seen )
-        append_expression_sequence((SdsExpression **)&single_expression_record, condition);
+        append_expression_sequence(&single_expression_record, condition);
       if ( (expression_flags & SDS_PARSE_NO_ACTIONS) == 0 )
-        add_statement_expression((int)condition);
+        add_statement_expression(condition);
     }
     else if ( !no_effect_reported )
     {
@@ -635,7 +633,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
       if ( condition )
       {
         if ( (statement_flags & SDS_PARSE_NO_ACTIONS) == 0 )
-          add_statement_expression((int)condition);
+          add_statement_expression(condition);
       }
       else if ( !no_effect_reported )
       {
@@ -749,7 +747,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
     ((SdsSymbol *)label_symbol)->label_source_position = 0;
     place_new_label(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
     if ( increment )
-      add_statement_expression((int)increment);
+      add_statement_expression(increment);
   }
   push_diagnostic_position(increment_position);
   check_const_assignments(increment);
@@ -1007,7 +1005,7 @@ static unsigned int parse_return_statement(unsigned int statement_flags)
       }
       else
       {
-        return_memory_without_value((int)current_block);
+        return_memory_without_value(current_block);
       }
       bb_beg();
     }
@@ -1076,7 +1074,7 @@ static unsigned int parse_return_statement(unsigned int statement_flags)
       }
       if ( (return_flags & SDS_PARSE_NO_ACTIONS) != 0 && !statement_kinds_seen )
       {
-        append_expression_sequence((SdsExpression **)&single_expression_record, condition);
+        append_expression_sequence(&single_expression_record, condition);
         statement_kinds_seen |= SDS_INLINE_BODY_RETURN_EXPRESSION;
       }
       if ( (return_flags & SDS_PARSE_NO_ACTIONS) == 0 )

@@ -1,5 +1,6 @@
 /* Builds destruction for a declared object and records it for parameter, module or guarded static cleanup. */
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -20,7 +21,6 @@ extern int local_frame_bytes;
 extern int cxx_parameter_destructor_count;
 extern SdsNameListBlock *cxx_static_destructor_list;
 SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *);
-SdsAction *add_or_note_expression(int);
 extern SdsNameListBlock *cxx_local_static_dtors;
 int cxx_queue_declared_object_destructor(SdsSymbol *symbol, int scope_kind)
 {
@@ -126,7 +126,7 @@ int cxx_queue_declared_object_destructor(SdsSymbol *symbol, int scope_kind)
       {
         guard_created = 1;
         guard_assignment = cxx_make_static_initializer_guard(symbol);
-        add_or_note_expression((int)guard_assignment);
+        add_or_note_expression(guard_assignment);
       }
       append_symbol_to_block_list(symbol, &cxx_local_static_dtors);
       append_symbol_to_block_list(local_static_guard_symbol, &cxx_local_static_dtors);

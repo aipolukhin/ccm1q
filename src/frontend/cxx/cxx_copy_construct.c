@@ -53,7 +53,7 @@ SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpress
   {
     SdsExpression *lvalue = cxx_copy_stable_object_expression(destination_address);
     SdsExpression *destination = make_indirection(lvalue);
-    SdsExpression *assignment = make_assignment(EXPR_ASSIGN, (unsigned char *)destination, source_expression);
+    SdsExpression *assignment = make_assignment(EXPR_ASSIGN, destination, source_expression);
     return make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)destination_address);
   }
   return cxx_synthesize_copy_operation(class_record, destination_address, source_expression, 0, 0);

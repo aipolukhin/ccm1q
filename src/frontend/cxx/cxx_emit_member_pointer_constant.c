@@ -14,7 +14,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 char *lib_strcpy(char *destination, const char *source);
 char *lib_strcat(char *destination, const char *source);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsAction *add_data_pad(unsigned int space, unsigned int width);
 SdsAction *add_data_int(unsigned int space, unsigned int value, unsigned int width);
 void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset)
 {

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_data_actions.h"
 #include "flow_blocks.h"
 #include "ir_actions.h"
 #include "ir_action_codes.h"

@@ -75,7 +75,7 @@ int dump_block_action(FILE *stream, const SdsAction *action,
     case SDS_ACTION_DATA_STRING:
         lib_fprintf(stream, ", region:%s, align:%d, label:%lo\n", section_names[payload],
                     (int)action->string_alignment, (unsigned long)action->sequence_or_payload);
-        lib_fprintf(stream, "\ttext: \"%s\"", (const char *)action->data_text_address);
+        lib_fprintf(stream, "\ttext: \"%s\"", action->data_text);
         break;
     case SDS_ACTION_DATA_INTEGER:
         lib_fprintf(stream, ", region:%s, size:%d, value:%ld", section_names[payload],
@@ -90,7 +90,7 @@ int dump_block_action(FILE *stream, const SdsAction *action,
     case SDS_ACTION_DATA_ADDRESS:
         lib_fprintf(stream, ", region:%s, size:%d, tcode=%d\n", section_names[payload],
                     (int)action->address_size, (int)action->sequence_or_payload);
-        lib_fprintf(stream, "\ttext: \"%s\"", (const char *)action->data_text_address);
+        lib_fprintf(stream, "\ttext: \"%s\"", action->data_text);
         break;
     case SDS_ACTION_DATA_LABEL:
         lib_fprintf(stream, ", region:%s, align:%d, name:%s", section_names[payload],
@@ -99,7 +99,7 @@ int dump_block_action(FILE *stream, const SdsAction *action,
     case SDS_ACTION_DATA_SPACE:
         lib_fprintf(stream, ", region:%s, align:%d, size:%ld, type=%s, name:%s\n", section_names[payload],
                     (int)action->sequence_or_payload, (long)action->space_size,
-                    (action->space_export_word & 0xffu) ? "extern" : "static", (const char *)action->space_name_address);
+                    (action->space_export_word & 0xffu) ? "extern" : "static", action->data_space_name);
         break;
     case SDS_ACTION_BLOCK_TAIL:
         print_action_source_record(stream, source);

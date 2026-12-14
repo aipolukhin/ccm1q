@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "flow_blocks.h"
@@ -7,7 +8,6 @@
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 
-SdsAction *add_statement_expression(int);
 SdsAction *append_expression(int, int);
 extern char str_bb_eret_unexpected_side[];
 int bb_ebcc(SdsExpression *);
@@ -34,8 +34,8 @@ preserve_return_value_during_effects:
       value_temporary = make_temporary(&return_value->type_header);
       temporary_copy = copy_expression_tree(value_temporary);
       saved_value = make_assignment(EXPR_ASSIGN, temporary_copy, return_value);
-      add_statement_expression((int)saved_value);
-      add_statement_expression((int)split_off_effects);
+      add_statement_expression(saved_value);
+      add_statement_expression(split_off_effects);
       return_block = current_block;
       return_block->branch_kind = SDS_BRANCH_RETURN_VALUE;
       return_block->branch_expression = value_temporary;

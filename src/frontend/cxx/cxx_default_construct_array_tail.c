@@ -1,5 +1,7 @@
 /* Default-construct the uninitialized tail of a class array, then emit or queue the expression according to storage duration. */
 #include "compiler_abi.h"
+#include "ir_data_actions.h"
+#include "ir_actions.h"
 #include "expression_operands.h"
 #include "cxx_record_types.h"
 #include "type_queries.h"
@@ -14,12 +16,10 @@ extern int initializer_has_code;
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void redirect_static_initializer_actions(int action_kind);
-SdsAction *add_data_pad(unsigned int space, unsigned int size);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-void add_or_note_expression(int statement_tree);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int remaining_bytes)
 {
@@ -64,7 +64,7 @@ void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int 
     set_derivation_at(&array_type, 1, 0, (int)owner);
     SdsExpression *initialization = cxx_default_construct_array(tail_address, &array_type, 0);
     if (initializer_symbol->record_class == SDS_SYMBOL_FRAME_OBJECT) {
-        add_or_note_expression((int)initialization);
+        add_or_note_expression(initialization);
         initializer_symbol->flags |= 2;
     } else if (initializer_not_file_scope) {
         initializer_has_code = 1;

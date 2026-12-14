@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "scanner_token_source.h"
 #include "expression_parser.h"
 #include "symbol_lookup.h"
@@ -40,7 +41,6 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 extern int const_assignment_allowed;
 SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
 extern int cxx_temporaries_pending;
-void add_or_note_expression(int);
 int cxx_record_const_value(SdsTypeHeader *, unsigned int);
 int cxx_is_constructed_aggregate(SdsTypeHeader *);
 void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized);
@@ -199,7 +199,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
     initialized_target = check_const_assignments(initializing_assignment);
     if ( compiler_options.dialect && cxx_temporaries_pending )
       cxx_destroy_temporaries(&initialized_target, 0);
-    add_or_note_expression((int)initialized_target);
+    add_or_note_expression(initialized_target);
     const_assignment_allowed = 0;
     ((SdsSymbol *)declared_symbol)->flags |= SDS_SYMBOL_REFERENCED;
     if ( compiler_options.dialect

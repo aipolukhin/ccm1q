@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
 
 extern char str_repl_local[];
 size_t lib_strlen(const char *text);
-unsigned int *allocate_action_bytes(unsigned int *output, int byte_count);
 char *lib_strcpy(char *destination, const char *source);
 
 void repl_local(SdsAction *action)
@@ -39,6 +39,6 @@ void repl_local(SdsAction *action)
   }
 
   size_t name_bytes = lib_strlen(variable->name) + 1;
-  allocate_action_bytes(&action->sequence_or_payload, (int)name_bytes);
+  action->home_name = allocate_action_text((int)name_bytes);
   lib_strcpy(action->home_name, variable->name);
 }

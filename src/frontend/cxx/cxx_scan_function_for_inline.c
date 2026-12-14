@@ -82,7 +82,6 @@ extern char str_illegal_reference_to_auto_variab[];
 extern SdsScopeEntry *scope_stack_top;
 extern int statement_kinds_seen;
 int cxx_inline_parameter_flags(void);
-extern SdsSymbol *single_expression_record;
 void cxx_member_initializers(void);
 extern char str_no_return_value_at_closing_brace_2[];
 void cxx_finish_destructor_body(void);
@@ -400,8 +399,8 @@ finish_function_declaration:
   else
   {
     if ( !single_expression_record )
-      single_expression_record = (SdsSymbol *)make_int_constant(0);
-    cxx_store_default_argument(single_expression_record, local_declaration_head, &cxx_inline_fragments, &cxx_inline_scope_markers, 0, 0);
+      single_expression_record = make_int_constant(0);
+    cxx_store_default_argument((SdsSymbol *)single_expression_record, local_declaration_head, &cxx_inline_fragments, &cxx_inline_scope_markers, 0, 0);
   }
   ++cxx_saved_inline_count;
   if ( use_saved_tokens )

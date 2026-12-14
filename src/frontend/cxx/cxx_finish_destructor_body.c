@@ -1,5 +1,6 @@
 /* Destroy members and base subobjects in reverse order, then conditionally call operator delete in the ordinary pass. */
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "cxx_parse_state.h"
@@ -9,7 +10,6 @@
 extern SdsSymbol *cxx_current_class;
 extern int home_frames_off;
 extern int statement_kinds_seen;
-extern SdsExpression *single_expression_record;
 extern SdsTypeHeader void_type_header;
 extern char str_ivbp[];
 extern char str_vbst[];
@@ -24,7 +24,6 @@ SdsExpression *make_bitwise_expression(int operation, SdsTypeHeader *left, SdsTy
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 int header_is_function(SdsTypeHeader *type_header);
 int cxx_type_needs_destruction(SdsTypeHeader *type_header);
-void add_or_note_expression(int statement_tree);
 void cxx_finish_destructor_body(void);
 
 static SdsExpression *reverse_destruction_sequence(SdsNameListBlock *head);
@@ -81,7 +80,7 @@ void cxx_finish_destructor_body(void)
         sequence = backend_convert_expression_type(sequence, &void_type_header);
         sequence = make_conditional(object, sequence, skip_cleanup);
     }
-    add_or_note_expression((int)sequence);
+    add_or_note_expression(sequence);
 }
 
 static SdsExpression *reverse_destruction_sequence(SdsNameListBlock *head)

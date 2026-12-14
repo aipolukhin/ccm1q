@@ -121,7 +121,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
   else
   {
     SdsExpression *converted = backend_convert_expression_type(initializer, &temporary_type);
-    initializer = make_assignment(EXPR_ASSIGN, (unsigned char *)temporary, converted);
+    initializer = make_assignment(EXPR_ASSIGN, temporary, converted);
   }
   if ( !initializer_aggregate )
   {

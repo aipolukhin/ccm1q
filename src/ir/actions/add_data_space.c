@@ -6,7 +6,6 @@
 
 SdsAction **alloc_action(SdsAction **output);
 size_t lib_strlen(const char *Str);
-unsigned int allocate_action_bytes(unsigned int *, size_t);
 char *lib_strcpy(char *Destination, const char *Source);
 
 
@@ -29,8 +28,8 @@ SdsAction *add_data_space(
   action->sequence_or_payload = alignment;
   action->space_size = size_bytes;
   text_length = lib_strlen(name);
-  allocate_action_bytes(&action->space_name_address, text_length + 1);
-  lib_strcpy((char *)action->space_name_address, name);
+  action->data_space_name = allocate_action_text(text_length + 1);
+  lib_strcpy(action->data_space_name, name);
   insert_action_before_tail((SdsBasicBlock *)current_block, output, 0);
   return output;
 }

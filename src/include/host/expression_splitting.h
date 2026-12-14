@@ -13,4 +13,6 @@ SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction
 int split_calls_in_tree(SdsSourceFlowBlock **block_slot, SdsAction *split_action, SdsExpression *tree);
 int split_calls(SdsSourceFlowBlock *first_block);
 
+int is_simple_address(const SdsExpression *node);
+
 #endif

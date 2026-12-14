@@ -1,5 +1,7 @@
 /* Parse direct or copy initialization of an object and attach its construction expression to the local block or static initialization queue. */
 #include "compiler_abi.h"
+#include "ir_data_actions.h"
+#include "ir_actions.h"
 #include "cxx_record_types.h"
 #include "expression_parser.h"
 #include "driver_diagnostics.h"
@@ -22,7 +24,6 @@ int layout_initializer_type(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_begin_full_expression(void);
 void redirect_static_initializer_actions(int action_kind);
-SdsAction *add_data_pad(unsigned int space, unsigned int size);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -37,7 +38,6 @@ SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
 char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
-void add_or_note_expression(int statement_tree);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized)
 {
@@ -112,7 +112,7 @@ void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized)
     if (cxx_temporaries_pending)
         cxx_destroy_temporaries(&initialization, 0);
     if (initializer_symbol->record_class == SDS_SYMBOL_FRAME_OBJECT) {
-        add_or_note_expression((int)initialization);
+        add_or_note_expression(initialization);
         initializer_symbol->flags |= 2;
     } else if (initializer_not_file_scope) {
         initializer_has_code = 1;

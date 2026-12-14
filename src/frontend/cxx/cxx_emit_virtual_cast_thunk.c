@@ -1,5 +1,6 @@
 /* Emit a generated virtual-cast thunk body, rebinding the queued expression and accounting for calls. */
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "cxx_record_types.h"
 
 extern SdsTypeHeader function_type;
@@ -9,7 +10,6 @@ extern int function_call_count;
 SdsAction *add_scope_begin(void);
 void cxx_rebind_initializer_symbols(SdsExpression *expression);
 int cxx_tree_has_function_call(SdsExpression *expression);
-SdsAction *add_statement_expression(int statement_tree);
 SdsAction *add_scope_end(void);
 int cxx_emit_virtual_cast_thunk(int parse_flags)
 {
@@ -18,7 +18,7 @@ int cxx_emit_virtual_cast_thunk(int parse_flags)
     SdsExpression *expression = cxx_build_virtual_cast_thunk_body(&function_type, cxx_active_thunk_kind, cxx_active_thunk_original_method);
     cxx_rebind_initializer_symbols(expression);
     function_call_count = cxx_tree_has_function_call(expression);
-    add_statement_expression((int)expression);
+    add_statement_expression(expression);
     add_scope_end();
     return 0;
 }

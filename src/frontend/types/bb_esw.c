@@ -8,7 +8,6 @@
 #include "ir_action_codes.h"
 
 SdsAction *append_expression(int, int);
-int is_simple_address(int);
 extern char str_bb_esw_unexpected_side[];
 SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *selector)
 {
@@ -29,7 +28,7 @@ SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *s
   if ( selector )
   {
     value_opcode = (char)selector->opcode;
-    if ( (backend_opcode_class_flags[value_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address((int)selector->left_operand) )
+    if ( (backend_opcode_class_flags[value_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address(selector->left_operand) )
     {
       operand_copy = copy_expression_tree(selector->left_operand);
       append_expression((int)current_block, (int)selector);
@@ -75,7 +74,7 @@ SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *s
     append_expression((int)current_block, (int)saved_with_effects);
     selector = value_temporary;
   }
-  if ( selector && (backend_opcode_class_flags[(char)selector->opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address((int)selector->left_operand) )
+  if ( selector && (backend_opcode_class_flags[(char)selector->opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address(selector->left_operand) )
   {
     address_copy = copy_expression_tree(selector->left_operand);
     append_expression((int)current_block, (int)selector);

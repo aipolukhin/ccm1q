@@ -235,7 +235,7 @@ static uint32_t home_frames_off CCM1Q_DATA_AT(home_frames_off) = 0;
 CCM1Q_ZERO_SPAN(8);
 static int16_t scope_initializer_counts[64] CCM1Q_DATA_AT(scope_initializer_counts) = {0};
 static uint32_t statement_kinds_seen CCM1Q_DATA_AT(statement_kinds_seen) = 0;
-static uint32_t single_expression_record CCM1Q_DATA_AT(single_expression_record) = 0;
+static SdsExpression *single_expression_record CCM1Q_DATA_AT(single_expression_record) = 0;
 static struct SdsGotoLabel *label_list CCM1Q_DATA_AT(label_list) = 0;
 CCM1Q_ZERO_SPAN(4);
 static int16_t scope_frame_bytes[64] CCM1Q_DATA_AT(scope_frame_bytes) = {0};

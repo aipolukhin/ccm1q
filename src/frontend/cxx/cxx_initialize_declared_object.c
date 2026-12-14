@@ -1,5 +1,6 @@
 /* Builds constructor expressions for an object declaration and calls the destruction bookkeeping for its scope. */
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -13,7 +14,6 @@ extern int cxx_explicit_scope;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-SdsAction *add_or_note_expression(int);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_static_constructor_list;
 void finish_initializer(void);
@@ -98,7 +98,7 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
     {
       if ( declared_record->record_class == SDS_SYMBOL_FRAME_OBJECT )
       {
-        add_or_note_expression((int)constructor_expression);
+        add_or_note_expression(constructor_expression);
         declared_record->flags |= 2u;
       }
       else if ( scope_kind == 1 )

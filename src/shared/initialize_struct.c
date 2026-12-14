@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_data_actions.h"
 #include "scanner_token_source.h"
 #include "expression_parser.h"
 #include "cxx_parse_state.h"
@@ -18,7 +19,6 @@ void initialize_scalar(SdsTypeHeader *);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 SdsAction *add_data_int(unsigned int, unsigned int, unsigned int);
 extern int initializer_space_kind;
-unsigned int add_data_pad(int, int);
 extern char str_initstr_bckwrd[];
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];

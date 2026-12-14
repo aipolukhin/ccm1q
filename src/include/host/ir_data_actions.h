@@ -7,4 +7,6 @@ SdsAction *add_data_address(unsigned int section, unsigned int size_bytes, unsig
 SdsAction *add_data_label(int section, int alignment, char *label);
 SdsAction *add_data_space(unsigned int section, char export_symbol, unsigned int alignment, unsigned int size_bytes, char *name);
 
+SdsAction *add_data_pad(unsigned int section, unsigned int padding_bytes);
+
 #endif

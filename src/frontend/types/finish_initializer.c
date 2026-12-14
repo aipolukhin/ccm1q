@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "type_queries.h"
 #include "ir_action_codes.h"
 #include "expression_operands.h"
@@ -12,7 +13,6 @@ extern int statement_kinds_seen;
 extern int home_frames_off;
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *);
 SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *);
-void add_or_note_expression(int);
 void finish_initializer(void)
 {
   unsigned int alignment;
@@ -65,7 +65,7 @@ void finish_initializer(void)
         if ( guarded )
           chain = make_comma_expression(EXPR_COMMA, chain, (SdsExpression *)chunk->records[entry_index]);
         else
-          add_or_note_expression((int)chunk->records[entry_index]);
+          add_or_note_expression((SdsExpression *)chunk->records[entry_index]);
       }
       chunk = chunk->next;
     }
@@ -80,7 +80,7 @@ void finish_initializer(void)
       converted_chain = backend_convert_expression_type(chain, &aggregate_type);
       negated_flag = make_logical_not(flag_value);
       guarded_value = make_conditional(negated_flag, converted_chain, converted_zero);
-      add_or_note_expression((int)guarded_value);
+      add_or_note_expression(guarded_value);
     }
   }
 }

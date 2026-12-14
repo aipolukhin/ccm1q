@@ -1,5 +1,6 @@
 /* Emits the queued static destruction expressions and marks the function as containing a call when needed. */
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "cxx_parse_state.h"
 
 SdsAction *add_scope_begin(void);
@@ -7,14 +8,13 @@ extern SdsNameListBlock *cxx_static_destructor_list;
 void cxx_rebind_initializer_symbols(SdsExpression *);
 extern int function_call_count;
 int cxx_tree_has_function_call(SdsExpression *);
-SdsAction *add_statement_expression(int);
 SdsAction *add_scope_end(void);
 int cxx_emit_module_destructors(int mode)
 {
   (void)mode;
   SdsNameListBlock *destructor_block;
   int i;
-  int destructor_expression;
+  SdsExpression *destructor_expression;
   SdsNameListBlock *previous_block;
 
   add_scope_begin();
@@ -24,10 +24,10 @@ int cxx_emit_module_destructors(int mode)
     previous_block = destructor_block;
     for ( i = destructor_block->count - 1; i >= 0; --i )
     {
-      destructor_expression = (int)destructor_block->records[i];
-      cxx_rebind_initializer_symbols((SdsExpression *)destructor_expression);
+      destructor_expression = (SdsExpression *)destructor_block->records[i];
+      cxx_rebind_initializer_symbols(destructor_expression);
       if ( !function_call_count )
-        function_call_count = cxx_tree_has_function_call((SdsExpression *)destructor_expression) != 0;
+        function_call_count = cxx_tree_has_function_call(destructor_expression) != 0;
       add_statement_expression(destructor_expression);
     }
     destructor_block = destructor_block->next;

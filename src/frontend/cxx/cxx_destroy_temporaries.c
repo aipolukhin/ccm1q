@@ -93,7 +93,7 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int pres
     else
     {
       saved_value = make_temporary(&(*expression_slot)->type_header);
-      unsigned char *destination = (unsigned char *)copy_expression_tree((unsigned int *)saved_value);
+      SdsExpression *destination = copy_expression_tree(saved_value);
       SdsExpression *assignment = make_assignment(EXPR_ASSIGN, destination, expression);
       expression = make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)destructions);
     }

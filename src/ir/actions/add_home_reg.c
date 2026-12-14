@@ -5,11 +5,10 @@
 
 SdsAction **alloc_action(SdsAction **output);
 size_t lib_strlen(const char *Str);
-int *allocate_action_bytes(int *, short);
 char *lib_strcpy(char *Destination, const char *Source);
 
 
-SdsAction *add_home_reg(unsigned int home_register, char *home_name)
+SdsAction *add_home_reg(unsigned int home_register, const char *home_name)
 {
   short name_length;
   SdsAction *home_action;
@@ -21,9 +20,9 @@ SdsAction *add_home_reg(unsigned int home_register, char *home_name)
   home_action->home_kind = SDS_HOME_REGISTER;
   home_action->home_register = home_register;
   name_length = lib_strlen(home_name);
-  allocate_action_bytes((int *)&home_action->sequence_or_payload, name_length + 1);
-  lib_strcpy((char *)home_action->sequence_or_payload, home_name);
-  if ( *home_name == 40 )
+  home_action->home_name = allocate_action_text(name_length + 1);
+  lib_strcpy(home_action->home_name, home_name);
+  if ( *home_name == '(' )
     insert_action_at_head((SdsBasicBlock *)current_block, new_action, 0);
   else
     insert_action_before_tail((SdsBasicBlock *)current_block, new_action, 0);

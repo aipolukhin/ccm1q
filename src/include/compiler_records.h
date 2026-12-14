@@ -784,6 +784,7 @@ struct SdsAction
     SdsSourceLocationRecord *source_location;
     SdsSourceVariableAnalysis *parameter;
     SdsAsmTextRecord *first_asm_text_record;
+    char *listing_source_path;
     struct {
       unsigned char home_kind;
       unsigned char home_kind_padding[3];
@@ -808,13 +809,14 @@ struct SdsAction
   union {
     unsigned int sequence_or_payload;
     char *home_name;
+    char *data_label_name;
   };
   union {
-    unsigned int data_text_address;
+    char *data_text;
     unsigned int float_size;
     unsigned int space_size;
   };
-  unsigned int space_name_address;
+  char *data_space_name;
 };
 
 _Static_assert(__builtin_offsetof(SdsSymbol, default_argument_slot) == 0x12,
@@ -826,7 +828,7 @@ _Static_assert(__builtin_offsetof(SdsAction, expression) == 0x18 &&
                "action expression and export flag layout");
 _Static_assert(__builtin_offsetof(SdsAction, first_float_word) == 0x1c &&
                __builtin_offsetof(SdsAction, sequence_or_payload) == 0x20 &&
-               __builtin_offsetof(SdsAction, data_text_address) == 0x24 &&
+               __builtin_offsetof(SdsAction, data_text) == 0x24 &&
                sizeof(SdsAction) == 0x2c, "compiler action payload layout");
 
 enum SdsCompilerActionFlags {

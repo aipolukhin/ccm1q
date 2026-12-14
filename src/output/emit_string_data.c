@@ -29,7 +29,7 @@ unsigned int emit_string_data(int data_space, int alignment, int label_number, u
   character_width = char_type_width;
   bytes_consumed = 0;
   data_action = new_data_string_action(data_space, alignment, label_number);
-  text_cursor = (char *)data_action->data_text_address;
+  text_cursor = data_action->data_text;
   text_length = 0;
   in_quotes = 0;
   begin_char_constant();
@@ -51,7 +51,7 @@ unsigned int emit_string_data(int data_space, int alignment, int label_number, u
         *text_cursor = 0;
         insert_action_before_tail((SdsBasicBlock *)current_block, data_action, 0);
         data_action = new_data_string_action(data_space, 0, 0);
-        text_cursor = (char *)data_action->data_text_address;
+        text_cursor = data_action->data_text;
         text_length = 0;
       }
       if ( character_width != 1

@@ -34,7 +34,7 @@ SdsExpression *make_typed_constant(unsigned int value, const void *type_header);
 SdsExpression *make_comma_expression(int opcode, void *left_operand, void *right_operand);
 SdsExpression *make_logical_not(void *operand_record);
 
-SdsExpression *make_assignment(int opcode, void *target, void *value);
+SdsExpression *make_assignment(int opcode, SdsExpression *target, SdsExpression *value);
 SdsExpression *make_indirection(void *operand_record);
 SdsExpression *make_unary_node(unsigned char opcode, void *operand, const void *type_header);
 SdsExpression *make_binary_node(unsigned char opcode, void *left, void *right, const void *type_header);
@@ -89,5 +89,7 @@ SdsExpression *negate_in_place(SdsExpression *destination);
 #endif
 
 SdsExpression *negate_in_place(SdsExpression *destination);
+
+void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 
 #endif

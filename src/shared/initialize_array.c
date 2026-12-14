@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_data_actions.h"
 #include "cxx_record_types.h"
 #include "scanner_token_source.h"
 #include "driver_diagnostics.h"
@@ -13,7 +14,6 @@ unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 int accept_left_brace(void);
 unsigned int emit_string_data(int, int, int, unsigned int);
 extern int initializer_space_kind;
-unsigned int add_data_pad(int, unsigned int);
 extern char str_string_too_large_for_array[];
 extern char str_array_initializer_truncated[];
 int unget_token(void);

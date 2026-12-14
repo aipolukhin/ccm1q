@@ -71,7 +71,6 @@ void redirect_static_initializer_actions(int);
 int parse_declaration_initializer(int, int, int);
 int cxx_queue_declared_object_destructor(SdsSymbol *, int);
 extern char str_missing_initializer_for_const[];
-unsigned int add_data_pad(int, int);
 int cxx_initialize_declared_object(SdsSymbol *, int);
 extern char str_reference_must_be_initialized[];
 int derivation_has_kind8(SdsTypeHeader *type_header);

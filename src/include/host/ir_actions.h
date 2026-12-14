@@ -20,4 +20,13 @@ int insert_action_before_tail(SdsBasicBlock *block, SdsAction *action, unsigned 
 int save_action_context(SdsBasicBlock *block, SdsActionContext *context);
 int restore_action_context(SdsBasicBlock *block, const SdsActionContext *context);
 
+char *allocate_action_text(int byte_count);
+void add_or_note_expression(SdsExpression *tree);
+SdsAction *add_statement_expression(SdsExpression *tree);
+#ifndef CCM1Q_DATA_SECTION
+extern SdsExpression *single_expression_record;
+#endif
+SdsAction *add_home_reg(unsigned int home_register, const char *home_name);
+void return_memory_without_value(SdsSourceFlowBlock *block);
+
 #endif

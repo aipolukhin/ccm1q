@@ -1,5 +1,6 @@
 /* Prepares a reference or object return value, preserves it across temporary destruction, and emits the cleanups for scopes being left. */
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "expression_operands.h"
@@ -12,9 +13,7 @@ int cxx_passes_class_copy(const SdsTypeHeader *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 extern int home_frames_off;
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
-SdsAction *add_statement_expression(int);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
-void add_or_note_expression(int);
 extern int cxx_temporaries_pending;
 void cxx_emit_scope_destructors(int);
 void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
@@ -51,12 +50,12 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
     if ( destination )
     {
       SdsExpression *return_location_copy = copy_expression_tree(return_location);
-      unsigned char *destination_copy = (unsigned char *)copy_expression_tree((unsigned int *)destination);
+      SdsExpression *destination_copy = copy_expression_tree(destination);
       SdsExpression *address_assignment = make_assignment(EXPR_ASSIGN, destination_copy, return_location_copy);
       construction = make_comma_expression(EXPR_COMMA, (unsigned char *)address_assignment, (unsigned char *)construction);
     }
     if ( !home_frames_off )
-      add_statement_expression((int)construction);
+      add_statement_expression(construction);
     *return_value = 0;
   }
   else if ( return_in_memory )
@@ -64,10 +63,10 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
     if ( !home_frames_off )
     {
       SdsExpression *value = *return_value;
-      unsigned char *return_location_copy = (unsigned char *)copy_expression_tree(return_location);
-      unsigned char *destination = (unsigned char *)make_indirection(return_location_copy);
+      SdsExpression *return_location_copy = copy_expression_tree(return_location);
+      SdsExpression *destination = make_indirection(return_location_copy);
       SdsExpression *assignment = make_assignment(EXPR_ASSIGN, destination, value);
-      add_statement_expression((int)assignment);
+      add_statement_expression(assignment);
     }
     *return_value = 0;
   }
@@ -83,7 +82,7 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
         preserved_value = (*return_value)->right_operand;
         *return_value = (*return_value)->left_operand;
       }
-      add_or_note_expression((int)*return_value);
+      add_or_note_expression(*return_value);
       *return_value = preserved_value;
     }
     if ( scope_cleanups )
@@ -92,9 +91,9 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
       {
         SdsExpression *temporary = make_temporary(&(*return_value)->type_header);
         SdsExpression *value = *return_value;
-        unsigned char *destination = (unsigned char *)copy_expression_tree((unsigned int *)temporary);
+        SdsExpression *destination = copy_expression_tree(temporary);
         SdsExpression *assignment = make_assignment(EXPR_ASSIGN, destination, value);
-        add_or_note_expression((int)assignment);
+        add_or_note_expression(assignment);
         *return_value = temporary;
       }
       cxx_emit_scope_destructors(scope_cleanups);

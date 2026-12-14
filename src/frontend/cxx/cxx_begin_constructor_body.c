@@ -1,5 +1,6 @@
 /* Emit allocation and ordered virtual-base, direct-base, vtable, and member initialization before the constructor body. */
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
@@ -34,7 +35,6 @@ SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsExpression *cxx_build_vtable_initializers(SdsSymbol *class_record, SdsExpression *object);
 int header_is_function(SdsTypeHeader *type_header);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
-void add_or_note_expression(int statement_tree);
 void cxx_begin_constructor_body(void);
 
 static SdsExpression *constructor_this_value(SdsSymbol *this_symbol);
@@ -96,7 +96,7 @@ void cxx_begin_constructor_body(void)
     }
 
     if (sequence)
-        add_or_note_expression((int)sequence);
+        add_or_note_expression(sequence);
     cxx_constructor_initializer_list = 0;
 }
 

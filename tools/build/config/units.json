@@ -3310,8 +3310,8 @@
       ]
     },
     {
-      "link_key": "allocate_action_bytes",
-      "file": "optimizer/registers/allocate_action_bytes.c",
+      "link_key": "allocate_action_text",
+      "file": "ir/actions/allocate_action_text.c",
       "include_profile": [
         "basic-records"
       ]

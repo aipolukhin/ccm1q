@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "ir_action_codes.h"
 
 SdsAction **alloc_action(SdsAction **output);
-unsigned int allocate_action_bytes(unsigned int *, int);
 SdsAction *new_data_string_action(unsigned int data_space, unsigned int alignment, unsigned int label_number)
 {
   SdsAction *action;
@@ -14,6 +14,6 @@ SdsAction *new_data_string_action(unsigned int data_space, unsigned int alignmen
   action->string_alignment = alignment;
   action->sequence_or_payload = label_number;
   action->payload = data_space;
-  allocate_action_bytes(&action->data_text_address, 47);
+  action->data_text = allocate_action_text(47);
   return output;
 }

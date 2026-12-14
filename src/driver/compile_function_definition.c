@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "register_reuse.h"
 #include "assembly_output.h"
 #include "stream_io.h"
@@ -115,7 +116,6 @@ int bb_eret(SdsExpression *);
 extern char str_no_return_value_at_closing_brace[];
 extern char implicit_int_return_warning;
 extern char missing_return_warning;
-unsigned int return_memory_without_value(int);
 unsigned int place_new_label(int);
 extern char str_goto_label_was_not_defined[];
 extern char shift_registers_allowed;
@@ -414,7 +414,7 @@ static int parse_and_close_function_body(SdsFunctionDescriptor *function_descrip
       }
     }
     if ( return_in_memory )
-      return_memory_without_value((int)current_block);
+      return_memory_without_value(current_block);
   }
   if ( compiler_options.dialect && cxx_function_record && (cxx_function_record->member_function_flags & SDS_MEMBER_CONSTRUCTOR) != 0 )
   {

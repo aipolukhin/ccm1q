@@ -40,7 +40,7 @@ SdsExpression *convert_call_argument(
   SdsExpression *copy_sequence;
   SdsExpression *negative_size_constant;
   SdsTypeHeader argument_pointer_type;
-  unsigned int *argument_temporary;
+  SdsExpression *argument_temporary;
   SdsTypeHeader byte_pointer_type;
   SdsExpression *stack_adjustment;
   int argument_size;
@@ -126,13 +126,13 @@ SdsExpression *convert_call_argument(
                          SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
       make_pointer_type(&argument_type, &argument_pointer_type);
       make_pointer_type(&signed_char_type_header, &byte_pointer_type);
-      argument_temporary = (unsigned int *)make_temporary(&argument_pointer_type);
+      argument_temporary = make_temporary(&argument_pointer_type);
       temporary_copy = copy_expression_tree(argument_temporary);
       class_copy = cxx_copy_construct(temporary_copy, argument_tree);
       negative_size_constant = make_typed_constant(-argument_size, long_type_header);
       stack_pointer_copy = backend_copy_expression_node(&stack_pointer_node);
       stack_pointer_bytes = backend_convert_expression_type(stack_pointer_copy, &byte_pointer_type);
-      stack_adjustment = (SdsExpression *)make_assignment(EXPR_ADD_ASSIGN, stack_pointer_bytes, negative_size_constant);
+      stack_adjustment = make_assignment(EXPR_ADD_ASSIGN, stack_pointer_bytes, negative_size_constant);
       adjusted_stack_pointer = backend_convert_expression_type(stack_adjustment, &argument_pointer_type);
       temporary_assignment = make_assignment(EXPR_ASSIGN, argument_temporary, adjusted_stack_pointer);
       copy_sequence = make_comma_expression(EXPR_COMMA, temporary_assignment, class_copy);

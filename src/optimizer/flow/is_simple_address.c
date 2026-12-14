@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "expression_splitting.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 
-int is_simple_address(int expression)
+int is_simple_address(const SdsExpression *node)
 {
-  const SdsExpression *node = (const SdsExpression *)expression;
   int left_opcode;
   int right_opcode;
   int expression_opcode;

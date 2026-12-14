@@ -330,7 +330,7 @@ allocate_block_part_cell
 allocate_label_record
 allocate_pending_goto
 allocate_asm_text_record
-allocate_action_bytes
+allocate_action_text
 allocate_binding
 allocate_block_scope
 allocate_mode_stack_cell
