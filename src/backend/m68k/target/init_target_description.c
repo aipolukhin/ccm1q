@@ -122,7 +122,7 @@ extern int branch_always_code;
 extern int condition_never_code;
 extern int condition_code_map[M68K_BRANCH_CODE_COUNT];
 extern char *result_rule_override_operand_rules;
-extern char compiler_rule_operand_register_form;
+extern char d0_operand_rule;
 extern int multiply_method_a;
 extern int multiply_method_b;
 int init_register_class_masks(void);
@@ -269,7 +269,7 @@ int init_target_description(void)
     condition_code_map[branch_code + 1] = branch_code;
   }
   if ( compiler_options.force_d0_result_rule )
-    result_rule_override_operand_rules = &compiler_rule_operand_register_form;
+    result_rule_override_operand_rules = &d0_operand_rule;
   if ( compiler_options.code_size_preference == -1 || compiler_options.code_size_preference == 1 )
   {
     if ( !(target_profile.cpu_flags & M68K_CPU_LONG_MULTIPLY_DIVIDE) )

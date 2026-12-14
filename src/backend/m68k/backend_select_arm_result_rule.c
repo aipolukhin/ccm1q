@@ -2,10 +2,10 @@
  * scratch rule. */
 #include "compiler_abi.h"
 
-extern char compiler_rule_register_supplementary_forms_choice_17;
+extern char fp0_operand_rule;
 extern char float_rules_flag;
-extern char compiler_rule_operand_register_form_9;
-extern char compiler_rule_operand_register_form;
+extern char a0_operand_rule;
+extern char d0_operand_rule;
 extern char *result_rule_override_operand_rules;
 SdsInstructionRule *backend_select_arm_result_rule(int type_class, int *requires_nonregister_path)
 {
@@ -15,15 +15,15 @@ SdsInstructionRule *backend_select_arm_result_rule(int type_class, int *requires
     case 8:
     case 9:
       if ( float_rules_flag )
-        return (SdsInstructionRule *)&compiler_rule_register_supplementary_forms_choice_17;
+        return (SdsInstructionRule *)&fp0_operand_rule;
       break;
     case 11:
     case 21:
-      return (SdsInstructionRule *)&compiler_rule_operand_register_form_9;
+      return (SdsInstructionRule *)&a0_operand_rule;
     case 19:
       break;
     default:
-      return (SdsInstructionRule *)&compiler_rule_operand_register_form;
+      return (SdsInstructionRule *)&d0_operand_rule;
   }
   *requires_nonregister_path = 1;
   return (SdsInstructionRule *)result_rule_override_operand_rules;
