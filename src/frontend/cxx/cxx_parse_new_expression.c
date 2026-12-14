@@ -17,7 +17,6 @@ extern int cxx_operator_new_lookup_result;
 extern int cxx_suppress_lifetime_inlining;
 extern int cxx_nested_expression_depth;
 extern SdsTypeHeader *sizeof_result_type;
-extern SdsExpression *variable_dimension;
 extern char str_cannot_instantiate_abstract_clas[];
 extern char str_storage_class_invalid_in_type_na[];
 extern char str_type_definition_not_allowed_in_t[];
@@ -113,14 +112,14 @@ static SdsExpression *parse_new_type(SdsTypeHeader *object_type, int parenthesiz
     if (storage_class || inline_specifier)
         ccm_raw_template_message(str_storage_class_invalid_in_type_na);
 
-    parse_declared_type(&specifier_type, object_type, parenthesized ? 18 : 8);
+    parse_declared_type(&specifier_type, object_type, parenthesized ? SDS_DECLARATOR_ABSTRACT | SDS_DECLARATOR_VARIABLE_BOUND : SDS_DECLARATOR_PREFIX_ONLY);
     if (parenthesized) {
         expect_token(TOKEN_CLOSE_PAREN);
         if (base_type_is_array(object_type))
             return variable_dimension;
     } else if (peek_token() == TOKEN_OPEN_BRACKET) {
         copy_type_header(&specifier_type, (const unsigned int *)object_type);
-        parse_declared_type(&specifier_type, object_type, 50);
+        parse_declared_type(&specifier_type, object_type, SDS_DECLARATOR_ABSTRACT | SDS_DECLARATOR_VARIABLE_BOUND | SDS_DECLARATOR_STOP_BEFORE_PARAMETERS);
         return variable_dimension;
     }
     return 0;

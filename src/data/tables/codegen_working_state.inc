@@ -159,7 +159,7 @@ CCM1Q_ZERO_SPAN(4);
 static SdsClassLookupState cxx_access_scope_names CCM1Q_DATA_AT(cxx_access_scope_names) = {0};
 static uint32_t specifiers_declared_tag CCM1Q_DATA_AT(specifiers_declared_tag) = 0;
 static int32_t cxx_access_scope_kind CCM1Q_DATA_AT(cxx_access_scope_kind) = 0;
-static uint32_t cxx_access_symbol CCM1Q_DATA_AT(cxx_access_symbol) = 0;
+static SdsSymbol *cxx_access_symbol CCM1Q_DATA_AT(cxx_access_symbol) = 0;
 static uint32_t cxx_access_scope_found CCM1Q_DATA_AT(cxx_access_scope_found) = 0;
 static uint32_t char_type_class CCM1Q_DATA_AT(char_type_class) = 0;
 static uint32_t shift_count_type_class CCM1Q_DATA_AT(shift_count_type_class) = 0;

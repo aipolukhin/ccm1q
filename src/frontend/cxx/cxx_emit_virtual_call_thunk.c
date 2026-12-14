@@ -14,7 +14,6 @@ SdsAction *add_scope_begin(void);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char virtual_call_thunk_name_prefix[];
-short push_numbered_scope(void);
 extern char str_virtual_call_helper_parameter[4];
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
 unsigned int mark_parameters(SdsTypeHeader *type_header);

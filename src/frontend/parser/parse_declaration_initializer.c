@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "ir_actions.h"
 #include "scanner_token_source.h"
 #include "expression_parser.h"
@@ -44,7 +45,7 @@ extern int cxx_temporaries_pending;
 int cxx_record_const_value(SdsTypeHeader *, unsigned int);
 int cxx_is_constructed_aggregate(SdsTypeHeader *);
 void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized);
-int parse_declaration_initializer(int declared_symbol, int scope_kind, int initializer_flags)
+int parse_declaration_initializer(SdsSymbol *declared_symbol, int scope_kind, int initializer_flags)
 {
   SdsExpression *reference_variable;
   int constant_alignment;
@@ -69,9 +70,9 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
   SdsTypeHeader type_header;
   SdsSymbol *symbol_view;
 
-  initializer_symbol = (SdsSymbol *)declared_symbol;
+  initializer_symbol = declared_symbol;
   initializer_offset = 0;
-  initializer_not_file_scope = scope_kind != 1;
+  initializer_not_file_scope = scope_kind != DECLARATION_FILE_SCOPE;
   initializer_has_code = 0;
   pending_initializer_expressions = 0;
   initializer_aggregate = 0;
@@ -145,7 +146,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
         cxx_begin_full_expression();
       if ( base_code == 768 )
       {
-        symbol_view = (SdsSymbol *)(declared_symbol = (int)new_scoped_symbol(anonymous_name_b, SDS_SYMBOL_STRUCT_TAG));
+        symbol_view = declared_symbol = new_scoped_symbol(anonymous_name_b, SDS_SYMBOL_STRUCT_TAG);
         struct_bytes = backend_type_size_bytes(&type_header);
         symbol_view->payload = struct_bytes;
         symbol_view->flags |= 0x88u;

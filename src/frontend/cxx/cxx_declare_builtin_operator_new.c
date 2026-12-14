@@ -4,7 +4,6 @@
 #include "record_copy.h"
 #include "frontend_scope.h"
 
-short push_numbered_scope(void);
 SdsFunctionDescriptor *cxx_begin_function_descriptor(int);
 int cxx_append_parameter_type(SdsTypeHeader *, char *, int);
 extern SdsTypeHeader *sizeof_result_type;

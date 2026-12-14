@@ -7,7 +7,6 @@
 #include "symbol_kinds.h"
 
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *parameter_type);
-short push_numbered_scope(void);
 extern char str_thunk_this_parameter[];
 extern char str_dtor[];
 extern char str_thunk_that_parameter[];

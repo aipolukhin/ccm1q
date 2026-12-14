@@ -66,7 +66,6 @@ int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 void ccm_spill_all_temporaries(void);
 int bb_beg(void);
 int add_entry_action(SdsBasicBlock *block);
-short push_scope_same(short);
 int parse_parameter_declarations(void);
 extern int frame_link_bytes;
 extern int formal_area_bias;

@@ -30,6 +30,10 @@ extern SdsBlockScope *function_block_scope;
 extern SdsBlockScope *current_block_scope;
 #endif
 
+void push_numbered_scope(void);
+void push_scope_same(short number);
+void reset_scope_stack(void);
+
 SdsBlockScope *allocate_block_scope(void);
 SdsBlockScope *begin_function_scope(void);
 SdsBlockScope *enter_block_scope(int number_it);

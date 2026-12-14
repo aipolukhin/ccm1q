@@ -175,7 +175,7 @@ static SdsSymbol *unit_symbol CCM1Q_DATA_AT(unit_symbol) = 0;
 static int16_t type_width_storage[CCM1Q_TYPE_KIND_COUNT] CCM1Q_DATA_AT(type_width_storage) = {0};
 static SdsSourceFlowBlock *ccm1q_flow_head CCM1Q_DATA_AT(ccm1q_flow_head) = 0;
 static SdsSourceFlowBlock *ccm1q_flow_tail CCM1Q_DATA_AT(ccm1q_flow_tail) = 0;
-static uint32_t variable_dimension CCM1Q_DATA_AT(variable_dimension) = 0;
+static SdsExpression *variable_dimension CCM1Q_DATA_AT(variable_dimension) = 0;
 static uint32_t cxx_scope_qualifier CCM1Q_DATA_AT(cxx_scope_qualifier) = 0;
 static uint8_t cxx_operator_type[8] CCM1Q_DATA_AT(cxx_operator_type) = {0};
 CCM1Q_ZERO_SPAN(8);

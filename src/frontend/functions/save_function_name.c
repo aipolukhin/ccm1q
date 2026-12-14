@@ -12,19 +12,17 @@ extern int cxx_scope_qualifier;
 extern int cxx_operator_symbol;
 extern SdsClassLookupState name_lookup_cache;
 extern SdsTypeHeader cxx_operator_type;
-int save_function_name(unsigned int *saved_words)
+void save_function_name(SdsFunctionNameState *saved)
 {
-    SdsFunctionNameState *saved = (SdsFunctionNameState *)saved_words;
     saved->identifier = backend_save_operand_text(&identifier_text);
     if (!compiler_options.dialect)
-        return compiler_options.dialect;
+        return;
 
     saved->explicit_scope = cxx_explicit_scope;
     saved->lookup_pending = cxx_lookup_pending;
     saved->scope_qualifier = cxx_scope_qualifier;
     saved->operator_symbol = cxx_operator_symbol;
-    int copy_result = cxx_copy_lookup_state(&saved->lookup_cache, &name_lookup_cache);
+    cxx_copy_lookup_state(&saved->lookup_cache, &name_lookup_cache);
     if (cxx_scope_qualifier && !cxx_operator_symbol)
-        return copy_type_header(&saved->operator_type, &cxx_operator_type);
-    return copy_result;
+        copy_type_header(&saved->operator_type, &cxx_operator_type);
 }

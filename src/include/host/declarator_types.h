@@ -3,6 +3,25 @@
 
 #include "../compiler_records.h"
 
+enum SdsDeclaratorFlags {
+  SDS_DECLARATOR_NAMED = 1,
+  SDS_DECLARATOR_ABSTRACT = 2,
+  SDS_DECLARATOR_DIRECT_INIT = 4,
+  SDS_DECLARATOR_PREFIX_ONLY = 8,
+  SDS_DECLARATOR_VARIABLE_BOUND = 0x10,
+  SDS_DECLARATOR_STOP_BEFORE_PARAMETERS = 0x20
+};
+
+#ifndef CCM1Q_DATA_SECTION
+extern SdsExpression *variable_dimension;
+#endif
+
+SdsFunctionDescriptor *begin_parameter_scope(SdsSymbol *member_class);
+void parse_declarator(SdsDerivationEntry *rows, int *row_count, int capacity, int flags);
+SdsSymbol *find_typedef_symbol(int scope_prefixed);
+SdsSymbol *find_declared_symbol(int following_token, int storage_class);
+int parse_member_declarations(int allocation_mode, SdsSymbol *tag, SdsSymbol *friend_list,
+                              int private_by_default, int base_list);
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_class,
                           unsigned char *inline_specifier, unsigned char *linkage);
 int parse_declared_type(const SdsTypeHeader *specifier, SdsTypeHeader *declared, int flags);
@@ -22,5 +41,15 @@ enum SdsMemberLayout {
 
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header,
                            enum SdsMemberLayout layout, SdsSymbol *parameter);
+
+enum SdsDeclarationScope {
+  DECLARATION_FILE_SCOPE = 1,
+  DECLARATION_REACHABLE_BLOCK = 2,
+  DECLARATION_UNREACHABLE_BLOCK = 4
+};
+
+int external_declarations(int scope_kind, char default_storage,
+                          int inside_linkage_block, int initializer_flags);
+int parse_declaration_initializer(SdsSymbol *symbol, int scope_kind, int flags);
 
 #endif

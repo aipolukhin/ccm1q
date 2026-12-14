@@ -16,7 +16,6 @@ extern char identifier_text;
 extern SdsScopeEntry *scope_stack_top;
 extern char str_dovfthk[];
 extern char str_this_adj[];
-short push_numbered_scope(void);
 extern char str_adjustment_helper_first_parameter[4];
 extern SdsTypeHeader *sizeof_result_type;
 extern char str_adjustment_helper_second_parameter[8];

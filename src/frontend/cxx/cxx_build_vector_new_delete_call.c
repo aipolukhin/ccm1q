@@ -13,7 +13,6 @@
 
 extern SdsTypeHeader vector_delete_type;
 extern SdsTypeHeader vector_new_type;
-short push_numbered_scope(void);
 SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
 int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
 extern SdsTypeHeader cxx_void_pointer_type;

@@ -38,7 +38,6 @@ extern int cxx_access_scope_found;
 extern int cxx_access_scope_kind;
 extern SdsClassLookupState cxx_access_scope_names;
 int peek_token(void);
-extern int cxx_access_symbol;
 extern int cxx_access_flags;
 void cxx_pop_matching_pending_name(SdsNameListBlock *);
 int cxx_is_type_after_paren(void);
@@ -96,14 +95,13 @@ int cxx_declare_member_function(char, char, SdsTypeHeader *, int, int, char);
 int unget_token(void);
 extern int cxx_lookup_pending;
 char *lib_strcpy(char *Destination, const char *Source);
-int begin_parameter_scope(SdsSymbol *);
 int cxx_type_needs_destruction(SdsTypeHeader *);
 void cxx_complete_virtual_class_layout(SdsSymbol *);
 extern int cxx_class_pending_names;
 extern SdsTypeHeader signed_char_type_header;
 const char *aggregate_kind_text(int allocation_mode);
 extern char str_invalid_empty[];
-int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int friend_list, int private_by_default, int base_list)
+int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, SdsSymbol *friend_list, int private_by_default, int base_list)
 {
   SdsExpression *field_width_expression;
   int result;
@@ -111,7 +109,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
   char *saved_identifier_text;
   SdsTypeHeader implicit_destructor_type;
   int saved_lookup_pending;
-  int parameter_scope;
+  SdsFunctionDescriptor *parameter_scope;
   SdsTypeHeader class_object_type;
   SdsSymbol *record_view;
   SdsTypeHeader source;
@@ -214,7 +212,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
     }
     untyped_declarator = 0;
     if ( compiler_options.dialect && cxx_access_scope_found && cxx_access_scope_kind )
-      cxx_check_member_access((SdsSymbol *)cxx_access_symbol, 1, cxx_access_scope_names.scopes[cxx_access_scope_names.depth - 1], cxx_access_class, cxx_access_flags, 0, 0);
+      cxx_check_member_access(cxx_access_symbol, 1, cxx_access_scope_names.scopes[cxx_access_scope_names.depth - 1], cxx_access_class, cxx_access_flags, 0, 0);
     if ( compiler_options.dialect
       && cxx_access_scope_found
       && !cxx_access_scope_kind
@@ -264,7 +262,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
             if ( aggregate_kind != 12 || (member_symbol = ccm_function_descriptor(&destination), ((const SdsSymbol *)member_symbol)->name[0]) )
             {
               if ( (char)member_storage == 115 )
-                friend_list = (int)cxx_add_friend((SdsSymbol *)friend_list, &destination);
+                friend_list = cxx_add_friend(friend_list, &destination);
             }
             else
             {
@@ -495,7 +493,7 @@ read_member_access_specifier:
         implicit_destructor_type.derivation_count = 1;
         implicit_destructor_type.derivation_index = 0;
         implicit_destructor_type.derivation_table = allocate_derivation_table(1);
-        set_derivation_at(&implicit_destructor_type, 0, 2, parameter_scope);
+        set_derivation_at(&implicit_destructor_type, 0, SDS_DERIVATION_FUNCTION, (int)parameter_scope);
         cxx_declare_member_function(0, 0, &implicit_destructor_type, 2, 0, 0);
         ccm_restore_diagnostic_text(&identifier_text, saved_identifier_text);
         cxx_lookup_pending = saved_lookup_pending;

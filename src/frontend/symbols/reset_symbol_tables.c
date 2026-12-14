@@ -1,3 +1,4 @@
+#include "frontend_scope.h"
 #include "compiler_abi.h"
 #include "symbol_lookup.h"
 #include "expression_operands.h"
@@ -8,7 +9,6 @@ extern char object_mode;
 extern int saved_register_bytes;
 extern int object_mode_depth;
 extern int scope_stack_base;
-int reset_scope_stack(void);
 extern int identifier_buckets[256];
 extern SdsVirtualPool *symbol_pool;
 extern SdsVirtualPool *node_pool;

@@ -11,6 +11,7 @@
 #include "scanner_tokens.h"
 #include "options_file.h"
 #include "ir_data_actions.h"
+#include "ir_action_codes.h"
 #include "symbol_kinds.h"
 #include "cxx_parse_state.h"
 
@@ -68,7 +69,6 @@ int cxx_class_has_constructor(const SdsTypeHeader *);
 int ccm_new_internal_name_id(void);
 extern int initializer_space_kind;
 void redirect_static_initializer_actions(int);
-int parse_declaration_initializer(int, int, int);
 int cxx_queue_declared_object_destructor(SdsSymbol *, int);
 extern char str_missing_initializer_for_const[];
 int cxx_initialize_declared_object(SdsSymbol *, int);
@@ -86,46 +86,282 @@ extern char str_name_missing_for_declaration[];
 extern char str_static_extern_must_apply_to_obje[];
 struct SdsNameListBlock;
 void cxx_promote_anonymous_union_members(int, int, SdsTypeHeader *, struct SdsNameListBlock *const *, const short *);
-enum SdsDeclarationScope {
-    DECLARATION_FILE_SCOPE = 1,
-    DECLARATION_REACHABLE_BLOCK = 2,
-    DECLARATION_UNREACHABLE_BLOCK = 4
-};
+
+/* Bind the declaration before compiling or saving the body for inlining. */
+static void read_function_definition(SdsTypeHeader *type_header, char storage_class,
+                                     unsigned char *inline_seen, SdsSymbol *member_function,
+                                     int scope_kind, int has_parameters, int prior_declarators)
+{
+  SdsSymbol *declared_symbol;
+  SdsSymbol *saved_function_record;
+
+  if ( !has_parameters )
+    ccm_raw_template_message(str_missing_explicit_argument_list);
+  if ( prior_declarators )
+    ccm_raw_template_message(str_cannot_declare_functions_in_data);
+  if ( scope_kind != DECLARATION_FILE_SCOPE )
+  {
+    ccm_raw_template_message(str_cannot_declare_one_function_insi);
+    storage_class = 0;
+  }
+  declared_symbol = 0;
+  if ( (!storage_class || storage_class == TOKEN_KEYWORD_EXTERN) && (!compiler_options.dialect || !cxx_explicit_scope || !name_lookup_cache.depth) )
+  {
+    declared_symbol = find_symbol_of_type(SDS_LOOKUP_AT_OR_ABOVE_FLOOR, type_header);
+    if ( declared_symbol )
+    {
+      if ( (declared_symbol->flags & SDS_SYMBOL_INTERNAL_LINKAGE) != 0 )
+        storage_class = TOKEN_KEYWORD_STATIC;
+    }
+  }
+  if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
+  {
+    cxx_current_class = name_lookup_cache.scopes[name_lookup_cache.depth - 1];
+    cxx_copy_lookup_state(&cxx_class_depth, &name_lookup_cache);
+  }
+  if ( inline_seen[0] && storage_class == TOKEN_KEYWORD_EXTERN )
+  {
+    ccm_raw_template_message(str_extern_function_cannot_be_inl);
+    inline_seen[0] = 0;
+  }
+  saved_function_record = cxx_function_record;
+  cxx_function_record = member_function;
+  if ( inline_seen[0]
+    || cxx_function_record && (cxx_function_record->flags & SDS_SYMBOL_INLINE) != 0
+    || declared_symbol && (declared_symbol->flags & SDS_SYMBOL_INLINE) != 0 )
+  {
+    cxx_scan_function_for_inline(type_header, storage_class, 1);
+  }
+  else
+  {
+    compile_function_definition(type_header, storage_class, compound_statement);
+  }
+  cxx_function_record = saved_function_record;
+  if ( compiler_options.dialect && cxx_class_depth.depth )
+  {
+    cxx_class_depth.depth = 0;
+    cxx_current_class = 0;
+  }
+}
+
+static SdsSymbol *bind_static_object(SdsTypeHeader *type_header, char *storage_class,
+                                     char effective_storage, unsigned int *label_id)
+{
+  SdsSymbol *declared_symbol;
+  int symbol_linkage;
+  SdsTypeHeader previous_type;
+
+  symbol_linkage = current_storage_class;
+  *label_id = 0;
+  declared_symbol = ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
+  if ( declared_symbol )
+  {
+    if ( declared_symbol->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION || declared_symbol->record_class == SDS_SYMBOL_OVERLOAD_SET )
+    {
+      if ( compiler_options.dialect && declared_symbol->declared_linkage != 1 )
+        symbol_linkage = declared_symbol->declared_linkage;
+      *label_id = declared_symbol->generated_label;
+      previous_type = declared_symbol->type_header;
+      if ( !types_assignable((unsigned int *)type_header, (unsigned int *)&previous_type, compiler_options.dialect != 0) )
+        report_error_with_text(str_type_mismatch_on, &identifier_text);
+      if ( compiler_options.dialect )
+      {
+        if ( (*storage_class == TOKEN_KEYWORD_STATIC
+            && !(declared_symbol->flags & SDS_SYMBOL_INTERNAL_LINKAGE))
+          || cxx_linkage_differs(declared_symbol) )
+          report_error_with_text(str_inconsistent_linkage_for, &identifier_text);
+      }
+    }
+    else
+    {
+      report_error_with_text(str_identifier_redefined, &identifier_text);
+    }
+  }
+  if ( !*storage_class && effective_storage == TOKEN_KEYWORD_STATIC && !declared_symbol )
+    *storage_class = TOKEN_KEYWORD_STATIC;
+  if ( !declared_symbol || declared_symbol->record_class != SDS_SYMBOL_EXTERNAL_DECLARATION )
+    declared_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_DEFINITION, 1);
+  declared_symbol->type_header = *type_header;
+  if ( compiler_options.dialect && current_storage_class != symbol_linkage )
+    declared_symbol->declared_linkage = symbol_linkage;
+  declared_symbol->record_class = SDS_SYMBOL_DEFINITION;
+  declared_symbol->flags &= ~SDS_SYMBOL_LOOKUP_RESTRICTED_TO_SCOPE;
+  if ( *storage_class == TOKEN_KEYWORD_STATIC )
+    declared_symbol->flags |= SDS_SYMBOL_INTERNAL_LINKAGE;
+  return declared_symbol;
+}
+
+static int initialize_static_object(SdsSymbol *declared_symbol, SdsTypeHeader *type_header,
+                                    int scope_kind, int initializer_flags, int has_initializer,
+                                    int cxx_class_with_constructor, int data_space_kind,
+                                    int object_size)
+{
+  int has_initializers = 0;
+  SdsClassLookupState saved_class_lookup;
+
+  if ( has_initializer )
+  {
+    saved_class_lookup.depth = -1;
+    if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
+    {
+      cxx_current_class = name_lookup_cache.scopes[name_lookup_cache.depth - 1];
+      cxx_copy_lookup_state(&saved_class_lookup, &cxx_class_depth);
+      cxx_copy_lookup_state(&cxx_class_depth, &name_lookup_cache);
+    }
+    initializer_space_kind = data_space_kind;
+    if ( cxx_class_with_constructor && ccm_qualifier_test(type_header, CCM1Q_TYPE_CONST, 1u) && scope_kind == DECLARATION_FILE_SCOPE )
+      redirect_static_initializer_actions(0);
+    has_initializers = parse_declaration_initializer(declared_symbol, scope_kind, initializer_flags);
+    if ( compiler_options.dialect )
+    {
+      if ( saved_class_lookup.depth <= 0 )
+      {
+        if ( !saved_class_lookup.depth && cxx_class_depth.depth )
+        {
+          cxx_class_depth.depth = 0;
+          cxx_current_class = 0;
+        }
+      }
+      else
+      {
+        cxx_copy_lookup_state(&cxx_class_depth, &saved_class_lookup);
+        cxx_current_class = saved_class_lookup.scopes[saved_class_lookup.depth - 1];
+      }
+      cxx_queue_declared_object_destructor(declared_symbol, scope_kind);
+    }
+  }
+  else
+  {
+    if ( ccm_qualifier_test(type_header, CCM1Q_TYPE_CONST, 1u) )
+    {
+      if ( compiler_options.dialect && !cxx_class_has_constructor(type_header) )
+        report_error_with_text(str_missing_initializer_for_const, &identifier_text);
+      initializer_space_kind = data_space_kind;
+      if ( compiler_options.dialect && scope_kind == DECLARATION_FILE_SCOPE )
+        redirect_static_initializer_actions(data_space_kind == SDS_DATA_CONSTANT ? SDS_ACTION_DATA_SPACE : 0);
+      data_space_kind = initializer_space_kind;
+      if ( initializer_space_kind != SDS_DATA_UNINITIALIZED )
+        add_data_pad(data_space_kind, object_size);
+    }
+    if ( compiler_options.dialect )
+    {
+      if ( cxx_initialize_declared_object(declared_symbol, scope_kind) && scope_kind != DECLARATION_FILE_SCOPE )
+        has_initializers = 1;
+      if ( derivation_has_kind8(type_header) )
+        ccm_raw_template_message(str_reference_must_be_initialized);
+    }
+  }
+  return has_initializers;
+}
+
+/* Reserve named storage before evaluating the initializer. */
+static int declare_static_object(SdsTypeHeader *type_header, char storage_class,
+                                 char effective_storage, int scope_kind, int initializer_flags)
+{
+  SdsSymbol *declared_symbol;
+  int object_size = 0;
+  char *static_label_text;
+  char *local_static_label_text;
+  int data_alignment;
+  int data_space_kind;
+  int data_space_bytes;
+  int cxx_class_with_constructor;
+  unsigned int label_id;
+  int has_initializer;
+
+  declared_symbol = bind_static_object(type_header, &storage_class,
+                                       effective_storage, &label_id);
+  if ( listing_open )
+    listing_note_label(&identifier_text, 1);
+  cxx_class_with_constructor = compiler_options.dialect && type_base_code((unsigned char *)type_header) == CCM1Q_TYPE_KIND_STRUCT && cxx_class_has_constructor(type_header);
+  has_initializer = initializer_follows();
+  if ( !has_initializer || cxx_class_with_constructor )
+    object_size = backend_type_size_bytes(type_header);
+  data_alignment = type_alignment(type_header);
+  if ( !ccm_qualifier_test(type_header, CCM1Q_TYPE_CONST, 1u) || cxx_class_with_constructor )
+  {
+    if ( !has_initializer || cxx_class_with_constructor )
+    {
+      data_space_kind = SDS_DATA_UNINITIALIZED;
+      data_space_bytes = object_size;
+    }
+    else
+    {
+      data_space_kind = SDS_DATA_WRITABLE;
+      data_space_bytes = 0;
+    }
+  }
+  else
+  {
+    data_space_kind = SDS_DATA_CONSTANT;
+    data_space_bytes = 0;
+  }
+  if ( scope_kind == DECLARATION_FILE_SCOPE )
+  {
+    if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
+    {
+      if ( !label_id )
+        label_id = ccm_new_internal_name_id();
+      declared_symbol->generated_label = label_id;
+      static_label_text = format_internal_label(label_id);
+      add_data_space(data_space_kind, 0, data_alignment, data_space_bytes, static_label_text);
+    }
+    else
+    {
+      add_data_space(data_space_kind, storage_class != TOKEN_KEYWORD_STATIC, data_alignment, data_space_bytes, &identifier_text);
+    }
+  }
+  else
+  {
+    declared_symbol->generated_label = ccm_new_internal_name_id();
+    local_static_label_text = format_internal_label(declared_symbol->generated_label);
+    add_data_space(data_space_kind, 0, data_alignment, data_space_bytes, local_static_label_text);
+  }
+  return initialize_static_object(declared_symbol, type_header, scope_kind,
+                                  initializer_flags, has_initializer,
+                                  cxx_class_with_constructor, data_space_kind, object_size);
+}
+
+/* Handle a type declaration with no named declarator. */
+static void finish_tag_only_declaration(SdsTypeHeader *specifier_type, int storage_class,
+                                        signed char kind_qualifiers, int scope_kind)
+{
+  int base_kind = specifier_type->kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
+
+  if (storage_class == TOKEN_KEYWORD_TYPEDEF || specifier_type->derivation_count) {
+    ccm_raw_template_message(str_name_missing_for_declaration);
+  } else if (base_kind == CCM1Q_TYPE_KIND_UNION &&
+             !((SdsSymbol *)ccm_function_descriptor(specifier_type))->name[0]) {
+    cxx_promote_anonymous_union_members(scope_kind, storage_class, specifier_type, 0, 0);
+  } else if (kind_qualifiers && base_kind != CCM1Q_TYPE_KIND_STRUCT &&
+             base_kind != CCM1Q_TYPE_KIND_UNION && base_kind != CCM1Q_TYPE_KIND_ENUM) {
+    ccm_raw_template_message(str_name_missing_for_declaration);
+  } else if (storage_class == TOKEN_KEYWORD_STATIC || storage_class == TOKEN_KEYWORD_EXTERN) {
+    ccm_raw_template_message(str_static_extern_must_apply_to_obje);
+  }
+}
 
 int external_declarations(int scope_kind, char default_storage, int inside_linkage_block, int initializer_flags)
 {
   char register_type_class;
-  char *static_label_text;
-  char *local_static_label_text;
-  int initializer_result;
   int register_number_argument;
   SdsTypeHeader specifier_type;
-  SdsTypeHeader previous_type;
   int declarators_seen;
   int declarator_has_arguments;
   unsigned char storage_class_seen[4];
   unsigned char inline_seen[4];
   int object_size;
-  int data_alignment;
-  int symbol_linkage;
   char effective_storage;
   unsigned char linkage_class;
-  int data_space_kind;
-  int data_space_bytes;
   char storage_class;
-  int cxx_class_with_constructor;
-  SdsClassLookupState saved_class_lookup;
   int next_token_value;
   int has_initializers;
   SdsSymbol *existing_symbol;
-  SdsSymbol *saved_function_record;
   unsigned char *linkage_out;
   SdsTypeHeader type_header;
   signed char kind_qualifiers;
   int defines_type;
   SdsSymbol *member_function;
-  unsigned int label_id;
-  int has_initializer;
   SdsSymbol *declared_symbol;
   int register_number;
   int no_specifiers;
@@ -216,7 +452,8 @@ read_next_declarator:
     unget_token();
 parse_declarator_from_specifiers:
     storage_class = storage_class_seen[0];
-    declarator_has_arguments = parse_declared_type(&specifier_type, &type_header, 5);
+    declarator_has_arguments = parse_declared_type(&specifier_type, &type_header,
+                                               SDS_DECLARATOR_NAMED | SDS_DECLARATOR_DIRECT_INIT);
     if ( no_specifiers && !identifier_text && scope_kind == DECLARATION_FILE_SCOPE )
     {
       report_syntax_error(str_skipping_garbage);
@@ -264,53 +501,9 @@ parse_declarator_from_specifiers:
         next_token_value = peek_token();
         if ( next_token_value != TOKEN_COMMA && next_token_value != TOKEN_SEMICOLON )
         {
-          if ( !declarator_has_arguments )
-            ccm_raw_template_message(str_missing_explicit_argument_list);
-          if ( declarators_seen )
-            ccm_raw_template_message(str_cannot_declare_functions_in_data);
-          if ( scope_kind != DECLARATION_FILE_SCOPE )
-          {
-            ccm_raw_template_message(str_cannot_declare_one_function_insi);
-            storage_class = 0;
-          }
-          declared_symbol = 0;
-          if ( (!storage_class || storage_class == TOKEN_KEYWORD_EXTERN) && (!compiler_options.dialect || !cxx_explicit_scope || !name_lookup_cache.depth) )
-          {
-            declared_symbol = find_symbol_of_type(SDS_LOOKUP_AT_OR_ABOVE_FLOOR, &type_header);
-            if ( declared_symbol )
-            {
-              if ( (declared_symbol->flags & SDS_SYMBOL_INTERNAL_LINKAGE) != 0 )
-                storage_class = TOKEN_KEYWORD_STATIC;
-            }
-          }
-          if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
-          {
-            cxx_current_class = name_lookup_cache.scopes[name_lookup_cache.depth - 1];
-            cxx_copy_lookup_state(&cxx_class_depth, &name_lookup_cache);
-          }
-          if ( inline_seen[0] && storage_class == TOKEN_KEYWORD_EXTERN )
-          {
-            ccm_raw_template_message(str_extern_function_cannot_be_inl);
-            inline_seen[0] = 0;
-          }
-          saved_function_record = cxx_function_record;
-          cxx_function_record = member_function;
-          if ( inline_seen[0]
-            || cxx_function_record && (cxx_function_record->flags & SDS_SYMBOL_INLINE) != 0
-            || declared_symbol && (declared_symbol->flags & SDS_SYMBOL_INLINE) != 0 )
-          {
-            cxx_scan_function_for_inline(&type_header, storage_class, 1);
-          }
-          else
-          {
-            compile_function_definition(&type_header, storage_class, compound_statement);
-          }
-          cxx_function_record = saved_function_record;
-          if ( compiler_options.dialect && cxx_class_depth.depth )
-          {
-            cxx_class_depth.depth = 0;
-            cxx_current_class = 0;
-          }
+          read_function_definition(&type_header, storage_class, inline_seen,
+                                   member_function, scope_kind,
+                                   declarator_has_arguments, declarators_seen);
           ++declarators_seen;
           goto finish_declaration;
         }
@@ -372,142 +565,9 @@ parse_declarator_from_specifiers:
             ccm_raw_template_message(str_global_register_not_defined_on_c);
             storage_class = 0;
 determine_declaration_storage:
-            symbol_linkage = current_storage_class;
-            label_id = 0;
-            declared_symbol = ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
-            if ( declared_symbol )
-            {
-              if ( declared_symbol->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION || declared_symbol->record_class == SDS_SYMBOL_OVERLOAD_SET )
-              {
-                if ( compiler_options.dialect && declared_symbol->declared_linkage != 1 )
-                  symbol_linkage = declared_symbol->declared_linkage;
-                label_id = declared_symbol->generated_label;
-                previous_type = declared_symbol->type_header;
-                if ( !types_assignable((unsigned int *)&type_header, (unsigned int *)&previous_type, compiler_options.dialect != 0) )
-                  report_error_with_text(str_type_mismatch_on, &identifier_text);
-                if ( compiler_options.dialect )
-                {
-                  if ( (storage_class == TOKEN_KEYWORD_STATIC
-                      && !(declared_symbol->flags & SDS_SYMBOL_INTERNAL_LINKAGE))
-                    || cxx_linkage_differs(declared_symbol) )
-                    report_error_with_text(str_inconsistent_linkage_for, &identifier_text);
-                }
-              }
-              else
-              {
-                report_error_with_text(str_identifier_redefined, &identifier_text);
-              }
-            }
-            if ( !storage_class && effective_storage == TOKEN_KEYWORD_STATIC && !declared_symbol )
-              storage_class = TOKEN_KEYWORD_STATIC;
-            if ( !declared_symbol || declared_symbol->record_class != SDS_SYMBOL_EXTERNAL_DECLARATION )
-              declared_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_DEFINITION, 1);
-            declared_symbol->type_header = type_header;
-            if ( compiler_options.dialect && current_storage_class != symbol_linkage )
-              declared_symbol->declared_linkage = symbol_linkage;
-            declared_symbol->record_class = SDS_SYMBOL_DEFINITION;
-            declared_symbol->flags &= ~SDS_SYMBOL_LOOKUP_RESTRICTED_TO_SCOPE;
-            if ( storage_class == TOKEN_KEYWORD_STATIC )
-              declared_symbol->flags |= SDS_SYMBOL_INTERNAL_LINKAGE;
-            if ( listing_open )
-              listing_note_label(&identifier_text, 1);
-            cxx_class_with_constructor = compiler_options.dialect && type_base_code((unsigned char *)&type_header) == CCM1Q_TYPE_KIND_STRUCT && cxx_class_has_constructor(&type_header);
-            has_initializer = initializer_follows();
-            if ( !has_initializer || cxx_class_with_constructor )
-              object_size = backend_type_size_bytes(&type_header);
-            data_alignment = type_alignment(&type_header);
-            if ( !ccm_qualifier_test(&type_header, CCM1Q_TYPE_CONST, 1u) || cxx_class_with_constructor )
-            {
-              if ( !has_initializer || cxx_class_with_constructor )
-              {
-                data_space_kind = 3;
-                data_space_bytes = object_size;
-              }
-              else
-              {
-                data_space_kind = 2;
-                data_space_bytes = 0;
-              }
-            }
-            else
-            {
-              data_space_kind = 4;
-              data_space_bytes = 0;
-            }
-            if ( scope_kind == DECLARATION_FILE_SCOPE )
-            {
-              if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
-              {
-                if ( !label_id )
-                  label_id = ccm_new_internal_name_id();
-                declared_symbol->generated_label = label_id;
-                static_label_text = format_internal_label(label_id);
-                add_data_space(data_space_kind, 0, data_alignment, data_space_bytes, static_label_text);
-              }
-              else
-              {
-                add_data_space(data_space_kind, storage_class != TOKEN_KEYWORD_STATIC, data_alignment, data_space_bytes, &identifier_text);
-              }
-            }
-            else
-            {
-              declared_symbol->generated_label = ccm_new_internal_name_id();
-              local_static_label_text = format_internal_label(declared_symbol->generated_label);
-              add_data_space(data_space_kind, 0, data_alignment, data_space_bytes, local_static_label_text);
-            }
-            if ( has_initializer )
-            {
-              saved_class_lookup.depth = -1;
-              if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
-              {
-                cxx_current_class = name_lookup_cache.scopes[name_lookup_cache.depth - 1];
-                cxx_copy_lookup_state(&saved_class_lookup, &cxx_class_depth);
-                cxx_copy_lookup_state(&cxx_class_depth, &name_lookup_cache);
-              }
-              initializer_space_kind = data_space_kind;
-              if ( cxx_class_with_constructor && ccm_qualifier_test(&type_header, CCM1Q_TYPE_CONST, 1u) && scope_kind == DECLARATION_FILE_SCOPE )
-                redirect_static_initializer_actions(0);
-              initializer_result = parse_declaration_initializer((int)declared_symbol, scope_kind, initializer_flags);
-              has_initializers |= initializer_result;
-              if ( compiler_options.dialect )
-              {
-                if ( saved_class_lookup.depth <= 0 )
-                {
-                  if ( !saved_class_lookup.depth && cxx_class_depth.depth )
-                  {
-                    cxx_class_depth.depth = 0;
-                    cxx_current_class = 0;
-                  }
-                }
-                else
-                {
-                  cxx_copy_lookup_state(&cxx_class_depth, &saved_class_lookup);
-                  cxx_current_class = saved_class_lookup.scopes[saved_class_lookup.depth - 1];
-                }
-                cxx_queue_declared_object_destructor(declared_symbol, scope_kind);
-              }
-            }
-            else
-            {
-              if ( ccm_qualifier_test(&type_header, CCM1Q_TYPE_CONST, 1u) )
-              {
-                if ( compiler_options.dialect && !cxx_class_has_constructor(&type_header) )
-                  report_error_with_text(str_missing_initializer_for_const, &identifier_text);
-                initializer_space_kind = data_space_kind;
-                if ( compiler_options.dialect && scope_kind == DECLARATION_FILE_SCOPE )
-                  redirect_static_initializer_actions(data_space_kind == 4 ? 0x11 : 0);
-                data_space_kind = initializer_space_kind;
-                if ( initializer_space_kind != 3 )
-                  add_data_pad(data_space_kind, object_size);
-              }
-              if ( compiler_options.dialect )
-              {
-                if ( cxx_initialize_declared_object(declared_symbol, scope_kind) && scope_kind != DECLARATION_FILE_SCOPE )
-                  has_initializers = 1;
-                if ( derivation_has_kind8(&type_header) )
-                  ccm_raw_template_message(str_reference_must_be_initialized);
-              }
-            }
+            has_initializers |= declare_static_object(&type_header, storage_class,
+                                                      effective_storage, scope_kind,
+                                                      initializer_flags);
             goto finish_declarator;
           }
           registers_taken = 0;
@@ -572,7 +632,7 @@ check_redefined_symbol:
               ccm_pragma_warning(unreachable_statement_warning);
               scope_kind = DECLARATION_UNREACHABLE_BLOCK;
             }
-            parse_declaration_initializer((int)declared_symbol, scope_kind, initializer_flags);
+            parse_declaration_initializer(declared_symbol, scope_kind, initializer_flags);
             if ( compiler_options.dialect )
               cxx_queue_declared_object_destructor(declared_symbol, scope_kind);
           }
@@ -596,23 +656,8 @@ finish_declarator:
 finish_declaration:
         if ( compiler_options.dialect && !declarators_seen && next_token_value == TOKEN_SEMICOLON )
         {
-          int base_kind = specifier_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
-          if ( storage_class_seen[0] == TOKEN_KEYWORD_TYPEDEF || specifier_type.derivation_count )
-          {
-report_missing_declaration_name:
-            ccm_raw_template_message(str_name_missing_for_declaration);
-          }
-          else if ( base_kind != CCM1Q_TYPE_KIND_UNION || ((SdsSymbol *)ccm_function_descriptor(&specifier_type))->name[0] )
-          {
-            if ( kind_qualifiers && base_kind != CCM1Q_TYPE_KIND_STRUCT && base_kind != CCM1Q_TYPE_KIND_UNION && base_kind != CCM1Q_TYPE_KIND_ENUM )
-              goto report_missing_declaration_name;
-            if ( storage_class_seen[0] == TOKEN_KEYWORD_STATIC || storage_class_seen[0] == TOKEN_KEYWORD_EXTERN )
-              ccm_raw_template_message(str_static_extern_must_apply_to_obje);
-          }
-          else
-          {
-            cxx_promote_anonymous_union_members(scope_kind, storage_class_seen[0], &specifier_type, 0, 0);
-          }
+          finish_tag_only_declaration(&specifier_type, storage_class_seen[0], kind_qualifiers,
+                                      scope_kind);
         }
         if ( compiler_options.dialect && scope_kind != DECLARATION_FILE_SCOPE && next_token_value == TOKEN_SEMICOLON )
           return has_initializers;

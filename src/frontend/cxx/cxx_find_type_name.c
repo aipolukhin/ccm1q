@@ -8,7 +8,6 @@
 
 extern SdsClassLookupState cxx_class_depth;
 extern char identifier_text;
-extern SdsSymbol *cxx_access_symbol;
 extern int cxx_access_flags;
 int nominal_record_unflagged(void);
 extern SdsScopeEntry *scope_stack_top;

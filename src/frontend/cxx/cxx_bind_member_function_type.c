@@ -8,7 +8,6 @@
 #include "symbol_kinds.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
-int push_numbered_scope(void);
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
 extern char implicit_this_name[];
 extern char copied_parameter_name[];

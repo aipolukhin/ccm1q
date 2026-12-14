@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "scanner_token_source.h"
 #include "expression_parser.h"
 #include "driver_diagnostics.h"
@@ -36,42 +37,189 @@ extern int cxx_scope_qualifier;
 int unget_token(void);
 int peek_token(void);
 int cxx_lookahead_member_pointer_declarator(void);
-extern int variable_dimension;
-int save_function_name(unsigned int *);
 extern char str_dimension_too_large[];
 extern char str_dimension_must_be_positive_use_l[];
 extern char str_dimension_must_be_integral_const[];
 extern char str_dimension_must_be_integral[];
 extern SdsVirtualPool *node_pool;
-int restore_function_name(int);
 SdsSymbol *cxx_member_function_scope(const SdsDerivationEntry *, int);
-int begin_parameter_scope(SdsSymbol *);
 extern int cxx_constructor_initializer;
 int cxx_paren_is_initializer(void);
-short push_numbered_scope(void);
 extern SdsSymbol *cxx_current_class;
 SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol *);
 extern char str_old_style_function_definition_il[];
 extern char str_old_style_function_definition_is[];
 extern char str_missing_identifier_in_declarator[];
-void parse_declarator(SdsDerivationEntry *rows, int *row_count, int row_capacity, int declarator_flags)
+enum { SDS_ARRAY_BOUND_MASK = 0x0FFFFFFF };
+
+static int parse_array_bound(int row_count, int declarator_flags)
 {
   SdsExpression *dimension_expression;
   SdsExpression *dimension_mark;
-  char member_pointer_mode;
-  SdsSymbol *saved_class;
-  int prefix_rows;
   int dimension;
-  SdsClassLookupState saved_lookup;
-  int token_value;
   SdsExpression *dimension_node;
-  SdsSymbol *member_pointer_class;
-  SdsSymbol *member_function_scope;
   SdsTypeHeader *dimension_type;
   SdsFunctionNameState saved_name_state;
+  int token_value;
+
+  dimension = 0;
+  if ( !row_count )
+    variable_dimension = 0;
+  token_value = next_token();
+  if ( token_value != TOKEN_RIGHT_BRACKET )
+  {
+    unget_token();
+    save_function_name(&saved_name_state);
+    dimension_mark = allocate_expression();
+    dimension_expression = parse_expression(0);
+    dimension_node = decay_operand(dimension_expression);
+    dimension_type = &dimension_node->type_header;
+    if ( dimension_node->opcode == EXPR_CONSTANT && ccm_header_is_integer(dimension_type) )
+    {
+      if ( (int)dimension_node->constant_word >= 0 )
+      {
+        dimension = dimension_node->constant_word & SDS_ARRAY_BOUND_MASK;
+        if ( dimension_node->constant_word != (unsigned int)dimension )
+        {
+          dimension = 1;
+          ccm_raw_template_message(str_dimension_too_large);
+        }
+      }
+      else
+      {
+        ccm_raw_template_message(str_dimension_must_be_positive_use_l);
+      }
+    }
+    else if ( (declarator_flags & SDS_DECLARATOR_VARIABLE_BOUND) == 0 || row_count )
+    {
+      ccm_raw_template_message(str_dimension_must_be_integral_const);
+    }
+    else if ( ccm_header_is_integer(dimension_type) )
+    {
+      variable_dimension = dimension_node;
+    }
+    else
+    {
+      ccm_raw_template_message(str_dimension_must_be_integral);
+    }
+    if ( row_count || !variable_dimension )
+      vfree(node_pool, (unsigned int)dimension_mark);
+    restore_function_name(&saved_name_state);
+    expect_token(TOKEN_RIGHT_BRACKET);
+  }
+  return dimension;
+}
+
+/* An initializer parenthesis remains pending for the object declaration. */
+static SdsFunctionDescriptor *parse_function_suffix(const SdsDerivationEntry *rows,
+                                                    int row_count, int declarator_flags)
+{
+  SdsSymbol *saved_class;
+  SdsSymbol *member_function_scope;
+  SdsFunctionDescriptor *parameters_descriptor;
+  SdsFunctionNameState saved_name_state;
+  SdsClassLookupState saved_lookup;
+  int token_value;
+
+  member_function_scope = 0;
+  if ( compiler_options.dialect )
+    member_function_scope = cxx_member_function_scope(rows, row_count);
+  token_value = next_token();
+  if ( token_value == TOKEN_RIGHT_PAREN )
+  {
+    parameters_descriptor = begin_parameter_scope(member_function_scope);
+  }
+  else
+  {
+    unget_token();
+    if ( compiler_options.dialect && (declarator_flags & SDS_DECLARATOR_DIRECT_INIT) != 0 && cxx_paren_is_initializer() )
+    {
+      cxx_constructor_initializer = 1;
+      return 0;
+    }
+    push_numbered_scope();
+    save_function_name(&saved_name_state);
+    if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
+    {
+      saved_class = cxx_current_class;
+      cxx_copy_lookup_state(&saved_lookup, &cxx_class_depth);
+      cxx_current_class = name_lookup_cache.scopes[name_lookup_cache.depth - 1];
+      cxx_copy_lookup_state(&cxx_class_depth, &name_lookup_cache);
+    }
+    parameters_descriptor = parse_parameter_list(saved_name_state.identifier, member_function_scope);
+    restore_function_name(&saved_name_state);
+    if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
+    {
+      cxx_current_class = saved_class;
+      cxx_copy_lookup_state(&cxx_class_depth, &saved_lookup);
+    }
+    advance_counter();
+    if ( (parameters_descriptor->flags_and_parameter_count & 1) == 0 && compiler_options.dialect )
+    {
+      if ( member_function_scope )
+        ccm_raw_template_message(str_old_style_function_definition_il);
+      else
+        report_warning_message(str_old_style_function_definition_is);
+    }
+    expect_token(TOKEN_RIGHT_PAREN);
+  }
+  if ( member_function_scope )
+  {
+    SdsSymbol *first_parameter = parameters_descriptor->formal_records;
+    for (;;)
+    {
+      token_value = next_token();
+      if ( token_value != TOKEN_KEYWORD_CONST && token_value != TOKEN_KEYWORD_VOLATILE )
+        break;
+      if ( token_value == TOKEN_KEYWORD_CONST )
+        first_parameter->type_header.kind_qualifiers |= CCM1Q_TYPE_CONST;
+      else
+        first_parameter->type_header.kind_qualifiers |= CCM1Q_TYPE_VOLATILE;
+    }
+    unget_token();
+  }
+  return parameters_descriptor;
+}
+
+static void read_declarator_suffixes(SdsDerivationEntry *rows, int *row_count,
+                                      int capacity, int declarator_flags, int token)
+{
+  while (token == TOKEN_LEFT_BRACKET || token == TOKEN_LEFT_PAREN) {
+    if (token == TOKEN_LEFT_BRACKET) {
+      int bound = parse_array_bound(*row_count, declarator_flags);
+      if (*row_count < capacity) {
+        rows[*row_count].kind_or_flags = SDS_DERIVATION_ARRAY;
+        rows[(*row_count)++].array_bound = bound;
+      } else {
+        ccm_raw_template_message(str_type_declaration_nested_too_deep);
+      }
+    } else {
+      SdsFunctionDescriptor *descriptor;
+      if (declarator_flags & SDS_DECLARATOR_STOP_BEFORE_PARAMETERS)
+        return;
+      descriptor = parse_function_suffix(rows, *row_count, declarator_flags);
+      if (!descriptor)
+        return;
+      if (*row_count < capacity) {
+        rows[*row_count].kind_or_flags = SDS_DERIVATION_FUNCTION;
+        rows[(*row_count)++].function_descriptor = descriptor;
+      } else {
+        ccm_raw_template_message(str_type_declaration_nested_too_deep);
+      }
+    }
+    token = next_token();
+  }
+}
+
+void parse_declarator(SdsDerivationEntry *rows, int *row_count, int row_capacity, int declarator_flags)
+{
+  char member_pointer_mode;
+  int prefix_rows;
+  SdsClassLookupState saved_lookup;
+  int token_value;
+  SdsSymbol *member_pointer_class;
   int token_or_qualifier;
   int prefix_row_kind;
-  SdsFunctionDescriptor *parameters_descriptor;
   char reported;
 
   prefix_rows = 0;
@@ -82,7 +230,7 @@ void parse_declarator(SdsDerivationEntry *rows, int *row_count, int row_capacity
     cxx_explicit_scope = 0;
     goto parse_pointer_prefix;
   }
-  if ( (declarator_flags & 8) != 0 )
+  if ( (declarator_flags & SDS_DECLARATOR_PREFIX_ONLY) != 0 )
     return;
   identifier_pending = 0;
   if ( identifier_text )
@@ -103,7 +251,7 @@ void parse_declarator(SdsDerivationEntry *rows, int *row_count, int row_capacity
     copy_token_name();
     cxx_lookup_pending = 1;
 handle_declarator_name:
-    if ( (declarator_flags & 2) != 0 )
+    if ( (declarator_flags & SDS_DECLARATOR_ABSTRACT) != 0 )
     {
       report_error_with_text(str_abstract_declarator_contains, &identifier_text);
       identifier_text = 0;
@@ -129,7 +277,7 @@ parse_pointer_prefix:
     cxx_explicit_scope = cxx_lookup_scope_name(&saved_lookup, &token_or_qualifier, 0);
     if ( !cxx_explicit_scope || token_or_qualifier != TOKEN_SCOPE )
     {
-      if ( (declarator_flags & 8) != 0 )
+      if ( (declarator_flags & SDS_DECLARATOR_PREFIX_ONLY) != 0 )
       {
         reported = 1;
         report_error_with_text(str_identifier_not_followed_by, &identifier_text);
@@ -201,9 +349,9 @@ read_pointer_qualifiers:
       ccm_raw_template_message(str_type_declaration_nested_too_deep);
     }
   }
-  if ( (declarator_flags & 8) == 0 )
+  if ( (declarator_flags & SDS_DECLARATOR_PREFIX_ONLY) == 0 )
   {
-    if ( (declarator_flags & 2) == 0 && token_value != TOKEN_KEYWORD_OPERATOR )
+    if ( (declarator_flags & SDS_DECLARATOR_ABSTRACT) == 0 && token_value != TOKEN_KEYWORD_OPERATOR )
     {
       if ( token_value == TOKEN_TILDE )
       {
@@ -223,7 +371,7 @@ read_pointer_qualifiers:
     }
     cxx_copy_lookup_state(&name_lookup_cache, &saved_lookup);
 parse_direct_declarator:
-    if ( (declarator_flags & 8) == 0 )
+    if ( (declarator_flags & SDS_DECLARATOR_PREFIX_ONLY) == 0 )
     {
       if ( compiler_options.dialect && token_value == TOKEN_IDENTIFIER )
         cxx_copy_lookup_state(&name_lookup_cache, &saved_lookup);
@@ -235,7 +383,7 @@ parse_direct_declarator:
         {
           if ( token_value == TOKEN_KEYWORD_OPERATOR )
           {
-            if ( (declarator_flags & 1) == 0 )
+            if ( (declarator_flags & SDS_DECLARATOR_NAMED) == 0 )
               ccm_raw_template_message(str_operator_not_valid_in_this_decla);
             if ( !cxx_explicit_scope )
               cxx_copy_lookup_state(&name_lookup_cache, &cxx_class_depth);
@@ -280,145 +428,19 @@ parse_direct_declarator:
         case TOKEN_KEYWORD_VOLATILE:
           goto parse_array_or_function_suffix;
         case TOKEN_IDENTIFIER:
-          if ( (declarator_flags & 2) != 0 && (!compiler_options.dialect || !cxx_lookahead_member_pointer_declarator()) )
+          if ( (declarator_flags & SDS_DECLARATOR_ABSTRACT) != 0 && (!compiler_options.dialect || !cxx_lookahead_member_pointer_declarator()) )
             goto parse_array_or_function_suffix;
           break;
         default:
           break;
       }
-      parse_declarator(rows, row_count, row_capacity - prefix_rows, declarator_flags & 0xFFFFFFFB);
+      parse_declarator(rows, row_count, row_capacity - prefix_rows, declarator_flags & ~SDS_DECLARATOR_DIRECT_INIT);
       expect_token(TOKEN_RIGHT_PAREN);
-      while ( 1 )
-      {
 read_declarator_suffix:
-        token_value = next_token();
-        if ( token_value != TOKEN_LEFT_PAREN && token_value != TOKEN_LEFT_BRACKET )
-          break;
+      token_value = next_token();
 parse_array_or_function_suffix:
-        if ( token_value == TOKEN_LEFT_BRACKET )
-        {
-          dimension = 0;
-          if ( !*row_count )
-            variable_dimension = 0;
-          token_value = next_token();
-          if ( token_value != TOKEN_RIGHT_BRACKET )
-          {
-            unget_token();
-            save_function_name((unsigned int *)&saved_name_state);
-            dimension_mark = allocate_expression();
-            dimension_expression = parse_expression(0);
-            dimension_node = decay_operand(dimension_expression);
-            dimension_type = &dimension_node->type_header;
-            if ( dimension_node->opcode == EXPR_CONSTANT && ccm_header_is_integer(dimension_type) )
-            {
-              if ( (int)dimension_node->constant_word >= 0 )
-              {
-                dimension = dimension_node->constant_word & 0xFFFFFFF;
-                if ( dimension_node->constant_word != (unsigned int)dimension )
-                {
-                  dimension = 1;
-                  ccm_raw_template_message(str_dimension_too_large);
-                }
-              }
-              else
-              {
-                ccm_raw_template_message(str_dimension_must_be_positive_use_l);
-              }
-            }
-            else if ( (declarator_flags & 0x10) == 0 || *row_count )
-            {
-              ccm_raw_template_message(str_dimension_must_be_integral_const);
-            }
-            else if ( ccm_header_is_integer(dimension_type) )
-            {
-              variable_dimension = (int)dimension_node;
-            }
-            else
-            {
-              ccm_raw_template_message(str_dimension_must_be_integral);
-            }
-            if ( *row_count || !variable_dimension )
-              vfree(node_pool, (unsigned int)dimension_mark);
-            restore_function_name((int)&saved_name_state);
-            expect_token(TOKEN_RIGHT_BRACKET);
-          }
-          if ( prefix_rows + *row_count < row_capacity )
-          {
-            rows[*row_count].kind_or_flags = SDS_DERIVATION_ARRAY;
-            rows[(*row_count)++].polymorphic_payload = dimension;
-            continue;
-          }
-        }
-        else
-        {
-          if ( (declarator_flags & 0x20) != 0 )
-            break;
-          member_function_scope = 0;
-          if ( compiler_options.dialect )
-            member_function_scope = cxx_member_function_scope(rows, *row_count);
-          token_value = next_token();
-          if ( token_value == TOKEN_RIGHT_PAREN )
-          {
-            parameters_descriptor = (SdsFunctionDescriptor *)begin_parameter_scope(member_function_scope);
-          }
-          else
-          {
-            unget_token();
-            if ( compiler_options.dialect && (declarator_flags & 4) != 0 && cxx_paren_is_initializer() )
-            {
-              cxx_constructor_initializer = 1;
-              break;
-            }
-            push_numbered_scope();
-            save_function_name((unsigned int *)&saved_name_state);
-            if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
-            {
-              saved_class = cxx_current_class;
-              cxx_copy_lookup_state(&saved_lookup, &cxx_class_depth);
-              cxx_current_class = name_lookup_cache.scopes[name_lookup_cache.depth - 1];
-              cxx_copy_lookup_state(&cxx_class_depth, &name_lookup_cache);
-            }
-            parameters_descriptor = parse_parameter_list(saved_name_state.identifier, member_function_scope);
-            restore_function_name((int)&saved_name_state);
-            if ( compiler_options.dialect && cxx_explicit_scope && name_lookup_cache.depth )
-            {
-              cxx_current_class = saved_class;
-              cxx_copy_lookup_state(&cxx_class_depth, &saved_lookup);
-            }
-            advance_counter();
-            if ( (parameters_descriptor->flags_and_parameter_count & 1) == 0 && compiler_options.dialect )
-            {
-              if ( member_function_scope )
-                ccm_raw_template_message(str_old_style_function_definition_il);
-              else
-                report_warning_message(str_old_style_function_definition_is);
-            }
-            expect_token(TOKEN_RIGHT_PAREN);
-          }
-          if ( member_function_scope )
-          {
-            SdsSymbol *first_parameter = parameters_descriptor->formal_records;
-            for (;;)
-            {
-              token_value = next_token();
-              if ( token_value != TOKEN_KEYWORD_CONST && token_value != TOKEN_KEYWORD_VOLATILE )
-                break;
-              if ( token_value == TOKEN_KEYWORD_CONST )
-                first_parameter->type_header.kind_qualifiers |= CCM1Q_TYPE_CONST;
-              else
-                first_parameter->type_header.kind_qualifiers |= CCM1Q_TYPE_VOLATILE;
-            }
-            unget_token();
-          }
-          if ( prefix_rows + *row_count < row_capacity )
-          {
-            rows[*row_count].kind_or_flags = SDS_DERIVATION_FUNCTION;
-            rows[(*row_count)++].polymorphic_payload = (unsigned int)parameters_descriptor;
-            continue;
-          }
-        }
-        ccm_raw_template_message(str_type_declaration_nested_too_deep);
-      }
+      read_declarator_suffixes(rows, row_count, row_capacity - prefix_rows,
+                               declarator_flags, token_value);
     }
   }
   while ( prefix_rows )
@@ -427,7 +449,7 @@ parse_array_or_function_suffix:
     rows[(*row_count)++] = rows[index];
     --prefix_rows;
   }
-  if ( (declarator_flags & 1) != 0 && !identifier_text )
+  if ( (declarator_flags & SDS_DECLARATOR_NAMED) != 0 && !identifier_text )
     ccm_raw_template_message(str_missing_identifier_in_declarator);
   if ( !cxx_constructor_initializer && !reported )
     unget_token();

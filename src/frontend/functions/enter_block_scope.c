@@ -3,7 +3,6 @@
 
 extern SdsScopeEntry *scope_stack_top;
 
-int push_numbered_scope(void);
 
 SdsBlockScope *enter_block_scope(int number_it)
 {

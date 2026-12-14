@@ -25,7 +25,6 @@ _Static_assert(sizeof(SdsDeclaratorWorkspace) ==
 extern int cxx_scope_qualifier;
 extern int cxx_lookup_pending;
 extern int cxx_destructor_seen;
-void parse_declarator(SdsDerivationEntry *rows, int *row_count, int capacity, int flags);
 SdsSymbol *cxx_member_function_scope(const SdsDerivationEntry *, int);
 void cxx_bind_member_function_type(SdsTypeHeader *, SdsSymbol *);
 unsigned int unmark_parameters(SdsTypeHeader *type_header);

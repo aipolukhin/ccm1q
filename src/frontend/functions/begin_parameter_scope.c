@@ -7,7 +7,6 @@
 #include "options_file.h"
 #include "symbol_kinds.h"
 
-int push_numbered_scope(void);
 extern char implicit_object_parameter_name[];
 extern char str_dtor[];
 extern char str_ctor[];
@@ -15,7 +14,7 @@ extern int cxx_lookup_pending;
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
 int stack_top_mode(void);
-int begin_parameter_scope(SdsSymbol *owner_class)
+SdsFunctionDescriptor *begin_parameter_scope(SdsSymbol *owner_class)
 {
   int byte_count;
   unsigned int parameter_flags;
@@ -69,5 +68,5 @@ int begin_parameter_scope(SdsSymbol *owner_class)
     parameter_flags |= 0x80000000;
   }
   scope_start->flags_and_parameter_count = parameter_flags;
-  return (int)scope_start;
+  return scope_start;
 }

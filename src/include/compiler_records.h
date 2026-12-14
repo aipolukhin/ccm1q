@@ -403,7 +403,11 @@ enum SdsDerivationQualifier {
 struct SdsDerivationEntry
 {
   int kind_or_flags;
-  unsigned int polymorphic_payload;
+  union {
+    unsigned int polymorphic_payload;
+    unsigned int array_bound;
+    SdsFunctionDescriptor *function_descriptor;
+  };
 };
 
 int set_derivation(SdsTypeHeader *header, int entry, int kind, int payload);

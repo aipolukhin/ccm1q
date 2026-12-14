@@ -15,8 +15,6 @@ extern int cxx_declaration_seen;
 int next_token(void);
 extern char str_not_followed_by_identifier[];
 int unget_token(void);
-int find_typedef_symbol(int);
-extern int cxx_access_symbol;
 extern char identifier_text;
 extern char listing_open;
 void *cxx_record_pending_name(SdsNameListBlock **);
@@ -36,7 +34,6 @@ int cxx_linkage_specification(void);
 extern char str_unrecognized_linkage_type_specif[];
 extern char str_linkage_specifier_not_valid_in_t[];
 int peek_token(void);
-int find_declared_symbol(int, int);
 extern char str_invalid_use_of_type[];
 extern char str_tag_already_defined[];
 extern char str_type_already_defined[];
@@ -54,39 +51,341 @@ SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 extern int allocation_size;
 extern int registers_taken;
 short push_new_scope(void);
-int parse_member_declarations(int allocation_mode, SdsSymbol *, int, int, int);
 void advance_scope_stack(void);
 extern char tag_mark_name_b[4];
 extern char str_illegal_use_of_inline[];
 extern char str_template_preceded_by_illegal_s[];
 int cxx_skip_unsupported_template(void);
+/* Combine the scanned keywords and retain the derivations of a typedef. */
+static void finish_specifier_type(SdsTypeHeader *type, int base_keyword,
+                                  int size_keyword, int signedness_keyword,
+                                  int const_keyword, int volatile_keyword)
+{
+  int qualifier_bits = 0;
+  unsigned int derived_qualifiers = 0;
+  int kind = CCM1Q_TYPE_KIND_UNSPECIFIED;
+
+  if (base_keyword != TOKEN_KEYWORD_STRUCT) {
+    type->kind_qualifiers = CCM1Q_TYPE_KIND_UNSPECIFIED;
+    type->derivation_count = 0;
+  }
+  if (const_keyword == TOKEN_KEYWORD_CONST) {
+    qualifier_bits |= CCM1Q_TYPE_CONST;
+    derived_qualifiers |= SDS_DERIVATION_CONST;
+  }
+  if (volatile_keyword == TOKEN_KEYWORD_VOLATILE) {
+    qualifier_bits |= CCM1Q_TYPE_VOLATILE;
+    derived_qualifiers |= SDS_DERIVATION_VOLATILE;
+  }
+  if (signedness_keyword == TOKEN_KEYWORD_UNSIGNED)
+    qualifier_bits |= CCM1Q_TYPE_UNSIGNED;
+
+  switch (base_keyword) {
+    case TOKEN_NONE:
+      if (!size_keyword && !qualifier_bits && !signedness_keyword)
+        return;
+      /* A size, signedness or qualifier alone implies int. */
+      /* fall through */
+    case TOKEN_KEYWORD_INT:
+      if (!signedness_keyword)
+        qualifier_bits |= CCM1Q_TYPE_IMPLICIT_SIGNEDNESS;
+      if (size_keyword == TOKEN_KEYWORD_LONG)
+        kind = CCM1Q_TYPE_KIND_LONG;
+      else if (size_keyword == TOKEN_KEYWORD_SHORT)
+        kind = CCM1Q_TYPE_KIND_SHORT;
+      else
+        kind = CCM1Q_TYPE_KIND_INT;
+      break;
+    case TOKEN_KEYWORD_CHAR:
+      if (size_keyword)
+        ccm_raw_template_message(str_invalid_type_combination);
+      if (!signedness_keyword)
+        qualifier_bits |= CCM1Q_TYPE_IMPLICIT_SIGNEDNESS | char_kind_code;
+      kind = CCM1Q_TYPE_KIND_CHAR;
+      break;
+    case TOKEN_KEYWORD_DOUBLE:
+      if (signedness_keyword) {
+        ccm_raw_template_message(str_invalid_type_combination);
+        qualifier_bits &= ~CCM1Q_TYPE_UNSIGNED;
+      }
+      if (size_keyword == TOKEN_KEYWORD_LONG) {
+        kind = CCM1Q_TYPE_KIND_LONG_DOUBLE;
+      } else {
+        if (size_keyword)
+          ccm_raw_template_message(str_invalid_type_combination);
+        kind = CCM1Q_TYPE_KIND_DOUBLE;
+      }
+      break;
+    case TOKEN_KEYWORD_FLOAT:
+      if (signedness_keyword) {
+        ccm_raw_template_message(str_invalid_type_combination);
+        qualifier_bits &= ~CCM1Q_TYPE_UNSIGNED;
+      }
+      if (size_keyword == TOKEN_KEYWORD_SHORT) {
+        type->kind_qualifiers = CCM1Q_TYPE_KIND_FLOAT;
+        ccm_raw_template_message(str_invalid_type_combination);
+      }
+      kind = size_keyword == TOKEN_KEYWORD_LONG
+          ? CCM1Q_TYPE_KIND_DOUBLE : CCM1Q_TYPE_KIND_FLOAT;
+      break;
+    case TOKEN_KEYWORD_STRUCT:
+      if (signedness_keyword) {
+        ccm_raw_template_message(str_invalid_type_combination);
+        qualifier_bits &= ~CCM1Q_TYPE_UNSIGNED;
+      }
+      if (size_keyword)
+        ccm_raw_template_message(str_invalid_type_combination);
+      if (qualifier_bits)
+        add_type_qualifier(type, qualifier_bits, derived_qualifiers);
+      return;
+    case TOKEN_KEYWORD_VOID:
+      if (size_keyword || signedness_keyword)
+        ccm_raw_template_message(str_invalid_type_combination);
+      kind = CCM1Q_TYPE_KIND_VOID;
+      break;
+    default:
+      return;
+  }
+  type->kind_qualifiers = kind | qualifier_bits;
+}
+
+/* Resolve a type name or leave the name and scope for the declarator. */
+static int resolve_specifier_name(SdsTypeHeader *type_header, int scope_prefixed)
+{
+  SdsSymbol *tag_symbol;
+
+  cxx_declaration_seen = 0;
+  tag_symbol = find_typedef_symbol(scope_prefixed);
+  if ( tag_symbol )
+  {
+    cxx_access_symbol = tag_symbol;
+    if ( listing_open )
+      listing_note_label(&identifier_text, 0);
+    if ( tag_symbol->record_class == SDS_SYMBOL_TYPEDEF )
+      *type_header = tag_symbol->type_header;
+    else
+      make_tagged_type(type_header, tag_symbol);
+    if ( cxx_pending_names_count )
+      cxx_record_pending_name((SdsNameListBlock **)&cxx_pending_names);
+    return 1;
+  }
+
+  identifier_pending = 1;
+  if ( compiler_options.dialect )
+  {
+    cxx_explicit_scope = cxx_access_scope_kind;
+    if ( cxx_access_scope_kind )
+      cxx_copy_lookup_state(&name_lookup_cache, &cxx_access_scope_names);
+    else
+      cxx_copy_lookup_state(&name_lookup_cache, &cxx_class_depth);
+  }
+  return 0;
+}
+
+/* Read a tag reference or allocation of a newly defined aggregate. */
+static int parse_tag_specifier(SdsTypeHeader *type_header, int storage_class,
+                              int aggregate_keyword, enum SdsSymbolKind tag_kind,
+                              enum SdsSymbolKind tag_end_kind, int class_keyword,
+                              int *new_tag_created)
+{
+  SdsSymbol *symbol_tail_before;
+  int struct_alignment;
+  SdsClassLookupState saved_class_lookup;
+  SdsSymbol *cursor;
+  SdsSymbol *outer_tag;
+  int saved_allocation_size;
+  int saved_registers_taken;
+  SdsSymbol *tag_symbol;
+  SdsSymbol *tag_record;
+  int token_value;
+
+  outer_tag = 0;
+  token_value = next_token();
+  if ( token_value == TOKEN_IDENTIFIER )
+  {
+    copy_token_name();
+    token_value = next_token();
+    if ( token_value != TOKEN_LEFT_BRACE && (!compiler_options.dialect || tag_kind == SDS_SYMBOL_ENUM_TAG || token_value != TOKEN_COLON) )
+    {
+      unget_token();
+      tag_symbol = find_declared_symbol(token_value, storage_class);
+      if ( tag_symbol )
+      {
+        if ( listing_open )
+          listing_note_label(&identifier_text, 0);
+        tag_record = tag_symbol;
+        if ( tag_record->record_class == tag_kind )
+        {
+          if ( compiler_options.dialect && (tag_record->flags & 0x4000) != 0 )
+            report_error_with_text(str_invalid_use_of_type, &identifier_text);
+        }
+        else
+        {
+          report_error_with_text(str_tag_already_defined, &identifier_text);
+        }
+      }
+      else
+      {
+        if ( listing_open )
+          listing_note_label(&identifier_text, 0);
+        if ( compiler_options.dialect && cxx_tag_conflicts_with_typedef() )
+          report_error_with_text(str_type_already_defined, &identifier_text);
+        if ( nominal_record_unflagged() && token_value == TOKEN_SEMICOLON )
+        {
+          tag_record = tag_symbol = ccm_create_internal_symbol(&identifier_text, tag_kind, 0);
+          if ( member_access_current )
+            tag_record->flags |= member_access_current;
+        }
+        else if ( compiler_options.dialect )
+        {
+          tag_symbol = cxx_new_nested_tag(tag_kind);
+          tag_record = tag_symbol;
+        }
+        else
+        {
+          tag_record = tag_symbol = new_scoped_symbol(&identifier_text, tag_kind);
+        }
+        tag_record->payload = 0;
+        *new_tag_created = 1;
+        friend_tag_start = (int)tag_symbol;
+        cursor = ccm_create_internal_symbol(tag_mark_name_a, tag_end_kind, 0);
+        cursor->payload = 0;
+      }
+      make_tagged_type(type_header, tag_symbol);
+      return 0;
+    }
+    if ( nominal_record_unflagged() )
+      tag_symbol = cxx_find_nested_tag(cxx_current_class, 1);
+    else
+      tag_symbol = ccm_find_internal_symbol(5);
+    if ( tag_symbol )
+    {
+      tag_record = tag_symbol;
+      if ( (tag_record->flags & 0x80u) == 0 )
+      {
+        if ( compiler_options.dialect && (tag_record->flags & 0x4000) != 0 )
+          report_error_with_text(str_invalid_use_of_type_3, &identifier_text);
+        else
+          outer_tag = tag_symbol;
+      }
+      else
+      {
+        report_error_with_text(str_redefinition_of_tag, &identifier_text);
+      }
+    }
+    if ( listing_open )
+      listing_note_label(&identifier_text, 1);
+  }
+  else
+  {
+    identifier_text = 0;
+    if ( !compiler_options.dialect || token_value != TOKEN_COLON )
+    {
+      unget_token();
+      token_value = TOKEN_LEFT_BRACE;
+      expect_token(TOKEN_LEFT_BRACE);
+    }
+  }
+  if ( compiler_options.dialect && identifier_text && !tag_symbol && !outer_tag && cxx_tag_conflicts_with_typedef() )
+    report_error_with_text(str_type_already_defined, &identifier_text);
+  symbol_tail_before = internal_symbol_tail;
+  if ( nominal_record_unflagged() )
+  {
+    tag_record = tag_symbol = ccm_create_internal_symbol(&identifier_text, tag_kind, 0);
+    if ( member_access_current )
+      tag_record->flags |= member_access_current;
+  }
+  else
+  {
+    tag_record = tag_symbol = new_scoped_symbol(&identifier_text, tag_kind);
+  }
+  tag_record->payload = 0;
+  tag_record->flags |= 0x80u;
+  if ( compiler_options.member_pointer_model != MEMBER_POINTER_INFER_FROM_CLASS )
+  {
+    if ( compiler_options.member_pointer_model == MEMBER_POINTER_MULTIPLE_INHERITANCE )
+    {
+      tag_record->flags |= SDS_CLASS_MULTIPLE_INHERITANCE;
+    }
+    else if ( compiler_options.member_pointer_model == MEMBER_POINTER_VIRTUAL_INHERITANCE )
+    {
+      tag_record->flags |= SDS_CLASS_VIRTUAL_INHERITANCE;
+    }
+  }
+  make_tagged_type(type_header, tag_symbol);
+  if ( outer_tag )
+  {
+    tag_record = outer_tag;
+    outer_tag->type_header = *type_header;
+    tag_record->flags |= 8u;
+    tag_symbol->flags |= tag_record->flags &
+        (SDS_CLASS_MULTIPLE_INHERITANCE | SDS_CLASS_VIRTUAL_INHERITANCE);
+    next_member_record(&cursor, &outer_tag);
+    if ( cursor )
+      cursor->flags |= 8u;
+  }
+  saved_allocation_size = allocation_size;
+  saved_registers_taken = registers_taken;
+  allocation_size = 0;
+  push_new_scope();
+  if ( aggregate_keyword == TOKEN_KEYWORD_ENUM )
+  {
+    parse_enum_body(tag_symbol);
+  }
+  else
+  {
+    saved_class_lookup.depth = 0;
+    if ( !nominal_record_unflagged() && cxx_current_class )
+    {
+      cxx_copy_lookup_state(&saved_class_lookup, &cxx_class_depth);
+      cxx_class_depth.depth = 0;
+    }
+    parse_member_declarations(aggregate_keyword == TOKEN_KEYWORD_STRUCT
+        ? SDS_LAYOUT_STRUCT_MEMBER : SDS_LAYOUT_UNION_MEMBER, tag_symbol, symbol_tail_before, class_keyword, token_value == TOKEN_COLON);
+    if ( saved_class_lookup.depth )
+      cxx_copy_lookup_state(&cxx_class_depth, &saved_class_lookup);
+  }
+  advance_scope_stack();
+  cursor = ccm_create_internal_symbol(tag_mark_name_b, tag_end_kind, 0);
+  cursor->payload = 0;
+  if ( compiler_options.dialect && cxx_current_class )
+    make_tagged_type(&cursor->type_header, cxx_current_class);
+  if ( aggregate_keyword != TOKEN_KEYWORD_ENUM )
+  {
+    tag_record = tag_symbol;
+    tag_record->payload = allocation_size;
+    struct_alignment = type_alignment(type_header);
+    if ( struct_alignment )
+    {
+      while ( allocation_size % struct_alignment )
+        ++allocation_size;
+    }
+    if ( compiler_options.word_align_aggregates && (allocation_size & 1) != 0 )
+      ++allocation_size;
+  }
+  tag_record = tag_symbol;
+  tag_record->payload = allocation_size;
+  allocation_size = saved_allocation_size;
+  registers_taken = saved_registers_taken;
+  expect_token(TOKEN_RIGHT_BRACE);
+  return 1;
+}
+
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_class_out, unsigned char *inline_out, unsigned char *linkage_out)
 {
   int new_tag_created;
   int base_keyword;
   int scope_prefixed;
   int class_keyword;
-  int qualifier_derived_mask;
   int typedef_found;
   int signedness_keyword;
-  int aggregate_keyword;
-  int symbol_tail_before;
   int volatile_keyword;
-  int struct_alignment;
-  SdsClassLookupState saved_class_lookup;
   int token_value;
   int defines_type;
-  SdsSymbol *cursor;
-  SdsSymbol *outer_tag;
-  SdsSymbol *tag_record;
-  int saved_allocation_size;
-  int saved_registers_taken;
   enum SdsSymbolKind tag_end_kind;
+  enum SdsSymbolKind tag_kind;
   int const_keyword;
-  SdsSymbol *tag_symbol;
-  int qualifier_bits;
   int size_keyword;
-  int tag_kind;
 
   *storage_class_out = 0;
   *inline_out = 0;
@@ -105,198 +404,30 @@ int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_cla
   identifier_pending = 0;
   if ( cxx_declaration_seen )
     goto resolve_typedef_name;
-  while ( 2 )
+  for (;;)
   {
     token_value = next_token();
     switch ( token_value )
     {
       case TOKEN_SCOPE:
-        if ( next_token() != TOKEN_IDENTIFIER )
-        {
+        if (next_token() != TOKEN_IDENTIFIER) {
           ccm_raw_template_message(str_not_followed_by_identifier);
-          unget_token();
-          goto complete_declared_type;
+          goto unget_specifier_token;
         }
         scope_prefixed = 1;
-finish_builtin_type:
-        if ( !base_keyword && (signedness_keyword || size_keyword) )
+        /* fall through */
+      case TOKEN_IDENTIFIER:
+        if (!base_keyword && (signedness_keyword || size_keyword))
           base_keyword = TOKEN_KEYWORD_INT;
-        if ( base_keyword )
-        {
-end_specifier_scan:
-          unget_token();
-          goto complete_declared_type;
-        }
+        if (base_keyword)
+          goto unget_specifier_token;
         copy_token_name();
 resolve_typedef_name:
-        cxx_declaration_seen = 0;
-        tag_symbol = (SdsSymbol *)find_typedef_symbol(scope_prefixed);
-        if ( tag_symbol )
-        {
-          typedef_found = 1;
-          cxx_access_symbol = (int)tag_symbol;
-          if ( listing_open )
-            listing_note_label(&identifier_text, 0);
-          base_keyword = TOKEN_KEYWORD_STRUCT;
-          tag_record = tag_symbol;
-          if ( tag_record->record_class == SDS_SYMBOL_TYPEDEF )
-            *type_header = tag_record->type_header;
-          else
-            make_tagged_type(type_header, tag_symbol);
-          if ( cxx_pending_names_count )
-            cxx_record_pending_name((SdsNameListBlock **)&cxx_pending_names);
-          continue;
-        }
-        identifier_pending = 1;
-        if ( compiler_options.dialect )
-        {
-          cxx_explicit_scope = cxx_access_scope_kind;
-          if ( cxx_access_scope_kind )
-            cxx_copy_lookup_state(&name_lookup_cache, &cxx_access_scope_names);
-          else
-            cxx_copy_lookup_state(&name_lookup_cache, &cxx_class_depth);
-        }
-complete_declared_type:
-        if ( base_keyword != TOKEN_KEYWORD_STRUCT )
-        {
-          type_header->kind_qualifiers = CCM1Q_TYPE_KIND_UNSPECIFIED;
-          type_header->derivation_count = 0;
-        }
-        qualifier_derived_mask = 0;
-        qualifier_bits = 0;
-        if ( volatile_keyword == TOKEN_KEYWORD_VOLATILE )
-        {
-          qualifier_bits |= CCM1Q_TYPE_VOLATILE;
-          qualifier_derived_mask = 2;
-        }
-        if ( const_keyword == TOKEN_KEYWORD_CONST )
-        {
-          qualifier_bits |= CCM1Q_TYPE_CONST;
-          qualifier_derived_mask |= 1u;
-        }
-        if ( signedness_keyword == TOKEN_KEYWORD_UNSIGNED )
-          qualifier_bits |= CCM1Q_TYPE_UNSIGNED;
-        switch ( base_keyword )
-        {
-          case TOKEN_NONE:
-            if ( size_keyword || qualifier_bits || signedness_keyword )
-            {
-              if ( !signedness_keyword )
-                qualifier_bits |= CCM1Q_TYPE_IMPLICIT_SIGNEDNESS;
-              if ( size_keyword )
-              {
-                if ( size_keyword == TOKEN_KEYWORD_LONG )
-                {
-                  type_header->kind_qualifiers = qualifier_bits | CCM1Q_TYPE_KIND_LONG;
-                }
-                else if ( size_keyword == TOKEN_KEYWORD_SHORT )
-                {
-                  type_header->kind_qualifiers = qualifier_bits | CCM1Q_TYPE_KIND_SHORT;
-                }
-              }
-              else
-              {
-                type_header->kind_qualifiers = qualifier_bits | CCM1Q_TYPE_KIND_INT;
-              }
-            }
-            goto apply_plain_char_signedness;
-          case TOKEN_KEYWORD_CHAR:
-            if ( size_keyword )
-              ccm_raw_template_message(str_invalid_type_combination);
-            if ( !signedness_keyword )
-              qualifier_bits |= CCM1Q_TYPE_IMPLICIT_SIGNEDNESS;
-            type_header->kind_qualifiers = qualifier_bits | CCM1Q_TYPE_KIND_CHAR;
-            goto apply_plain_char_signedness;
-          case TOKEN_KEYWORD_DOUBLE:
-            if ( signedness_keyword )
-            {
-              ccm_raw_template_message(str_invalid_type_combination);
-              qualifier_bits &= ~CCM1Q_TYPE_UNSIGNED;
-            }
-            if ( !size_keyword )
-              goto set_double_kind;
-            if ( size_keyword == TOKEN_KEYWORD_LONG )
-            {
-              type_header->kind_qualifiers = CCM1Q_TYPE_KIND_LONG_DOUBLE;
-            }
-            else
-            {
-              ccm_raw_template_message(str_invalid_type_combination);
-set_double_kind:
-              type_header->kind_qualifiers = CCM1Q_TYPE_KIND_DOUBLE;
-            }
-            type_header->kind_qualifiers |= qualifier_bits;
-apply_plain_char_signedness:
-            if ( base_keyword != TOKEN_KEYWORD_STRUCT && !signedness_keyword && !type_header->derivation_count && (type_header->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_CHAR )
-              type_header->kind_qualifiers |= char_kind_code;
-            cxx_access_scope_found = typedef_found;
-            friend_tag_declared_here = new_tag_created;
-            return defines_type;
-          case TOKEN_KEYWORD_FLOAT:
-            if ( signedness_keyword )
-            {
-              ccm_raw_template_message(str_invalid_type_combination);
-              qualifier_bits &= ~CCM1Q_TYPE_UNSIGNED;
-            }
-            if ( size_keyword )
-            {
-              if ( size_keyword == TOKEN_KEYWORD_LONG )
-              {
-                type_header->kind_qualifiers = CCM1Q_TYPE_KIND_DOUBLE;
-              }
-              else if ( size_keyword == TOKEN_KEYWORD_SHORT )
-              {
-                type_header->kind_qualifiers = CCM1Q_TYPE_KIND_FLOAT;
-                ccm_raw_template_message(str_invalid_type_combination);
-              }
-            }
-            else
-            {
-              type_header->kind_qualifiers = CCM1Q_TYPE_KIND_FLOAT;
-            }
-            type_header->kind_qualifiers |= qualifier_bits;
-            goto apply_plain_char_signedness;
-          case TOKEN_KEYWORD_INT:
-            if ( !signedness_keyword )
-              qualifier_bits |= CCM1Q_TYPE_IMPLICIT_SIGNEDNESS;
-            if ( size_keyword )
-            {
-              if ( size_keyword == TOKEN_KEYWORD_LONG )
-              {
-                type_header->kind_qualifiers = CCM1Q_TYPE_KIND_LONG;
-              }
-              else if ( size_keyword == TOKEN_KEYWORD_SHORT )
-              {
-                type_header->kind_qualifiers = CCM1Q_TYPE_KIND_SHORT;
-              }
-            }
-            else
-            {
-              type_header->kind_qualifiers = CCM1Q_TYPE_KIND_INT;
-            }
-            type_header->kind_qualifiers |= qualifier_bits;
-            goto apply_plain_char_signedness;
-          case TOKEN_KEYWORD_STRUCT:
-            if ( signedness_keyword )
-            {
-              ccm_raw_template_message(str_invalid_type_combination);
-              qualifier_bits &= ~CCM1Q_TYPE_UNSIGNED;
-            }
-            if ( size_keyword )
-              ccm_raw_template_message(str_invalid_type_combination);
-            if ( qualifier_bits )
-              add_type_qualifier(type_header, qualifier_bits, qualifier_derived_mask);
-            goto apply_plain_char_signedness;
-          case TOKEN_KEYWORD_VOID:
-            if ( size_keyword || signedness_keyword )
-              ccm_raw_template_message(str_invalid_type_combination);
-            type_header->kind_qualifiers = qualifier_bits | CCM1Q_TYPE_KIND_VOID;
-            goto apply_plain_char_signedness;
-          default:
-            goto apply_plain_char_signedness;
-        }
-      case TOKEN_IDENTIFIER:
-        goto finish_builtin_type;
+        if (!resolve_specifier_name(type_header, scope_prefixed))
+          goto finish_specifiers;
+        typedef_found = 1;
+        base_keyword = TOKEN_KEYWORD_STRUCT;
+        continue;
       case TOKEN_KEYWORD_AUTO:
       case TOKEN_KEYWORD_REGISTER:
         if ( *inline_out )
@@ -360,7 +491,7 @@ set_storage_class:
         goto set_class_record_kinds;
       case TOKEN_KEYWORD_TYPEDEF:
         tag_definition_predecessor = internal_symbol_tail;
-        if ( *storage_class_out && (*storage_class_out != 77 || !linkage_out || *linkage_out == 1) )
+        if ( *storage_class_out && (*storage_class_out != TOKEN_KEYWORD_EXTERN || !linkage_out || *linkage_out == 1) )
           ccm_raw_template_message(str_invalid_type_combination);
         *storage_class_out = token_value;
         continue;
@@ -383,180 +514,12 @@ start_tagged_type:
         if ( base_keyword )
           ccm_raw_template_message(str_invalid_type_combination);
         base_keyword = TOKEN_KEYWORD_STRUCT;
-        aggregate_keyword = token_value;
-        outer_tag = 0;
-        token_value = next_token();
-        if ( token_value == TOKEN_IDENTIFIER )
-        {
-          copy_token_name();
-          token_value = next_token();
-          if ( token_value != TOKEN_LEFT_BRACE && (!compiler_options.dialect || tag_kind == SDS_SYMBOL_ENUM_TAG || token_value != TOKEN_COLON) )
-          {
-            unget_token();
-            tag_symbol = (SdsSymbol *)find_declared_symbol(token_value, (char)*storage_class_out);
-            if ( tag_symbol )
-            {
-              if ( listing_open )
-                listing_note_label(&identifier_text, 0);
-              tag_record = tag_symbol;
-              if ( tag_record->record_class == tag_kind )
-              {
-                if ( compiler_options.dialect && (tag_record->flags & 0x4000) != 0 )
-                  report_error_with_text(str_invalid_use_of_type, &identifier_text);
-              }
-              else
-              {
-                report_error_with_text(str_tag_already_defined, &identifier_text);
-              }
-            }
-            else
-            {
-              if ( listing_open )
-                listing_note_label(&identifier_text, 0);
-              if ( compiler_options.dialect && cxx_tag_conflicts_with_typedef() )
-                report_error_with_text(str_type_already_defined, &identifier_text);
-              if ( nominal_record_unflagged() && token_value == TOKEN_SEMICOLON )
-              {
-                tag_record = tag_symbol = ccm_create_internal_symbol(&identifier_text, tag_kind, 0);
-                if ( member_access_current )
-                  tag_record->flags |= member_access_current;
-              }
-              else if ( compiler_options.dialect )
-              {
-                tag_symbol = cxx_new_nested_tag(tag_kind);
-                tag_record = tag_symbol;
-              }
-              else
-              {
-                tag_record = tag_symbol = new_scoped_symbol(&identifier_text, tag_kind);
-              }
-              tag_record->payload = 0;
-              new_tag_created = 1;
-              friend_tag_start = (int)tag_symbol;
-              cursor = ccm_create_internal_symbol(tag_mark_name_a, tag_end_kind, 0);
-              cursor->payload = 0;
-            }
-            make_tagged_type(type_header, tag_symbol);
-            continue;
-          }
-          if ( nominal_record_unflagged() )
-            tag_symbol = cxx_find_nested_tag(cxx_current_class, 1);
-          else
-            tag_symbol = ccm_find_internal_symbol(5);
-          if ( tag_symbol )
-          {
-            tag_record = tag_symbol;
-            if ( (tag_record->flags & 0x80u) == 0 )
-            {
-              if ( compiler_options.dialect && (tag_record->flags & 0x4000) != 0 )
-                report_error_with_text(str_invalid_use_of_type_3, &identifier_text);
-              else
-                outer_tag = tag_symbol;
-            }
-            else
-            {
-              report_error_with_text(str_redefinition_of_tag, &identifier_text);
-            }
-          }
-          if ( listing_open )
-            listing_note_label(&identifier_text, 1);
-        }
-        else
-        {
-          identifier_text = 0;
-          if ( !compiler_options.dialect || token_value != TOKEN_COLON )
-          {
-            unget_token();
-            token_value = TOKEN_LEFT_BRACE;
-            expect_token(TOKEN_LEFT_BRACE);
-          }
-        }
-        if ( compiler_options.dialect && identifier_text && !tag_symbol && !outer_tag && cxx_tag_conflicts_with_typedef() )
-          report_error_with_text(str_type_already_defined, &identifier_text);
-        symbol_tail_before = (int)internal_symbol_tail;
-        if ( nominal_record_unflagged() )
-        {
-          tag_record = tag_symbol = ccm_create_internal_symbol(&identifier_text, tag_kind, 0);
-          if ( member_access_current )
-            tag_record->flags |= member_access_current;
-        }
-        else
-        {
-          tag_record = tag_symbol = new_scoped_symbol(&identifier_text, tag_kind);
-        }
-        tag_record->payload = 0;
-        tag_record->flags |= 0x80u;
-        if ( compiler_options.member_pointer_model != MEMBER_POINTER_INFER_FROM_CLASS )
-        {
-          if ( compiler_options.member_pointer_model == MEMBER_POINTER_MULTIPLE_INHERITANCE )
-          {
-            tag_record->flags |= SDS_CLASS_MULTIPLE_INHERITANCE;
-          }
-          else if ( compiler_options.member_pointer_model == MEMBER_POINTER_VIRTUAL_INHERITANCE )
-          {
-            tag_record->flags |= SDS_CLASS_VIRTUAL_INHERITANCE;
-          }
-        }
-        make_tagged_type(type_header, tag_symbol);
-        if ( outer_tag )
-        {
-          tag_record = outer_tag;
-          outer_tag->type_header = *type_header;
-          tag_record->flags |= 8u;
-          tag_symbol->flags |= tag_record->flags &
-              (SDS_CLASS_MULTIPLE_INHERITANCE | SDS_CLASS_VIRTUAL_INHERITANCE);
-          next_member_record(&cursor, &outer_tag);
-          if ( cursor )
-            cursor->flags |= 8u;
-        }
-        saved_allocation_size = allocation_size;
-        saved_registers_taken = registers_taken;
-        allocation_size = 0;
-        push_new_scope();
-        if ( aggregate_keyword == TOKEN_KEYWORD_ENUM )
-        {
-          parse_enum_body(tag_symbol);
-        }
-        else
-        {
-          saved_class_lookup.depth = 0;
-          if ( !nominal_record_unflagged() && cxx_current_class )
-          {
-            cxx_copy_lookup_state(&saved_class_lookup, &cxx_class_depth);
-            cxx_class_depth.depth = 0;
-          }
-          parse_member_declarations(aggregate_keyword == TOKEN_KEYWORD_STRUCT
-              ? SDS_LAYOUT_STRUCT_MEMBER : SDS_LAYOUT_UNION_MEMBER, tag_symbol, symbol_tail_before, class_keyword, token_value == TOKEN_COLON);
-          if ( saved_class_lookup.depth )
-            cxx_copy_lookup_state(&cxx_class_depth, &saved_class_lookup);
-        }
-        advance_scope_stack();
-        defines_type = 1;
-        cursor = ccm_create_internal_symbol(tag_mark_name_b, tag_end_kind, 0);
-        cursor->payload = 0;
-        if ( compiler_options.dialect && cxx_current_class )
-          make_tagged_type(&cursor->type_header, cxx_current_class);
-        if ( aggregate_keyword != TOKEN_KEYWORD_ENUM )
-        {
-          tag_record = tag_symbol;
-          tag_record->payload = allocation_size;
-          struct_alignment = type_alignment(type_header);
-          if ( struct_alignment )
-          {
-            while ( allocation_size % struct_alignment )
-              ++allocation_size;
-          }
-          if ( compiler_options.word_align_aggregates && (allocation_size & 1) != 0 )
-            ++allocation_size;
-        }
-        tag_record = tag_symbol;
-        tag_record->payload = allocation_size;
-        allocation_size = saved_allocation_size;
-        registers_taken = saved_registers_taken;
-        expect_token(TOKEN_RIGHT_BRACE);
+        defines_type |= parse_tag_specifier(type_header, (char)*storage_class_out,
+                                            token_value, tag_kind, tag_end_kind,
+                                            class_keyword, &new_tag_created);
         continue;
       case TOKEN_KEYWORD_INLINE:
-        if ( *storage_class_out && *storage_class_out != 89 && *storage_class_out != 126 && *storage_class_out != 115 )
+        if ( *storage_class_out && *storage_class_out != TOKEN_KEYWORD_STATIC && *storage_class_out != TOKEN_KEYWORD_VIRTUAL && *storage_class_out != TOKEN_KEYWORD_FRIEND )
           ccm_raw_template_message(str_illegal_use_of_inline);
         *inline_out = token_value;
         continue;
@@ -572,7 +535,16 @@ start_tagged_type:
         cxx_skip_unsupported_template();
         continue;
       default:
-        goto end_specifier_scan;
+        goto unget_specifier_token;
     }
   }
+
+unget_specifier_token:
+  unget_token();
+finish_specifiers:
+  finish_specifier_type(type_header, base_keyword, size_keyword,
+                        signedness_keyword, const_keyword, volatile_keyword);
+  cxx_access_scope_found = typedef_found;
+  friend_tag_declared_here = new_tag_created;
+  return defines_type;
 }

@@ -12,7 +12,6 @@
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_cast_mptr[];
-short push_numbered_scope(void);
 extern char member_pointer_destination_argument_name[4];
 extern char member_pointer_source_argument_name[4];
 extern char member_pointer_adjustment_argument_name[4];

@@ -5,7 +5,6 @@
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
 
-short push_numbered_scope(void);
 extern SdsDerivationEntry *unspecified_formal_derivation;
 extern int unknown_formal_derivation_initialized;
 int cxx_unknown_formal_derivation(void)

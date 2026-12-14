@@ -20,7 +20,6 @@ extern SdsClassLookupState name_lookup_cache;
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
 extern SdsTypeHeader void_type_header;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
-short push_numbered_scope(void);
 SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
 int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
 extern SdsTypeHeader cxx_void_pointer_type;

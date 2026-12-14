@@ -3,6 +3,7 @@
 #include "driver_diagnostics.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
+#include "ir_data_actions.h"
 
 extern int statement_kinds_seen;
 extern char str_invalid_static_initializer_2[];
@@ -37,13 +38,13 @@ void redirect_static_initializer_actions(int action_kind)
         return;
     }
     if (action_kind == SDS_ACTION_DATA_LABEL || action_kind == SDS_ACTION_DATA_SPACE) {
-        action->payload = 2;
+        action->payload = SDS_DATA_WRITABLE;
         for (; action; action = action->next) {
             if (action->kind >= SDS_ACTION_DATA_INTEGER && action->kind <= SDS_ACTION_DATA_ADDRESS)
-                action->payload = 2;
+                action->payload = SDS_DATA_WRITABLE;
         }
     } else {
         report_internal_error(str_bb_chgreg_type);
     }
-    initializer_space_kind = 2;
+    initializer_space_kind = SDS_DATA_WRITABLE;
 }

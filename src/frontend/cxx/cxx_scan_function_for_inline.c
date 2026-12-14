@@ -43,7 +43,6 @@ extern char str_dofunc_no_barg_2[];
 unsigned int unmark_parameters(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int sizeof_units(SdsTypeHeader *type_header);
-short push_scope_same(short);
 extern int home_frames_off;
 int parse_parameter_declarations(void);
 extern int frame_link_bytes;

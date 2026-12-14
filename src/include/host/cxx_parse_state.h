@@ -35,6 +35,13 @@ typedef struct SdsFunctionNameState {
     char *identifier;
 } SdsFunctionNameState;
 
+#ifndef CCM1Q_DATA_SECTION
+extern SdsSymbol *cxx_access_symbol;
+#endif
+
+void save_function_name(SdsFunctionNameState *saved);
+void restore_function_name(const SdsFunctionNameState *saved);
+
 _Static_assert(sizeof(SdsFunctionNameState) == 96
                && __builtin_offsetof(SdsFunctionNameState, lookup_cache) == 8
                && __builtin_offsetof(SdsFunctionNameState, operator_type) == 84
