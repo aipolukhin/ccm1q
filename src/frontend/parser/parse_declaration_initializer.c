@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 #include "ir_data_actions.h"
@@ -11,7 +12,6 @@ extern int initializer_not_file_scope;
 extern int initializer_has_code;
 extern int initializer_pending_count;
 extern int initializer_aggregate;
-int type_base_code(SdsTypeHeader *type_header);
 int next_token(void);
 extern int cxx_constructor_initializer;
 int unget_token(void);

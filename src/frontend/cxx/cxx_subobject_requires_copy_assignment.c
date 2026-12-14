@@ -1,10 +1,10 @@
 /* Checks an aggregate, its bases and its members for assignment that needs a synthesized class copy operation. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern SdsSymbol *cxx_user_assignment_operator;
 SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);

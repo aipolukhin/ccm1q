@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "flow_blocks.h"
 #include "compiler_operators.h"
 #include "expression_splitting.h"
 
-int header_is_void(unsigned char *header_bytes);
 
 SdsExpression *hoist_comma_effects(SdsSourceFlowBlock **block_slot, SdsExpression *tree, int parent_opcode)
 {

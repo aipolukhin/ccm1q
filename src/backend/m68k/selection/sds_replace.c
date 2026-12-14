@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "template_output.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -56,7 +57,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char ccm_error_descriptor[];
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count,
                               const char *diagnostic_context, int diagnostic_mode);
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 int ccm_install_internal_symbol(int, int);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);

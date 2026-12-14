@@ -1,6 +1,8 @@
-#include "compiler_abi.h"
+#include "type_queries.h"
 
-int header_is_bit_field(unsigned char *header_bytes)
+int header_is_bit_field(const void *record)
 {
-  return !header_bytes[1] && (*header_bytes & 0xF) == 0xB;
+  const SdsTypeHeader *type = record;
+  return !type->derivation_count &&
+      (type->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_BIT_FIELD;
 }

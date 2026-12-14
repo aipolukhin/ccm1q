@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
-int header_is_bit_field(SdsTypeHeader *type_header);
 int mkinter(const SdsTypeHeader *source_header);
 SdsExpression *make_variable_node(int);
 SdsExpression *make_indirection(SdsExpression *operand);

@@ -1,5 +1,6 @@
 /* Check assignment compatibility, inheritance representation, and overloaded method addresses before conversion. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
 extern char str_incompatible_type_for_member_p[];
@@ -13,7 +14,6 @@ void cxx_check_member_function_address(SdsExpression *function_expression, int a
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
 char report_error_with_text(char *format, int reported_text);
 char report_error_with_two_texts(char *format, int first_text, int second_text);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);

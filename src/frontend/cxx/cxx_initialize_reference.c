@@ -1,5 +1,6 @@
 /* Binds a reference to a compatible object or materializes a temporary with the required initialization and cleanup. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "register_reuse.h"
 #include "options_file.h"
@@ -11,7 +12,6 @@
 extern SdsSymbol *initializer_aggregate;
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
 int derivation_has_kind8(SdsTypeHeader *);
-int types_assignable(unsigned int *, unsigned int *, int);
 char *diagnostic_context_text(int);
 char report_error_with_text(char *, int);
 extern char str_incompatible_type_for_referenc[];
@@ -22,7 +22,6 @@ SdsExpression *cxx_member_address(SdsExpression *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 SdsExpression *make_int_constant(unsigned int);
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *, char, int);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char temporary_reference_name[4];
 int ccm_new_internal_name_id(void);
@@ -52,7 +51,6 @@ int header_is_function(SdsTypeHeader *);
 int base_type_is_array(unsigned char *);
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int cxx_conditional_binds_reference(const SdsExpression *, SdsTypeHeader *);
-int type_base_code(SdsTypeHeader *);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 int cxx_is_constructed_aggregate(SdsTypeHeader *);
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpression *initializer, int argument_index)
@@ -107,7 +105,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
   SdsTypeHeader temporary_type;
   SdsExpression *temporary;
   copy_type_header(&temporary_type, &referent_type);
-  clear_qualifiers(&temporary_type, 64, 1);
+  clear_qualifiers(&temporary_type, CCM1Q_TYPE_CONST, SDS_DERIVATION_CONST);
   if ( declaration_initializer && initializer_symbol->record_class != SDS_SYMBOL_FRAME_OBJECT )
   {
     SdsSymbol *temporary_symbol;

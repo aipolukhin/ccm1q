@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 extern int function_alignment;
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern char type_alignment_by_size[16];

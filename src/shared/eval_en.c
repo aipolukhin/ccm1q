@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 #include "expression_evaluation.h"
 
 int fold_constant_node(const SdsExpression *node);
-int header_is_void(unsigned char *header_bytes);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char no_pointer_scaling;
 SdsExpression *make_assignment(int opcode, SdsExpression *left, SdsExpression *right);

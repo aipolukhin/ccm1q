@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "symbol_lookup.h"
@@ -46,7 +47,6 @@ int backend_type_class(SdsTypeHeader *type_header);
 SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 extern int frame_object_bytes;
 int backend_type_size_bytes(SdsTypeHeader *type_header);
-int header_is_void(unsigned char *);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 int cxx_resolve_binary_operator(int, SdsExpression **, unsigned char *, SdsExpression **);
 SdsExpression *cxx_member_address(SdsExpression *);

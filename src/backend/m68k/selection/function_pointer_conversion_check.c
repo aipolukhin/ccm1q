@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
 int isfcncd(SdsTypeHeader *type_header);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "memory_options.h"
 #include "options_file.h"
 #include "ir_data_actions.h"
@@ -12,7 +13,6 @@ unsigned int cxx_reference_to_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 unsigned char *decay_operand(unsigned char *);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
-int type_base_code(unsigned char *);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int cxx_record_const_value(SdsTypeHeader *, unsigned int);
 SdsAction *add_data_float(unsigned int, unsigned int *, unsigned int);

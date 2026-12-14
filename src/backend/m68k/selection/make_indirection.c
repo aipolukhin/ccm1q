@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
@@ -8,7 +9,6 @@ unsigned int make_unary_node(char, unsigned char *, unsigned char *);
 int ccm_raw_template_message(char *Source);
 extern char str_cannot_access_zero_sized_object[];
 int make_int_constant(int);
-int ccm_derivation_kind(int);
 unsigned int is_struct_or_union_type(unsigned char *);
 int sizeof_units(unsigned char *);
 extern char str_need_pointer_operand_for_o_3[];
@@ -24,7 +24,7 @@ int make_indirection(unsigned char *operand)
   if ( header_is_pointer((int)pointer_operand) )
   {
     ccm_header_base_step((int)pointer_header, (int)pointee_type);
-    if ( ccm_derivation_kind((int)pointee_type) || compiler_options.dialect && is_struct_or_union_type(pointee_type) || sizeof_units(pointee_type) )
+    if ( ccm_derivation_kind(pointee_type) || compiler_options.dialect && is_struct_or_union_type(pointee_type) || sizeof_units(pointee_type) )
     {
       return make_unary_node(EXPR_INDIRECTION, pointer_operand, pointee_type);
     }

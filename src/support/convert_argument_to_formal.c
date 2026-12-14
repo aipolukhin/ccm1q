@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 #include "expression_evaluation.h"
 #include "symbol_kinds.h"
 
 int ccm_header_is_integer(SdsTypeHeader *type_header);
-int types_assignable(unsigned int *, unsigned int *, int);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int ccm_template_error(char *message);
 extern char str_uncastenum[];

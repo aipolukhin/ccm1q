@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
 #include "options_file.h"
 #include "symbol_lookup.h"
 #include "symbol_kinds.h"
 
-int types_assignable(unsigned int *target, unsigned int *source, int mode);
 char cxx_report_overload_mismatch(SdsTypeHeader *, SdsTypeHeader *);
 int report_error_with_text(char *format, int);
 extern char str_type_mismatch_on[];

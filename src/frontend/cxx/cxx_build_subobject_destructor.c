@@ -1,5 +1,6 @@
 /* Resolves the subobject offset and selects the scalar or vector destructor expression. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
@@ -8,7 +9,6 @@ SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 int ccm_template_error(char *Source);
 extern char str_dtsubo[];
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsExpression *cxx_copy_stable_object_expression(unsigned int *);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
@@ -55,7 +55,8 @@ int cxx_build_subobject_destructor(
   }
   copy_type_header(&destination, &member_record->type_header.kind_qualifiers);
   if ( ccm_qualifier_test(&destination, 0xC0u, 3u) )
-    clear_qualifiers(&destination, 192, 3);
+    clear_qualifiers(&destination, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
   subobject_offset = byte_offset;
   stable_object = cxx_copy_stable_object_expression(source);
   offset_argument_pair = (SdsExpression *)cxx_make_offset_argument_pair(stable_object, subobject_offset, &destination);

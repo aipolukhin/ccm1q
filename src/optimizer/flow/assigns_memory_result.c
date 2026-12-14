@@ -1,10 +1,10 @@
 /* Test whether the assignment takes a call result that requires memory. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
 extern char backend_opcode_class_flags[98];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int header_is_void(unsigned char *header_bytes);
 int backend_type_class(SdsTypeHeader *type_header);
 SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 int assigns_memory_result(int assignment_address)

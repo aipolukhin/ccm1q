@@ -1,5 +1,6 @@
 /* Adjust a class pointer, reference, or member pointer for a base conversion. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 #include "compiler_operators.h"
@@ -20,12 +21,10 @@ SdsExpression *cxx_member_address(SdsExpression *expression);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 char report_error_with_text(char *Format, int);
 extern char str_cannot_resolve_cast_of_overloade[];
-int types_assignable(unsigned int *, unsigned int *, int);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 void cxx_check_member_function_address(SdsExpression *function_expression, int argument_index, int address_mode);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 int derivation_has_kind8(SdsTypeHeader *type_header);
-int type_base_code(SdsTypeHeader *type_header);
 extern char str_cannot_convert_virtual_base_to_d[];
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 int ccm_template_error(char *Source);

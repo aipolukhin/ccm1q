@@ -1,5 +1,6 @@
 /* Queue destructors for local static objects in initialization-list order. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 
@@ -8,7 +9,6 @@ extern SdsNameListBlock *cxx_local_static_dtors;
 extern SdsTypeHeader void_type_header;
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
 int make_symbol_value(int symbol, int reference_type, int reference_offset);
 SdsExpression *make_address_of_function(int value);
 int base_type_is_array(SdsTypeHeader *type_header);
@@ -35,7 +35,8 @@ void cxx_emit_local_static_dtors(void)
             SdsTypeHeader object_type;
             copy_type_header(&object_type, &object->type_header);
             if (ccm_qualifier_test(&object_type, 0xc0, 3))
-                clear_qualifiers(&object_type, (char)0xc0, 3);
+                clear_qualifiers(&object_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
             int object_value = make_symbol_value((int)object, (int)&object_type, 0);
             SdsExpression *object_address = make_address_of_function(object_value);
             SdsExpression *cleanup;

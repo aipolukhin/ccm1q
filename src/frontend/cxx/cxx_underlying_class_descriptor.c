@@ -1,9 +1,9 @@
 /* Unwraps kind-3 derivations and resolves the underlying class descriptor. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type)
 {

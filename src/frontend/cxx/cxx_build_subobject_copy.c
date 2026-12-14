@@ -1,5 +1,6 @@
 /* Computes corresponding subobject addresses for a copy and dispatches to the scalar or vector copy builder. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -12,7 +13,6 @@ int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbas[];
 extern char str_cpysub_2[];
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int cxx_copy_stable_object_expression(int);
@@ -90,7 +90,8 @@ int cxx_build_subobject_copy(
   }
   copy_type_header(&destination, &subobject_record->type_header.kind_qualifiers);
   if ( ccm_qualifier_test(&destination, 0xC0u, 3u) )
-    clear_qualifiers(&destination, 192, 3);
+    clear_qualifiers(&destination, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
   if ( base_record )
   {
     make_pointer_type(&destination, &offset_type);

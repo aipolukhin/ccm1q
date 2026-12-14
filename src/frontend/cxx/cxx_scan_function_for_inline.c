@@ -1,5 +1,6 @@
 /* Scans a function body, records the inline candidate and restores the enclosing function and parser state. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "flow_blocks.h"
 #include "record_copy.h"
 #include "ir_actions.h"
@@ -30,7 +31,6 @@ SdsTokenReplay *initialize_token_replay(SdsTokenReplay *stream);
 int next_token(void);
 extern SdsTokenReplay *token_replay_list;
 extern char position_saved;
-int types_assignable(unsigned int *, unsigned int *, int);
 int ccm_new_internal_name_id(void);
 extern char current_storage_class;
 extern SdsSymbol *cxx_function_record;
@@ -41,7 +41,6 @@ unsigned int unmark_parameters(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern char returns_plain_int;
 extern char returns_void;
-int header_is_void(unsigned char *);
 int backend_type_class(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
 extern int return_in_memory;

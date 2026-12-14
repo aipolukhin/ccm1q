@@ -1,5 +1,6 @@
 /* An unchecked parameter list is compatible without comparing its parameter types. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 
@@ -8,8 +9,6 @@ int lib_strcmp(const char *Str1, const char *Str2);
 extern char destination_parameter_object_name[];
 extern char source_parameter_object_name[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int ccm_derivation_kind(SdsTypeHeader *type_header);
-int types_assignable(unsigned int *, unsigned int *, int);
 extern char remaining_parameter_object_name[];
 int parameters_assignable(SdsSymbol *target_cursor, SdsSymbol *source_cursor, int mode)
 {

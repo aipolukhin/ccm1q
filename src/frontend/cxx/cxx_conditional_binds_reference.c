@@ -1,9 +1,9 @@
 /* Checks for a conditional lvalue with compatible value operands using the qualifier of the reference target. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-int types_assignable(unsigned int *, unsigned int *, int);
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int cxx_conditional_binds_reference(const SdsExpression *expression, SdsTypeHeader *referent_type)
 {

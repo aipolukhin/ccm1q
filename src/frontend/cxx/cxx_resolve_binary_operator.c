@@ -1,5 +1,6 @@
 /* Resolves class operands for binary operators, diagnoses conflicting conversions and emits implicit copy assignment when allowed. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
@@ -32,8 +33,6 @@ SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpressio
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *declared_type);
-int types_assignable(unsigned int *, unsigned int *, int);
-int type_base_code(SdsTypeHeader *type_header);
 int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
 int cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);

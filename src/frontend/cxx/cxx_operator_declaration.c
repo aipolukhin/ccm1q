@@ -1,5 +1,6 @@
 /* Checks overloadable operator declarations, including member-only cases, arity rules and allocation or deallocation signatures. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "symbol_kinds.h"
 #include "scanner_tokens.h"
 
@@ -10,7 +11,6 @@ extern char str_member_operator_function_cannot_b[];
 extern int cxx_operator_symbol;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 extern char str_class_argument_required_for_glob[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsSymbol *cxx_current_class;
@@ -26,7 +26,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 extern char str_must_be_member_function_2[];
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-int type_base_code(SdsTypeHeader *type_header);
 extern char str_second_argument_for_operat[];
 extern char str_return_type_for_operator_delete_m[];
 extern char str_first_argument_to_operator_delet[];

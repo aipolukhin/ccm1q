@@ -1,5 +1,6 @@
 /* Builds destruction for a declared object and records it for parameter, module or guarded static cleanup. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -12,7 +13,6 @@ SdsExpression *make_variable_node(int);
 SdsExpression *make_address_of(SdsExpression *);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *make_address_of_function(int);
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
@@ -78,7 +78,8 @@ int cxx_queue_declared_object_destructor(SdsSymbol *symbol, int scope_kind)
   }
   if ( ccm_qualifier_test(&type_header, 0xC0u, 3u) )
   {
-    clear_qualifiers(&type_header, 192, 3);
+    clear_qualifiers(&type_header, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
     make_pointer_type(&type_header, object_type);
   }
   if ( base_type_is_array(&type_header) )

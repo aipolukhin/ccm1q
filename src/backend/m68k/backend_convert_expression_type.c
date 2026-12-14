@@ -2,6 +2,7 @@
  * Convert the value arms of a conditional independently. Fold constants in
  * their encoded integer or floating form before emitting a runtime cast. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -9,7 +10,6 @@
 extern char address_conversion;
 SdsExpression *decay_operand(SdsExpression *source);
 int derivation_has_kind8(SdsTypeHeader *type_header);
-int type_base_code(SdsTypeHeader *type_header);
 int report_warning_with_text(char *Format, int);
 extern char str_empty_conversion_warning;
 int ccm_header_is_integer(SdsTypeHeader *type_header);
@@ -50,7 +50,6 @@ SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int integer_kind_code(SdsTypeHeader *type_header);
-int header_is_bit_field(unsigned char *);
 unsigned int fold_pointer_constant(unsigned int *constant_word, int source_type_class, int target_size);
 extern const char *base_type_names[];
 unsigned int convert_struct_value(SdsTypeHeader *type_header, SdsExpression **, unsigned int);

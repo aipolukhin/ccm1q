@@ -1,5 +1,6 @@
 /* Recognize qualified pseudo-destructors and diagnose invalid member access. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -10,7 +11,6 @@ char cxx_report_ambiguous_lookup(int, int, int);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *,
                                           SdsTypeHeader *, int, SdsTypeHeader *, int);
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-int types_assignable(unsigned int *, unsigned int *, int);
 int expect_token(int);
 int unget_token(void);
 char ccm_raw_template_message(char *);

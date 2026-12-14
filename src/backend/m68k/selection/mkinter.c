@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
 #include "symbol_lookup.h"
@@ -12,7 +13,6 @@ extern char temporaries_closed;
 extern SdsSymbol *internal_symbol_tail;
 extern int return_label;
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *name, char, int);
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
 int mkinter(const SdsTypeHeader *source_header)
 {
   SdsSymbol *first_local;
@@ -43,7 +43,8 @@ int mkinter(const SdsTypeHeader *source_header)
   temporary->flags = SDS_SYMBOL_TEMPORARY | SDS_SYMBOL_LOCAL_OBJECT
                    | SDS_SYMBOL_REFERENCED | SDS_SYMBOL_SUPPRESS_OUTPUT;
   temporary_type = *source_header;
-  clear_qualifiers(&temporary_type, (char)(CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE), 3);
+  clear_qualifiers(&temporary_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
   temporary->type_header = temporary_type;
   temporary->declaration_block_scope = (unsigned int)scope;
   if ( move_to_function )

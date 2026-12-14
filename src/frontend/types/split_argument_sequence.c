@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 #include "expression_splitting.h"
 
@@ -14,7 +15,6 @@ int ccm1q_record_existing(int);
 void set_jump_target(int, int);
 SdsAction *bb_iexp_an(int, int, int);
 SdsAction *add_svstk_pop(int, int);
-int header_is_void(unsigned char *);
 int has_side_effects(int);
 SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction *split_item,
                                             SdsExpression *argument, int in_sequence)

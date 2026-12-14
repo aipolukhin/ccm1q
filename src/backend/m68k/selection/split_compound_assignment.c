@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
-int header_is_bit_field(unsigned char *header);
 int header_is_arithmetic(SdsTypeHeader *header);
 int header_is_pointer(SdsTypeHeader *header);
 int backend_type_class(SdsTypeHeader *header);

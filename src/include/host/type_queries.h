@@ -1,0 +1,22 @@
+#ifndef CCM1Q_TYPE_QUERIES_H
+#define CCM1Q_TYPE_QUERIES_H
+
+#include "../compiler_records.h"
+#include "../ccm1q_types.h"
+
+enum {
+  SDS_BASE_CODE_INDIRECT = 0x100,
+  SDS_BASE_CODE_FUNCTION = 0x200,
+  SDS_BASE_CODE_ARRAY = 0x300
+};
+
+/* The queries accept a type header or a record that begins with one. */
+int ccm_derivation_kind(const void *record);
+int header_is_void(const void *record);
+int header_is_bit_field(const void *record);
+int type_base_code(const void *record);
+int types_assignable(const void *target_header, const void *source_header, int mode);
+
+void clear_qualifiers(SdsTypeHeader *type, unsigned char base_mask, int derivation_mask);
+
+#endif

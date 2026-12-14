@@ -1,5 +1,6 @@
 /* Parse direct or copy initialization of an object and attach its construction expression to the local block or static initialization queue. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
@@ -30,7 +31,6 @@ SdsExpression *make_address_of_function(int value);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int next_token(void);
 int unget_token(void);
@@ -83,7 +83,8 @@ void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized)
     if (ccm_qualifier_test(&initializer_symbol->type_header, 0xc0, 3)) {
         SdsTypeHeader writable_type;
         ccm_header_base_step(&object_address->type_header, &writable_type);
-        clear_qualifiers(&writable_type, (char)0xc0, 3);
+        clear_qualifiers(&writable_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
         make_pointer_type(&writable_type, &object_address->type_header);
     }
 

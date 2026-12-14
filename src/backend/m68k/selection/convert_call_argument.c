@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -18,9 +19,7 @@ int argument_promotion_code(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int ccm_raw_template_message(char *Source);
 extern char str_argument_cannot_be_void[];
-int header_is_void(unsigned char *);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
-unsigned int clear_qualifiers(SdsTypeHeader *type_header, int, int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsTypeHeader signed_char_type_header;
@@ -135,7 +134,8 @@ SdsExpression *convert_call_argument(
     if ( compiler_options.dialect && cxx_passes_class_copy(&argument_type) )
     {
       if ( ccm_qualifier_test(&argument_type, 0xC0u, 3u) )
-        clear_qualifiers(&argument_type, 192, 3);
+        clear_qualifiers(&argument_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
       make_pointer_type(&argument_type, &argument_pointer_type);
       make_pointer_type(&signed_char_type_header, &byte_pointer_type);
       argument_temporary = (unsigned int *)make_temporary(&argument_pointer_type);

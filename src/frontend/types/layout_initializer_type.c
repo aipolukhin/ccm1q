@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 
-int type_base_code(unsigned char *);
 extern int cxx_constructor_initializer;
 extern int initializer_offset;
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);

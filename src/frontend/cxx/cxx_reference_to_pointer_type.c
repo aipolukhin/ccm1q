@@ -1,8 +1,8 @@
 /* Copies the derivation table and toggles the pointer and reference kind bits in the leading derivation. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_type)
 {
   int derivation_kind;

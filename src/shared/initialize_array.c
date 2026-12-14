@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
@@ -27,7 +28,6 @@ void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int 
 int cxx_is_constructed_aggregate(SdsTypeHeader *);
 unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 int next_token(void);
-int type_base_code(unsigned char *);
 unsigned int close_initializer_braces(int);
 int initialize_array(SdsTypeHeader *array_type)
 {

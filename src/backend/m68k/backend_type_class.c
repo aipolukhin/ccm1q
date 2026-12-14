@@ -1,8 +1,8 @@
 /* Determine the backend class from the base kind, storage size, signedness and pointer
  * derivations. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-int type_base_code(unsigned char *);
 int ccm1q_table_failure(char *Format, int);
 extern char str_tcode[];
 int backend_type_size_bytes(SdsTypeHeader *type_header);

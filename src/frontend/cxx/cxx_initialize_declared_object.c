@@ -1,5 +1,6 @@
 /* Builds constructor expressions for an object declaration and calls the destruction bookkeeping for its scope. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -14,7 +15,6 @@ SdsExpression *make_variable_node(int);
 SdsExpression *make_address_of(SdsExpression *);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *make_address_of_function(int);
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
@@ -79,7 +79,8 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
     }
     if ( ccm_qualifier_test(&type_header, 0xC0u, 3u) )
     {
-      clear_qualifiers(&type_header, 192, 3);
+      clear_qualifiers(&type_header, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
       make_pointer_type(&type_header, object_type);
     }
     if ( base_type_is_array(&type_header) )

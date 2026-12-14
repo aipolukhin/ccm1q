@@ -1,5 +1,6 @@
 /* Declares a member or friend function, handles constructor, destructor and conversion forms, records virtual overrides, and saves an inline or synthesized body. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "symbol_lookup.h"
@@ -26,7 +27,6 @@ extern SdsClassLookupState cxx_class_depth;
 extern char str_tag_name_mismatch_for_destructor[];
 extern char str_conversion_function_cannot_have_a[];
 extern SdsTypeHeader cxx_operator_type;
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -50,7 +50,6 @@ extern char str_friend_member_function_not_d[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_global_friend_prefix[];
 char cxx_report_overload_mismatch(SdsTypeHeader *, SdsTypeHeader *);
-int types_assignable(unsigned int *, unsigned int *, int);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char str_parameter_list_not_sufficiently_d[];
 int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);

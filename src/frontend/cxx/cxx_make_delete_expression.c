@@ -1,5 +1,6 @@
 /* Qualify the delete operand and select plain operator delete, a deleting destructor or array destruction. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 extern int cxx_suppress_lifetime_inlining;
 extern char str_operand_for_delete_must_be_poi[];
@@ -17,7 +18,6 @@ int cxx_type_needs_destruction(SdsTypeHeader *type_header);
 int is_struct_or_union_type(const SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor);
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int cxx_build_vector_destructor(unsigned int *object_expression, SdsTypeHeader *type_header, int destructor_flags);
@@ -47,7 +47,8 @@ SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_sco
 
     if (ccm_qualifier_test(&object_type, 0xc0, 3)) {
         SdsTypeHeader pointer_type;
-        clear_qualifiers(&object_type, (char)0xc0, 3);
+        clear_qualifiers(&object_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
         make_pointer_type(&object_type, &pointer_type);
         operand = backend_convert_expression_type(operand, &pointer_type);
     }

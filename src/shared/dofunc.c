@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "flow_blocks.h"
 #include "record_copy.h"
 #include "expression_splitting.h"
@@ -47,14 +48,12 @@ int report_format_0x12(char *Format, int);
 extern char str_interrupt_function_has_argu[];
 extern char identifier_text;
 extern char str_interrupt_function_has_non[];
-int header_is_void(unsigned char *);
 int listing_note_label(char *Buffer, int);
 extern char listing_open;
 int select_section(int);
 char *backend_save_operand_text(char *Source);
 unsigned char *gensym(unsigned int);
 char *lib_strcpy(char *Destination, const char *Source);
-int types_assignable(unsigned int *, unsigned int *, int);
 int ccm_new_internal_name_id(void);
 int put_export_line(char *Buffer);
 extern char current_storage_class;

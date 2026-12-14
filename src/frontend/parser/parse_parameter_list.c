@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
@@ -36,7 +37,6 @@ int cxx_parse_default_argument(SdsSymbol *, int);
 int nominal_record_unflagged(void);
 int unget_token(void);
 extern char str_missing_type_on_prototype_parame[];
-int header_is_void(unsigned char *);
 extern int identifier_pending;
 char *copy_token_name(void);
 extern char str_missing_parameter_after_comma[];

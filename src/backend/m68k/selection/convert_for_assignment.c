@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
@@ -9,7 +10,6 @@ SdsExpression *cxx_convert_pointer(SdsTypeHeader *, SdsExpression *, int);
 unsigned int diagnostic_context_text(int);
 int report_format_0x12(char *Format, int);
 extern char str_different_pointer_types[];
-unsigned int types_assignable(SdsTypeHeader *, SdsTypeHeader *, unsigned int);
 int ccm_header_is_integer(SdsTypeHeader *type_header);
 int header_is_pointer(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -18,7 +18,6 @@ int report_error_with_two_texts(char *Format, int, int);
 extern char str_no_conversion_to_defined[];
 unsigned int describe_type_text(SdsTypeHeader *);
 extern char str_invalid[];
-int type_base_code(unsigned char *);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 unsigned int convert_struct_value(SdsTypeHeader *type_header, SdsExpression **, int);
 SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index);

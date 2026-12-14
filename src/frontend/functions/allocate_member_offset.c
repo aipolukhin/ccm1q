@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "options_file.h"
 
@@ -11,7 +12,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_type_has_outermost_scope(void *descriptor, void *reference_record);
 extern SdsClassLookupState cxx_class_depth;
 int argument_promotion_code(SdsTypeHeader *type_header);
-int type_base_code(unsigned char *);
 extern short ccm_type_widths[];
 int low_part_offset(SdsTypeHeader *source_type, SdsTypeHeader *target_type);
 int enum_kind_code(SdsTypeHeader *type_header);

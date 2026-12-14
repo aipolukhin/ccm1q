@@ -1,5 +1,6 @@
 /* Build subtraction. A difference between pointers is expressed in elements. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
 unsigned char *decay_operand(unsigned char *);
@@ -15,7 +16,6 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 int ccm_raw_template_message(char *Source);
 extern char str_cannot_subtract_pointers_to_diff[];
 int make_int_constant(int);
-unsigned int types_assignable(SdsExpression *, SdsTypeHeader *, unsigned int);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 unsigned int make_negate(SdsExpression *node);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);

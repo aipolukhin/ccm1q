@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "bit_field_layout.h"
 #include "expression_operands.h"
@@ -9,7 +10,6 @@
 
 int ccm_template_error(char *Source);
 extern char str_initstr[];
-int type_base_code(unsigned char *);
 int accept_left_brace(void);
 void initialize_scalar(SdsTypeHeader *);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
@@ -34,14 +34,12 @@ int report_error_with_text(char *Format, int);
 extern char str_unknown_dimension_of_array_in[];
 int layout_initializer_type(SdsTypeHeader *type_header);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
-int header_is_bit_field(unsigned char *);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int expect_token(int);
 int peek_token(void);
 int header_is_function(SdsTypeHeader *type_header);
 extern char str_initstr_field[];
 void close_initializer_braces(int);
-int types_assignable(unsigned int *, unsigned int *, int);
 extern int initializer_symbol;
 void initialize_struct(SdsTypeHeader *struct_type)
 {

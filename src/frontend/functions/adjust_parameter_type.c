@@ -1,11 +1,10 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
 
 int ccm_raw_template_message(char *Source);
 extern char str_invalid_void_parameter[];
-int header_is_void(unsigned char *);
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_is_abstract_class(SdsTypeHeader *, int);
 extern char str_cannot_instantiate_abstract_clas[];

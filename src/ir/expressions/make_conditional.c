@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "expression_operands.h"
@@ -6,7 +7,6 @@
 unsigned char *decay_operand(unsigned char *);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-unsigned int types_assignable(SdsTypeHeader *, SdsTypeHeader *, int);
 int cxx_conditional_operands_are_void(SdsExpression **left, SdsExpression **right);
 int ccm_raw_template_message(char *Source);
 extern char str_different_structure_types_at[];
@@ -17,8 +17,6 @@ extern char str_invalid_type_combination_at[];
 int ccm_header_is_integer(SdsTypeHeader *type_header);
 int header_is_pointer(SdsTypeHeader *type_header);
 int derivation_has_kind16(SdsTypeHeader *type_header);
-int type_base_code(unsigned char *);
-int header_is_void(unsigned char *);
 int make_logical_not(unsigned char *);
 int make_ternary_node(char, int, int, int, int);
 SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value)

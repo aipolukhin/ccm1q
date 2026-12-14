@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
-int header_is_bit_field(unsigned char *);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];

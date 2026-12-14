@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 #include "expression_evaluation.h"
@@ -10,7 +11,6 @@ extern char str_remove_sides[];
 int dump_expression_node(int);
 SdsExpression *make_comma_expression(int, unsigned char *, unsigned char *);
 SdsExpression *backend_copy_expression_node(const void *);
-int header_is_void(unsigned char *);
 int has_side_effects(int);
 int make_temporary(SdsTypeHeader *type_header);
 SdsExpression *copy_expression_tree(unsigned int *);
@@ -29,7 +29,6 @@ int type_fits_register(SdsTypeHeader *type_header);
 int is_simple_address(int);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-int header_is_bit_field(unsigned char *);
 int is_foldable_leaf(int);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_class(SdsTypeHeader *type_header);

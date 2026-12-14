@@ -1,7 +1,7 @@
 /* Spells pointer, reference, array and function derivations in the conversion operator encoding. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 void cxx_prepend_conversion_indirection(char *, const char *, const char *, char);
 extern char str_cxx_conversion_pointer_owner_empty[];
 extern char str_cxx_conversion_pointer[];

@@ -1,10 +1,10 @@
 /* Recognizes the indirection of a symbol named this with a matching type. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char implicit_object_indirection_name[];
-int types_assignable(SdsTypeHeader *, SdsTypeHeader *, int);
 int cxx_is_this_indirection(int expression)
 {
   const SdsExpression *node = (const SdsExpression *)expression;

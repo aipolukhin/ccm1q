@@ -1,6 +1,7 @@
 /* Build an integer-valued comparison and fold cases that can be decided while
  * preserving operand effects. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "expression_operands.h"
@@ -13,7 +14,6 @@ extern short char_type_width;
 extern short short_type_width;
 extern short ccm_type_widths[];
 int make_logical_not(unsigned char *);
-int header_is_bit_field(unsigned char *);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int report_format_0x12(char *Format, int);
@@ -34,7 +34,6 @@ extern char str_invalid_types_for_compare[];
 int make_int_constant(int);
 int header_is_pointer(SdsTypeHeader *type_header);
 extern char str_comparing_different_pointer_type[];
-int types_assignable(unsigned int *, unsigned int *, int);
 int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExpression **left, SdsTypeHeader *right_type, SdsExpression **right);
 SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *left_operand, SdsExpression *right_operand)
 {

@@ -2,6 +2,7 @@
 
 
 #include "ccm_backend_views.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "template_output.h"
 #include "register_reuse.h"
@@ -42,7 +43,6 @@ extern short register_type_class_masks[];
 SdsExpression *backend_clone_expression_form(ccm1q_expression_view *, int);
 extern char split_constant_compound_assignments;
 int unary_float_conversion(int opcode, int type_class);
-int header_is_bit_field(unsigned char *);
 int operand_reusable(int);
 int rule_register_supports(int, char);
 int inst(SdsInstructionRule **records, SdsExpression *node, SdsInstructionRule *wanted_record, unsigned int class_size_or_flags);
@@ -75,7 +75,6 @@ void ccm_release_tree_registers(int);
 void ccm_header_base_step(SdsTypeHeader *source_type, SdsTypeHeader *conversion_type);
 SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 extern char str_bad_non_register_return[];
-int header_is_void(unsigned char *);
 extern unsigned int scratch_registers_used;
 extern unsigned int scratch_registers;
 int ccm_note_call_clobbers(void);

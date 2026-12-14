@@ -1,5 +1,6 @@
 /* Emit the assembler record for a symbol and its encoded type. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
@@ -27,7 +28,6 @@ int put_number(signed int);
 int decay_parameter_type(int);
 SdsObjectRecordHeader *reset_object_record_encoding(SdsObjectRecordHeader *);
 extern int encoded_name_length;
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 int backend_type_size_bytes(SdsTypeHeader *type_header);

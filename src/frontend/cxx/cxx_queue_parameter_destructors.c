@@ -1,5 +1,6 @@
 /* Builds destruction expressions for by-value class parameters, reverses their order and saves the number of queued expressions. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -11,7 +12,6 @@ SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *make_variable_node(int);
 SdsExpression *make_address_of(SdsExpression *);
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
@@ -71,7 +71,8 @@ int cxx_queue_parameter_destructors(void)
       if ( ccm_qualifier_test(&cursor->type_header, 0xC0u, 3u) )
       {
         copy_type_header(&parameter_type, &cursor->type_header);
-        clear_qualifiers(&parameter_type, 192, 3);
+        clear_qualifiers(&parameter_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
         make_pointer_type(&parameter_type, parameter_object_type);
       }
       member_record = cxx_find_class_destructor(declaring_class);

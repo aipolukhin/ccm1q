@@ -1,5 +1,6 @@
 /* Ranks an argument against a parameter type, including promotions, qualifying changes, matching function overloads and accessible base conversions. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
@@ -8,14 +9,10 @@ int derivation_has_kind8(SdsTypeHeader *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int header_is_function(SdsTypeHeader *);
 int base_type_is_array(unsigned char *);
-int types_assignable(unsigned int *, unsigned int *, int);
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
-int type_base_code(SdsTypeHeader *);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
-int ccm_derivation_kind(SdsTypeHeader *);
 int cxx_integral_promotion_code(SdsTypeHeader *);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);
-int header_is_void(unsigned char *);
 int backend_type_size_bytes(SdsTypeHeader *);
 int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *parameter_type, SdsExpression *argument)
 {

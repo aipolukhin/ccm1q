@@ -1,10 +1,10 @@
 /* Checks for copy construction, virtual structure or a nontrivial base or member after unwrapping array element types. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-int ccm_derivation_kind(SdsTypeHeader *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *);

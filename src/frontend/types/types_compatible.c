@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-int header_is_bit_field(unsigned char *);
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 int backend_type_class(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);

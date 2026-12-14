@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-int ccm_derivation_kind(SdsTypeHeader *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
 SdsSymbol *first_constructor_record(SdsSymbol *);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *);

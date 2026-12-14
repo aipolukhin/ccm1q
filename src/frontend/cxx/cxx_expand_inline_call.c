@@ -1,6 +1,7 @@
 /* Expand an inline call with up to eight arguments. Queue the callee and
    report a warning when the call stays out of line. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
@@ -33,7 +34,6 @@ SdsExpression *cxx_substitute_inline_arguments(SdsExpression *, SdsSymbol *const
 SdsExpression *make_int_constant(unsigned int);
 extern SdsTypeHeader void_type_header;
 int derivation_has_kind8(SdsTypeHeader *);
-int header_is_void(unsigned char *);
 SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 int cxx_argument_tree_count(const SdsExpression *);
 extern int cxx_suppress_lifetime_inlining;

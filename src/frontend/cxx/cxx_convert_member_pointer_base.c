@@ -1,5 +1,6 @@
 /* Selects the member-pointer representation and adjustment for conversion between a base and a derived class. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
@@ -8,7 +9,6 @@ extern char str_mptrcast[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_has_virtual_base(SdsSymbol *class_or_base);
 SdsExpression *cxx_build_member_pointer_conversion(SdsExpression *operand, SdsSymbol *source_class, SdsSymbol *target_class, unsigned int first_adjustment, unsigned int second_adjustment, int conversion_mode);
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 SdsExpression *cxx_convert_member_pointer_base(SdsExpression *operand, SdsSymbol *derived_class, SdsSymbol *base_record, int reverse_conversion);
 
 SdsExpression *cxx_convert_member_pointer_base(

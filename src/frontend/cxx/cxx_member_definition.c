@@ -1,5 +1,6 @@
 /* Resolves an out-of-class member definition, adjusts special-member declarations and checks the declaration against the class member. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -30,11 +31,9 @@ SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_deferred_definitions;
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 int base_type_is_array(SdsTypeHeader *);
 char report_error_with_text(char *Format, int);
 extern char str_type_mismatch_on[];
-int types_assignable(unsigned int *, unsigned int *, int);
 extern char str_not_static_or_function_memb[];
 extern char str_invalid_storage_class_for_member_2[];
 extern char str_static_members_can_be_defined_on[];

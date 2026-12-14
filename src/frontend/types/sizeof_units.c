@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-int ccm_derivation_kind(SdsTypeHeader *type_header);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern short function_pointer_width;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);

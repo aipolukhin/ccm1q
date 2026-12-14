@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "flow_blocks.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
@@ -140,8 +141,6 @@ extern char str_constructor_cannot_return_a_valu[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsTypeHeader return_type;
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
-int types_assignable(unsigned int *, unsigned int *, int);
-int type_base_code(SdsTypeHeader *type_header);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 extern char str_trying_to_return_const_as_a_non[];
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);

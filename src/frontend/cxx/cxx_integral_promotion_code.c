@@ -1,7 +1,7 @@
 /* Returns the scalar promotion code, including the signedness and width of bit-fields. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 
-int type_base_code(SdsTypeHeader *);
 unsigned char bit_field_kind_code(SdsTypeHeader *);
 extern short ccm_type_widths[];
 extern short int_type_width;

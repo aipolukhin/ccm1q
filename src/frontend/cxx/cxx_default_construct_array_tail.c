@@ -1,5 +1,6 @@
 /* Default-construct the uninitialized tail of a class array, then emit or queue the expression according to storage duration. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
@@ -23,7 +24,6 @@ SdsExpression *make_address_of_function(int value);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
@@ -58,7 +58,8 @@ void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int 
     SdsTypeHeader array_type;
     if (ccm_qualifier_test(element_type, 0xc0, 3)) {
         ccm_header_base_step(&tail_address->type_header, &array_type);
-        clear_qualifiers(&array_type, (char)0xc0, 3);
+        clear_qualifiers(&array_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
         make_pointer_type(&array_type, &tail_address->type_header);
     }
 

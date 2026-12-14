@@ -1,32 +1,19 @@
-#include "compiler_abi.h"
+#include "type_queries.h"
 
-int ccm_derivation_kind(int);
-int type_base_code(unsigned char *header_bytes)
+int type_base_code(const void *record)
 {
-  int kind;
+  const SdsTypeHeader *type = record;
+  int kind = ccm_derivation_kind(type);
+  int base = type->kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
 
-  kind = ccm_derivation_kind((int)header_bytes);
-  if ( kind )
-  {
-    if ( kind == 2 )
-    {
-      return 512;
-    }
-    else if ( kind == 3 )
-    {
-      return 768;
-    }
-    else
-    {
-      return 256;
-    }
-  }
-  else if ( (*header_bytes & 0xF) == 0xC )
-  {
-    return 10;
-  }
-  else
-  {
-    return *header_bytes & 0xF;
+  switch (kind) {
+  case 0:
+    return base == CCM1Q_TYPE_KIND_UNION ? CCM1Q_TYPE_KIND_STRUCT : base;
+  case SDS_DERIVATION_FUNCTION:
+    return SDS_BASE_CODE_FUNCTION;
+  case SDS_DERIVATION_ARRAY:
+    return SDS_BASE_CODE_ARRAY;
+  default:
+    return SDS_BASE_CODE_INDIRECT;
   }
 }

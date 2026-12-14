@@ -1,5 +1,6 @@
 /* Match instruction rules for the entire expression and materialize deferred operands. */
 #include "ccm_backend_views.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "template_output.h"
 #include "register_reuse.h"
@@ -52,7 +53,6 @@ int invalidate_memory_class(int write_type_class);
 void ccm_release_tree_registers(int);
 extern char str_return_from_inst_en_0x[];
 extern char str_paren_colon_newline[];
-int header_is_bit_field(unsigned char *);
 SdsReuseEntry *invalidate_flagged_expressions(unsigned short);
 extern char str_inst_data[];
 void strip_operators(ccm1q_expression_view *);

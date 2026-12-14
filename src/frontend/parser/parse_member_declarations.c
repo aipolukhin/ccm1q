@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 #include "frontend_scope.h"
@@ -81,7 +82,6 @@ int typedef_tag_type(unsigned int *, SdsTypeHeader *type_header);
 extern char str_static_members_not_allowed_for_l[];
 extern SdsScopeEntry *scope_stack_top;
 int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
-int type_base_code(unsigned char *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 void cxx_check_union_member(SdsTypeHeader *);

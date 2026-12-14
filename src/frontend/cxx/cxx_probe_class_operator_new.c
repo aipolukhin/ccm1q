@@ -1,5 +1,6 @@
 /* Finds viable class operator new overloads by their first formal parameter and counts the remaining formals. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsSymbol *cxx_operator_new_candidate;
@@ -11,7 +12,6 @@ int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, Sd
 extern SdsTypeHeader *cxx_operator_new_base_path;
 extern int cxx_operator_new_access;
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-int types_assignable(unsigned int *, unsigned int *, int);
 extern SdsTypeHeader *sizeof_result_type;
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);

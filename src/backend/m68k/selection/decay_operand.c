@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 
 void cxx_normalize_member_or_constant_operand(SdsExpression **);
-int type_base_code(unsigned char *);
 SdsExpression *take_address(SdsExpression *);
 int ccm_header_base_step(int, int);
 unsigned int make_pointer_type(unsigned char *, unsigned char *);

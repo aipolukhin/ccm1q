@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 #include "expression_splitting.h"
 #include "symbol_kinds.h"
 
 SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *, SdsAction *);
 int bbl_aexp(int, SdsExpression *);
-int header_is_void(unsigned char *);
 SdsExpression *make_logical_not(SdsExpression *);
 int bbl_ebcc(int, ccm1q_expression_view *, unsigned int *);
 int bbl_beg(int);

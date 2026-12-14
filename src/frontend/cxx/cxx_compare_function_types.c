@@ -1,12 +1,12 @@
 /* Compares formal parameter lists and optionally return types. Yields -1 for a parameter mismatch and 1 for a return-type mismatch. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 
 int header_is_function(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int types_assignable(unsigned int *, unsigned int *, int);
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved)
 {
   SdsSymbol *first_formals;

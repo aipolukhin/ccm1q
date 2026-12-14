@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 #include "register_reuse.h"
 
-int header_is_bit_field(unsigned char *header_bytes);
 int sizeof_units(SdsTypeHeader *type_header);
 extern SdsReuseEntry *reuse_entries;
 extern unsigned int register_masks[24];

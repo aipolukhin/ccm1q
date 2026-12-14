@@ -1,8 +1,8 @@
 /* Extract the owner and step of an eligible compound increment. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
-int header_is_bit_field(const SdsTypeHeader *type);
 int header_is_pointer(SdsTypeHeader *type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_scalar(SdsTypeHeader *type);

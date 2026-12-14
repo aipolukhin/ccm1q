@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "frontend_scope.h"
 #include "symbol_lookup.h"
 #include "scanner_tokens.h"
@@ -63,12 +64,10 @@ int global_register_number(const char *name);
 extern char str_global_register_not_defined_on_c[];
 int ccm_find_internal_symbol(char);
 extern char str_type_mismatch_on[];
-int types_assignable(unsigned int *target, unsigned int *source, int mode);
 extern char str_inconsistent_linkage_for[];
 int cxx_linkage_differs(SdsSymbol *);
 extern char str_identifier_redefined[];
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
-int type_base_code(unsigned char *);
 int cxx_class_has_constructor(const SdsTypeHeader *);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int type_alignment(SdsTypeHeader *type_header);

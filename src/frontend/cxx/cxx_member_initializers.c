@@ -1,5 +1,6 @@
 /* Parse and qualify the constructor initializer list, build base and member initialization expressions, and check remaining subobjects. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -52,7 +53,6 @@ SdsExpression *make_indirection(SdsExpression *operand);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_type);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
@@ -201,7 +201,8 @@ static SdsExpression *build_member_initializer(SdsSymbol *member, SdsExpression 
     if (derivation_has_kind8(&member_type))
         cxx_reference_to_pointer_type((unsigned int *)&member_type, (int)&member_type);
     if (ccm_qualifier_test(&member_type, 0xc0, 3))
-        clear_qualifiers(&member_type, (char)0xc0, 3);
+        clear_qualifiers(&member_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
     SdsExpression *address = cxx_make_offset_argument_pair(object, member->payload, &member_type);
     if (cxx_is_constructed_aggregate(&member_type))
         return cxx_build_object_initialization(&member_type, address, arguments, 0, 0);

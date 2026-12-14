@@ -1,5 +1,6 @@
 /* Normalize compatible pointer operands and lower member-pointer comparisons before generic comparison construction. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
@@ -9,8 +10,6 @@ extern char str_invalid_member_pointer_compariso[];
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int ccm_header_is_integer(SdsTypeHeader *type_header);
 int header_is_pointer(SdsTypeHeader *type_header);
-int type_base_code(SdsTypeHeader *type_header);
-int types_assignable(unsigned int *target_header, unsigned int *source_header, int mode);
 int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);

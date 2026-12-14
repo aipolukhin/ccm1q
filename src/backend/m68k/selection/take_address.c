@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
-int type_base_code(unsigned char *);
 int ccm_raw_template_message(char *source);
 extern char str_cannot_take_address_of_field[];
 int make_int_constant(int value);

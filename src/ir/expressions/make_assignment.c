@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "options_file.h"
 #include "expression_operands.h"
 #include "symbol_kinds.h"
@@ -7,12 +8,10 @@ unsigned char *decay_operand(unsigned char *);
 int ccm_raw_template_message(char *Source);
 extern char str_incompatible_type_right_side_i[];
 int make_int_constant(int);
-int header_is_void(unsigned char *);
 extern char str_invalid_left_side_for_assignment[];
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int cxx_is_class_conditional(const SdsExpression *);
 extern char str_no_conversion_to_enumeration_typ[];
-int type_base_code(unsigned char *);
 SdsExpression *cxx_member_address(SdsExpression *);
 int make_indirection(unsigned char *);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
@@ -56,7 +55,6 @@ extern SdsTypeHeader shift_count_type;
 extern char str_op_assign_or[];
 extern char str_op_assign_xor[];
 extern char str_op_assign_and[];
-int header_is_bit_field(unsigned char *);
 extern int low_bit_masks[34];
 int ccm_template_error(char *Source);
 extern char str_bassign[];

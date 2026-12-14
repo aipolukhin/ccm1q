@@ -1,5 +1,6 @@
 /* Parse an optional placement list, type and initializer for new. Build scalar or vector allocation and any guarded initialization. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
@@ -40,7 +41,6 @@ SdsExpression *make_binary_expression(int operation, SdsExpression *left, SdsExp
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char qualifier_mask, int derived_kind_mask);
 SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type);
 int cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeader *type_header, int construction_mode, unsigned int existing_arguments);
 SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
@@ -56,7 +56,6 @@ char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, Sds
 char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsExpression *cxx_build_default_new_constructor(SdsTypeHeader *object_type, SdsExpression *object_address);
-int header_is_void(unsigned char *header_bytes);
 SdsExpression *make_comma_expression(int operation, SdsExpression *left, SdsExpression *right);
 SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
 int is_struct_or_union_type(const SdsTypeHeader *source_type);
@@ -106,7 +105,8 @@ SdsExpression *cxx_parse_new_expression(int global_scope)
         return build_plain_allocation(&object_type, size, placement_arguments, initializer, global_scope);
 
     if (ccm_qualifier_test(&object_type, 0xc0, 3))
-        clear_qualifiers(&object_type, (char)0xc0, 3);
+        clear_qualifiers(&object_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
     if (!base_type_is_array(&object_type))
         return build_class_allocation(&object_type, placement_arguments, initializer, global_scope);
 
@@ -261,7 +261,8 @@ static SdsExpression *build_plain_allocation(SdsTypeHeader *object_type, SdsExpr
     copy_type_header(&writable_pointer_type, &allocation->type_header);
     copy_type_header(&result_type, &writable_pointer_type);
     if (ccm_qualifier_test(object_type, 0xc0, 3)) {
-        clear_qualifiers(object_type, (char)0xc0, 3);
+        clear_qualifiers(object_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
         make_pointer_type(object_type, &writable_pointer_type);
         copy_type_header(&allocation->type_header, &writable_pointer_type);
     }
