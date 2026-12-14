@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "declarator_types.h"
 #include "record_copy.h"
@@ -7,14 +8,12 @@
 #include "options_file.h"
 
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
-int ccm_raw_template_message(char *Source);
 extern char str_type_definition_not_allowed_in_t[];
 int adjust_parameter_type(SdsTypeHeader *type_header);
 extern char str_invalid_class_for_parameter[];
 int listing_note_label(char *Buffer, int);
 extern char identifier_text;
 extern char listing_open;
-int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
 extern char str_parameter_omitted[];
 int next_token(void);

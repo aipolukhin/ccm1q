@@ -1,5 +1,6 @@
 /* Resolve an inherited member and redeclare its access in the derived class. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 
 extern int identifier_pending;
@@ -11,9 +12,6 @@ extern char str_overloaded_varying_access[];
 extern char str_not_base_member[];
 extern char str_not_a_base_class_of[];
 SdsSymbol *cxx_resolve_accessible_base_path(int, SdsSymbol *, int *, int *);
-char ccm_raw_template_message(char *);
-char report_error_with_text(char *, int);
-char report_error_with_two_texts(char *, int, int);
 char *cxx_class_name_text(SdsSymbol *);
 int header_is_function(SdsTypeHeader *);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);

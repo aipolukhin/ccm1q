@@ -1,17 +1,16 @@
 /* Promote the value for a left or right shift, then convert the shift count for the
  * target. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 extern SdsTypeHeader shift_count_type;
-int report_warning_with_value(char *Format, int);
 extern char str_shift_amount_should_be_between_0[];
 extern int low_bit_masks[34];
 void normalize_constant(SdsExpression *node);
-int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_lshift;
 extern char str_op_rshift;

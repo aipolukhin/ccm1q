@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "bitmap.h"
 #include "liveness_actions.h"
@@ -9,10 +10,8 @@
 
 int item_tree(int statement);
 int push_diagnostic_position(int position);
-int report_warning_with_text(char *format, int);
 extern char unused_value_warning;
 int pop_diagnostic_position(void);
-int warning_enabled(int, const char *, ...);
 int refind_item_objects(void *, SdsExpression *);
 int lib_printf(const char *const format, ...);
 extern char str_deadcode_removal[];

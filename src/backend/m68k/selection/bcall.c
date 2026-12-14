@@ -9,14 +9,10 @@ extern int diagnostic_function_symbol;
 extern char str_empty_name;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_bcall_no_barg[];
-int report_format2_0x1b(char *Format, int, int);
 extern char str_without_prototype;
 extern char str_call[];
-unsigned int warning_enabled(unsigned int, const char *, ...);
 SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-unsigned int diagnostic_context_text(int);
-int report_format_0x12(char *Format, int);
 extern char str_too_few_arguments[];
 extern char str_empty_name_3;
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
@@ -25,7 +21,7 @@ int cxx_expand_inline_call(SdsExpression **, SdsExpression *, SdsTypeHeader *);
 extern int function_call_count;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
 {
-  int diagnostic_prefix;
+  const char *diagnostic_prefix;
   int saved_diagnostic_symbol;
   int pushed_argument_bytes;
   char *callee_name;
@@ -81,7 +77,7 @@ SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node)
       if ( parameter_cursor->record_class != SDS_SYMBOL_FORMAL_END )
       {
         diagnostic_prefix = diagnostic_context_text(-1);
-        report_format_0x12(str_too_few_arguments, diagnostic_prefix);
+        report_format_0x12(str_too_few_arguments, (int)diagnostic_prefix);
       }
     }
   }

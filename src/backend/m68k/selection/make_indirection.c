@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "options_file.h"
 #include "type_queries.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int ccm_raw_template_message(char *message);
 extern char str_cannot_access_zero_sized_object[];
 int sizeof_units(SdsTypeHeader *type_header);
 extern char str_need_pointer_operand_for_o_3[];

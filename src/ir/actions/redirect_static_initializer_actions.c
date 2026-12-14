@@ -5,7 +5,6 @@
 #include "ir_action_codes.h"
 
 extern int statement_kinds_seen;
-char ccm_raw_template_message(char *Source);
 extern char str_invalid_static_initializer_2[];
 extern char second_frame_used;
 extern char third_frame_used;

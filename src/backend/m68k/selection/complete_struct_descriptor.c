@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern char unnamed_incomplete_type_text;
 
 enum { SDS_TAG_HAS_NAME = 0x40 };
 unsigned int describe_type_text(SdsTypeHeader *);
-int report_error_with_two_texts(char *Format, int, int);
 extern char str_not_completely_defined[];
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header)
 {

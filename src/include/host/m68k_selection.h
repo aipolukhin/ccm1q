@@ -27,6 +27,17 @@ int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request
 int emit_instruction(SdsInstructionRule **rule_list, SdsExpression *node,
          SdsInstructionRule *wanted_rule, unsigned int flags);
 void prepare_expression_operands(SdsExpression *node);
+extern SdsExpression *codegen_expression_root;
+
+typedef void (*SdsTemporaryRegisterVisitor)(SdsExpression *node, int assignment_destination);
+void ccm_walk_temporary_register_nodes(SdsExpression *node, SdsTemporaryRegisterVisitor visit_register,
+                                       int assignment_destination);
+void ccm_release_tree_registers(SdsExpression *tree);
+void ccm_release_node_register(SdsExpression *node, int assignment_destination);
+unsigned int ccm_release_register(int register_id);
+void ccm_spill_if_conflicting(SdsExpression *node, int assignment_destination);
+void backend_materialize_expression(SdsExpression *node, int mode);
+int register_class_conversion(int first_type_class, int second_type_class);
 
 
 SdsExpression *find_register_node(SdsExpression *tree, int wanted_register);

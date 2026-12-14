@@ -1,5 +1,6 @@
 /* Checks overloadable operator declarations, including member-only cases, arity rules and allocation or deallocation signatures. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "type_queries.h"
 #include "symbol_kinds.h"
@@ -7,7 +8,6 @@
 
 int header_is_function(SdsTypeHeader *type_header);
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-char ccm_raw_template_message(char *Source);
 extern char str_member_operator_function_cannot_b[];
 extern int cxx_operator_symbol;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -17,7 +17,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsSymbol *cxx_current_class;
 extern char str_conversion_operator_must_be_memb[];
 extern char str_wrong_number_of_arguments_for_op[];
-char report_error_with_text(char *Format, int);
 extern char str_must_be_member_function[];
 extern char identifier_text;
 extern char str_invalid_return_type_for_operato[];

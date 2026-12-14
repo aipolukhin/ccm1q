@@ -2,7 +2,6 @@
 
 int lib_sprintf(char *buffer, const char *format, ...);
 extern char diagnostic_message[];
-char report_diagnostic(unsigned int flags);
 
 char report_fatal_with_text(char *format, const char *text)
 {

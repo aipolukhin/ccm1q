@@ -1,12 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "options_file.h"
 
 int push_diagnostic_position(int);
 extern int unreachable_last_line;
-int report_warning_with_text(char *Format, int);
 extern char unreachable_code_warning;
 extern char unreachable_warning_context;
-int warning_enabled(int, char *, ...);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_from_lines_to[];
 extern int unreachable_first_line;

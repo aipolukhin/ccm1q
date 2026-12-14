@@ -1,11 +1,11 @@
 /* Appends enclosing classes recursively, then adds the class to the active lookup scopes. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-char ccm_raw_template_message(char *Source);
 extern char str_maximum_number_of_class_qualifie[];
 SdsClassLookupState *cxx_push_class_scope(SdsClassLookupState *lookup_state, SdsSymbol *class_record)
 {

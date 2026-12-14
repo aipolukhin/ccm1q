@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "options_file.h"
 
 extern char compile_abort_reported;
-int ccm_raw_template_message(char *Source);
 extern char str_compile_aborted[];
 _Noreturn void lib_longjmp(jmp_buf Buf, int Value);
 extern jmp_buf compile_abort_jump;

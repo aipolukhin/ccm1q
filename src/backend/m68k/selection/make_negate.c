@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
@@ -6,7 +7,6 @@
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 unsigned int negate_fp(unsigned int *, unsigned int *);
 void normalize_constant(SdsExpression *node);
-int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_negate[];
 SdsExpression *make_negate(SdsExpression *operand)

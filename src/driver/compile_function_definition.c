@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "driver_diagnostics.h"
 #include "instruction_rules.h"
 #include "function_codegen.h"
@@ -47,7 +48,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_dofunc_no_barg[];
 unsigned int unmark_parameters(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int report_format_0x12(char *Format, int);
 extern char str_interrupt_function_has_argu[];
 extern char identifier_text;
 extern char str_interrupt_function_has_non[];
@@ -66,7 +66,6 @@ int backend_type_class(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
 SdsExpression *make_register_pointer_node(unsigned int register_id, SdsTypeHeader *source);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
-extern SdsTypeHeader *codegen_expression_root;
 void ccm_spill_all_temporaries(void);
 int bb_beg(void);
 int add_entry_action(SdsBasicBlock *block);
@@ -79,7 +78,6 @@ int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allo
 SdsAction *add_nop(void);
 SdsAction *add_param_convert(void);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
-int report_error_with_text(char *Format, int);
 extern char str_inconsistent_linkage_for[];
 int cxx_linkage_differs(SdsSymbol *);
 int put_internal_label(unsigned int);
@@ -91,10 +89,8 @@ extern char str_dofunc_no_barg2[];
 unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
 int descriptor_count_applies(unsigned int flags_and_parameter_count);
-int report_format2_0x1b(char *Format, int, int);
 extern char str_without_prototype;
 extern char str_definition_2[];
-int warning_enabled(int, char *, ...);
 extern SdsClassLookupState cxx_class_depth;
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char prototype_exempt_name[];
@@ -104,7 +100,6 @@ int header_is_function(SdsTypeHeader *type_header);
 extern char str_identifier_redefined[];
 extern char str_definition_4[];
 extern char prototype_exempt_name_2[];
-int ccm_raw_template_message(char *Source);
 extern char str_function_definition_not_same_as_d[];
 int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *, int, int);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
@@ -112,7 +107,6 @@ extern int token_position;
 extern char labels_used;
 int ccm_install_internal_symbol(int, int);
 extern int diagnostic_function_symbol;
-unsigned int diagnostic_context_text(int);
 extern char str_argument_names_required_in_fu[];
 extern char str_dofunc_lsdtlist[];
 extern int cxx_local_static_dtors;
@@ -130,9 +124,7 @@ void cxx_finish_destructor_body(void);
 SdsSymbol *cxx_this_symbol(void);
 SdsExpression *make_variable_node(int);
 int bb_eret(SdsExpression *);
-int report_message_0x12(char *Source);
 extern char str_no_return_value_at_closing_brace[];
-int report_warning_with_text(char *Format, int);
 extern char implicit_int_return_warning;
 extern char missing_return_warning;
 unsigned int return_memory_without_value(int);
@@ -360,7 +352,7 @@ compare_definition_with_declaration:
 
 static void check_function_parameter_names(SdsFunctionDescriptor *function_descriptor)
 {
-  int argument_context_text;
+  const char *argument_context_text;
   int argument_index;
   SdsSymbol *current_record;
   int diagnostic_symbol_before_definition;
@@ -379,7 +371,7 @@ static void check_function_parameter_names(SdsFunctionDescriptor *function_descr
       if ( !current_record->name[0] )
       {
         argument_context_text = diagnostic_context_text(argument_index);
-        report_error_with_text(str_argument_names_required_in_fu, argument_context_text);
+        report_error_with_text(str_argument_names_required_in_fu, (int)argument_context_text);
       }
     }
   }
@@ -675,8 +667,6 @@ static void generate_function_body(SdsBasicBlock *first_block)
 
 static int finish_register_allocation(SdsFunctionDescriptor *function_descriptor)
 {
-  const char *warning_argument_1;
-  const char *warning_argument_2;
   int frame_locals;
   unsigned char register_index;
   SdsSymbol *current_record;
@@ -707,10 +697,10 @@ static int finish_register_allocation(SdsFunctionDescriptor *function_descriptor
     }
     else if ( current_record->record_class == SDS_SYMBOL_FRAME_OBJECT || current_record->record_class == SDS_SYMBOL_REGISTER_OBJECT || current_record->record_class == SDS_SYMBOL_SPLIT_OBJECT )
     {
-      if ( warning_enabled(compiler_options.additional_warning_level, str_unused_symbol_in_function, warning_argument_1, warning_argument_2) && (current_record->flags & 0x40000A) == 0 )
+      if ( warning_enabled(compiler_options.additional_warning_level, str_unused_symbol_in_function) && (current_record->flags & 0x40000A) == 0 )
         report_format2_0x1b(str_unused_symbol_in_function, (int)current_record->name, (int)current_function_symbol->name);
       if ( compiler_options.allocate_registers_by_frequency
-        && warning_enabled(compiler_options.additional_warning_level, str_unreachable_symbol_in_funct, warning_argument_1, warning_argument_2)
+        && warning_enabled(compiler_options.additional_warning_level, str_unreachable_symbol_in_funct)
         && (current_record->flags & 2) != 0
         && (current_record->flags & 0xC00000) == 0 )
       {
@@ -828,7 +818,7 @@ static void prepare_function_result(void)
       return_location = make_register_pointer_node(return_rule->opcode_dependent_aux, &return_type);
       tmpreg(return_rule, 0);
       frame_pointer_mode = SDS_FRAME_POINTER_REQUIRED;
-      codegen_expression_root = &return_location->type_header;
+      codegen_expression_root = return_location;
       ccm_spill_all_temporaries();
     }
   }

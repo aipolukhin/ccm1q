@@ -22,7 +22,6 @@ extern int identifier_pending;
 int next_token(void);
 unsigned int clear_unreachable_statement(int);
 extern char identifier_text;
-int report_error_with_text(char *Format, int);
 extern char str_statement_label_already_use[];
 int bb_beg(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
@@ -50,7 +49,6 @@ unsigned int place_new_label(int);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
 extern int single_expression_record;
 SdsAction *add_statement_expression(int);
-char ccm_pragma_warning(char *Source);
 extern char no_effect_warning;
 int expect_token(int);
 int cxx_declaration_follows(int, int);
@@ -60,12 +58,9 @@ int scope_bytes_above(int);
 extern short break_scope_depth;
 void cxx_emit_scope_destructors(int);
 int new_label_symbol(int);
-int ccm_raw_template_message(char *Source);
 extern char str_break_found_outside_all_switches[];
 extern char str_jump_past_initializer[];
-int report_warning_with_values(char *Format, int, int);
 extern char unreachable_case_warning[];
-int warning_enabled(int, char *, ...);
 int fits_unsigned(int, int);
 int fits_signed(int, int);
 extern char str_case_value_or_default_already_us[];
@@ -83,7 +78,6 @@ extern char str_statement_after_cannot_be_d[];
 extern char keyword_do_text[];
 SdsExpression *parse_parenthesized_condition(int flags);
 void cxx_convert_condition(SdsExpression **, char);
-int report_syntax_error(char *Source);
 extern char str_missing_while_for_do_stateme[];
 int bb_ebcc(SdsExpression *);
 SdsAction *add_scope_begin(void);
@@ -103,9 +97,7 @@ extern char keyword_if_text[];
 extern char keyword_else_text[];
 extern char str_missing_return_expression[];
 extern int cxx_function_record;
-int report_warning_with_text(char *Format, int);
 extern char implicit_int_return_warning;
-int report_message_0x12(char *Source);
 extern char str_return_without_expression[];
 void cxx_finish_destructor_body(void);
 SdsSymbol *cxx_this_symbol(void);
@@ -270,8 +262,6 @@ static unsigned int parse_break_statement(unsigned int statement_flags)
 static unsigned int parse_case_statement(unsigned int statement_flags, unsigned int controlled_statement)
 {
   SdsExpression *case_expression;
-  int warning_argument_1;
-  int warning_argument_2;
   int case_count_before;
   int case_value_extended;
   int case_width_mask;
@@ -312,7 +302,7 @@ static unsigned int parse_case_statement(unsigned int statement_flags, unsigned 
             active_switch.value = backend_convert_expression_type(node, &active_switch.case_type);
             active_switch.block->branch_expression = active_switch.value;
           }
-          if ( warning_enabled(compiler_options.additional_warning_level, unreachable_case_warning, warning_argument_1, warning_argument_2) )
+          if ( warning_enabled(compiler_options.additional_warning_level, unreachable_case_warning) )
             report_warning_with_values(unreachable_case_warning, case_value, case_value);
         }
         copy_type_header(&target_type, &active_switch.case_type);

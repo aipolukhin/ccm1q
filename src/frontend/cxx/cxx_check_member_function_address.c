@@ -5,8 +5,6 @@
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
-char *diagnostic_context_text(int);
-char report_error_with_text(char *, int);
 extern char str_cannot_use_static_member_funct[];
 extern char str_cannot_take_address_of_destruc[];
 extern char str_cannot_use_nonstatic_member_fu[];

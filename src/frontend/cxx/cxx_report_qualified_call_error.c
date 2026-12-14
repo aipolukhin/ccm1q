@@ -1,5 +1,6 @@
 /* Qualifies the reported function name against its declaring scope and emits the formatted call diagnostic. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
@@ -11,7 +12,6 @@ extern SdsClassLookupState name_lookup_cache;
 char cxx_append_identifier_component(char *name_component);
 extern char identifier_text_second[];
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
-char report_error_with_text(char *Format, int);
 char cxx_report_qualified_call_error(SdsSymbol *callee_record, char *message_format, SdsTypeHeader *object_type)
 {
   SdsTypeDescriptor *receiver_class;

@@ -1,9 +1,9 @@
 /* Diagnose an unsupported template declaration and skip to its terminator. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_tokens.h"
 
 int next_token(void);
-char ccm_raw_template_message(char *message);
 extern char str_missing_2[];
 extern char str_template_declarations_not_proces[];
 int cxx_skip_unsupported_template(void);

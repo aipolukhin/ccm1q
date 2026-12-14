@@ -6,7 +6,6 @@
 
 unsigned int find_conversion_operator(int, int, int *, unsigned char *, int *);
 char *cxx_class_name_text(SdsSymbol *);
-char report_error_with_text(char *Format, int);
 extern char str_ambiguous_conversions_from_class[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;

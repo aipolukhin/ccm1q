@@ -1,5 +1,6 @@
 /* Select multiplication after converting both operands to a common type. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 
@@ -11,7 +12,6 @@ int integer_kind_code(SdsTypeHeader *);
 int fits_kind(int value, int width, int signed_kind);
 extern int integer_kind_list[5];
 SdsExpression *make_binary_converted(int opcode, SdsExpression *left, SdsExpression *right);
-int report_error_with_text(char *format, int);
 extern char str_invalid_type_for[];
 extern char str_op_mul[];
 

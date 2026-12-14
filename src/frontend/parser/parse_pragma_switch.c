@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_tokens.h"
 #include "switch_strategy.h"
 
 short expect_pragma_open(void);
 short ccm_scan_token(unsigned int *, int);
 unsigned int copy_token_text(unsigned int *, unsigned char *, int);
-int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_argument[];
 extern char str_invalid_pragma_delimeter[];
 short expect_pragma_close(void);

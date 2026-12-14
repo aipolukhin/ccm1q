@@ -1,5 +1,6 @@
 /* Build division and use a shift sequence for eligible power-of-two divisors. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -9,10 +10,8 @@ int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_
 int nonzero(unsigned int *);
 int ccm_divide_fp(unsigned int *, int, int);
 void normalize_constant(SdsExpression *node);
-int ccm_raw_template_message(char *Source);
 extern char str_cannot_divide_by_zero[];
 int *power_of_two(int);
-int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_div[];
 SdsExpression *make_division_expression(SdsExpression *dividend_operand, SdsExpression *divisor_operand, int exact_division)

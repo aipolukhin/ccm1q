@@ -10,8 +10,6 @@ SdsExpression *backend_copy_expression_node(const void *);
 extern int clone_dependency_mask;
 extern unsigned int register_masks[24];
 extern int registers_taken;
-void ccm_walk_temporary_register_nodes(int, void (*)(int, int), int);
-void backend_materialize_expression(SdsExpression *node, int mode);
 int backend_type_class(SdsTypeHeader *type_header);
 extern char clone_memory_class;
 unsigned int alias_class_merge(int, int);
@@ -74,7 +72,7 @@ SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tr
     }
     else
     {
-      ccm_walk_temporary_register_nodes((int)clone_source, (void (*)(int, int))backend_materialize_expression, 0);
+      ccm_walk_temporary_register_nodes(clone_source, backend_materialize_expression, 0);
     }
   }
   node_copy = backend_copy_expression_node(clone_source);

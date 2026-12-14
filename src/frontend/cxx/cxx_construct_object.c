@@ -1,5 +1,6 @@
 /* Parse direct or copy initialization of an object and attach its construction expression to the local block or static initialization queue. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -17,7 +18,6 @@ extern char str_cannot_use_initializer_with_a_2[];
 extern char str_constructor_conversion_ambiguity[];
 int base_type_is_array(SdsTypeHeader *type_header);
 int layout_initializer_type(SdsTypeHeader *type_header);
-char ccm_raw_template_message(char *message);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_begin_full_expression(void);
 SdsExpression *make_variable_node(int symbol_entry);
@@ -39,7 +39,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot, int build_copy, unsigned int *ambiguous_out);
 int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **node_slot);
 char *cxx_class_name_text(SdsSymbol *class_record);
-char report_error_with_text(char *format, int reported_text);
 SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpression *source_expression);
 SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "target_profile.h"
 #include "instruction_rules.h"
 #include "inline_assembly.h"
@@ -31,7 +32,6 @@ extern short function_pointer_width;
 extern char str_optbrl[];
 char *target_name_text(unsigned short);
 extern short target_magic;
-int report_format_0x12(char *Format, int);
 extern char str_code_for_a_function_must_fit_i[];
 extern const char a6_local_equate_prefix_text[];
 extern const char a6_local_equate_suffix_text[];

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "declarator_types.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -10,7 +11,6 @@ unsigned int parse_unary_value(int);
 unsigned int make_unary_plus(SdsExpression *node);
 int cxx_resolve_unary_operator(int, SdsExpression **, unsigned char *, int);
 unsigned int make_negate(SdsExpression *node);
-int ccm_raw_template_message(char *Source);
 extern char str_cannot_take_the_address_of_a_cas[];
 unsigned int make_address_of(SdsExpression *);
 unsigned int make_address_of_function(SdsExpression *);

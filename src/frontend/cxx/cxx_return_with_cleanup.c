@@ -1,12 +1,11 @@
 /* Prepares a reference or object return value, preserves it across temporary destruction, and emits the cleanups for scopes being left. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 
-char ccm_raw_template_message(char *);
 extern char str_returning_reference_to_temporary[];
-char report_message_0x12(char *);
 extern char str_returning_reference_to_auto[];
 int derivation_has_kind8(SdsTypeHeader *);
 int cxx_passes_class_copy(const SdsTypeHeader *);

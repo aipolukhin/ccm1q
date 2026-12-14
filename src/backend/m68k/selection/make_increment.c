@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -7,7 +8,6 @@
 SdsExpression *cxx_member_address(SdsExpression *);
 int ispvol(SdsTypeHeader *source);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-int ccm_raw_template_message(char *Source);
 extern char str_invalid_operand_for_or[];
 int header_is_scalar(SdsTypeHeader *type_header);
 int derivation_has_kind16(SdsTypeHeader *type_header);

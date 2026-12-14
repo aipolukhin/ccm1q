@@ -21,7 +21,6 @@ SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text[256];
 char *cxx_class_name_text(SdsSymbol *class_record);
-char report_error_with_two_texts(char *Format, int, int);
 extern char str_virtual_function_is_amb[];
 int cxx_resolve_virtual_override(SdsSymbol *lookup_class, SdsSymbol **, SdsSymbol **, SdsTypeHeader *requested_type, SdsSymbol **, int);
 extern char str_vt_gen_2[];

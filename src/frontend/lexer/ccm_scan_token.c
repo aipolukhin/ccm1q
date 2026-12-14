@@ -1,6 +1,7 @@
 /* Scan the next token into its source record. Ordinary and wide literals share the
  * text writers. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_character_classes.h"
 #include "scanner_tokens.h"
 #include "scanner_text.h"
@@ -27,7 +28,6 @@ int copy_number_text(const SdsScannedTokenText *token, int first_character);
 extern char scanning_header_name;
 int dialect_option(void);
 void out_token(unsigned int *token);
-int ccm_raw_template_message(char *Source);
 extern char str_illegal_newline_in_header_file_n[];
 short ccm_scan_token(unsigned int *token, int mode)
 {

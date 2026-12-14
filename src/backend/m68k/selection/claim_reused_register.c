@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "compiler_operators.h"
 
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 extern int registers_taken;
 extern unsigned int register_masks[24];
-void ccm_release_tree_registers(int);
 int claim_reused_register(int claimed_node, short claimed_register, int keep_registers)
 {
   SdsInstructionRule register_rule;
@@ -18,7 +18,7 @@ int claim_reused_register(int claimed_node, short claimed_register, int keep_reg
       register_rule.opcode_dependent_aux = claimed_register;
       tmpreg(&register_rule, 0);
     }
-    ccm_release_tree_registers(claimed_node);
+    ccm_release_tree_registers(node);
   }
   node->opcode = EXPR_REGISTER;
   node->register_id = claimed_register;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "expression_operands.h"
 #include "register_reuse.h"
 
@@ -7,7 +8,6 @@ extern unsigned int register_masks[24];
 extern unsigned int ccm_busy_register_mask;
 extern int compare_saw_volatile;
 int tree_uses_register_mask(int tree, int register_id);
-extern SdsTypeHeader *codegen_expression_root;
 
 static int register_entry_matches(SdsExpression *tree, int register_id)
 {

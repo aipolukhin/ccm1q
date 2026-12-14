@@ -1,5 +1,6 @@
 /* Calls a matching copy operation or synthesizes the required memberwise copy. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 
@@ -10,7 +11,6 @@ SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 unsigned int cxx_has_virtual_base(SdsSymbol *record);
 extern int copy_operation_synthesis_state;
 char *cxx_class_name_text(SdsSymbol *class_record);
-char report_error_with_two_texts(char *Format, int, int);
 extern char str_for_class_is_not_accessi[];
 extern char str_assignment_operator_4[];
 extern char str_copy_constructor_4[];

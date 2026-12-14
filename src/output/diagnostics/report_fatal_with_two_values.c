@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char diagnostic_message;
-char report_diagnostic(unsigned int);
 char report_fatal_with_two_values(char *format, int first_value, int second_value)
 {
   lib_sprintf(&diagnostic_message, format, first_value, second_value);

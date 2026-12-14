@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 extern int source_position_stack[];
 extern int source_position_depth;
@@ -8,7 +9,6 @@ int lib_filbuf(FILE *File);
 extern FILE *physical_source_stream;
 extern int source_at_line_start;
 int lib_ungetc(int Character, FILE *Stream);
-int ccm_pragma_warning(char *Source);
 extern char missing_final_newline_warning[];
 int src_push(int);
 int source_getc(void)

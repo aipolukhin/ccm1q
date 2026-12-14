@@ -10,7 +10,6 @@
 
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-char report_error_with_value(char *Format, int);
 extern char str_number_of_arguments_to_function_e[];
 extern char str_number_of_candidate_functions_ex[];
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);

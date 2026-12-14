@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_character_classes.h"
 #include "scanner_text.h"
 #include "scanner_tokens.h"
@@ -10,9 +11,7 @@ extern int ctype_maximum_bytes;
 int lib_isctype(int C, int Type);
 extern int diagnostic_position;
 int source_char_line(void);
-int ccm_pragma_warning(char *Source);
 extern const char nested_comment_warning;
-int ccm_raw_template_message(char *Source);
 extern char str_comment_not_terminated[];
 extern int newline_seen;
 short skip_white_and_comments(int unused, int first_char, int stop_at_newline)

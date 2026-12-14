@@ -1,7 +1,6 @@
-#include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-unsigned int warning_class_enabled(const char *);
-int warning_enabled(int forced, const char *message, ...)
+int warning_enabled(int forced, const char *message)
 {
   return forced || warning_class_enabled(message);
 }

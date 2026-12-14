@@ -1,7 +1,6 @@
 #include "driver_diagnostics.h"
 
 char *lib_strcpy(char *destination, const char *source);
-char report_diagnostic(unsigned int flags);
 extern char diagnostic_message;
 
 _Noreturn void report_internal_error(const char *message)

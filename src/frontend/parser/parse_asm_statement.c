@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "scanner_character_classes.h"
 #include "flow_blocks.h"
@@ -6,7 +7,6 @@
 #include "inline_assembly.h"
 
 unsigned int expect_token(int);
-int ccm_raw_template_message(char *Source);
 extern char str_missing_string[];
 int next_token(void);
 int unget_token(void);
@@ -20,7 +20,6 @@ extern char asm_symbol_close;
 extern char identifier_extra_char;
 extern int ctype_maximum_bytes;
 int lib_isctype(int C, int Type);
-int report_error_with_text(char *Format, int);
 extern char str_undeclared_symbol[];
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 int parse_asm_statement(char kind, int no_action)

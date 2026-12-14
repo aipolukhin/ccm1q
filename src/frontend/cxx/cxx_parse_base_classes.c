@@ -1,19 +1,18 @@
 /* Parses base class access, virtual qualification and names, allocates base members, and reports the primary base derivation index. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 int next_token(void);
-char ccm_raw_template_message(char *Source);
 extern char str_multiple_access_specifier_for_ba[];
 char *copy_token_name(void);
 SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_global_scope, int *qualification_out);
 extern char str_union_cannot_be_base_class[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-char report_error_with_text(char *Format, int);
 extern char str_specified_as_base_class_mor[];
 extern char identifier_text;
 extern char str_inaccessible_base_of_previ[];

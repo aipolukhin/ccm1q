@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "declarator_types.h"
 #include "type_queries.h"
 #include "options_file.h"
@@ -32,7 +33,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-int ccm_raw_template_message(char *Source);
 extern char str_type_declaration_nested_too_deep[];
 extern short ccm_type_widths[];
 extern char str_functions_cannot_return_arrays[];

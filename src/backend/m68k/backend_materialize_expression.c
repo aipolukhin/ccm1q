@@ -15,7 +15,6 @@ int select_section(int);
 int begin_drop_region(void);
 int end_drop_region(void);
 int spill_record_set(SdsSpillBookkeeping *record, int before_position, int after_position, int stack_offset, int stack_delta);
-unsigned int ccm_release_register(int);
 extern unsigned int register_masks[24];
 extern int registers_taken;
 void backend_materialize_expression(SdsExpression *node, int mode)

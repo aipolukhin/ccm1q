@@ -1,5 +1,6 @@
 /* Binds a reference to a compatible object or materializes a temporary with the required initialization and cleanup. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -12,8 +13,6 @@
 
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
 int derivation_has_kind8(SdsTypeHeader *);
-char *diagnostic_context_text(int);
-char report_error_with_text(char *, int);
 extern char str_incompatible_type_for_referenc[];
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 void cxx_normalize_member_or_constant_operand(SdsExpression **);

@@ -1,6 +1,6 @@
 #include "cxx_parse_state.h"
+#include "driver_diagnostics.h"
 
-char report_error_with_two_texts(char *format, int first, int second);
 extern char str_base_class_reference_is[];
 extern char str_member_reference_is_amb[];
 extern char identifier_text;

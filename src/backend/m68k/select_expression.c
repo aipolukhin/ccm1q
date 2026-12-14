@@ -22,7 +22,6 @@ int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_wantpl_0x_flags_0x_jump[];
 int dump_expression_node(int);
-extern SdsTypeHeader *codegen_expression_root;
 int poll_break(void);
 extern int poll_break_counter;
 int backend_type_size_bytes(SdsTypeHeader *type);
@@ -31,7 +30,6 @@ SdsExpression *backend_copy_expression_node(const void *);
 extern unsigned int int_type_header[2];
 int backend_type_class(SdsTypeHeader *type);
 extern char backend_normalized_opcodes[];
-int register_class_conversion(int first_type_class, int second_type_class, int ignored_register_id);
 int binary_float_conversion(int opcode, int left_type_class, int right_type_class);
 int unary_conversion_none(int ignored_opcode, int ignored_type_class);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
@@ -60,9 +58,7 @@ int ccm_any_register_rule_free(SdsInstructionRule **records);
 void ccm_spill_all_temporaries(void);
 SdsInstructionRule **backend_alternate_preparation_rules(void);
 extern int condition_code_map[];
-void backend_materialize_expression(SdsExpression *node, int mode);
 extern SdsSymbol *last_statement_symbol;
-void ccm_release_tree_registers(int);
 void ccm_header_base_step(SdsTypeHeader *source_type, SdsTypeHeader *conversion_type);
 extern char str_bad_non_register_return[];
 extern unsigned int scratch_registers_used;
@@ -78,7 +74,6 @@ int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_stk[];
 extern unsigned int ccm_internal_stack_adjustment;
 void emit_stack_pop(int);
-char ccm_pragma_warning(char *Source);
 extern char str_eqmark_found_in_tree[];
 int ccm1q_table_failure(char *Format, int);
 extern char str_crunch[];
@@ -346,7 +341,7 @@ static void emit_function_call(SdsExpression *node, SdsExpression *snapshot,
   {
     operand_node = snapshot->left_operand;
     select_expression(operand_node, 0, 0, 0, EXPR_CALL_WITH_ARGUMENTS, 0);
-    ccm_release_tree_registers((int)operand_node);
+    ccm_release_tree_registers(operand_node);
     opcode = EXPR_CALL_NO_ARGUMENTS;
     node->opcode = EXPR_CALL_NO_ARGUMENTS;
     node->left_operand = node->right_operand;
@@ -392,7 +387,7 @@ static void emit_function_call(SdsExpression *node, SdsExpression *snapshot,
     needs_hidden_result ? &operand_node : 0);
   emit_instruction(backend_parent_rules_by_opcode[opcode], node, 0, 0);
   end_nested_output(saved_stack);
-  ccm_release_tree_registers((int)operand_node);
+  ccm_release_tree_registers(operand_node);
   scratch_registers_used |= scratch_registers;
   ccm_note_call_clobbers();
   invalidate_memory_class(char_type_class);
@@ -440,7 +435,7 @@ static void select_comma_expression(SdsExpression *node, int opcode, SdsExpressi
   SdsTypeHeader type;
 
   select_expression(discarded, 0, 0, 0, context_opcode, context_operand_slot);
-  ccm_release_tree_registers((int)discarded);
+  ccm_release_tree_registers(discarded);
   if (opcode != EXPR_COMMA_KEEP_OPERANDS)
     type = node->type_header;
   copy_expression_record(node, node->right_operand);
@@ -525,7 +520,7 @@ static void emit_conditional_expression(SdsExpression *node, SdsExpression *snap
           node->left_operand = condition;
           copy_expression_record(snapshot, node);
           select_expression(condition, 0, 0, 0, 4, 0);
-          ccm_release_tree_registers((int)condition);
+          ccm_release_tree_registers(condition);
         }
       }
       else if ( branch_always_code == true_condition )
@@ -569,7 +564,7 @@ static void emit_conditional_expression(SdsExpression *node, SdsExpression *snap
         }
       }
       if ( false_arm )
-        ccm_release_tree_registers((int)true_arm);
+        ccm_release_tree_registers(true_arm);
       end_nested_output(saved_stack);
     }
     false_value_node = make_int_constant(0);
@@ -621,9 +616,9 @@ static void emit_conditional_expression(SdsExpression *node, SdsExpression *snap
       if ( false_arm || true_arm )
       {
         if ( false_arm )
-          ccm_release_tree_registers((int)false_arm);
+          ccm_release_tree_registers(false_arm);
         else
-          ccm_release_tree_registers((int)true_arm);
+          ccm_release_tree_registers(true_arm);
       }
       node->opcode = EXPR_VOID;
       copy_expression_record(snapshot, node);
@@ -983,7 +978,7 @@ int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
         right_type_class = backend_type_class(&snapshot_node.right_operand->type_header);
       if ( backend_normalized_opcodes[opcode]
-        && (opcode == EXPR_CONVERT && register_class_conversion(first_type_class, class_size_or_flags, operand_register_id)
+        && (opcode == EXPR_CONVERT && register_class_conversion(first_type_class, class_size_or_flags)
          || (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 && binary_float_conversion(opcode, first_type_class, right_type_class)
          || (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) != 0 && unary_conversion_none(opcode, first_type_class)) )
       {
@@ -1185,7 +1180,7 @@ int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request
             operand_register_id = -1;
           if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
             right_type_class = backend_type_class(&snapshot_node.right_operand->type_header);
-          if ( (opcode == EXPR_CONVERT && !saved_operand_predicate && (class_size_or_flags = register_class_conversion(first_type_class, class_size_or_flags, operand_register_id)) != 0
+          if ( (opcode == EXPR_CONVERT && !saved_operand_predicate && (class_size_or_flags = register_class_conversion(first_type_class, class_size_or_flags)) != 0
              || (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0
              && (class_size_or_flags = binary_float_conversion(opcode, first_type_class, right_type_class)) != 0
              || (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) != 0 && (class_size_or_flags = unary_conversion_none(opcode, first_type_class)) != 0)
@@ -1230,7 +1225,7 @@ int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request
                 copy_type_header(&conversion_type, &snapshot_node.left_operand->type_header);
                 class_size_or_flags = backend_type_class(&conversion_type);
                 if ( other_opcode == EXPR_CONVERT
-                  && !register_class_conversion(first_type_class, class_size_or_flags, operand_register_id)
+                  && !register_class_conversion(first_type_class, class_size_or_flags)
                   && (queried_type_class_2 = backend_type_class(&snapshot_node.type_header), queried_type_class_2 == class_size_or_flags)
                   && (queried_type_class_3 = backend_type_class(&snapshot_node.right_operand->type_header), queried_type_class_3 == class_size_or_flags)
                   && rule_register_supports(operand_register_id, first_type_class)

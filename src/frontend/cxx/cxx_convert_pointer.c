@@ -1,5 +1,6 @@
 /* Converts a pointer expression, including qualifier changes, base subobjects and overloaded function addresses. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -8,8 +9,6 @@
 void cxx_check_member_function_address(SdsExpression *, int, int);
 int derivation_kind_at(SdsTypeHeader *, int);
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-char *diagnostic_context_text(int);
-char report_error_with_text(char *, int);
 extern char str_incompatible_pointer_types[];
 int derivation_has_kind16(SdsTypeHeader *);
 int header_is_function(SdsTypeHeader *);

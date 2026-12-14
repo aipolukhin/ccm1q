@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -6,7 +7,6 @@
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 int cxx_conditional_operands_are_void(SdsExpression **left, SdsExpression **right);
-int ccm_raw_template_message(char *Source);
 extern char str_different_structure_types_at[];
 extern char str_pointers_have_different_types_at[];
 extern char str_member_pointers_have_different_t[];

@@ -1,6 +1,7 @@
 /* Select a pointer-to-member representation for an incomplete class and
    diagnose incompatible representation options. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
 
@@ -14,8 +15,6 @@ extern char str_try_using_tmptr_single_or_tmpt[];
 int nominal_record_unflagged(void);
 int cxx_has_virtual_base(SdsSymbol *class_or_base);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-char report_error_with_text(char *format, int reported_text);
-int ccm_pragma_warning(char *message);
 void cxx_incomplete_member_pointer(SdsSymbol *owner)
 {
     int definition_open = 0;

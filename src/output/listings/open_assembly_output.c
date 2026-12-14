@@ -13,7 +13,6 @@ extern FILE *final_output;
 extern FILE debug_output_file;
 FILE *lib_fopen(const char *FileName, const char *Mode);
 extern char write_mode_text[];
-unsigned int report_output_open_failure(char *Source);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char standard_stream_name[];
 #ifdef CCM1Q_TRACE

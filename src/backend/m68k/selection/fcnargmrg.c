@@ -10,7 +10,6 @@ void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_c
 extern char identifier_text;
 extern char str_fcnargmrg_xxxcbp[];
 unsigned int parameter_bytes(SdsFunctionDescriptor *);
-int report_error_with_text(char *Format, int);
 extern char differing_function_argument_size_warning;
 extern char str_fcnargmrg_bad_category[];
 void fcnargmrg(SdsTypeHeader *first_header, SdsTypeHeader *second_header)

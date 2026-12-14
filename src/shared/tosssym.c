@@ -6,7 +6,6 @@
 extern SdsSymbol *internal_symbol_head;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_tosssym_no_barg2[];
-int report_warning_with_text(char *Format, int);
 extern char unknown_function_argument_size_warning;
 int descriptor_count_applies(unsigned int flags_and_parameter_count);
 int header_is_function(SdsTypeHeader *type_header);

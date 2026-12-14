@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "driver_streams.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -20,7 +21,6 @@ extern char str_score_space_time_x[];
 extern char str_smallest_best[];
 extern char selected_switch_strategy_format[];
 extern char str_forced_to[];
-int report_error_with_text(char *Format, int);
 extern char str_cannot_force_switch_to[];
 extern char str_forced_back_to[];
 extern char emit_switch_trace_end[];

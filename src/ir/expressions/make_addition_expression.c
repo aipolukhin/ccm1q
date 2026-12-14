@@ -1,5 +1,6 @@
 /* Build addition. For a pointer and an integer, scale the integer by the element size. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "expression_operands.h"
@@ -15,7 +16,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 SdsExpression *make_multiplication_expression(SdsExpression *, SdsExpression *);
 extern char no_pointer_scaling;
-int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_add[];
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second)

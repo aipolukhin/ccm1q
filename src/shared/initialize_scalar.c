@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "cxx_record_types.h"
 #include "label_text.h"
@@ -19,7 +20,6 @@ SdsAction *add_data_float(unsigned int, unsigned int *, unsigned int);
 extern int initializer_space_kind;
 int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsAction *add_data_int(unsigned int, unsigned int, unsigned int);
-int ccm_raw_template_message(char *Source);
 extern char str_invalid_type_for_initialization[];
 void *cxx_emit_member_pointer_initializer(SdsExpression *value, SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
@@ -29,7 +29,6 @@ extern char scalar_initializer_offset_sign[];
 char *lib_strchr(const char *Str, int Val);
 char *format_number(char *Destination, unsigned int, int);
 int backend_type_class(SdsTypeHeader *type_header);
-int report_message_0x12(char *Source);
 extern char str_cannot_compute_initializer_at_co[];
 extern char third_frame_used;
 extern char second_frame_used;

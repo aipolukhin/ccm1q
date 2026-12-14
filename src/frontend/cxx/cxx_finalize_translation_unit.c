@@ -1,5 +1,6 @@
 /* Reports undefined static functions and emits pending virtual tables, adjustment thunks, and module initialization and destruction routines. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "label_text.h"
 #include "ir_data_actions.h"
 #include "nominal_record_fields.h"
@@ -7,7 +8,6 @@
 #include "symbol_kinds.h"
 
 extern SdsNameListBlock *cxx_referenced_static_functions;
-char report_error_with_text(char *Format, int);
 extern char str_static_function_not_defined[];
 extern char saved_warning_suppression;
 extern char suppress_warnings;

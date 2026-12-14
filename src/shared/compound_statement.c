@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "symbol_kinds.h"
 #include "ir_action_codes.h"
@@ -20,7 +21,6 @@ extern int cxx_function_record;
 void cxx_begin_destructor_body(void);
 int peek_token(void);
 unsigned int statement(int);
-int ccm_raw_template_message(char *Source);
 extern char str_no_closing_brace_before_end_of_s[];
 void cxx_emit_scope_destructors(int);
 SdsAction *add_scope_end(void);

@@ -1,5 +1,6 @@
 /* Builds memberwise construction or assignment through bases and data members, including virtual base handling. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -7,7 +8,6 @@
 #include "symbol_kinds.h"
 
 char *cxx_class_name_text(SdsSymbol *class_record);
-char report_error_with_two_texts(char *Format, int, int);
 extern char str_can_t_generate_for_const[];
 extern char str_assignment_operator[];
 extern char str_copy_constructor[];

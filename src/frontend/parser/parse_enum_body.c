@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include <limits.h>
 #include "type_queries.h"
@@ -10,7 +11,6 @@
 #include "symbol_kinds.h"
 
 extern int allocation_size;
-int ccm_raw_template_message(char *Source);
 extern char str_invalid_enum_list[];
 int peek_token(void);
 int make_tagged_type(int, int);
@@ -27,7 +27,6 @@ int next_token(void);
 extern short int_type_width;
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
-int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
 int listing_note_label(char *Buffer, int);
 extern char listing_open;

@@ -1,10 +1,9 @@
 /* Set a representable argument count or diagnose a conflict with an established
  * descriptor. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-int report_error_with_text(char *Format, int);
 extern char differing_function_argument_size_warning;
-int report_warning_with_text(char *Format, int);
 unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
 int descriptor_count_applies(unsigned int flags_and_parameter_count);
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);

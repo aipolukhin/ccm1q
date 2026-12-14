@@ -1,7 +1,11 @@
-#include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 extern int enabled_warning_classes;
-int warning_class_enabled(unsigned char *message)
+
+int warning_class_enabled(const char *message)
 {
-  return *message && (char)*message < 32 && ((1 << *message) & enabled_warning_classes) != 0;
+  unsigned char warning_class = *message;
+
+  return warning_class && (signed char)warning_class < 32 &&
+         ((1u << (warning_class & 31)) & enabled_warning_classes) != 0;
 }

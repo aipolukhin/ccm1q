@@ -17,6 +17,7 @@
 #include "instruction_rules.h"
 #include "inline_assembly.h"
 #include "listing_text.h"
+#include "m68k_selection.h"
 #include "memory_options.h"
 #include "pragma_directives.h"
 #include "scanner_keywords.h"

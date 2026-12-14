@@ -1,5 +1,6 @@
 /* Report the identifier and reset lookup scope. A following open parenthesis adds the unknown-formal derivation before recovery. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
@@ -9,7 +10,6 @@ extern char str_undeclared_symbol[];
 extern char identifier_text;
 extern int cxx_explicit_scope;
 extern SdsClassLookupState name_lookup_cache;
-char report_error_with_text(char *format, int reported_text);
 int peek_token(void);
 int cxx_unknown_formal_derivation(void);
 unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *identifier, char symbol_class, int hash_it);

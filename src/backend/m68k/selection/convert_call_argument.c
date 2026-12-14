@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -7,15 +8,12 @@
 #include "symbol_kinds.h"
 
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-unsigned int diagnostic_context_text(int);
-int report_format_0x12(char *Format, int);
 extern char str_too_many_arguments[];
 void cxx_check_member_function_address(SdsExpression *, int, int);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
 int argument_promotion_code(SdsTypeHeader *type_header);
-int ccm_raw_template_message(char *Source);
 extern char str_argument_cannot_be_void[];
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
@@ -36,7 +34,7 @@ SdsExpression *convert_call_argument(
         void **formal_cursor,
         int *argument_ordinal)
 {
-  int too_many_context;
+  const char *too_many_context;
   SdsExpression *temporary_copy;
   SdsExpression *stack_pointer_copy;
   SdsExpression *stack_pointer_bytes;
@@ -86,7 +84,7 @@ SdsExpression *convert_call_argument(
         if ( (formal_record->formal_parameter_flags & 1) == 0 )
         {
           too_many_context = diagnostic_context_text(-1);
-          report_format_0x12(str_too_many_arguments, too_many_context);
+          report_format_0x12(str_too_many_arguments, (int)too_many_context);
         }
         if ( compiler_options.dialect )
         {

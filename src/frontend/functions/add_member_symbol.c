@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 unsigned int find_member_record(SdsSymbol *cursor);
-int report_error_with_text(char *Format, int);
 extern char str_member_redefined[];
 extern char identifier_text;
 int listing_note_label(char *Buffer, int);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 
 extern unsigned int register_masks[24];
 extern unsigned int ccm_busy_register_mask;

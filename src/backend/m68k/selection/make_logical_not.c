@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 
@@ -6,7 +7,6 @@ void cxx_lower_member_pointer_condition(SdsExpression **operand);
 int derivation_has_kind16(int);
 extern SdsTypeHeader int_type_header;
 int constant_is_nonzero(int node_address);
-int ccm_raw_template_message(char *message);
 extern char str_cannot_test_non_scalar_type[];
 unsigned int header_is_scalar(unsigned char *header);
 

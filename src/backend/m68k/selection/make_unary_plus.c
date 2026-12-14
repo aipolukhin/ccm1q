@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "options_file.h"
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_unary_plus[];
 SdsExpression *make_unary_plus(SdsExpression *node)

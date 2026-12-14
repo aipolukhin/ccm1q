@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 enum { STREAM_ERROR = 0x20 };
 
-int report_stream_failure(void);
 
 int check_output_stream(int stream_word)
 {

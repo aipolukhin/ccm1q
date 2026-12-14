@@ -1,12 +1,12 @@
 /* Copies a quoted token with its starting source line and optional wide prefix. Preserves escaped characters and the native newline and empty-character diagnostics. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_token_source.h"
 
 void out_align(int alignment);
 void out_char(int character);
 int source_getc(void);
 int src_push(int character);
-char ccm_raw_template_message(char *message);
 extern unsigned char suppress_quoted_newline_diagnostic;
 extern char str_illegal_newline_in_character_or_s[];
 extern char str_empty_character_literal_2[];

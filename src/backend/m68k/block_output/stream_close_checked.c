@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 void lib_clearerr(FILE *Stream);
 int lib_fclose(FILE *Stream);
-int report_stream_failure(void);
 int stream_close_checked(FILE *Stream)
 {
   int result;

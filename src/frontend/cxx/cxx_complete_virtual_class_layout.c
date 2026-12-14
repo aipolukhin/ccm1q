@@ -1,5 +1,6 @@
 /* Assigns virtual base and member offsets, synthesizes the needed copy declaration, and updates the class flags for the selected member-pointer representation. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
@@ -32,7 +33,6 @@ extern int home_frames_off;
 unsigned int cxx_class_requires_copy_assignment(SdsSymbol *descriptor);
 extern int allocation_size;
 void cxx_place_virtual_base_members(SdsSymbol *, SdsSymbol **, int *);
-char report_error_with_text(char *Format, int);
 extern char str_specified_tmptr_single_but_tmp[];
 extern char str_specified_tmptr_single_but_tmp_2[];
 extern char str_specified_tmptr_multiple_but_t_2[];

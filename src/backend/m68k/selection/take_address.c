@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
-int ccm_raw_template_message(char *source);
 extern char str_cannot_take_address_of_field[];
 extern char str_cannot_take_address_of_register[];
 int cxx_note_addressed_symbol(SdsExpression *, int);

@@ -1,12 +1,12 @@
 /* Build integer AND, XOR or OR after operand decay. Diagnose noninteger operands and
  * return zero. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 
 SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
-int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_or;
 extern char str_op_xor;

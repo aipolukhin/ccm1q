@@ -1,5 +1,6 @@
 /* Build subtraction. A difference between pointers is expressed in elements. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
@@ -11,12 +12,10 @@ SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_ty
 extern SdsTypeHeader *pointer_difference_type;
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int make_division_expression(SdsExpression *node, SdsExpression *, int);
-int ccm_raw_template_message(char *Source);
 extern char str_cannot_subtract_pointers_to_diff[];
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 unsigned int make_negate(SdsExpression *node);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
-int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_sub[];
 SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *second)

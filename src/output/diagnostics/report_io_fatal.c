@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 char *lib_strcpy(char *Destination, const char *Source);
 extern char diagnostic_message;
-char report_diagnostic(unsigned int);
 char report_io_fatal(char *message_text)
 {
   lib_strcpy(&diagnostic_message, message_text);

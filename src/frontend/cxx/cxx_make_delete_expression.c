@@ -13,7 +13,6 @@ extern char str_cxxdelx[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int base_type_is_array(SdsTypeHeader *type_header);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-char ccm_raw_template_message(char *message);
 int cxx_type_needs_destruction(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor);

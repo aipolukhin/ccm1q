@@ -1,5 +1,6 @@
 /* Walks base classes once, recognizes matching virtual methods, and reports virtual and pure-override flags. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -7,11 +8,9 @@ int cxx_visit_base_once(SdsSymbol *, SdsSymbol **, int *);
 extern char cxx_base_override_marks[];
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
-char report_error_with_text(char *Format, int);
 extern char str_function_differs_from_virtu[];
 extern int cxx_base_flags;
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
-char report_warning_with_text(char *Format, int);
 extern char str_may_hide_virtual_function;
 int header_is_function(SdsTypeHeader *type_header);
 int cxx_scan_virtual_overrides(SdsSymbol *base_cursor, SdsTypeHeader *requested_type, int *override_flags, SdsSymbol **visited_bases, int *visited_count)

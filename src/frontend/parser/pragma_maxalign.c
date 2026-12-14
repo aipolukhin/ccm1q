@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_tokens.h"
 #include "scanner_text.h"
 
@@ -6,7 +7,6 @@ short expect_pragma_open(void);
 short ccm_scan_token(unsigned int *, int);
 unsigned int push_back_token(unsigned int *);
 void set_alignment_ceiling(int requested_alignment);
-int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_argument[];
 short expect_pragma_close(void);
 short pragma_maxalign(void)

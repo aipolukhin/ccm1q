@@ -10,7 +10,6 @@
 int nominal_record_unflagged(void);
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
-int report_error_with_text(char *Format, int);
 extern char str_type_already_defined[];
 extern char identifier_text;
 unsigned int plain_tagged_type(SdsTypeHeader *);

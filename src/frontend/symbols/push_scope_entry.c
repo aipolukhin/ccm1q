@@ -1,9 +1,9 @@
 /* Push the scope number and lookup floor onto the lexical scope stack. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
 
-char report_fatal_error(char *Source);
 extern char str_blocks_nested_too_deep[];
 extern SdsScopeEntry *scope_stack_top;
 extern SdsScopeEntry scope_stack_limit;

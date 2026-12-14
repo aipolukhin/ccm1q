@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "label_text.h"
 #include "register_text.h"
 #include "driver_streams.h"
@@ -6,7 +7,6 @@
 #include "options_file.h"
 
 extern short function_pointer_width;
-int ccm_raw_template_message(char *Source);
 extern char str_switch_range_too_large_for_force[];
 int fits_signed(int, int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);

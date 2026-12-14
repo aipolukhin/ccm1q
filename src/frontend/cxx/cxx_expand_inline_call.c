@@ -31,7 +31,6 @@ int derivation_has_kind8(SdsTypeHeader *);
 int cxx_argument_tree_count(const SdsExpression *);
 extern int cxx_suppress_lifetime_inlining;
 short queue_cxx_static_initializer(SdsSymbol *);
-char report_warning_with_text(char *, int);
 extern char str_inline_used_before_definition[];
 int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree, SdsTypeHeader *result_type)
 {

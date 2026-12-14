@@ -1,10 +1,10 @@
 /* Appends to the 255-character name and emits the overlength diagnostic once per conversion operator. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 size_t lib_strlen(const char *Str);
 char *lib_strncat(char *Destination, const char *Source, size_t Count);
 extern int cxx_conversion_spelling_diagnosed;
-char ccm_raw_template_message(char *Source);
 extern char str_conversion_operator_name_exceeds[];
 char *lib_strcat(char *Destination, const char *Source);
 void cxx_append_conversion_spelling(char *spelling, const char *suffix)

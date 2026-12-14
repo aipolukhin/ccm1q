@@ -6,7 +6,6 @@
 
 int tmpreg(SdsInstructionRule *rule, int allow_busy_special);
 SdsExpression *backend_copy_expression_node(const void *source);
-void backend_materialize_expression(SdsExpression *node, int mode);
 SdsExpression *make_address_of_function(int expression);
 int load(SdsInstructionRule *rule, SdsExpression *node, int flags);
 int store_arm_through_rule(SdsInstructionRule *rule, SdsExpression *arm)

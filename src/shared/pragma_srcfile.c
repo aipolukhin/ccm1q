@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "listing_text.h"
 #include "driver_source.h"
 #include "options_file.h"
@@ -26,7 +27,6 @@ int join_path(char *Str, char *Source);
 int is_absolute_path(char *Str);
 SdsAction *bb_aopen(char *Source);
 int begin_unit(char *Source, int);
-int ccm_raw_template_message(char *Source);
 extern char str_invalid_pragma_srcfile[];
 short pragma_srcfile(void)
 {

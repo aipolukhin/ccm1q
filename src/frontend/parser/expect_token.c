@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_tokens.h"
 
 int next_token(void);
 int unget_token(void);
-int report_error_with_value(char *Format, int);
 extern char str_missing[];
 int expect_token(int expected)
 {

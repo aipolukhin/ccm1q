@@ -1,7 +1,8 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 
 extern char float_rules_flag;
-int register_class_conversion(int first_type_class, int second_type_class, int ignored_register_id)
+int register_class_conversion(int first_type_class, int second_type_class)
 {
   int result;
   int first_is_float;

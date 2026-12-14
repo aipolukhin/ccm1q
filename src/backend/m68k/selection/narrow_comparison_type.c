@@ -1,7 +1,7 @@
 #include "type_queries.h"
+#include "driver_diagnostics.h"
 
 extern short ccm_type_widths[];
-int report_format_0x12(char *Format, int);
 extern char str_variable_being_compared_to_ou[];
 extern char str_signed[];
 int fits_signed(int, int);

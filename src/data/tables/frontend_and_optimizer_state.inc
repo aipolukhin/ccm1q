@@ -204,7 +204,7 @@ static SdsMatchResult matched_operand_storage CCM1Q_DATA_AT(matched_operand) = {
 static uint32_t conflict_register_mask CCM1Q_DATA_AT(conflict_register_mask) = 0;
 CCM1Q_ZERO_SPAN(12);
 static SdsMatchResult matched_auxiliary_operand_storage CCM1Q_DATA_AT(matched_auxiliary_operand) = {0};
-static uint32_t codegen_expression_root CCM1Q_DATA_AT(codegen_expression_root) = 0;
+static SdsExpression *codegen_expression_root_storage CCM1Q_DATA_AT(codegen_expression_root) = 0;
 static uint32_t scratch_registers_used CCM1Q_DATA_AT(scratch_registers_used) = 0;
 static uint32_t cxx_user_assignment_operator CCM1Q_DATA_AT(cxx_user_assignment_operator) = 0;
 static int diagnostic_position_storage CCM1Q_DATA_AT(diagnostic_position_storage) = 0;

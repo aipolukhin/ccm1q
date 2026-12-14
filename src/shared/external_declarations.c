@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "declarator_types.h"
 #include "label_text.h"
@@ -17,19 +18,16 @@ int parse_asm_statement(char, int);
 extern int home_frames_off;
 unsigned int expect_token(int);
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
-int report_error_with_text(char *Format, int);
 extern char str_valid_only_inside_class[];
 extern char str_virtual[];
 extern char str_friend[];
 extern char current_storage_class;
-int ccm_raw_template_message(char *Source);
 extern char str_file_scope_identifiers_cannot_be[];
 extern char str_templates_must_be_declared_globa[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_complete_class_members(SdsSymbol *);
 extern int identifier_pending;
 int unget_token(void);
-int report_syntax_error(char *Source);
 extern char str_skipping_garbage[];
 extern char identifier_text;
 SdsSymbol *cxx_member_definition(int, int, int, SdsTypeHeader *, unsigned char *);
@@ -87,9 +85,7 @@ int backend_type_class(SdsTypeHeader *type_header);
 extern char str_global_register_of_invalid_type[];
 int allocate_rule_register(char, int, char *Source);
 SdsAction *add_local_decl(unsigned int);
-int ccm_pragma_warning(char *Source);
 extern char unreachable_statement_warning[];
-unsigned int warning_enabled(unsigned int, const char *, ...);
 extern int stack_alignment;
 extern int frame_temporary_bytes;
 extern char str_invalid_type_declaration[];

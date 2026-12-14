@@ -1,12 +1,12 @@
 /* Resolves an out-of-class member definition, adjusts special-member declarations and checks the declaration against the class member. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 extern SdsClassLookupState name_lookup_cache;
-char ccm_raw_template_message(char *Source);
 extern char str_constructor_destructor_cannot_ha[];
 extern char identifier_text[256];
 extern int cxx_lookup_pending;
@@ -32,7 +32,6 @@ SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBloc
 extern SdsNameListBlock *cxx_deferred_definitions;
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 int base_type_is_array(SdsTypeHeader *);
-char report_error_with_text(char *Format, int);
 extern char str_type_mismatch_on[];
 extern char str_not_static_or_function_memb[];
 extern char str_invalid_storage_class_for_member_2[];

@@ -1,5 +1,6 @@
 /* Copy source whitespace and comments, diagnosing nested and unterminated comments. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_character_classes.h"
 
 void out_spaces(void);
@@ -8,8 +9,6 @@ int source_getc(void);
 int source_char_line(void);
 int src_push(int character);
 int line_comments_allowed(void);
-char ccm_raw_template_message(char *message);
-int ccm_pragma_warning(char *message);
 int lib_isctype(int character, int flags);
 extern int ctype_maximum_bytes;
 extern int diagnostic_position;

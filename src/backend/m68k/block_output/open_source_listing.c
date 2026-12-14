@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 extern FILE *source_listing_stream;
 int close_stream_slot(FILE **);
@@ -7,7 +8,6 @@ FILE *lib_fopen(const char *FileName, const char *Mode);
 extern char str_read_binary_mode[3];
 int stream_seek_checked(FILE *Stream, int Offset, int Origin);
 extern int listing_saved_position;
-int report_format_0x12(char *Format, int);
 extern char str_unable_to_read[];
 extern char source_listing_open;
 int open_source_listing(char *FileName)

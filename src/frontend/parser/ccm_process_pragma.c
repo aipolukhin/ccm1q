@@ -1,10 +1,10 @@
 #include "pragma_directives.h"
+#include "driver_diagnostics.h"
 #include "scanner_text.h"
 #include "scanner_tokens.h"
 
 short ccm_scan_token(unsigned int *, int);
 int lib_strcmp(const char *, const char *);
-int ccm_pragma_warning(char *);
 extern char ignored_pragma_message[];
 
 /* A directive name is compared against the inline part of the scanner text. */

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 extern char diagnostic_message;
 extern int native_errno;

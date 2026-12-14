@@ -1,5 +1,6 @@
 /* Restore the saved parser stream and member scope, then compile a deferred definition or synthesize the thunk fallback. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "scanner_tokens.h"
 #include "record_copy.h"
@@ -23,7 +24,6 @@ extern SdsClassLookupState cxx_class_depth;
 extern SdsScopeEntry *scope_stack_top;
 extern SdsSymbol *cxx_current_class;
 extern SdsSymbol *cxx_function_record;
-char report_warning_with_text(char *format, int argument);
 int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 int compound_statement(int parse_flags);
 int cxx_emit_virtual_cast_thunk(int parse_flags);

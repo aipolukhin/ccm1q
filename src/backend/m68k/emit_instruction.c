@@ -19,7 +19,6 @@ int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_wantpl_0x_flags_0x[];
 int dump_expression_node(int);
-extern SdsTypeHeader *codegen_expression_root;
 extern char str_inst_0[];
 extern short register_type_class_masks[];
 int backend_type_class(SdsTypeHeader *type);
@@ -46,12 +45,10 @@ int check_output_stream(int);
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
 int invalidate_reuse_through(int);
 int invalidate_memory_class(int write_type_class);
-void ccm_release_tree_registers(int);
 extern char str_return_from_inst_en_0x[];
 extern char str_paren_colon_newline[];
 SdsReuseEntry *invalidate_flagged_expressions(unsigned short);
 extern char str_inst_data[];
-int report_message_0x29(char *Source);
 extern char str_coding[];
 extern FILE error_output_file;
 extern char str_inst_no_match_and_not_crunched[];
@@ -59,7 +56,6 @@ SdsInstructionRule *select_push_operand_rule(void);
 extern char str_inst_notcrunched[];
 extern char str_inst_no_match_or_almost_match_f[];
 extern char str_inst_last_gasp_try_moving_to_me[];
-void backend_materialize_expression(SdsExpression *node, int mode);
 int is_direct_operand_opcode(int);
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
 void invalidate_dependency_mask(unsigned int invalidated_mask);
@@ -194,14 +190,14 @@ static int emit_matched_rule(SdsExpression *node, SdsInstructionRule *candidate_
         {
 
           backend_release_operand_text((int)left_match->expansion);
-          ccm_release_tree_registers((int)left_node);
+          ccm_release_tree_registers(left_node);
           replace_expression_value(node, right_node);
           trace_instruction_result(node);
           return 1;
         }
       }
     }
-    ccm_release_tree_registers((int)right_node);
+    ccm_release_tree_registers(right_node);
   }
   backend_release_operand_text((int)left_match->expansion);
   if ( opcode == EXPR_PUSH_ARGUMENT )
@@ -211,18 +207,18 @@ static int emit_matched_rule(SdsExpression *node, SdsInstructionRule *candidate_
       backend_invalidate_register_mask(ccm_internal_stack_adjustment);
       invalidate_flagged_expressions(8u);
     }
-    ccm_release_tree_registers((int)left_node);
+    ccm_release_tree_registers(left_node);
     node->opcode = EXPR_NO_VALUE;
   }
   else if ( opcode == EXPR_COMPARE || opcode == EXPR_COMPARE_REGISTER )
   {
-    ccm_release_tree_registers((int)left_node);
+    ccm_release_tree_registers(left_node);
     node->opcode = EXPR_CONDITION_CODES;
     node->condition_code = 0;
   }
   else if ( opcode == EXPR_TEST_VALUE || opcode == EXPR_TEST_BIT || request_value_flag && candidate_rule->opcode_dependent_aux )
   {
-    ccm_release_tree_registers((int)left_node);
+    ccm_release_tree_registers(left_node);
     node->opcode = EXPR_CONDITION_CODES;
     node->condition_code = candidate_rule->opcode_dependent_aux;
     if ( !node->condition_code )
@@ -448,7 +444,7 @@ static int emit_deferred_rule(SdsExpression *node, SdsInstructionRule *wanted_ru
       {
         if ( opcode == EXPR_ASSIGN )
         {
-          ccm_release_tree_registers((int)choice->left.deferred_node);
+          ccm_release_tree_registers(choice->left.deferred_node);
           choice->left.deferred_node->opcode = EXPR_REGISTER;
           choice->left.deferred_node->register_id = (unsigned int)-1;
         }

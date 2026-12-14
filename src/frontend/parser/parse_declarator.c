@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "memory_options.h"
@@ -12,11 +13,9 @@ int next_token(void);
 extern int cxx_explicit_scope;
 extern int identifier_pending;
 extern char identifier_text;
-int ccm_raw_template_message(char *Source);
 extern char str_in_declarator_not_followed_by_i[];
 char *copy_token_name(void);
 extern int cxx_lookup_pending;
-int report_error_with_text(char *Format, int);
 extern char str_abstract_declarator_contains[];
 extern char str_not_followed_by_identifier[];
 extern SdsClassLookupState cxx_class_depth;
@@ -54,7 +53,6 @@ short push_numbered_scope(void);
 extern SdsSymbol *cxx_current_class;
 SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol *);
 extern char str_old_style_function_definition_il[];
-char report_message_0x12(char *Source);
 extern char str_old_style_function_definition_is[];
 extern char str_missing_identifier_in_declarator[];
 void parse_declarator(SdsDerivationEntry *rows, int *row_count, int row_capacity, int declarator_flags)

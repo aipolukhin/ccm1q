@@ -9,7 +9,6 @@ extern char str_fcnargtyp_xxxcbp[];
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
 extern char identifier_text;
 unsigned int parameter_bytes(SdsFunctionDescriptor *);
-int report_error_with_text(char *Format, int);
 extern char differing_function_argument_size_warning;
 extern char str_fcnargtyp_bad_category[];
 SdsTypeHeader *fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *second_header)

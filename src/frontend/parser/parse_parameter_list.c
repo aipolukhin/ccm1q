@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "declarator_types.h"
 #include "type_queries.h"
@@ -17,14 +18,12 @@ extern int cxx_lookup_pending;
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
 unsigned int cxx_has_virtual_base(SdsSymbol *record);
-int ccm_raw_template_message(char *Source);
 extern char str_type_definition_not_allowed_in_t[];
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *, unsigned char *, unsigned char *);
 int next_token(void);
 int peek_token(void);
 int adjust_parameter_type(SdsTypeHeader *type_header);
 extern char str_invalid_class_for_parameter[];
-int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
 extern char str_identifier_cannot_have_q[];
 extern int cxx_explicit_scope;

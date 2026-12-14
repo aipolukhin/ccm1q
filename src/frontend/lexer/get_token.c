@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_text.h"
 #include "scanner_keywords.h"
 
@@ -22,7 +23,6 @@ extern char line_directive_keyword[];
 void line_directive(void);
 extern char str_pragma[];
 unsigned int token_message_text(int);
-int report_error_with_text(char *Format, int);
 extern char str_invalid_directive[];
 short get_token(void)
 {

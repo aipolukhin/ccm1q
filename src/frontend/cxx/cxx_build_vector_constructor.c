@@ -1,5 +1,6 @@
 /* Finds a class constructor or synthesizes one and constructs the vector initialization expression. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
@@ -10,7 +11,6 @@ extern char identifier_text;
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 char *cxx_class_name_text(SdsSymbol *class_record);
-char report_error_with_text(char *Format, int);
 extern char str_no_default_constructor_defined_f[];
 char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
 int make_tagged_type(int, int);

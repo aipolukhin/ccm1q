@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 extern char diagnostic_message;
-char report_diagnostic(unsigned int);
 char report_stream_failure(void)
 {
   diagnostic_message = 0;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "type_queries.h"
 #include "scanner_tokens.h"
@@ -9,7 +10,6 @@
 extern int identifier_pending;
 extern int cxx_declaration_seen;
 int next_token(void);
-int ccm_raw_template_message(char *Source);
 extern char str_not_followed_by_identifier[];
 int unget_token(void);
 char *copy_token_name(void);
@@ -38,7 +38,6 @@ extern char str_linkage_specifier_not_valid_in_t[];
 int peek_token(void);
 extern int internal_symbol_tail;
 int find_declared_symbol(int, int);
-int report_error_with_text(char *Format, int);
 extern char str_invalid_use_of_type[];
 extern char str_tag_already_defined[];
 extern char str_type_already_defined[];

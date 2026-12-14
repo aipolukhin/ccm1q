@@ -35,7 +35,6 @@ extern int ccm_temporary_count;
 extern SdsInstructionRule **ccm_selected_temporaries;
 extern char *ccm_left_operand;
 extern char ccm_drop_left_fragment;
-int ccm_raw_template_message(char *Source);
 char *lib_strchr(const char *Str, int Val);
 extern char ccm_special_temporary_selected;
 extern char ccm_error_stack_directive[];

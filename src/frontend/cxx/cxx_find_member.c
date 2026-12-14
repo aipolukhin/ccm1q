@@ -1,5 +1,6 @@
 /* Resolves explicit base qualification, destructor names and overloaded operator tokens before class member lookup. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 
@@ -7,12 +8,10 @@ SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 extern int cxx_explicit_scope;
 extern int cxx_lookup_pending;
 int next_token(void);
-char ccm_raw_template_message(char *Source);
 extern char str_invalid_member_name_expression[];
 int unget_token(void);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
 char *cxx_class_name_text(SdsSymbol *class_record);
-char report_error_with_two_texts(char *Format, int, int);
 extern char str_not_a_base_class_of[];
 void cxx_parse_operator_name(int *operator_token_out, SdsTypeHeader *type_header);
 extern int cxx_operator_symbol;

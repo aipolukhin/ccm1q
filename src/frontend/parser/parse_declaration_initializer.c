@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
@@ -23,7 +24,6 @@ void finish_initializer(void);
 SdsExpression *make_variable_node(int);
 SdsExpression *parse_postfix_value(int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
-int ccm_raw_template_message(char *Source);
 extern char str_cannot_use_initializer_with_a[];
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char anonymous_name_a[4];

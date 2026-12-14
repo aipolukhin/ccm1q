@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ascii_text.h"
 
 extern char m32r_selector_text[];
@@ -10,7 +11,6 @@ int trgt_init(unsigned short, int n);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char target_name_buffer;
 extern char str_option_3[];
-int report_fatal_with_two_texts(char *Format, int, int);
 extern char str_unknown_target[];
 int parse_target_spec(int option, char *text)
 {

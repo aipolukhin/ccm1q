@@ -3,7 +3,6 @@
 #include "instruction_rules.h"
 
 unsigned int backend_type_class(int);
-unsigned int register_class_conversion(int, int);
 int register_class_fits(int target_type, int register_node)
 {
   int register_class;

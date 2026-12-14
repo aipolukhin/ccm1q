@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "driver_diagnostics.h"
 
 extern unsigned int register_masks[24];
 extern int conflict_register_mask;
-void ccm_walk_temporary_register_nodes(int, void (*)(int, int), int);
-extern SdsTypeHeader *codegen_expression_root;
-void ccm_spill_if_conflicting(int, int);
 extern char str_tmpreg[];
 extern unsigned int ccm_busy_register_mask;
 extern unsigned int scratch_registers_used;
@@ -20,7 +18,7 @@ int tmpreg(SdsInstructionRule *record, int allow_busy_special)
       return 1;
     conflict_register_mask = register_masks[record->opcode_dependent_aux];
     ccm_walk_temporary_register_nodes(
-      (int)codegen_expression_root,
+      codegen_expression_root,
       ccm_spill_if_conflicting,
       0);
     if ( (claimed_register_mask & ccm_busy_register_mask) != 0 )

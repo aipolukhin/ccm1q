@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "options_file.h"
 #include "driver_regions.h"
 #include "instruction_rules.h"
@@ -32,7 +33,6 @@ extern char byte_order_flag;
 extern int byte_order_word;
 int init_target_description(void);
 extern int char_kind_code;
-int report_fatal_error(char *Source);
 extern char str_invalid_global_register_request[];
 extern int reserved_registers;
 extern unsigned int scratch_registers;

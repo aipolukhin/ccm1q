@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "expression_operands.h"
@@ -11,15 +12,13 @@ SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);
 int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
 char *cxx_class_name_text(SdsSymbol *);
-unsigned int diagnostic_context_text(int);
-char report_error_with_two_texts(char *Format, int, int);
 extern char str_constructor_conversion_ambigui[];
 int convert_struct_value(SdsTypeHeader *type_header, SdsExpression **value_slot, int context)
 {
   SdsTypeDescriptor *target_descriptor;
   SdsExpression *variable_node;
   SdsTypeDescriptor *class_descriptor_seen;
-  int context_text;
+  const char *context_text;
   int class_name;
   int by_constructor;
   SdsExpression *saved_value;
@@ -54,7 +53,7 @@ int convert_struct_value(SdsTypeHeader *type_header, SdsExpression **value_slot,
       class_descriptor_seen = struct_descriptor(type_header);
       class_name = (int)cxx_class_name_text((SdsSymbol *)class_descriptor_seen);
       context_text = diagnostic_context_text(context);
-      report_error_with_two_texts(str_constructor_conversion_ambigui, context_text, class_name);
+      report_error_with_two_texts(str_constructor_conversion_ambigui, (int)context_text, class_name);
     }
   }
   else if ( by_constructor )

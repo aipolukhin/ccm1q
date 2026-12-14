@@ -1,5 +1,6 @@
 /* Resolves class operands for binary operators, diagnoses conflicting conversions and emits implicit copy assignment when allowed. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -12,7 +13,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
 int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
 char *cxx_class_name_text(SdsSymbol *class_record);
-char report_error_with_text(char *Format, int);
 extern char str_operator_conversion_ambiguity_fo[];
 extern char cxx_selected_operator_left_rank;
 extern char cxx_selected_operator_right_rank;

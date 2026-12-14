@@ -1,12 +1,12 @@
 /* Checks overload redeclarations and merges default arguments from an earlier declaration, updating inline parameter references when needed. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "frontend_scope.h"
 #include "symbol_lookup.h"
 #include "nominal_record_fields.h"
 #include "symbol_kinds.h"
 
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-char ccm_raw_template_message(char *Source);
 extern char str_operator_function_cannot_have_de[];
 extern int cxx_scope_qualifier;
 char *backend_save_operand_text(char *Source);
@@ -18,7 +18,6 @@ SdsSymbol *cxx_find_matching_member_function(SdsSymbol *cursor, SdsTypeHeader *t
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *, int, int);
-char report_error_with_text(char *Format, int);
 extern char str_function_already_declared_w[];
 extern char current_storage_class;
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);

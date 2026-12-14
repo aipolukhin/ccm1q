@@ -1,5 +1,6 @@
 /* Parse a parenthesized type name as a scalar conversion or class temporary. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -20,7 +21,6 @@ SdsExpression *make_variable_node(int symbol_entry);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *temporary, SdsExpression *initialization);
-char ccm_raw_template_message(char *message);
 int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_name, int parser_flags)
 {
     enum { TOKEN_OPEN_PAREN = 13, TOKEN_CLOSE_PAREN = 14, TOKEN_IDENTIFIER = 57 };

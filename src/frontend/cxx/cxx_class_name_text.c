@@ -1,5 +1,6 @@
 /* Renders class names with enclosing qualifiers into alternating 256-byte buffers so consecutive results can be consumed together. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
@@ -9,7 +10,6 @@ extern char cxx_name_buffer_b[256];
 size_t lib_strlen(const char *Str);
 char *lib_strncat(char *Destination, const char *Source, size_t Count);
 extern char identifier_text;
-char ccm_raw_template_message(char *Source);
 extern char str_qualified_name_exceeds_255_chara_3[];
 char *lib_strcat(char *Destination, const char *Source);
 extern char str_class_scope_separator[];

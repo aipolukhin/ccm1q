@@ -10,8 +10,6 @@
 #include "symbol_kinds.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
-char ccm_raw_template_message(const char *);
-char report_error_with_text(const char *, int);
 int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 int backend_type_size_bytes(SdsTypeHeader *);

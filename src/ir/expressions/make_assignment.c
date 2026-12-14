@@ -5,7 +5,6 @@
 #include "expression_operands.h"
 #include "symbol_kinds.h"
 
-int ccm_raw_template_message(char *Source);
 extern char str_incompatible_type_right_side_i[];
 extern char str_invalid_left_side_for_assignment[];
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
@@ -23,7 +22,6 @@ int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
 void normalize_constant(SdsExpression *node);
 unsigned int header_is_byte_pointer(SdsTypeHeader *type_header);
-int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_assign_add[];
 extern char str_op_assign_sub[];

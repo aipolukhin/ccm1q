@@ -12,9 +12,7 @@ int begin_drop_region(void);
 extern int stack_pop_drop_limit;
 SdsExpression *backend_copy_expression_node(const void *);
 extern SdsExpression stack_pointer_node;
-extern SdsTypeHeader *codegen_expression_root;
 extern char crunching_stack_pop;
-void ccm_release_tree_registers(int);
 extern int stack_pop_region_end;
 int end_drop_region(void);
 extern int emitted_stack_pop_bytes;
@@ -23,7 +21,7 @@ void emit_stack_pop(int pop_bytes)
 {
   SdsExpression *stack_pointer_copy;
   SdsExpression *pop_constant;
-  SdsTypeHeader *saved_expression_root;
+  SdsExpression *saved_expression_root;
   char saved_crunching_stack_pop;
   SdsExpression *adjust_assignment;
   char pop_type[8];
@@ -45,10 +43,10 @@ void emit_stack_pop(int pop_bytes)
     adjust_assignment = make_assignment(EXPR_ADD_ASSIGN, stack_pointer_copy, pop_constant);
     saved_expression_root = codegen_expression_root;
     saved_crunching_stack_pop = crunching_stack_pop;
-    codegen_expression_root = &adjust_assignment->type_header;
+    codegen_expression_root = adjust_assignment;
     crunching_stack_pop = 1;
     select_expression(adjust_assignment, 0, 0, 0, 4, 0);
-    ccm_release_tree_registers((int)adjust_assignment);
+    ccm_release_tree_registers(adjust_assignment);
     crunching_stack_pop = saved_crunching_stack_pop;
     codegen_expression_root = saved_expression_root;
     if ( compiler_options.defer_small_stack_pops && pending_stack_pop_bytes < (unsigned int)stack_pop_drop_limit )

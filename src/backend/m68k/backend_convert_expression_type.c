@@ -1,5 +1,6 @@
 /* Convert an expression to the requested type, folding constant casts in place. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -10,9 +11,6 @@ extern char address_conversion;
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
-char report_warning_with_text(char *format, int text);
-char report_error_with_two_texts(char *format, int first_text, int second_text);
-int ccm_raw_template_message(char *message);
 void cxx_check_member_function_address(SdsExpression *node, int mode, int context);
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);

@@ -49,4 +49,6 @@ static inline void append_token_text_byte(char byte)
         spill_token_text(byte);
 }
 
+void copy_number_token_text(void);
+
 #endif

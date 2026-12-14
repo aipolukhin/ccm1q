@@ -1,5 +1,6 @@
 /* Declare the conversion helper on demand and diagnose unsupported conversions. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -18,7 +19,6 @@ extern char member_pointer_source_argument_name[4];
 extern char member_pointer_adjustment_argument_name[4];
 int cxx_encode_formal_byte_count(int byte_count);
 extern SdsTypeHeader member_pointer_helper_function_type;
-char ccm_raw_template_message(char *Source);
 extern char str_member_pointer_conversion_not_im[];
 SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *temporary, SdsSymbol *source_class, SdsSymbol *target_class, SdsTypeHeader *storage_type)
 {

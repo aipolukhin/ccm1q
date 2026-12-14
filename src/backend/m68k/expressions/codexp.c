@@ -8,13 +8,11 @@
 #include "compiler_operators.h"
 
 extern unsigned int ccm_busy_register_mask;
-extern SdsTypeHeader *codegen_expression_root;
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
 int backend_type_class(SdsTypeHeader *type_header);
 int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
 SdsExpression *frame_off(unsigned int, SdsTypeHeader *);
 SdsDerivationEntry *condition_code(SdsTypeHeader *, int *);
-void ccm_release_tree_registers(int);
 extern char str_codexp[];
 void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
 {
@@ -32,21 +30,21 @@ void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
   }
   else
   {
-    codegen_expression_root = expression_tree;
+    codegen_expression_root = (SdsExpression *)expression_tree;
     if ( wanted_rule )
     {
       select_expression(
-        (SdsExpression *)codegen_expression_root,
+        codegen_expression_root,
         wanted_rule,
         0,
         0,
         0,
         0);
-      load(wanted_rule, (SdsExpression *)codegen_expression_root, 0);
+      load(wanted_rule, codegen_expression_root, 0);
     }
-    else if ( ((const SdsExpression *)codegen_expression_root)->opcode == EXPR_INDIRECTION )
+    else if ( codegen_expression_root->opcode == EXPR_INDIRECTION )
     {
-      result_type_class = backend_type_class(codegen_expression_root);
+      result_type_class = backend_type_class(&codegen_expression_root->type_header);
       backend_select_result_rule(result_type_class, &requires_nonregister_path);
       if ( requires_nonregister_path )
       {
@@ -65,14 +63,14 @@ void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
     else
     {
       select_expression(
-        (SdsExpression *)codegen_expression_root,
+        codegen_expression_root,
         0,
         0,
         0,
         4,
         0);
     }
-    ccm_release_tree_registers((int)codegen_expression_root);
+    ccm_release_tree_registers(codegen_expression_root);
     if ( ccm_busy_register_mask )
       report_internal_error(str_codexp);
   }

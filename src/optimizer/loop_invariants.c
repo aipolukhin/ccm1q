@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_lists.h"
 #include "options_file.h"
 #include "symbol_lookup.h"
 
-int report_warning_with_text(char *format, int);
 extern char loop_resource_limit_warning[];
 extern unsigned int block_set_bits;
 extern int block_ordinal_count;

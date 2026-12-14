@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "options_file.h"
 
 short expect_pragma_open(void);
-int ccm_raw_template_message(char *Source);
 extern char str_pragma_interrupt_not_allowed_i[];
 int exchange_unit_flag(char);
 int nominal_record_unflagged(void);

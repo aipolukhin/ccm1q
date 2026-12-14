@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "instruction_rules.h"
 #include "ir_action_codes.h"
 #include "cxx_record_types.h"
@@ -22,7 +23,6 @@ extern int cxx_scope_qualifier;
 extern SdsClassLookupState name_lookup_cache;
 int copy_token_name(void);
 int cxx_type_name_follows(void);
-int ccm_raw_template_message(char *Source);
 extern char str_type_definition_not_allowed_in_t[];
 unsigned int parse_type_specifiers(SdsTypeHeader *type_header, char *, char *, unsigned int);
 extern char str_storage_class_invalid_in_type_na[];
@@ -62,7 +62,6 @@ SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 unsigned int find_member_record(SdsSymbol *cursor);
 SdsExpression * cxx_member_fallback(SdsExpression *);
 unsigned int describe_type_text(SdsTypeHeader *);
-int report_error_with_two_texts(char *Format, int, int);
 extern char str_has_no_member[];
 int listing_note_label(char *Buffer, int);
 extern char listing_open;
@@ -80,7 +79,6 @@ SdsSymbol *cxx_this_symbol(void);
 SdsExpression *cxx_static_member_value(SdsSymbol *member);
 int ccm_template_diagnostic(char *Format, int);
 extern char str_primary[];
-int report_error_with_text(char *Format, int);
 extern char *symbol_use_limit_message;
 extern int symbol_use_limit_active;
 extern short symbol_use_limit_position;
@@ -116,7 +114,6 @@ void begin_char_constant(void);
 unsigned int next_char_constant_char(char *);
 int fits_unsigned(int, int);
 extern char str_invalid_character_value[];
-int copy_number_token_text(void);
 extern char identifier_text_second;
 int convert_decimal_double(unsigned int *, char **, int);
 extern char str_constant_invalid_or_overflow[];
@@ -128,7 +125,6 @@ int fits_signed(int, int);
 extern short int_type_width;
 extern short ccm_type_widths[];
 extern char str_this_illegal_outside_nonstatic[];
-int report_syntax_error(char *Source);
 extern char str_invalid_expression[];
 SdsTypeHeader *parse_postfix_expression(int parse_flags, unsigned char *pending_indirection, int after_scope_operator)
 {

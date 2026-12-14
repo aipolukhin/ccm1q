@@ -1,8 +1,6 @@
-#include "compiler_abi.h"
+#include "m68k_selection.h"
 
-void ccm_walk_temporary_register_nodes(int, void (*)(int, int), int);
-void ccm_release_node_register(int, int);
-void ccm_release_tree_registers(int tree)
+void ccm_release_tree_registers(SdsExpression *tree)
 {
   ccm_walk_temporary_register_nodes(tree, ccm_release_node_register, 0);
 }

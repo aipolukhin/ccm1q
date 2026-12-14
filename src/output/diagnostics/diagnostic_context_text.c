@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 extern char diagnostic_context_buffer;
 int lib_sprintf(char *const Buffer, const char *const Format, ...);

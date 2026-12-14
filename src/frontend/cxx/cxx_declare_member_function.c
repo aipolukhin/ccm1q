@@ -1,5 +1,6 @@
 /* Declares a member or friend function, handles constructor, destructor and conversion forms, records virtual overrides, and saves an inline or synthesized body. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
@@ -13,7 +14,6 @@ extern SdsClassLookupState name_lookup_cache;
 extern int cxx_explicit_scope;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-char ccm_raw_template_message(char *Source);
 extern char str_constructor_destructor_cannot_be[];
 extern char str_destructor_cannot_be_declared_wi[];
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
@@ -31,7 +31,6 @@ unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern int cxx_operator_symbol;
-int report_format_0x12(char *Format, int);
 extern char str_function_hides_type_name[];
 extern int cxx_scope_qualifier;
 int lib_strcmp(const char *Str1, const char *Str2);
@@ -45,7 +44,6 @@ extern char listing_open;
 SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
 char cxx_append_identifier_component(char *name_component);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *);
-char report_error_with_text(char *Format, int);
 extern char str_friend_member_function_not_d[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_global_friend_prefix[];
@@ -68,7 +66,6 @@ int peek_token(void);
 int next_token(void);
 extern char str_pure_specifier_used_for_nonvirtu[];
 extern char str_invalid_pure_virtual_specifier[];
-char *copy_number_token_text(void);
 extern char str_pure_specifier_zero[];
 extern char str_friend_function_redefined[];
 extern SdsNameListBlock *cxx_pending_names_count[17];

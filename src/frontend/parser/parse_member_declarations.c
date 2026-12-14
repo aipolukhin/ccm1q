@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "declarator_types.h"
 #include "expression_operands.h"
@@ -14,7 +15,6 @@
 extern int cxx_base_classes;
 extern int cxx_base_flags;
 int cxx_parse_base_classes(SdsSymbol *, int);
-int ccm_raw_template_message(char *Source);
 extern char str_base_class_illegal_for_union[];
 extern char str_maximum_class_nesting_level_exce[];
 extern SdsClassLookupState cxx_class_depth;
@@ -57,7 +57,6 @@ int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
 extern char str_qualifier_not_allowed_in_me[];
 int cxx_qualifier_allowed(void);
-int report_syntax_error(char *Source);
 extern char str_skipping_garbage_3[];
 int header_is_function(SdsTypeHeader *type_header);
 extern char str_members_cannot_be_functions[];
@@ -74,7 +73,6 @@ extern char str_friend_applies_only_to_functions[];
 extern char str_union_may_not_have_static_data_m[];
 int listing_note_label(char *Buffer, int);
 extern char listing_open;
-int report_error_with_text(char *Format, int);
 extern char str_member_has_same_name_as_class[];
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 int typedef_tag_type(unsigned int *, SdsTypeHeader *type_header);
@@ -89,7 +87,6 @@ unsigned char *parse_nested(int, int);
 extern char str_field_width_must_be_positive[];
 extern char str_field_width_must_be_integral_con[];
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
-int report_error_with_value(char *Format, int);
 extern char str_field_width_must_be_less_than[];
 extern short int_type_width;
 extern char str_only_integer_and_unsigned_fields[];

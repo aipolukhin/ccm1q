@@ -1,5 +1,6 @@
 /* Diagnoses uninitialized virtual and direct bases, class-valued members, const members and reference members. A declared constructor satisfies the class-completion check. */
 #include "cxx_record_types.h"
+#include "driver_diagnostics.h"
 #include "symbol_kinds.h"
 
 extern char str_requires_constructor[];
@@ -7,7 +8,6 @@ extern char str_must_be_initialized[];
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *descriptor);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-char report_error_with_two_texts(char *Format, int, int);
 extern char str_virtual_base[];
 int cxx_default_constructor_missing(SdsTypeHeader *type_header, int *);
 int lib_strcmp(const char *Str1, const char *Str2);
@@ -16,7 +16,6 @@ SdsSymbol *next_base_class_record(SdsSymbol *record);
 extern char str_base_class[];
 extern char str_vbst[];
 extern char str_member_class_object[];
-char report_error_with_text(char *Format, int);
 extern char str_constructor_for_member_inac[];
 extern char str_const_member[];
 extern char str_reference_member[];

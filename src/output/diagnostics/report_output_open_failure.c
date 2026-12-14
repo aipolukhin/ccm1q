@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 extern int error_count;
 char report_io_fatal(char *Source);

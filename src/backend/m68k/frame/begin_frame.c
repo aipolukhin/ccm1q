@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "driver_streams.h"
 #include "target_profile.h"
 #include "options_file.h"
@@ -7,7 +8,6 @@ int fits_signed(int, int);
 extern int allocation_size;
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char str_link[];
-int ccm_pragma_warning(char *Source);
 extern char frame_size_exceeds_short_link_warning;
 extern char frame_internal_label_prefix[];
 extern char str_a6[];

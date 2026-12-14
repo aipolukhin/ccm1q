@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_kinds.h"
 
 extern SdsSymbol *cxx_current_class;
@@ -7,7 +8,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
 char *lib_strcpy(char *, const char *);
 extern char identifier_text;
 SdsSymbol *find_identifier_in_record_list(const void *);
-char report_error_with_text(char *, int);
 extern char str_redefined_after_use_in_clas[];
 void cxx_declare_nested_type(SdsTypeHeader *, int);
 

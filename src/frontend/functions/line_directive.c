@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_text.h"
 #include "scanner_tokens.h"
 
 short ccm_scan_token(unsigned int *, int);
-int ccm_raw_template_message(char *source);
 extern char str_filename_too_long[];
 int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
 extern char str_invalid_line_directive[];

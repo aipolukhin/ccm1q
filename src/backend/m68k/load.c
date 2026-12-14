@@ -13,15 +13,11 @@ int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_flags_0x[];
 SdsExpression *backend_copy_expression_node(const void *);
-void ccm_release_tree_registers(int);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 int load_hook_false(void);
 void reuse_register_value(unsigned int);
 extern int conflict_register_mask;
 extern unsigned int register_masks[24];
-void ccm_walk_temporary_register_nodes(int, void (*)(int, int), int);
-extern SdsTypeHeader *codegen_expression_root;
-void ccm_spill_if_conflicting(int, int);
 extern SdsVirtualPool *node_pool;
 extern unsigned int ccm_busy_register_mask;
 extern int registers_taken;
@@ -52,9 +48,9 @@ static SdsExpression *lower_in_place_update(const SdsExpression *update)
 int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
 {
   SdsInstructionRule *records[2];
-  int released_copy;
+  SdsExpression *released_copy;
   SdsExpression node_after_spill;
-  int old_tree_copy;
+  SdsExpression *old_tree_copy;
   SdsExpression loaded_node;
   int load_done;
   unsigned int loaded_register;
@@ -108,7 +104,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
         || reuse_register_matches(node, target_register) )
       {
         if ( node->register_id != (unsigned int)-1 )
-          ccm_release_tree_registers((int)node);
+          ccm_release_tree_registers(node);
         tmpreg(rule, 0);
         node->register_id = target_register;
         return 1;
@@ -139,7 +135,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
             copy_expression_record(node, &node_before);
             conflict_register_mask = register_masks[target_register];
             ccm_walk_temporary_register_nodes(
-              (int)codegen_expression_root,
+              codegen_expression_root,
               ccm_spill_if_conflicting,
               0);
             copy_expression_record(node, &loaded_node);
@@ -153,13 +149,13 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
               copy_expression_record(node, &node_before);
               conflict_register_mask = register_masks[target_register];
               ccm_walk_temporary_register_nodes(
-                (int)codegen_expression_root,
+                codegen_expression_root,
                 ccm_spill_if_conflicting,
                 0);
               copy_expression_record(node, &node_after_spill);
-              old_tree_copy = (int)backend_copy_expression_node(&node_before);
+              old_tree_copy = backend_copy_expression_node(&node_before);
               ccm_release_tree_registers(old_tree_copy);
-              vfree(node_pool, old_tree_copy);
+              vfree(node_pool, (int)old_tree_copy);
             }
             registers_taken |= register_masks[loaded_register];
             load_done = load(rule, node, effective_flags | 0x80);
@@ -168,9 +164,9 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
           }
           if ( load_done )
           {
-            released_copy = (int)backend_copy_expression_node(&node_before);
+            released_copy = backend_copy_expression_node(&node_before);
             ccm_release_tree_registers(released_copy);
-            vfree(node_pool, released_copy);
+            vfree(node_pool, (int)released_copy);
             return 1;
           }
         }
@@ -186,7 +182,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
       type_selector = 0;
     conflict_register_mask = register_masks[target_register];
     ccm_walk_temporary_register_nodes(
-      (int)codegen_expression_root,
+      codegen_expression_root,
       ccm_spill_if_conflicting,
       0);
     fallback_rule = 0;

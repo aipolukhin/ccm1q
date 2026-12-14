@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
@@ -7,10 +8,8 @@
 #include "symbol_kinds.h"
 
 char cxx_report_overload_mismatch(SdsTypeHeader *, SdsTypeHeader *);
-int report_error_with_text(char *format, int);
 extern char str_type_mismatch_on[];
 extern char identifier_text;
-int report_format_0x12(char *format, int);
 int isfcncd(SdsTypeHeader *);
 extern char str_inconsistent_linkage_for[];
 int cxx_linkage_differs(SdsSymbol *);

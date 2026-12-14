@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 #include "symbol_lookup.h"
@@ -18,7 +19,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_has_direct_base_record(SdsSymbol *, SdsSymbol *);
 int cxx_indirect_base_access(int, SdsSymbol *);
 int cxx_has_friend_function(SdsSymbol *cursor, SdsSymbol *);
-char report_error_with_text(char *Format, int);
 extern char str_is_not_accessible[];
 extern SdsSymbol *cxx_current_class;
 extern int cxx_function_record;
@@ -27,9 +27,7 @@ extern char in_parameter_list;
 char *lib_strcpy(char *Destination, const char *Source);
 char *lib_strncat(char *Destination, const char *Source, size_t Count);
 char *cxx_class_name_text(SdsSymbol *);
-char report_warning_with_two_texts(char *Format, int, int);
 extern char str_is_not_accessible_3[];
-char report_error_with_two_texts(char *Format, int, int);
 int cxx_has_friend_class(SdsTypeDescriptor *, SdsSymbol *);
 
 char cxx_check_member_access(

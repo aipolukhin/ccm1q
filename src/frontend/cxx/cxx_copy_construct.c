@@ -1,5 +1,6 @@
 /* Transfers an existing class temporary when possible, otherwise constructs or copies the object into the destination. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 
@@ -13,7 +14,6 @@ int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 SdsSymbol *cxx_find_const_copy_overload(SdsSymbol *, SdsSymbol *, int);
 SdsExpression *cxx_build_constructor_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int, int);
 char *cxx_class_name_text(SdsSymbol *);
-char report_error_with_text(char *, int);
 extern char str_no_copy_constructors_for_ac[];
 int cxx_passes_class_copy(const SdsTypeHeader *);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *, SdsExpression *, SdsExpression *, int, int);

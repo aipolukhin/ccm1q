@@ -1,8 +1,7 @@
-#include "compiler_abi.h"
+#include "m68k_selection.h"
 
-unsigned int ccm_release_register(unsigned int);
-int ccm_release_node_register(int node_address)
+void ccm_release_node_register(SdsExpression *node, int assignment_destination)
 {
-  const SdsExpression *node = (const SdsExpression *)node_address;
-  return ccm_release_register(node->register_id);
+  (void)assignment_destination;
+  ccm_release_register(node->register_id);
 }

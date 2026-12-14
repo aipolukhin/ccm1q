@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "scanner_tokens.h"
 
 unsigned int ccm_scan_token(unsigned char *, int);
-int ccm_raw_template_message(char *Source);
 extern char str_missing_parenthesis[];
 short expect_pragma_open(void)
 {

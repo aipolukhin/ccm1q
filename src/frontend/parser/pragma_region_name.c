@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "driver_regions.h"
 #include "scanner_tokens.h"
 
 short expect_pragma_open(void);
 unsigned int ccm_scan_token(char *, int);
-int ccm_raw_template_message(char *Source);
 void __stdcall set_mode(void);
 short expect_pragma_close(void);
 extern char str_invalid_pragma_argument[];

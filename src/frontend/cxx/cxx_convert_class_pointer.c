@@ -9,7 +9,6 @@
 #include "compiler_operators.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-char ccm_raw_template_message(char *Source);
 extern char str_illegal_member_pointer_conversio[];
 int header_is_function(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -18,7 +17,6 @@ SdsExpression *cxx_convert_member_pointer_base(SdsExpression *operand, SdsSymbol
 int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-char report_error_with_text(char *Format, int);
 extern char str_cannot_resolve_cast_of_overloade[];
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 void cxx_check_member_function_address(SdsExpression *function_expression, int argument_index, int address_mode);
