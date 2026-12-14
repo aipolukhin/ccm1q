@@ -12,7 +12,6 @@ int dump_expression_node(int);
 int ccm_template_error(char *Source);
 extern char str_bb_aen_blk[];
 void conditional_statement_value(int);
-int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
 SdsExpression *effects_of(int);
 int ispvol(SdsTypeHeader *source);
 int has_side_effects(int);
@@ -62,7 +61,7 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
     return 0;
   }
   split_off_effects = 0;
-  if ( split_effects && remove_sides(&statement_tree->type_header, &split_off_effects, 4, 0) )
+  if ( split_effects && remove_sides(statement_tree, &split_off_effects, EXPR_VOID, 0) )
     eval_en(statement_tree);
   statement_tree = effects_of((int)statement_tree);
   if ( statement_tree )

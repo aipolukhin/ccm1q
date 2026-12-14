@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
 int poll_break(void);
 extern int poll_break_counter;
 int sizeof_units(SdsTypeHeader *type_header);
 unsigned int object_owner(SdsExpression *node);
-int type_base_code_scalar(SdsTypeHeader *);
 int backend_type_class(SdsTypeHeader *type_header);
 int note_alias_definition(unsigned int alias_class, SdsExpression *expression_or_null);
 SdsExpression *count_type_class_use(SdsExpression *type_header);
@@ -60,7 +60,7 @@ int rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode,
   owner_or_null = (SdsSourceScopeOwner *)object_owner(tree_node);
   if ( owner_or_null )
   {
-    mode = opcode == EXPR_VARIABLE && indirection && parent_opcode != EXPR_INDIRECTION && !type_base_code_scalar(&tree_node->type_header);
+    mode = opcode == EXPR_VARIABLE && indirection && parent_opcode != EXPR_INDIRECTION && !type_is_aggregate_or_function(&tree_node->type_header);
     if ( indirection && parent_opcode == EXPR_INDIRECTION && (backend_opcode_class_flags[access_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 )
     {
       if ( owner_or_null->memory_alias_class || owner_or_null->membership_index == -1 )

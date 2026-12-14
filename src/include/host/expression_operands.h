@@ -12,6 +12,7 @@ static inline int expression_is_literal(const SdsExpression *expression)
 SdsExpression *copy_expression_tree(const void *source);
 SdsExpression *cxx_copy_stable_object_expression(const void *source);
 SdsExpression *decay_operand(void *operand_record);
+int constant_condition(SdsExpression *condition, unsigned char *truth_value);
 
 SdsExpression *make_typed_constant(unsigned int value, const void *type_header);
 SdsExpression *make_comma_expression(int opcode, void *left_operand, void *right_operand);

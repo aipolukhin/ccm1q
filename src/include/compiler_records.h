@@ -438,7 +438,10 @@ struct SdsExpression
   unsigned char opcode;
   unsigned char opcode_padding;
   unsigned int rewrite_owner;
-  unsigned int pending_effects;
+  union {
+    unsigned int pending_effects;
+    SdsExpression *effects_before_value;
+  };
   unsigned int source_use;
   struct SdsSubexpressionOccurrence *subexpression_occurrence;
   union {
@@ -450,7 +453,10 @@ struct SdsExpression
     unsigned int high_word_or_right;
     SdsExpression *right_operand;
   };
-  unsigned int flags_or_third;
+  union {
+    unsigned int flags_or_third;
+    SdsExpression *third_operand;
+  };
   union {
     SdsSourceVariableAnalysis *loaded_variable;
     SdsSpillBookkeeping *spill_record;

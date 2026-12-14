@@ -25,7 +25,6 @@ SdsAction *append_expression(int, int);
 int pop_diagnostic_position(void);
 int contains_conditional(SdsExpression *);
 unsigned int *number_blocks(unsigned int *);
-int constant_condition(int, unsigned char *);
 int block_is_empty(int);
 int *take_pending_flag2(int *);
 int warn_unreachable_code(void);
@@ -62,7 +61,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
   unsigned int highest_line;
   SdsSourceFlowBlock *previous_block;
   SdsSourceFlowBlock *block;
-  unsigned char constant_truth[4];
+  unsigned char constant_truth;
   unsigned int case_index;
   SdsAction *action;
   char changes;
@@ -317,9 +316,9 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
             }
           }
         }
-        if ( (fold_flags & BRANCH_FOLD_CONSTANT_CONDITIONAL) != 0 && block->branch_kind == SDS_BRANCH_CONDITIONAL && constant_condition((int)block->branch_expression, constant_truth) )
+        if ( (fold_flags & BRANCH_FOLD_CONSTANT_CONDITIONAL) != 0 && block->branch_kind == SDS_BRANCH_CONDITIONAL && constant_condition(block->branch_expression, &constant_truth) )
         {
-          if ( constant_truth[0] )
+          if ( constant_truth )
           {
             block->branch_kind = SDS_BRANCH_JUMP;
             successor_block = block->next;
@@ -338,7 +337,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
         }
         if ( (fold_flags & BRANCH_FOLD_CONSTANT_JUMP_WITH_CONDITION) != 0 && block->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION )
         {
-          if ( constant_condition((int)block->branch_expression, constant_truth) )
+          if ( constant_condition(block->branch_expression, &constant_truth) )
           {
             successor_block = block->next;
             if ( successor_block )
@@ -348,7 +347,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
               {
                 if ( block_is_empty((int)target_block) && target_block->branch_kind == SDS_BRANCH_CONDITIONAL && target_block->branch_target == successor_block )
                 {
-                  if ( constant_truth[0] )
+                  if ( constant_truth )
                   {
                     block->branch_kind = SDS_BRANCH_FALL_THROUGH;
                     add_predecessors((int)block->branch_target, -1);

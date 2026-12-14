@@ -93,7 +93,6 @@ void cxx_convert_condition(SdsExpression **, char);
 int report_syntax_error(char *Source);
 extern char str_missing_while_for_do_stateme[];
 SdsExpression *make_int_constant(unsigned int);
-int constant_condition(int, unsigned char *);
 int bb_ebcc(ccm1q_expression_view *);
 SdsAction *add_scope_begin(void);
 extern int internal_symbol_tail;
@@ -142,7 +141,6 @@ unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 SdsSourceBranchTable **allocate_switch_table(SdsSourceBranchTable **);
 int reset_current_mode(void);
 int take_pending_mode_flag(void);
-unsigned int *bb_esw(int, SdsExpression *);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 extern char str_blknest_2[];
@@ -235,7 +233,7 @@ unsigned int statement(int parse_flags)
   SdsAction *reserved_label;
   int frame_bytes_before;
   SdsStatementJumpList saved_break_jumps;
-  char constant_truth[4];
+  unsigned char constant_truth;
   int case_value;
   SdsTypeHeader *condition;
   int next_token_value;
@@ -599,8 +597,8 @@ consume_statement_semicolon:
           report_syntax_error(str_missing_while_for_do_stateme);
           condition = (SdsTypeHeader *)make_int_constant(0);
         }
-        condition_constant = constant_condition((int)condition, constant_truth);
-        if ( condition_constant && constant_truth[0] && (body_flags & 2) == 0 )
+        condition_constant = constant_condition((SdsExpression *)condition, &constant_truth);
+        if ( condition_constant && constant_truth && (body_flags & 2) == 0 )
           result_flags = 64;
         if ( (do_flags & 0x200) == 0 )
         {
@@ -718,7 +716,7 @@ consume_statement_semicolon:
           if ( compiler_options.dialect )
             cxx_convert_condition((SdsExpression **)&condition, 2);
         }
-        condition_constant = constant_condition((int)condition, constant_truth);
+        condition_constant = constant_condition((SdsExpression *)condition, &constant_truth);
         if ( (for_flags & 0x200) == 0 )
           for_test_label = new_label_symbol(41);
         expect_token(TOKEN_SEMICOLON);
@@ -747,7 +745,7 @@ consume_statement_semicolon:
         expect_token(TOKEN_RIGHT_PAREN);
         if ( (for_flags & 0x200) == 0 )
         {
-          if ( condition_constant && constant_truth[0] )
+          if ( condition_constant && constant_truth )
           {
             add_label_action((unsigned int *)current_block, for_test_label);
             add_label_action((unsigned int *)current_block, for_break_label);
@@ -774,7 +772,7 @@ consume_statement_semicolon:
           next_token();
           if ( condition_constant )
           {
-            if ( constant_truth[0] )
+            if ( constant_truth )
             {
               result_flags = 64;
             }
@@ -788,14 +786,14 @@ consume_statement_semicolon:
         }
         else
         {
-          if ( !condition_constant || constant_truth[0] )
+          if ( !condition_constant || constant_truth )
             for_body_unreached = 0;
           else
             for_body_unreached = 64;
           body_flags = statement(for_body_unreached | for_flags & 0x204 | 0x10A);
           if ( compiler_options.dialect && (body_flags & 0x80u) != 0 )
             report_error_with_text(str_statement_after_cannot_be_d, (int)keyword_for_text);
-          if ( condition_constant && constant_truth[0] && (body_flags & 2) == 0 )
+          if ( condition_constant && constant_truth && (body_flags & 2) == 0 )
             result_flags = 64;
         }
         if ( (for_flags & 0x200) == 0 )
@@ -816,7 +814,7 @@ consume_statement_semicolon:
           leave_block_scope(1);
         if ( (for_flags & 0x200) == 0 )
         {
-          if ( !condition_constant || !constant_truth[0] )
+          if ( !condition_constant || !constant_truth )
           {
             bb_beg();
             set_jump_target(branch_block, (int)current_block);
@@ -825,7 +823,7 @@ consume_statement_semicolon:
           }
           if ( condition_constant )
           {
-            if ( constant_truth[0] )
+            if ( constant_truth )
             {
               ccm1q_record_existing((int)current_block);
               set_jump_target((int)current_block, join_block);
@@ -910,12 +908,12 @@ consume_statement_semicolon:
         condition = (SdsTypeHeader *)parse_parenthesized_condition(0);
         if ( compiler_options.dialect )
           cxx_convert_condition((SdsExpression **)&condition, 2);
-        condition_constant = constant_condition((int)condition, constant_truth);
+        condition_constant = constant_condition((SdsExpression *)condition, &constant_truth);
         if ( (if_flags & 0x200) == 0 )
         {
           if ( condition_constant )
           {
-            if ( constant_truth[0] )
+            if ( constant_truth )
             {
               branch_block = 0;
             }
@@ -932,7 +930,7 @@ consume_statement_semicolon:
           }
           bb_beg();
         }
-        if ( !condition_constant || constant_truth[0] )
+        if ( !condition_constant || constant_truth )
           then_body_unreached = 0;
         else
           then_body_unreached = 64;
@@ -962,7 +960,7 @@ consume_statement_semicolon:
           }
           if ( (if_flags & 0x200) == 0 )
             place_new_label(37);
-          if ( condition_constant && constant_truth[0] )
+          if ( condition_constant && constant_truth )
             else_body_unreached = 64;
           else
             else_body_unreached = 0;
@@ -977,7 +975,7 @@ consume_statement_semicolon:
         else
         {
           unget_token();
-          if ( !condition_constant || !constant_truth[0] )
+          if ( !condition_constant || !constant_truth )
             result_flags &= ~SDS_STATEMENT_UNREACHABLE;
         }
         if ( (if_flags & 0x200) == 0 && branch_block )
@@ -1159,7 +1157,7 @@ consume_statement_semicolon:
         }
         else
         {
-          bb_esw((int)switch_table_record, (SdsExpression *)condition);
+          bb_esw(switch_table_record, (SdsExpression *)condition);
           switch_value = (int)current_block->branch_expression;
           switch_block = (int)current_block;
           bb_beg();
@@ -1245,7 +1243,7 @@ consume_statement_semicolon:
         condition = (SdsTypeHeader *)parse_parenthesized_condition(0);
         if ( compiler_options.dialect )
           cxx_convert_condition((SdsExpression **)&condition, 2);
-        condition_constant = constant_condition((int)condition, constant_truth);
+        condition_constant = constant_condition((SdsExpression *)condition, &constant_truth);
         if ( peek_token() == TOKEN_SEMICOLON )
         {
           next_token();
@@ -1257,7 +1255,7 @@ consume_statement_semicolon:
           }
           if ( condition_constant )
           {
-            if ( constant_truth[0] )
+            if ( constant_truth )
             {
               result_flags = 64;
               if ( (while_flags & 0x200) == 0 )
@@ -1295,7 +1293,7 @@ consume_statement_semicolon:
               continue_jumps.target = current_block;
               add_label_action((unsigned int *)current_block, test_label);
               reserved_label = add_label_action((unsigned int *)current_block, 0);
-              if ( !constant_truth[0] )
+              if ( !constant_truth )
                 queue_statement_jump(&break_jumps, 0);
             }
             else
@@ -1308,7 +1306,7 @@ consume_statement_semicolon:
             bb_beg();
             branch_block = (int)current_block;
           }
-          if ( !condition_constant || constant_truth[0] )
+          if ( !condition_constant || constant_truth )
             while_body_unreached = 0;
           else
             while_body_unreached = 64;
@@ -1317,7 +1315,7 @@ consume_statement_semicolon:
             report_error_with_text(str_statement_after_cannot_be_d, (int)str_while);
           if ( condition_constant )
           {
-            if ( constant_truth[0] && (body_flags & 2) == 0 )
+            if ( constant_truth && (body_flags & 2) == 0 )
               result_flags = 64;
             if ( (while_flags & 0x200) == 0 )
               queue_statement_jump(&continue_jumps, 0);

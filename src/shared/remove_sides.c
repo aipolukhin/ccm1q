@@ -4,6 +4,7 @@
 #include "record_copy.h"
 #include "symbol_kinds.h"
 #include "expression_evaluation.h"
+#include "expression_splitting.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
@@ -18,7 +19,6 @@ int derivation_has_kind8(SdsTypeHeader *type_header);
 int ccm_template_error(char *Source);
 extern char str_remove_sides_ecalli_agg[];
 extern char str_remove_sides_ecalli_other[];
-int type_base_code_scalar(unsigned char *);
 extern char str_remove_sides_unknown_op[];
 extern char str_remove_sides_unexpected_side[];
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
@@ -27,11 +27,12 @@ int is_simple_address(int);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 int is_foldable_leaf(int);
+int make_node(char opcode, int left_word, int right_word, int result_type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_class(SdsTypeHeader *type_header);
 SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
-int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int parent_opcode, int assigned_slot)
+int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int parent_opcode,
+                 SdsExpression **assigned_slot)
 {
   int result_type_class;
   SdsExpression *memory_temporary_copy;
@@ -64,84 +65,81 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
   SdsExpression *else_temporary_copy;
   SdsExpression *else_saved;
   SdsExpression *else_result_copy;
-  unsigned int *comma_left_effects;
   SdsExpression *result_value_copy;
   SdsExpression *test_value;
   SdsExpression *not_value;
   SdsExpression *then_value;
   SdsExpression *else_value;
   SdsExpression *memory_call_copy;
-  unsigned char *operand_effects;
-  unsigned char *result_temporary_value;
-  unsigned char *void_call_effects;
+  SdsExpression *operand_effects;
+  SdsExpression *result_temporary_value;
+  SdsExpression *void_call_effects;
   SdsExpression *scalar_call_copy;
   SdsExpression *then_converted;
   SdsTypeHeader *right_conversion_type;
   SdsTypeHeader *tail_conversion_type;
   SdsExpression *address_value;
   SdsExpression *pending_effects;
-  SdsTypeHeader *result_value_operand;
-  unsigned char *comma_head_effects_value;
-  unsigned char *test_effects;
-  unsigned char *not_effects;
-  unsigned char *then_effects;
-  unsigned char *else_effects;
+  SdsExpression *result_value_operand;
+  SdsExpression *comma_head_effects_value;
+  SdsExpression *test_effects;
+  SdsExpression *not_effects;
+  SdsExpression *then_effects;
+  SdsExpression *else_effects;
   SdsTypeHeader else_type;
   SdsTypeHeader then_type;
   SdsTypeHeader not_test_type;
   unsigned int test_sense;
   SdsTypeHeader test_type;
-  SdsDerivationEntry *branch_operand;
-  unsigned char *branch_side_effects;
-  unsigned char *branch_temporary;
+  SdsExpression *branch_operand;
+  SdsExpression *branch_side_effects;
+  SdsExpression *branch_temporary;
   int right_changed;
-  ccm1q_expression_view *comma_head;
+  SdsExpression *comma_head;
   int comma_head_changed;
-  unsigned char *comma_head_effects;
+  SdsExpression *comma_head_effects;
   SdsExpression *comma_head_rebuilt;
   int address_symbol;
   SdsTypeHeader address_type;
-  unsigned char *address_operand;
+  SdsExpression *address_operand;
   SdsExpression *temporary_store_copy;
   SdsTypeHeader temporary_type;
   SdsExpression *temporary_load_copy;
   SdsTypeHeader assignment_result_type;
-  SdsTypeHeader *right_comma_tail;
+  SdsExpression *right_comma_tail;
   SdsTypeHeader target_type;
   SdsTypeHeader left_type;
   SdsExpression *rebuilt_assignment;
   unsigned int assignment_type[2];
-  SdsTypeHeader *comma_tail;
+  SdsExpression *comma_tail;
   SdsExpression *assignment_copy;
   unsigned int right_type[2];
   int assignment_changed;
   SdsExpression *assignment_side_effects;
-  SdsTypeHeader *first;
+  SdsExpression *first;
   int right_opcode;
-  SdsTypeHeader *result_value;
+  SdsExpression *result_value;
   SdsTypeHeader assignment_value_type;
-  SdsTypeHeader *second;
-  unsigned char *scalar_side_effects;
+  SdsExpression *second;
+  SdsExpression *scalar_side_effects;
   int scalar_changed;
-  unsigned char *scalar_temporary;
-  unsigned char *void_call_side_effects;
+  SdsExpression *scalar_temporary;
+  SdsExpression *void_call_side_effects;
   SdsTypeHeader type_header;
-  unsigned char *operand_node;
+  SdsExpression *operand_node;
   SdsExpression *operand_value;
   SdsTypeHeader operand_type;
-  unsigned int comma_left_type[2];
-  SdsTypeHeader *comma_left;
-  unsigned int *memory_temporary;
-  SdsDerivationEntry *call_target;
+  SdsExpression *comma_left;
+  SdsExpression *memory_temporary;
+  SdsExpression *call_target;
   SdsTypeHeader destination;
   SdsTypeHeader source;
   int requires_nonregister_path;
-  unsigned int *left_side_effects;
-  unsigned char *operand_side_effects;
-  SdsTypeHeader *operand;
+  SdsExpression *left_side_effects;
+  SdsExpression *operand_side_effects;
+  SdsExpression *operand;
   SdsExpression *rebuilt_node;
-  unsigned char *value_temporary;
-  SdsTypeHeader *node_view;
+  SdsExpression *value_temporary;
   int tree_opcode;
 
   if ( compiler_options.dump_expression_rewrites )
@@ -149,17 +147,15 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
     lib_printf(str_remove_sides);
     dump_expression_node((int)tree_node);
   }
-  node_view = tree_node;
-  if ( *(unsigned int *)&tree_node[2].kind_qualifiers )
+  if ( tree_node->effects_before_value )
   {
     if ( *side_effects )
-      *side_effects = make_comma_expression(EXPR_COMMA, *side_effects, *(unsigned char **)&node_view[2].kind_qualifiers);
+      *side_effects = make_comma_expression(EXPR_COMMA, *side_effects, tree_node->effects_before_value);
     else
-      *side_effects = *(SdsExpression **)&node_view[2].kind_qualifiers;
-    node_view = tree_node;
-    *(unsigned int *)&tree_node[2].kind_qualifiers = CCM1Q_TYPE_KIND_UNSPECIFIED;
+      *side_effects = tree_node->effects_before_value;
+    tree_node->effects_before_value = 0;
   }
-  tree_opcode = ((const SdsExpression *)node_view)->opcode;
+  tree_opcode = tree_node->opcode;
   if ( (backend_opcode_class_flags[tree_opcode] & EXPR_CLASS_LEAF) != 0 )
     return 0;
   if ( (backend_opcode_class_flags[tree_opcode] & EXPR_CLASS_CALL) == 0 )
@@ -167,45 +163,45 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
     if ( (backend_opcode_class_flags[tree_opcode] & EXPR_CLASS_UNARY) != 0 )
     {
       if ( tree_opcode != EXPR_INLINE_CALL_RESULT )
-        return remove_sides((SdsTypeHeader *)tree_node[3].derivation_table, side_effects, 4, 0) && eval_en((SdsExpression *)tree_node);
-      operand_node = tree_node[3].derivation_table;
-      eval_en((SdsExpression *)operand_node);
+        return remove_sides(tree_node->left_operand, side_effects, EXPR_VOID, 0) && eval_en(tree_node);
+      operand_node = tree_node->left_operand;
+      eval_en(operand_node);
       copy_type_header(&type_header, tree_node);
-      if ( (*(unsigned short *)&tree_node[1].kind_qualifiers & 4) != 0 )
+      if ( (tree_node->flags & EXPR_SAVED_ADDRESS_CONVERSION) != 0 )
       {
-        ((SdsExpression *)operand_node)->flags |= 4u;
-        ((SdsExpression *)operand_node)->saved_type_class = ((const SdsExpression *)tree_node)->saved_type_class;
+        operand_node->flags |= EXPR_SAVED_ADDRESS_CONVERSION;
+        operand_node->saved_type_class = tree_node->saved_type_class;
       }
       copy_type_header(operand_node, &type_header);
-      copy_expression_record((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)operand_node);
+      copy_expression_record(tree_node, operand_node);
       if ( header_is_void(&type_header) || !has_side_effects((int)tree_node) )
       {
         void_call_side_effects = 0;
-        remove_sides(tree_node, &void_call_side_effects, 4, 0);
+        remove_sides(tree_node, &void_call_side_effects, EXPR_VOID, 0);
         if ( void_call_side_effects )
         {
           void_call_effects = void_call_side_effects;
           void_call_copy = backend_copy_expression_node(tree_node);
           operand_node = make_comma_expression(EXPR_COMMA, void_call_copy, void_call_effects);
-          copy_expression_record((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)operand_node);
+          copy_expression_record(tree_node, operand_node);
         }
         return 1;
       }
       if ( header_is_scalar(&type_header) || compiler_options.dialect && derivation_has_kind8(&type_header) )
       {
         scalar_side_effects = 0;
-        scalar_changed = remove_sides(tree_node, &scalar_side_effects, 4, 0);
-        scalar_temporary = (unsigned char *)make_temporary(&type_header);
+        scalar_changed = remove_sides(tree_node, &scalar_side_effects, EXPR_VOID, 0);
+        scalar_temporary = (SdsExpression *)make_temporary(&type_header);
         scalar_call_copy = backend_copy_expression_node(tree_node);
         scalar_temporary_copy = copy_expression_tree(scalar_temporary);
         operand_node = make_assignment(EXPR_ASSIGN, scalar_temporary_copy, scalar_call_copy);
         if ( scalar_side_effects )
           operand_node = make_comma_expression(EXPR_COMMA, operand_node, scalar_side_effects);
         operand_node = make_comma_expression(EXPR_COMMA, operand_node, scalar_temporary);
-        copy_expression_record((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)operand_node);
+        copy_expression_record(tree_node, operand_node);
         return scalar_changed;
       }
-      if ( type_base_code_scalar(&type_header) )
+      if ( type_is_aggregate_or_function(&type_header) )
         ccm_template_error(str_remove_sides_ecalli_agg);
       else
         ccm_template_error(str_remove_sides_ecalli_other);
@@ -215,86 +211,86 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
       if ( tree_opcode != EXPR_CONDITIONAL && tree_opcode != EXPR_CONDITIONAL_EFFECTS )
         return ccm_template_error(str_remove_sides_unknown_op);
       branch_side_effects = 0;
-      branch_operand = node_view[3].derivation_table;
-      if ( ((const SdsExpression *)branch_operand)->opcode == EXPR_LOGICAL_NOT )
+      branch_operand = tree_node->left_operand;
+      if ( branch_operand->opcode == EXPR_LOGICAL_NOT )
       {
-        test_sense = branch_operand[4].polymorphic_payload;
-        if ( branch_operand[2].kind_or_flags )
+        test_sense = branch_operand->flags_or_third;
+        if ( branch_operand->effects_before_value )
           ccm_template_error(str_remove_sides_unexpected_side);
-        branch_operand = (SdsDerivationEntry *)branch_operand[3].polymorphic_payload;
-        remove_sides((SdsTypeHeader *)branch_operand, &branch_side_effects, 4, 0);
+        branch_operand = branch_operand->left_operand;
+        remove_sides(branch_operand, &branch_side_effects, EXPR_VOID, 0);
         if ( branch_side_effects )
         {
           copy_type_header(&not_test_type, branch_operand);
-          branch_temporary = (unsigned char *)make_temporary(&not_test_type);
+          branch_temporary = (SdsExpression *)make_temporary(&not_test_type);
           not_effects = branch_side_effects;
-          not_value = (SdsExpression *)branch_operand;
+          not_value = branch_operand;
           not_temporary_copy = copy_expression_tree(branch_temporary);
           not_saved = make_assignment(EXPR_ASSIGN, not_temporary_copy, not_value);
-          branch_operand = (SdsDerivationEntry *)make_comma_expression(EXPR_COMMA, not_saved, not_effects);
-          branch_operand = (SdsDerivationEntry *)make_comma_expression(EXPR_COMMA, branch_operand, branch_temporary);
+          branch_operand = make_comma_expression(EXPR_COMMA, not_saved, not_effects);
+          branch_operand = make_comma_expression(EXPR_COMMA, branch_operand, branch_temporary);
         }
-        branch_operand = (SdsDerivationEntry *)make_logical_not(branch_operand);
+        branch_operand = make_logical_not(branch_operand);
         if ( !test_sense )
-          branch_operand = (SdsDerivationEntry *)make_logical_not(branch_operand);
+          branch_operand = make_logical_not(branch_operand);
       }
       else
       {
-        remove_sides((SdsTypeHeader *)branch_operand, &branch_side_effects, 4, 0);
+        remove_sides(branch_operand, &branch_side_effects, EXPR_VOID, 0);
         if ( branch_side_effects )
         {
           copy_type_header(&test_type, branch_operand);
-          branch_temporary = (unsigned char *)make_temporary(&test_type);
+          branch_temporary = (SdsExpression *)make_temporary(&test_type);
           test_effects = branch_side_effects;
-          test_value = (SdsExpression *)branch_operand;
+          test_value = branch_operand;
           test_temporary_copy = copy_expression_tree(branch_temporary);
           test_saved = make_assignment(EXPR_ASSIGN, test_temporary_copy, test_value);
-          branch_operand = (SdsDerivationEntry *)make_comma_expression(EXPR_COMMA, test_saved, test_effects);
-          branch_operand = (SdsDerivationEntry *)make_comma_expression(EXPR_COMMA, branch_operand, branch_temporary);
+          branch_operand = make_comma_expression(EXPR_COMMA, test_saved, test_effects);
+          branch_operand = make_comma_expression(EXPR_COMMA, branch_operand, branch_temporary);
         }
       }
-      tree_node[3].derivation_table = branch_operand;
+      tree_node->left_operand = branch_operand;
       branch_temporary = 0;
-      branch_operand = *(SdsDerivationEntry **)&tree_node[4].kind_qualifiers;
+      branch_operand = tree_node->right_operand;
       if ( branch_operand )
       {
         branch_side_effects = 0;
-        remove_sides((SdsTypeHeader *)branch_operand, &branch_side_effects, 4, 0);
+        remove_sides(branch_operand, &branch_side_effects, EXPR_VOID, 0);
         if ( branch_side_effects )
         {
           copy_type_header(&then_type, branch_operand);
-          branch_temporary = (unsigned char *)make_temporary(&then_type);
+          branch_temporary = (SdsExpression *)make_temporary(&then_type);
           then_effects = branch_side_effects;
-          then_value = (SdsExpression *)branch_operand;
+          then_value = branch_operand;
           then_temporary_copy = copy_expression_tree(branch_temporary);
           then_saved = make_assignment(EXPR_ASSIGN, then_temporary_copy, then_value);
-          branch_operand = (SdsDerivationEntry *)make_comma_expression(EXPR_COMMA, then_saved, then_effects);
+          branch_operand = make_comma_expression(EXPR_COMMA, then_saved, then_effects);
           then_result_copy = copy_expression_tree(branch_temporary);
-          branch_operand = (SdsDerivationEntry *)make_comma_expression(EXPR_COMMA, branch_operand, then_result_copy);
+          branch_operand = make_comma_expression(EXPR_COMMA, branch_operand, then_result_copy);
         }
-        *(unsigned int *)&tree_node[4].kind_qualifiers = branch_operand;
+        tree_node->right_operand = branch_operand;
       }
-      branch_operand = tree_node[4].derivation_table;
+      branch_operand = tree_node->third_operand;
       if ( branch_operand )
       {
         branch_side_effects = 0;
-        remove_sides((SdsTypeHeader *)branch_operand, &branch_side_effects, 4, 0);
+        remove_sides(branch_operand, &branch_side_effects, EXPR_VOID, 0);
         if ( branch_side_effects )
         {
           copy_type_header(&else_type, branch_operand);
           if ( branch_temporary )
             copy_type_header(branch_temporary, &else_type);
           else
-            branch_temporary = (unsigned char *)make_temporary(&else_type);
+            branch_temporary = (SdsExpression *)make_temporary(&else_type);
           else_effects = branch_side_effects;
-          else_value = (SdsExpression *)branch_operand;
+          else_value = branch_operand;
           else_temporary_copy = copy_expression_tree(branch_temporary);
           else_saved = make_assignment(EXPR_ASSIGN, else_temporary_copy, else_value);
-          branch_operand = (SdsDerivationEntry *)make_comma_expression(EXPR_COMMA, else_saved, else_effects);
+          branch_operand = make_comma_expression(EXPR_COMMA, else_saved, else_effects);
           else_result_copy = copy_expression_tree(branch_temporary);
-          branch_operand = (SdsDerivationEntry *)make_comma_expression(EXPR_COMMA, branch_operand, else_result_copy);
+          branch_operand = make_comma_expression(EXPR_COMMA, branch_operand, else_result_copy);
         }
-        tree_node[4].derivation_table = branch_operand;
+        tree_node->third_operand = branch_operand;
       }
       return 0;
     }
@@ -303,46 +299,46 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
       if ( tree_opcode == EXPR_COMMA )
       {
         comma_head_effects = 0;
-        comma_head_changed = remove_sides((SdsTypeHeader *)tree_node[3].derivation_table, &comma_head_effects, 4, 0);
+        comma_head_changed = remove_sides(tree_node->left_operand, &comma_head_effects, EXPR_VOID, 0);
         if ( comma_head_effects )
         {
-          comma_head = (ccm1q_expression_view *)tree_node[3].derivation_table;
+          comma_head = tree_node->left_operand;
           comma_head_effects_value = comma_head_effects;
           comma_head_copy = backend_copy_expression_node(comma_head);
           comma_head_rebuilt = make_comma_expression(EXPR_COMMA, comma_head_copy, comma_head_effects_value);
-          copy_expression_record(comma_head, (const ccm1q_expression_view *)comma_head_rebuilt);
+          copy_expression_record(comma_head, comma_head_rebuilt);
           comma_head_changed = 1;
         }
-        return remove_sides(*(SdsTypeHeader **)&tree_node[4].kind_qualifiers, side_effects, 4, 0) | comma_head_changed && eval_en((SdsExpression *)tree_node);
+        return remove_sides(tree_node->right_operand, side_effects, EXPR_VOID, 0) | comma_head_changed && eval_en(tree_node);
       }
       else
       {
-        right_changed = remove_sides(*(SdsTypeHeader **)&tree_node[4].kind_qualifiers, side_effects, 4, 0);
-        return remove_sides((SdsTypeHeader *)tree_node[3].derivation_table, side_effects, 4, 0) | right_changed && eval_en((SdsExpression *)tree_node);
+        right_changed = remove_sides(tree_node->right_operand, side_effects, EXPR_VOID, 0);
+        return remove_sides(tree_node->left_operand, side_effects, EXPR_VOID, 0) | right_changed && eval_en(tree_node);
       }
     }
     assignment_side_effects = 0;
-    second = *(SdsTypeHeader **)&tree_node[4].kind_qualifiers;
-    first = (SdsTypeHeader *)tree_node[3].derivation_table;
-    assignment_changed = remove_sides(second, &assignment_side_effects, tree_opcode, (int)&first);
-    assignment_changed |= remove_sides(first, &assignment_side_effects, 4, 0);
+    second = tree_node->right_operand;
+    first = tree_node->left_operand;
+    assignment_changed = remove_sides(second, &assignment_side_effects, tree_opcode, &first);
+    assignment_changed |= remove_sides(first, &assignment_side_effects, EXPR_VOID, 0);
     if ( assignment_changed )
     {
-      assignment_changed = eval_en((SdsExpression *)tree_node);
-      *(unsigned int *)&tree_node[2].kind_qualifiers = assignment_side_effects;
+      assignment_changed = eval_en(tree_node);
+      tree_node->effects_before_value = assignment_side_effects;
       return assignment_changed | remove_sides(tree_node, side_effects, parent_opcode, assigned_slot);
     }
-    second = *(SdsTypeHeader **)&tree_node[4].kind_qualifiers;
-    right_opcode = ((const SdsExpression *)second)->opcode;
-    first = (SdsTypeHeader *)tree_node[3].derivation_table;
+    second = tree_node->right_operand;
+    right_opcode = second->opcode;
+    first = tree_node->left_operand;
     if ( right_opcode == EXPR_COMMA )
     {
       copy_type_header(assignment_type, tree_node);
       copy_type_header(right_type, second);
-      comma_tail = *(SdsTypeHeader **)&second[4].kind_qualifiers;
+      comma_tail = second->right_operand;
       copy_type_header(comma_tail, right_type);
       assignment_copy = backend_copy_expression_node(tree_node);
-      assignment_copy->high_word_or_right = (unsigned int)comma_tail;
+      assignment_copy->right_operand = comma_tail;
       if ( assignment_side_effects )
       {
         if ( *side_effects )
@@ -350,9 +346,9 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
         else
           *side_effects = assignment_side_effects;
       }
-      *(unsigned int *)&second[4].kind_qualifiers = assignment_copy;
+      second->right_operand = assignment_copy;
       copy_type_header(second, assignment_type);
-      copy_expression_record((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)second);
+      copy_expression_record(tree_node, second);
       return remove_sides(comma_tail, side_effects, parent_opcode, assigned_slot);
     }
     if ( (right_opcode == EXPR_CONDITIONAL || right_opcode == EXPR_CONDITIONAL_EFFECTS) && tree_opcode != EXPR_DIVIDE_ASSIGN && tree_opcode != EXPR_REMAINDER_ASSIGN )
@@ -364,14 +360,14 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
         {
           copy_type_header(&left_type, first);
           copy_type_header(&target_type, second);
-          then_converted = backend_convert_expression_type(*(SdsExpression **)&second[4].kind_qualifiers, &target_type);
+          then_converted = backend_convert_expression_type(second->right_operand, &target_type);
           left_copy = copy_expression_tree(first);
           rebuilt_assignment = make_assignment(tree_opcode, left_copy, then_converted);
-          *(unsigned int *)&second[4].kind_qualifiers = rebuilt_assignment;
-          else_converted = backend_convert_expression_type((SdsExpression *)second[4].derivation_table, &target_type);
+          second->right_operand = rebuilt_assignment;
+          else_converted = backend_convert_expression_type(second->third_operand, &target_type);
           rebuilt_assignment = make_assignment(tree_opcode, first, else_converted);
-          second[4].derivation_table = (SdsDerivationEntry *)rebuilt_assignment;
-          rebuilt_assignment = backend_convert_expression_type((SdsExpression *)second, &left_type);
+          second->third_operand = rebuilt_assignment;
+          rebuilt_assignment = backend_convert_expression_type(second, &left_type);
           if ( assignment_side_effects )
           {
             if ( *side_effects )
@@ -379,58 +375,58 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
             else
               *side_effects = assignment_side_effects;
           }
-          copy_expression_record((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)rebuilt_assignment);
+          copy_expression_record(tree_node, rebuilt_assignment);
           return 0;
         }
       }
     }
-    if ( tree_opcode == EXPR_ASSIGN && is_foldable_leaf((int)second) && !header_is_bit_field(tree_node) )
+    if ( tree_opcode == EXPR_ASSIGN && is_foldable_leaf((int)second) && !header_is_bit_field(&tree_node->type_header) )
     {
-      if ( same_type_class(first, second) )
+      if ( same_type_class(&first->type_header, &second->type_header) )
       {
-        result_value = (SdsTypeHeader *)copy_expression_tree(second);
+        result_value = copy_expression_tree(second);
       }
       else
       {
-        right_conversion_type = first;
+        right_conversion_type = &first->type_header;
         right_copy = copy_expression_tree(second);
-        result_value = (SdsTypeHeader *)backend_convert_expression_type(right_copy, right_conversion_type);
+        result_value = backend_convert_expression_type(right_copy, right_conversion_type);
       }
       assignment_changed = 1;
-      if ( same_type_class(result_value, tree_node) )
+      if ( same_type_class(&result_value->type_header, &tree_node->type_header) )
         goto finish_assignment_value;
-      if ( (*(unsigned short *)&tree_node[1].kind_qualifiers & 4) == 0 )
+      if ( (tree_node->flags & EXPR_SAVED_ADDRESS_CONVERSION) == 0 )
       {
-        result_value = (SdsTypeHeader *)backend_convert_expression_type((SdsExpression *)result_value, tree_node);
+        result_value = backend_convert_expression_type(result_value, &tree_node->type_header);
         goto finish_assignment_value;
       }
     }
     else
     {
       if ( tree_opcode != EXPR_ASSIGN
-        || header_is_bit_field(tree_node)
-        || ((const SdsExpression *)second)->opcode != EXPR_COMMA
-        || !is_foldable_leaf(*(unsigned int *)&second[4].kind_qualifiers) )
+        || header_is_bit_field(&tree_node->type_header)
+        || second->opcode != EXPR_COMMA
+        || !is_foldable_leaf((int)second->right_operand) )
       {
         copy_type_header(&assignment_result_type, tree_node);
         if ( is_simple_address((int)first) )
         {
-          if ( same_type_class(first, &assignment_result_type) )
+          if ( same_type_class(&first->type_header, &assignment_result_type) )
           {
             if ( assignment_side_effects || !compiler_options.save_postfix_results_in_temporaries )
-              result_value = (SdsTypeHeader *)copy_expression_tree(first);
+              result_value = copy_expression_tree(first);
             else
               result_value = 0;
           }
-          else if ( (*(unsigned short *)&tree_node[1].kind_qualifiers & 4) != 0 )
+          else if ( (tree_node->flags & EXPR_SAVED_ADDRESS_CONVERSION) != 0 )
           {
             left_copy_for_address = copy_expression_tree(first);
-            result_value = (SdsTypeHeader *)convert_for_address(left_copy_for_address, &assignment_result_type);
+            result_value = convert_for_address(left_copy_for_address, &assignment_result_type);
           }
           else
           {
             left_copy_converted = copy_expression_tree(first);
-            result_value = (SdsTypeHeader *)backend_convert_expression_type(left_copy_converted, &assignment_result_type);
+            result_value = backend_convert_expression_type(left_copy_converted, &assignment_result_type);
           }
         }
         else if ( tree_opcode == EXPR_ASSIGN )
@@ -447,45 +443,45 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
             return 0;
           }
           copy_type_header(&temporary_type, tree_node);
-          result_value = (SdsTypeHeader *)make_temporary(&temporary_type);
+          result_value = (SdsExpression *)make_temporary(&temporary_type);
           temporary_store_copy = copy_expression_tree(result_value);
           copy_type_header(temporary_store_copy, second);
-          second = (SdsTypeHeader *)make_assignment(EXPR_ASSIGN, temporary_store_copy, (SdsExpression *)second);
+          second = make_assignment(EXPR_ASSIGN, temporary_store_copy, second);
           copy_type_header(&temporary_type, first);
           temporary_load_copy = copy_expression_tree(result_value);
           copy_type_header(temporary_load_copy, first);
-          first = (SdsTypeHeader *)make_assignment(EXPR_ASSIGN, first, temporary_load_copy);
-          first = (SdsTypeHeader *)make_comma_expression(EXPR_COMMA, second, first);
-          copy_expression_record((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)first);
+          first = make_assignment(EXPR_ASSIGN, first, temporary_load_copy);
+          first = make_comma_expression(EXPR_COMMA, second, first);
+          copy_expression_record(tree_node, first);
         }
         else
         {
           if ( !assignment_side_effects )
             return assignment_changed;
-          address_operand = first[3].derivation_table;
-          if ( ((const SdsExpression *)address_operand)->opcode == EXPR_VARIABLE )
+          address_operand = first->left_operand;
+          if ( address_operand->opcode == EXPR_VARIABLE )
           {
-            address_symbol = ((const SdsExpression *)address_operand)->value_or_left;
+            address_symbol = address_operand->value_or_left;
             ((SdsSymbol *)address_symbol)->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
             ((SdsSymbol *)address_symbol)->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
           }
           copy_type_header(&address_type, address_operand);
-          result_value = (SdsTypeHeader *)make_temporary(&address_type);
-          address_value = (SdsExpression *)address_operand;
+          result_value = (SdsExpression *)make_temporary(&address_type);
+          address_value = address_operand;
           address_temporary_copy = copy_expression_tree(result_value);
           address_operand = make_assignment(EXPR_ASSIGN, address_temporary_copy, address_value);
           assignment_node_copy = backend_copy_expression_node(tree_node);
           address_operand = make_comma_expression(EXPR_COMMA, address_operand, assignment_node_copy);
-          copy_expression_record((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)address_operand);
-          first[3].derivation_table = (SdsDerivationEntry *)result_value;
+          copy_expression_record(tree_node, address_operand);
+          first->left_operand = result_value;
           copy_type_header(&address_type, tree_node);
-          result_value = (SdsTypeHeader *)copy_expression_tree(first);
-          if ( !same_type_class(&address_type, result_value) )
+          result_value = copy_expression_tree(first);
+          if ( !same_type_class(&address_type, &result_value->type_header) )
           {
-            if ( (*(unsigned short *)&tree_node[1].kind_qualifiers & 4) != 0 )
-              result_value = (SdsTypeHeader *)convert_for_address((SdsExpression *)result_value, &address_type);
+            if ( (tree_node->flags & EXPR_SAVED_ADDRESS_CONVERSION) != 0 )
+              result_value = convert_for_address(result_value, &address_type);
             else
-              result_value = (SdsTypeHeader *)backend_convert_expression_type((SdsExpression *)result_value, &address_type);
+              result_value = backend_convert_expression_type(result_value, &address_type);
           }
         }
 finish_assignment_value:
@@ -496,12 +492,12 @@ finish_assignment_value:
             pending_effects = assignment_side_effects;
             node_copy_for_effects = backend_copy_expression_node(tree_node);
             assignment_side_effects = make_comma_expression(EXPR_COMMA, node_copy_for_effects, pending_effects);
-            copy_expression_record((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)assignment_side_effects);
+            copy_expression_record(tree_node, assignment_side_effects);
           }
         }
         else
         {
-          copy_expression_record(0, (const ccm1q_expression_view *)assignment_side_effects);
+          copy_expression_record(0, assignment_side_effects);
         }
         if ( tree_node )
         {
@@ -509,42 +505,42 @@ finish_assignment_value:
           {
             result_value_operand = result_value;
             node_copy_for_result = backend_copy_expression_node(tree_node);
-            result_value = (SdsTypeHeader *)make_comma_expression(EXPR_COMMA, node_copy_for_result, result_value_operand);
-            copy_expression_record((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)result_value);
+            result_value = make_comma_expression(EXPR_COMMA, node_copy_for_result, result_value_operand);
+            copy_expression_record(tree_node, result_value);
           }
         }
         else
         {
-          copy_expression_record(0, (const ccm1q_expression_view *)result_value);
+          copy_expression_record(0, result_value);
         }
         return assignment_changed;
       }
-      right_comma_tail = *(SdsTypeHeader **)&second[4].kind_qualifiers;
-      if ( same_type_class(first, right_comma_tail) )
+      right_comma_tail = second->right_operand;
+      if ( same_type_class(&first->type_header, &right_comma_tail->type_header) )
       {
-        result_value = (SdsTypeHeader *)copy_expression_tree(right_comma_tail);
+        result_value = copy_expression_tree(right_comma_tail);
       }
       else
       {
-        tail_conversion_type = first;
+        tail_conversion_type = &first->type_header;
         right_tail_copy = copy_expression_tree(right_comma_tail);
-        result_value = (SdsTypeHeader *)backend_convert_expression_type(right_tail_copy, tail_conversion_type);
+        result_value = backend_convert_expression_type(right_tail_copy, tail_conversion_type);
       }
       assignment_changed = 1;
-      if ( same_type_class(result_value, tree_node) )
+      if ( same_type_class(&result_value->type_header, &tree_node->type_header) )
         goto finish_assignment_value;
-      if ( (*(unsigned short *)&tree_node[1].kind_qualifiers & 4) == 0 )
+      if ( (tree_node->flags & EXPR_SAVED_ADDRESS_CONVERSION) == 0 )
       {
-        result_value = (SdsTypeHeader *)backend_convert_expression_type((SdsExpression *)result_value, tree_node);
+        result_value = backend_convert_expression_type(result_value, &tree_node->type_header);
         goto finish_assignment_value;
       }
     }
-    result_value = (SdsTypeHeader *)convert_for_address((SdsExpression *)result_value, tree_node);
+    result_value = convert_for_address(result_value, &tree_node->type_header);
     goto finish_assignment_value;
   }
-  if ( parent_opcode != EXPR_ASSIGN || !assigned_slot || ((const SdsExpression *)*(unsigned int *)assigned_slot)->opcode != EXPR_INDIRECTION )
+  if ( parent_opcode != EXPR_ASSIGN || !assigned_slot || (*assigned_slot)->opcode != EXPR_INDIRECTION )
   {
-    call_target = tree_opcode == EXPR_CALL_NO_ARGUMENTS ? tree_node[3].derivation_table : *(SdsDerivationEntry **)&tree_node[4].kind_qualifiers;
+    call_target = tree_opcode == EXPR_CALL_NO_ARGUMENTS ? tree_node->left_operand : tree_node->right_operand;
     copy_type_header(&source, call_target);
     ccm_header_base_step(&source, &destination);
     if ( !header_is_void(&destination) )
@@ -555,11 +551,11 @@ finish_assignment_value:
       {
         if ( tree_opcode != EXPR_CALL_WITH_RESULT_ADDRESS )
         {
-          memory_temporary = (unsigned int *)make_temporary(&destination);
+          memory_temporary = (SdsExpression *)make_temporary(&destination);
           memory_call_copy = backend_copy_expression_node(tree_node);
           memory_temporary_copy = copy_expression_tree(memory_temporary);
           rebuilt_node = make_assignment(EXPR_ASSIGN, memory_temporary_copy, memory_call_copy);
-          copy_expression_record((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)rebuilt_node);
+          copy_expression_record(tree_node, rebuilt_node);
           return remove_sides(tree_node, side_effects, parent_opcode, assigned_slot);
         }
       }
@@ -569,53 +565,52 @@ finish_assignment_value:
   left_side_effects = 0;
   if ( tree_opcode == EXPR_CALL_WITH_ARGUMENTS )
   {
-    comma_left = (SdsTypeHeader *)tree_node[3].derivation_table;
-    remove_sides(comma_left, &left_side_effects, 4, 0);
+    comma_left = tree_node->left_operand;
+    remove_sides(comma_left, &left_side_effects, EXPR_VOID, 0);
     if ( left_side_effects )
     {
-      copy_type_header(comma_left_type, left_side_effects);
-      comma_left_effects = left_side_effects;
       comma_left_copy = backend_copy_expression_node(comma_left);
-      rebuilt_node = make_node(EXPR_COMMA, (unsigned int)comma_left_copy, (unsigned int)comma_left_effects, comma_left_type);
-      copy_expression_record((ccm1q_expression_view *)comma_left, (const ccm1q_expression_view *)rebuilt_node);
+      rebuilt_node = (SdsExpression *)make_node(EXPR_COMMA, (int)comma_left_copy,
+                                               (int)left_side_effects, (int)&left_side_effects->type_header);
+      copy_expression_record(comma_left, rebuilt_node);
     }
-    operand = *(SdsTypeHeader **)&tree_node[4].kind_qualifiers;
-    remove_sides(operand, &operand_side_effects, 4, 0);
+    operand = tree_node->right_operand;
+    remove_sides(operand, &operand_side_effects, EXPR_VOID, 0);
     if ( !operand_side_effects && !left_side_effects )
       return 0;
   }
   else
   {
-    operand = (SdsTypeHeader *)tree_node[3].derivation_table;
-    remove_sides(operand, &operand_side_effects, 4, 0);
+    operand = tree_node->left_operand;
+    remove_sides(operand, &operand_side_effects, EXPR_VOID, 0);
     if ( !operand_side_effects )
       return 0;
   }
   if ( operand_side_effects )
   {
-    operand_value = (SdsExpression *)operand[3].derivation_table;
+    operand_value = operand->left_operand;
     copy_type_header(&operand_type, operand_value);
-    value_temporary = (unsigned char *)make_temporary(&operand_type);
+    value_temporary = (SdsExpression *)make_temporary(&operand_type);
     operand_effects = operand_side_effects;
     operand_temporary_copy = copy_expression_tree(value_temporary);
     operand_saved = make_assignment(EXPR_ASSIGN, operand_temporary_copy, operand_value);
     operand_with_effects = make_comma_expression(EXPR_COMMA, operand_saved, operand_effects);
     operand_value = make_comma_expression(EXPR_COMMA, operand_with_effects, value_temporary);
-    operand[3].derivation_table = (SdsDerivationEntry *)operand_value;
+    operand->left_operand = (SdsDerivationEntry *)operand_value;
   }
   if ( tree_opcode == EXPR_CALL_WITH_ARGUMENTS )
-    *(unsigned int *)&tree_node[4].kind_qualifiers = operand;
+    tree_node->right_operand = operand;
   else
-    tree_node[3].derivation_table = (SdsDerivationEntry *)operand;
-  if ( (backend_opcode_class_flags[parent_opcode] & EXPR_CLASS_ASSIGNMENT) == 0 && !header_is_void(tree_node) )
+    tree_node->left_operand = operand;
+  if ( (backend_opcode_class_flags[parent_opcode] & EXPR_CLASS_ASSIGNMENT) == 0 && !header_is_void(&tree_node->type_header) )
   {
-    value_temporary = (unsigned char *)make_temporary(tree_node);
+    value_temporary = (SdsExpression *)make_temporary(&tree_node->type_header);
     result_temporary_value = value_temporary;
     result_value_copy = backend_copy_expression_node(tree_node);
     result_temporary_copy = copy_expression_tree(value_temporary);
     result_saved = make_assignment(EXPR_ASSIGN, result_temporary_copy, result_value_copy);
     rebuilt_node = make_comma_expression(EXPR_COMMA, result_saved, result_temporary_value);
-    copy_expression_record((ccm1q_expression_view *)tree_node, (const ccm1q_expression_view *)rebuilt_node);
+    copy_expression_record(tree_node, rebuilt_node);
   }
   return 0;
 }

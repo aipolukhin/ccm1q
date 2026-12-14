@@ -9686,8 +9686,8 @@
       ]
     },
     {
-      "link_key": "type_base_code_scalar",
-      "file": "frontend/types/type_base_code_scalar.c",
+      "link_key": "type_is_aggregate_or_function",
+      "file": "frontend/types/type_is_aggregate_or_function.c",
       "include_profile": [
         "basic-records"
       ]

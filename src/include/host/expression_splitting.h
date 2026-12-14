@@ -3,6 +3,8 @@
 
 #include "../compiler_records.h"
 
+int remove_sides(SdsExpression *tree, SdsExpression **side_effects, int parent_opcode,
+                 SdsExpression **assigned_slot);
 SdsExpression *hoist_comma_effects(SdsSourceFlowBlock **block_slot, SdsExpression *tree, int parent_opcode);
 SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsAction *split_action,
                                        SdsExpression *tree, int parent_opcode, unsigned int *changed);

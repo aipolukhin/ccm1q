@@ -92,7 +92,6 @@ char ccm_pragma_warning(char *Source);
 extern char str_eqmark_found_in_tree[];
 int ccm1q_table_failure(char *Format, int);
 extern char str_crunch[];
-int constant_condition(int, unsigned char *);
 extern int branch_always_code;
 extern int condition_never_code;
 extern char *branch_condition_names[];
@@ -160,7 +159,7 @@ int crunch(
   int selected_jump_label;
   int can_swap_operands;
   SdsSymbol *literal_symbol;
-  char condition_probe[4];
+  unsigned char condition_probe;
   int third_arm_condition;
   int second_arm_condition;
   char stack_offset_text[12];
@@ -1150,10 +1149,10 @@ refresh_node_snapshot:
       }
       else
       {
-        constant_condition((int)node, condition_probe);
+        constant_condition(node, &condition_probe);
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_CONDITION_CODES;
-        if ( condition_probe[0] )
+        if ( condition_probe )
           BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)branch_always_code;
         else
           BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)condition_never_code;

@@ -29,6 +29,9 @@ void queue_conditional_statement_jump(SdsStatementJumpList *jumps, SdsExpression
 void save_jump_list(SdsStatementJumpList *current, SdsStatementJumpList *saved);
 void restore_jump_list(SdsStatementJumpList *current, const SdsStatementJumpList *saved);
 void patch_jumps(const SdsStatementJumpList *jumps);
+SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *cases, SdsExpression *selector);
+SdsSourceFlowBlock *bb_esw_conditional(SdsSourceBranchTable *cases, SdsExpression *selector,
+                                       SdsExpression *split_effects);
 
 SdsAction *bb_aen_blk(SdsSourceFlowBlock *block, SdsExpression *expression,
                       int split_effects);

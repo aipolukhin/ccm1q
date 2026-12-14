@@ -12,11 +12,9 @@ extern char str_bb_ebcc_unexpected_side[];
 int bb_beg(void);
 int ccm1q_record_existing(int);
 void set_jump_target(int, int);
-int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
 extern char str_bb_ebcc[];
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int return_third(int, int, int);
-int constant_condition(int, unsigned char *);
 int bb_ebcc(ccm1q_expression_view *condition)
 {
   SdsExpression *temporary_copy;
@@ -29,7 +27,7 @@ int bb_ebcc(ccm1q_expression_view *condition)
   SdsExpression *condition_temporary;
   SdsSourceFlowBlock *branch_block;
   SdsExpression *split_off_effects;
-  unsigned char constant_value[4];
+  unsigned char constant_value;
   int test_jump;
   int true_block;
   int then_jump;
@@ -79,16 +77,16 @@ int bb_ebcc(ccm1q_expression_view *condition)
   else
   {
     split_off_effects = 0;
-    if ( remove_sides((SdsTypeHeader *)condition, &split_off_effects, 4, 0) )
+    if ( remove_sides((SdsExpression *)condition, &split_off_effects, EXPR_VOID, 0) )
       eval_en((SdsExpression *)condition);
     hoisted_condition = hoist_comma_effects(&current_block, (SdsExpression *)condition, EXPR_VOID);
     if ( !hoisted_condition )
       ccm_template_error(str_bb_ebcc);
-    if ( constant_condition((int)hoisted_condition, constant_value) )
+    if ( constant_condition(hoisted_condition, &constant_value) )
     {
       if ( split_off_effects )
         append_expression((int)current_block, (int)split_off_effects);
-      if ( constant_value[0] )
+      if ( constant_value )
         return ccm1q_record_existing((int)current_block);
       else
         return 0;

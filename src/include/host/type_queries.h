@@ -19,6 +19,7 @@ int is_struct_or_union_type(const void *record);
 int ccm_header_is_floating(const void *record);
 int ccm_header_is_integer(const void *record);
 int type_base_code(const void *record);
+int type_is_aggregate_or_function(const SdsTypeHeader *type);
 int types_assignable(const void *target_header, const void *source_header, int mode);
 
 void clear_qualifiers(SdsTypeHeader *type, unsigned char base_mask, int derivation_mask);

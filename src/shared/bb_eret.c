@@ -10,7 +10,6 @@ SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsAction *add_statement_expression(int);
 int return_third(int, int, int);
 SdsAction *append_expression(int, int);
-int remove_sides(SdsTypeHeader *, SdsExpression **, int, int);
 int ccm_template_error(char *Source);
 extern char str_bb_eret_unexpected_side[];
 int bb_ebcc(ccm1q_expression_view *);
@@ -68,7 +67,7 @@ preserve_return_value_during_effects:
   }
   if ( value_opcode != EXPR_CONDITIONAL && value_opcode != EXPR_CONDITIONAL_EFFECTS )
   {
-    if ( remove_sides(&return_value->type_header, &split_off_effects, 4, 0) )
+    if ( remove_sides(return_value, &split_off_effects, EXPR_VOID, 0) )
       eval_en(return_value);
     return_value = hoist_comma_effects(&current_block, return_value, EXPR_VOID);
     goto preserve_return_value_during_effects;

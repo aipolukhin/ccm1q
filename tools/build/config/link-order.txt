@@ -961,7 +961,7 @@ header_is_function
 isfcncd
 header_is_scalar
 base_type_is_array
-type_base_code_scalar
+type_is_aggregate_or_function
 ccm_qualifier_test
 add_type_qualifier
 ispvol
