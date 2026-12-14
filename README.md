@@ -1,32 +1,55 @@
-# ccm1q
+# ![ccm1q — C and C++ for Motorola 68k](docs/images/ccm1q-cover.webp)
 
-`ccm1q` compiles preprocessed C and C++ to Motorola 68k assembly, including
-CPU32. It runs on Linux as a 32-bit x86 executable. To produce a target
-binary, use a separate preprocessor, assembler, and linker.
+`ccm1q` turns preprocessed C and C++ into Motorola 68k assembly. It runs
+on Linux as a 32-bit x86 executable and comes with a ready-to-use CPU32
+profile.
+
+[Build and try it](#build-and-try-it) · [Compiler guide](docs/guide.md) · [Targets and options](docs/options.md) · [C and C++ support](docs/languages.md)
 
 ## Build and try it
 
 On Ubuntu 24.04 x86-64 with i386 execution enabled, install the host
-dependencies and run Make from the repository root.
+dependencies and build from the repository root.
 
 ```sh
-sudo apt install --no-install-recommends clang-14 gcc-multilib binutils python3 make
-make -j4 build test
+sudo apt install \
+    --no-install-recommends \
+    clang-14 gcc-multilib binutils \
+    python3 make
+make -j4 build
 ```
 
-The compiler is `build/ccm1q`. Try it with the default CPU32 profile
-using the [first compilation example](docs/guide.md#compile-a-file).
-Run the options generator without arguments to write the default
-`options.bin` in the current directory. Then pass it before your
-preprocessed source.
+Try a one-line function with the default CPU32 profile. The options
+generator writes `options.bin` when run without arguments.
 
 ```sh
-build/ccm1q-options
-build/ccm1q options.bin input.i
+mkdir -p build/example
+(
+    set -e
+    cd build/example
+    cat > increment.i <<'EOF'
+int increment(int n) { return n + 1; }
+EOF
+    ../ccm1q-options
+    ../ccm1q options.bin increment.i
+    cat compiler.s
+)
 ```
 
-The options file selects the target, dialect, and output filenames.
-[Options file guide and field reference](docs/options.md) · [C and C++ support](docs/languages.md).
+The function appears in `build/example/compiler.s` as follows.
+
+```asm
+_increment
+                ; %+4(A7) <- n
+_81     MOVE.L  %+4(A7),D0
+        ADDQ.L  #1,D0
+_2      RTS
+```
+
+For a complete build, preprocess your source before invoking `ccm1q`,
+then feed its assembly to a compatible assembler and linker. The options
+file selects the target, dialect, and output filenames. Run
+`build/ccm1q-options --list` to see the selectable fields.
 
 ## Install
 
@@ -35,14 +58,13 @@ make install PREFIX="$HOME/.local"
 ```
 
 Add `$HOME/.local/bin` to your `PATH` to run `ccm1q` and
-`ccm1q-options` by name.
-[Build settings and packaging](docs/toolchain.md).
+`ccm1q-options` by name. [Build settings and packaging](docs/toolchain.md).
 
 ## Verify
 
-`make check` validates the source list with Python 3.11 or newer.
-`make test` also exercises an existing build on the bundled C and C++
-inputs, driver options, and source listings. [Test commands](docs/testing.md).
+`make test` exercises a build on the bundled C and C++ inputs and checks
+driver options and listings. `make check` validates the source list with
+Python 3.11 or newer. [Test commands](docs/testing.md).
 
 ## Source layout
 
