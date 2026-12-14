@@ -1,14 +1,15 @@
 #include "compiler_abi.h"
 
-extern int allocation_list_tail;
-extern int allocation_list_head;
+extern SdsSourceBinding *allocation_list_tail;
+extern SdsSourceBinding *allocation_list_head;
 int append_allocation(int binding)
 {
-  *(unsigned int *)(binding + 16) = 0;
+  SdsSourceBinding *entry = (SdsSourceBinding *)binding;
+  entry->pending_next = 0;
   if ( allocation_list_tail )
-    *(unsigned int *)(allocation_list_tail + 16) = binding;
+    allocation_list_tail->pending_next = entry;
   else
-    allocation_list_head = binding;
-  allocation_list_tail = binding;
+    allocation_list_head = entry;
+  allocation_list_tail = entry;
   return binding;
 }

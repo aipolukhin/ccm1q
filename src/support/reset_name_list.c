@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
 
-extern int name_list_head;
+extern SdsSymbol *name_list_head;
 extern char name_list_kept;
 void reset_name_list(void)
 {

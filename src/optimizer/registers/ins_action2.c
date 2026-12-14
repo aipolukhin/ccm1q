@@ -72,15 +72,15 @@ int ins_action2(
           position = position->next;
           break;
         case SDS_ACTION_SOURCE_LABEL:
-          if ( *(unsigned char *)(position->payload + 20) == 18 )
+          if ( ((const SdsSymbol *)position->payload)->record_class == 18 )
           {
             if ( anchor->scope_event_index )
               position = position->next;
             else
               stop_forward = 1;
           }
-          else if ( *(char *)(position->payload + 20) < 16
-                 || *(char *)(position->payload + 20) > 79 )
+          else if ( ((const SdsSymbol *)position->payload)->record_class < 16
+                 || ((const SdsSymbol *)position->payload)->record_class > 79 )
           {
             stop_forward = 1;
           }
@@ -144,7 +144,7 @@ int ins_action2(
             stop_back = 1;
             break;
           case SDS_ACTION_SOURCE_LABEL:
-            symbol_class = *(char *)(position->payload + 20);
+            symbol_class = ((const SdsSymbol *)position->payload)->record_class;
             if ( symbol_class == 18 || symbol_class == 81 )
             {
               position = position->next;

@@ -82,12 +82,12 @@ int cxx_parse_base_classes(SdsSymbol *derived_class, int private_default)
     {
       copy_token_name();
       target_class = (int)cxx_find_type_name(&scope_search, start_at_global_scope, &base_token);
-      if ( target_class && ((class_kind_or_relationship = *(char *)(target_class + 20), class_kind_or_relationship == 116) || class_kind_or_relationship == 118) )
+      if ( target_class && ((class_kind_or_relationship = ((const SdsTypeDescriptor *)target_class)->record_class, class_kind_or_relationship == SDS_SYMBOL_STRUCT_TAG) || class_kind_or_relationship == SDS_SYMBOL_UNION_TAG) )
       {
-        if ( class_kind_or_relationship == 118 )
+        if ( class_kind_or_relationship == SDS_SYMBOL_UNION_TAG )
           ccm_raw_template_message(str_union_cannot_be_base_class);
         base_member_view = (SdsSymbol *)target_class;
-        if ( !*(unsigned int *)(target_class + 4) && base_member_view->type_header.kind_qualifiers )
+        if ( !((const SdsTypeDescriptor *)target_class)->size && base_member_view->type_header.kind_qualifiers )
           target_class = ccm_function_descriptor(&base_member_view->type_header);
         record = derived_class;
         while ( 1 )
@@ -112,7 +112,7 @@ int cxx_parse_base_classes(SdsSymbol *derived_class, int private_default)
           }
           else
           {
-            if ( *(char *)(target_class + 9) < 0 )
+            if ( (((const SdsTypeDescriptor *)target_class)->class_flags & SDS_TYPE_CLASS_ABSTRACT) != 0 )
               inherited_pure_count = 1;
             base_member_view = (SdsSymbol *)*ccm_create_internal_symbol((int *)&record, anonymous_base_record_name, SDS_SYMBOL_BASE_CLASS, 0);
             make_tagged_type((int)&base_member_view->type_header, target_class);

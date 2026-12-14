@@ -46,7 +46,7 @@ int rd_repair_block(int block_address)
       bv_or(block->killed_definitions, statement->generated_definitions);
       bv_or(block->killed_definitions, statement->killed_definitions);
     }
-    bv_sub(block->killed_definitions, *(const SdsBitmapChunk **)(block_address + 108));
+    bv_sub(block->killed_definitions, block->generated_definitions);
     return free_bitmap(definitions_seen);
   }
   return result;

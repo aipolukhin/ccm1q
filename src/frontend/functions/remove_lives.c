@@ -82,7 +82,7 @@ SdsSourceScopeOwner *remove_lives(void)
                 bv_or(union_bitmap, binding->statement_index_bitmap);
             }
             if ( life_list[11]
-              && bv_is_sub_null(*(unsigned int **)(life_list[11] + 16), union_bitmap) )
+              && bv_is_sub_null((unsigned int *)((const SdsSourceVariableAnalysis *)life_list)->lifetime_descriptor->bitmap, union_bitmap) )
             {
               head_word = first_cell[1];
               if ( ((head_word >> 28) & 7) == 1 )

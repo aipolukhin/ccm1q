@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 
@@ -71,12 +72,12 @@ int parse_parameter_declarations(void)
           if ( listing_open )
             listing_note_label(&identifier_text, 1);
           symbol = found_symbol;
-          if ( *(unsigned char *)(found_symbol + 24) )
+          if ( ((const SdsSymbol *)found_symbol)->type_header.kind_qualifiers )
             report_error_with_text(str_identifier_redefined, (int)&identifier_text);
           copy_words8((unsigned int *)(symbol + 24), &parameter_type);
           if ( storage_class[0] == 84 )
-            *(unsigned int *)(symbol + 8) |= 0x800u;
-          *(unsigned char *)(symbol + 20) = 96;
+            ((SdsSymbol *)symbol)->flags |= SDS_SYMBOL_PREFER_REGISTER;
+          ((SdsSymbol *)symbol)->record_class = SDS_SYMBOL_FRAME_OBJECT;
         }
         else
         {

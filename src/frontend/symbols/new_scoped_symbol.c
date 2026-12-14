@@ -8,7 +8,7 @@ int ccm_install_internal_symbol(int, int);
 int *new_scoped_symbol(int *symbol_out, char *name, char symbol_class)
 {
   ccm_create_internal_symbol(symbol_out, name, symbol_class, 1);
-  *(unsigned short *)(*symbol_out + 16) = scope_stack_top->lookup_floor;
+  ((SdsSymbol *)*symbol_out)->lookup_scope = scope_stack_top->lookup_floor;
   ccm_install_internal_symbol(*symbol_out, scope_stack_top->lookup_floor + 1);
   return symbol_out;
 }

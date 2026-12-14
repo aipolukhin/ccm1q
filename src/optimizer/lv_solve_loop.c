@@ -17,7 +17,7 @@ int lv_solve_loop(int filter_record, int filter_block)
   SdsSourceFlowBlock *block;
 
   if ( compiler_options.dump_function_passes )
-    lib_printf(str_lv_solve_loop_pre_header, *(unsigned int *)(filter_block + 60));
+    lib_printf(str_lv_solve_loop_pre_header, ((const SdsSourceFlowBlock *)filter_block)->dominator_index);
   liveness_block_filter = block_in_liveness_sweep;
   liveness_sweep_header = filter_block;
   liveness_sweep_block_list = filter_record;

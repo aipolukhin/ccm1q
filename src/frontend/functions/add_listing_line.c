@@ -13,7 +13,7 @@ SdsAction *add_listing_line(unsigned int line_number)
   {
     if ( line_number > last_listing_line_number )
     {
-      SdsAction *tail_action = *(SdsAction **)(current_block + 20);
+      SdsAction *tail_action = ((SdsBasicBlock *)current_block)->last_action;
       tail_action->previous->payload = line_number;
       last_listing_line_number = line_number;
     }

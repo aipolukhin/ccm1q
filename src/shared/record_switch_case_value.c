@@ -4,10 +4,9 @@
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 int record_switch_case_value(int symbol_word)
 {
-  unsigned int *slot;
-  int symbol_slot;
+  SdsSymbol *symbol;
 
-  slot = ccm_create_internal_symbol(&symbol_slot, 0, SDS_SYMBOL_SWITCH_CASE, 0);
-  *(unsigned int *)(*slot + 4) = symbol_word;
+  ccm_create_internal_symbol((unsigned int *)&symbol, 0, SDS_SYMBOL_SWITCH_CASE, 0);
+  symbol->payload = symbol_word;
   return symbol_word;
 }

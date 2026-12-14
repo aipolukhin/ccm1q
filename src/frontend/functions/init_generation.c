@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 #include "memory_options.h"
 #include "statement_allocation.h"
 
@@ -79,9 +80,9 @@ int init_generation(struct SdsBasicBlock *resume_block)
   {
     new_unit_block = new_block();
     unit_block = (SdsBasicBlock *)new_unit_block;
-    *(unsigned int *)(new_unit_block + 4) |= 8u;
-    *(unsigned int *)(new_unit_block + 24) = 0;
-    *(unsigned int *)(new_unit_block + 28) = 0;
+    ((SdsSourceFlowBlock *)new_unit_block)->flags |= SDS_BLOCK_ENDED;
+    ((SdsSourceFlowBlock *)new_unit_block)->first_statement = 0;
+    ((SdsSourceFlowBlock *)new_unit_block)->statement_tail = 0;
     current_block = (int)unit_block;
   }
   reset_listing_action_state();

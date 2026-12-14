@@ -9,7 +9,7 @@ int is_opc(int node)
 
   if ( !compiler_options.promote_expressions_to_registers )
     return 0;
-  switch ( *(unsigned char *)(node + 10) )
+  switch ( ((const SdsExpression *)node)->opcode )
   {
     case 4:
     case 8:

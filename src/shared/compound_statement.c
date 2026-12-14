@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
+#include "ir_action_codes.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 
@@ -63,16 +65,16 @@ int compound_statement(int parse_flags)
   first_block = (unsigned int *)current_block;
   if ( function_body && (statement_flags & 0x200) == 0 )
   {
-    *(unsigned int *)(current_block + 4) |= 8u;
+    ((SdsSourceFlowBlock *)current_block)->flags |= SDS_BLOCK_ENDED;
     bb_beg();
   }
   if ( !compiler_options.dialect && declaration_statement((statement_flags & 0x40) == 0 ? 4 : 2, 0) )
     statement_flags &= ~0x40u;
   if ( compiler_options.dialect && function_body && cxx_function_record )
   {
-    if ( (*(unsigned char *)(cxx_function_record + 6) & 4) != 0 )
+    if ( (((const SdsSymbol *)cxx_function_record)->member_function_flags & SDS_MEMBER_CONSTRUCTOR) != 0 )
       cxx_begin_constructor_body();
-    if ( (*(unsigned char *)(cxx_function_record + 6) & 8) != 0 )
+    if ( (((const SdsSymbol *)cxx_function_record)->member_function_flags & SDS_MEMBER_DESTRUCTOR) != 0 )
       cxx_begin_destructor_body();
   }
   while ( 1 )

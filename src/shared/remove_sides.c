@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 #include "expression_evaluation.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -470,8 +471,8 @@ int remove_sides(SdsTypeHeader *tree_node, SdsExpression **side_effects, int par
           if ( address_operand[10] == 9 )
           {
             address_symbol = *((unsigned int *)address_operand + 7);
-            *(unsigned int *)(address_symbol + 8) &= ~0x800u;
-            *(unsigned int *)(address_symbol + 8) |= 0x400u;
+            ((SdsSymbol *)address_symbol)->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
+            ((SdsSymbol *)address_symbol)->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
           }
           copy_words8(&address_type, address_operand);
           result_value = (SdsTypeHeader *)make_temporary(&address_type);
@@ -546,7 +547,7 @@ finish_assignment_value:
     result_value = (SdsTypeHeader *)convert_for_address((SdsExpression *)result_value, tree_node);
     goto finish_assignment_value;
   }
-  if ( parent_opcode != EXPR_ASSIGN || !assigned_slot || *(unsigned char *)(*(unsigned int *)assigned_slot + 10) != 19 )
+  if ( parent_opcode != EXPR_ASSIGN || !assigned_slot || ((const SdsExpression *)*(unsigned int *)assigned_slot)->opcode != EXPR_INDIRECTION )
   {
     call_target = tree_opcode == EXPR_CALL_NO_ARGUMENTS ? tree_node[3].derivation_table : *(SdsDerivationEntry **)&tree_node[4].kind_qualifiers;
     copy_words8(&source, call_target);

@@ -41,7 +41,7 @@ unsigned int *tosssym(void)
                         unsigned int descriptor = ccm_function_descriptor(type_header);
                         if (!descriptor)
                             ccm_template_error(str_tosssym_no_barg2);
-                        if (!descriptor_count_applies(*(unsigned int *)(descriptor + 4)))
+                        if (!descriptor_count_applies(((const SdsFunctionDescriptor *)descriptor)->flags_and_parameter_count))
                             report_warning_with_text(&unknown_function_argument_size_warning, (int)symbol->name);
                     }
                 }
@@ -67,9 +67,9 @@ unsigned int *tosssym(void)
                     unsigned int descriptor = ccm_function_descriptor(type_header);
                     if (!descriptor)
                         ccm_template_error(str_tosssym_no_barg);
-                    if (!descriptor_count_applies(*(unsigned int *)(descriptor + 4)))
+                    if (!descriptor_count_applies(((const SdsFunctionDescriptor *)descriptor)->flags_and_parameter_count))
                         ccm_template_error(str_tosssym_bad_barg);
-                    if (*(unsigned char *)(descriptor + 4) & 2)
+                    if (((const SdsFunctionDescriptor *)descriptor)->flags_and_parameter_count & SDS_FUNCTION_CALLEE_POPS_ARGUMENTS)
                         unmark_parameters(type_header);
                 }
                 break;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_text.h"
 #include "scanner_keywords.h"
 
 extern int scanned_token;
@@ -39,7 +40,7 @@ short get_token(void)
   if ( position_saved )
   {
     position_saved = 0;
-    return *(unsigned short *)scanned_token;
+    return ((const SdsScannedTokenText *)scanned_token)->code;
   }
   if ( names_to_save )
   {
@@ -53,7 +54,7 @@ short get_token(void)
   {
     first_code = ccm_scan_token((unsigned int *)scanned_token, SCANNER_SOURCE);
     token_code = first_code;
-    if ( first_code != TOKEN_HASH || (*(unsigned short *)(scanned_token + 8) & 1) == 0 )
+    if ( first_code != TOKEN_HASH || (((const SdsScannedTokenText *)scanned_token)->starts_line & 1) == 0 )
       break;
     directive_code = ccm_scan_token((unsigned int *)scanned_token, SCANNER_DIRECTIVE);
     directive_kind = directive_code;
@@ -61,13 +62,13 @@ short get_token(void)
     {
       if ( directive_code == TOKEN_IDENTIFIER )
       {
-        if ( !lib_strcmp((const char *)(scanned_token + 16), str_pragma) )
+        if ( !lib_strcmp(((const SdsScannedTokenText *)scanned_token)->text, str_pragma) )
         {
           ccm_process_pragma();
         }
         else
         {
-          if ( lib_strcmp((const char *)(scanned_token + 16), line_directive_keyword) )
+          if ( lib_strcmp(((const SdsScannedTokenText *)scanned_token)->text, line_directive_keyword) )
             goto invalid_directive;
           line_directive();
         }
@@ -82,13 +83,13 @@ invalid_directive:
       }
     }
   }
-  if ( first_code == TOKEN_IDENTIFIER && *(unsigned short *)(scanned_token + 2) <= 9u )
+  if ( first_code == TOKEN_IDENTIFIER && ((const SdsScannedTokenText *)scanned_token)->text_length <= 9u )
   {
-    keyword_code = find_hashed_name((char *)(scanned_token + 16));
+    keyword_code = find_hashed_name(((SdsScannedTokenText *)scanned_token)->text);
     if ( keyword_code )
     {
       token_code = keyword_code;
-      *(unsigned short *)scanned_token = keyword_code;
+      ((SdsScannedTokenText *)scanned_token)->code = keyword_code;
     }
   }
   return token_code;

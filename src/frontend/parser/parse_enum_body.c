@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
@@ -62,7 +63,7 @@ int parse_enum_body(int tag_record)
       value_expression = parse_nested(2, 0);
       lookup = (int)decay_operand(value_expression);
       value_node = (SdsTypeHeader *)lookup;
-      if ( *(unsigned char *)(lookup + 10) == 8 && ccm_header_is_integer(value_node) )
+      if ( ((const SdsExpression *)lookup)->opcode == EXPR_CONSTANT && ccm_header_is_integer(value_node) )
         next_value = value_node[3].derivation_table;
       else
         ccm_raw_template_message(str_invalid_enum_value);

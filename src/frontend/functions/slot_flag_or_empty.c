@@ -2,5 +2,7 @@
 
 int slot_flag_or_empty(int frame_slot)
 {
-  return (*(unsigned char *)frame_slot & 4) != 0 || (*(unsigned char *)frame_slot & 8) != 0 || *(unsigned int *)(frame_slot + 4) == 0;
+  const SdsDerivationEntry *row = (const SdsDerivationEntry *)frame_slot;
+  return (row->kind_or_flags & (SDS_DERIVATION_POINTER | SDS_DERIVATION_REFERENCE)) != 0 ||
+         row->polymorphic_payload == 0;
 }

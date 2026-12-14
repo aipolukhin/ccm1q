@@ -366,7 +366,8 @@ finish_call_resolution:
     {
       copy_type_derivations(callee_type, &destination, 0);
       unknown_formal_entry = cxx_unknown_formal_derivation();
-      set_derivation_at(&destination, 0, 2, *(unsigned int *)(unknown_formal_entry + 4));
+      set_derivation_at(&destination, 0, SDS_DERIVATION_FUNCTION,
+                        ((const SdsDerivationEntry *)unknown_formal_entry)->polymorphic_payload);
       copy_words8(callee_type, &destination);
     }
     (*selected_symbol)->flags |= 0x10000u;

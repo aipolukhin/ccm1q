@@ -70,7 +70,7 @@ int rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode,
           owner_again = object_owner(tree_node);
           if ( owner_again )
           {
-            if ( !*(unsigned int *)(owner_again + 40) )
+            if ( !((const SdsSourceScopeOwner *)owner_again)->memory_alias_class )
             {
               indirection_class = backend_type_class(&indirection->type_header);
               note_alias_definition(indirection_class, indirection);
@@ -144,9 +144,9 @@ int rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode,
       }
     }
     indirect_operand = tree_node->value_or_left;
-    if ( (backend_opcode_class_flags[*(char *)(indirect_operand + 10)] & EXPR_CLASS_LEAF) == 0
+    if ( (backend_opcode_class_flags[(signed char)((const SdsExpression *)indirect_operand)->opcode] & EXPR_CLASS_LEAF) == 0
       || (operand_owner = object_owner((SdsExpression *)indirect_operand)) == 0
-      || *(unsigned int *)(operand_owner + 40) )
+      || ((const SdsSourceScopeOwner *)operand_owner)->memory_alias_class )
     {
       count_type_class_use(tree_node);
       if ( (backend_opcode_class_flags[parent_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 )

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 
 int copy_words8(unsigned int *, unsigned int *);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -10,11 +11,11 @@ int decay_parameter_type(int symbol)
   int symbol_bytes;
 
   symbol_bytes = symbol;
-  result = *(char *)(symbol + 20);
+  result = ((const SdsSymbol *)symbol)->record_class;
   if ( result == 104 )
   {
     result = symbol_bytes;
-    if ( (*(unsigned char *)(symbol_bytes + 11) & 2) != 0 )
+    if ( (((const SdsSymbol *)symbol_bytes)->flags & SDS_BASE_VIRTUAL) != 0 )
     {
       copy_words8(&source, (unsigned int *)(symbol_bytes + 24));
       make_pointer_type(&source, &destination);

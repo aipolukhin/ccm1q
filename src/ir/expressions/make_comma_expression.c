@@ -37,6 +37,6 @@ int make_comma_expression(int comma_opcode, unsigned char *left_operand, unsigne
   }
   copy_words8(right_type, decayed_right);
   comma_node = make_node(comma_opcode, (int)decayed_left, (int)decayed_right, (int)right_type);
-  *(unsigned int *)(comma_node + 16) = right_pending;
+  ((SdsExpression *)comma_node)->pending_effects = right_pending;
   return comma_node;
 }

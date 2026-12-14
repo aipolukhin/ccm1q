@@ -10400,7 +10400,7 @@ static SdsSourceFlowBlock *loop_member_worklist CCM1Q_DATA_AT(loop_member_workli
 static SdsLoopRecord *last_natural_loop_storage CCM1Q_DATA_AT(last_natural_loop_storage) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint32_t mode_stack_top CCM1Q_DATA_AT(mode_stack_top) = 0;
-static uint32_t name_list_head CCM1Q_DATA_AT(name_list_head) = 0;
+static SdsSymbol *name_list_head CCM1Q_DATA_AT(name_list_head) = 0;
 static uint8_t current_unit_flag_storage CCM1Q_DATA_AT(current_unit_flag_storage) = 0;
 CCM1Q_ZERO_SPAN(3);
 static uint32_t invariant_analysis_first_block_storage CCM1Q_DATA_AT(invariant_analysis_first_block_storage) = 0;

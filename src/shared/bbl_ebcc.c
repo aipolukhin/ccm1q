@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 #include "options_file.h"
 
 void reset_expression_rewrite_state(int);
@@ -28,7 +29,7 @@ int bbl_ebcc(int branch_block, ccm1q_expression_view *condition, unsigned int *b
     lib_printf(bbl_ebcc_trace_end);
     dump_expression_node((int)condition);
   }
-  if ( *(unsigned char *)(branch_block + 36) == 1 )
+  if ( ((const SdsSourceFlowBlock *)branch_block)->branch_kind == SDS_BRANCH_FALL_THROUGH )
   {
     saved_block = current_block;
     current_block = branch_block;

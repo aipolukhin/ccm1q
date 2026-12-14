@@ -1,31 +1,22 @@
 /* Recognizes the indirection of a symbol named this with a matching type. */
 #include "compiler_abi.h"
+#include "compiler_operators.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char implicit_object_indirection_name[];
-int types_assignable(unsigned int *, unsigned int *, int);
+int types_assignable(SdsTypeHeader *, SdsTypeHeader *, int);
 int cxx_is_this_indirection(int expression)
 {
-  int result;
-  unsigned int dereferenced_type[2];
-  unsigned int *child;
+  const SdsExpression *node = (const SdsExpression *)expression;
+  if (!node || node->opcode != EXPR_INDIRECTION)
+    return 0;
 
-  result = false;
-  if ( expression )
-  {
-    child = (unsigned int *)expression;
-    if ( *(unsigned char *)(expression + 10) == 19 )
-    {
-      copy_words8(dereferenced_type, child);
-      child = (unsigned int *)child[7];
-      if ( *((unsigned char *)child + 10) == 9
-        && !lib_strcmp((const char *)(child[7] + 48), implicit_object_indirection_name)
-        && types_assignable(dereferenced_type, (unsigned int *)(child[7] + 24), 0) )
-      {
-        return true;
-      }
-    }
-  }
-  return result;
+  SdsTypeHeader dereferenced_type = node->type_header;
+  const SdsExpression *address = (const SdsExpression *)node->value_or_left;
+  if (address->opcode != EXPR_VARIABLE)
+    return 0;
+
+  SdsSymbol *symbol = (SdsSymbol *)address->value_or_left;
+  return !lib_strcmp(symbol->name, implicit_object_indirection_name) &&
+         types_assignable(&dereferenced_type, &symbol->type_header, 0);
 }

@@ -1,5 +1,6 @@
 /* Adjust a class pointer, reference, or member pointer for a base conversion. */
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 #include "compiler_operators.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -193,7 +194,7 @@ invalid_member_pointer_conversion:
     {
       if ( ambiguous_out )
         cxx_report_ambiguous_lookup(source_class, base_path, target_class);
-      if ( reverse_conversion && (*(unsigned char *)(base_path + 11) & 2) != 0 )
+      if ( reverse_conversion && (((const SdsSymbol *)base_path)->flags & SDS_BASE_VIRTUAL) != 0 )
         ccm_raw_template_message(str_cannot_convert_virtual_base_to_d);
       nonvirtual_offset = cxx_base_offset(
               (SdsSymbol *)source_class,

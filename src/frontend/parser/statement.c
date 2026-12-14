@@ -1011,7 +1011,7 @@ consume_statement_semicolon:
             cxx_emit_scope_destructors(body_flags);
           if ( compiler_options.dialect )
           {
-            if ( !returns_void && (!cxx_function_record || (*(unsigned char *)(cxx_function_record + 6) & 4) == 0) )
+            if ( !returns_void && (!cxx_function_record || (((const SdsSymbol *)cxx_function_record)->member_function_flags & SDS_MEMBER_CONSTRUCTOR) == 0) )
               ccm_raw_template_message(str_missing_return_expression);
           }
           else if ( returns_void || returns_plain_int )
@@ -1026,14 +1026,14 @@ consume_statement_semicolon:
           {
             report_message_0x12(str_return_without_expression);
           }
-          if ( compiler_options.dialect && cxx_function_record && (*(unsigned char *)(cxx_function_record + 6) & 8) != 0 )
+          if ( compiler_options.dialect && cxx_function_record && (((const SdsSymbol *)cxx_function_record)->member_function_flags & SDS_MEMBER_DESTRUCTOR) != 0 )
             cxx_finish_destructor_body();
           if ( (return_flags & 0x200) == 0 )
           {
             place_new_label(34);
             if ( returns_void || !return_in_memory )
             {
-              if ( compiler_options.dialect && cxx_function_record && (*(unsigned char *)(cxx_function_record + 6) & 4) != 0 )
+              if ( compiler_options.dialect && cxx_function_record && (((const SdsSymbol *)cxx_function_record)->member_function_flags & SDS_MEMBER_CONSTRUCTOR) != 0 )
               {
                 constructed_object = cxx_this_symbol();
                 constructed_object_node = make_variable_node(constructed_object);
@@ -1060,7 +1060,7 @@ consume_statement_semicolon:
           {
             ccm_raw_template_message(str_void_function_cannot_return_a_va);
           }
-          else if ( compiler_options.dialect && cxx_function_record && (*(unsigned char *)(cxx_function_record + 10) & 4) != 0 )
+          else if ( compiler_options.dialect && cxx_function_record && (((const SdsSymbol *)cxx_function_record)->flags & SDS_MEMBER_NO_VALUE_RETURN) != 0 )
           {
             ccm_raw_template_message(str_constructor_cannot_return_a_valu);
           }

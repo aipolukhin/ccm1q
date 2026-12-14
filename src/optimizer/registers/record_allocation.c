@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 #include "options_file.h"
 
 int lib_printf(const char *const Format, ...);
@@ -6,7 +7,7 @@ extern char str_allocating[];
 int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_reg[];
-extern char *register_names;
+extern const char *register_names[25];
 extern char str_offset[];
 int append_allocation(int);
 int record_allocation(int binding, char binding_class, int binding_value)
@@ -18,16 +19,17 @@ int record_allocation(int binding, char binding_class, int binding_value)
   {
     lib_printf(str_allocating);
     print_hex_word(&debug_output_file, binding);
-    if ( binding_class == 97 )
-      result = lib_printf(str_reg, (&register_names)[binding_value]);
+    if ( binding_class == SDS_SYMBOL_REGISTER_OBJECT )
+      result = lib_printf(str_reg, register_names[binding_value]);
     else
       result = lib_printf(str_offset, binding_value);
   }
   if ( binding )
   {
-    *(unsigned char *)(binding + 48) |= 1u;
-    *(unsigned char *)(binding + 92) = binding_class;
-    *(unsigned int *)(binding + 88) = binding_value;
+    SdsSourceBinding *entry = (SdsSourceBinding *)binding;
+    entry->binding_flags |= 1u;
+    entry->location_class = binding_class;
+    entry->location_value = binding_value;
     return append_allocation(binding);
   }
   return result;

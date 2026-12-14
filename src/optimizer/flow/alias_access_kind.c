@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 
 int backend_type_class(SdsTypeHeader *type_header);
 char alias_access_kind(int object_address, SdsTypeHeader *type_header)
@@ -7,9 +8,10 @@ char alias_access_kind(int object_address, SdsTypeHeader *type_header)
   bool has_first_access_flag;
   char access_class;
 
-  if ( (*(unsigned char *)(object_address + 9) & 3) != 0 )
+  const SdsSourceVariableAnalysis *object = (const SdsSourceVariableAnalysis *)object_address;
+  if ( object->flags & (SDS_SYMBOL_LOCAL_OBJECT | SDS_SYMBOL_FORMAL_PARAMETER) )
   {
-    has_first_access_flag = (*(unsigned char *)(object_address + 9) & 1) != 0;
+    has_first_access_flag = (object->flags & SDS_SYMBOL_LOCAL_OBJECT) != 0;
     switch ( backend_type_class(type_header) )
     {
       case 2:

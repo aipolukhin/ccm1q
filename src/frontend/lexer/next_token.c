@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_text.h"
 #include "cxx_parse_state.h"
 
 int poll_break(void);
@@ -38,9 +39,9 @@ int next_token(void)
   {
     was_pushed_back = position_saved;
     scanned_kind = get_token();
-    listing_source_line(*(unsigned int *)(scanned_token + 4));
+    listing_source_line(((const SdsScannedTokenText *)scanned_token)->position);
     previous_token_position = token_position;
-    token_position = *(unsigned int *)(scanned_token + 4);
+    token_position = ((const SdsScannedTokenText *)scanned_token)->position;
     if ( token_recording_stream && (!was_pushed_back || !recording_stream_at_unget) )
       record_scanned_token(token_recording_stream, scanned_kind);
     return scanned_kind;

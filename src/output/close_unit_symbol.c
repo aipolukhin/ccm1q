@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 
 extern int unit_symbol;
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
@@ -8,25 +9,25 @@ extern char source_file_name[1032];
 extern char str_system[];
 void close_unit_symbol(void)
 {
-  int *unit;
-  int next_symbol;
+  SdsSymbol *unit;
+  SdsSymbol *next_symbol;
 
   if ( unit_symbol )
   {
     if ( !labels_used && !lib_strcmp(source_file_name, str_system) )
     {
-      unit = (int *)unit_symbol;
-      *(unsigned int *)(unit_symbol + 8) |= 8u;
-      next_symbol = *unit;
+      unit = (SdsSymbol *)unit_symbol;
+      unit->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
+      next_symbol = unit->next;
       if ( next_symbol )
       {
-        if ( *(unsigned char *)(next_symbol + 20) == 101 )
-          *(unsigned int *)(next_symbol + 8) |= 8u;
+        if ( next_symbol->record_class == SDS_SYMBOL_SOURCE_DIRECTORY )
+          next_symbol->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
       }
     }
     else
     {
-      ccm_create_internal_symbol(&next_symbol, 0, 111, 0);
+      ccm_create_internal_symbol((unsigned int *)&next_symbol, 0, SDS_SYMBOL_UNIT_END, 0);
     }
   }
 }

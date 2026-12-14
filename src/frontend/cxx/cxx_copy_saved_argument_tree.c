@@ -28,7 +28,8 @@ SdsExpression *cxx_copy_saved_argument_tree(unsigned int *saved_expression, SdsS
     if ( opcode == EXPR_VARIABLE )
     {
       saved_symbol_address = saved_expression[7];
-      if ( (*(unsigned int *)(saved_symbol_address + 8) & 0x108) == 0x108 )
+      if ( (((const SdsSymbol *)saved_symbol_address)->flags & (SDS_SYMBOL_LOCAL_OBJECT | SDS_SYMBOL_SUPPRESS_OUTPUT)) ==
+          (SDS_SYMBOL_LOCAL_OBJECT | SDS_SYMBOL_SUPPRESS_OUTPUT) )
       {
         ((SdsSymbol *)saved_symbol_address)->declaration_block_scope = (unsigned int)current_block_scope;
         if ( previous_formals )

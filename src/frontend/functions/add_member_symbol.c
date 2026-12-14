@@ -28,7 +28,7 @@ int add_member_symbol(SdsSymbol *owner_record, SdsTypeHeader *member_type, int m
   member_address = *ccm_create_internal_symbol(&symbol_address, &identifier_text, SDS_SYMBOL_MEMBER, 0);
   copy_words8((unsigned int *)(member_address + 24), member_type);
   if ( member_flags )
-    *(unsigned int *)(member_address + 8) |= member_flags;
+    ((SdsSymbol *)member_address)->flags |= member_flags;
   if ( compiler_options.dialect )
     cxx_declare_nested_type(member_type, 1);
   return symbol_address;

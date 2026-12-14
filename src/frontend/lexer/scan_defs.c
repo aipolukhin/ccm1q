@@ -23,14 +23,14 @@ int scan_defs(int item, int owner)
   SdsBitmapChunk *reaching_definitions;
   unsigned int definition_index;
 
-  if ( !*(unsigned int *)(owner + 84) )
+  if ( !((const SdsSourceScopeOwner *)owner)->related_record_mask )
     return 3;
   classification = 2;
   outside_definitions = 0;
   inside_definitions = 0;
   reaching_definitions = bv_new(definition_set_bits, 0);
-  bv_cpy(reaching_definitions, *(const SdsBitmapChunk **)(owner + 84));
-  bv_and(reaching_definitions, *(int **)(item + 32));
+  bv_cpy(reaching_definitions, ((const SdsSourceScopeOwner *)owner)->related_record_mask);
+  bv_and(reaching_definitions, (int *)((const SdsSourceStatement *)item)->reaching_definitions_in);
   definition_index = -1;
   while ( 1 )
   {

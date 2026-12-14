@@ -7,13 +7,11 @@
 extern SdsSymbol *current_function_symbol;
 int lib_strcmp(const char *Str1, const char *Str2);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 void cxx_rebind_initializer_symbols(SdsExpression *expression)
 {
-  int symbol_address;
-  unsigned int *replacement_words;
+  SdsSymbol *symbol;
   int node_opcode;
-  int replacement_symbol;
+  SdsSymbol *replacement;
 
   if ( expression )
   {
@@ -22,21 +20,21 @@ void cxx_rebind_initializer_symbols(SdsExpression *expression)
     {
       if ( node_opcode == EXPR_VARIABLE )
       {
-        symbol_address = expression->value_or_left;
-        if ( (*(unsigned int *)(symbol_address + 8) & 0x100) != 0 )
+        symbol = (SdsSymbol *)expression->value_or_left;
+        if ( (symbol->flags & SDS_SYMBOL_LOCAL_OBJECT) != 0 )
         {
-          for ( replacement_symbol = (int)current_function_symbol; replacement_symbol && lib_strcmp((const char *)(replacement_symbol + 48), (const char *)(symbol_address + 48)); replacement_symbol = *(unsigned int *)replacement_symbol )
+          for ( replacement = current_function_symbol; replacement && lib_strcmp(replacement->name, symbol->name); replacement = replacement->next )
             ;
-          if ( !replacement_symbol )
+          if ( !replacement )
           {
-            ccm_create_internal_symbol(&replacement_symbol, (char *)(symbol_address + 48), SDS_SYMBOL_FRAME_OBJECT, 0);
-            replacement_words = (unsigned int *)replacement_symbol;
-            *(unsigned int *)(replacement_symbol + 8) = 330;
-            replacement_words[2] |= *(unsigned int *)(symbol_address + 8) & 0x400400;
-            copy_words8(replacement_words + 6, (const unsigned int *)(symbol_address + 24));
-            replacement_words[11] = (unsigned int)current_block_scope;
+            ccm_create_internal_symbol((int *)&replacement, symbol->name, SDS_SYMBOL_FRAME_OBJECT, 0);
+            replacement->flags = SDS_SYMBOL_LOCAL_OBJECT | SDS_SYMBOL_HAS_TYPE_RECORD |
+                                 SDS_SYMBOL_SUPPRESS_OUTPUT | SDS_SYMBOL_REFERENCED;
+            replacement->flags |= symbol->flags & (SDS_SYMBOL_TEMPORARY | SDS_SYMBOL_ADDRESS_TAKEN);
+            replacement->type_header = symbol->type_header;
+            replacement->declaration_block_scope = (unsigned int)current_block_scope;
           }
-          expression->value_or_left = replacement_symbol;
+          expression->value_or_left = (unsigned int)replacement;
         }
       }
     }

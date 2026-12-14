@@ -1,6 +1,9 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 
 int is_empty_void_return_block(int block)
 {
-  return (*(unsigned char *)(block + 4) & 0x10) == 0 && *(unsigned char *)(block + 36) == 4 && !*(unsigned int *)(block + 48);
+  const SdsSourceFlowBlock *source = (const SdsSourceFlowBlock *)block;
+  return !(source->flags & SDS_BLOCK_HAS_CODE) &&
+         source->branch_kind == SDS_BRANCH_RETURN_VALUE && !source->branch_expression;
 }

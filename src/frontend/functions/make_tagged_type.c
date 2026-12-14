@@ -1,25 +1,26 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 
 unsigned int *allocate_derivation_table(unsigned int *, int);
 int make_tagged_type(int type_address, int tag_address)
 {
-  int record_class;
+  SdsTypeHeader *type = (SdsTypeHeader *)type_address;
+  const SdsSymbol *tag = (const SdsSymbol *)tag_address;
 
-  record_class = *(char *)(tag_address + 20);
-  switch ( record_class )
+  switch ( tag->record_class )
   {
-    case 't':
-      *(unsigned char *)type_address = 10;
+    case SDS_SYMBOL_STRUCT_TAG:
+      type->kind_qualifiers = CCM1Q_TYPE_KIND_STRUCT;
       break;
-    case 'v':
-      *(unsigned char *)type_address = 12;
+    case SDS_SYMBOL_UNION_TAG:
+      type->kind_qualifiers = CCM1Q_TYPE_KIND_UNION;
       break;
-    case 'x':
-      *(unsigned char *)type_address = 9;
+    case SDS_SYMBOL_ENUM_TAG:
+      type->kind_qualifiers = CCM1Q_TYPE_KIND_ENUM;
       break;
   }
-  *(unsigned char *)(type_address + 1) = 0;
-  allocate_derivation_table((unsigned int *)(type_address + 4), 1);
-  *(unsigned short *)(type_address + 2) = 0;
-  return set_derivation_at(type_address, 0, 0, tag_address);
+  type->derivation_count = 0;
+  allocate_derivation_table((unsigned int *)&type->derivation_table, 1);
+  type->derivation_index = 0;
+  return set_derivation_at(type, 0, 0, tag_address);
 }

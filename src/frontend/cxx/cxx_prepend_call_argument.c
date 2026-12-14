@@ -1,4 +1,4 @@
-/* Inserts an argument at the leading end of an opcode-50 argument chain. */
+/* Prepend an argument while preserving the order of the existing operands. */
 #include "compiler_abi.h"
 #include "compiler_operators.h"
 
@@ -7,24 +7,24 @@ extern char str_insea[];
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree)
 {
-  unsigned int leading_argument;
+  SdsExpression *leading_argument;
   SdsExpression *prepended_pair;
-  unsigned int leading_pair;
+  SdsExpression *leading_pair;
 
   if ( !argument_tree )
     return (SdsExpression *)new_argument;
-  leading_argument = argument_tree;
+  leading_argument = (SdsExpression *)argument_tree;
   leading_pair = 0;
-  while ( leading_argument && *(unsigned char *)(leading_argument + 10) == 50 )
+  while ( leading_argument && leading_argument->opcode == EXPR_COMMA_KEEP_OPERANDS )
   {
     leading_pair = leading_argument;
-    leading_argument = *(unsigned int *)(leading_argument + 28);
+    leading_argument = (SdsExpression *)leading_argument->value_or_left;
   }
   if ( !leading_argument )
     ccm_template_error(str_insea);
-  prepended_pair = make_node(EXPR_COMMA_KEEP_OPERANDS, new_argument, leading_argument, (unsigned int *)leading_argument);
+  prepended_pair = make_node(EXPR_COMMA_KEEP_OPERANDS, new_argument, (unsigned int)leading_argument, (unsigned int *)&leading_argument->type_header);
   if ( !leading_pair )
     return prepended_pair;
-  *(unsigned int *)(leading_pair + 28) = prepended_pair;
+  leading_pair->value_or_left = (unsigned int)prepended_pair;
   return (SdsExpression *)argument_tree;
 }

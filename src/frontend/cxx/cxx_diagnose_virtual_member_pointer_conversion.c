@@ -62,7 +62,7 @@ SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *tem
       ccm_create_internal_symbol(&helper_symbol, 0, SDS_SYMBOL_FORMAL_END, 0);
       advance_counter();
       record_size = cxx_encode_formal_byte_count(byte_count);
-      *(unsigned int *)(record_type + 4) = record_size;
+      ((SdsFunctionDescriptor *)record_type)->flags_and_parameter_count = record_size;
       helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
       helper_type.derivation_count = 1;
       helper_type.derivation_index = 0;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -19,11 +20,11 @@ int encode_class_name(int symbol, int name_buffer, int position, int buffer_size
   if ( symbol )
   {
     cursor = (SdsSymbol *)symbol;
-    if ( *(unsigned char *)(symbol + 20) == 120 )
+    if ( ((const SdsSymbol *)symbol)->record_class == SDS_SYMBOL_ENUM_TAG )
     {
       scope_class = 121;
     }
-    else if ( *(unsigned char *)(symbol + 20) == 116 )
+    else if ( ((const SdsSymbol *)symbol)->record_class == SDS_SYMBOL_STRUCT_TAG )
     {
       scope_class = 117;
     }
@@ -46,7 +47,7 @@ int encode_class_name(int symbol, int name_buffer, int position, int buffer_size
       position = colon_at + 2;
     }
     name = (char *)(symbol + 48);
-    if ( (*(unsigned char *)(symbol + 11) & 1) != 0 )
+    if ( (((const SdsSymbol *)symbol)->flags & 0x1000000u) != 0 )
       name = (char *)(symbol + 49);
     name_bytes = lib_strlen(name) + 1;
     if ( (int)(position + name_bytes) <= buffer_size )

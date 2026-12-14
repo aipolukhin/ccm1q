@@ -681,7 +681,10 @@ struct SdsSymbol
   signed char declared_linkage;
   unsigned char linkage_storage[2];
   SdsTypeHeader type_header;
-  struct SdsSymbol *hash_next;
+  union {
+    struct SdsSymbol *hash_next;
+    struct SdsSymbol *name_list_next;
+  };
   unsigned char nominal_linkage_data[8];
   unsigned int declaration_block_scope;
   char name[1];

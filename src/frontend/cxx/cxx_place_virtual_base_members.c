@@ -58,14 +58,14 @@ void cxx_place_virtual_base_members(
           member_type.derivation_count = 0;
           copy_words8(record_words + 6, &member_type);
           extra_slot_offset = cxx_allocate_virtual_member_offset(&allocation_size, &member_type);
-          *(unsigned int *)(inserted_record + 4) = extra_slot_offset;
+          ((SdsSymbol *)inserted_record)->payload = extra_slot_offset;
         }
       }
       record_words = (unsigned int *)*ccm_create_internal_symbol(&inserted_record, str_vbas, SDS_SYMBOL_MEMBER, 0);
       copy_words8(record_words + 6, &record->type_header.kind_qualifiers);
       copy_words8(&member_type, record_words + 6);
       virtual_base_offset = cxx_allocate_virtual_member_offset(&allocation_size, &member_type);
-      *(unsigned int *)(inserted_record + 4) = virtual_base_offset;
+      ((SdsSymbol *)inserted_record)->payload = virtual_base_offset;
     }
   }
 }

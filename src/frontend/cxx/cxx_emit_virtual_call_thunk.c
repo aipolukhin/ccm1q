@@ -91,7 +91,7 @@ int cxx_emit_virtual_call_thunk(int mode)
     mark_parameters(&helper_type);
     dispatch_helper = declare_implicit_with_storage(&helper_type, 0, 1, 0);
   }
-  virtual_slot = (unsigned short)*(unsigned int *)(cxx_virtual_call_thunk_member + 4);
+  virtual_slot = ((const SdsSymbol *)cxx_virtual_call_thunk_member)->vtable_slot;
   vtable_offset = cxx_vtable_pointer_offset((SdsSymbol *)cxx_virtual_call_thunk_class);
   helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
   helper_type.derivation_count = 2;

@@ -49,7 +49,7 @@ void finish_initializer(void)
     }
     else
     {
-      data_name = gensym(*(unsigned int *)(initializer_aggregate + 12));
+      data_name = gensym(((const SdsSymbol *)initializer_aggregate)->generated_label);
       size_bytes = backend_type_size_bytes(&aggregate_type);
       alignment = type_alignment(&aggregate_type);
       add_data_space(3u, 0, alignment, size_bytes, data_name);
@@ -61,7 +61,7 @@ void finish_initializer(void)
     chunk = (int *)reverse_symbol_list_blocks((SdsNameListBlock *)initializer_pending_count);
     guarded = 0;
     local_static_guard_symbol = 0;
-    if ( *(unsigned char *)(initializer_symbol + 48) )
+    if ( ((const SdsSymbol *)initializer_symbol)->name[0] )
     {
       guarded = 1;
       chain = (SdsExpression *)cxx_make_static_initializer_guard((SdsSymbol *)initializer_symbol);

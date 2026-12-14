@@ -20,16 +20,16 @@ SdsTypeHeader *fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *second_heade
   int second_word;
   SdsFunctionDescriptor *descriptor;
   int first_descriptor_word;
-  unsigned int first_descriptor;
+  const SdsFunctionDescriptor *first_descriptor;
   int first_class;
 
-  first_descriptor = ccm_function_descriptor(type_header);
+  first_descriptor = (const SdsFunctionDescriptor *)ccm_function_descriptor(type_header);
   descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(second_header);
   if ( !first_descriptor )
     ccm_template_error(str_fcnargtyp_no_barg1);
   if ( !descriptor )
     ccm_template_error(str_fcnargtyp_no_barg2);
-  first_descriptor_word = *(unsigned int *)(first_descriptor + 4);
+  first_descriptor_word = first_descriptor->flags_and_parameter_count;
   first_class = descriptor_class_code(first_descriptor_word);
   second_word = descriptor->flags_and_parameter_count;
   case_code = descriptor_class_code(second_word) | (8 * first_class);

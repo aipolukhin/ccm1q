@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 
 int select_section(int);
 int ccm_new_internal_name_id(void);
@@ -33,6 +34,6 @@ int emit_aligned_label(int section, int alignment)
     *asm_output->_ptr++ = 10;
   check_output_stream((int)asm_output);
   result = new_valued_label_symbol(label_id, 8);
-  *(unsigned int *)(result + 8) |= 8u;
+  ((SdsSymbol *)result)->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
   return result;
 }

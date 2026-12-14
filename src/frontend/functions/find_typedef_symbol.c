@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
 
@@ -15,7 +16,7 @@ int find_typedef_symbol(int scope_prefixed)
   typedef_address = ccm_find_internal_symbol(0);
   if ( typedef_address )
   {
-    if ( *(unsigned char *)(typedef_address + 20) != 99 )
+    if ( ((const SdsSymbol *)typedef_address)->record_class != SDS_SYMBOL_TYPEDEF )
       return 0;
   }
   return typedef_address;
