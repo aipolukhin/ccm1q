@@ -4,8 +4,8 @@
 
 int lib_fflush(FILE *);
 extern FILE debug_output_file;
-int dump_expression_node(int node)
+int dump_expression_node(const SdsExpression *node)
 {
-    side_expression((SdsExpression *)node, 0, &debug_output_file);
+    side_expression(node, 0, &debug_output_file);
     return lib_fflush(&debug_output_file);
 }

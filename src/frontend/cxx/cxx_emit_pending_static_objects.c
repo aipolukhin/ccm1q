@@ -14,7 +14,6 @@ extern char identifier_text[256];
 char *lib_strcpy(char *destination, const char *source);
 SdsAction *add_data_int(unsigned int space, unsigned int value, unsigned int width);
 char cxx_emit_deferred_definition(SdsSymbol *function_record);
-int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size);
 char cxx_compile_synthesized_function(int create_temporary_definition, int mark_definition, SdsSymbol *function_record, SdsDerivationEntry *formal_derivation, int (*emit_body)(int));
 int cxx_emit_virtual_cast_thunk(int parse_flags);
@@ -101,7 +100,7 @@ SdsNameListBlock *cxx_emit_pending_static_objects(SdsNameListBlock **head)
 static SdsVirtualCastThunkGroup *queued_thunk_group(SdsSymbol *record)
 {
     unsigned short index = record->virtual_cast_group;
-    return (SdsVirtualCastThunkGroup *)get_compiler_list_entry(
+    return get_compiler_list_entry(
         cxx_virtual_cast_thunk_groups, index - 1, cxx_virtual_cast_group_count, 0);
 }
 

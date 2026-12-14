@@ -42,7 +42,7 @@ void init_generation(SdsBasicBlock *resume_block)
     }
     else if ( unit_block->next == resume_block )
     {
-      vfree(block_part_pool, (unsigned int)resume_block);
+      vfree(block_part_pool, resume_block);
       if ( action_part_pool != block_part_pool )
         vfree(action_part_pool, 0);
       if ( block_part_pool != index_pool )

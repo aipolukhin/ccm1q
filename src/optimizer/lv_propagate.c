@@ -2,7 +2,7 @@
 #include "flow_lists.h"
 #include "options_file.h"
 
-int lv_solve(void);
+void lv_solve(void);
 unsigned int live_out_backward(SdsSourceFlowBlock *block);
 void lv_propagate(SdsSourceFlowBlock *first_block)
 {

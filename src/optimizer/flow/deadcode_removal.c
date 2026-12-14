@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "fold_analysis.h"
+#include "driver_streams.h"
 #include "object_uses.h"
 #include "flow_blocks.h"
 #include "driver_diagnostics.h"
@@ -15,11 +17,8 @@ extern char unused_value_warning;
 int pop_diagnostic_position(void);
 int lib_printf(const char *const format, ...);
 extern char str_deadcode_removal[];
-int print_hex_word(FILE *stream, int);
 extern FILE debug_output_file;
 extern char newline_text[];
-int bbc_hascode(int block);
-int assigns_memory_result(int expression);
 
 int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
 {
@@ -72,7 +71,7 @@ int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
 
       const SdsSourceScopeOwner *defined_object = sole_definition->owner_identity;
       if ( bv_test(statement->live_out, defined_object->membership_index)
-        || assigns_memory_result((int)expression) )
+        || assigns_memory_result(expression) )
         continue;
 
       SdsSymbol *defined_symbol = defined_object->source_analysis_or_payload;
@@ -116,10 +115,10 @@ int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
         if ( compiler_options.dump_function_passes )
         {
           lib_printf(str_deadcode_removal);
-          print_hex_word(&debug_output_file, (int)action);
+          print_debug_address(&debug_output_file, action);
           lib_printf(newline_text);
         }
-        if ( !bbc_hascode((int)block) )
+        if ( !refresh_block_code_flag(block) )
           *block_emptied = 1;
       }
       lv_repair_action(statement);

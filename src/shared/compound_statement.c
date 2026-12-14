@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_labels.h"
 #include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "flow_blocks.h"
@@ -13,7 +14,6 @@ extern short scope_initializer_counts[64];
 extern short scope_frame_bytes[64];
 int cxx_queue_parameter_destructors(void);
 SdsAction *add_scope_begin(void);
-unsigned int place_new_label(int);
 int declaration_statement(int, int);
 void cxx_begin_constructor_body(void);
 extern int cxx_function_record;
@@ -23,15 +23,12 @@ unsigned int statement(int);
 extern char str_no_closing_brace_before_end_of_s[];
 void cxx_emit_scope_destructors(int);
 SdsAction *add_scope_end(void);
-int new_label_symbol(int);
-SdsAction *add_label_action(unsigned int *, unsigned int);
-int is_empty_void_return_block(int);
 int block_has_label_action(int);
 int compound_statement(int parse_flags)
 {
-  unsigned int end_label;
+  SdsSymbol *end_label;
   int saved_frame_bytes;
-  unsigned int *first_block;
+  SdsSourceFlowBlock *first_block;
   int token;
   int loop_flags;
   int function_body;
@@ -58,7 +55,7 @@ int compound_statement(int parse_flags)
     add_scope_begin();
     place_new_label(SDS_SYMBOL_SCOPE_ENTRY);
   }
-  first_block = (unsigned int *)current_block;
+  first_block = current_block;
   if ( function_body && (statement_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
     current_block->flags |= SDS_BLOCK_ENDED;
@@ -91,8 +88,8 @@ int compound_statement(int parse_flags)
       cxx_emit_scope_destructors((unsigned short)scope_frame_bytes[block_nesting_depth]);
     add_scope_end();
     if ( !function_body
-      && (is_empty_jump_block((const SdsSourceFlowBlock *)first_block) || is_empty_void_return_block((int)first_block))
-      && falls_into((const SdsSourceFlowBlock *)first_block, current_block)
+      && (is_empty_jump_block(first_block) || is_empty_void_return_block(first_block))
+      && falls_into(first_block, current_block)
       && block_is_empty(current_block)
       && !block_has_label_action((int)current_block) )
     {

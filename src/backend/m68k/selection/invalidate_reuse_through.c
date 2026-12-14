@@ -69,6 +69,6 @@ void invalidate_reuse_through(const SdsExpression *indirection)
       }
     }
     if ( indirection_copy )
-      vfree(node_pool, (unsigned int)indirection_copy);
+      vfree(node_pool, indirection_copy);
   }
 }

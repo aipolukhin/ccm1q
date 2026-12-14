@@ -1,5 +1,6 @@
 /* Rebind pending increments when a use is moved to another item. */
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "expression_operands.h"
 #include "flow_blocks.h"
 #include "options_file.h"
@@ -10,7 +11,6 @@ extern char str_adjust_ppnodes_begin[];
 SdsPendingAddressIncrement *reset_counter_once(int reset);
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
 extern char str_adjusting_old[];
-int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char str_to_new[];
 extern char adjust_ppnodes_trace_end[];
@@ -31,9 +31,9 @@ int adjust_ppnodes(SdsSourceStatement *old_item, SdsSourceStatement *new_item)
     if (compiler_options.dump_function_passes)
     {
       lib_printf(str_adjusting_old);
-      print_hex_word(&debug_output_file, (int)old_item);
+      print_debug_address(&debug_output_file, old_item);
       lib_printf(str_to_new);
-      print_hex_word(&debug_output_file, (int)new_item);
+      print_debug_address(&debug_output_file, new_item);
       lib_printf(adjust_ppnodes_trace_end);
     }
   }

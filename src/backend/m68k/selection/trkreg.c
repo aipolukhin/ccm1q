@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "expression_listing.h"
+#include "driver_streams.h"
 #include "m68k_selection.h"
 #include "expression_operands.h"
 #include "register_text.h"
@@ -9,10 +11,8 @@ extern char clone_memory_class;
 extern int clone_dependency_mask;
 int lib_printf(const char *const Format, ...);
 extern char str_trkreg_r_en[];
-int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_dupflg_eind_regs[];
-int dump_expression_node(int);
 SdsReuseEntry *reuse_entry_allocate(void);
 SdsReuseEntry *reuse_list_push(SdsReuseEntry **head, SdsReuseEntry *entry);
 extern SdsReuseEntry *reuse_entries;
@@ -37,9 +37,9 @@ void trkreg(int tracked_register, SdsExpression *tracked_expression, int duplica
   if ( compiler_options.trace_instruction_selection )
   {
     lib_printf(str_trkreg_r_en, register_names[tracked_register]);
-    print_hex_word(&debug_output_file, (int)tracked_expression);
+    print_debug_address(&debug_output_file, tracked_expression);
     lib_printf(str_dupflg_eind_regs, duplicate, clone_memory_class, clone_dependency_mask);
-    dump_expression_node((int)tracked_expression);
+    dump_expression_node(tracked_expression);
   }
   SdsReuseEntry *new_entry = reuse_entry_allocate();
   new_entry->register_id = tracked_register;

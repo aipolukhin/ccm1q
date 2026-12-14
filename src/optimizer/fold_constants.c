@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "object_uses.h"
 #include "flow_blocks.h"
 #include "driver_diagnostics.h"
@@ -16,7 +17,6 @@ extern char backend_normalized_opcodes[];
 extern char str_fold_constants_bad_aop[];
 int lib_printf(const char *format, ...);
 extern char str_folding_constant_0[];
-int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char str_into[];
 extern char fold_constant_operand_trace_end[];
@@ -76,9 +76,9 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
       ccm_copy_bytes_forward(tree, replacement, sizeof(*tree));
       if (compiler_options.dump_function_passes) {
         lib_printf(str_folding_constant_0);
-        print_hex_word(&debug_output_file, (int)assigned_constant);
+        print_debug_address(&debug_output_file, assigned_constant);
         lib_printf(str_into);
-        print_hex_word(&debug_output_file, (int)tree);
+        print_debug_address(&debug_output_file, tree);
         lib_printf(fold_constant_operand_trace_end);
       }
       push_diagnostic_position(statement->diagnostic_position);
@@ -105,9 +105,9 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
       copy_expression_record((unsigned int *)occurrence, (const unsigned int *)converted);
       if (compiler_options.dump_function_passes) {
         lib_printf(str_folding_constant);
-        print_hex_word(&debug_output_file, (int)assigned_constant);
+        print_debug_address(&debug_output_file, assigned_constant);
         lib_printf(str_into_3);
-        print_hex_word(&debug_output_file, (int)occurrence);
+        print_debug_address(&debug_output_file, occurrence);
         lib_printf(fold_constant_result_trace_end);
       }
       replaced = 1;

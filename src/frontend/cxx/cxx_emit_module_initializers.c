@@ -1,10 +1,10 @@
 /* Emits the queued static initialization expressions and marks the function as containing a call when needed. */
 #include "compiler_abi.h"
+#include "flow_labels.h"
 #include "ir_actions.h"
 #include "cxx_parse_state.h"
 
 SdsAction *add_scope_begin(void);
-unsigned int place_new_label(int);
 extern SdsNameListBlock *cxx_static_constructor_list;
 void cxx_rebind_initializer_symbols(SdsExpression *);
 extern int function_call_count;

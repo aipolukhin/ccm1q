@@ -1,5 +1,7 @@
 /* Append actions and branches to an explicit block. */
 #include "compiler_abi.h"
+#include "expression_listing.h"
+#include "driver_streams.h"
 #include "flow_blocks.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
@@ -9,13 +11,11 @@
 
 int lib_printf(const char *const Format, ...);
 extern char str_bbl_beg_bn[];
-int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char bbl_beg_trace_end[];
 extern char str_bbl_aexp_bn[];
 extern char str_en_3[];
 extern char bbl_aexp_trace_end[];
-int dump_expression_node(int);
 extern char str_bbl_aexp[];
 extern char str_bbl_ebcc_bn[];
 extern char str_en[];
@@ -30,7 +30,7 @@ SdsSourceFlowBlock *begin_successor_block(SdsSourceFlowBlock *predecessor_block)
   if ( compiler_options.dump_function_passes )
   {
     lib_printf(str_bbl_beg_bn);
-    print_hex_word(&debug_output_file, (int)predecessor_block);
+    print_debug_address(&debug_output_file, predecessor_block);
     lib_printf(bbl_beg_trace_end);
   }
   saved_current_block = current_block;
@@ -50,11 +50,11 @@ SdsSourceFlowBlock *append_expression_at_block(SdsSourceFlowBlock *target_block,
   if ( compiler_options.dump_function_passes )
   {
     lib_printf(str_bbl_aexp_bn);
-    print_hex_word(&debug_output_file, (int)target_block);
+    print_debug_address(&debug_output_file, target_block);
     lib_printf(str_en_3);
-    print_hex_word(&debug_output_file, (int)statement_tree);
+    print_debug_address(&debug_output_file, statement_tree);
     lib_printf(bbl_aexp_trace_end);
-    dump_expression_node((int)statement_tree);
+    dump_expression_node(statement_tree);
   }
   if ( target_block->branch_kind == SDS_BRANCH_FALL_THROUGH )
   {
@@ -81,11 +81,11 @@ SdsSourceFlowBlock *end_branch_at_block(SdsSourceFlowBlock *branch_block, SdsExp
   if ( compiler_options.dump_function_passes )
   {
     lib_printf(str_bbl_ebcc_bn);
-    print_hex_word(&debug_output_file, (int)branch_block);
+    print_debug_address(&debug_output_file, branch_block);
     lib_printf(str_en);
-    print_hex_word(&debug_output_file, (int)condition);
+    print_debug_address(&debug_output_file, condition);
     lib_printf(bbl_ebcc_trace_end);
-    dump_expression_node((int)condition);
+    dump_expression_node(condition);
   }
   if ( branch_block->branch_kind == SDS_BRANCH_FALL_THROUGH )
   {

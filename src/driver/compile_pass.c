@@ -1,4 +1,5 @@
 #include "driver_diagnostics.h"
+#include "driver_streams.h"
 #include "listing_text.h"
 #include "options_file.h"
 #include "driver_lifecycle.h"
@@ -18,8 +19,7 @@ int reset_symbol_tables(void);
 extern char include_unit_flag;
 int lib_setjmp3(int *snapshot, int registration_words);
 extern int compile_abort_jump[COMPILER_ABORT_WORDS];
-void release_source_stacks(int reserved);
-int finish_output(void);
+void release_source_stacks(void);
 
 void compile_pass(int pass_number, char *source_name)
 {
@@ -63,7 +63,7 @@ void compile_pass(int pass_number, char *source_name)
         }
         compile_unit();
     }
-    release_source_stacks(0);
+    release_source_stacks();
     close_stream_slot(&primary_source_stream);
     finish_output();
     total_error_count += error_count;

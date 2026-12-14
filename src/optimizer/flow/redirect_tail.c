@@ -3,32 +3,25 @@
 #include "flow_labels.h"
 #include "ir_action_codes.h"
 
-void sub_pred(int, int);
-int bbc_hascode(int);
-int redirect_tail(int block_address, int merge_action, int branch_block)
+void redirect_tail(SdsSourceFlowBlock *block, SdsAction *merge_action, SdsSourceFlowBlock *target)
 {
-  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
-  SdsSourceFlowBlock *target = (SdsSourceFlowBlock *)branch_block;
-  int result;
   SdsSourceFlowBlock *old_target;
 
   if ( block->branch_kind == SDS_BRANCH_FALL_THROUGH )
   {
-    sub_pred((int)block->next, block_address);
+    remove_predecessor(block->next, block);
   }
   else
   {
     old_target = block->branch_target;
     adjust_incoming_branch_count(old_target, -1);
-    sub_pred((int)old_target, block_address);
+    remove_predecessor(old_target, block);
   }
-  remove_code(block, (SdsAction *)merge_action);
-  move_labels(target, block, (SdsAction *)merge_action, 0);
+  remove_code(block, merge_action);
+  move_labels(target, block, merge_action, 0);
   block->branch_kind = SDS_BRANCH_JUMP;
   set_jump_target(block, target);
   add_predecessor(target, block);
-  bbc_hascode(block_address);
-  result = (int)block->next;
+  refresh_block_code_flag(block);
   block->next->flags |= SDS_BLOCK_SYNC_STACK_AFTER_JUMP;
-  return result;
 }

@@ -1,12 +1,12 @@
 /* Transfer or discard labels when folding blocks. */
 #include "compiler_abi.h"
+#include "flow_labels.h"
 #include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
 
 extern char str_bb_aire[];
-SdsAction *add_label_action_at_head(int destination, unsigned int label_symbol);
 unsigned int *unlink_action(int, int *);
 
 void move_deferred_branch_labels(SdsSourceFlowBlock *destination, SdsSourceFlowBlock *source)
@@ -18,7 +18,7 @@ void move_deferred_branch_labels(SdsSourceFlowBlock *destination, SdsSourceFlowB
   if (!destination)
     report_internal_error(str_bb_aire);
   for (label = source->deferred_branch_labels; label; label = label->next)
-    add_label_action_at_head((int)destination, (unsigned int)label->symbol);
+    add_label_action_at_head(destination, label->symbol);
   source->deferred_branch_labels = 0;
 }
 

@@ -2,7 +2,7 @@
 
 extern int allocated_bytes;
 void lib_free(void *Block);
-void release_counted_block(int unused, void *block, int block_size)
+void release_counted_block(void *block, int block_size)
 {
   allocated_bytes -= block_size;
   lib_free(block);

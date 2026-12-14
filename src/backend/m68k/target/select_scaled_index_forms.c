@@ -1,39 +1,39 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
 
-extern char *delegate_integers_and_pointers_operand_rules;
-extern char scaled_index_forms_supplementary_forms;
-extern char *scaled_index_identity_rule_slot;
-extern char word_index_scale_by_four_rule;
-extern int word_scale_by_eight_rule_slot;
-extern char word_scale_by_eight_rule;
-extern int scaled_index_delegate_rule_slot;
-extern char word_index_operand_rule;
-extern int long_scale_by_two_rule_slot;
-extern char long_scale_by_two_rule;
-extern int long_scale_by_four_rule_slot;
-extern char long_scale_by_four_rule;
-extern int long_scale_by_eight_rule_slot;
-extern char long_scale_by_eight_rule;
-extern int long_scaled_index_identity_rule_slot;
-extern char long_index_operand_rule;
-extern char *index_with_byte_displacement_operand_rules;
-extern char displacement_with_scaled_index_rule;
-extern char *scaled_index_displacement_rule_slot;
-extern char index_with_byte_displacement_rule;
-extern int word_or_long_index_delegate_rule_slot;
-extern char rule_delegate_word_or_long_integers_and_pointers_forms;
+extern SdsInstructionRule *delegate_integers_and_pointers_operand_rules;
+extern SdsInstructionRule scaled_index_forms_supplementary_forms[];
+extern SdsInstructionRule *scaled_index_identity_rule_slot;
+extern SdsInstructionRule word_index_scale_by_four_rule[];
+extern SdsInstructionRule *word_scale_by_eight_rule_slot;
+extern SdsInstructionRule word_scale_by_eight_rule;
+extern SdsInstructionRule *scaled_index_delegate_rule_slot;
+extern SdsInstructionRule word_index_operand_rule;
+extern SdsInstructionRule *long_scale_by_two_rule_slot;
+extern SdsInstructionRule long_scale_by_two_rule;
+extern SdsInstructionRule *long_scale_by_four_rule_slot;
+extern SdsInstructionRule long_scale_by_four_rule;
+extern SdsInstructionRule *long_scale_by_eight_rule_slot;
+extern SdsInstructionRule long_scale_by_eight_rule;
+extern SdsInstructionRule *long_scaled_index_identity_rule_slot;
+extern SdsInstructionRule long_index_operand_rule;
+extern SdsInstructionRule *index_with_byte_displacement_operand_rules;
+extern SdsInstructionRule displacement_with_scaled_index_rule[];
+extern SdsInstructionRule *scaled_index_displacement_rule_slot;
+extern SdsInstructionRule index_with_byte_displacement_rule;
+extern SdsInstructionRule *word_or_long_index_delegate_rule_slot;
+extern SdsInstructionRule rule_delegate_word_or_long_integers_and_pointers_forms[];
 void select_scaled_index_forms(void)
 {
-  delegate_integers_and_pointers_operand_rules = &scaled_index_forms_supplementary_forms;
-  scaled_index_identity_rule_slot = &word_index_scale_by_four_rule;
-  word_scale_by_eight_rule_slot = (int)&word_scale_by_eight_rule;
-  scaled_index_delegate_rule_slot = (int)&word_index_operand_rule;
-  long_scale_by_two_rule_slot = (int)&long_scale_by_two_rule;
-  long_scale_by_four_rule_slot = (int)&long_scale_by_four_rule;
-  long_scale_by_eight_rule_slot = (int)&long_scale_by_eight_rule;
-  long_scaled_index_identity_rule_slot = (int)&long_index_operand_rule;
-  index_with_byte_displacement_operand_rules = &displacement_with_scaled_index_rule;
+  delegate_integers_and_pointers_operand_rules = scaled_index_forms_supplementary_forms;
+  scaled_index_identity_rule_slot = word_index_scale_by_four_rule;
+  word_scale_by_eight_rule_slot = &word_scale_by_eight_rule;
+  scaled_index_delegate_rule_slot = &word_index_operand_rule;
+  long_scale_by_two_rule_slot = &long_scale_by_two_rule;
+  long_scale_by_four_rule_slot = &long_scale_by_four_rule;
+  long_scale_by_eight_rule_slot = &long_scale_by_eight_rule;
+  long_scaled_index_identity_rule_slot = &long_index_operand_rule;
+  index_with_byte_displacement_operand_rules = displacement_with_scaled_index_rule;
   scaled_index_displacement_rule_slot = &index_with_byte_displacement_rule;
-  word_or_long_index_delegate_rule_slot = (int)&rule_delegate_word_or_long_integers_and_pointers_forms;
+  word_or_long_index_delegate_rule_slot = rule_delegate_word_or_long_integers_and_pointers_forms;
 }

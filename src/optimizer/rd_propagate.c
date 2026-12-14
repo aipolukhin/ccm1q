@@ -2,8 +2,7 @@
 #include "flow_lists.h"
 #include "options_file.h"
 
-unsigned int rd_solve(void);
-unsigned int records_forward(SdsSourceFlowBlock *block);
+void rd_solve(void);
 void rd_propagate(SdsSourceFlowBlock *first_block)
 {
   SdsSourceFlowBlock *block;

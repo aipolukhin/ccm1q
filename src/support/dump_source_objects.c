@@ -1,12 +1,12 @@
 /* Print source object flags, storage or frequency class, and expression. */
 #include "compiler_abi.h"
+#include "expression_listing.h"
 #include "driver_diagnostics.h"
 
 int lib_fprintf(FILE *, const char *, ...);
 int lib_fflush(FILE *);
 const char *print_object_dump_flag(FILE *, int, const char *, const char *);
 const char *format_source_object_name(const SdsSourceScopeOwner *, char *);
-int dump_expression_node(int);
 extern FILE debug_output_file;
 extern SdsSourceScopeOwner *scope_owner_list;
 int dump_source_objects(void)
@@ -49,7 +49,7 @@ int dump_source_objects(void)
         } else {
             report_internal_error("show_objects");
         }
-        dump_expression_node((int)owner->promotion_expression);
+        dump_expression_node(owner->promotion_expression);
     }
     lib_fprintf(stream, "\n");
     return lib_fflush(stream);

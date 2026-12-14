@@ -18,11 +18,11 @@ int ccm_divide_fp(unsigned int *output, const unsigned int *first, const unsigne
 
   remainder_high = numerator.mantissa_high;
   remainder_low = numerator.mantissa_low;
-  carry = sds_shift(&remainder_high, (int *)&remainder_low, 1, 0);
-  sds_shift(&result.mantissa_high, (int *)&result.mantissa_low, 1, carry);
+  carry = sds_shift(&remainder_high, &remainder_low, 1, 0);
+  sds_shift(&result.mantissa_high, &result.mantissa_low, 1, carry);
   result.exponent = (short)(result.exponent + 1);
-  divide64(&remainder_high, (int *)&remainder_low, (int)&result.mantissa_high,
-           (int *)&result.mantissa_low, &denominator.mantissa_high, &denominator.mantissa_low);
+  divide64(&remainder_high, &remainder_low, &result.mantissa_high,
+           &result.mantissa_low, &denominator.mantissa_high, &denominator.mantissa_low);
   result.exponent = (short)(result.exponent - 1);
   return ccm_encode_fp(output, &result);
 }

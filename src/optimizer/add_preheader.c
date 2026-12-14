@@ -11,7 +11,6 @@
 int lib_printf(const char *const Format, ...);
 extern char str_not_adding_preheader_to_very_fir[];
 extern char str_add_preheader_1[];
-void sub_pred(int, int);
 int rpl_succ(int, int, int);
 extern char str_add_preheader_2[];
 extern unsigned int block_set_bits;
@@ -82,7 +81,7 @@ int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
         ++index;
       } else {
         /* Removing the edge moves another predecessor into this slot. */
-        sub_pred((int)header, (int)predecessor);
+        remove_predecessor(header, predecessor);
         add_predecessor(preheader, predecessor);
         if (rpl_succ((int)predecessor, (int)header, (int)preheader)) {
           adjust_incoming_branch_count(header, -1);

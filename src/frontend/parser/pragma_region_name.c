@@ -28,7 +28,7 @@ short pragma_region_name(void)
   {
     if ( argument_code == TOKEN_STRING_LITERAL && argument.token.text[0] != 'L' && copy_string_token(&argument.token, region_name, 256) )
     {
-      complaint = set_region_name(0, region_name);
+      complaint = set_region_name(region_name);
       if ( complaint )
         ccm_raw_template_message(complaint);
       set_mode();

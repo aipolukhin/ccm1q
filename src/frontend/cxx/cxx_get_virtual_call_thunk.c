@@ -11,7 +11,6 @@ extern char identifier_text;
 extern char str_vfcall[];
 extern char virtual_call_class_separator[];
 extern char virtual_call_method_separator[];
-int get_compiler_list_entry(const SdsNameListBlock *head, int index, int count, int forward);
 char *backend_save_operand_text(char *text);
 char *lib_strcpy(char *destination, const char *source);
 char *lib_strcat(char *destination, const char *source);
@@ -24,7 +23,7 @@ SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method)
     /* Byte 0x12 of a virtual method stores a one-based thunk index. */
     unsigned short *index = &method->virtual_method_index;
     if (*index)
-        return (SdsSymbol *)get_compiler_list_entry(
+        return get_compiler_list_entry(
             cxx_virtual_call_symbols, *index - 1, cxx_virtual_call_thunk_count, 0);
 
     *index = ++cxx_virtual_call_thunk_count;

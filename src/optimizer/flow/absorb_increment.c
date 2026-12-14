@@ -1,5 +1,7 @@
 /* Absorb an increment at the first eligible neighbouring use. */
 #include "compiler_abi.h"
+#include "fold_analysis.h"
+#include "driver_streams.h"
 #include "flow_blocks.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -15,10 +17,8 @@ int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner
                                     SdsExpression **result, int byte_width);
 int lib_printf(const char *const format, ...);
 extern char str_ignoring_expression_regular_ac[];
-int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char absorbed_regular_increment_trace_end[];
-int is_flagged_variable_indirection(int expression);
 SdsPendingAddressIncrement **allocate_pending_address_increment(SdsPendingAddressIncrement **slot);
 SdsPendingAddressIncrement *append_pending_address_increment(SdsPendingAddressIncrement *increment);
 extern char str_ignoring_expression_post_pre_a[];
@@ -60,7 +60,7 @@ int absorb_increment(SdsSourceFlowBlock *block, SdsSourceStatement *item, SdsSou
       if (indirect_count == 2)
       {
         SdsExpression *target = other_tree->left_operand;
-        if (other_tree->opcode != EXPR_ASSIGN || !is_flagged_variable_indirection((int)target))
+        if (other_tree->opcode != EXPR_ASSIGN || !is_flagged_variable_indirection(target))
           return 0;
         SdsExpression *last_tree = item_tree(((SdsSourceFlowBlock *)block)->statement_tail);
         if (!find_single_occurrence(last_tree, target))
@@ -103,7 +103,7 @@ int absorb_increment(SdsSourceFlowBlock *block, SdsSourceStatement *item, SdsSou
       if (compiler_options.dump_function_passes)
       {
         lib_printf(trace_prefix);
-        print_hex_word(&debug_output_file, (int)increment_action);
+        print_debug_address(&debug_output_file, increment_action);
         lib_printf(trace_suffix);
       }
       find_obj_an((SdsSourceFlowBlock *)block, increment_action);

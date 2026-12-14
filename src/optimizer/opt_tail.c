@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "flow_blocks.h"
 #include "ir_action_codes.h"
 #include "tail_merging.h"
@@ -11,7 +12,6 @@ extern SdsTailMergeGroup *tail_match_groups;
 extern int tail_match_svstk;
 int lib_printf(const char *const Format, ...);
 extern char str_opt_tail_finding_matches[];
-int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char tail_merge_candidates_trace_end[];
 int lib_fflush(FILE *Stream);
@@ -22,7 +22,6 @@ extern char str_opt_tail_new_branch_point[];
 extern char tail_split_branch_arrow[];
 extern char tail_split_branch_separator[];
 extern char tail_split_trace_end[];
-int redirect_tail(int, int, int);
 extern char str_opt_tail_using_new_branch_point[];
 extern char tail_redirect_branch_separator[];
 extern char tail_redirect_branch_arrow[];
@@ -33,7 +32,7 @@ int opt_tail(SdsSourceFlowBlock *first_block)
 {
   int unmatchable_exit;
   unsigned int split_count;
-  int branch_point;
+  SdsSourceFlowBlock *branch_point;
   SdsTailMatch *match;
   SdsSourceFlowBlock *second_pred;
   SdsTailMatch extent;
@@ -46,7 +45,7 @@ int opt_tail(SdsSourceFlowBlock *first_block)
   SdsTailMatch best_extent;
   int chunk_count;
   int pred_index;
-  unsigned int pool_mark;
+  SdsTailMergeGroup *pool_mark;
   SdsSourceNeighborChunk *pred_chunk;
   SdsTailMergeGroup *group;
   SdsSourceFlowBlock *block;
@@ -66,13 +65,13 @@ int opt_tail(SdsSourceFlowBlock *first_block)
       poll_break();
     if ( block->block_number && block->neighbor_chunks && block->neighbor_chunks->count >= 2u )
     {
-      pool_mark = (unsigned int)allocate_tail_merge_group();
+      pool_mark = allocate_tail_merge_group();
       tail_match_groups = 0;
       tail_match_svstk = 0;
       if ( compiler_options.dump_function_passes )
       {
         lib_printf(str_opt_tail_finding_matches);
-        print_hex_word(&debug_output_file, (int)block);
+        print_debug_address(&debug_output_file, block);
         lib_printf(tail_merge_candidates_trace_end);
         lib_fflush(&debug_output_file);
       }
@@ -132,29 +131,29 @@ int opt_tail(SdsSourceFlowBlock *first_block)
         {
           if ( match->action_count != split_count )
           {
-            branch_point = (int)split_tail(match->second.block, match->second.split_action);
+            branch_point = split_tail(match->second.block, match->second.split_action);
             split_count = match->action_count;
             if ( compiler_options.dump_function_passes )
             {
               lib_printf(str_opt_tail_new_branch_point, split_count);
-              print_hex_word(&debug_output_file, (int)match->second.block);
+              print_debug_address(&debug_output_file, match->second.block);
               lib_printf(tail_split_branch_arrow);
-              print_hex_word(&debug_output_file, branch_point);
+              print_debug_address(&debug_output_file, branch_point);
               lib_printf(tail_split_branch_separator);
-              print_hex_word(&debug_output_file, (int)match->second.split_action);
+              print_debug_address(&debug_output_file, match->second.split_action);
               lib_printf(tail_split_trace_end);
               lib_fflush(&debug_output_file);
             }
           }
-          redirect_tail((int)match->first.block, (int)match->first.split_action, branch_point);
+          redirect_tail(match->first.block, match->first.split_action, branch_point);
           if ( compiler_options.dump_function_passes )
           {
             lib_printf(str_opt_tail_using_new_branch_point, split_count);
-            print_hex_word(&debug_output_file, (int)match->first.block);
+            print_debug_address(&debug_output_file, match->first.block);
             lib_printf(tail_redirect_branch_separator);
-            print_hex_word(&debug_output_file, (int)match->first.split_action);
+            print_debug_address(&debug_output_file, match->first.split_action);
             lib_printf(tail_redirect_branch_arrow);
-            print_hex_word(&debug_output_file, branch_point);
+            print_debug_address(&debug_output_file, branch_point);
             lib_printf(tail_redirect_trace_end);
             lib_fflush(&debug_output_file);
           }

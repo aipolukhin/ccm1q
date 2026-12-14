@@ -2,8 +2,6 @@
 #include "flow_blocks.h"
 #include "flow_split.h"
 
-void replace_in_successor_preds(int *, int *);
-int bbc_hascode(int block);
 
 SdsSourceFlowBlock *split_tail(SdsSourceFlowBlock *block, SdsAction *merge_action)
 {
@@ -15,9 +13,9 @@ SdsSourceFlowBlock *split_tail(SdsSourceFlowBlock *block, SdsAction *merge_actio
   branch_block->next = block->next;
   block->next = branch_block;
 
-  replace_in_successor_preds((int *)block, (int *)branch_block);
+  replace_in_successor_preds(block, branch_block);
   add_predecessor(branch_block, block);
-  bbc_hascode((int)branch_block);
-  bbc_hascode((int)block);
+  refresh_block_code_flag(branch_block);
+  refresh_block_code_flag(block);
   return branch_block;
 }

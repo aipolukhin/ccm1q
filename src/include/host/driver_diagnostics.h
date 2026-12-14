@@ -1,6 +1,8 @@
 #ifndef CCM1Q_DRIVER_DIAGNOSTICS_H
 #define CCM1Q_DRIVER_DIAGNOSTICS_H
 
+enum { SDS_DIAGNOSTIC_MESSAGE_CAPACITY = 512 };
+
 /* A diagnostic combines its printed kind and the counter it updates. */
 enum SdsDiagnosticFlags {
     SDS_DIAGNOSTIC_COUNT_MASK = 7,
@@ -56,7 +58,7 @@ int report_output_open_failure(char *output_name);
 char report_stream_failure(void);
 char report_fatal_with_text(char *format, const char *text);
 char report_fatal_with_value(char *format, int value);
-char report_fatal_with_two_values(char *format, int first_value, int second_value);
+char report_fatal_with_two_values(const char *format, int value, const char *text);
 _Noreturn void report_internal_error(const char *message);
 _Noreturn void fatal_exit(int status);
 extern char too_many_header_lines[];

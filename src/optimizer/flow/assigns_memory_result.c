@@ -1,5 +1,6 @@
 /* Test whether the assignment takes a call result that requires memory. */
 #include "compiler_abi.h"
+#include "fold_analysis.h"
 #include "compiler_operators.h"
 #include "instruction_rules.h"
 #include "type_queries.h"
@@ -7,9 +8,8 @@
 
 extern char backend_opcode_class_flags[98];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int assigns_memory_result(int assignment_address)
+int assigns_memory_result(const SdsExpression *assignment)
 {
-    const SdsExpression *assignment = (const SdsExpression *)assignment_address;
     int assignment_opcode = (signed char)assignment->opcode;
     const SdsExpression *call = assignment->right_operand;
     if (assignment_opcode != EXPR_ASSIGN)

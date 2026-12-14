@@ -18,9 +18,8 @@ int is_empty_jump_block(const SdsSourceFlowBlock *block)
   return block_is_empty(block) && block_ends_in_jump(block);
 }
 
-int is_empty_void_return_block(int block)
+int is_empty_void_return_block(const SdsSourceFlowBlock *source)
 {
-  const SdsSourceFlowBlock *source = (const SdsSourceFlowBlock *)block;
   return !(source->flags & SDS_BLOCK_HAS_CODE) &&
          source->branch_kind == SDS_BRANCH_RETURN_VALUE && !source->branch_expression;
 }

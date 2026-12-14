@@ -78,16 +78,16 @@ short read_options_file(char *path)
                 return 0;
             }
             if (letter == 'L') {
-                region_name_option(letter, text);
+                region_name_option(text);
             } else if (letter == 'M') {
                 read_memory_option(letter, text);
             } else {
-                reserve_register_option(letter, text);
+                reserve_register_option(text);
             }
             break;
         }
         case 'a':
-            header_line_option(letter, next_option_string());
+            header_line_option(next_option_string());
             break;
         case 'l':
             home_frames_wanted = 1;

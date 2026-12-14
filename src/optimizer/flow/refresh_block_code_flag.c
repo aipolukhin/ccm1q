@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
 extern char str_bbc_hascode_unknown_action[];
-int bbc_hascode(int block_address)
+int refresh_block_code_flag(SdsSourceFlowBlock *block)
 {
-  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
   SdsAction *action;
   int has_code;
 

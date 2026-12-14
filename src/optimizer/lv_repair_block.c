@@ -12,7 +12,7 @@ extern unsigned int membership_set_bits;
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-int free_bitmap(SdsBitmapChunk *bitmap);
+void free_bitmap(SdsBitmapChunk *bitmap);
 void lv_repair_block(SdsSourceFlowBlock *block)
 {
   SdsSourceStatement *statement;

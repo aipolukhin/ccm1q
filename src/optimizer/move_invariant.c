@@ -12,8 +12,7 @@ extern char str_move_invariant_bad_def[];
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 extern unsigned int membership_set_bits;
-int rd_repair_block(int);
-int move_invariant(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item)
+void move_invariant(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item)
 {
   SdsAction *new_action;
   SdsSourceRelatedRecord *definition;
@@ -65,6 +64,6 @@ int move_invariant(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_
   invariant_item->first_use = 0;
   lv_repair_block(invariant_item->owner_block);
   lv_repair_block(preheader);
-  rd_repair_block((int)invariant_item->owner_block);
-  return rd_repair_block((int)preheader);
+  rd_repair_block(invariant_item->owner_block);
+  rd_repair_block(preheader);
 }

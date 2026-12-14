@@ -6,7 +6,6 @@
 
 unsigned int *unlink_action(int, int *);
 extern char str_unknown_action_2[];
-int bbc_hascode(int);
 void remove_code(SdsSourceFlowBlock *block, SdsAction *action)
 {
   SdsSourceStatement *statement;
@@ -66,5 +65,5 @@ void remove_code(SdsSourceFlowBlock *block, SdsAction *action)
   }
   block->branch_kind = SDS_BRANCH_NONE;
   block->branch_target = 0;
-  bbc_hascode((int)block);
+  refresh_block_code_flag(block);
 }

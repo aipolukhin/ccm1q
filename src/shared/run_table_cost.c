@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
 #include "switch_strategy.h"
-#include "switch_cost.h"
 
-unsigned int run_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen)
+void run_table_cost(const SdsSourceBranchTable *cases, SdsSourceFlowBlock *block,
+                     unsigned int *space, unsigned int *time, SdsSwitchNarrowing *plan)
 {
   SdsSwitchCaseIterator current;
   SdsSwitchCaseIterator next;
@@ -10,7 +10,6 @@ unsigned int run_table_cost(unsigned int table, int operand, unsigned int *secon
   SdsSwitchCaseIterator advance_storage;
   SdsSwitchCaseIterator lookahead_storage;
   SdsSwitchCaseIterator initial_storage;
-  unsigned int result;
   SdsSwitchCaseIterator *first_iterator;
   SdsSwitchCaseIterator *lookahead_iterator;
   int next_key;
@@ -26,15 +25,13 @@ unsigned int run_table_cost(unsigned int table, int operand, unsigned int *secon
   int expected_key;
   int key_shift;
 
-  const SdsSourceBranchTable *cases = (const SdsSourceBranchTable *)table;
 
-  *second_sum = 0;
-  *first_sum = 0;
-  key_shift = choose_narrow_shift((SdsSourceFlowBlock *)operand, first_sum, second_sum, &cost, 1,
-                                 (SdsSwitchNarrowing *)chosen);
-  *second_sum += cost->run_setup_space + cases->sorted_case_count * cost->key.space;
-  *first_sum += (unsigned int)(cases->sorted_case_count * cost->key.time) >> 1;
-  result = table;
+  *space = 0;
+  *time = 0;
+  key_shift = choose_narrow_shift(block, time, space, &cost, 1,
+                                 plan);
+  *space += cost->run_setup_space + cases->sorted_case_count * cost->key.space;
+  *time += (unsigned int)(cases->sorted_case_count * cost->key.time) >> 1;
   if ( cases->sorted_case_count )
   {
     expected_key = 0;
@@ -67,12 +64,12 @@ unsigned int run_table_cost(unsigned int table, int operand, unsigned int *secon
       }
       else
       {
-        *second_sum -= cost->key.space * (current.case_index - saved.case_index - 1);
+        *space -= cost->key.space * (current.case_index - saved.case_index - 1);
         saving += cost->key.time * (current.case_index - saved.case_index - 1);
         saved_key = switch_case_value(&saved);
         if ( saved_key >> key_shift == expected_key )
         {
-          *second_sum -= cost->key.space;
+          *space -= cost->key.space;
           saving += cost->key.time;
         }
         last_key = switch_case_value(&current);
@@ -81,8 +78,6 @@ unsigned int run_table_cost(unsigned int table, int operand, unsigned int *secon
       following_iterator = next_chunk_iterator(&advance_storage, &current);
       current = *following_iterator;
     }
-    result = saving >> 1;
-    *first_sum -= saving >> 1;
+    *time -= saving >> 1;
   }
-  return result;
 }

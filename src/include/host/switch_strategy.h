@@ -29,7 +29,7 @@ extern SdsSwitchParseState active_switch;
 
 int compare_case_values(const void *first, const void *second);
 int apply_switch_pragma(const char *scope, const char *setting);
-int build_case_table(const SdsSourceFlowBlock *switch_block, SdsSourceBranchTable *cases);
+void build_case_table(const SdsSourceFlowBlock *switch_block, SdsSourceBranchTable *cases);
 
 typedef struct SdsSwitchCaseIterator {
   unsigned int case_index;
@@ -84,13 +84,35 @@ enum {
 
 /* Each strategy supplies a cost estimate and an emitter. The dispatcher
  * uses the argument record appropriate to each strategy. */
+void jump_table_cost(const SdsSourceBranchTable *cases, SdsSourceFlowBlock *block,
+                     unsigned int *space, unsigned int *time, SdsSwitchNarrowing *plan);
+void run_table_cost(const SdsSourceBranchTable *cases, SdsSourceFlowBlock *block,
+                     unsigned int *space, unsigned int *time, SdsSwitchNarrowing *plan);
+void packed_table_cost(const SdsSourceBranchTable *cases, SdsSourceFlowBlock *block,
+                     unsigned int *space, unsigned int *time, SdsSwitchNarrowing *plan);
+void range_table_cost(const SdsSourceBranchTable *cases, SdsSourceFlowBlock *block,
+                     unsigned int *space, unsigned int *time, SdsSwitchOffset *plan);
+void offset_table_cost(const SdsSourceBranchTable *cases, SdsSourceFlowBlock *block,
+                     unsigned int *space, unsigned int *time, SdsSwitchOffset *plan);
+
 typedef union SdsSwitchCostRoutine {
-  unsigned int (*linearu)(int, int, unsigned int *, unsigned int *, int *);
-  int (*direct)(unsigned int *, int, unsigned int *, unsigned int *, int);
-  unsigned int (*linears)(unsigned int, int, unsigned int *, unsigned int *, int *);
-  unsigned int *(*binary)(unsigned int, int, unsigned int *, unsigned int *, int *);
-  unsigned int (*search_direct)(unsigned int *, int, unsigned int *, unsigned int *, int);
+  void (*narrowed)(const SdsSourceBranchTable *, SdsSourceFlowBlock *,
+                   unsigned int *, unsigned int *, SdsSwitchNarrowing *);
+  void (*indexed)(const SdsSourceBranchTable *, SdsSourceFlowBlock *,
+                  unsigned int *, unsigned int *, SdsSwitchOffset *);
 } SdsSwitchCostRoutine;
+
+typedef union SdsSwitchPlan {
+  SdsSwitchNarrowing narrowed;
+  SdsSwitchOffset indexed;
+  struct {
+    unsigned int diagnostic_arguments[2];
+    unsigned int format_words[2];
+    unsigned int reserved_word;
+  } encoded;
+} SdsSwitchPlan;
+
+_Static_assert(sizeof(SdsSwitchPlan) == 20, "switch plan layout");
 
 typedef union SdsSwitchEmitRoutine {
   void (*narrowed)(SdsSourceBranchTable *, SdsSourceFlowBlock *, const SdsSwitchNarrowing *);
@@ -105,12 +127,12 @@ typedef struct SdsSwitchStrategy {
   unsigned int space;
   unsigned int time;
   unsigned int score;
-  int arguments[5];
+  SdsSwitchPlan plan;
 } SdsSwitchStrategy;
 
 _Static_assert(sizeof(SdsSwitchStrategy) == 0x30, "SDS switch strategy stride");
 _Static_assert(__builtin_offsetof(SdsSwitchStrategy, space) == 0x10, "SDS switch space cost");
 _Static_assert(__builtin_offsetof(SdsSwitchStrategy, time) == 0x14, "SDS switch time cost");
-_Static_assert(__builtin_offsetof(SdsSwitchStrategy, arguments) == 0x1c, "SDS switch callback arguments");
+_Static_assert(__builtin_offsetof(SdsSwitchStrategy, plan) == 0x1c, "SDS switch callback arguments");
 
 #endif

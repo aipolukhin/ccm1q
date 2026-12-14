@@ -2,11 +2,9 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
 
-void *allocate_counted_new(const char *pool_tag, const char *allocation_tag, size_t byte_count);
+void *allocate_counted_new(const char *pool_tag, size_t byte_count);
 extern char str_n_sets_buf_descrs[];
-extern char str_n_sets_bufs[];
-void release_counted_block(int unused, void *block, int block_size);
-extern char str_n_sets_buf_descrs_3[];
+void release_counted_block(void *block, int block_size);
 char **allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index);
 
 /* O(n) time for n buffers and O(1) temporary space besides the new group. */
@@ -15,13 +13,13 @@ char **allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index)
     unsigned int buffer_count = pool->buffers_per_group;
     unsigned int buffer_bytes = pool->buffer_bytes;
     size_t descriptors_size = buffer_count * sizeof(char *);
-    char **buffers = allocate_counted_new(&pool->tag, str_n_sets_buf_descrs, descriptors_size);
+    char **buffers = allocate_counted_new(&pool->tag, descriptors_size);
     if (!buffers)
         return 0;
-    char *storage = allocate_counted_new(&pool->tag, str_n_sets_bufs, buffer_count * buffer_bytes);
+    char *storage = allocate_counted_new(&pool->tag, buffer_count * buffer_bytes);
     if (!storage)
     {
-        release_counted_block((int)str_n_sets_buf_descrs_3, buffers, descriptors_size);
+        release_counted_block(buffers, descriptors_size);
         return 0;
     }
 

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_listing.h"
 #include "fold_analysis.h"
 #include "driver_diagnostics.h"
 #include "instruction_rules.h"
@@ -13,7 +14,6 @@
 
 int lib_printf(const char *const Format, ...);
 extern char str_remove_sides[];
-int dump_expression_node(int);
 SdsExpression *backend_copy_expression_node(const void *);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char str_remove_sides_ecalli_agg[];
@@ -496,7 +496,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
   if ( compiler_options.dump_expression_rewrites )
   {
     lib_printf(str_remove_sides);
-    dump_expression_node((int)tree_node);
+    dump_expression_node(tree_node);
   }
   append_expression_sequence(side_effects, tree_node->effects_before_value);
   tree_node->effects_before_value = 0;

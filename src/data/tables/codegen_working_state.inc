@@ -47,7 +47,7 @@ static uint32_t tail_match_svstk CCM1Q_DATA_AT(tail_match_svstk) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint8_t saved_warning_suppression CCM1Q_DATA_AT(saved_warning_suppression) = 0;
 CCM1Q_ZERO_SPAN(3);
-static uint32_t cxx_virtual_call_thunk_class CCM1Q_DATA_AT(cxx_virtual_call_thunk_class) = 0;
+static SdsSymbol *cxx_virtual_call_thunk_class CCM1Q_DATA_AT(cxx_virtual_call_thunk_class) = 0;
 static uint32_t cxx_saved_adjustment_expression CCM1Q_DATA_AT(cxx_saved_adjustment_expression) = 0;
 static uint32_t cxx_virtual_call_thunk_member CCM1Q_DATA_AT(cxx_virtual_call_thunk_member) = 0;
 static uint8_t saved_info_suppression CCM1Q_DATA_AT(saved_info_suppression) = 0;

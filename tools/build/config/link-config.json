@@ -518,7 +518,6 @@
     "find_program_companion",
     "driver_noop",
     "derive_output_name",
-    "diagnostic_message_capacity",
     "open_temporary_file",
     "save_temporary_file_name",
     "report_fatal_error",

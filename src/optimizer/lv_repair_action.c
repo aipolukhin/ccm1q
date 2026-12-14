@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "driver_diagnostics.h"
 #include "options_file.h"
 #include "liveness_actions.h"
@@ -6,7 +7,6 @@
 
 int lib_printf(const char *const Format, ...);
 extern char str_lv_repair_action_action[];
-int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char lv_repair_action_trace_end[];
 void bv_clear(SdsBitmapChunk *destination);
@@ -23,7 +23,7 @@ void lv_repair_action(SdsSourceStatement *statement)
   if ( compiler_options.dump_function_passes )
   {
     lib_printf(str_lv_repair_action_action);
-    print_hex_word(&debug_output_file, (int)statement->action_or_context);
+    print_debug_address(&debug_output_file, statement->action_or_context);
     lib_printf(lv_repair_action_trace_end);
   }
   if ( statement->live_kill )

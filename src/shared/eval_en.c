@@ -9,7 +9,6 @@
 int fold_constant_node(const SdsExpression *node);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char no_pointer_scaling;
-int is_reference_expression(int);
 SdsExpression *make_comparison_expression(int opcode, SdsExpression *left, SdsExpression *right);
 extern char str_eval_en_unknown_binary_op[];
 extern char str_eval_en_unknown_unary_op[];
@@ -145,7 +144,7 @@ int eval_en(SdsExpression *tree)
       case EXPR_AND_ASSIGN:
       case EXPR_XOR_ASSIGN:
       case EXPR_OR_ASSIGN:
-        if ( is_reference_expression((int)tree->left_operand) )
+        if ( is_reference_expression(tree->left_operand) )
         {
           no_pointer_scaling = 1;
           SdsExpression *assignment = make_assignment(opcode, tree->left_operand,

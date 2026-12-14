@@ -1,7 +1,7 @@
 #include "flow_blocks.h"
 #include "options_file.h"
 
-void close_with_labelled_jump(SdsSourceFlowBlock *block, int label_symbol)
+void close_with_labelled_jump(SdsSourceFlowBlock *block, SdsSymbol *label_symbol)
 {
 
   end_block_with_pending_jump(block);
@@ -12,7 +12,7 @@ void close_with_labelled_jump(SdsSourceFlowBlock *block, int label_symbol)
       SdsDeferredBranchLabel *label = allocate_block_part_cell();
       block->deferred_branch_labels = label;
       label->next = 0;
-      label->symbol = (SdsSymbol *)label_symbol;
+      label->symbol = label_symbol;
     }
   }
 }

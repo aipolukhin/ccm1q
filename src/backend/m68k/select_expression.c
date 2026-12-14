@@ -2,6 +2,7 @@
 
 
 #include "compiler_abi.h"
+#include "expression_listing.h"
 #include "assembly_output.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
@@ -19,10 +20,8 @@
 
 int lib_printf(const char *const Format, ...);
 extern char str_crunch_en[];
-int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_wantpl_0x_flags_0x_jump[];
-int dump_expression_node(int);
 int poll_break(void);
 extern int poll_break_counter;
 int integer_class_of_size(int object_size);
@@ -59,7 +58,6 @@ extern char str_bad_non_register_return[];
 extern unsigned int scratch_registers_used;
 extern unsigned int scratch_registers;
 int ccm_note_call_clobbers(void);
-int invalidate_memory_class(int write_type_class);
 extern unsigned int char_type_class;
 extern char str_bad_non_register_return_value[];
 extern char str_crunch_no_barg[];
@@ -1150,9 +1148,9 @@ void select_expression(SdsExpression *node, SdsInstructionRule *rule, int reques
   if ( compiler_options.trace_instruction_selection )
   {
     lib_printf(str_crunch_en);
-    print_hex_word(&debug_output_file, (int)node);
+    print_debug_address(&debug_output_file, node);
     lib_printf(str_wantpl_0x_flags_0x_jump, rule, request_flags, jump_pair, context_opcode, context_operand_slot);
-    dump_expression_node((int)codegen_expression_root);
+    dump_expression_node(codegen_expression_root);
   }
   if (compiler_options.select_volatile_instruction_rules &&
       !get_instruction_rule_mode() && reads_volatile(node)) {

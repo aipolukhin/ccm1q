@@ -5,8 +5,7 @@
 
 extern int next_pool_tag;
 extern size_t allocation_reserve_size;
-void *allocate_counted_new(const char *pool_tag, const char *allocation_tag, size_t byte_count);
-extern char str_virtual_space[];
+void *allocate_counted_new(const char *pool_tag, size_t byte_count);
 char report_virtual_pool_memory_failure(const char *pool_tag);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char diagnostic_message;
@@ -24,7 +23,6 @@ extern char str_empty_30[];
 extern char str_vopen_n_sets[];
 extern char bad_pool_set_count_context;
 extern char bad_pool_group_power_line_end[];
-extern char str_bufd_ptrs[];
 char **allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index);
 
 /* Time and new storage are proportional to the initial number of buffers and groups. */
@@ -38,7 +36,7 @@ SdsVirtualPool *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitH
             allocation_reserve_size = 0x8000;
     }
 
-    SdsVirtualPool *pool = allocate_counted_new(0, str_virtual_space, sizeof(*pool));
+    SdsVirtualPool *pool = allocate_counted_new(0, sizeof(*pool));
     if (!pool)
         report_virtual_pool_memory_failure(0);
     pool->tag = next_pool_tag++;
@@ -90,7 +88,7 @@ SdsVirtualPool *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitH
     unsigned int group_bits = 31u - pool->group_shift;
     pool->group_limit_mask = group_bits >= 16 ? 0 : 0xffffu << group_bits;
 
-    pool->groups = allocate_counted_new(&pool->tag, str_bufd_ptrs, sizeof(char **) * initial_groups);
+    pool->groups = allocate_counted_new(&pool->tag, sizeof(char **) * initial_groups);
     if (!pool->groups)
         report_virtual_pool_memory_failure(&pool->tag);
     for (unsigned short group = 0; group < initial_groups; ++group)

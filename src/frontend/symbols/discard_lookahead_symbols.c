@@ -10,7 +10,7 @@ SdsSymbol *discard_lookahead_symbols(SdsSymbol *saved_tail)
   internal_symbol_tail = saved_tail;
   for ( SdsSymbol *symbol = saved_tail->next; symbol; symbol = symbol->next )
     unlink_internal_symbol_from_hash(symbol);
-  vfree(symbol_pool, (unsigned int)internal_symbol_tail->next);
+  vfree(symbol_pool, internal_symbol_tail->next);
   SdsSymbol *tail = internal_symbol_tail;
   tail->next = 0;
   return tail;

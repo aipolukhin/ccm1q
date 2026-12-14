@@ -20,7 +20,6 @@ extern int unreachable_first_line;
 extern char unreachable_code_warning;
 extern char str_exact_line_unknown[];
 extern char str_fold_case_0_be_none[];
-SdsAction *add_label_action(unsigned int *, unsigned int);
 extern char str_changes[];
 extern char str_ending_opt_fold[];
 static int can_discard_block(const SdsSourceFlowBlock *block, unsigned int fold_flags)
@@ -402,7 +401,7 @@ static void discard_unreachable_block(SdsSourceFlowBlock *block, unsigned int fo
           adjust_incoming_branch_count(successor_block, -1);
         }
       }
-      add_label_action((unsigned int *)block, (unsigned int)switch_table_record->selector_symbol);
+      add_label_action(block, switch_table_record->selector_symbol);
       switch_table_record->selector_symbol->label_source_position = 0;
       break;
     default:

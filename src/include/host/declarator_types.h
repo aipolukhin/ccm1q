@@ -24,6 +24,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *tag, SdsSymbol *fr
                               int private_by_default, int base_list);
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_class,
                           unsigned char *inline_specifier, unsigned char *linkage);
+int slot_flag_or_empty(const SdsDerivationEntry *row);
 int parse_declared_type(const SdsTypeHeader *specifier, SdsTypeHeader *declared, int flags);
 int parse_parameter_type(const SdsTypeHeader *specifier, SdsTypeHeader *declared, int flags);
 int encode_class_name(SdsSymbol *symbol, char *buffer, int position, int buffer_size);

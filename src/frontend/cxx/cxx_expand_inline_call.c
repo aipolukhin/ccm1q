@@ -11,7 +11,6 @@
 #include "symbol_kinds.h"
 #include "symbol_lookup.h"
 
-int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern SdsNameListBlock *cxx_inline_fragments;
 extern int cxx_saved_inline_count;
 extern SdsNameListBlock *cxx_inline_scope_markers;
@@ -38,8 +37,8 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
     SdsSymbol *saved_formals;
     if ( diagnostic_function_symbol != current_function_symbol )
     {
-      saved_expression = (SdsExpression *)get_compiler_list_entry(cxx_inline_fragments, callee->payload, cxx_saved_inline_count, 0);
-      saved_formals = (SdsSymbol *)get_compiler_list_entry(cxx_inline_scope_markers, callee->payload, cxx_saved_inline_count, 0);
+      saved_expression = get_compiler_list_entry(cxx_inline_fragments, callee->payload, cxx_saved_inline_count, 0);
+      saved_formals = get_compiler_list_entry(cxx_inline_scope_markers, callee->payload, cxx_saved_inline_count, 0);
     }
     if ( saved_expression && ((callee->flags & 0x8000) == 0 || !cxx_suppress_lifetime_inlining) )
     {

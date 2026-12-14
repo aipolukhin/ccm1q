@@ -39,4 +39,7 @@ int foldable_constant_definition(const SdsSourceStatement *statement,
                                  const SdsSourceUseRecord *definition);
 int is_foldable_leaf(const SdsExpression *node);
 
+int is_flagged_variable_indirection(const SdsExpression *node);
+int assigns_memory_result(const SdsExpression *assignment);
+
 #endif

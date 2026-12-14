@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "object_type_encoding.h"
 #include "driver_source.h"
 #include "assembly_output.h"
 #include "stream_io.h"
@@ -20,7 +21,6 @@ extern char standard_stream_name[];
 #ifdef CCM1Q_TRACE
 void ccm_trace_register_assembly(const void *stream);
 #endif
-int emit_source_records(void);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *header_lines[];
 extern int header_line_count;

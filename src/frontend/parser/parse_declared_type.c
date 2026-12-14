@@ -46,7 +46,6 @@ extern short function_pointer_width;
 extern short data_pointer_width;
 extern void *derivation_cache[];
 void *lib_memcpy(void *, const void *Src, size_t Size);
-int slot_flag_or_empty(int);
 int parse_declared_type(const SdsTypeHeader *specifier, SdsTypeHeader *declared, int declarator_flags)
 {
   int derivation_kind;
@@ -241,7 +240,7 @@ select_pointer_width:
   row_index = base_has_payload + row_count;
   if ( base_has_payload + row_count )
   {
-    if ( row_index <= 2 && slot_flag_or_empty((int)frame.rows) && (row_index == 1 || slot_flag_or_empty((int)&frame.rows[1])) )
+    if ( row_index <= 2 && slot_flag_or_empty(frame.rows) && (row_index == 1 || slot_flag_or_empty(&frame.rows[1])) )
     {
       cache_key = frame.rows[0].kind_or_flags;
       if ( row_index == 2 )

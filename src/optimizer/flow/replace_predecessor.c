@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "driver_diagnostics.h"
 
 extern char str_rpl_pred[];
 extern char str_rpl_pred_not_found[];
-void rpl_pred(int block_address, int *old_predecessor, int *new_predecessor)
+void replace_predecessor(SdsSourceFlowBlock *block, SdsSourceFlowBlock *old_predecessor,
+              SdsSourceFlowBlock *new_predecessor)
 {
-  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
-
   if ( block )
   {
     if ( !block->neighbor_chunks )
@@ -15,9 +15,9 @@ void rpl_pred(int block_address, int *old_predecessor, int *new_predecessor)
     {
       for ( unsigned int entry_index = 0; entry_index < chunk->count; ++entry_index )
       {
-        if ( (SdsSourceFlowBlock *)old_predecessor == chunk->neighbors[entry_index] )
+        if ( old_predecessor == chunk->neighbors[entry_index] )
         {
-          chunk->neighbors[entry_index] = (SdsSourceFlowBlock *)new_predecessor;
+          chunk->neighbors[entry_index] = new_predecessor;
           return;
         }
       }

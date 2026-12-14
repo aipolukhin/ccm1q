@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_labels.h"
 #include "declarator_types.h"
 #include "ir_actions.h"
 #include "scanner_token_source.h"
@@ -35,7 +36,6 @@ short push_new_scope(void);
 void advance_scope_stack(void);
 extern char anonymous_name_c[4];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-unsigned int place_new_label(int);
 extern int home_frames_off;
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 extern int const_assignment_allowed;

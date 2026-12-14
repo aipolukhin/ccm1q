@@ -2,7 +2,7 @@
 #include "compiler_abi.h"
 #include "driver_diagnostics.h"
 
-extern char diagnostic_message[512];
+extern char diagnostic_message[SDS_DIAGNOSTIC_MESSAGE_CAPACITY];
 int lib_sprintf(char *, const char *, ...);
 int ccm_missing_template_diagnostic(char *format, int argument)
 {

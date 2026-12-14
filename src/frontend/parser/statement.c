@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_labels.h"
 #include "ir_actions.h"
 #include "scanner_token_source.h"
 #include "expression_parser.h"
@@ -30,7 +31,6 @@ extern char identifier_text;
 extern char str_statement_label_already_use[];
 extern int token_position;
 extern char labels_used;
-SdsAction *add_label_action(unsigned int *, unsigned int);
 extern char listing_open;
 int name_in_list(char *Str2);
 int unget_token(void);
@@ -46,7 +46,6 @@ unsigned int warn_and_clear_unreachable_statement(int);
 int cxx_begin_full_expression(void);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
 extern int cxx_temporaries_pending;
-unsigned int place_new_label(int);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
 extern char no_effect_warning;
 int cxx_declaration_follows(int, int);
@@ -55,7 +54,6 @@ int compound_statement(int);
 int scope_bytes_above(int);
 extern short break_scope_depth;
 void cxx_emit_scope_destructors(int);
-int new_label_symbol(int);
 extern char str_break_found_outside_all_switches[];
 extern char str_jump_past_initializer[];
 extern char unreachable_case_warning[];
@@ -193,7 +191,7 @@ static unsigned int parse_named_statement(unsigned int statement_flags, unsigned
         label->flags &= ~SDS_SYMBOL_SOURCE_LABEL;
         label->label_source_position = token_position;
         labels_used = 1;
-        add_label_action((unsigned int *)current_block, (unsigned int)label);
+        add_label_action(current_block, label);
       }
       define_label_here(label_record, label_flags);
       if ( (label_flags & SDS_PARSE_NO_ACTIONS) == 0 )
@@ -215,7 +213,7 @@ static unsigned int parse_named_statement(unsigned int statement_flags, unsigned
 static unsigned int parse_break_statement(unsigned int statement_flags)
 {
   int result_flags = 0;
-  int label_symbol;
+  SdsSymbol *label_symbol;
   int body_flags;
 
   result_flags = SDS_STATEMENT_UNREACHABLE;
@@ -385,7 +383,7 @@ static unsigned int parse_case_statement(unsigned int statement_flags, unsigned 
 static unsigned int parse_continue_statement(unsigned int statement_flags)
 {
   int result_flags = 0;
-  int label_symbol;
+  SdsSymbol *label_symbol;
   int body_flags;
   unsigned int continue_flags;
 
@@ -455,7 +453,7 @@ static unsigned int parse_do_statement(unsigned int statement_flags)
   short saved_continue_depth;
   int condition_constant;
   short saved_break_depth;
-  int label_symbol;
+  SdsSymbol *label_symbol;
   SdsStatementJumpList saved_continue_jumps;
   int body_flags;
   SdsSourceFlowBlock *branch_block;
@@ -473,7 +471,7 @@ static unsigned int parse_do_statement(unsigned int statement_flags)
     break_scope_depth = block_nesting_depth;
     branch_block = begin_flow_block();
     place_new_label(SDS_SYMBOL_DO_STATEMENT);
-    do_reserved_label = add_label_action((unsigned int *)current_block, 0);
+    do_reserved_label = add_label_action(current_block, 0);
   }
   body_flags = statement((do_flags & (SDS_PARSE_NO_ACTIONS | SDS_PARSE_ALLOW_CASE))
                         | SDS_PARSE_ALLOW_BREAK | SDS_PARSE_ALLOW_CONTINUE);
@@ -503,7 +501,7 @@ static unsigned int parse_do_statement(unsigned int statement_flags)
     patch_jumps(&continue_jumps);
     place_new_label(SDS_SYMBOL_DO_TEST);
     label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
-    do_reserved_label->payload = label_symbol;
+    do_reserved_label->source_label = label_symbol;
     do_back_target = branch_block;
     do_test_negated = make_logical_not(condition);
     do_test_condition = make_logical_not(do_test_negated);
@@ -535,11 +533,11 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
   int for_body_unreached;
   SdsSymbol *for_init_label;
   SdsSymbol *for_init_tail;
-  unsigned int for_break_label;
+  SdsSymbol *for_break_label;
   int for_declares;
   int increment_position;
-  unsigned int for_test_label;
-  unsigned int for_continue_label;
+  SdsSymbol *for_test_label;
+  SdsSymbol *for_continue_label;
   int frame_bytes_before;
   SdsStatementJumpList saved_break_jumps;
   unsigned char constant_truth;
@@ -550,7 +548,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
   short saved_break_depth;
   SdsExpression *increment;
   SdsSourceFlowBlock *join_block;
-  int label_symbol;
+  SdsSymbol *label_symbol;
   SdsStatementJumpList saved_continue_jumps;
   int body_flags;
   SdsSourceFlowBlock *branch_block;
@@ -589,13 +587,13 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
         {
           add_scope_begin();
           label_symbol = place_new_label(SDS_SYMBOL_SCOPE_ENTRY);
-          ((SdsSymbol *)label_symbol)->label_source_position = 0;
+          label_symbol->label_source_position = 0;
         }
       }
       if ( (statement_flags & SDS_PARSE_NO_ACTIONS) == 0 )
       {
         for_init_tail = internal_symbol_tail;
-        for_init_label = (SdsSymbol *)place_new_label(SDS_SYMBOL_FOR_INITIALIZER);
+        for_init_label = place_new_label(SDS_SYMBOL_FOR_INITIALIZER);
       }
       if ( declaration_statement((statement_flags & SDS_STATEMENT_UNREACHABLE) == 0 ? 4 : 2, 1) )
       {
@@ -682,8 +680,8 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
   {
     if ( condition_constant && constant_truth )
     {
-      add_label_action((unsigned int *)current_block, for_test_label);
-      add_label_action((unsigned int *)current_block, for_break_label);
+      add_label_action(current_block, for_test_label);
+      add_label_action(current_block, for_break_label);
     }
     else
     {
@@ -736,9 +734,9 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
   {
     continue_jumps.target = begin_flow_block();
     patch_jumps(&continue_jumps);
-    add_label_action((unsigned int *)current_block, for_continue_label);
+    add_label_action(current_block, for_continue_label);
     label_symbol = place_new_label(SDS_SYMBOL_FOR_INCREMENT);
-    ((SdsSymbol *)label_symbol)->label_source_position = 0;
+    label_symbol->label_source_position = 0;
     place_new_label(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
     if ( increment )
       add_statement_expression(increment);
@@ -754,8 +752,8 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
     {
       begin_flow_block();
       set_jump_target(branch_block, current_block);
-      add_label_action((unsigned int *)current_block, for_test_label);
-      add_label_action((unsigned int *)current_block, for_break_label);
+      add_label_action(current_block, for_test_label);
+      add_label_action(current_block, for_break_label);
     }
     if ( condition_constant )
     {
@@ -786,7 +784,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
       }
       add_scope_end();
       label_symbol = place_new_label(SDS_SYMBOL_SCOPE_EXIT);
-      ((SdsSymbol *)label_symbol)->label_source_position = 0;
+      label_symbol->label_source_position = 0;
     }
     restore_jump_list(&break_jumps, &saved_break_jumps);
     restore_jump_list(&continue_jumps, &saved_continue_jumps);
@@ -801,7 +799,7 @@ static unsigned int parse_goto_statement(unsigned int statement_flags)
   SdsGotoLabel *goto_label_record;
   SdsPendingGoto *pending_goto;
   int result_flags = 0;
-  int label_symbol;
+  SdsSymbol *label_symbol;
   unsigned int goto_flags;
 
   statement_kinds_seen |= SDS_INLINE_BODY_GOTO;
@@ -1135,7 +1133,7 @@ static unsigned int parse_switch_statement(unsigned int statement_flags)
   allocate_switch_table(&switch_table_record);
   active_switch.table = switch_table_record;
   if ( (switch_flags & SDS_PARSE_NO_ACTIONS) == 0 )
-    switch_table_record->selector_symbol = (SdsSymbol *)new_label_symbol(SDS_SYMBOL_SWITCH_SELECTOR_MARKER);
+    switch_table_record->selector_symbol = new_label_symbol(SDS_SYMBOL_SWITCH_SELECTOR_MARKER);
   switch_table_record->targets = 0;
   switch_table_record->last_target_chunk = 0;
   switch_table_record->combined_case_bits = 0;
@@ -1232,7 +1230,7 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
   int while_body_unreached;
   SdsSourceFlowBlock *while_body_block;
   SdsSourceFlowBlock *while_test_branch;
-  unsigned int test_label;
+  SdsSymbol *test_label;
   SdsAction *reserved_label;
   SdsStatementJumpList saved_break_jumps;
   unsigned char constant_truth;
@@ -1241,7 +1239,7 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
   short saved_continue_depth;
   int condition_constant;
   short saved_break_depth;
-  int label_symbol;
+  SdsSymbol *label_symbol;
   SdsStatementJumpList saved_continue_jumps;
   int body_flags;
   SdsSourceFlowBlock *branch_block;
@@ -1272,7 +1270,7 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
     {
       place_new_label(SDS_SYMBOL_EMPTY_STATEMENT);
       begin_flow_block();
-      add_label_action((unsigned int *)current_block, test_label);
+      add_label_action(current_block, test_label);
     }
     if ( condition_constant )
     {
@@ -1301,7 +1299,7 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
     if ( (while_flags & SDS_PARSE_NO_ACTIONS) == 0 )
     {
       begin_flow_block();
-      reserved_label = add_label_action((unsigned int *)current_block, 0);
+      reserved_label = add_label_action(current_block, 0);
     }
   }
   else
@@ -1312,8 +1310,8 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
       {
         begin_flow_block();
         continue_jumps.target = current_block;
-        add_label_action((unsigned int *)current_block, test_label);
-        reserved_label = add_label_action((unsigned int *)current_block, 0);
+        add_label_action(current_block, test_label);
+        reserved_label = add_label_action(current_block, 0);
         if ( !constant_truth )
           queue_statement_jump(&break_jumps, 0);
       }
@@ -1346,8 +1344,8 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
     {
       continue_jumps.target = begin_flow_block();
       patch_jumps(&continue_jumps);
-      add_label_action((unsigned int *)current_block, test_label);
-      reserved_label = add_label_action((unsigned int *)current_block, 0);
+      add_label_action(current_block, test_label);
+      reserved_label = add_label_action(current_block, 0);
       while_back_target = branch_block;
       while_back_negated = make_logical_not(condition);
       while_back_condition = make_logical_not(while_back_negated);
@@ -1363,9 +1361,9 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
   if ( (while_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
     label_symbol = place_new_label(SDS_SYMBOL_WHILE_EXIT);
-    ((SdsSymbol *)label_symbol)->label_source_position = 0;
+    label_symbol->label_source_position = 0;
     label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
-    reserved_label->payload = label_symbol;
+    reserved_label->source_label = label_symbol;
     restore_jump_list(&break_jumps, &saved_break_jumps);
     restore_jump_list(&continue_jumps, &saved_continue_jumps);
     break_scope_depth = saved_break_depth;

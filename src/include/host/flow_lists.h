@@ -148,8 +148,9 @@ void requeue_def_class_one(SdsSourceFlowBlock *block);
 int queue_by_def_class(SdsInvariantWorkItem *item);
 void loop_invariants(SdsLoopRecord *loop);
 void invariants_over_loops(SdsLoopRecord *loop);
-int move_invariant(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item);
-int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item);
+void rd_repair_block(SdsSourceFlowBlock *block);
+void move_invariant(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item);
+void move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item);
 
 typedef struct SdsInvariantQueue {
     SdsInvariantWorkItem *head;
@@ -196,5 +197,17 @@ void lv_propagate(SdsSourceFlowBlock *first_block);
 void lv_solve_loop(SdsLoopRecord *loop, SdsSourceFlowBlock *header);
 void rd_propagate(SdsSourceFlowBlock *first_block);
 void rd_solve_loop(SdsLoopRecord *loop, SdsSourceFlowBlock *header);
+
+int successor_has_bit(const SdsSourceFlowBlock *block, unsigned int membership_index);
+int live_at_exit(const SdsSourceStatement *statement);
+int is_mem_exit(const SdsSourceFlowBlock *block);
+void set_location_encoding(SdsSourceLocationRecord *record, char kind, int value);
+void assign_indexed_action_indexes(SdsSourceFlowBlock *first);
+unsigned int action_event_index(SdsSourceStatement *statement);
+void records_forward(SdsSourceFlowBlock *block);
+void lv_local_sets(SdsSourceFlowBlock *first_block);
+void rd_local_sets(SdsSourceFlowBlock *first_block);
+void statement_record_masks(SdsSourceStatement *statement, SdsBitmapChunk *accumulated,
+                            SdsBitmapChunk *block_mask);
 
 #endif

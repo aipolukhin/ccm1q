@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "m68k_selection.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -12,7 +13,6 @@ SdsPendingAddressIncrement *reset_counter_once(int reset);
 SdsExpression *backend_copy_expression_node(const void *);
 extern unsigned int long_type_header[2];
 extern char str_match_en[];
-int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char address_update_after_trace_end[];
 extern char str_no_match_en[];
@@ -57,7 +57,7 @@ int check_post_pre(void)
         if ( compiler_options.dump_function_passes )
         {
           lib_printf(str_match_en);
-          print_hex_word(&debug_output_file, (int)pending_increment->indirection);
+          print_debug_address(&debug_output_file, pending_increment->indirection);
           lib_printf(address_update_after_trace_end);
         }
         increment_view = (SdsExpression *)node;
@@ -73,7 +73,7 @@ int check_post_pre(void)
         if ( compiler_options.dump_function_passes )
         {
           lib_printf(str_no_match_en);
-          print_hex_word(&debug_output_file, (int)pending_increment->indirection);
+          print_debug_address(&debug_output_file, pending_increment->indirection);
           lib_printf(address_update_before_trace_end);
         }
         pending_increment->indirection->flags &= 0xFFCFu;

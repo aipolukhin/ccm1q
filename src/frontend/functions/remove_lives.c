@@ -11,7 +11,7 @@ extern unsigned int statement_count;
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 extern char str_remove_lives[];
 int bv_is_sub_null(unsigned int *, unsigned int *);
-int free_bitmap(SdsBitmapChunk *bitmap);
+void free_bitmap(SdsBitmapChunk *bitmap);
 
 SdsSourceScopeOwner *remove_lives(void)
 {

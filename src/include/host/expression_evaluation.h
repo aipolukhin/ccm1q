@@ -9,4 +9,6 @@ SdsExpression *convert_argument_to_formal(const SdsExpression *formal, SdsExpres
 
 void remove_tail_recursion(SdsSourceFlowBlock *entry, SdsSourceFlowBlock *exit_block);
 
+int is_reference_expression(const SdsExpression *node);
+
 #endif

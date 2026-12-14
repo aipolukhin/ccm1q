@@ -2,9 +2,9 @@
 #include "driver_options.h"
 #include "driver_regions.h"
 
-char *region_name_option(int option, char *text)
+char *region_name_option(char *text)
 {
-    char *message = set_region_name(option, text);
+    char *message = set_region_name(text);
     if (message) {
         report_fatal_error(message);
     }

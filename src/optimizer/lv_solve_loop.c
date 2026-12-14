@@ -7,7 +7,7 @@ int lib_printf(const char *const Format, ...);
 extern char str_lv_solve_loop_pre_header[];
 extern SdsSourceFlowBlock *liveness_sweep_header;
 extern SdsLoopRecord *liveness_sweep_block_list;
-int lv_solve(void);
+void lv_solve(void);
 unsigned int live_out_backward(SdsSourceFlowBlock *block);
 void lv_solve_loop(SdsLoopRecord *loop, SdsSourceFlowBlock *header)
 {

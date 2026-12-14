@@ -16,7 +16,7 @@ char *lib_strchr(const char *Str, int Val);
 extern char pool_allocation_limit_context;
 extern char allocate_counted_trace_end[];
 char report_virtual_memory_failure(void);
-void *allocate_counted(const char *pool_tag, const char *allocation_tag, void *old_block, unsigned int old_size, size_t new_size)
+void *allocate_counted(const char *pool_tag, void *old_block, unsigned int old_size, size_t new_size)
 {
   char *prefix_end;
   char *message_end;

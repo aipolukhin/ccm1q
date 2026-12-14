@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_listing.h"
 #include "expression_operands.h"
 #include "bitmap.h"
 #include "options_file.h"
@@ -8,9 +9,6 @@
 
 int lib_printf(const char *const Format, ...);
 extern char str_is_fold_inter[];
-int dump_expression_node(int);
-int is_flagged_variable_indirection(int);
-int assigns_memory_result(int);
 int chkalias(int, int);
 int is_fold_inter(SdsSourceFlowBlock *fold_block, SdsSourceStatement *definition_item,
                   SdsExpression *assignment, SdsExpression **fold_target)
@@ -18,11 +16,11 @@ int is_fold_inter(SdsSourceFlowBlock *fold_block, SdsSourceStatement *definition
   if ( compiler_options.dump_function_passes )
   {
     lib_printf(str_is_fold_inter);
-    dump_expression_node((int)assignment);
+    dump_expression_node(assignment);
   }
   if ( assignment->opcode != EXPR_ASSIGN
-    || !is_flagged_variable_indirection((int)assignment->left_operand)
-    || assigns_memory_result((int)assignment) )
+    || !is_flagged_variable_indirection(assignment->left_operand)
+    || assigns_memory_result(assignment) )
     return 0;
 
   SdsExpression *indirection = assignment->left_operand;

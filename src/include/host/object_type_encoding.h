@@ -41,4 +41,6 @@ int add_register_words(SdsObjectRecordHeader *header, unsigned int *words,
                        unsigned int frame_word, unsigned int register_word);
 void emit_object_record(SdsSymbol *record, int second_pass);
 
+void emit_source_records(void);
+
 #endif

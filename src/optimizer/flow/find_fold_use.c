@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "flow_blocks.h"
 #include "bitmap.h"
 #include "options_file.h"
@@ -17,7 +18,6 @@ extern unsigned int membership_set_bits;
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 int lib_printf(const char *const Format, ...);
 extern char str_rejecting_fold_exp_due_to_no_lv_i[];
-int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_fold_use_newline[];
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
@@ -25,7 +25,7 @@ extern char str_rejecting_fold_exp_due_to_variab[];
 extern char definition_bits_mismatch_message[];
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
 int chkalias(int, int);
-int free_bitmap(SdsBitmapChunk *bitmap);
+void free_bitmap(SdsBitmapChunk *bitmap);
 enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
                                    SdsSourceUseRecord *definition_use,
                                    SdsSourceRewriteUse **use_out, int live_test)
@@ -147,7 +147,7 @@ enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
         if ( !between->live_in )
         {
           lib_printf(str_rejecting_fold_exp_due_to_no_lv_i);
-          print_hex_word(&debug_output_file, (int)between);
+          print_debug_address(&debug_output_file, between);
           lib_printf(str_fold_use_newline);
           return SDS_FOLD_USE_REJECTED;
         }

@@ -145,7 +145,7 @@ emit_member_pointer_initializer:
     ccm_raw_template_message(str_invalid_static_initializer);
 release_initializer_nodes:
     if ( !compiler_options.dialect || !initializer_aggregate )
-      vfree(node_pool, (unsigned int)node_mark);
+      vfree(node_pool, node_mark);
     return;
   }
   value_node = check_const_assignments(value_node);

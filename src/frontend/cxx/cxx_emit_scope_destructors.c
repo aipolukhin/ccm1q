@@ -7,7 +7,6 @@
 
 extern int local_frame_bytes;
 extern char str_cxxdstr[];
-int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern SdsNameListBlock *cxx_parameter_destructors;
 extern int cxx_parameter_destructor_count;
 void cxx_emit_scope_destructors(int cleanup_count)

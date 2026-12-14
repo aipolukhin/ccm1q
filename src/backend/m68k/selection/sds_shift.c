@@ -1,7 +1,8 @@
 /* Shift a pair of words right and return the shifted-out bit. */
 #include "compiler_abi.h"
+#include "float_arithmetic.h"
 
-int sds_shift(unsigned int *high_part, int *low_part, int shift_count, int fill)
+int sds_shift(unsigned int *high_part, unsigned int *low_part, int shift_count, int fill)
 {
   int low_bit;
 
@@ -16,7 +17,7 @@ int sds_shift(unsigned int *high_part, int *low_part, int shift_count, int fill)
   {
     if ( shift_count > 0 )
     {
-      *low_part = ((unsigned int)*low_part >> shift_count) | (*high_part << (32 - shift_count));
+      *low_part = (*low_part >> shift_count) | (*high_part << (32 - shift_count));
       *high_part = (*high_part >> shift_count) | (fill == 0 ? 0 : 0x80000000);
     }
   }

@@ -6,7 +6,6 @@
 
 int poll_break(void);
 extern int poll_break_counter;
-int bbc_hascode(int block);
 
 void remove_tail_recursion(SdsSourceFlowBlock *entry, SdsSourceFlowBlock *exit_block)
 {
@@ -38,7 +37,7 @@ void remove_tail_recursion(SdsSourceFlowBlock *entry, SdsSourceFlowBlock *exit_b
           block->branch_expression = 0;
         block->branch_kind = SDS_BRANCH_JUMP;
         set_jump_target(block, entry->next);
-        bbc_hascode((int)block);
+        refresh_block_code_flag(block);
       }
       else
       {

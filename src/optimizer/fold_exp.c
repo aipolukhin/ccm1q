@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "expression_operands.h"
 #include "flow_blocks.h"
 #include "type_queries.h"
@@ -12,7 +13,6 @@ extern char str_fold_exp[];
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 int lib_printf(const char *format, ...);
 extern char str_fold_exp_action[];
-int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char fold_exp_trace_separator[];
 extern char str_into_5[];
@@ -39,11 +39,11 @@ int fold_exp(SdsSourceStatement *definition, const SdsSourceUseRecord *use)
   action->kind = SDS_ACTION_ELIDED_EXPRESSION;
   if (compiler_options.dump_function_passes) {
     lib_printf(str_fold_exp_action);
-    print_hex_word(&debug_output_file, (int)action);
+    print_debug_address(&debug_output_file, action);
     lib_printf(fold_exp_trace_separator);
-    print_hex_word(&debug_output_file, (int)assignment->right_operand);
+    print_debug_address(&debug_output_file, assignment->right_operand);
     lib_printf(str_into_5);
-    print_hex_word(&debug_output_file, (int)occurrence);
+    print_debug_address(&debug_output_file, occurrence);
     lib_printf(fold_exp_trace_end);
   }
   return 1;

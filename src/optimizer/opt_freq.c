@@ -1,6 +1,7 @@
 /* Query available assignments
  * over the lifetime bitmap when the descriptor has a nonzero context count. */
 #include "compiler_abi.h"
+#include "cost_order.h"
 #include "type_queries.h"
 #include "m68k_selection.h"
 #include "driver_diagnostics.h"
@@ -16,12 +17,10 @@ extern char str_starting_opt_freq[];
 extern SdsSourceBinding *ccm1q_cost_head;
 extern int allocation_list_head;
 extern int allocation_list_tail;
-int make_lifetimes(SdsSourceFlowBlock *first_block);
 SdsSourceBinding *cost_order_raise(SdsSourceBinding *binding);
 int dump_binding_allocations(void);
 SdsSourceBinding *group_disjoint_bindings(void);
 extern char shift_registers;
-int allocfreq(unsigned int ignored_argument, signed char already_placed);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 int record_allocation(int, char, int);
@@ -42,7 +41,7 @@ SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-int free_bitmap(SdsBitmapChunk *bitmap);
+void free_bitmap(SdsBitmapChunk *bitmap);
 extern int owner_ordinal_count;
 int *repl_actions(int *);
 SdsEventHandleRecord *get_act_handle(unsigned int event_index);
@@ -97,7 +96,7 @@ void opt_freq(void *phase_graph)
   current_block = phase_graph;
   already_placed = shift_registers != 0;
   if ( compiler_options.allocate_registers_by_frequency )
-    allocfreq((unsigned int)ccm1q_cost_head, already_placed);
+    allocfreq(already_placed);
   if ( !compiler_options.allocate_registers_by_frequency || has_inline_asm )
   {
     source_variable = (SdsSourceVariableAnalysis *)type_derivation_word(&function_type);
@@ -302,7 +301,7 @@ void opt_freq(void *phase_graph)
     }
   }
   if ( !compiler_options.allocate_registers_by_frequency )
-    allocfreq((unsigned int)ccm1q_cost_head, already_placed);
+    allocfreq(already_placed);
   if ( compiler_options.dump_function_passes )
     dump_binding_allocations();
   repl_actions((int *)phase_graph);

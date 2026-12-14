@@ -59,7 +59,7 @@ typedef struct SdsVirtualPool {
 
 SdsVirtualPool *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitHandler on_limit);
 int bufd_ptrs(SdsVirtualPool *pool, short requested_bytes);
-int vfree(SdsVirtualPool *pool, unsigned int address);
+void vfree(SdsVirtualPool *pool, const void *mark);
 void free_virtual_space(SdsVirtualPool *pool);
 
 _Static_assert(sizeof(SdsVirtualPool) == 40

@@ -12,4 +12,14 @@ int stream_size(CompilerStream *stream);
 int close_stream_slot(CompilerStream **slot);
 void check_stream_error(const CompilerStream *stream);
 
+int print_hex_word(CompilerStream *stream, int word);
+
+/* Debug dumps use the host's 32-bit pointer representation. */
+static inline int print_debug_address(CompilerStream *stream, const void *address)
+{
+  return print_hex_word(stream, (int)address);
+}
+
+void finish_output(void);
+
 #endif

@@ -1,23 +1,23 @@
 /* Print an action using the payload layout of its action kind. */
 #include "compiler_abi.h"
+#include "expression_listing.h"
+#include "driver_streams.h"
 #include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "driver_regions.h"
 #include "ir_action_codes.h"
 
 int lib_fprintf(FILE *, const char *, ...);
-int print_hex_word(FILE *, int);
 const char *print_dump_flag(FILE *, int, const char *, const char *);
 int print_action_source_record(FILE *, const SdsSourceStatement *);
 int print_record_allocation(FILE *, const char *, void *);
-int dump_expression_node(int);
 char *format_dump_symbol_class(char *, char);
 
 int dump_block_action(FILE *stream, const SdsAction *action,
                               const SdsSourceFlowBlock *block)
 {
     lib_fprintf(stream, "\t");
-    print_hex_word(stream, (int)action);
+    print_debug_address(stream, action);
     lib_fprintf(stream, ": action type: 0x%02.2x, flags=", (unsigned int)action->kind);
     const char *separator = print_dump_flag(stream, action->flags & SDS_ACTION_DEBUG_SYMBOL, "", "AF_DBSYM");
     separator = print_dump_flag(stream, action->flags & SDS_ACTION_FOLD, separator, "AF_FOLD");
@@ -30,16 +30,16 @@ int dump_block_action(FILE *stream, const SdsAction *action,
     case SDS_ACTION_COLLAPSED_INCREMENT:
         print_action_source_record(stream, source);
         lib_fprintf(stream, ", en: ");
-        print_hex_word(stream, (int)payload);
+        print_debug_address(stream, action->expression);
         print_record_allocation(stream, ", ", (void *)source);
-        dump_expression_node((int)payload);
+        dump_expression_node(action->expression);
         break;
     case SDS_ACTION_BIND_TEMPORARY:
     case SDS_ACTION_ASSIGN_PARAMETER:
         lib_fprintf(stream, ", en: ");
-        print_hex_word(stream, (int)payload);
+        print_debug_address(stream, action->expression);
         lib_fprintf(stream, "\n");
-        dump_expression_node((int)payload);
+        dump_expression_node(action->expression);
         break;
     case SDS_ACTION_INLINE_ASSEMBLY:
     case SDS_ACTION_ELIDED_EXPRESSION:
@@ -48,14 +48,14 @@ int dump_block_action(FILE *stream, const SdsAction *action,
         break;
     case SDS_ACTION_SOURCE_LABEL: {
         char class_text[20];
-        const SdsSymbol *symbol = (const SdsSymbol *)payload;
+        const SdsSymbol *symbol = action->source_label;
         lib_fprintf(stream, ",  sym: ");
-        print_hex_word(stream, (int)symbol);
+        print_debug_address(stream, symbol);
         lib_fprintf(stream, ", class: %s", format_dump_symbol_class(class_text, symbol->record_class));
         break;
     }
     case SDS_ACTION_LISTING_OPEN:
-        lib_fprintf(stream, "\n\t\tname: %s", (const char *)payload);
+        lib_fprintf(stream, "\n\t\tname: %s", action->listing_source_path);
         break;
     case SDS_ACTION_LISTING_SUSPEND:
     case SDS_ACTION_LISTING_RESUME:
@@ -94,7 +94,7 @@ int dump_block_action(FILE *stream, const SdsAction *action,
         break;
     case SDS_ACTION_DATA_LABEL:
         lib_fprintf(stream, ", region:%s, align:%d, name:%s", section_names[payload],
-                    (int)action->label_alignment, (const char *)action->sequence_or_payload);
+                    (int)action->label_alignment, action->data_label_name);
         break;
     case SDS_ACTION_DATA_SPACE:
         lib_fprintf(stream, ", region:%s, align:%d, size:%ld, type=%s, name:%s\n", section_names[payload],
@@ -107,7 +107,7 @@ int dump_block_action(FILE *stream, const SdsAction *action,
             || block->branch_kind == SDS_BRANCH_RETURN_VALUE || block->branch_kind == SDS_BRANCH_SWITCH) {
             const SdsExpression *expression = block->branch_expression;
             print_record_allocation(stream, "\t", block->statement_tail);
-            dump_expression_node((int)expression);
+            dump_expression_node(expression);
         }
         break;
     default:

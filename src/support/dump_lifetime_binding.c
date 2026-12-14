@@ -1,11 +1,11 @@
 /* Describe one lifetime binding, its allocation, and its object expression. */
 #include "compiler_abi.h"
+#include "expression_listing.h"
+#include "driver_streams.h"
 #include "register_text.h"
 
 int lib_printf(const char *, ...);
 int lib_sprintf(char *, const char *, ...);
-int print_hex_word(FILE *, int);
-int dump_expression_node(int);
 const char *print_lifetime_flag(const char *, const char *);
 extern FILE debug_output_file;
 int dump_lifetime_binding(const SdsSourceBinding *);
@@ -21,9 +21,9 @@ int dump_lifetime_binding(const SdsSourceBinding *binding)
         { 1, "LF_ALLOC" }, { 2, "LF_MOVED" }, { 4, "LF_ORDERED" }, { 16, "LF_INCOMBO" },
         { 8, "LF_COMBO" }, { 64, "LF_INCOMMON" }, { 32, "LF_COMMON" },
     };
-    print_hex_word(&debug_output_file, (int)binding);
+    print_debug_address(&debug_output_file, binding);
     lib_printf(": child = ");
-    print_hex_word(&debug_output_file, (int)binding->cost_parent_chain);
+    print_debug_address(&debug_output_file, binding->cost_parent_chain);
     const SdsSourceScopeOwner *owner = binding->scope_or_alias_owner_candidate;
     if (owner)
         lib_printf(", obj_ndx = %ld", (long)owner->ordinal);
@@ -56,5 +56,5 @@ int dump_lifetime_binding(const SdsSourceBinding *binding)
         else
             lib_printf("\tclass = SC_AUTO, offset = %ld", (long)binding->location_value);
     }
-    return dump_expression_node((int)owner->promotion_expression);
+    return dump_expression_node(owner->promotion_expression);
 }

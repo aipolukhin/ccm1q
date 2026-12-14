@@ -11,8 +11,8 @@ void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-int free_bitmap(SdsBitmapChunk *bitmap);
-int lv_solve(void)
+void free_bitmap(SdsBitmapChunk *bitmap);
+void lv_solve(void)
 {
   int target_count;
   int target_index;
@@ -105,5 +105,5 @@ int lv_solve(void)
     }
   }
   while ( changed );
-  return free_bitmap(previous_in);
+  free_bitmap(previous_in);
 }

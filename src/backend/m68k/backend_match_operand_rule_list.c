@@ -17,7 +17,6 @@ int chkfcon(unsigned int *, int);
 int ccm1q_table_failure(char *Format, int);
 extern char str_modes[];
 char *backend_save_operand_text(char *Source);
-void backend_release_operand_text(int);
 extern SdsTypeHeader left_operand_type;
 extern SdsTypeHeader right_operand_type;
 
@@ -123,7 +122,7 @@ static bool match_child_operands(SdsInstructionRule *record, SdsExpression *node
     }
     if ( candidate_opcode != EXPR_DECREMENT_IN_PLACE && candidate_opcode != EXPR_INCREMENT_IN_PLACE )
     {
-      backend_release_operand_text((int)left_buffer);
+      backend_release_operand_text(left_buffer);
       if ( matched_operand.deferred_node )
       {
         if ( !best_match->deferred_node || best_match->score.affinity < matched_operand.score.affinity )
@@ -160,9 +159,9 @@ publish_matched_operands:
   matched_operand.expansion = asm_template_buffer;
   matched_operand.register_mask = right_operand_mask | left_operand_mask;
   matched_operand.matched_type = snapshot->type_header;
-  backend_release_operand_text((int)left_buffer);
+  backend_release_operand_text(left_buffer);
   if ( right_buffer )
-    backend_release_operand_text((int)right_buffer);
+    backend_release_operand_text(right_buffer);
   if ( operands_swapped )
   {
     swap_matched_operands(node, snapshot);

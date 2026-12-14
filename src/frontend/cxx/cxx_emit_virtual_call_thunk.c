@@ -19,7 +19,7 @@ SdsDerivationEntry *cxx_default_function_derivation_table(void);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 extern int cxx_virtual_call_thunk_member;
 int cxx_vtable_pointer_offset(SdsSymbol *);
-extern int cxx_virtual_call_thunk_class;
+extern SdsSymbol *cxx_virtual_call_thunk_class;
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_this_symbol(void);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int, SdsTypeHeader *);
@@ -82,7 +82,7 @@ int cxx_emit_virtual_call_thunk(int mode)
     dispatch_helper = declare_implicit_with_storage(&helper_type, 0, 1, 0);
   }
   virtual_slot = ((const SdsSymbol *)cxx_virtual_call_thunk_member)->vtable_slot;
-  vtable_offset = cxx_vtable_pointer_offset((SdsSymbol *)cxx_virtual_call_thunk_class);
+  vtable_offset = cxx_vtable_pointer_offset(cxx_virtual_call_thunk_class);
   helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
   helper_type.derivation_count = 2;
   helper_type.derivation_table = cxx_default_function_derivation_table();

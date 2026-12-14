@@ -24,7 +24,6 @@ extern SdsClassLookupState cxx_class_depth;
 extern SdsScopeEntry *scope_stack_top;
 extern SdsSymbol *cxx_current_class;
 extern SdsSymbol *cxx_function_record;
-int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 int compound_statement(int parse_flags);
 int cxx_emit_virtual_cast_thunk(int parse_flags);
 char *lib_strchr(const char *text, int character);
@@ -41,7 +40,7 @@ char cxx_emit_deferred_definition(SdsSymbol *function_record)
 
     function_record->flags &= ~0x400u;
     int replay_index = function_record->payload;
-    SdsSavedToken *first_token = (SdsSavedToken *)get_compiler_list_entry(
+    SdsSavedToken *first_token = get_compiler_list_entry(
         cxx_inline_owner_records, replay_index, cxx_saved_inline_count, 0);
     int (*emit_body)(int) = compound_statement;
     if (!first_token) {

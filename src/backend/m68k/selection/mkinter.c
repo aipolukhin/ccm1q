@@ -10,7 +10,7 @@ extern char str_t[];
 extern int temporaries_count;
 extern char str_mkinter[];
 extern char temporaries_closed;
-extern int return_label;
+extern SdsSymbol *return_label;
 int mkinter(const SdsTypeHeader *source_header)
 {
   SdsSymbol *first_local;

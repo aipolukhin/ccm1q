@@ -17,10 +17,8 @@
 
 int lib_printf(const char *const Format, ...);
 extern char str_inst_aplist_0x_en[];
-int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_wantpl_0x_flags_0x[];
-int dump_expression_node(int);
 extern char str_inst_0[];
 extern short register_type_class_masks[];
 extern unsigned int register_masks[24];
@@ -31,7 +29,6 @@ int simple_address_operand(SdsExpression *node);
 extern SdsInstructionRule *pea_push_rule_list;
 char *lib_strchr(const char *Str, int type_selector);
 char *backend_save_operand_text(char *Source);
-void backend_release_operand_text(int);
 int backend_count_required_temporaries(int selector, unsigned int excluded_mask);
 extern char str_inst_using_plate_0x_rbusy_0x[];
 extern unsigned int ccm_busy_register_mask;
@@ -39,7 +36,6 @@ extern SdsTypeHeader left_operand_type;
 extern SdsTypeHeader right_operand_type;
 int restore_registers(int);
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
-int invalidate_memory_class(int write_type_class);
 extern char str_return_from_inst_en_0x[];
 extern char str_paren_colon_newline[];
 extern char str_inst_data[];
@@ -89,9 +85,9 @@ static void trace_instruction_result(SdsExpression *node)
   if ( compiler_options.trace_instruction_selection )
   {
     lib_printf(str_return_from_inst_en_0x);
-    print_hex_word(&debug_output_file, (int)node);
+    print_debug_address(&debug_output_file, node);
     lib_printf(str_paren_colon_newline);
-    dump_expression_node((int)codegen_expression_root);
+    dump_expression_node(codegen_expression_root);
   }
 }
 
@@ -166,7 +162,7 @@ static int emit_matched_rule(SdsExpression *node, SdsInstructionRule *candidate_
   }
   if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
   {
-    backend_release_operand_text((int)right_match->expansion);
+    backend_release_operand_text(right_match->expansion);
     if ( opcode == EXPR_ASSIGN && !assignment_return_flag && (!request_value_flag || !candidate_rule->opcode_dependent_aux) )
     {
       right_opcode_for_assignment = (char)right_node->opcode;
@@ -177,7 +173,7 @@ static int emit_matched_rule(SdsExpression *node, SdsInstructionRule *candidate_
           && (left_node->opcode != EXPR_INDIRECTION || (left_node->flags & 1) == 0) )
         {
 
-          backend_release_operand_text((int)left_match->expansion);
+          backend_release_operand_text(left_match->expansion);
           ccm_release_tree_registers(left_node);
           replace_expression_value(node, right_node);
           trace_instruction_result(node);
@@ -187,7 +183,7 @@ static int emit_matched_rule(SdsExpression *node, SdsInstructionRule *candidate_
     }
     ccm_release_tree_registers(right_node);
   }
-  backend_release_operand_text((int)left_match->expansion);
+  backend_release_operand_text(left_match->expansion);
   if ( opcode == EXPR_PUSH_ARGUMENT )
   {
     if ( ccm_internal_stack_adjustment )
@@ -562,9 +558,9 @@ int emit_instruction(
   if ( compiler_options.trace_instruction_selection )
   {
     lib_printf(str_inst_aplist_0x_en, rule_list);
-    print_hex_word(&debug_output_file, (int)node);
+    print_debug_address(&debug_output_file, node);
     lib_printf(str_wantpl_0x_flags_0x, wanted_rule, flags);
-    dump_expression_node((int)codegen_expression_root);
+    dump_expression_node(codegen_expression_root);
   }
   consider_auxiliary_operand = flags & M68K_SELECT_AUXILIARY_OPERAND;
   allow_normalization_fallback = flags & M68K_SELECT_TRY_NORMALIZATION;
@@ -697,7 +693,7 @@ int emit_instruction(
         if ( !matched_operand.deferred_node )
         {
           if ( left_match.expansion )
-            backend_release_operand_text((int)left_match.expansion);
+            backend_release_operand_text(left_match.expansion);
           continue;
         }
         right_match.expansion = 0;
@@ -715,11 +711,11 @@ int emit_instruction(
     if ( required_temporary_count == -1 || required_temporary_count && (remaining_flags & M68K_SELECT_REQUIRE_DIRECT_MATCH) != 0 )
     {
       if ( left_match.expansion )
-        backend_release_operand_text((int)left_match.expansion);
+        backend_release_operand_text(left_match.expansion);
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 )
       {
         if ( right_match.expansion )
-          backend_release_operand_text((int)right_match.expansion);
+          backend_release_operand_text(right_match.expansion);
       }
     }
     else
@@ -733,9 +729,9 @@ int emit_instruction(
                                  left_node, right_node, &left_match, &right_match);
       }
       if ( left_match.expansion )
-        backend_release_operand_text((int)left_match.expansion);
+        backend_release_operand_text(left_match.expansion);
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 && right_match.expansion )
-        backend_release_operand_text((int)right_match.expansion);
+        backend_release_operand_text(right_match.expansion);
       if ( !best.rule
         || required_temporary_count < best.temporary_count
         || required_temporary_count == best.temporary_count

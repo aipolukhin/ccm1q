@@ -8,7 +8,7 @@
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-int free_bitmap(SdsBitmapChunk *bitmap);
+void free_bitmap(SdsBitmapChunk *bitmap);
 SdsSourceRelatedRecord *get_def_handle(unsigned int event_index);
 extern char str_scan_defs[];
 extern SdsLoopRecord *current_invariant_loop;

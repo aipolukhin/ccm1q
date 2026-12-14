@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_labels.h"
 #include "ir_actions.h"
 #include "register_reuse.h"
 #include "assembly_output.h"
@@ -32,7 +33,7 @@
 
 extern int allocation_size;
 extern int registers_taken;
-extern int return_label;
+extern SdsSymbol *return_label;
 extern int reserved_registers;
 extern int tail_merged_flag;
 extern int stack_directive_emitted;
@@ -112,7 +113,6 @@ SdsSymbol *cxx_this_symbol(void);
 extern char str_no_return_value_at_closing_brace[];
 extern char implicit_int_return_warning;
 extern char missing_return_warning;
-unsigned int place_new_label(int);
 extern char str_goto_label_was_not_defined[];
 extern char shift_registers_allowed;
 int phase_end(void);
@@ -127,7 +127,6 @@ extern char str_local_subexpressions[];
 int local_subexpressions(SdsBasicBlock *first_block);
 extern char str_lifetime_analysis[];
 int analyze_flow(void *first_block);
-int assign_indexed_action_indexes(void *first_block);
 int dump_definition_records(void);
 int refresh_loop_analysis(void *source_context);
 extern char str_scrubbing_expressions[];
@@ -488,7 +487,7 @@ static int analyze_function_objects(SdsBasicBlock *first_block)
   else
   {
     scopes_found_early = 1;
-    assign_indexed_action_indexes(first_block);
+    assign_indexed_action_indexes((SdsSourceFlowBlock *)first_block);
     if ( compiler_options.dump_function_passes )
     {
       dump_definition_records();
@@ -739,10 +738,10 @@ static int write_function_epilogue(int storage_class, int formal_area_end, int a
   else
     endfrm(needs_frame_link, is_interrupt, argument_bytes, return_rule->opcode_dependent_aux);
   stream_write_byte(asm_output, '\n');
-  if ( storage_class != SDS_SYNTHESIZED_FUNCTION && ((const SdsSymbol *)return_label)->generated_label )
+  if ( storage_class != SDS_SYNTHESIZED_FUNCTION && return_label->generated_label )
   {
     select_section(0);
-    put_stmt_label_line(((const SdsSymbol *)return_label)->generated_label + 1);
+    put_stmt_label_line(return_label->generated_label + 1);
   }
   check_stream_error(asm_output);
   temporaries_closed = 0;
@@ -799,7 +798,7 @@ typedef struct SavedFunctionState {
   SdsBlockScope *function_scope;
   SdsTypeHeader return_type;
   SdsInstructionRule *return_rule;
-  int return_label;
+  SdsSymbol *return_label;
   int return_in_memory;
   char returns_void;
   char returns_plain_int;
@@ -1017,7 +1016,7 @@ char compile_function_definition(SdsTypeHeader *declarator_type, int storage_cla
     cxx_emit_pending_static_objects(&cxx_static_objects);
     cxx_static_objects = 0;
   }
-  vfree(node_pool, (unsigned int)memory_mark);
+  vfree(node_pool, memory_mark);
   if ( compiler_options.dialect && !enclosing.function_symbol && cxx_local_static_dtors )
   {
     cxx_emit_local_static_dtors();

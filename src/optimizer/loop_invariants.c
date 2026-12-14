@@ -20,7 +20,6 @@ extern SdsLoopRecord *current_invariant_loop;
 int is_only_def(SdsSourceStatement *item);
 int relation_covers(SdsSourceFlowBlock *first);
 int expression_has_division_or_remainder(SdsExpression *);
-int live_at_exit(unsigned int *);
 int uses_covered(const SdsSourceStatement *definition);
 int add_preheader(SdsSourceFlowBlock *, SdsLoopRecord *);
 
@@ -80,7 +79,7 @@ void loop_invariants(SdsLoopRecord *loop)
         if ( item->state == SDS_INVARIANT_CANDIDATE
           && (relation_covers(item->statement.owner_block)
            || (!expression_has_division_or_remainder(item_tree(&item->statement))
-            && !live_at_exit((unsigned int *)item)))
+            && !live_at_exit(&item->statement)))
           && is_only_def(&item->statement) )
           item->state = SDS_INVARIANT_SOLE_DEFINITION;
 

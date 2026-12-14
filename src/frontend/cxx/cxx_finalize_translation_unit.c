@@ -21,11 +21,10 @@ extern SdsNameListBlock *cxx_deferred_virtual_thunks;
 int cxx_emit_this_adjustment_thunk(SdsSymbol *);
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 extern SdsNameListBlock *cxx_virtual_call_classes;
-extern int cxx_virtual_call_thunk_class;
+extern SdsSymbol *cxx_virtual_call_thunk_class;
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 extern int cxx_virtual_call_thunk_member;
 SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *, int, short);
-int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 extern SdsNameListBlock *cxx_virtual_call_symbols;
 extern int cxx_virtual_call_thunk_count;
 char cxx_compile_synthesized_function(int, int, SdsSymbol *, SdsDerivationEntry *, int (*)(int));
@@ -123,9 +122,9 @@ void cxx_finalize_translation_unit(void)
       {
         for ( m = 0; virtual_thunk_class_block->count > m; ++m )
         {
-          cxx_virtual_call_thunk_class = (int)virtual_thunk_class_block->records[m];
-          make_tagged_type(&type_header, (SdsSymbol *)cxx_virtual_call_thunk_class);
-          cursor = (SdsSymbol *)cxx_virtual_call_thunk_class;
+          cxx_virtual_call_thunk_class = virtual_thunk_class_block->records[m];
+          make_tagged_type(&type_header, cxx_virtual_call_thunk_class);
+          cursor = cxx_virtual_call_thunk_class;
           while ( 1 )
           {
             next_member_record(&cursor, &cursor);
@@ -138,7 +137,7 @@ void cxx_finalize_translation_unit(void)
             {
               cxx_virtual_call_thunk_member = (int)cursor;
               thunk_formals = cxx_make_thunk_parameter_table(&type_header, 1, 1);
-              compiler_list_entry = (SdsSymbol *)get_compiler_list_entry(
+              compiler_list_entry = get_compiler_list_entry(
                                       cxx_virtual_call_symbols,
                                       cursor->virtual_method_index - 1,
                                       cxx_virtual_call_thunk_count,

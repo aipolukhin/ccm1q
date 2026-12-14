@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "memory_options.h"
 
 int ccm1q_table_failure(char *, int);
 char report_fatal_with_value(char *, int);
-char report_fatal_with_two_values(char *, int, int);
 char *split_option_element(const SdsMultiOptionGroup *, char *);
 SdsMultiOptionEntry *find_option_entry(const SdsMultiOptionGroup *, char *);
 SdsMultiOptionEntry *find_default_option_entry(const SdsMultiOptionGroup *);
@@ -60,16 +60,16 @@ void read_option_list(int letter, char *text, const SdsMultiOptionGroup *group)
     }
 
     if (!(entry->flags & SDS_OPTION_REPEATABLE) && (entry->flags & SDS_OPTION_SPECIFIED))
-      report_fatal_with_two_values(str_multiple_definitions_of, letter, (int)entry->name);
+      report_fatal_with_two_values(str_multiple_definitions_of, letter, entry->name);
     entry->flags |= SDS_OPTION_SPECIFIED;
     if (entry->specified)
       *entry->specified = 1;
     if (entry->append_mode)
       *entry->append_mode = (char)append;
     else if (append)
-      report_fatal_with_two_values(str_can_t_append_with, letter, (int)entry->name);
+      report_fatal_with_two_values(str_can_t_append_with, letter, entry->name);
     if (!value && !(entry->flags & SDS_OPTION_VALUE_OPTIONAL))
-      report_fatal_with_two_values(str_no_definition_given_for, letter, (int)entry->name);
+      report_fatal_with_two_values(str_no_definition_given_for, letter, entry->name);
 
     if (entry->destination && (entry->flags & (SDS_OPTION_BYTE | SDS_OPTION_WORD | SDS_OPTION_DWORD)))
     {
@@ -94,7 +94,7 @@ void read_option_list(int letter, char *text, const SdsMultiOptionGroup *group)
           }
         }
         if (*end)
-          report_fatal_with_two_values(str_requires_a_number, letter, (int)entry->name);
+          report_fatal_with_two_values(str_requires_a_number, letter, entry->name);
         number = (int)parsed;
       }
 
@@ -120,7 +120,7 @@ void read_option_list(int letter, char *text, const SdsMultiOptionGroup *group)
     else if (entry->destination)
       *(char **)entry->destination = value ? value : empty_option_value;
     else if (value)
-      report_fatal_with_two_values(str_can_t_assign_a_value_to, letter, (int)entry->name);
+      report_fatal_with_two_values(str_can_t_assign_a_value_to, letter, entry->name);
 
     text = next;
   } while (text);

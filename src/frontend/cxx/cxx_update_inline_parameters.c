@@ -6,7 +6,6 @@
 
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
 extern char str_cxxinlargs[];
-int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern const SdsNameListBlock *cxx_inline_fragments;
 extern int cxx_saved_inline_count;
 void cxx_remap_inline_parameter_nodes(SdsExpression *, SdsSymbol *const *, SdsSymbol *const *, int);
@@ -24,6 +23,6 @@ void cxx_update_inline_parameters(int inline_index, SdsSymbol *old_parameters, S
   if ( old_count != new_count )
     report_internal_error(str_cxxinlargs);
 
-  SdsExpression *root = (SdsExpression *)get_compiler_list_entry(cxx_inline_fragments, inline_index, cxx_saved_inline_count, 0);
+  SdsExpression *root = get_compiler_list_entry(cxx_inline_fragments, inline_index, cxx_saved_inline_count, 0);
   cxx_remap_inline_parameter_nodes(root, old_slots, new_slots, new_count);
 }

@@ -12,8 +12,8 @@ extern unsigned int alias_definition_index_limit;
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-int free_bitmap(SdsBitmapChunk *bitmap);
-unsigned int rd_solve(void)
+void free_bitmap(SdsBitmapChunk *bitmap);
+void rd_solve(void)
 {
   int neighbor_index;
   unsigned int bit_index;
@@ -76,5 +76,5 @@ unsigned int rd_solve(void)
     }
   }
   while ( changed );
-  return free_bitmap(previous_out);
+  free_bitmap(previous_out);
 }

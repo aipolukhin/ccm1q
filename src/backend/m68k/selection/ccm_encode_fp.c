@@ -1,14 +1,10 @@
 /* Round the two-word mantissa to double precision, then encode it. */
 #include "compiler_abi.h"
-#include "float_record.h"
+#include "float_arithmetic.h"
 
 extern const int fp_rounding_direction;
 extern const int fp_rounding_precision;
-int normalize64(int high_part, int *low_part);
 unsigned int ccm1q_encode_pair(unsigned int *destination, const SdsFloatRecord *record);
-int sds_shift(unsigned int *high_part, int *low_part, int shift_count, int fill);
-int add64(unsigned int *high_part, unsigned int *low_part,
-                          unsigned int *addend_high, unsigned int *addend_low);
 int ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record)
 {
     enum { MIN_EXPONENT = -1022, MAX_EXPONENT = 1023 };
@@ -27,7 +23,7 @@ int ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record)
     }
 
     short exponent_before = record->exponent;
-    record->exponent = (short)(exponent_before - normalize64((int)&record->mantissa_high, (int *)&record->mantissa_low));
+    record->exponent = (short)(exponent_before - normalize64(&record->mantissa_high, &record->mantissa_low));
     if (record->exponent < MIN_EXPONENT)
     {
         int subnormal_shift = MIN_EXPONENT - record->exponent;
@@ -38,7 +34,7 @@ int ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record)
             record->exponent = 0;
             return (int)ccm1q_encode_pair(destination, record);
         }
-        sds_shift(&record->mantissa_high, (int *)&record->mantissa_low, subnormal_shift, 0);
+        sds_shift(&record->mantissa_high, &record->mantissa_low, subnormal_shift, 0);
         record->exponent = MIN_EXPONENT;
     }
 
@@ -81,7 +77,7 @@ int ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record)
     if ((increment_high || increment_low)
         && add64(&record->mantissa_high, &record->mantissa_low, &increment_high, &increment_low))
     {
-        sds_shift(&record->mantissa_high, (int *)&record->mantissa_low, 1, 1);
+        sds_shift(&record->mantissa_high, &record->mantissa_low, 1, 1);
         ++record->exponent;
     }
 

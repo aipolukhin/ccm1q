@@ -13,7 +13,6 @@ extern char str_finding_depth_first_ordering[];
 extern char str_empty_depth_first;
 extern char str_live_variable_analysis_and_dead_c[];
 extern char str_empty_live_variables;
-unsigned int lv_local_sets(SdsSourceFlowBlock *first_block);
 int lib_printf(const char *const Format, ...);
 extern char lv_iteration_mark[];
 int deadcode_removal(SdsSourceFlowBlock *, unsigned int *);
@@ -24,10 +23,9 @@ int fold_expressions(int *, int, unsigned int *, int);
 int fold_branches(unsigned int *, int, int);
 extern char str_reaching_definitions_analysis[];
 extern char str_empty_reaching_definitions;
-unsigned int rd_local_sets(SdsSourceFlowBlock *first_block);
 extern char str_finding_dominators[];
 extern char str_empty_dominators;
-int find_dominators(unsigned int *);
+void find_dominators(unsigned int *);
 extern char str_finding_loops[];
 extern char str_empty_loops;
 void dump_dominators_and_loops(const SdsSourceFlowBlock *);
@@ -35,7 +33,6 @@ extern char str_finding_loop_invariants[];
 extern char str_empty_loop_invariants;
 extern char str_assigning_indexed_action_indexes[];
 extern char str_empty_indexed_actions;
-int assign_indexed_action_indexes(void *first_block);
 int dump_definition_records(void);
 extern char str_finding_variant_lifetimes[];
 extern char str_empty_variant_lifetimes;
@@ -191,7 +188,7 @@ int analyze_flow(void *first_block)
     phase_end();
   if ( compiler_options.report_phase_timing )
     phase_begin(str_assigning_indexed_action_indexes, (const char *)&str_empty_indexed_actions);
-  assign_indexed_action_indexes(first_block);
+  assign_indexed_action_indexes((SdsSourceFlowBlock *)first_block);
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( compiler_options.dump_function_passes )

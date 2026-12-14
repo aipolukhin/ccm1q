@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "flow_blocks.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -13,7 +14,6 @@ int push_diagnostic_position(int);
 int pop_diagnostic_position(void);
 int lib_printf(const char *format, ...);
 extern char str_fold_complex_constant_en[];
-int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char fold_complex_input_trace_end[];
 extern char str_fold_complex_en[];
@@ -40,7 +40,7 @@ int fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
     pop_diagnostic_position();
     if (compiler_options.dump_function_passes) {
       lib_printf(str_fold_complex_constant_en);
-      print_hex_word(&debug_output_file, (int)destination);
+      print_debug_address(&debug_output_file, destination);
       lib_printf(fold_complex_input_trace_end);
     }
   } else {
@@ -50,9 +50,9 @@ int fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
     mark_label_flag2(block, definition);
     if (compiler_options.dump_function_passes) {
       lib_printf(str_fold_complex_en);
-      print_hex_word(&debug_output_file, (int)assignment);
+      print_debug_address(&debug_output_file, assignment);
       lib_printf(str_into_folden);
-      print_hex_word(&debug_output_file, (int)destination);
+      print_debug_address(&debug_output_file, destination);
       lib_printf(fold_complex_result_trace_end);
     }
   }

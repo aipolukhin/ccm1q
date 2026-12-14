@@ -17,6 +17,6 @@ static inline const char **copy_section_names(const char **destination, const ch
 }
 
 const char **copy_region_names(void);
-char *set_region_name(int option, char *text);
+char *set_region_name(char *text);
 
 #endif

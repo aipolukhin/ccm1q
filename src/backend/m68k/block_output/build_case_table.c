@@ -8,7 +8,7 @@ void lib_qsort(void *base, size_t count, size_t entry_size,
                _CoreCrtNonSecureSearchSortCompareFunction compare);
 extern SdsVirtualPool *block_part_pool;
 
-int build_case_table(const SdsSourceFlowBlock *switch_block, SdsSourceBranchTable *cases)
+void build_case_table(const SdsSourceFlowBlock *switch_block, SdsSourceBranchTable *cases)
 {
   copy_block_list(cases->targets, &cases->sorted_targets, &cases->sorted_tail, 0);
   cases->sorted_minimum = cases->maximum;
@@ -86,5 +86,5 @@ int build_case_table(const SdsSourceFlowBlock *switch_block, SdsSourceBranchTabl
   }
   if (output)
     output->next = 0;
-  return vfree(block_part_pool, (unsigned int)scratch_mark);
+  vfree(block_part_pool, scratch_mark);
 }

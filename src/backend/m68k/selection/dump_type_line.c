@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "listing_text.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char type_dump_comment_prefix[];
-int print_hex_word(FILE *Stream, int);
 char *lib_strcpy(char *Destination, const char *Source);
 char *lib_strcat(char *Destination, const char *Source);
 extern char type_dump_open_parenthesis[];
@@ -17,17 +17,18 @@ extern char type_dump_separator[];
 extern char type_dump_line_end[];
 extern char empty_type_dump_suffix[4];
 extern char empty_type_dump_name[4];
-int dump_type_line(SdsExpression *node, int indent, FILE *stream, const char *symbol_name)
+int dump_type_line(const SdsExpression *node, int indent, FILE *stream, const char *symbol_name)
 {
+  SdsTypeHeader type = node->type_header;
   int type_class;
   char *class_text;
   char *slot_text;
   char line[20];
 
-  type_class = backend_type_class(&node->type_header);
+  type_class = backend_type_class(&type);
   class_text = hex_text_slot_a(type_class);
   lib_fprintf(stream, type_dump_comment_prefix);
-  print_hex_word(stream, (int)node);
+  print_debug_address(stream, node);
   lib_strcpy(line, class_text);
   if ( (node->flags & EXPR_SAVED_ADDRESS_CONVERSION) != 0 )
   {
@@ -36,9 +37,9 @@ int dump_type_line(SdsExpression *node, int indent, FILE *stream, const char *sy
     lib_strcat(line, slot_text);
     lib_strcat(line, type_dump_close_parenthesis);
   }
-  if ( ccm_qualifier_test(&node->type_header, 0x40u, 1u) )
+  if ( ccm_qualifier_test(&type, CCM1Q_TYPE_CONST, SDS_DERIVATION_CONST) )
     lib_strcat(line, type_dump_const_suffix);
-  if ( ccm_qualifier_test(&node->type_header, 0x80u, 2u) )
+  if ( ccm_qualifier_test(&type, CCM1Q_TYPE_VOLATILE, SDS_DERIVATION_VOLATILE) )
     lib_strcat(line, type_dump_volatile_suffix);
   if ( symbol_name )
     return lib_fprintf(

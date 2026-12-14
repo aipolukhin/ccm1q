@@ -7,7 +7,6 @@
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
-int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
 int lib_strcmp(const char *, const char *);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *, unsigned int, SdsTypeHeader *);
@@ -20,7 +19,7 @@ SdsExpression *cxx_anonymous_union_member_expression(const SdsSymbol *alias)
 {
     unsigned short path_index;
     __builtin_memcpy(&path_index, &alias->anonymous_union_path, sizeof(path_index));
-    SdsSymbol *backing = (SdsSymbol *)get_compiler_list_entry(
+    SdsSymbol *backing = get_compiler_list_entry(
         cxx_anonymous_member_paths, path_index, cxx_anonymous_member_path_count, 0);
     SdsTypeHeader union_type = backing->type_header;
     SdsExpression *base_address;

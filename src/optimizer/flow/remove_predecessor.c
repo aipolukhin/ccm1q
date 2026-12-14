@@ -1,13 +1,12 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "driver_diagnostics.h"
 
 extern char str_sub_pred[];
 extern char str_sub_pred_not_found[];
 
-void sub_pred(int block_address, int predecessor_address)
+void remove_predecessor(SdsSourceFlowBlock *block, SdsSourceFlowBlock *predecessor)
 {
-  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
-  SdsSourceFlowBlock *predecessor = (SdsSourceFlowBlock *)predecessor_address;
 
   if (!block)
     return;

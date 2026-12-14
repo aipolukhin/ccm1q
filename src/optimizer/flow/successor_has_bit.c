@@ -4,9 +4,8 @@
 #include "ir_action_codes.h"
 
 extern SdsLoopRecord *current_invariant_loop;
-int successor_has_bit(int block_address, unsigned int membership_index)
+int successor_has_bit(const SdsSourceFlowBlock *block, unsigned int membership_index)
 {
-  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
   int target_count;
   int target_index;
   SdsSwitchCaseChunk *target_chunk;

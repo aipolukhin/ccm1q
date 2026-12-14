@@ -4,7 +4,7 @@
 #include "cxx_parse_state.h"
 
 extern char str_vlget[];
-int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward)
+void *get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward)
 {
   if ( count <= index )
     report_internal_error(str_vlget);
@@ -20,5 +20,5 @@ int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count,
     while ( (count + 15) / 16 > ++block_index )
       block = block->next;
   }
-  return (int)block->records[index % 16];
+  return block->records[index % 16];
 }

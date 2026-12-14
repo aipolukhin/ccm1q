@@ -6,54 +6,52 @@
 
 extern char str_make_lifetimes[];
 extern char str_make_lifetimes_inv[];
-int make_lifetimes(SdsSourceFlowBlock *first_block)
+void make_lifetimes(SdsSourceFlowBlock *first_block)
 {
-  int result;
   SdsSourceBinding *variant_binding;
   SdsSourceBinding *invariant_binding;
   unsigned char multiplicity;
-  SdsSourceUseRecord *k;
-  SdsSourceStatement *j;
+  SdsSourceUseRecord *use;
+  SdsSourceStatement *statement;
   int weight_or_dominator_rank;
-  SdsSourceFlowBlock *i;
+  SdsSourceFlowBlock *block;
 
   enqueue_owner_bindings();
-  result = (int)first_block;
-  for ( i = first_block; i; i = i->next )
+  for ( block = first_block; block; block = block->next )
   {
-    weight_or_dominator_rank = i->weight_or_dominator_rank;
+    weight_or_dominator_rank = block->weight_or_dominator_rank;
     if ( weight_or_dominator_rank )
       weight_or_dominator_rank *= (unsigned short)compiler_options.lifetime_weight_scale;
     if ( !weight_or_dominator_rank )
       weight_or_dominator_rank = 1;
-    for ( j = i->first_statement; j; j = j->next )
+    for ( statement = block->first_statement; statement; statement = statement->next )
     {
-      if ( j->next || j->owner_block->branch_kind != SDS_BRANCH_JUMP_WITH_CONDITION )
+      if ( statement->next || statement->owner_block->branch_kind != SDS_BRANCH_JUMP_WITH_CONDITION )
       {
-        for ( k = j->first_use; k; k = k->next )
+        for ( use = statement->first_use; use; use = use->next )
         {
-          if ( !k->alias_class )
+          if ( !use->alias_class )
           {
-            multiplicity = k->multiplicity;
-            variant_binding = k->variant_binding;
+            multiplicity = use->multiplicity;
+            variant_binding = use->variant_binding;
             if ( variant_binding )
             {
               while ( variant_binding && variant_binding->redirect_binding )
                 variant_binding = variant_binding->redirect_binding;
               if ( !variant_binding )
                 report_internal_error(str_make_lifetimes);
-              k->variant_binding = variant_binding;
+              use->variant_binding = variant_binding;
               variant_binding->occurrence_count += multiplicity;
               variant_binding->weighted_occurrence_count += weight_or_dominator_rank * multiplicity;
             }
-            invariant_binding = k->invariant_binding;
+            invariant_binding = use->invariant_binding;
             if ( invariant_binding )
             {
               while ( invariant_binding && invariant_binding->redirect_binding )
                 invariant_binding = invariant_binding->redirect_binding;
               if ( !invariant_binding )
                 report_internal_error(str_make_lifetimes_inv);
-              k->invariant_binding = invariant_binding;
+              use->invariant_binding = invariant_binding;
               invariant_binding->occurrence_count += multiplicity;
               invariant_binding->weighted_occurrence_count += weight_or_dominator_rank * multiplicity;
             }
@@ -61,7 +59,5 @@ int make_lifetimes(SdsSourceFlowBlock *first_block)
         }
       }
     }
-    result = (int)i->next;
   }
-  return result;
 }

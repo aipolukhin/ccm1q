@@ -19,7 +19,7 @@ void __stdcall set_mode(void);
 void set_alignment_ceiling(int requested_alignment);
 void set_alignment_floor(int requested_alignment);
 int exchange_unit_flag(char unit_flag);
-extern int return_label;
+extern SdsSymbol *return_label;
 extern unsigned int ccm_busy_register_mask;
 
 void begin_unit(char *source, int include_mode)

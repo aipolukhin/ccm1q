@@ -301,11 +301,11 @@ static SdsInstructionRule *delegate_integers_and_pointers_operand_rules_table[] 
     &long_index_operand_rule,
     0
 };
-static uint32_t scaled_index_delegate_rule_slot_storage CCM1Q_DATA_AT(scaled_index_delegate_rule_slot_storage) = 0;
-static uint32_t long_scale_by_two_rule_slot_storage CCM1Q_DATA_AT(long_scale_by_two_rule_slot_storage) = 0;
-static uint32_t long_scale_by_four_rule_slot_storage CCM1Q_DATA_AT(long_scale_by_four_rule_slot_storage) = 0;
-static uint32_t long_scale_by_eight_rule_slot_storage CCM1Q_DATA_AT(long_scale_by_eight_rule_slot_storage) = 0;
-static uint32_t long_scaled_index_identity_rule_slot_storage CCM1Q_DATA_AT(long_scaled_index_identity_rule_slot_storage) = 0;
+static SdsInstructionRule *scaled_index_delegate_rule_slot_storage CCM1Q_DATA_AT(scaled_index_delegate_rule_slot_storage) = 0;
+static SdsInstructionRule *long_scale_by_two_rule_slot_storage CCM1Q_DATA_AT(long_scale_by_two_rule_slot_storage) = 0;
+static SdsInstructionRule *long_scale_by_four_rule_slot_storage CCM1Q_DATA_AT(long_scale_by_four_rule_slot_storage) = 0;
+static SdsInstructionRule *long_scale_by_eight_rule_slot_storage CCM1Q_DATA_AT(long_scale_by_eight_rule_slot_storage) = 0;
+static SdsInstructionRule *long_scaled_index_identity_rule_slot_storage CCM1Q_DATA_AT(long_scaled_index_identity_rule_slot_storage) = 0;
 static uint8_t scaled_index_forms_supplementary_forms_padding[8] CCM1Q_DATA_AT(scaled_index_forms_supplementary_forms_padding) = {0};
 static SdsInstructionRule scaled_index_forms_supplementary_forms[] CCM1Q_DATA_AT(scaled_index_forms_supplementary_forms) = {
     RULE(M68K_CLASSES_INTEGERS_AND_POINTERS, RULE_SIZE_SET_UNSPECIFIED, EXPR_SHIFT_LEFT, 0, 0,

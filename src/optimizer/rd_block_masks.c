@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "ir_action_codes.h"
 
 void bv_clear(SdsBitmapChunk *destination);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
-unsigned int statement_record_masks(SdsSourceStatement *statement, SdsBitmapChunk *accumulated_mask, SdsBitmapChunk *block_mask);
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);

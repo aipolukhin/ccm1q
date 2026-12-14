@@ -29,7 +29,6 @@ extern char str_bbb_1_bld[];
 extern char str_bbe_1_bld[];
 extern char str_bdl_1_blb[];
 extern char str_bdl_2_bll[];
-int set_tagged_word(int, char, int);
 extern char str_bdb_1_bld[];
 extern char str_bde_1_bld[];
 extern char str_dbl_1_dlb[];
@@ -205,7 +204,7 @@ int extend_lives(void)
                         if ( compiler_options.trace_lifetime_extension )
                           print_live_bit(variable, bit_index, str_bdl_2_bll);
 update_home_location:
-                        set_tagged_word((int)window.current.event, home_kind, home_place);
+                        set_location_encoding(window.current.event, home_kind, home_place);
                         window.current.kind = SDS_LIFE_HAS_LOCATION;
                         window.current.binding = chosen_binding;
                       }
@@ -233,7 +232,7 @@ update_home_until_block_exit:
                       window.next.kind = SDS_LIFE_MARKED_FUNCTION_END;
                       window.current.kind = SDS_LIFE_HAS_LOCATION;
                       window.current.binding = chosen_binding;
-                      set_tagged_word((int)window.current.event, home_kind, home_place);
+                      set_location_encoding(window.current.event, home_kind, home_place);
                       break;
                     case LIFE_STATES(SDS_LIFE_LOCATION_END, SDS_LIFE_NO_EVENT, SDS_LIFE_HAS_LOCATION):
                       if ( window.next.binding == chosen_binding )

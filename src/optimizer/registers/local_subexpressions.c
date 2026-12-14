@@ -32,7 +32,7 @@ int local_subexpressions(SdsBasicBlock *first_block)
       promote_costly_objects();
       block_replacements = replace_common_subexpression();
       total_replacements += block_replacements;
-      vfree(tail_merge_pool, (unsigned int)pool_marker);
+      vfree(tail_merge_pool, pool_marker);
     }
     result = compiler_options.dump_function_passes;
     if ( compiler_options.dump_function_passes )

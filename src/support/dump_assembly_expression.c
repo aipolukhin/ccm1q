@@ -7,5 +7,5 @@ void dump_assembly_expression(const SdsExpression *);
 
 void dump_assembly_expression(const SdsExpression *expression)
 {
-    side_expression((SdsExpression *)expression, 0, asm_output);
+    side_expression(expression, 0, asm_output);
 }

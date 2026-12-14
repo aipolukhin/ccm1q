@@ -24,7 +24,7 @@ extern SdsStatementJumpList break_jumps;
 extern SdsStatementJumpList continue_jumps;
 
 void *allocate_block_part_cell(void);
-void queue_statement_jump(SdsStatementJumpList *jumps, int label);
+void queue_statement_jump(SdsStatementJumpList *jumps, SdsSymbol *label);
 void queue_conditional_statement_jump(SdsStatementJumpList *jumps, SdsExpression *condition);
 void save_jump_list(SdsStatementJumpList *current, SdsStatementJumpList *saved);
 void restore_jump_list(SdsStatementJumpList *current, const SdsStatementJumpList *saved);
@@ -43,7 +43,7 @@ SdsSourceFlowBlock *end_branch_at_block(SdsSourceFlowBlock *block, SdsExpression
                                        SdsSourceFlowBlock **block_after);
 SdsSourceFlowBlock *append_expression_at_block(SdsSourceFlowBlock *block, SdsExpression *expression);
 void end_block_with_return(SdsExpression *value);
-void close_with_labelled_jump(SdsSourceFlowBlock *source, int label_symbol);
+void close_with_labelled_jump(SdsSourceFlowBlock *source, SdsSymbol *label_symbol);
 void set_jump_target(SdsSourceFlowBlock *source, SdsSourceFlowBlock *target);
 void conditional_statement_value(const SdsExpression *conditional);
 SdsAction *append_expression(SdsSourceFlowBlock *block, SdsExpression *expression);
@@ -56,6 +56,7 @@ void adjust_incoming_branch_count(SdsSourceFlowBlock *block, int delta);
 int block_ends_in_jump(const SdsSourceFlowBlock *block);
 int block_is_empty(const SdsSourceFlowBlock *block);
 int is_empty_jump_block(const SdsSourceFlowBlock *block);
+int is_empty_void_return_block(const SdsSourceFlowBlock *block);
 int is_empty_fall_block(const SdsSourceFlowBlock *block);
 int falls_into(const SdsSourceFlowBlock *block, const SdsSourceFlowBlock *next);
 void clear_folded_exit_action(SdsSourceFlowBlock *block);
@@ -95,5 +96,12 @@ extern SdsSourceFlowBlock *invariant_analysis_first_block;
 #endif
 
 void init_generation(SdsBasicBlock *resume_block);
+
+void remove_predecessor(SdsSourceFlowBlock *block, SdsSourceFlowBlock *predecessor);
+void replace_predecessor(SdsSourceFlowBlock *block, SdsSourceFlowBlock *old_predecessor,
+                         SdsSourceFlowBlock *new_predecessor);
+void replace_in_successor_preds(SdsSourceFlowBlock *old_predecessor, SdsSourceFlowBlock *new_predecessor);
+int refresh_block_code_flag(SdsSourceFlowBlock *block);
+void redirect_tail(SdsSourceFlowBlock *block, SdsAction *merge_action, SdsSourceFlowBlock *target);
 
 #endif

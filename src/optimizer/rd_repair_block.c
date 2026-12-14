@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "driver_diagnostics.h"
 #include "options_file.h"
 
@@ -11,16 +12,13 @@ extern unsigned int definition_set_bits;
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-int free_bitmap(SdsBitmapChunk *bitmap);
-int rd_repair_block(int block_address)
+void free_bitmap(SdsBitmapChunk *bitmap);
+void rd_repair_block(SdsSourceFlowBlock *block)
 {
-  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
-  int result;
   SdsBitmapChunk *definitions_seen;
   SdsSourceStatement *statement;
   SdsBitmapChunk *early_uses;
 
-  result = compiler_options.track_scope_lifetimes;
   if ( compiler_options.track_scope_lifetimes )
   {
     if ( compiler_options.dump_function_passes )
@@ -47,7 +45,6 @@ int rd_repair_block(int block_address)
       bv_or(block->killed_definitions, statement->killed_definitions);
     }
     bv_sub(block->killed_definitions, block->generated_definitions);
-    return free_bitmap(definitions_seen);
+    free_bitmap(definitions_seen);
   }
-  return result;
 }

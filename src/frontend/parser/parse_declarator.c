@@ -103,7 +103,7 @@ static int parse_array_bound(int row_count, int declarator_flags)
       ccm_raw_template_message(str_dimension_must_be_integral);
     }
     if ( row_count || !variable_dimension )
-      vfree(node_pool, (unsigned int)dimension_mark);
+      vfree(node_pool, dimension_mark);
     restore_function_name(&saved_name_state);
     expect_token(TOKEN_RIGHT_BRACKET);
   }

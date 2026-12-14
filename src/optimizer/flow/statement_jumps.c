@@ -6,7 +6,7 @@
 int expression_has_inline_call(SdsExpression *expression);
 
 /* Close the source block and either attach the target or defer its resolution. */
-void queue_statement_jump(SdsStatementJumpList *jumps, int label)
+void queue_statement_jump(SdsStatementJumpList *jumps, SdsSymbol *label)
 {
   if (label)
     close_with_labelled_jump(current_block, label);

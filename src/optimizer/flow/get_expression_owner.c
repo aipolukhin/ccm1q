@@ -54,7 +54,7 @@ SdsSourceScopeOwner *get_expression_owner(SdsExpression *expression, signed char
   SdsSourceScopeOwner *owner = allocate_expression_owner();
   owner->ordinal = assign_owner_ordinal(owner);
   if (owner->ordinal == (unsigned int)-1) {
-    vfree(ccm_owner_pool, (unsigned int)owner);
+    vfree(ccm_owner_pool, owner);
     return 0;
   }
   if (flags & SDS_OWNER_VARIANT)

@@ -1,17 +1,17 @@
 /* Print each type-code or object-use record of an indexed action. */
 #include "compiler_abi.h"
+#include "driver_streams.h"
 
 int lib_printf(const char *, ...);
-int print_hex_word(FILE *, int);
 extern FILE debug_output_file;
 void dump_indexed_action_details(const SdsSourceStatement *);
 
 void dump_indexed_action_details(const SdsSourceStatement *statement)
 {
     lib_printf("Indexed Action Details: ian=");
-    print_hex_word(&debug_output_file, (int)statement);
+    print_debug_address(&debug_output_file, statement);
     lib_printf(", an=");
-    print_hex_word(&debug_output_file, (int)statement->action_or_context);
+    print_debug_address(&debug_output_file, statement->action_or_context);
     lib_printf("\n");
     for (const SdsSourceUseRecord *use = statement->first_use; use; use = use->next) {
         if (use->alias_class) {

@@ -1,18 +1,17 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
 void bv_clear(SdsBitmapChunk *destination);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-unsigned int statement_record_masks(SdsSourceStatement *statement, SdsBitmapChunk *accumulated_mask, SdsBitmapChunk *block_mask);
 
-unsigned int statement_record_masks(
+void statement_record_masks(
         SdsSourceStatement *statement,
         SdsBitmapChunk *accumulated_mask,
         SdsBitmapChunk *block_mask)
 {
-  unsigned int result;
   int cleared_index;
   int cleared_record_count;
   int generated_index;
@@ -32,7 +31,6 @@ unsigned int statement_record_masks(
     statement->generated_definitions = bv_new(definition_set_bits, 0);
     statement->killed_definitions = bv_new(definition_set_bits, 0);
   }
-  result = (unsigned int)statement->first_use;
   for ( use_record = statement->first_use; use_record; use_record = use_record->next )
   {
     if ( !use_record->alias_class && use_record->record_indices )
@@ -55,7 +53,5 @@ unsigned int statement_record_masks(
       }
       bv_or(accumulated_mask, statement->killed_definitions);
     }
-    result = (unsigned int)use_record->next;
   }
-  return result;
 }

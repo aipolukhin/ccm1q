@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cost_order.h"
 #include "driver_diagnostics.h"
 #include "options_file.h"
 
@@ -13,31 +14,29 @@ int cost_threshold(int signed_kind, int signed_marker);
 SdsSourceBinding *cost_order_lower(SdsSourceBinding *binding);
 int alloc_expression(SdsSourceBinding *binding, SdsExpression *node, signed char *already_placed);
 int alloc_locvar(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
-int allocfreq(unsigned int ignored_argument, signed char already_placed)
+void allocfreq(signed char already_placed)
 {
-  int result;
   int weighted_score;
   SdsSourceScopeOwner *expression_owner;
   struct SdsSourceBinding *cost_parent_chain;
   SdsSourceScopeOwner *scope_or_alias_owner_candidate;
   SdsSourceVariableAnalysis *source_variable;
   SdsSourceBinding *binding;
-  int next_in_cost_order;
+  SdsSourceBinding *next;
 
 restart_binding_sweep:
-  result = (int)ccm1q_cost_head;
-  for ( binding = ccm1q_cost_head; binding; binding = (SdsSourceBinding *)next_in_cost_order )
+  for ( binding = ccm1q_cost_head; binding; binding = next )
   {
     if ( (unsigned int)++poll_break_counter >= 0x32 )
       poll_break();
-    next_in_cost_order = (int)binding->next_in_cost_order;
+    next = binding->next_in_cost_order;
     if ( (binding->binding_flags & 0x81) != 0 )
-      goto advance_binding;
+      continue;
     if ( (binding->cost_kind & 0xFFFFFFF8) == 0x10 )
       goto allocate_related_expression;
     scope_or_alias_owner_candidate = binding->scope_or_alias_owner_candidate;
     if ( (scope_or_alias_owner_candidate->owner_flags & SDS_OWNER_ADDRESS_EXPRESSION) != 0 )
-      goto advance_binding;
+      continue;
     source_variable = (SdsSourceVariableAnalysis *)scope_or_alias_owner_candidate->source_analysis_or_payload;
     if ( !source_variable )
       report_internal_error(str_allocfreq_null_sn);
@@ -45,7 +44,7 @@ restart_binding_sweep:
     {
       if ( !alloc_param(binding, source_variable, &already_placed) )
         goto restart_binding_sweep;
-      goto advance_binding;
+      continue;
     }
     if ( (source_variable->flags & 0x100) == 0 )
     {
@@ -84,8 +83,5 @@ allocate_related_expression:
     {
       goto restart_binding_sweep;
     }
-advance_binding:
-    result = next_in_cost_order;
   }
-  return result;
 }

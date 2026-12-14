@@ -849,8 +849,8 @@
       ]
     },
     {
-      "link_key": "bbc_hascode",
-      "file": "optimizer/flow/bbc_hascode.c",
+      "link_key": "refresh_block_code_flag",
+      "file": "optimizer/flow/refresh_block_code_flag.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -5646,8 +5646,8 @@
       ]
     },
     {
-      "link_key": "set_tagged_word",
-      "file": "frontend/functions/set_tagged_word.c",
+      "link_key": "set_location_encoding",
+      "file": "frontend/functions/set_location_encoding.c",
       "include_profile": [
         "basic-records"
       ]
@@ -7392,8 +7392,8 @@
       ]
     },
     {
-      "link_key": "sub_pred",
-      "file": "optimizer/flow/sub_pred.c",
+      "link_key": "remove_predecessor",
+      "file": "optimizer/flow/remove_predecessor.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -7406,8 +7406,8 @@
       ]
     },
     {
-      "link_key": "rpl_pred",
-      "file": "optimizer/flow/rpl_pred.c",
+      "link_key": "replace_predecessor",
+      "file": "optimizer/flow/replace_predecessor.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -11048,13 +11048,6 @@
     {
       "link_key": "driver_noop",
       "file": "support/driver_noop.c",
-      "include_profile": [
-        "compiler-records"
-      ]
-    },
-    {
-      "link_key": "diagnostic_message_capacity",
-      "file": "output/diagnostics/diagnostic_message_capacity.c",
       "include_profile": [
         "compiler-records"
       ]

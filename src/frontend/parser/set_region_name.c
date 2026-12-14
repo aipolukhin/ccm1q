@@ -8,7 +8,7 @@ int lib_strncmp(const char *left, const char *right, size_t count);
 char *duplicate_string(char *text);
 extern char invalid_region_name[];
 
-char *set_region_name(int option, char *text)
+char *set_region_name(char *text)
 {
     char *equals = lib_strchr(text, '=');
     if (!equals || !equals[1]) {

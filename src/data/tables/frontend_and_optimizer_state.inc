@@ -134,7 +134,7 @@ CCM1Q_ZERO_SPAN(2);
 static uint32_t cxx_static_objects CCM1Q_DATA_AT(cxx_static_objects) = 0;
 static SdsSymbol *current_function_symbol_storage
     CCM1Q_DATA_AT(current_function_symbol_storage) = 0;
-static uint32_t return_label CCM1Q_DATA_AT(return_label) = 0;
+static SdsSymbol *return_label CCM1Q_DATA_AT(return_label) = 0;
 static uint8_t function_type[8] CCM1Q_DATA_AT(function_type) = {0};
 static uint32_t stack_directive_emitted CCM1Q_DATA_AT(stack_directive_emitted) = 0;
 static uint32_t frame_object_bytes CCM1Q_DATA_AT(frame_object_bytes) = 0;
@@ -258,7 +258,7 @@ CCM1Q_ZERO_SPAN(1);
 static uint32_t string_escape_start_storage CCM1Q_DATA_AT(string_escape_start_storage) = 0;
 CCM1Q_ZERO_SPAN(8);
 static char diagnostic_location[512] CCM1Q_DATA_AT(diagnostic_location) = {0};
-static char diagnostic_message[512] CCM1Q_DATA_AT(diagnostic_message) = {0};
+static char diagnostic_message[SDS_DIAGNOSTIC_MESSAGE_CAPACITY] CCM1Q_DATA_AT(diagnostic_message) = {0};
 static uint32_t release_banner_hook CCM1Q_DATA_AT(release_banner_hook) = 0;
 static uint32_t release_notice_second CCM1Q_DATA_AT(release_notice_second) = 0;
 static uint32_t release_notice_first CCM1Q_DATA_AT(release_notice_first) = 0;

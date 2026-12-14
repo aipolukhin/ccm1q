@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "driver_diagnostics.h"
 
-extern char diagnostic_message[512];
+extern char diagnostic_message[SDS_DIAGNOSTIC_MESSAGE_CAPACITY];
 extern int native_errno;
 extern int enabled_warning_classes;
 extern int error_count;

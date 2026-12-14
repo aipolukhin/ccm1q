@@ -6,6 +6,7 @@
 #include "compiler_operators.h"
 #include "cxx_parse_state.h"
 #include "driver_lifecycle.h"
+#include "driver_diagnostics.h"
 #include "driver_options.h"
 #include "driver_regions.h"
 #include "driver_registers.h"

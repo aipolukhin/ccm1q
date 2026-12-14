@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
 extern char str_is_mem_exit[];
 extern char str_is_mem_exit_2[];
-int is_mem_exit(int block_address)
+int is_mem_exit(const SdsSourceFlowBlock *block)
 {
-  SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
   int target_index;
   SdsSwitchCaseChunk *target_chunk;
 

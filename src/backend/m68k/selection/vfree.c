@@ -10,16 +10,17 @@ extern char pool_release_context;
 extern char vfree_trace_end[];
 char report_virtual_memory_failure(void);
 
-int vfree(SdsVirtualPool *pool, unsigned int address)
+void vfree(SdsVirtualPool *pool, const void *mark)
 {
-  if ( address )
+  if (mark)
   {
     unsigned int group_bytes = pool->buffers_per_group * pool->buffer_bytes;
     unsigned short group;
-    unsigned int base;
+    unsigned long base;
+    unsigned long address = (unsigned long)mark;
     for ( group = 0; group < pool->group_capacity; ++group )
     {
-      base = (unsigned int)pool->groups[group][0];
+      base = (unsigned long)pool->groups[group][0];
       if ( base <= address && base + group_bytes > address )
         break;
     }
@@ -33,7 +34,7 @@ int vfree(SdsVirtualPool *pool, unsigned int address)
       message_end = lib_strchr(&diagnostic_message, 0);
       lib_sprintf(message_end, vfree_trace_end);
       report_virtual_memory_failure();
-      return 0;
+      return;
     }
 
     unsigned int group_offset = address - base;
@@ -49,5 +50,4 @@ int vfree(SdsVirtualPool *pool, unsigned int address)
   }
   pool->cursor_flags = 0;
   pool->current_slot = &pool->groups[pool->current_group][pool->current_buffer];
-  return (int)pool->current_slot;
 }

@@ -13,7 +13,7 @@ extern char negate_in_place_operator_text[];
 extern char complement_in_place_operator_text[];
 extern char str_ecasteq[];
 extern char operator_hex_buffer[24];
-char *operator_name(int operator_opcode, int node_flags, int operator_variant)
+char *operator_name(int operator_opcode, int operator_variant)
 {
   char *name;
 

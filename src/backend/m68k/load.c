@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -10,7 +11,6 @@
 
 int lib_printf(const char *const Format, ...);
 extern char str_load_wantpl_0x_en[];
-int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_flags_0x[];
 SdsExpression *backend_copy_expression_node(const void *);
@@ -69,7 +69,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
   if ( compiler_options.trace_instruction_selection )
   {
     lib_printf(str_load_wantpl_0x_en, rule);
-    print_hex_word(&debug_output_file, (int)node);
+    print_debug_address(&debug_output_file, node);
     lib_printf(str_flags_0x, load_flags);
   }
   nested_load = load_flags & 0x80;
@@ -143,7 +143,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
               copy_expression_record(node, &node_after_spill);
               old_tree_copy = backend_copy_expression_node(&node_before);
               ccm_release_tree_registers(old_tree_copy);
-              vfree(node_pool, (int)old_tree_copy);
+              vfree(node_pool, old_tree_copy);
             }
             registers_taken |= register_masks[loaded_register];
             load_done = load(rule, node, effective_flags | 0x80);
@@ -154,7 +154,7 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
           {
             released_copy = backend_copy_expression_node(&node_before);
             ccm_release_tree_registers(released_copy);
-            vfree(node_pool, (int)released_copy);
+            vfree(node_pool, released_copy);
             return 1;
           }
         }

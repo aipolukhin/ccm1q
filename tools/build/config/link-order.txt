@@ -102,7 +102,7 @@ add_data_label
 add_data_space
 block_count_expected
 block_has_label_action
-bbc_hascode
+refresh_block_code_flag
 branch_labels
 move_labels
 unlink_action
@@ -517,7 +517,7 @@ add_sclife
 extend_lives
 slide_life_window
 get_life_info
-set_tagged_word
+set_location_encoding
 set_record_event
 remove_location_record
 common_binding_of_sources
@@ -699,9 +699,9 @@ find_block_predecessors
 free_pred_chunk
 add_predecessor
 new_pred_chunk
-sub_pred
+remove_predecessor
 replace_in_successor_preds
-rpl_pred
+replace_predecessor
 add_preheader
 rpl_succ
 mark_tree_bit

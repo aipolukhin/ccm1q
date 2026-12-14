@@ -6,7 +6,6 @@
 #include "compiler_operators.h"
 
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 extern SdsNameListBlock *cxx_default_argument_fragments;
 extern int default_argument_count;
 extern SdsNameListBlock *cxx_default_argument_scope_markers;
@@ -30,8 +29,8 @@ SdsExpression *cxx_append_default_call_arguments(
   while ( formal_index < formal_count )
   {
     default_slot = cursor->default_argument_slot;
-    saved_expression = (const SdsExpression *)get_compiler_list_entry(cxx_default_argument_fragments, default_slot, default_argument_count, 0);
-    saved_formals = (SdsSymbol *)get_compiler_list_entry(
+    saved_expression = get_compiler_list_entry(cxx_default_argument_fragments, default_slot, default_argument_count, 0);
+    saved_formals = get_compiler_list_entry(
                                         cxx_default_argument_scope_markers,
                                         default_slot,
                                         default_argument_count,

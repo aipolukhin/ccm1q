@@ -25,7 +25,7 @@ int ccm_add_fp(unsigned int *output, const unsigned int *first, const unsigned i
     right = saved;
   }
 
-  sds_shift(&left.mantissa_high, (int *)&left.mantissa_low,
+  sds_shift(&left.mantissa_high, &left.mantissa_low,
             (int)right.exponent - (int)left.exponent, 0);
   left.exponent = right.exponent;
   if (((SDS_FLOAT_ARITHMETIC_FLAGS(left) & SDS_FLOAT_SIGN)
@@ -52,7 +52,7 @@ int ccm_add_fp(unsigned int *output, const unsigned int *first, const unsigned i
     }
   } else if (add64(&left.mantissa_high, &left.mantissa_low,
                    &right.mantissa_high, &right.mantissa_low)) {
-    sds_shift(&left.mantissa_high, (int *)&left.mantissa_low, 1, 1);
+    sds_shift(&left.mantissa_high, &left.mantissa_low, 1, 1);
     left.exponent = (short)(left.exponent + 1);
   }
   return ccm_encode_fp(output, &left);

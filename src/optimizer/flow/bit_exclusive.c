@@ -5,7 +5,7 @@ SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
-int free_bitmap(SdsBitmapChunk *bitmap);
+void free_bitmap(SdsBitmapChunk *bitmap);
 int bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int bit_exclusive(const SdsSourceScopeOwner *owner, unsigned int bit_index,
                   const SdsSourceFlowBlock *target)

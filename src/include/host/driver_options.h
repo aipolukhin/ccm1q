@@ -9,10 +9,10 @@ extern char *option_cursor;
 extern const char *option_strings_end;
 
 int dialect_option(void);
-char *header_line_option(int option, char *line_text);
+char *header_line_option(char *line_text);
 char *next_option_string(void);
-char *region_name_option(int option, char *text);
-int reserve_register_option(int option, char *text);
+char *region_name_option(char *text);
+int reserve_register_option(char *text);
 short read_options_file(char *path);
 
 #endif

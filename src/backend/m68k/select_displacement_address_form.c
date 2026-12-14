@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
 
-extern int add_displacement_rule_slot;
-extern char indexed_add_displacement_rule;
+extern SdsInstructionRule *add_displacement_rule_slot;
+extern SdsInstructionRule indexed_add_displacement_rule;
 void select_displacement_address_form(void)
 {
-  add_displacement_rule_slot = (int)&indexed_add_displacement_rule;
+  add_displacement_rule_slot = &indexed_add_displacement_rule;
 }

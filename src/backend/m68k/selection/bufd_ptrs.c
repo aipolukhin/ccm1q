@@ -2,9 +2,8 @@
 #include "compiler_abi.h"
 #include "memory_options.h"
 
-void *allocate_counted(const char *pool_tag, const char *allocation_tag,
+void *allocate_counted(const char *pool_tag,
                                         void *old_block, unsigned int old_size, size_t new_size);
-extern char str_bufd_ptrs_2[];
 char **allocate_set_buffers(SdsVirtualPool *pool, unsigned short group_index);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char diagnostic_message;
@@ -48,7 +47,7 @@ int bufd_ptrs(SdsVirtualPool *pool, short requested_bytes)
                     unsigned short new_capacity = 2 * old_capacity;
                     if (new_capacity <= 0x4000u)
                     {
-                        char ***larger_table = allocate_counted(&pool->tag, str_bufd_ptrs_2, pool->groups,
+                        char ***larger_table = allocate_counted(&pool->tag, pool->groups,
                             sizeof(char **) * old_capacity, sizeof(char **) * new_capacity);
                         if (larger_table)
                         {

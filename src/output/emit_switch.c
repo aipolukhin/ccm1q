@@ -26,36 +26,22 @@ extern char emit_switch_trace_end[];
 void invalidate_dependency_mask(unsigned int invalidated_mask);
 extern SdsSwitchStrategy switch_strategies[SWITCH_STRATEGY_COUNT];
 
-static void score_switch_strategy(SdsSwitchStrategy *strategy, unsigned int strategy_index,
-                                  SdsSourceBranchTable *cases, SdsSourceFlowBlock *block)
+static void score_switch_strategy(SdsSwitchStrategy *strategy,
+                                  const SdsSourceBranchTable *cases, SdsSourceFlowBlock *block)
 {
-  switch ( strategy_index )
-  {
-    case SWITCH_LINEARU:
-      strategy->cost.linearu((int)cases, (int)block, &strategy->space, &strategy->time, strategy->arguments);
-      break;
-    case SWITCH_DIRECT:
-      strategy->cost.direct((unsigned int *)cases, (int)block, &strategy->space, &strategy->time, (int)strategy->arguments);
-      break;
-    case SWITCH_LINEARS:
-      strategy->cost.linears((int)cases, (int)block, &strategy->space, &strategy->time, strategy->arguments);
-      break;
-    case SWITCH_BINARY:
-      strategy->cost.binary((int)cases, (int)block, &strategy->space, &strategy->time, strategy->arguments);
-      break;
-    case SWITCH_SEARCH_DIRECT:
-      strategy->cost.search_direct((unsigned int *)cases, (int)block, &strategy->space, &strategy->time, (int)strategy->arguments);
-      break;
-  }
+  if (strategy->flags & SWITCH_USES_DIRECT_TABLE)
+    strategy->cost.indexed(cases, block, &strategy->space, &strategy->time, &strategy->plan.indexed);
+  else
+    strategy->cost.narrowed(cases, block, &strategy->space, &strategy->time, &strategy->plan.narrowed);
 }
 
 static void emit_switch_strategy(const SdsSwitchStrategy *strategy,
                                  SdsSourceBranchTable *cases, SdsSourceFlowBlock *block)
 {
   if (strategy->flags & SWITCH_USES_DIRECT_TABLE)
-    strategy->emit.indexed(cases, block, (const SdsSwitchOffset *)strategy->arguments);
+    strategy->emit.indexed(cases, block, &strategy->plan.indexed);
   else
-    strategy->emit.narrowed(cases, block, (const SdsSwitchNarrowing *)strategy->arguments);
+    strategy->emit.narrowed(cases, block, &strategy->plan.narrowed);
 }
 
 void emit_switch(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block)
@@ -102,7 +88,7 @@ void emit_switch(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block)
     }
     else
     {
-      score_switch_strategy(strategy, i, cases, block);
+      score_switch_strategy(strategy, cases, block);
     }
     if ( strategy->space == (unsigned int)-1 || strategy->time == (unsigned int)-1 )
       strategy->score = (unsigned int)-1;
@@ -110,8 +96,8 @@ void emit_switch(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block)
       strategy->score = strategy->space * (strategy->time + 1);
     if ( compiler_options.report_switch_strategy_scores )
       lib_fprintf(asm_output, str_score_space_time_x, strategy->name, strategy->score,
-                  strategy->space, strategy->time, (unsigned int)strategy->arguments[0],
-                  (unsigned int)strategy->arguments[1]);
+                  strategy->space, strategy->time, strategy->plan.encoded.diagnostic_arguments[0],
+                  strategy->plan.encoded.diagnostic_arguments[1]);
   }
 
   for ( unsigned int i = 0; i < SWITCH_STRATEGY_COUNT; ++i )
@@ -120,7 +106,7 @@ void emit_switch(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block)
     SdsSwitchStrategy *smallest = &switch_strategies[smallest_index];
     SdsSwitchStrategy *fastest = &switch_strategies[fastest_index];
     SdsSwitchStrategy *best = &switch_strategies[best_score_index];
-    strategy->arguments[4] = 0;
+    strategy->plan.encoded.reserved_word = 0;
     if ( strategy->space < smallest->space
       || (strategy->space == smallest->space && strategy->time < smallest->time) )
       smallest_index = i;

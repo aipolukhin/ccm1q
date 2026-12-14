@@ -7,7 +7,6 @@
 #include "liveness_actions.h"
 #include "ir_action_codes.h"
 
-int bbc_hascode(int);
 int fold_expressions(int *block_list, int fold_mode, unsigned int *changed_word, int allow_uses)
 {
   SdsExpression *definition_tree;
@@ -43,7 +42,7 @@ examine_next_block:
       {
         if ( block_changed )
         {
-          bbc_hascode((int)fold_block);
+          refresh_block_code_flag(fold_block);
           lv_repair_block(fold_block);
         }
         any_changed |= block_changed;

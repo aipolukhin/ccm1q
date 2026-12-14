@@ -10,9 +10,9 @@ SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
-int free_bitmap(SdsBitmapChunk *bitmap);
+void free_bitmap(SdsBitmapChunk *bitmap);
 
-int find_dominators(unsigned int *first_block)
+void find_dominators(unsigned int *first_block)
 {
   SdsSourceFlowBlock *first = (SdsSourceFlowBlock *)first_block;
   for (SdsSourceFlowBlock *block = first; block; block = block->next)
@@ -56,5 +56,5 @@ int find_dominators(unsigned int *first_block)
     }
   } while (changed);
 
-  return free_bitmap(previous_set);
+  free_bitmap(previous_set);
 }

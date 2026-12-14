@@ -153,4 +153,6 @@ void cxx_parse_default_argument(SdsSymbol *formal_parameter, int argument_positi
 int symbol_list_contains(const SdsSymbol *symbol, SdsNameListBlock *const *head);
 void cxx_bind_member_function(SdsTypeHeader *source, SdsTypeHeader *target, SdsSymbol *owner);
 
+void *get_compiler_list_entry(const SdsNameListBlock *list, int index, int count, int forward);
+
 #endif

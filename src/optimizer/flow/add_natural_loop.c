@@ -8,7 +8,6 @@ void dissolve_loop(SdsLoopRecord *parent, SdsLoopRecord *loop);
 int has_unmarked_member(const SdsLoopRecord *loop);
 int loops_share_entry(const SdsLoopRecord *first, const SdsLoopRecord *second);
 int all_members_listed(const SdsLoopRecord *outer, const SdsLoopRecord *inner);
-int is_mem_exit(int block_address);
 void keep_deepest_block(SdsSourceFlowBlock *block, SdsLoopRecord *candidate);
 
 void add_natural_loop(SdsSourceFlowBlock *header, SdsSourceFlowBlock *back_edge)
@@ -80,11 +79,11 @@ void add_natural_loop(SdsSourceFlowBlock *header, SdsSourceFlowBlock *back_edge)
     loop->first_child = siblings;
   }
 
-  if (is_mem_exit((int)header))
+  if (is_mem_exit(header))
     loop->entry_flags |= SDS_LOOP_MEMBER_HAS_EXIT;
   for (SdsLoopMembers *chunk = loop->members; chunk; chunk = chunk->next) {
     for (int index = 0; index < (int)chunk->count; ++index) {
-      if (is_mem_exit((int)chunk->blocks[index]))
+      if (is_mem_exit(chunk->blocks[index]))
         chunk->flags[index] |= SDS_LOOP_MEMBER_HAS_EXIT;
     }
   }

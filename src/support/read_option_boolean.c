@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ascii_text.h"
 
 extern char *option_true_spellings[];
 extern char *option_false_spellings[];
-char report_fatal_with_two_values(char *, int, int);
 extern char str_requires_a_boolean_val[];
 int read_option_boolean(char *value, int letter, const char *name)
 {
@@ -17,5 +17,5 @@ int read_option_boolean(char *value, int letter, const char *name)
   for (char **spelling = option_false_spellings; *spelling; ++spelling)
     if (!compare_folded(*spelling, value))
       return 0;
-  return report_fatal_with_two_values(str_requires_a_boolean_val, letter, (int)name);
+  return report_fatal_with_two_values(str_requires_a_boolean_val, letter, name);
 }

@@ -14,7 +14,6 @@ SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 extern SdsTokenReplay *token_replay_list;
 extern SdsTokenReplay cxx_saved_member_replay;
-int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern SdsNameListBlock *cxx_default_argument_fragments;
 extern int default_argument_count;
 extern char position_saved;
@@ -84,7 +83,7 @@ void cxx_complete_class_default_arguments(SdsSymbol *class_record)
           else
             saved_replay_cursor = 0;
           token_replay_list = &cxx_saved_member_replay;
-          default_argument_start = (SdsSavedToken *)get_compiler_list_entry(
+          default_argument_start = get_compiler_list_entry(
                                                    cxx_default_argument_fragments,
                                                    record_view->default_argument_slot,
                                                    default_argument_count,

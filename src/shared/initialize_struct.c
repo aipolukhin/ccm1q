@@ -117,7 +117,7 @@ void initialize_struct(SdsTypeHeader *struct_type)
           field_bits = fold_to_width(field_value->constant_word, bit_width, 0);
           field_shift = 8 * pending_word_bytes - bit_field_mode_offset(field_mode) - bit_width;
           pending_word |= field_bits << field_shift;
-          vfree(node_pool, (unsigned int)node_mark);
+          vfree(node_pool, node_mark);
         }
         else if ( cursor->name[0] )
         {

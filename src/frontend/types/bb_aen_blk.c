@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_listing.h"
 #include "type_queries.h"
 #include "ir_actions.h"
 #include "driver_diagnostics.h"
@@ -11,7 +12,6 @@
 
 int lib_printf(const char *const Format, ...);
 extern char str_presented_to_bb_aen_blk[];
-int dump_expression_node(int);
 extern char str_bb_aen_blk[];
 extern char str_bb_aen_blk2[];
 extern char str_bb_aen_blk_bad_side[];
@@ -41,7 +41,7 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
   if ( compiler_options.dump_expression_rewrites )
   {
     lib_printf(str_presented_to_bb_aen_blk);
-    dump_expression_node((int)statement_tree);
+    dump_expression_node(statement_tree);
   }
   opcode = (char)statement_tree->opcode;
   if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )

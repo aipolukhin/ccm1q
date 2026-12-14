@@ -16,7 +16,7 @@ extern char conditional_open_parenthesis[];
 extern char conditional_then_separator[];
 extern char conditional_else_separator[];
 extern char conditional_close_parenthesis[];
-char *operator_name(int opcode, int flags, int variant);
+char *operator_name(int opcode, int variant);
 extern char unary_operator_format[];
 extern char str_enone[];
 extern char str_econd[];
@@ -56,7 +56,7 @@ void print_expression_tree(FILE *stream, SdsExpression *node)
   }
   else if ( operand_class & EXPR_CLASS_UNARY )
   {
-    lib_fprintf(stream, unary_operator_format, operator_name(opcode, node->flags,
+    lib_fprintf(stream, unary_operator_format, operator_name(opcode,
         opcode == EXPR_LOGICAL_NOT ? node->logical_not_options : 0));
     print_expression_tree(stream, node->left_operand);
   }

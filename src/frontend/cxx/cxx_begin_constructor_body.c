@@ -25,7 +25,6 @@ SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *left, const char *right);
-int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsExpression *cxx_build_vtable_initializers(SdsSymbol *class_record, SdsExpression *object);
@@ -59,7 +58,7 @@ void cxx_begin_constructor_body(void)
         unsigned short index = base->constructor_initializer_slot;
         SdsExpression *expression;
         if (index) {
-            expression = (SdsExpression *)get_compiler_list_entry(explicit_initializers, index - 1, cxx_constructor_initializer_count, 1);
+            expression = get_compiler_list_entry(explicit_initializers, index - 1, cxx_constructor_initializer_count, 1);
         } else {
             SdsExpression *object = constructor_this_value(this_symbol);
             expression = cxx_build_subobject_constructor(object, 0, base, 1);
@@ -82,7 +81,7 @@ void cxx_begin_constructor_body(void)
         unsigned short index = member->constructor_initializer_slot;
         SdsExpression *expression = 0;
         if (index) {
-            expression = (SdsExpression *)get_compiler_list_entry(explicit_initializers, index - 1, cxx_constructor_initializer_count, 1);
+            expression = get_compiler_list_entry(explicit_initializers, index - 1, cxx_constructor_initializer_count, 1);
         } else if (cxx_is_constructed_aggregate(&member->type_header) ||
                    cxx_is_array_of_constructed_type(&member->type_header)) {
             SdsExpression *object = constructor_this_value(this_symbol);
@@ -146,7 +145,7 @@ static SdsExpression *virtual_base_initialization(SdsSymbol *this_symbol, SdsExp
         unsigned short index = entry->constructor_initializer_slot;
         SdsExpression *expression;
         if (index) {
-            expression = (SdsExpression *)get_compiler_list_entry(explicit_initializers, index - 1, cxx_constructor_initializer_count, 1);
+            expression = get_compiler_list_entry(explicit_initializers, index - 1, cxx_constructor_initializer_count, 1);
         } else {
             SdsExpression *object = constructor_this_value(this_symbol);
             expression = cxx_build_subobject_constructor(object, entry, 0, 1);

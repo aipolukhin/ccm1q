@@ -5,8 +5,7 @@
 
 extern SdsSourceFlowBlock *current_flow_block;
 extern SdsLoopRecord *active_loop_record;
-unsigned int rd_solve(void);
-unsigned int records_forward(SdsSourceFlowBlock *block);
+void rd_solve(void);
 void rd_solve_loop(SdsLoopRecord *loop, SdsSourceFlowBlock *header)
 {
   SdsSourceFlowBlock *block;

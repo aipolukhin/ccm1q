@@ -11,7 +11,6 @@ SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
 int class_object_or_reference(SdsTypeHeader *type_header, int);
-int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 void *lib_memcpy(void *, const void *Src, size_t Size);
 extern unsigned char selected_call_ranks[CXX_CONVERSION_RANK_BYTES];
 extern SdsVirtualPool *saved_token_pool;
@@ -247,10 +246,10 @@ SdsSymbol *cxx_choose_overload_candidate(int *candidate_count, int supplied_argu
       if ( !candidate_mask )
       {
 rank_matching_arity_candidate:
-        compiler_list_entry = (SdsSymbol *)get_compiler_list_entry(block, indexa, *candidate_count, 1);
+        compiler_list_entry = get_compiler_list_entry(block, indexa, *candidate_count, 1);
         candidate_ranks = conversion_rank_rows[indexa];
         lib_memcpy(selected_call_ranks, candidate_ranks, supplied_arguments + 1);
-        vfree(saved_token_pool, (unsigned int)head);
+        vfree(saved_token_pool, head);
         return compiler_list_entry;
       }
       formal_index = 0;
@@ -280,6 +279,6 @@ rank_matching_arity_candidate:
   }
   cxx_report_qualified_call_error(compiler_list_entry, str_call_to_function_is_ambiguo, object_expression ? &object_expression->type_header : 0);
   *candidate_count = -1;
-  vfree(saved_token_pool, (unsigned int)head);
+  vfree(saved_token_pool, head);
   return compiler_list_entry;
 }

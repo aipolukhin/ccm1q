@@ -20,7 +20,7 @@ extern char const_data_frame_name[];
 extern char data_frame_name[];
 extern char const_frame_name[];
 
-int reserve_register_option(int option, char *text)
+int reserve_register_option(char *text)
 {
     int slot = 0;
     while (reserved_register_specs[slot].register_index >= 0) {
@@ -43,13 +43,13 @@ int reserve_register_option(int option, char *text)
         ++register_index;
     }
     if (!name_length || !target_register_names[register_index]) {
-        report_fatal_with_two_values(invalid_register_option, (int)name_length, (int)text);
+        report_fatal_with_two_values(invalid_register_option, (int)name_length, text);
         fatal_exit(1);
     }
 
     unsigned int mask = target_register_masks[register_index];
     if (!mask || (mask & reserved_register_mask)) {
-        report_fatal_with_two_values(register_already_busy, (int)name_length, (int)text);
+        report_fatal_with_two_values(register_already_busy, (int)name_length, text);
         fatal_exit(1);
     }
 

@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "fold_analysis.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-int is_flagged_variable_indirection(int node_address)
+int is_flagged_variable_indirection(const SdsExpression *node)
 {
-  const SdsExpression *node = (const SdsExpression *)node_address;
 
   if ( !node )
     return 0;
