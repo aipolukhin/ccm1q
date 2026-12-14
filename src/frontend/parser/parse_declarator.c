@@ -39,7 +39,6 @@ int cxx_lookahead_member_pointer_declarator(void);
 int expect_token(int);
 extern int variable_dimension;
 int save_function_name(unsigned int *);
-SdsExpression **node_allocate(SdsExpression **output);
 SdsExpression *parse_expression(int);
 extern char str_dimension_too_large[];
 extern char str_dimension_must_be_positive_use_l[];
@@ -309,7 +308,7 @@ parse_array_or_function_suffix:
           {
             unget_token();
             save_function_name((unsigned int *)&saved_name_state);
-            node_allocate(&dimension_mark);
+            dimension_mark = allocate_expression();
             dimension_expression = parse_expression(0);
             dimension_node = decay_operand(dimension_expression);
             dimension_type = &dimension_node->type_header;

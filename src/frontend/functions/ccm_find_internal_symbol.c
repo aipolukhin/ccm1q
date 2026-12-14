@@ -6,7 +6,7 @@
 #include "symbol_kinds.h"
 
 extern char identifier_text;
-extern ccm1q_symbol_view *identifier_buckets[256];
+extern SdsSymbol *identifier_buckets[256];
 int identifier_hash(const char *identifier);
 extern SdsScopeEntry *scope_stack_top;
 int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
@@ -16,10 +16,10 @@ int ccm_find_internal_symbol(char lookup_flags)
     if (!identifier_text)
         return 0;
 
-    for (ccm1q_symbol_view *record = identifier_buckets[identifier_hash(&identifier_text)];
+    for (SdsSymbol *record = identifier_buckets[identifier_hash(&identifier_text)];
          record; record = record->hash_next)
     {
-        unsigned short scope = record->scope_id;
+        unsigned short scope = record->lookup_scope;
         if ((scope_stack_top->lookup_floor > scope && (lookup_flags & SDS_LOOKUP_AT_OR_ABOVE_FLOOR))
             || ((lookup_flags & SDS_LOOKUP_STOP_AT_FILE_SCOPE) && !scope))
             return 0;

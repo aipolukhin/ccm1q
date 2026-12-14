@@ -12,7 +12,7 @@ extern SdsTypeHeader *codegen_expression_root;
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
 int backend_type_class(SdsTypeHeader *type_header);
 int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
-ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
+SdsExpression *frame_off(unsigned int, SdsTypeHeader *);
 SdsDerivationEntry *condition_code(SdsTypeHeader *, int *);
 void ccm_release_tree_registers(int);
 extern char str_codexp[];

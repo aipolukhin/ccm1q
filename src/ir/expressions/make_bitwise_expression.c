@@ -11,7 +11,6 @@ extern char str_invalid_type_for[];
 extern char str_op_or;
 extern char str_op_xor;
 extern char str_op_and;
-int make_int_constant(int);
 SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *left_operand, SdsTypeHeader *right_operand)
 {
   SdsExpression *decayed_left;
@@ -33,5 +32,5 @@ SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *left_operand, 
   {
     report_error_with_text(str_invalid_type_for, (int)&str_op_and);
   }
-  return (SdsExpression *)make_int_constant(0);
+  return make_int_constant(0);
 }

@@ -12,7 +12,6 @@ SdsExpression *make_variable_node(int);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern SdsScopeEntry *scope_stack_top;
-SdsExpression *make_int_constant(unsigned int);
 unsigned int cxx_has_virtual_base(SdsSymbol *record);
 SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, int);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);

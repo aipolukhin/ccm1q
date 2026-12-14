@@ -12,9 +12,9 @@ extern FILE debug_output_file;
 extern char str_en[];
 extern char bbl_ebcc_trace_end[];
 int dump_expression_node(int);
-int bb_ebcc(ccm1q_expression_view *);
+int bb_ebcc(SdsExpression *);
 extern char str_bbl_ebcc[];
-int bbl_ebcc(int branch_block, ccm1q_expression_view *condition, unsigned int *block_after)
+int bbl_ebcc(int branch_block, SdsExpression *condition, unsigned int *block_after)
 {
   SdsSourceFlowBlock *saved_block;
   int true_jump;

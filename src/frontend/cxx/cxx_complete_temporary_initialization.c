@@ -4,7 +4,6 @@
 #include "compiler_operators.h"
 
 SdsSymbol *cxx_find_temporary_companion(const SdsSymbol *temporary);
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_variable_node(int);
 
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *temporary, SdsExpression *initialization);

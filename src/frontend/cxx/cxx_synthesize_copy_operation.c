@@ -36,7 +36,7 @@ extern char str_copy_constructor_2[];
 int cxx_is_constructed_aggregate(SdsTypeHeader *type);
 unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
-ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int check_const_assignments(int);
 int base_type_is_array(SdsTypeHeader *);
 SdsExpression *cxx_build_reference_member_copy(const SdsTypeHeader *, SdsExpression *, SdsExpression *);

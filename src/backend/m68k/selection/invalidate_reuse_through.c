@@ -40,7 +40,7 @@ int invalidate_reuse_through(int invalid_through)
         {
           if ( indirection_copy )
           {
-            copy_expression_record((ccm1q_expression_view *)operand_copy, (const ccm1q_expression_view *)entry_match->expression);
+            copy_expression_record((SdsExpression *)operand_copy, (const SdsExpression *)entry_match->expression);
           }
           else
           {

@@ -12,7 +12,6 @@ extern char no_pointer_scaling;
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int is_reference_expression(int);
 SdsExpression *make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
-SdsExpression *make_binary_expression(int opcode, SdsExpression *left, SdsExpression *right);
 SdsExpression *make_comparison_expression(int opcode, SdsExpression *left, SdsExpression *right);
 extern char str_eval_en_unknown_binary_op[];
 SdsExpression *make_negate(SdsExpression *node);

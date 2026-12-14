@@ -7,7 +7,6 @@
 
 int ccm_raw_template_message(char *Source);
 extern char str_incompatible_type_right_side_i[];
-int make_int_constant(int);
 extern char str_invalid_left_side_for_assignment[];
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int cxx_is_class_conditional(const SdsExpression *);
@@ -93,14 +92,14 @@ SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, vo
   if ( header_is_void(&right_type) )
   {
     ccm_raw_template_message(str_incompatible_type_right_side_i);
-    return (SdsExpression *)make_int_constant(0);
+    return make_int_constant(0);
   }
   if ( left_operand->opcode != EXPR_INDIRECTION
     && left_operand->opcode != EXPR_REGISTER
     && (!compiler_options.dialect || !cxx_find_indirection_operand((const SdsExpression *)left_operand) && !cxx_is_class_conditional((const SdsExpression *)left_operand)) )
   {
     ccm_raw_template_message(str_invalid_left_side_for_assignment);
-    return (SdsExpression *)make_int_constant(0);
+    return make_int_constant(0);
   }
   if ( compiler_options.dialect && assignment_opcode != EXPR_ASSIGN && type_base_code(&left_type.kind_qualifiers) == CCM1Q_TYPE_KIND_ENUM )
     ccm_raw_template_message(str_no_conversion_to_enumeration_typ);
@@ -114,7 +113,7 @@ SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, vo
     case '3':
       right_operand = convert_for_assignment(&left_type, right_operand, 0);
       if ( !right_operand )
-        return (SdsExpression *)make_int_constant(0);
+        return make_int_constant(0);
       if ( !compiler_options.dialect )
         goto inspect_right_expression;
       if ( derivation_has_kind16(&left_type) )
@@ -230,7 +229,7 @@ normalize_matching_binary_assignment:
         {
 report_invalid_additive_assignment:
           report_error_with_text(str_invalid_type_for, (int)&str_op_assign_add[(str_op_assign_sub - str_op_assign_add) & ((assignment_opcode == EXPR_ADD_ASSIGN) - 1)]);
-          return (SdsExpression *)make_int_constant(0);
+          return make_int_constant(0);
         }
         if ( right_node->opcode == EXPR_CONSTANT && (right_node->flags & 8) == 0 && !right_node->value_or_left )
           return left_operand;
@@ -268,14 +267,14 @@ build_additive_assignment:
       if ( !ccm_header_is_integer(&left_type) || !ccm_header_is_integer(&right_type) )
       {
         report_error_with_text(str_invalid_type_for, (int)str_op_assign_mod);
-        return (SdsExpression *)make_int_constant(0);
+        return make_int_constant(0);
       }
 select_arithmetic_conversion:
       common_type.kind_qualifiers = arithmetic_conversion_code(&left_type, &right_type);
       if ( !common_type.kind_qualifiers )
       {
         report_error_with_text(str_invalid_type_for, (int)&str_op_assign_mul[(str_op_assign_div - str_op_assign_mul) & ((assignment_opcode == EXPR_MULTIPLY_ASSIGN) - 1)]);
-        return (SdsExpression *)make_int_constant(0);
+        return make_int_constant(0);
       }
       common_type.derivation_count = 0;
       if ( assignment_opcode == EXPR_MULTIPLY_ASSIGN && ccm_header_is_integer(&common_type) )
@@ -305,7 +304,7 @@ convert_to_left_type:
             goto replace_product_with_zero_assignment;
 report_division_by_zero:
           ccm_raw_template_message(str_cannot_divide_by_zero);
-          return (SdsExpression *)make_int_constant(0);
+          return make_int_constant(0);
         }
         if ( right_constant_value != 1 )
         {
@@ -326,7 +325,7 @@ report_division_by_zero:
               power_decomposition = (unsigned int *)power_of_two(right_constant_value);
               if ( !*power_decomposition && !power_decomposition[1] )
               {
-                multiply_shift_count = (SdsExpression *)make_int_constant(power_decomposition[3]);
+                multiply_shift_count = make_int_constant(power_decomposition[3]);
                 return (SdsExpression *)make_assignment(EXPR_SHIFT_LEFT_ASSIGN, (unsigned char *)left_operand, multiply_shift_count);
               }
             }
@@ -343,7 +342,7 @@ report_division_by_zero:
               }
               else
               {
-                divide_shift_count = (SdsExpression *)make_int_constant(power_decomposition[3]);
+                divide_shift_count = make_int_constant(power_decomposition[3]);
                 return (SdsExpression *)make_assignment(EXPR_SHIFT_RIGHT_ASSIGN, (unsigned char *)left_operand, divide_shift_count);
               }
             }
@@ -361,14 +360,14 @@ report_division_by_zero:
           goto report_division_by_zero;
       }
 replace_product_with_zero_assignment:
-      zero_constant = (SdsExpression *)make_int_constant(0);
+      zero_constant = make_int_constant(0);
       return (SdsExpression *)make_assignment(EXPR_ASSIGN, (unsigned char *)left_operand, zero_constant);
     case 'C':
     case 'D':
       if ( !ccm_header_is_integer(&left_type) || !ccm_header_is_integer(&right_type) )
       {
         report_error_with_text(str_invalid_type_for, (int)&str_op_assign_lshift[(str_op_assign_rshift - str_op_assign_lshift) & ((assignment_opcode == EXPR_SHIFT_LEFT_ASSIGN) - 1)]);
-        return (SdsExpression *)make_int_constant(0);
+        return make_int_constant(0);
       }
       right_operand = backend_convert_expression_type(right_operand, &shift_count_type);
       right_node = right_operand;
@@ -392,7 +391,7 @@ replace_product_with_zero_assignment:
         {
           report_error_with_text(str_invalid_type_for, (int)str_op_assign_and);
         }
-        return (SdsExpression *)make_int_constant(0);
+        return make_int_constant(0);
       }
       right_operand = backend_convert_expression_type(right_operand, &left_type);
       right_node = right_operand;

@@ -11,15 +11,13 @@ unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern int low_bit_masks[34];
 SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *type_header, SdsTypeHeader *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-int make_int_constant(int);
 extern SdsTypeHeader shift_count_type;
-int make_shift_expression(int opcode, SdsTypeHeader *value, SdsTypeHeader *count);
 int assign_bit_field(SdsExpression *assignment)
 {
   unsigned int container_bits;
   SdsTypeHeader *mask_constant;
   SdsExpression *masked_value;
-  SdsTypeHeader *shift_constant;
+  SdsExpression *shift_constant;
   SdsExpression *shifted_constant;
   SdsExpression *shift_count;
   SdsExpression *shift_count_converted;
@@ -80,15 +78,15 @@ int assign_bit_field(SdsExpression *assignment)
     {
       if ( field_shift )
       {
-        shift_count = (SdsExpression *)make_int_constant(field_shift);
+        shift_count = make_int_constant(field_shift);
         shift_count_converted = backend_convert_expression_type(shift_count, &shift_count_type);
         assigned_value = make_binary_node(EXPR_SHIFT_LEFT, assigned_value, shift_count_converted, &target_type);
       }
     }
     else
     {
-      shift_constant = (SdsTypeHeader *)make_int_constant(field_shift);
-      shifted_constant = (SdsExpression *)make_shift_expression(EXPR_SHIFT_LEFT, &assigned_value->type_header, shift_constant);
+      shift_constant = make_int_constant(field_shift);
+      shifted_constant = make_shift_expression(EXPR_SHIFT_LEFT, assigned_value, shift_constant);
       assigned_value = backend_convert_expression_type(shifted_constant, &target_type);
     }
     if ( needs_clear )
@@ -114,12 +112,12 @@ int assign_bit_field(SdsExpression *assignment)
     target_type.derivation_count = 0;
     if ( field_shift )
     {
-      extract_shift_count = (SdsExpression *)make_int_constant(field_shift);
+      extract_shift_count = make_int_constant(field_shift);
       extract_shift_converted = backend_convert_expression_type(extract_shift_count, &shift_count_type);
       source_field = make_binary_node(EXPR_SHIFT_RIGHT, source_field, extract_shift_converted, &target_type);
     }
     target_type = source_field->type_header;
-    field_width_constant = (SdsExpression *)make_int_constant(field_bits);
+    field_width_constant = make_int_constant(field_bits);
     extract_node = make_binary_node(EXPR_BIT_FIELD_EXTRACT, source_field, field_width_constant, &target_type);
     assigned_value->left_operand = extract_node;
     select_expression(assignment, 0, 16, 0, 0, 0);

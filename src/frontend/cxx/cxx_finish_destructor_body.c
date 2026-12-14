@@ -21,7 +21,6 @@ int lib_strcmp(const char *left, const char *right);
 int cxx_build_subobject_destructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int destructor_flags, int cleanup_flags, int call_existing_destructor);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
-SdsExpression *make_int_constant(unsigned int value);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_bitwise_expression(int operation, SdsTypeHeader *left, SdsTypeHeader *right);
 SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);

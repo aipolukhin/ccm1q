@@ -6,11 +6,11 @@
 
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 extern char str_cxxfbcl[];
-ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-ccm1q_expression_view *cxx_build_base_object_argument(SdsExpression *first, SdsSymbol *derived_class, SdsSymbol *base_record);
+SdsExpression *cxx_build_base_object_argument(SdsExpression *first, SdsSymbol *derived_class, SdsSymbol *base_record);
 
-ccm1q_expression_view *cxx_build_base_object_argument(
+SdsExpression *cxx_build_base_object_argument(
         SdsExpression *first,
         SdsSymbol *derived_class,
         SdsSymbol *base_record)

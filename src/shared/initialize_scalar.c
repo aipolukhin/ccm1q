@@ -8,7 +8,6 @@
 #include "expression_operands.h"
 
 int backend_type_size_bytes(SdsTypeHeader *type_header);
-SdsExpression **node_allocate(SdsExpression **output);
 int parse_initializer_element(void);
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
@@ -57,7 +56,7 @@ void initialize_scalar(SdsTypeHeader *declared_type)
   char address_text[288];
 
   size_bytes = backend_type_size_bytes(declared_type);
-  node_allocate(&node_mark);
+  node_mark = allocate_expression();
   value_node = (SdsExpression *)parse_initializer_element();
   type_header = *declared_type;
   if ( derivation_has_kind8(declared_type) )

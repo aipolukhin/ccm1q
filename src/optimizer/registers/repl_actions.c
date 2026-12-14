@@ -13,7 +13,7 @@ extern char str_unknown_action_3[];
 extern int registers_taken;
 extern int allocation_size;
 int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
-ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
+SdsExpression *frame_off(unsigned int, SdsTypeHeader *);
 int *repl_actions(int *blocks)
 {
   int *result;

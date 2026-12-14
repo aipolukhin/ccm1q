@@ -3247,8 +3247,8 @@
       ]
     },
     {
-      "link_key": "node_allocate",
-      "file": "ir/expressions/node_allocate.c",
+      "link_key": "allocate_expression",
+      "file": "ir/expressions/allocate_expression.c",
       "include_profile": [
         "nominal-types"
       ]

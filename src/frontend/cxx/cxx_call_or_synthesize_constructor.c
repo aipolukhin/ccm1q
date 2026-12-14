@@ -4,7 +4,6 @@
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-SdsExpression *make_int_constant(unsigned int);
 unsigned int cxx_has_virtual_base(SdsSymbol *record);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 int check_const_assignments(int);

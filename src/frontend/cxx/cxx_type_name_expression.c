@@ -20,7 +20,6 @@ SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type);
 SdsExpression *make_variable_node(int symbol_entry);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
-SdsExpression *make_int_constant(unsigned int value);
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *temporary, SdsExpression *initialization);
 char ccm_raw_template_message(char *message);
 int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_name, int parser_flags)

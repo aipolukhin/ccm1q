@@ -19,7 +19,6 @@ int ccm_new_internal_name_id(void);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int type_alignment(SdsTypeHeader *type_header);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *object_record)
 {

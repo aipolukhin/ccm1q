@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 #include "options_file.h"
@@ -6,7 +7,6 @@
 
 int ccm_raw_template_message(char *source);
 extern char str_cannot_take_address_of_field[];
-int make_int_constant(int value);
 extern char str_cannot_take_address_of_register[];
 int cxx_note_addressed_symbol(SdsExpression *, int);
 SdsExpression *make_address_node(SdsTypeHeader *);
@@ -19,7 +19,7 @@ SdsExpression *take_address(SdsExpression *operand)
   if ( base_kind == CCM1Q_TYPE_KIND_BIT_FIELD )
   {
     ccm_raw_template_message(str_cannot_take_address_of_field);
-    return (SdsExpression *)make_int_constant(0);
+    return make_int_constant(0);
   }
 
   if ( operand->opcode == EXPR_INDIRECTION )
@@ -51,7 +51,7 @@ SdsExpression *take_address(SdsExpression *operand)
         if ( !compiler_options.dialect )
         {
           ccm_raw_template_message(str_cannot_take_address_of_register);
-          return (SdsExpression *)make_int_constant(0);
+          return make_int_constant(0);
         }
         symbol->flags &= ~SDS_SYMBOL_PREFER_REGISTER;
       }
@@ -71,5 +71,5 @@ SdsExpression *take_address(SdsExpression *operand)
     return make_address_node(&operand->type_header);
 
   ccm_raw_template_message(str_invalid_operand_to_take_address_o);
-  return (SdsExpression *)make_int_constant(0);
+  return make_int_constant(0);
 }

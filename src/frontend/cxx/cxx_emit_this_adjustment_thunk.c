@@ -27,7 +27,6 @@ unsigned int mark_parameters(SdsTypeHeader *type_header);
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
 int parameter_bytes(SdsSymbol *);
 extern SdsExpression *cxx_saved_adjustment_expression;

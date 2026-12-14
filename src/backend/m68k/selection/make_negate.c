@@ -10,7 +10,6 @@ void normalize_constant(SdsExpression *node);
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_negate[];
-int make_int_constant(int);
 SdsExpression *make_negate(SdsExpression *operand)
 {
   SdsTypeHeader promoted_type;
@@ -42,7 +41,7 @@ SdsExpression *make_negate(SdsExpression *operand)
   else
   {
     report_error_with_text(str_invalid_type_for, (int)str_op_negate);
-    return (SdsExpression *)make_int_constant(0);
+    return make_int_constant(0);
   }
   return promoted_operand;
 }

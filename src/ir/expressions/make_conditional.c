@@ -9,7 +9,6 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 int cxx_conditional_operands_are_void(SdsExpression **left, SdsExpression **right);
 int ccm_raw_template_message(char *Source);
 extern char str_different_structure_types_at[];
-int make_int_constant(int);
 extern char str_pointers_have_different_types_at[];
 extern char str_member_pointers_have_different_t[];
 extern char str_invalid_type_combination_at[];
@@ -52,7 +51,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
         if ( !types_assignable(first_value_type, second_value_type, 0) )
         {
           ccm_raw_template_message(str_different_structure_types_at);
-          return (SdsExpression *)make_int_constant(0);
+          return make_int_constant(0);
         }
       }
       else if ( header_is_pointer(first_value_type) && header_is_pointer(second_value_type) )
@@ -60,7 +59,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
         if ( !types_assignable(first_value_type, second_value_type, 4) )
         {
           ccm_raw_template_message(str_pointers_have_different_types_at);
-          return (SdsExpression *)make_int_constant(0);
+          return make_int_constant(0);
         }
       }
       else if ( derivation_has_kind16(first_value_type) && derivation_has_kind16(second_value_type) )
@@ -68,7 +67,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
         if ( !types_assignable(first_value_type, second_value_type, 1) )
         {
           ccm_raw_template_message(str_member_pointers_have_different_t);
-          return (SdsExpression *)make_int_constant(0);
+          return make_int_constant(0);
         }
       }
       else if ( expression_is_literal(first_value)
@@ -87,7 +86,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
           || !header_is_pointer(first_value_type) )
         {
           ccm_raw_template_message(str_invalid_type_combination_at);
-          return (SdsExpression *)make_int_constant(0);
+          return make_int_constant(0);
         }
         copy_type_header(&target_type, first_value_type);
         second_value = backend_convert_expression_type(second_value, &target_type);

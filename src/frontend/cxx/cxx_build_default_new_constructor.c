@@ -7,7 +7,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 int cxx_has_virtual_base(SdsSymbol *class_or_base);
-SdsExpression *make_int_constant(unsigned int value);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 int check_const_assignments(int tree);
 int effects_of(int effects_expression);

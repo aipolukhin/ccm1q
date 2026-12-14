@@ -1,13 +1,12 @@
 #include "expression_operands.h"
 #include "record_copy.h"
 
-SdsExpression **node_allocate(SdsExpression **output);
 
 SdsExpression *make_ternary_node(unsigned char opcode, void *test, void *then_value, void *else_value,
                                  const void *type_header)
 {
   SdsExpression *node;
-  node_allocate(&node);
+  node = allocate_expression();
   node->opcode = opcode;
   node->left_operand = test;
   node->right_operand = then_value;

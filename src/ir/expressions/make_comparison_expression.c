@@ -25,7 +25,6 @@ int report_message_0x12(char *Source);
 extern char str_comparing_pointer_to_integer[];
 int ccm_raw_template_message(char *Source);
 extern char str_invalid_types_for_compare[];
-int make_int_constant(int);
 extern char str_comparing_different_pointer_type[];
 int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExpression **left, SdsTypeHeader *right_type, SdsExpression **right);
 SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *left_operand, SdsExpression *right_operand)
@@ -238,7 +237,7 @@ convert_comparison_operands:
     else
     {
       ccm_raw_template_message(str_invalid_types_for_compare);
-      left_operand = (SdsExpression *)make_int_constant(0);
+      left_operand = make_int_constant(0);
     }
     if ( header_is_pointer(&right_type) )
     {
@@ -268,7 +267,7 @@ convert_comparison_operands:
     else
     {
       ccm_raw_template_message(str_invalid_types_for_compare);
-      right_operand = (SdsExpression *)make_int_constant(0);
+      right_operand = make_int_constant(0);
     }
     return (SdsExpression *)make_comparison_expression(comparison_opcode, left_operand, right_operand);
   }

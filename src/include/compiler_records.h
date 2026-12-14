@@ -1,7 +1,6 @@
 #ifndef CCM1Q_COMPILER_RECORDS
 #define CCM1Q_COMPILER_RECORDS
 typedef struct CPPEH_RECORD CPPEH_RECORD;
-typedef struct SdsInstructionRuleView SdsInstructionRuleView;
 typedef struct SdsBitmapChunk SdsBitmapChunk;
 typedef struct SdsReuseSnapshot SdsReuseSnapshot;
 typedef struct SdsAction SdsAction;
@@ -54,14 +53,7 @@ typedef struct _WINDOW_BUFFER_SIZE_RECORD _WINDOW_BUFFER_SIZE_RECORD;
 typedef struct _cpinfo _cpinfo;
 typedef struct _iobuf _iobuf;
 typedef struct _stat32 _stat32;
-typedef struct ccm1q_action_view ccm1q_action_view;
-typedef struct ccm1q_derivation_entry_view ccm1q_derivation_entry_view;
-typedef struct ccm1q_expression_view ccm1q_expression_view;
 typedef struct ccm1q_options_header ccm1q_options_header;
-typedef struct ccm1q_instruction_rule_view ccm1q_instruction_rule_view;
-typedef struct ccm1q_scanner_token_view ccm1q_scanner_token_view;
-typedef struct ccm1q_symbol_view ccm1q_symbol_view;
-typedef struct ccm1q_type_header_view ccm1q_type_header_view;
 typedef struct tm tm;
 typedef struct _EXCEPTION_POINTERS EXCEPTION_POINTERS;
 
@@ -386,19 +378,6 @@ struct tm
 };
 #pragma pack(pop)
 
-struct SdsInstructionRuleView
-{
-  unsigned int type_class_mask;
-  unsigned char size_set;
-  unsigned char node_opcode;
-  unsigned char opcode_dependent_aux;
-  unsigned char availability_selector;
-  SdsInstructionRuleView **left_rule_list;
-  SdsInstructionRuleView **right_rule_list;
-  char *template_text;
-  unsigned int rule_extension;
-};
-
 struct SdsTypeHeader
 {
   unsigned char kind_qualifiers;
@@ -468,7 +447,9 @@ struct SdsExpression
   unsigned int saved_type_class;
 };
 
-_Static_assert(__builtin_offsetof(SdsExpression, left_operand) == 28 &&
+_Static_assert(sizeof(SdsTypeHeader) == 8 &&
+               __builtin_offsetof(SdsExpression, opcode) == 10 &&
+               __builtin_offsetof(SdsExpression, left_operand) == 28 &&
                __builtin_offsetof(SdsExpression, right_operand) == 32 &&
                sizeof(SdsExpression) == 48, "expression operand layout");
 
@@ -732,6 +713,8 @@ enum SdsNominalParameterFlags {
 };
 
 _Static_assert(__builtin_offsetof(SdsSymbol, type_header) == 24 &&
+               __builtin_offsetof(SdsSymbol, lookup_scope) == 16 &&
+               __builtin_offsetof(SdsSymbol, name) == 48 &&
                sizeof(SdsSymbol) == 52, "short and named symbol allocation sizes");
 
 _Static_assert(__builtin_offsetof(SdsSymbol, payload) == 0x04 &&

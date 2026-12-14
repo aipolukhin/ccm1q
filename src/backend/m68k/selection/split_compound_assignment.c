@@ -7,12 +7,10 @@
 int header_is_arithmetic(SdsTypeHeader *header);
 int backend_type_class(SdsTypeHeader *header);
 extern char backend_normalized_opcodes[];
-unsigned int make_binary_expression(int opcode, int left, int right);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *type);
 
-int split_compound_assignment(int assignment_address)
+int split_compound_assignment(SdsExpression *assignment)
 {
-  SdsExpression *assignment = (SdsExpression *)assignment_address;
   int opcode = (signed char)assignment->opcode;
   unsigned short category = backend_opcode_class_flags[opcode];
   if (!(category & EXPR_CLASS_BINARY) || !(category & EXPR_CLASS_ASSIGNMENT))
@@ -40,12 +38,12 @@ int split_compound_assignment(int assignment_address)
   if (plain_opcode == EXPRESSION_OPCODE_COUNT)
     return 0;
 
-  SdsExpression *left_copy = backend_clone_expression_form((SdsExpression *)left, 0);
+  SdsExpression *left_copy = backend_clone_expression_form(left, 0);
   SdsTypeHeader left_type = left->type_header;
-  SdsExpression *operation = (SdsExpression *)make_binary_expression(plain_opcode, (int)left_copy, (int)right);
+  SdsExpression *operation = make_binary_expression(plain_opcode, left_copy, right);
   right = backend_convert_expression_type(operation, &left_type);
   assignment->opcode = EXPR_ASSIGN;
-  assignment->high_word_or_right = (unsigned int)right;
-  select_expression(assignment, 0, 16, 0, 0, 0);
+  assignment->right_operand = right;
+  select_expression(assignment, 0, M68K_SELECT_KEEP_ASSIGNMENT, 0, 0, 0);
   return 1;
 }

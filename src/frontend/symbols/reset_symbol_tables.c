@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "memory_options.h"
 
@@ -12,7 +13,6 @@ extern int internal_symbol_tail;
 extern int identifier_buckets[256];
 extern SdsVirtualPool *symbol_pool;
 extern SdsVirtualPool *node_pool;
-SdsExpression **node_allocate(SdsExpression **output);
 extern SdsVirtualPool *type_part_pool;
 int clear_derivation_cache(void);
 int reset_symbol_tables(void)
@@ -32,7 +32,7 @@ int reset_symbol_tables(void)
   vfree(symbol_pool, 0);
   output = (SdsExpression *)bufd_ptrs(symbol_pool, 52);
   vfree(node_pool, 0);
-  node_allocate(&output);
+  output = allocate_expression();
   vfree(type_part_pool, 0);
   allocate_derivation_table(1);
   return clear_derivation_cache();

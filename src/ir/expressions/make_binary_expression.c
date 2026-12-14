@@ -1,38 +1,35 @@
 /* Dispatch a binary expression to its comma, arithmetic, shift, bitwise or comparison
  * constructor. */
-#include "ccm1q_types.h"
+#include "compiler_records.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
-/* A node begins with its type header. */
-ccm1q_expression_view *make_bitwise_expression(ccm1q_i32, ccm1q_type_header_view *, ccm1q_type_header_view *);
-ccm1q_expression_view *make_shift_expression(ccm1q_i32, ccm1q_type_header_view *, ccm1q_type_header_view *);
-ccm1q_expression_view *make_addition_expression(ccm1q_expression_view *, ccm1q_expression_view *);
+SdsExpression *make_bitwise_expression(ccm1q_i32, SdsTypeHeader *, SdsTypeHeader *);
+SdsExpression *make_addition_expression(SdsExpression *, SdsExpression *);
 SdsExpression *make_multiplication_expression(SdsExpression *, SdsExpression *);
-ccm1q_expression_view *make_comparison_expression(ccm1q_i32, ccm1q_expression_view *, ccm1q_expression_view *);
-ccm1q_expression_view *make_division_expression(ccm1q_expression_view *, ccm1q_expression_view *, ccm1q_i32);
-ccm1q_expression_view *make_remainder_expression(ccm1q_type_header_view *, ccm1q_type_header_view *);
-ccm1q_expression_view *make_subtraction_expression(ccm1q_expression_view *, ccm1q_expression_view *);
+SdsExpression *make_comparison_expression(ccm1q_i32, SdsExpression *, SdsExpression *);
+SdsExpression *make_division_expression(SdsExpression *, SdsExpression *, ccm1q_i32);
+SdsExpression *make_remainder_expression(SdsExpression *first, SdsExpression *second);
+SdsExpression *make_subtraction_expression(SdsExpression *, SdsExpression *);
 extern char s_bother[];
-ccm1q_expression_view *make_binary_expression(ccm1q_i32, ccm1q_expression_view *, ccm1q_expression_view *);
-ccm1q_expression_view *make_binary_expression(ccm1q_i32 opcode, ccm1q_expression_view *first, ccm1q_expression_view *second)
+SdsExpression *make_binary_expression(int opcode, SdsExpression *first, SdsExpression *second)
 {
     switch (opcode) {
     case EXPR_COMMA: case EXPR_COMMA_KEEP_OPERANDS:
-        return (ccm1q_expression_view *)make_comma_expression(opcode, first, second);
+        return make_comma_expression(opcode, first, second);
     case EXPR_ADD:
         return make_addition_expression(first, second);
     case EXPR_SUBTRACT:
         return make_subtraction_expression(first, second);
     case EXPR_MULTIPLY:
-        return (ccm1q_expression_view *)make_multiplication_expression((SdsExpression *)first, (SdsExpression *)second);
+        return make_multiplication_expression(first, second);
     case EXPR_DIVIDE:
         return make_division_expression(first, second, 0);
     case EXPR_REMAINDER:
-        return make_remainder_expression((ccm1q_type_header_view *)first, (ccm1q_type_header_view *)second);
+        return make_remainder_expression(first, second);
     case EXPR_SHIFT_RIGHT: case EXPR_SHIFT_LEFT:
-        return make_shift_expression(opcode, (ccm1q_type_header_view *)first, (ccm1q_type_header_view *)second);
+        return make_shift_expression(opcode, first, second);
     case EXPR_BITWISE_AND: case EXPR_BITWISE_XOR: case EXPR_BITWISE_OR:
-        return make_bitwise_expression(opcode, (ccm1q_type_header_view *)first, (ccm1q_type_header_view *)second);
+        return make_bitwise_expression(opcode, &first->type_header, &second->type_header);
     case EXPR_EQUAL:
     case EXPR_NOT_EQUAL:
     case EXPR_LESS:

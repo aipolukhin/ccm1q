@@ -19,7 +19,7 @@ int switch_prepare(SdsSourceFlowBlock *block, unsigned int *base_out, int *bias_
   SdsExpression *base_constant;
   SdsExpression *negated_base;
   SdsExpression *limit_constant;
-  ccm1q_expression_view *source;
+  SdsExpression *source;
   SdsTypeHeader *destination;
   SdsTypeHeader target_type;
   SdsTypeHeader *type_header;
@@ -34,8 +34,8 @@ int switch_prepare(SdsSourceFlowBlock *block, unsigned int *base_out, int *bias_
     target_type.kind_qualifiers = enum_kind_code(type_header);
     target_type.derivation_count = 0;
     tree_copy = copy_expression_tree((unsigned int *)destination);
-    source = (ccm1q_expression_view *)backend_convert_expression_type(tree_copy, &target_type);
-    copy_expression_record((ccm1q_expression_view *)destination, source);
+    source = (SdsExpression *)backend_convert_expression_type(tree_copy, &target_type);
+    copy_expression_record((SdsExpression *)destination, source);
     type_header = destination;
   }
   type_header->kind_qualifiers |= CCM1Q_TYPE_UNSIGNED;

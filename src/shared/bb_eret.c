@@ -12,7 +12,7 @@ SdsAction *add_statement_expression(int);
 int return_third(int, int, int);
 SdsAction *append_expression(int, int);
 extern char str_bb_eret_unexpected_side[];
-int bb_ebcc(ccm1q_expression_view *);
+int bb_ebcc(SdsExpression *);
 int bb_beg(void);
 void set_jump_target(int, int);
 int bb_eret(SdsExpression *return_value)
@@ -74,7 +74,7 @@ preserve_return_value_during_effects:
   }
   if ( return_value->pending_effects )
     report_internal_error(str_bb_eret_unexpected_side);
-  false_jump = bb_ebcc((ccm1q_expression_view *)return_value->value_or_left);
+  false_jump = bb_ebcc(return_value->left_operand);
   bb_beg();
   bb_eret(return_value->third_operand);
   bb_beg();

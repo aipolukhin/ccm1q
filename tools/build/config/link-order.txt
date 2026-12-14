@@ -320,7 +320,7 @@ ccm_create_internal_symbol
 allocate_location_symbol
 new_scoped_symbol
 open_pools
-node_allocate
+allocate_expression
 allocate_derivation_table
 allocate_flow_block
 allocate_switch_table

@@ -8,7 +8,6 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_unary_plus[];
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_unary_plus(SdsExpression *node)
 {
   SdsTypeHeader target_type;

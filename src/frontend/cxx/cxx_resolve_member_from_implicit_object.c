@@ -21,11 +21,10 @@ int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_t
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int header_is_function(SdsTypeHeader *type_header);
 char report_error_with_text(char *Format, int);
 extern char str_no_object_for_member[];
-SdsExpression *make_int_constant(unsigned int);
 extern SdsClassLookupState cxx_class_depth;
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
 SdsSymbol *cxx_this_symbol(void);

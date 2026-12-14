@@ -9,7 +9,6 @@ int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int ccm_raw_template_message(char *Source);
 extern char str_cannot_divide_by_zero[];
-SdsExpression *make_int_constant(unsigned int);
 void normalize_constant(SdsExpression *node);
 SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
 int *power_of_two(int);

@@ -1,5 +1,6 @@
 /* Scans a function body, records the inline candidate and restores the enclosing function and parser state. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "driver_diagnostics.h"
 #include "instruction_rules.h"
 #include "function_codegen.h"
@@ -27,7 +28,6 @@ extern int block_nesting_depth;
 extern short scope_initializer_counts[64];
 extern SdsTypeHeader function_type;
 
-SdsExpression **node_allocate(SdsExpression **output);
 extern SdsTokenReplay *token_recording_stream;
 extern unsigned int cxx_saved_member_replay[5];
 SdsTokenReplay *initialize_token_replay(SdsTokenReplay *stream);
@@ -100,7 +100,6 @@ extern char str_goto_label_was_not_defined[];
 int unlink_internal_symbol_from_hash(SdsSymbol *symbol);
 extern SdsNameListBlock *cxx_inline_fragments;
 extern SdsNameListBlock *cxx_inline_scope_markers;
-SdsExpression *make_int_constant(unsigned int);
 void *cxx_store_default_argument(SdsSymbol *expression_record, SdsSymbol *declaration, SdsNameListBlock **expression_blocks, SdsNameListBlock **scope_blocks, int argument_index, int existing_count);
 
 extern SdsSymbol *cxx_inline_method_static_record;
@@ -157,7 +156,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
   while ( block_nesting_depth-- );
   copy_type_header(&saved_function_state.type.kind_qualifiers, &function_type.kind_qualifiers);
   save_action_context((SdsBasicBlock *)current_block, &saved_action_context);
-  node_allocate(&output);
+  output = allocate_expression();
   if ( definition_token == 77 )
     definition_token = 0;
   if ( use_saved_tokens )

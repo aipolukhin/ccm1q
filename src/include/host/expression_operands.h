@@ -19,6 +19,11 @@ SdsExpression *cxx_copy_stable_object_expression(const void *source);
 SdsExpression *decay_operand(void *operand_record);
 int constant_condition(SdsExpression *condition, unsigned char *truth_value);
 
+SdsExpression *allocate_expression(void);
+SdsExpression *make_int_constant(int value);
+SdsExpression *make_binary_expression(int opcode, SdsExpression *left, SdsExpression *right);
+SdsExpression *make_shift_expression(int opcode, SdsExpression *value, SdsExpression *count);
+SdsExpression *multiply_by_constant(SdsExpression *constant, SdsExpression *operand);
 SdsExpression *make_typed_constant(unsigned int value, const void *type_header);
 SdsExpression *make_comma_expression(int opcode, void *left_operand, void *right_operand);
 SdsExpression *make_logical_not(void *operand_record);

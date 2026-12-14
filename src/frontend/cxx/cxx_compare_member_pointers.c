@@ -1,5 +1,6 @@
 /* Normalize compatible pointer operands and lower member-pointer comparisons before generic comparison construction. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -12,7 +13,6 @@ int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 char ccm_raw_template_message(char *message);
-SdsExpression *make_int_constant(unsigned int value);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *cxx_build_member_pointer_comparison(int comparison, SdsExpression *left, SdsExpression *right);
 int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExpression **left, SdsTypeHeader *right_type, SdsExpression **right);

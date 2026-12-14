@@ -8,7 +8,6 @@ extern SdsTypeHeader int_type_header;
 int constant_is_nonzero(int node_address);
 int ccm_raw_template_message(char *message);
 extern char str_cannot_test_non_scalar_type[];
-int make_int_constant(int value);
 unsigned int header_is_scalar(unsigned char *header);
 
 SdsExpression *make_logical_not(void *operand)
@@ -16,7 +15,7 @@ SdsExpression *make_logical_not(void *operand)
   SdsExpression *node = decay_operand(operand);
   if (!header_is_scalar(&node->type_header.kind_qualifiers)) {
     ccm_raw_template_message(str_cannot_test_non_scalar_type);
-    return (SdsExpression *)make_int_constant(0);
+    return make_int_constant(0);
   }
 
   if (node->opcode == EXPR_CONSTANT && !(node->flags & EXPR_STACK_OFFSET)) {

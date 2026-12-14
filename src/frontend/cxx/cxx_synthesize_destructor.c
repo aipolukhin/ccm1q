@@ -21,7 +21,6 @@ extern char str_ivbp[];
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
 unsigned int cxx_call_operator_delete(SdsExpression *node, SdsFunctionDescriptor *descriptor);
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader void_type_header;
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);

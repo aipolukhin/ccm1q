@@ -138,7 +138,7 @@ void repl_auto(
           report_internal_error(str_repl_auto_bad_optimization);
         node = make_register_node(location_value, &variable->type_header);
         node = backend_convert_expression_type(node, &load_parent->type_header);
-        copy_expression_record((ccm1q_expression_view *)load_parent, (const ccm1q_expression_view *)node);
+        copy_expression_record((SdsExpression *)load_parent, (const SdsExpression *)node);
       }
       address_owner = (void *)address_node->rewrite_owner;
       event_handle = get_act_handle(event_index);
@@ -159,7 +159,7 @@ void repl_auto(
         if ( load_parent )
           load_parent->flags |= auto_load_flags;
         node = (SdsExpression *)frame_off(address_offset + location_value, (int)&variable->type_header);
-        copy_expression_record((ccm1q_expression_view *)address_node, (const ccm1q_expression_view *)node);
+        copy_expression_record((SdsExpression *)address_node, (const SdsExpression *)node);
       }
       else
       {

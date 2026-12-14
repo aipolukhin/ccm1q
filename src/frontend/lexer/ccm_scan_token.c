@@ -20,10 +20,10 @@ int line_comments_allowed(void);
 int src_push(int);
 extern int newline_seen;
 int scan_quoted_literal(int, int, int);
-char copy_quoted_literal(const ccm1q_scanner_token_view *token, int delimiter, int wide_literal);
+char copy_quoted_literal(const SdsScannedTokenText *token, int delimiter, int wide_literal);
 extern char identifier_extra_char;
 short scan_number_token(int, char C);
-int copy_number_text(const ccm1q_scanner_token_view *token, int first_character);
+int copy_number_text(const SdsScannedTokenText *token, int first_character);
 extern char scanning_header_name;
 int dialect_option(void);
 void out_token(unsigned int *token);
@@ -131,7 +131,7 @@ check_wide_literal:
           finish_token_text(after_l == '"' ? TOKEN_STRING_LITERAL : TOKEN_CHARACTER_LITERAL);
           return record->code;
         }
-        copy_quoted_literal((const ccm1q_scanner_token_view *)token, after_l, 1);
+        copy_quoted_literal(record, after_l, 1);
       }
       src_push(after_l);
 scan_token_body:
@@ -166,7 +166,7 @@ scan_token_body:
       }
       if ( mode )
         return scan_number_token((int)token, ch);
-      copy_number_text((const ccm1q_scanner_token_view *)token, ch);
+      copy_number_text(record, ch);
     }
     if ( scanning_header_name && (ch == 34 || ch == 60) )
       break;
@@ -178,7 +178,7 @@ scan_token_body:
         finish_token_text(ch == '"' ? TOKEN_STRING_LITERAL : TOKEN_CHARACTER_LITERAL);
         return record->code;
       }
-      copy_quoted_literal((const ccm1q_scanner_token_view *)token, ch, 0);
+      copy_quoted_literal(record, ch, 0);
     }
     else
     {

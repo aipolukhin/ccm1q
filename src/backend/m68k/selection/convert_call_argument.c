@@ -14,7 +14,6 @@ void cxx_check_member_function_address(SdsExpression *, int, int);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
-int make_int_constant(int);
 int argument_promotion_code(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int ccm_raw_template_message(char *Source);
@@ -106,7 +105,7 @@ SdsExpression *convert_call_argument(
         copy_type_header(&argument_type, &formal_record->type_header.kind_qualifiers);
         argument_tree = convert_for_assignment(&argument_type, argument_tree, *argument_ordinal);
         if ( !argument_tree )
-          argument_tree = (SdsExpression *)make_int_constant(0);
+          argument_tree = make_int_constant(0);
       }
     }
     argument_header = &argument_tree->type_header;
@@ -119,7 +118,7 @@ SdsExpression *convert_call_argument(
     else if ( header_is_void(argument_header) )
     {
       ccm_raw_template_message(str_argument_cannot_be_void);
-      argument_tree = (SdsExpression *)make_int_constant(0);
+      argument_tree = make_int_constant(0);
     }
     copy_type_header(&argument_type, argument_tree);
     bytes_before = *argument_bytes;

@@ -9,7 +9,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
 SdsExpression *make_variable_node(int);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int *);
 int check_const_assignments(int);
 int effects_of(int);

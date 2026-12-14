@@ -2,12 +2,11 @@
 #include "expression_operands.h"
 #include "record_copy.h"
 
-SdsExpression **node_allocate(SdsExpression **output);
 void normalize_constant(SdsExpression *node);
 SdsExpression *make_typed_constant(unsigned int value, const void *source_type)
 {
   SdsExpression *allocated;
-  SdsExpression *node = *node_allocate(&allocated);
+  SdsExpression *node = (allocated = allocate_expression());
 
   node->opcode = EXPR_CONSTANT;
   node->value_or_left = value;

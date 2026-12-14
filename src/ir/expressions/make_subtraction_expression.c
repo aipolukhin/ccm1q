@@ -14,7 +14,6 @@ int make_division_expression(SdsExpression *node, SdsExpression *, int);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int ccm_raw_template_message(char *Source);
 extern char str_cannot_subtract_pointers_to_diff[];
-int make_int_constant(int);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 unsigned int make_negate(SdsExpression *node);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
@@ -79,7 +78,7 @@ SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *
     else
     {
       ccm_raw_template_message(str_cannot_subtract_pointers_to_diff);
-      return (SdsExpression *)make_int_constant(0);
+      return make_int_constant(0);
     }
   }
   else
@@ -103,7 +102,7 @@ SdsExpression *make_subtraction_expression(SdsExpression *first, SdsExpression *
     else
     {
       report_error_with_text(str_invalid_type_for, (int)str_op_sub);
-      return (SdsExpression *)make_int_constant(0);
+      return make_int_constant(0);
     }
   }
 }

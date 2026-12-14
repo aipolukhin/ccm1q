@@ -4,7 +4,6 @@
 
 SdsSymbol *first_constructor_record(SdsSymbol *);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 int cxx_has_virtual_base(SdsSymbol *);
 int check_const_assignments(int);

@@ -7,7 +7,7 @@
 SdsAction *add_svstk_push(int, int);
 void reset_expression_rewrite_state(int);
 SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *, SdsAction *);
-int bbl_ebcc(int, ccm1q_expression_view *, unsigned int *);
+int bbl_ebcc(int, SdsExpression *, unsigned int *);
 int bbl_beg(int);
 int bbl_aexp(int, SdsExpression *);
 int ccm1q_record_existing(int);
@@ -50,7 +50,7 @@ SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction
         continuation_block = bbl_split(block, split_item);
         push_type = argument->type_header;
         negated_test = make_logical_not(pushed->left_operand);
-        test_jump = bbl_ebcc((int)block, (ccm1q_expression_view *)negated_test, &false_block);
+        test_jump = bbl_ebcc((int)block, (SdsExpression *)negated_test, &false_block);
         then_block = bbl_beg(false_block);
         pushed_value = make_unary_node(EXPR_PUSH_ARGUMENT, pushed->right_operand, &push_type);
         then_block = bbl_aexp(then_block, pushed_value);

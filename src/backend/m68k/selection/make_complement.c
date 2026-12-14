@@ -9,7 +9,6 @@ void normalize_constant(SdsExpression *node);
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char complement_diagnostic_operator[];
-int make_int_constant(int);
 SdsExpression *make_complement(SdsExpression *node)
 {
   SdsTypeHeader complement_type;
@@ -38,7 +37,7 @@ SdsExpression *make_complement(SdsExpression *node)
   else
   {
     report_error_with_text(str_invalid_type_for, (int)complement_diagnostic_operator);
-    return (SdsExpression *)make_int_constant(0);
+    return make_int_constant(0);
   }
   return converted_operand;
 }

@@ -19,11 +19,9 @@ unsigned int add_data_pad(int, int);
 extern char str_initstr_bckwrd[];
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
-SdsExpression **node_allocate(SdsExpression **output);
 SdsExpression *parse_initializer_element(void);
 int ccm_raw_template_message(char *Source);
 extern char str_field_initializer_must_be_consta[];
-int make_int_constant(int);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
@@ -112,12 +110,12 @@ void initialize_struct(SdsTypeHeader *struct_type)
             pending_word = 0;
           pending_word_bytes = field_width;
           member_taken = 1;
-          node_allocate(&node_mark);
+          node_mark = allocate_expression();
           field_value = parse_initializer_element();
           if ( !expression_is_literal(field_value) )
           {
             ccm_raw_template_message(str_field_initializer_must_be_consta);
-            field_value = (SdsExpression *)make_int_constant(0);
+            field_value = make_int_constant(0);
           }
           field_value = backend_convert_expression_type(field_value, &field_type);
           unsigned int field_mode = ccm_header_mode_word(&member_type);

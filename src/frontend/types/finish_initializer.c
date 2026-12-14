@@ -19,7 +19,6 @@ SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *);
 extern int initializer_symbol;
 void add_or_note_expression(int);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 void finish_initializer(void)

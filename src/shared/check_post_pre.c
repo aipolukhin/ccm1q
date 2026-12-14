@@ -17,7 +17,6 @@ extern FILE debug_output_file;
 extern char address_update_after_trace_end[];
 extern char str_no_match_en[];
 extern char address_update_before_trace_end[];
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsInstructionRule *operand_decrement_in_place_or_increment_in_place_rules;
@@ -29,12 +28,12 @@ int check_post_pre(void)
   SdsExpression *step_back_constant;
   SdsExpression *stepped_back;
   SdsExpression *step_constant;
-  ccm1q_expression_view swap_buffer;
-  ccm1q_expression_view *increment_view;
-  ccm1q_expression_view *read_view;
+  SdsExpression swap_buffer;
+  SdsExpression *increment_view;
+  SdsExpression *read_view;
   SdsTypeHeader target_type;
   SdsExpression *step_node;
-  ccm1q_expression_view *read_node;
+  SdsExpression *read_node;
   SdsExpression *node;
   SdsPendingAddressIncrement *pending_increment;
 
@@ -45,7 +44,7 @@ int check_post_pre(void)
       lib_printf(str_check_post_pre_begin);
     for ( pending_increment = reset_counter_once(0); pending_increment; pending_increment = pending_increment->next )
     {
-      read_node = (ccm1q_expression_view *)pending_increment->indirection->value_or_left;
+      read_node = (SdsExpression *)pending_increment->indirection->value_or_left;
       node = backend_copy_expression_node(read_node);
       if ( (pending_increment->flags & SDS_INCREMENT_BACKWARD) != 0 )
         node->opcode = EXPR_DECREMENT_IN_PLACE;
@@ -62,7 +61,7 @@ int check_post_pre(void)
           print_hex_word(&debug_output_file, (int)pending_increment->indirection);
           lib_printf(address_update_after_trace_end);
         }
-        increment_view = (ccm1q_expression_view *)node;
+        increment_view = (SdsExpression *)node;
         read_view = read_node;
         node->value_or_left = (unsigned int)node;
         copy_expression_record(&swap_buffer, increment_view);
@@ -89,7 +88,7 @@ int check_post_pre(void)
           stepped_back = make_addition_expression(node, step_back_constant);
           node = backend_convert_expression_type(stepped_back, &target_type);
         }
-        copy_expression_record(read_node, (const ccm1q_expression_view *)node);
+        copy_expression_record(read_node, (const SdsExpression *)node);
         pending_increment->flags |= SDS_INCREMENT_EXPANDED;
       }
     }

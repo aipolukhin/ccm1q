@@ -8,7 +8,7 @@ extern unsigned int initializer_offset;
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 extern SdsSymbol *initializer_symbol;
 SdsExpression *make_address_of_function(int);
-ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
 extern int cxx_temporaries_pending;
 extern int initializer_has_code;

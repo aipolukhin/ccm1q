@@ -88,8 +88,7 @@ SdsExpression *parse_parenthesized_condition(int flags);
 void cxx_convert_condition(SdsExpression **, char);
 int report_syntax_error(char *Source);
 extern char str_missing_while_for_do_stateme[];
-SdsExpression *make_int_constant(unsigned int);
-int bb_ebcc(ccm1q_expression_view *);
+int bb_ebcc(SdsExpression *);
 SdsAction *add_scope_begin(void);
 extern SdsSymbol *internal_symbol_tail;
 int peek_token(void);
@@ -539,7 +538,7 @@ static unsigned int parse_do_statement(unsigned int statement_flags)
     do_back_target = branch_block;
     do_test_negated = make_logical_not(condition);
     do_test_condition = make_logical_not(do_test_negated);
-    do_back_branch = bb_ebcc((ccm1q_expression_view *)do_test_condition);
+    do_back_branch = bb_ebcc((SdsExpression *)do_test_condition);
     set_jump_target(do_back_branch, do_back_target);
     break_jumps.target = (SdsSourceFlowBlock *)bb_beg();
     patch_jumps(&break_jumps);
@@ -802,7 +801,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
       for_back_target = join_block;
       for_back_negated = make_logical_not(condition);
       for_back_condition = make_logical_not(for_back_negated);
-      for_back_branch = bb_ebcc((ccm1q_expression_view *)for_back_condition);
+      for_back_branch = bb_ebcc((SdsExpression *)for_back_condition);
       set_jump_target(for_back_branch, for_back_target);
     }
     break_jumps.target = (SdsSourceFlowBlock *)bb_beg();
@@ -918,7 +917,7 @@ static unsigned int parse_if_statement(unsigned int statement_flags)
     else
     {
       if_false_condition = make_logical_not(condition);
-      branch_block = bb_ebcc((ccm1q_expression_view *)if_false_condition);
+      branch_block = bb_ebcc((SdsExpression *)if_false_condition);
     }
     bb_beg();
   }
@@ -1329,7 +1328,7 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
       while_body_block = (int)current_block;
       while_test_negated = make_logical_not(condition);
       while_test_condition = make_logical_not(while_test_negated);
-      while_test_branch = bb_ebcc((ccm1q_expression_view *)while_test_condition);
+      while_test_branch = bb_ebcc((SdsExpression *)while_test_condition);
       set_jump_target(while_test_branch, while_body_block);
     }
     if ( (while_flags & SDS_PARSE_NO_ACTIONS) == 0 )
@@ -1385,7 +1384,7 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
       while_back_target = branch_block;
       while_back_negated = make_logical_not(condition);
       while_back_condition = make_logical_not(while_back_negated);
-      while_back_branch = bb_ebcc((ccm1q_expression_view *)while_back_condition);
+      while_back_branch = bb_ebcc((SdsExpression *)while_back_condition);
       set_jump_target(while_back_branch, while_back_target);
     }
     if ( (while_flags & SDS_PARSE_NO_ACTIONS) == 0 )

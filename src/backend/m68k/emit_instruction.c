@@ -58,7 +58,6 @@ extern char str_inst_no_match_and_not_crunched[];
 SdsInstructionRule *select_push_operand_rule(void);
 extern char str_inst_notcrunched[];
 extern char str_inst_no_match_or_almost_match_f[];
-int split_compound_assignment(SdsExpression *);
 extern char str_inst_last_gasp_try_moving_to_me[];
 void backend_materialize_expression(SdsExpression *node, int mode);
 int is_direct_operand_opcode(int);

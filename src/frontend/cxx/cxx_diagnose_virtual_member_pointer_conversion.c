@@ -1,5 +1,6 @@
 /* Declare the conversion helper on demand and diagnose unsupported conversions. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
@@ -20,7 +21,6 @@ extern SdsTypeHeader member_pointer_helper_function_type;
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 char ccm_raw_template_message(char *Source);
 extern char str_member_pointer_conversion_not_im[];
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *temporary, SdsSymbol *source_class, SdsSymbol *target_class, SdsTypeHeader *storage_type)
 {
 

@@ -10,7 +10,7 @@ int src_push(int character);
 extern unsigned char identifier_extra_char;
 extern int ctype_maximum_bytes;
 int lib_isctype(int character, int flags);
-int copy_number_text(const ccm1q_scanner_token_view *token, int first_character)
+int copy_number_text(const SdsScannedTokenText *token, int first_character)
 {
     out_align(scanner_token_source_line(token));
     out_char(first_character);

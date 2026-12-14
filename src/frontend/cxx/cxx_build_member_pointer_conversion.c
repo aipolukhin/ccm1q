@@ -14,9 +14,9 @@ SdsExpression *cxx_member_address(SdsExpression *expression);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 extern SdsTypeHeader *sizeof_result_type;
-ccm1q_expression_view *make_addition_expression(ccm1q_expression_view *first, ccm1q_expression_view *second);
+SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
@@ -141,7 +141,7 @@ SdsExpression *cxx_build_member_pointer_conversion(
     source_first_field = (SdsExpression *)cxx_make_offset_argument_pair(operand_address_for_first_field, operand_first_offset, source_first_type);
     source_field_value = make_indirection(source_first_field);
     first_adjustment_constant = make_typed_constant(first_adjustment, sizeof_result_type);
-    adjusted_first_field = (SdsExpression *)make_addition_expression((ccm1q_expression_view *)source_field_value, (ccm1q_expression_view *)first_adjustment_constant);
+    adjusted_first_field = (SdsExpression *)make_addition_expression((SdsExpression *)source_field_value, (SdsExpression *)first_adjustment_constant);
     store_first_field = make_assignment(EXPR_ASSIGN, target_lvalue, adjusted_first_field);
     storage_fields = (unsigned int *)*storage_fields;
     byte_offset = storage_fields[1];
@@ -171,7 +171,7 @@ SdsExpression *cxx_build_member_pointer_conversion(
         virtual_index_test = copy_expression_tree(source_field_value);
         first_field_assignment = store_first_field;
         virtual_delta = make_typed_constant(second_adjustment, sizeof_result_type);
-        adjusted_second_field = (SdsExpression *)make_addition_expression((ccm1q_expression_view *)source_field_value, (ccm1q_expression_view *)virtual_delta);
+        adjusted_second_field = (SdsExpression *)make_addition_expression((SdsExpression *)source_field_value, (SdsExpression *)virtual_delta);
         store_adjusted_second_field = make_assignment(EXPR_ASSIGN, target_lvalue, adjusted_second_field);
         simple_adjustment_branch = make_conditional(virtual_index_test, store_adjusted_second_field, first_field_assignment);
         append_expression_sequence(&sequence, simple_adjustment_branch);
@@ -208,7 +208,7 @@ SdsExpression *cxx_build_member_pointer_conversion(
     untyped_operand = backend_copy_expression_node(operand);
     copy_type_header(untyped_operand, sizeof_result_type);
     adjustment_constant = make_typed_constant(first_adjustment, sizeof_result_type);
-    adjusted_value = (SdsExpression *)make_addition_expression((ccm1q_expression_view *)untyped_operand, (ccm1q_expression_view *)adjustment_constant);
+    adjusted_value = (SdsExpression *)make_addition_expression((SdsExpression *)untyped_operand, (SdsExpression *)adjustment_constant);
     simple_assignment = make_assignment(EXPR_ASSIGN, temporary, adjusted_value);
     temporary = copy_expression_tree(temporary);
     copy_type_header(temporary, &field_pointer_type);

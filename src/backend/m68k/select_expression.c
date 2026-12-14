@@ -92,7 +92,6 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int);
 extern char str_crunch_3[];
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
 int rputs(const char *, FILE *File);
-SdsExpression *make_int_constant(unsigned int);
 int ccm_new_internal_name_id(void);
 void *negate_in_place(void *);
 void jump_on_condition(int, int, char *Source);

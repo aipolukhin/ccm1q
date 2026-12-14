@@ -21,7 +21,6 @@ int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, 
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 int cxx_default_construct_array(int destination_object, SdsTypeHeader *array_type, int construction_mode);
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 int cxx_has_virtual_base(SdsSymbol *class_or_base);
 int check_const_assignments(int);

@@ -37,7 +37,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
-SdsExpression *make_binary_expression(int operation, SdsExpression *left, SdsExpression *right);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);

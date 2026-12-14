@@ -41,7 +41,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
         return 0;
     }
 
-    ccm1q_symbol_view *original = (ccm1q_symbol_view *)struct_descriptor(type_header);
+    SdsSymbol *original = (SdsSymbol *)struct_descriptor(type_header);
     if (original->name[0])
     {
         if (lib_strcmp(original->name, &identifier_text))
@@ -56,7 +56,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
                 ccm_create_internal_symbol(&alias_address, &identifier_text, record_class, 0);
             else
                 new_scoped_symbol((int *)&alias_address, &identifier_text, record_class);
-            ccm1q_symbol_view *alias = (ccm1q_symbol_view *)alias_address;
+            SdsSymbol *alias = (SdsSymbol *)alias_address;
             alias->payload = 0;
             alias->flags |= 0x4008u;
             copy_type_header(&alias->type_header, (const unsigned int *)type_header);
@@ -67,7 +67,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
         return 0;
 
     int *active_tag_slot = (int *)cxx_class_flags;
-    ccm1q_symbol_view *previous = (ccm1q_symbol_view *)*active_tag_slot;
+    SdsSymbol *previous = (SdsSymbol *)*active_tag_slot;
     if (original != previous)
         report_internal_error(str_tag_not_found_for_typd);
 
@@ -81,12 +81,12 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
         lib_strcat(internal_name, &identifier_text);
         new_scoped_symbol(&replacement_address, internal_name, 0);
     }
-    ccm1q_symbol_view *replacement = (ccm1q_symbol_view *)replacement_address;
+    SdsSymbol *replacement = (SdsSymbol *)replacement_address;
     replace_descriptor(cxx_class_flags, replacement_address, (int)previous);
     *(int *)cxx_class_flags = replacement_address;
     replacement->next = previous->next;
     replacement->payload = previous->payload;
-    replacement->scope_id = previous->scope_id;
+    replacement->lookup_scope = previous->lookup_scope;
     replacement->record_class = previous->record_class;
     replacement->flags = previous->flags;
     if (!compiler_options.dialect)
@@ -96,16 +96,16 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
     }
 
     set_derivation_at(type_header, 0, 0, replacement_address);
-    ccm1q_symbol_view *alias = (ccm1q_symbol_view *)typedef_record;
+    SdsSymbol *alias = (SdsSymbol *)typedef_record;
     *typedef_record = 0;
     internal_symbol_tail = (int)typedef_record;
     copy_type_header(&alias->type_header, (const unsigned int *)type_header);
 
-    ccm1q_symbol_view *record = replacement->next;
+    SdsSymbol *record = replacement->next;
     if (replacement->record_class == ENUM_TAG)
     {
         if (record->record_class == MEMBER_RECORD)
-            set_derivation_at((SdsTypeHeader *)&record->type_header, 0, 0, replacement_address);
+            set_derivation_at(&record->type_header, 0, 0, replacement_address);
     }
     else if (compiler_options.dialect)
     {
@@ -120,7 +120,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
                 --nesting_depth;
             if (!nesting_depth && (record_class == STRUCT_END || record_class == UNION_END || record_class == RELATED_TYPE)
                 && *(const unsigned char *)&record->type_header)
-                set_derivation_at((SdsTypeHeader *)&record->type_header, 0, 0, replacement_address);
+                set_derivation_at(&record->type_header, 0, 0, replacement_address);
             record = record->next;
         }
     }

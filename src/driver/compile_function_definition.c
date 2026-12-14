@@ -40,7 +40,6 @@ SdsPendingAddressIncrement *reset_counter_once(int reset);
 extern char has_inline_asm;
 extern int function_call_count;
 extern char shift_registers;
-SdsExpression **node_allocate(SdsExpression **output);
 int exchange_unit_flag(char);
 extern unsigned int scratch_registers_used;
 extern SdsTypeHeader function_type;
@@ -905,7 +904,7 @@ char compile_function_definition(SdsTypeHeader *declarator_type, int storage_cla
   has_inline_asm = 0;
   function_call_count = 0;
   shift_registers = 0;
-  node_allocate(&memory_mark);
+  memory_mark = allocate_expression();
   is_interrupt = exchange_unit_flag(0);
   scratch_registers_used = 0;
   if ( storage_class == TOKEN_KEYWORD_EXTERN )

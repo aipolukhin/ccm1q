@@ -16,8 +16,8 @@ int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_lshift;
 extern char str_op_rshift;
-int make_int_constant(int);
-int make_shift_expression(int shift_opcode, SdsTypeHeader *value_operand, SdsTypeHeader *count_operand)
+SdsExpression *make_shift_expression(int shift_opcode, SdsExpression *value_operand,
+                                     SdsExpression *count_operand)
 {
   SdsTypeHeader promoted_type;
   SdsExpression *count_node;
@@ -36,46 +36,46 @@ int make_shift_expression(int shift_opcode, SdsTypeHeader *value_operand, SdsTyp
     converted_count = backend_convert_expression_type(decayed_count, &shift_count_type);
     count_node = converted_count;
     if ( promoted_value->opcode != EXPR_CONSTANT
-      || (promoted_value->flags & 8) != 0
+      || (promoted_value->flags & EXPR_STACK_OFFSET) != 0
       || count_node->opcode != EXPR_CONSTANT
-      || (count_node->flags & 8) != 0 )
+      || (count_node->flags & EXPR_STACK_OFFSET) != 0 )
     {
-      if ( count_node->opcode != EXPR_CONSTANT || (count_node->flags & 8) != 0 || count_node->value_or_left )
-        return (int)make_binary_node(shift_opcode, promoted_value, converted_count, &promoted_type);
+      if ( count_node->opcode != EXPR_CONSTANT || (count_node->flags & EXPR_STACK_OFFSET) != 0 || count_node->constant_word )
+        return make_binary_node(shift_opcode, promoted_value, converted_count, &promoted_type);
       else
-        return (int)promoted_value;
+        return promoted_value;
     }
     else
     {
-      if ( count_node->value_or_left >= 0x20 )
+      if ( count_node->constant_word >= 0x20 )
       {
         report_warning_with_value(str_shift_amount_should_be_between_0, 31);
-        count_node->value_or_left = (signed int)count_node->value_or_left % 64;
-        if ( (count_node->value_or_left & 0x80000000) == 0 )
+        count_node->constant_word = (signed int)count_node->constant_word % 64;
+        if ( (count_node->constant_word & 0x80000000) == 0 )
         {
-          if ( (int)count_node->value_or_left > 32 )
-            count_node->value_or_left = 32;
+          if ( (int)count_node->constant_word > 32 )
+            count_node->constant_word = 32;
         }
         else
         {
-          count_node->value_or_left = 0;
+          count_node->constant_word = 0;
         }
       }
       if ( shift_opcode == EXPR_SHIFT_LEFT )
       {
-        promoted_value->value_or_left <<= (unsigned char)count_node->value_or_left;
+        promoted_value->constant_word <<= (unsigned char)count_node->constant_word;
       }
-      else if ( (promoted_type.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) != 0 || (promoted_value->value_or_left & 0x80000000) == 0 )
+      else if ( (promoted_type.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) != 0 || (promoted_value->constant_word & 0x80000000) == 0 )
       {
-        promoted_value->value_or_left >>= (unsigned char)count_node->value_or_left;
+        promoted_value->constant_word >>= (unsigned char)count_node->constant_word;
       }
       else
       {
-        promoted_value->value_or_left = (signed int)promoted_value->value_or_left >> (unsigned char)count_node->value_or_left;
-        promoted_value->value_or_left |= ~low_bit_masks[32 - count_node->value_or_left];
+        promoted_value->constant_word = (signed int)promoted_value->constant_word >> (unsigned char)count_node->constant_word;
+        promoted_value->constant_word |= ~low_bit_masks[32 - count_node->constant_word];
       }
       normalize_constant(promoted_value);
-      return (int)promoted_value;
+      return promoted_value;
     }
   }
   else

@@ -28,7 +28,6 @@ void cxx_mark_inline_arguments(const SdsExpression *, SdsSymbol *const *, int *,
 int make_temporary(SdsTypeHeader *);
 int cxx_copy_saved_argument_parameters(SdsSymbol *);
 SdsExpression *cxx_substitute_inline_arguments(SdsExpression *, SdsSymbol *const *, SdsExpression *const *, int, int *);
-SdsExpression *make_int_constant(unsigned int);
 extern SdsTypeHeader void_type_header;
 int derivation_has_kind8(SdsTypeHeader *);
 int cxx_argument_tree_count(const SdsExpression *);

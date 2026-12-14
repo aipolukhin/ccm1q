@@ -7,7 +7,7 @@ extern unsigned int register_masks[24];
 void ccm_release_tree_registers(int);
 int claim_reused_register(int claimed_node, short claimed_register, int keep_registers)
 {
-  SdsInstructionRuleView register_rule;
+  SdsInstructionRule register_rule;
   SdsExpression *node = (SdsExpression *)claimed_node;
 
   if ( !keep_registers )
@@ -16,11 +16,11 @@ int claim_reused_register(int claimed_node, short claimed_register, int keep_reg
     {
       register_rule.node_opcode = EXPR_REGISTER;
       register_rule.opcode_dependent_aux = claimed_register;
-      tmpreg((SdsInstructionRule *)&register_rule, 0);
+      tmpreg(&register_rule, 0);
     }
     ccm_release_tree_registers(claimed_node);
   }
   node->opcode = EXPR_REGISTER;
-  node->value_or_left = claimed_register;
+  node->register_id = claimed_register;
   return claimed_register;
 }

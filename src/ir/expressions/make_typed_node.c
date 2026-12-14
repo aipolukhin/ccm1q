@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 
-SdsExpression **node_allocate(SdsExpression **output);
 SdsExpression *make_typed_node(int opcode, SdsExpression *left, SdsExpression *right, unsigned int flags_or_third, SdsTypeHeader *result_type);
 
 SdsExpression *make_typed_node(
@@ -14,7 +14,7 @@ SdsExpression *make_typed_node(
   SdsExpression *output;
   SdsExpression *typed_node;
 
-  node_allocate(&output);
+  output = allocate_expression();
   typed_node = output;
   output->opcode = opcode;
   typed_node->value_or_left = (unsigned int)left;

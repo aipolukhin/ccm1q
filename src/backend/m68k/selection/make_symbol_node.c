@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 
-SdsExpression **node_allocate(SdsExpression **allocated);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *node);
 SdsExpression *make_symbol_node(SdsDerivationEntry *symbol, SdsTypeHeader *source)
 {
   SdsExpression *allocated;
-  SdsExpression *node = *node_allocate(&allocated);
+  SdsExpression *node = (allocated = allocate_expression());
 
   node->opcode = EXPR_SYMBOL;
   node->value_or_left = (unsigned int)symbol;

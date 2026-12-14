@@ -9,7 +9,6 @@ SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 int has_side_effects(int expression);
 int make_temporary(SdsTypeHeader *type_header);
-SdsExpression *make_int_constant(unsigned int value);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
 int check_const_assignments(int tree);
 int effects_of(int effects_expression);

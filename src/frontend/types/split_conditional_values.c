@@ -8,7 +8,7 @@
 
 SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *, SdsAction *);
 int bbl_aexp(int, SdsExpression *);
-int bbl_ebcc(int, ccm1q_expression_view *, unsigned int *);
+int bbl_ebcc(int, SdsExpression *, unsigned int *);
 int bbl_beg(int);
 int backend_type_class(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -104,7 +104,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
     *changed_flags |= 1u;
     continuation_block = bbl_split(*block_slot, split_item);
     negated_test = make_logical_not(tree_node->left_operand);
-    test_branch_block = bbl_ebcc((int)*block_slot, (ccm1q_expression_view *)negated_test, &test_false_block);
+    test_branch_block = bbl_ebcc((int)*block_slot, (SdsExpression *)negated_test, &test_false_block);
     then_block = bbl_beg(test_false_block);
     then_value = tree_node->right_operand;
     via_pointer = 0;

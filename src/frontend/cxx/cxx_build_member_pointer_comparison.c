@@ -19,7 +19,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *make_symbol_node(SdsDerivationEntry *entry, SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_comparison_expression(int comparison, SdsExpression *left, SdsExpression *right);
-SdsExpression *make_int_constant(unsigned int value);
 SdsExpression *make_conditional(SdsExpression *condition, SdsExpression *when_true, SdsExpression *when_false);
 SdsExpression *cxx_build_member_pointer_comparison(int comparison, SdsExpression *left, SdsExpression *right);
 

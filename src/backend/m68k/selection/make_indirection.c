@@ -6,7 +6,6 @@
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_raw_template_message(char *message);
 extern char str_cannot_access_zero_sized_object[];
-int make_int_constant(int value);
 int sizeof_units(SdsTypeHeader *type_header);
 extern char str_need_pointer_operand_for_o_3[];
 
@@ -15,7 +14,7 @@ SdsExpression *make_indirection(void *record)
   SdsExpression *pointer = decay_operand(record);
   if (!header_is_pointer(&pointer->type_header)) {
     ccm_raw_template_message(str_need_pointer_operand_for_o_3);
-    return (SdsExpression *)make_int_constant(0);
+    return make_int_constant(0);
   }
 
   SdsTypeHeader pointee_type;
@@ -26,5 +25,5 @@ SdsExpression *make_indirection(void *record)
     return make_unary_node(EXPR_INDIRECTION, pointer, &pointee_type);
 
   ccm_raw_template_message(str_cannot_access_zero_sized_object);
-  return (SdsExpression *)make_int_constant(0);
+  return make_int_constant(0);
 }

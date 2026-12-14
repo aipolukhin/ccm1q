@@ -32,7 +32,6 @@ int cxx_call_operator(SdsExpression **, unsigned char *);
 unsigned int apply_pending_indirection(SdsTypeHeader *, unsigned char *);
 extern char str_expected_function_to_left_of_par[];
 int unget_token(void);
-int make_int_constant(int);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_function(SdsTypeHeader *type_header);
@@ -268,7 +267,7 @@ parse_postfix_suffixes:
               {
                 ccm_raw_template_message(str_expected_function_to_left_of_par);
                 unget_token();
-                return (SdsTypeHeader *)make_int_constant(0);
+                return (SdsTypeHeader *)(int)make_int_constant(0);
               }
               if ( ((SdsExpression *)type_header)->opcode == EXPR_SYMBOL || ((SdsExpression *)type_header)->opcode == EXPR_PC_RELATIVE_SYMBOL )
                 found_symbol = (SdsSymbol *)((SdsExpression *)type_header)->value_or_left;
@@ -382,7 +381,7 @@ check_callable_type:
                 if ( compiler_options.dialect && token == TOKEN_ARROW && header_is_pointer(type_header) )
                 {
                   cxx_report_bad_member_access(source);
-                  source = (SdsTypeHeader *)make_int_constant(0);
+                  source = (SdsTypeHeader *)(int)make_int_constant(0);
                 }
                 else
                 {
@@ -391,7 +390,7 @@ check_callable_type:
                     copy_token_name();
                   else
                     unget_token();
-                  source = (SdsTypeHeader *)make_int_constant(0);
+                  source = (SdsTypeHeader *)(int)make_int_constant(0);
                 }
                 goto clear_overloaded_call_symbol;
               }
@@ -400,7 +399,7 @@ check_callable_type:
               {
                 ccm_raw_template_message(str_need_member_after_or);
                 unget_token();
-                source = (SdsTypeHeader *)make_int_constant(0);
+                source = (SdsTypeHeader *)(int)make_int_constant(0);
                 goto clear_overloaded_call_symbol;
               }
               if ( token == TOKEN_IDENTIFIER )
@@ -425,7 +424,7 @@ check_callable_type:
                 {
                   type_description = describe_type_text(&destination);
                   report_error_with_two_texts(str_has_no_member, type_description, (int)&identifier_text);
-                  source = (SdsTypeHeader *)make_int_constant(0);
+                  source = (SdsTypeHeader *)(int)make_int_constant(0);
                 }
                 goto clear_overloaded_call_symbol;
               }
@@ -444,7 +443,7 @@ parse_type_name_record:
                 if ( !compiler_options.dialect || !cxx_type_name_expression((SdsExpression **)&source, TOKEN_IDENTIFIER, found_symbol, inner_flags) )
                 {
                   ccm_raw_template_message(str_type_name_invalid_in_expression);
-                  source = (SdsTypeHeader *)make_int_constant(0);
+                  source = (SdsTypeHeader *)(int)make_int_constant(0);
                 }
 finish_primary_expression:
                 if ( compiler_options.dialect )
@@ -712,7 +711,7 @@ record_identifier_reference:
         goto dispatch_identifier_use;
       }
       unget_token();
-      source = (SdsTypeHeader *)make_int_constant(0);
+      source = (SdsTypeHeader *)(int)make_int_constant(0);
       ccm_raw_template_message(str_not_followed_by_identifier);
       goto parse_postfix_suffixes;
     case TOKEN_IDENTIFIER:
@@ -784,7 +783,7 @@ record_identifier_reference:
     case TOKEN_CHARACTER_LITERAL:
       char_count = 0;
       char_bits = 8 * char_type_width;
-      source = (SdsTypeHeader *)make_int_constant(0);
+      source = (SdsTypeHeader *)(int)make_int_constant(0);
       type_header = source;
       literal = (SdsExpression *)source;
       begin_char_constant();
@@ -823,7 +822,7 @@ record_identifier_reference:
       normalize_constant((SdsExpression *)type_header);
       goto parse_postfix_suffixes;
     case TOKEN_NUMBER_TEXT:
-      source = (SdsTypeHeader *)make_int_constant(0);
+      source = (SdsTypeHeader *)(int)make_int_constant(0);
       type_header = source;
       literal = (SdsExpression *)source;
       copy_number_token_text();
@@ -934,14 +933,14 @@ choose_integer_constant_type:
       else
       {
         ccm_raw_template_message(str_this_illegal_outside_nonstatic);
-        source = (SdsTypeHeader *)make_int_constant(0);
+        source = (SdsTypeHeader *)(int)make_int_constant(0);
       }
       goto parse_postfix_suffixes;
     default:
       if ( !compiler_options.dialect || !cxx_type_name_expression((SdsExpression **)&source, token, (SdsSymbol *)0, inner_flags) )
       {
         report_syntax_error(str_invalid_expression);
-        source = (SdsTypeHeader *)make_int_constant(1);
+        source = (SdsTypeHeader *)(int)make_int_constant(1);
       }
       goto parse_postfix_suffixes;
   }

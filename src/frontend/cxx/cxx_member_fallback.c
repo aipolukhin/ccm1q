@@ -1,12 +1,12 @@
 /* Synthesize a destructor call for a resolved destructor name
  * without a matching member. Then consume the empty argument list. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "scanner_tokens.h"
 
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *, SdsExpression *, char, int, unsigned int *);
-SdsExpression *make_int_constant(unsigned int);
 int expect_token(int);
 SdsExpression *cxx_member_fallback(SdsExpression *object)
 {

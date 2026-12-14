@@ -1,19 +1,16 @@
 /* Fold the unary operand into a binary or conditional expression
  * according to token precedence and the current C or C++ dialect. */
-#include "ccm1q_types.h"
+#include "compiler_records.h"
+#include "expression_operands.h"
 #include "compiler_operators.h"
 #include "options_file.h"
 
 typedef struct SdsExpression SdsExpression;
 
-ccm1q_expression_view *parse_unary(int parse_flags, ccm1q_u8 *pending_indirection);
-ccm1q_expression_view *parse_nested(int minimum_precedence, int parse_flags);
-ccm1q_expression_view *apply_pending_indirection(ccm1q_expression_view *node, ccm1q_u8 *pending_indirection);
-ccm1q_expression_view *make_assignment(int opcode, ccm1q_expression_view *left, ccm1q_expression_view *right);
-ccm1q_expression_view *make_binary_expression(int opcode, ccm1q_expression_view *left, ccm1q_expression_view *right);
-ccm1q_expression_view *make_conditional(ccm1q_expression_view *first, ccm1q_expression_view *second, ccm1q_expression_view *third);
-ccm1q_expression_view *make_logical_not(ccm1q_expression_view *node);
-ccm1q_expression_view *make_int_constant(int value);
+SdsExpression *parse_unary(int parse_flags, ccm1q_u8 *pending_indirection);
+SdsExpression *parse_nested(int minimum_precedence, int parse_flags);
+SdsExpression *apply_pending_indirection(SdsExpression *node, ccm1q_u8 *pending_indirection);
+SdsExpression *make_conditional(SdsExpression *first, SdsExpression *second, SdsExpression *third);
 SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_pointer, int through_pointer);
 unsigned int filter_operator_token(int minimum_precedence);
 int next_token(void);
@@ -25,15 +22,15 @@ int expect_token(int token);
 extern ccm1q_u8 no_effect_reported;
 extern ccm1q_u32 cxx_nested_expression_depth;
 
-ccm1q_expression_view *parse_operator(
+SdsExpression *parse_operator(
     int minimum_precedence, int parse_flags, ccm1q_u8 *pending_indirection);
-ccm1q_expression_view *parse_operator(
+SdsExpression *parse_operator(
     int minimum_precedence, int parse_flags, ccm1q_u8 *pending_indirection)
 {
-    ccm1q_expression_view *left;
-    ccm1q_expression_view *right;
-    ccm1q_expression_view *middle;
-    ccm1q_expression_view *converted;
+    SdsExpression *left;
+    SdsExpression *right;
+    SdsExpression *middle;
+    SdsExpression *converted;
     unsigned int token;
     int precedence;
     int node_opcode;
@@ -87,7 +84,7 @@ ccm1q_expression_view *parse_operator(
                     converted = make_logical_not(converted);
                     left = make_conditional(left, converted, middle);
                 } else if (token == TOKEN_DOT_STAR || token == TOKEN_ARROW_STAR) {
-                    left = (ccm1q_expression_view *)make_member_access((SdsExpression *)left, (SdsExpression *)right, token == TOKEN_ARROW_STAR);
+                    left = (SdsExpression *)make_member_access((SdsExpression *)left, (SdsExpression *)right, token == TOKEN_ARROW_STAR);
                 } else {
                     selected_opcode = node_opcode;
                     if (token == TOKEN_COMMA && (parse_flags & 2))

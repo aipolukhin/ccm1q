@@ -11,7 +11,7 @@ SdsSymbol *cxx_this_symbol(void);
 SdsExpression *make_variable_node(int symbol_entry);
 SdsExpression *cxx_build_vtable_initializers(SdsSymbol *class_record, SdsExpression *object);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
-int bb_ebcc(ccm1q_expression_view *condition);
+int bb_ebcc(SdsExpression *condition);
 int bb_beg(void);
 int bb_eret(SdsExpression *return_value);
 void set_jump_target(int branch, int target);
@@ -33,7 +33,7 @@ void cxx_begin_destructor_body(void)
 
     /* A null object takes the empty return block before the vtable changes. */
     SdsExpression *not_null = make_logical_not(is_null);
-    int body_branch = bb_ebcc((ccm1q_expression_view *)not_null);
+    int body_branch = bb_ebcc((SdsExpression *)not_null);
     bb_beg();
     bb_eret(0);
     bb_beg();

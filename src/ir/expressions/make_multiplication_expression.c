@@ -5,7 +5,6 @@
 
 int arithmetic_conversion_code(SdsTypeHeader *, SdsTypeHeader *);
 SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
-int multiply_by_constant(int constant, int operand);
 extern SdsInstructionRule *mul_bytes_rules[];
 extern SdsInstructionRule *mul_words_rules[];
 extern short ccm_type_widths[];
@@ -16,7 +15,6 @@ SdsExpression *make_binary_converted(int opcode, SdsExpression *left, SdsExpress
 int report_error_with_text(char *format, int);
 extern char str_invalid_type_for[];
 extern char str_op_mul[];
-int make_int_constant(int value);
 
 SdsExpression *make_multiplication_expression(SdsExpression *left, SdsExpression *right)
 {
@@ -27,7 +25,7 @@ SdsExpression *make_multiplication_expression(SdsExpression *left, SdsExpression
   if ( !common.kind_qualifiers )
   {
     report_error_with_text(str_invalid_type_for, (int)str_op_mul);
-    return (SdsExpression *)make_int_constant(0);
+    return make_int_constant(0);
   }
 
   int integer_product = ccm_header_is_integer(&common);
@@ -37,7 +35,7 @@ SdsExpression *make_multiplication_expression(SdsExpression *left, SdsExpression
   {
     SdsExpression *variable = backend_convert_expression_type(left_literal ? right : left, &common);
     SdsExpression *literal = backend_convert_expression_type(left_literal ? left : right, &common);
-    SdsExpression *product = (SdsExpression *)multiply_by_constant((int)literal, (int)variable);
+    SdsExpression *product = multiply_by_constant(literal, variable);
     if ( product )
       return product;
     left_literal = expression_is_literal(left);

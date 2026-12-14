@@ -55,7 +55,6 @@ int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, 
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
-SdsExpression *make_int_constant(unsigned int value);
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpression *initializer, int argument_index);
 int check_const_assignments(int tree);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);

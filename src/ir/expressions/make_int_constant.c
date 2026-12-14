@@ -1,15 +1,12 @@
-#include "compiler_abi.h"
-#include "compiler_operators.h"
+#include "expression_operands.h"
 
-SdsExpression **node_allocate(SdsExpression **output);
-int make_int_constant(int value)
+SdsExpression *make_int_constant(int value)
 {
-  SdsExpression *allocated;
-  SdsExpression *node = *node_allocate(&allocated);
+  SdsExpression *node = allocate_expression();
 
   node->opcode = EXPR_CONSTANT;
   node->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
   node->type_header.derivation_count = 0;
-  node->value_or_left = value;
-  return (int)allocated;
+  node->constant_word = (unsigned int)value;
+  return node;
 }

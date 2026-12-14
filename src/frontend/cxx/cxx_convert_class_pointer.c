@@ -29,7 +29,7 @@ int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed
 extern char str_cxxcast_base[];
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int has_side_effects(int);
-ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
+SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
 int cxx_convert_class_pointer(SdsExpression **expression_slot, SdsTypeHeader *target_type)
 {

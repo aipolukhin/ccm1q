@@ -21,7 +21,6 @@ extern char str_cannot_cast[];
 extern char cast_word_to[];
 extern char str_array_3[];
 extern char str_function_5[];
-SdsExpression *make_int_constant(unsigned int);
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_class(SdsTypeHeader *type_header);
@@ -372,7 +371,7 @@ convert_by_node_opcode:
                             converted_right = backend_convert_expression_type(node->right_operand, &work_type);
                             inner_node = make_binary_folded(opcode, inner_node, converted_right);
                             type_header = &node->type_header;
-                            copy_expression_record((ccm1q_expression_view *)node, (const ccm1q_expression_view *)inner_node);
+                            copy_expression_record((SdsExpression *)node, (const SdsExpression *)inner_node);
                           }
                           copy_type_header(type_header, &work_type);
                         }

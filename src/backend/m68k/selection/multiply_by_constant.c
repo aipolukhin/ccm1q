@@ -4,31 +4,29 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 
-unsigned int backend_type_size_bytes(int);
+int backend_type_size_bytes(SdsTypeHeader *type);
 extern int multiply_method_a;
 extern int multiply_method_b;
-unsigned int make_negate(int);
-unsigned int make_temporary(unsigned char *);
+SdsExpression *make_negate(SdsExpression *node);
+SdsExpression *make_temporary(SdsTypeHeader *type);
 extern char temporaries_closed;
-unsigned int has_side_effects(int);
-unsigned int make_int_constant(unsigned int);
-unsigned int make_shift_expression(int, int, int);
-unsigned int make_addition_expression(int, int);
+int has_side_effects(int);
+SdsExpression *make_addition_expression(SdsExpression *left, SdsExpression *right);
 int effects_of(int);
-int multiply_by_constant(int constant_node, int operand)
+SdsExpression *multiply_by_constant(SdsExpression *constant_node, SdsExpression *operand)
 {
-  int result;
-  int temporary_copy;
-  int add_shift_count;
-  int add_operand_copy;
-  int final_add_shift;
-  int sub_shift_count;
-  int sub_operand_copy;
-  int negated_operand;
-  int final_sub_shift;
+  SdsExpression *result;
+  SdsExpression *temporary_copy;
+  SdsExpression *add_shift_count;
+  SdsExpression *add_operand_copy;
+  SdsExpression *final_add_shift;
+  SdsExpression *sub_shift_count;
+  SdsExpression *sub_operand_copy;
+  SdsExpression *negated_operand;
+  SdsExpression *final_sub_shift;
   int nothing_subtracted;
-  unsigned char operand_type[8];
-  int operand_temporary;
+  SdsTypeHeader operand_type;
+  SdsExpression *operand_temporary;
   int add_terms;
   int term_limit;
   unsigned int bit;
@@ -39,18 +37,16 @@ int multiply_by_constant(int constant_node, int operand)
   int type_bytes;
   int multiplier_negative;
   int sub_terms;
-  int constant_view;
-  int product;
+  SdsExpression *product;
   int pending_shift;
   int magnitude;
-  int operand_effects;
+  SdsExpression *operand_effects;
 
-  constant_view = constant_node;
-  multiplier = ((const SdsExpression *)constant_node)->value_or_left;
+  multiplier = constant_node->constant_word;
   top_bit_position = 0;
   add_terms = 0;
   sub_terms = 0;
-  type_bytes = backend_type_size_bytes(constant_node);
+  type_bytes = backend_type_size_bytes(&constant_node->type_header);
   if ( type_bytes == 4 )
   {
     if ( compiler_options.multiply_32bit_term_limit )
@@ -109,25 +105,25 @@ int multiply_by_constant(int constant_node, int operand)
         bit >>= 1;
         --bit_position;
       }
-      const SdsExpression *multiplicand = (const SdsExpression *)operand;
+      const SdsExpression *multiplicand = operand;
       product = 0;
       if ( compiler_options.force_additive_constant_products || compiler_options.force_subtractive_constant_products || term_limit >= add_terms || term_limit >= sub_terms )
       {
         if ( temporaries_closed
           || !add_terms
           || !sub_terms
-          || !has_side_effects(operand)
+          || !has_side_effects((int)operand)
           && (multiplicand->opcode != EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)(multiplicand->left_operand)->opcode] & EXPR_CLASS_LEAF) != 0)
           && (multiplicand->opcode == EXPR_INDIRECTION || (backend_opcode_class_flags[(signed char)multiplicand->opcode] & EXPR_CLASS_LEAF) != 0) )
         {
-          product = (unsigned int)copy_expression_tree((const void *)operand);
+          product = copy_expression_tree(operand);
         }
         else
         {
-          copy_type_header(operand_type, (const void *)operand);
-          operand_temporary = make_temporary(operand_type);
-          temporary_copy = (unsigned int)copy_expression_tree((const void *)operand_temporary);
-          product = (int)make_assignment(EXPR_ASSIGN, (SdsExpression *)temporary_copy, (SdsExpression *)operand);
+          operand_type = operand->type_header;
+          operand_temporary = make_temporary(&operand_type);
+          temporary_copy = copy_expression_tree(operand_temporary);
+          product = make_assignment(EXPR_ASSIGN, temporary_copy, operand);
           operand = operand_temporary;
         }
         if ( !compiler_options.force_additive_constant_products && (compiler_options.force_subtractive_constant_products || sub_terms < add_terms) )
@@ -143,7 +139,7 @@ int multiply_by_constant(int constant_node, int operand)
             {
               sub_shift_count = make_int_constant(pending_shift);
               product = make_shift_expression(EXPR_SHIFT_LEFT, product, sub_shift_count);
-              sub_operand_copy = (unsigned int)copy_expression_tree((const void *)operand);
+              sub_operand_copy = copy_expression_tree(operand);
               negated_operand = make_negate(sub_operand_copy);
               product = make_addition_expression(product, negated_operand);
               pending_shift = 0;
@@ -169,7 +165,7 @@ int multiply_by_constant(int constant_node, int operand)
             {
               add_shift_count = make_int_constant(pending_shift);
               product = make_shift_expression(EXPR_SHIFT_LEFT, product, add_shift_count);
-              add_operand_copy = (unsigned int)copy_expression_tree((const void *)operand);
+              add_operand_copy = copy_expression_tree(operand);
               product = make_addition_expression(product, add_operand_copy);
               pending_shift = 0;
             }
@@ -193,10 +189,10 @@ int multiply_by_constant(int constant_node, int operand)
   }
   else
   {
-    operand_effects = effects_of(operand);
+    operand_effects = (SdsExpression *)effects_of((int)operand);
     result = make_int_constant(0);
     if ( operand_effects )
-      return (int)make_comma_expression(EXPR_COMMA, (SdsExpression *)operand_effects, (SdsExpression *)result);
+      return make_comma_expression(EXPR_COMMA, operand_effects, result);
   }
   return result;
 }

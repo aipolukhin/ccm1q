@@ -15,7 +15,7 @@ void set_jump_target(int, int);
 extern char str_bb_ebcc[];
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int return_third(int, int, int);
-int bb_ebcc(ccm1q_expression_view *condition)
+int bb_ebcc(SdsExpression *condition)
 {
   SdsExpression *temporary_copy;
   SdsExpression *saved_condition;
@@ -44,22 +44,22 @@ int bb_ebcc(ccm1q_expression_view *condition)
   {
     pending_effects = (SdsExpression *)condition->pending_effects;
     append_expression((int)current_block, condition->value_or_left);
-    comma_tail = (SdsExpression *)condition->high_word_or_right;
+    comma_tail = condition->right_operand;
     if ( pending_effects )
     {
       if ( comma_tail->pending_effects )
         pending_effects = make_comma_expression(EXPR_COMMA, (SdsExpression *)comma_tail->pending_effects, pending_effects);
       comma_tail->pending_effects = (unsigned int)pending_effects;
     }
-    return bb_ebcc((ccm1q_expression_view *)comma_tail);
+    return bb_ebcc((SdsExpression *)comma_tail);
   }
   else if ( condition_opcode == EXPR_CONDITIONAL || condition_opcode == EXPR_CONDITIONAL_EFFECTS )
   {
     if ( condition->pending_effects )
       report_internal_error(str_bb_ebcc_unexpected_side);
-    test_jump = bb_ebcc((ccm1q_expression_view *)condition->value_or_left);
+    test_jump = bb_ebcc(condition->left_operand);
     bb_beg();
-    else_jump = bb_ebcc((ccm1q_expression_view *)condition->third_or_mode);
+    else_jump = bb_ebcc(condition->third_operand);
     bb_beg();
     else_exit = ccm1q_record_existing((int)current_block);
     bb_beg();
@@ -67,7 +67,7 @@ int bb_ebcc(ccm1q_expression_view *condition)
     true_jump = ccm1q_record_existing((int)current_block);
     bb_beg();
     set_jump_target(test_jump, (int)current_block);
-    then_jump = bb_ebcc((ccm1q_expression_view *)condition->high_word_or_right);
+    then_jump = bb_ebcc(condition->right_operand);
     bb_beg();
     set_jump_target(else_jump, true_block);
     set_jump_target(else_exit, (int)current_block);

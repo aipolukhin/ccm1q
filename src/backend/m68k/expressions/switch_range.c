@@ -24,7 +24,7 @@ int switch_range(SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range)
   SdsExpression *limit_constant;
   SdsInstructionRule *switch_rule;
   SdsExpression *converted_selector;
-  ccm1q_expression_view *source;
+  SdsExpression *source;
   unsigned int new_mask;
   unsigned int high_bound;
   unsigned int old_mask;
@@ -42,8 +42,8 @@ int switch_range(SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range)
       .kind_qualifiers = enum_kind_code(type_header)
     };
     tree_copy = copy_expression_tree((unsigned int *)node);
-    source = (ccm1q_expression_view *)backend_convert_expression_type(tree_copy, &target_type);
-    copy_expression_record((ccm1q_expression_view *)node, source);
+    source = (SdsExpression *)backend_convert_expression_type(tree_copy, &target_type);
+    copy_expression_record((SdsExpression *)node, source);
     type_header = &node->type_header;
   }
   type_header->kind_qualifiers |= CCM1Q_TYPE_UNSIGNED;

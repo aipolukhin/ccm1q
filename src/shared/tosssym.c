@@ -3,7 +3,7 @@
 #include "driver_streams.h"
 #include "options_file.h"
 
-extern ccm1q_symbol_view *internal_symbol_head;
+extern SdsSymbol *internal_symbol_head;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_tosssym_no_barg2[];
 int report_warning_with_text(char *Format, int);
@@ -22,15 +22,15 @@ unsigned int unmark_parameters(SdsTypeHeader *type_header);
 extern char str_tosssym[];
 unsigned int *tosssym(void)
 {
-    ccm1q_symbol_view *next;
-    for (ccm1q_symbol_view *symbol = internal_symbol_head; symbol; symbol = next)
+    SdsSymbol *next;
+    for (SdsSymbol *symbol = internal_symbol_head; symbol; symbol = next)
     {
         next = symbol->next;
         if (symbol->flags & 8)
             continue;
 
         int symbol_class = symbol->record_class;
-        SdsTypeHeader *type_header = (SdsTypeHeader *)&symbol->type_header;
+        SdsTypeHeader *type_header = &symbol->type_header;
         switch (symbol_class)
         {
             case 1:
@@ -60,7 +60,7 @@ unsigned int *tosssym(void)
                 break;
             case 8:
             case 16:
-                if (symbol->scope_id || (symbol->flags & 1))
+                if (symbol->lookup_scope || (symbol->flags & 1))
                     goto scoped_symbol;
                 if (compiler_options.emit_debug_info && header_is_function(type_header))
                 {
@@ -82,7 +82,7 @@ unsigned int *tosssym(void)
                 break;
             default:
             scoped_symbol:
-                if (compiler_options.emit_debug_info || symbol_class == 112 || (!symbol->scope_id && (symbol->flags & 1)))
+                if (compiler_options.emit_debug_info || symbol_class == 112 || (!symbol->lookup_scope && (symbol->flags & 1)))
                 {
                     if (compiler_options.limit_debug_info && symbol_class >= 32 && symbol_class <= 79)
                     {

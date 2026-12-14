@@ -17,7 +17,6 @@ extern SdsTypeHeader *sizeof_result_type;
 extern int cxx_call_object;
 
 char ccm_raw_template_message(char *message);
-SdsExpression *make_int_constant(unsigned int value);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -41,7 +40,6 @@ SdsExpression *backend_copy_expression_node(const void *source);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 SdsExpression *make_conditional(SdsExpression *test, SdsExpression *true_value, SdsExpression *false_value);
 SdsExpression *make_symbol_value(SdsSymbol *symbol, SdsTypeHeader *type_header, int flags);
-SdsExpression **node_allocate(SdsExpression **output);
 int make_tagged_type(int type_header, int class_record);
 
 SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_pointer, int through_pointer)
@@ -167,7 +165,7 @@ SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_p
         if (is_fixed) {
             result = make_symbol_value(fixed_member, &member_type, 0);
         } else {
-            SdsExpression *lvalue = *node_allocate(&result);
+            SdsExpression *lvalue = (result = allocate_expression());
             lvalue->opcode = EXPR_INDIRECTION;
             copy_type_header(&lvalue->type_header, &member_type);
             SdsExpression *member_address = cxx_copy_stable_object_expression(member_pointer);

@@ -35,6 +35,7 @@ bool operand_reusable(const SdsExpression *expression);
 void strip_operators(SdsExpression *expression);
 int test_bit_field(SdsExpression *test_node, int crunch_flags);
 int assign_bit_field(SdsExpression *assignment);
+int split_compound_assignment(SdsExpression *assignment);
 
 unsigned int get_instruction_rule_mode(void);
 int set_instruction_rule_mode(int mode);

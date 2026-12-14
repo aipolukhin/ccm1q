@@ -6,7 +6,6 @@
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 unsigned int cxx_has_virtual_base(SdsSymbol *record);
 extern int copy_operation_synthesis_state;

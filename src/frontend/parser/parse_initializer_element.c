@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 
 int cxx_begin_full_expression(void);
 int next_token(void);
-int make_int_constant(int);
 unsigned char *parse_nested(int, int);
 int unget_token(void);
 int peek_token(void);
@@ -26,7 +26,7 @@ unsigned char *parse_initializer_element(void)
   {
     if ( peek_token() == TOKEN_RIGHT_BRACE )
     {
-      element = (unsigned char *)make_int_constant(0);
+      element = (unsigned char *)(int)make_int_constant(0);
     }
     else
     {
@@ -40,7 +40,7 @@ unsigned char *parse_initializer_element(void)
   {
     unget_token();
     if ( token == TOKEN_RIGHT_BRACE )
-      return (unsigned char *)make_int_constant(0);
+      return (unsigned char *)(int)make_int_constant(0);
     else
       return parse_nested(minimum_priority, 0);
   }

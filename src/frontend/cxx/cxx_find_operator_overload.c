@@ -18,7 +18,6 @@ int unget_token(void);
 SdsExpression *parse_expression(int);
 int expect_token(int);
 int next_token(void);
-SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
