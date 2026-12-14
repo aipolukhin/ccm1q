@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "function_codegen.h"
 #include "label_text.h"
 #include "register_text.h"
 #include "driver_streams.h"
 #include "inline_assembly.h"
 
-extern char frame_pointer_mode;
 int genasm_put_raw(const char *text, unsigned char *written, unsigned char *begun, char raw_mode);
 void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
 extern char asm_base_label_prefix[];
@@ -31,7 +31,7 @@ int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
   unsigned char any_written = 0;
   unsigned char line_begun = 0;
 
-  if ( frame_pointer_mode == 3 )
+  if ( frame_pointer_mode == SDS_FRAME_POINTER_REQUIRED )
     offset_syntax = &a6_frame_offset_syntax;
   else
     offset_syntax = &a7_frame_offset_syntax;
@@ -78,7 +78,7 @@ int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
             genasm_put_raw(asm_negative_offset_sign, &any_written, &line_begun, piece_raw_mode);
             genasm_put_raw(offset_text, &any_written, &line_begun, piece_raw_mode);
             genasm_put_raw(offset_syntax->negative_operand_suffix, &any_written, &line_begun, piece_raw_mode);
-            if ( frame_pointer_mode != 3 )
+            if ( frame_pointer_mode != SDS_FRAME_POINTER_REQUIRED )
               ccm_adjusted_negative_constant = 1;
           }
           else

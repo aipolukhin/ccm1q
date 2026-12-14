@@ -4,6 +4,7 @@
 
 #include "driver_streams.h"
 #include "driver_unit.h"
+#include "function_codegen.h"
 #include "options_file.h"
 
 enum { CODE_SECTION = 0, NO_SECTION = 8, INTERNAL_SYMBOL_SUPPRESS_OUTPUT = 8 };
@@ -13,7 +14,6 @@ struct SdsSymbol;
 
 extern struct SdsSymbol *cxx_current_class;
 void cxx_begin_unit(void);
-extern char frame_pointer_mode;
 int declaration_statement(int scope_kind, int initializer_flags);
 void cxx_finalize_translation_unit(void);
 int genblk(struct SdsBasicBlock *first_block);
@@ -42,7 +42,7 @@ uintptr_t compile_unit(void)
     if (compiler_options.dialect) {
         cxx_begin_unit();
     }
-    frame_pointer_mode = 0;
+    frame_pointer_mode = SDS_FRAME_UNDECIDED;
     declaration_statement(1, 0);
     if (compiler_options.dialect) {
         cxx_finalize_translation_unit();

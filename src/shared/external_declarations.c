@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "function_codegen.h"
 #include "declarator_types.h"
 #include "label_text.h"
 #include "type_queries.h"
@@ -49,7 +50,6 @@ extern SdsClassLookupState cxx_class_depth;
 extern char str_extern_function_cannot_be_inl[];
 extern SdsSymbol *cxx_function_record;
 void cxx_scan_function_for_inline(SdsTypeHeader *, int, int);
-char dofunc(SdsTypeHeader *, int, int (*)(int));
 int compound_statement(int);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 extern char str_inline_applies_only_to_functio[];
@@ -316,7 +316,7 @@ parse_declarator_from_specifiers:
           }
           else
           {
-            dofunc(&type_header, storage_class, compound_statement);
+            compile_function_definition(&type_header, storage_class, compound_statement);
           }
           cxx_function_record = saved_function_record;
           if ( compiler_options.dialect && cxx_class_depth.depth )

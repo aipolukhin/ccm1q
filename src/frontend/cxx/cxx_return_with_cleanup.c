@@ -1,5 +1,6 @@
 /* Prepares a reference or object return value, preserves it across temporary destruction, and emits the cleanups for scopes being left. */
 #include "compiler_abi.h"
+#include "function_codegen.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 
@@ -14,7 +15,6 @@ void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int make_temporary(SdsTypeHeader *);
 extern int home_frames_off;
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
-extern SdsExpression *return_location;
 SdsAction *add_statement_expression(int);
 extern int return_in_memory;
 SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
@@ -54,7 +54,7 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
     SdsExpression *construction = cxx_copy_construct(destination, *return_value);
     if ( destination )
     {
-      SdsExpression *return_location_copy = copy_expression_tree((unsigned int *)return_location);
+      SdsExpression *return_location_copy = copy_expression_tree(return_location);
       unsigned char *destination_copy = (unsigned char *)copy_expression_tree((unsigned int *)destination);
       SdsExpression *address_assignment = make_assignment(EXPR_ASSIGN, destination_copy, return_location_copy);
       construction = make_comma_expression(EXPR_COMMA, (unsigned char *)address_assignment, (unsigned char *)construction);
@@ -68,7 +68,7 @@ void cxx_return_with_cleanup(SdsExpression **return_value, int scope_cleanups)
     if ( !home_frames_off )
     {
       SdsExpression *value = *return_value;
-      unsigned char *return_location_copy = (unsigned char *)copy_expression_tree((unsigned int *)return_location);
+      unsigned char *return_location_copy = (unsigned char *)copy_expression_tree(return_location);
       unsigned char *destination = (unsigned char *)make_indirection(return_location_copy);
       SdsExpression *assignment = make_assignment(EXPR_ASSIGN, destination, value);
       add_statement_expression((int)assignment);

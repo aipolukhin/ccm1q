@@ -10721,7 +10721,7 @@ static uint8_t returns_void CCM1Q_DATA_AT(returns_void) = 0;
 static uint8_t returns_plain_int CCM1Q_DATA_AT(returns_plain_int) = 0;
 CCM1Q_ZERO_SPAN(2);
 static uint32_t frame_temporary_bytes CCM1Q_DATA_AT(frame_temporary_bytes) = 0;
-static uint32_t return_location CCM1Q_DATA_AT(return_location) = 0;
+static SdsExpression *return_location_storage CCM1Q_DATA_AT(return_location) = 0;
 static uint32_t ccm_adjusted_negative_constant CCM1Q_DATA_AT(ccm_adjusted_negative_constant) = 0;
 static uint8_t shift_registers CCM1Q_DATA_AT(shift_registers) = 0;
 static uint8_t frame_pointer_mode CCM1Q_DATA_AT(frame_pointer_mode) = 0;

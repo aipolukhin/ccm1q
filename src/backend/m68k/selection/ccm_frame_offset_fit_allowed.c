@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "function_codegen.h"
 #include "instruction_rules.h"
 
-extern char frame_pointer_mode;
 
 int ccm_frame_offset_fit_allowed(int constraint)
 {
@@ -15,7 +15,7 @@ int ccm_frame_offset_fit_allowed(int constraint)
       return 1;
     case M68K_CONST_BYTE_WITH_SIGN:
     case M68K_CONST_SIGNED_BYTE:
-      return frame_pointer_mode == 1;
+      return frame_pointer_mode == SDS_FRAME_STACK_BYTE_DISPLACEMENT;
     default:
       return 0;
   }

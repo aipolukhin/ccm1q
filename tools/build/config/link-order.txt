@@ -469,7 +469,7 @@ fold_intermediate
 sole_definition_reference
 item_tree
 ccm_install_internal_symbol
-dofunc
+compile_function_definition
 frame_low_offset
 shift_register
 shift_record_registers

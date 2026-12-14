@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "function_codegen.h"
 #include "compiler_operators.h"
 
-extern char frame_pointer_mode;
 SdsExpression *backend_copy_expression_node(const void *);
 extern SdsExpression stack_pointer_node;
 SdsExpression *make_member_offset_constant(unsigned int, SdsTypeHeader *source);
@@ -20,14 +20,14 @@ SdsExpression *frame_off(unsigned int member_offset, SdsTypeHeader *offset_type)
 
   if ( !frame_pointer_mode )
     goto report_missing_frame;
-  if ( (unsigned char)frame_pointer_mode <= 2u )
+  if ( frame_pointer_mode <= SDS_FRAME_STACK_WORD_DISPLACEMENT )
   {
     stack_base = backend_copy_expression_node(&stack_pointer_node);
     stack_offset = make_member_offset_constant(member_offset, offset_type);
     stack_offset->flags |= EXPR_STACK_OFFSET;
     return make_addition_expression(stack_base, stack_offset);
   }
-  if ( frame_pointer_mode == 3 )
+  if ( frame_pointer_mode == SDS_FRAME_POINTER_REQUIRED )
   {
     frame_base = backend_copy_expression_node(&frame_pointer_node);
     frame_offset = make_member_offset_constant(member_offset, offset_type);

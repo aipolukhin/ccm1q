@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "function_codegen.h"
 #include "expression_operands.h"
 #include "register_text.h"
 #include "driver_streams.h"
@@ -9,7 +10,6 @@
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
 
-extern char frame_pointer_mode;
 int ccm_template_error(char *Source);
 extern char str_using_fp_and_notreg_inconsistent[];
 extern unsigned int register_masks[24];
@@ -164,7 +164,7 @@ int genblk(SdsBasicBlock *first_block)
   unsigned int previous_committed_mask;
 
   return_value = (unsigned char)frame_pointer_mode;
-  if ( frame_pointer_mode == 3 )
+  if ( frame_pointer_mode == SDS_FRAME_POINTER_REQUIRED )
   {
     offset_syntax = &a6_frame_offset_syntax;
   }
@@ -175,7 +175,7 @@ int genblk(SdsBasicBlock *first_block)
   }
   if ( !error_count )
   {
-    if ( frame_pointer_mode == 3 && (register_masks[frame_register] & reserved_registers) == 0 )
+    if ( frame_pointer_mode == SDS_FRAME_POINTER_REQUIRED && (register_masks[frame_register] & reserved_registers) == 0 )
       ccm_template_error(str_using_fp_and_notreg_inconsistent);
     saved_stack_head = 0;
     last_statement_symbol = 0;
@@ -385,7 +385,7 @@ finish_pending_label:
       }
       for ( action = block->first_action; action; action = action->next )
       {
-        if ( frame_pointer_mode == 3 && (register_masks[frame_register] & reserved_registers) == 0 )
+        if ( frame_pointer_mode == SDS_FRAME_POINTER_REQUIRED && (register_masks[frame_register] & reserved_registers) == 0 )
           ccm_template_error(str_using_fp_and_notreg_inconsistent_3);
         needs_fresh_cache = 0;
         current_action = action;
@@ -682,7 +682,7 @@ check_emitted_output:
           cache_fresh = 0;
         }
       }
-      if ( frame_pointer_mode == 3 && (register_masks[frame_register] & reserved_registers) == 0 )
+      if ( frame_pointer_mode == SDS_FRAME_POINTER_REQUIRED && (register_masks[frame_register] & reserved_registers) == 0 )
         ccm_template_error(str_using_fp_and_notreg_inconsistent_5);
       switch ( block->branch_kind )
       {

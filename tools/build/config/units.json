@@ -5274,8 +5274,8 @@
       ]
     },
     {
-      "link_key": "dofunc",
-      "file": "shared/dofunc.c",
+      "link_key": "compile_function_definition",
+      "file": "driver/compile_function_definition.c",
       "include_profile": [
         "host",
         "compiler-records"

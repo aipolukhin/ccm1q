@@ -1,5 +1,7 @@
 /* Restore the saved parser stream and member scope, then compile a deferred definition or synthesize the thunk fallback. */
 #include "compiler_abi.h"
+#include "function_codegen.h"
+#include "scanner_tokens.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "options_file.h"
@@ -29,7 +31,6 @@ char *lib_strchr(const char *text, int character);
 int cxx_reinsert_deferred_parameters(SdsSymbol *function_record);
 char *cxx_rebuild_qualified_scope(SdsClassLookupState *scope);
 SdsSymbol *cxx_find_deferred_member_definition(SdsSymbol *owner, SdsSymbol *function_record);
-char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)(int));
 char cxx_emit_deferred_definition(SdsSymbol *function_record)
 {
     if (compiler_options.warn_on_deferred_inline) {
@@ -76,7 +77,7 @@ char cxx_emit_deferred_definition(SdsSymbol *function_record)
 
     SdsTypeHeader function_type;
     copy_type_header(&function_type, &function_record->type_header);
-    dofunc(&function_type, 89, emit_body);
+    compile_function_definition(&function_type, TOKEN_KEYWORD_STATIC, emit_body);
     if (qualified)
         ++scope_stack_top;
     token_replay_list = 0;

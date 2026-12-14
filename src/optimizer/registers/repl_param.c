@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "function_codegen.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -7,7 +8,6 @@
 int ccm_template_error(char *Source);
 extern char str_repl_param[];
 extern int frame_link_bytes;
-extern char frame_pointer_mode;
 void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
 extern char str_repl_param_2[];
 int frame_off(int, int);
@@ -39,7 +39,7 @@ void repl_param(SdsAction *parameter_context)
   source_analysis = (SdsSourceVariableAnalysis *)parameter_context->payload;
   if ( !source_analysis )
     ccm_template_error(str_repl_param);
-  if ( frame_pointer_mode == 1 || frame_pointer_mode == 2 )
+  if ( frame_pointer_mode == SDS_FRAME_STACK_BYTE_DISPLACEMENT || frame_pointer_mode == SDS_FRAME_STACK_WORD_DISPLACEMENT )
     source_analysis->parameter_offset -= frame_link_bytes;
   if ( source_analysis->storage_class == 102 )
   {
