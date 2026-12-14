@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "label_text.h"
@@ -9,12 +10,9 @@
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-extern int initializer_symbol;
 extern int initializer_offset;
 extern int initializer_not_file_scope;
 extern int initializer_has_code;
-extern int initializer_pending_count;
-extern int initializer_aggregate;
 int next_token(void);
 extern int cxx_constructor_initializer;
 int unget_token(void);
@@ -32,7 +30,6 @@ extern char anonymous_name_a[4];
 int ccm_new_internal_name_id(void);
 extern int initializer_space_kind;
 int type_alignment(SdsTypeHeader *type_header);
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 int cxx_begin_full_expression(void);
 int *new_scoped_symbol(int *, char *Source, char);
 extern char anonymous_name_b[4];
@@ -83,13 +80,13 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
   SdsTypeHeader type_header;
   SdsSymbol *symbol_view;
 
-  initializer_symbol = declared_symbol;
+  initializer_symbol = (SdsSymbol *)declared_symbol;
   initializer_offset = 0;
   initializer_not_file_scope = scope_kind != 1;
   initializer_has_code = 0;
-  initializer_pending_count = 0;
+  pending_initializer_expressions = 0;
   initializer_aggregate = 0;
-  symbol_view = (SdsSymbol *)declared_symbol;
+  symbol_view = initializer_symbol;
   type_header = symbol_view->type_header;
   base_code = type_base_code(&type_header);
   if ( symbol_view->record_class == SDS_SYMBOL_DEFINITION )
@@ -148,13 +145,13 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
       constant_label_text = format_internal_label(constant_label_id);
       constant_alignment = type_alignment(&type_header);
       add_data_label(initializer_space_kind, constant_alignment, (char *)constant_label_text);
-      initializer_symbol = constant_symbol_slot;
+      initializer_symbol = constant_symbol;
       if ( layout_initializer_type(&type_header) )
         symbol_view->type_header = type_header;
       constant_type = type_header;
       if ( initializer_space_kind == 4 )
         add_type_qualifier(&constant_type, CCM1Q_TYPE_CONST, SDS_DERIVATION_CONST);
-      initializer_value = (SdsTypeHeader *)make_symbol_value((SdsDerivationEntry *)constant_symbol_slot, &constant_type, 0);
+      initializer_value = (SdsTypeHeader *)make_symbol_value(constant_symbol, &constant_type, 0);
       if ( compiler_options.dialect )
         cxx_begin_full_expression();
       if ( base_code == 768 )

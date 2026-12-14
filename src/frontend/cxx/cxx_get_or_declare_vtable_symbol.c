@@ -1,12 +1,12 @@
 /* Looks up the virtual table symbol in its class scope or declares it with the supplied type. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 
 extern SdsScopeEntry *scope_stack_top;
-int ccm_find_internal_symbol(char);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char identifier_text;
 int ccm_new_internal_name_id(void);
@@ -22,7 +22,7 @@ SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up
     scope_stack_top->scope_number = cxx_symbol_scope_id(lookup_state.scopes[0]);
     scope_stack_top->lookup_floor = 0;
   }
-  SdsSymbol *symbol = (SdsSymbol *)ccm_find_internal_symbol(0);
+  SdsSymbol *symbol = ccm_find_internal_symbol(0);
   if ( look_up_in_class_scope && cxx_symbol_scope_id(lookup_state.scopes[0]) )
     ++scope_stack_top;
 

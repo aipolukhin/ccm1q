@@ -14,7 +14,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int base_type_is_array(SdsTypeHeader *);
 SdsExpression *make_variable_node(int);
 SdsExpression *make_address_of(SdsExpression *);
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *make_address_of_function(int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
@@ -24,12 +23,9 @@ int cxx_default_construct_array(int destination_object, SdsTypeHeader *array_typ
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 int cxx_has_virtual_base(SdsSymbol *class_or_base);
 SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);
-extern SdsNameListBlock *initializer_pending_count;
 SdsAction *add_or_note_expression(int);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_static_constructor_list;
-extern SdsSymbol *initializer_symbol;
-extern int initializer_aggregate;
 void finish_initializer(void);
 int cxx_queue_declared_object_destructor(SdsSymbol *, int);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type);
@@ -71,7 +67,7 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
     }
     else
     {
-      symbol_node = make_symbol_value((SdsDerivationEntry *)declared_record, &type_header, 0);
+      symbol_node = make_symbol_value(declared_record, &type_header, 0);
       object_type = (SdsTypeHeader *)make_address_of_function((int)symbol_node);
     }
     if ( ccm_qualifier_test(&type_header, 0xC0u, 3u) )
@@ -108,7 +104,7 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
         constructor_expression = cxx_synthesize_default_constructor(descriptor, (SdsExpression *)object_type, 0);
       }
     }
-    initializer_pending_count = 0;
+    pending_initializer_expressions = 0;
     if ( constructor_expression )
     {
       if ( declared_record->record_class == SDS_SYMBOL_FRAME_OBJECT )
@@ -123,7 +119,7 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
       else
       {
         initializer_symbol = declared_record;
-        append_symbol_to_block_list((SdsSymbol *)constructor_expression, &initializer_pending_count);
+        append_symbol_to_block_list((SdsSymbol *)constructor_expression, &pending_initializer_expressions);
         initializer_aggregate = 0;
         finish_initializer();
       }
@@ -134,7 +130,7 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
   }
   else
   {
-    initializer_pending_count = 0;
+    pending_initializer_expressions = 0;
     cleanup_result = cxx_queue_declared_object_destructor((SdsSymbol *)declared_record, scope_kind);
     cxx_current_class = saved_current_class;
   }

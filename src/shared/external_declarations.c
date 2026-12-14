@@ -63,7 +63,6 @@ extern char listing_open;
 extern char str_initializer_invalid_for_extern[];
 int global_register_number(const char *name);
 extern char str_global_register_not_defined_on_c[];
-int ccm_find_internal_symbol(char);
 extern char str_type_mismatch_on[];
 extern char str_inconsistent_linkage_for[];
 int cxx_linkage_differs(SdsSymbol *);
@@ -387,7 +386,7 @@ parse_declarator_from_specifiers:
 determine_declaration_storage:
             symbol_linkage = current_storage_class;
             label_id = 0;
-            declared_symbol = (SdsSymbol *)ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
+            declared_symbol = ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
             if ( declared_symbol )
             {
               if ( declared_symbol->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION || declared_symbol->record_class == SDS_SYMBOL_OVERLOAD_SET )
@@ -532,7 +531,7 @@ determine_declaration_storage:
             storage_class = 0;
             goto determine_declaration_storage;
           }
-          existing_symbol = (SdsSymbol *)ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
+          existing_symbol = ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
           if ( existing_symbol )
             report_error_with_text(str_identifier_redefined, (int)&identifier_text);
           if ( listing_open )
@@ -546,7 +545,7 @@ determine_declaration_storage:
           if ( class_register_free(&type_header) == -1 )
             storage_class = 0;
 check_redefined_symbol:
-          existing_symbol = (SdsSymbol *)ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
+          existing_symbol = ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
           if ( existing_symbol )
             report_error_with_text(str_identifier_redefined, (int)&identifier_text);
           if ( listing_open )
@@ -631,7 +630,7 @@ report_missing_declaration_name:
           return has_initializers;
         break;
       case TOKEN_KEYWORD_TYPEDEF:
-        existing_symbol = (SdsSymbol *)ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
+        existing_symbol = ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
         if ( existing_symbol && (!compiler_options.dialect || !types_assignable((unsigned int *)&existing_symbol->type_header, (unsigned int *)&type_header, 1)) )
           report_error_with_text(str_identifier_redefined, (int)&identifier_text);
         if ( listing_open )

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "declarator_types.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
@@ -10,7 +11,6 @@ int ccm_raw_template_message(char *Source);
 extern char str_type_definition_not_allowed_in_t[];
 int adjust_parameter_type(SdsTypeHeader *type_header);
 extern char str_invalid_class_for_parameter[];
-int ccm_find_internal_symbol(char);
 int listing_note_label(char *Buffer, int);
 extern char identifier_text;
 extern char listing_open;
@@ -29,8 +29,7 @@ int parse_parameter_declarations(void)
   unsigned char inline_flag[4];
   SdsTypeHeader parameter_type;
   int defines_type;
-  int symbol;
-  int found_symbol;
+  SdsSymbol *parameter;
 
   while ( 1 )
   {
@@ -65,18 +64,17 @@ int parse_parameter_declarations(void)
           ccm_raw_template_message(str_invalid_class_for_parameter);
         if ( storage_class[0] && class_register_free(&parameter_type) == -1 )
           storage_class[0] = 0;
-        found_symbol = ccm_find_internal_symbol(4);
-        if ( found_symbol )
+        parameter = ccm_find_internal_symbol(SDS_LOOKUP_AT_OR_ABOVE_FLOOR);
+        if ( parameter )
         {
           if ( listing_open )
             listing_note_label(&identifier_text, 1);
-          symbol = found_symbol;
-          if ( ((const SdsSymbol *)found_symbol)->type_header.kind_qualifiers )
+          if ( parameter->type_header.kind_qualifiers )
             report_error_with_text(str_identifier_redefined, (int)&identifier_text);
-          copy_type_header((unsigned int *)(symbol + 24), &parameter_type);
+          copy_type_header(&parameter->type_header, &parameter_type);
           if ( storage_class[0] == 84 )
-            ((SdsSymbol *)symbol)->flags |= SDS_SYMBOL_PREFER_REGISTER;
-          ((SdsSymbol *)symbol)->record_class = SDS_SYMBOL_FRAME_OBJECT;
+            parameter->flags |= SDS_SYMBOL_PREFER_REGISTER;
+          parameter->record_class = SDS_SYMBOL_FRAME_OBJECT;
         }
         else
         {

@@ -1,5 +1,6 @@
 /* Declares the static initializer guard symbol, emits its storage and returns the guard assignment expression. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "expression_operands.h"
 #include "label_text.h"
 #include "record_copy.h"
@@ -13,13 +14,11 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char str_init_2[];
 char cxx_append_identifier_component(char *name_component);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
-extern SdsSymbol *local_static_guard_symbol;
 extern SdsTypeHeader shift_count_type;
 int ccm_new_internal_name_id(void);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 int type_alignment(SdsTypeHeader *type_header);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *object_record)
 {
   unsigned int guard_alignment;
@@ -44,6 +43,6 @@ SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *object_record)
   add_data_space(3u, 0, guard_alignment, guard_size, guard_label);
   ccm_restore_diagnostic_text(&identifier_text, saved_identifier);
   initialized_value = make_int_constant(1u);
-  guard_expression = make_symbol_value((SdsDerivationEntry *)local_static_guard_symbol, &shift_count_type, 0);
+  guard_expression = make_symbol_value(local_static_guard_symbol, &shift_count_type, 0);
   return make_assignment(EXPR_ASSIGN, guard_expression, initialized_value);
 }

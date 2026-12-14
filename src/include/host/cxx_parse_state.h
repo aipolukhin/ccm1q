@@ -66,6 +66,11 @@ typedef struct SdsNameListBlock {
     SdsSymbol *records[];
 } SdsNameListBlock;
 
+extern SdsSymbol *initializer_symbol;
+extern SdsSymbol *initializer_aggregate;
+extern SdsSymbol *local_static_guard_symbol;
+extern SdsNameListBlock *pending_initializer_expressions;
+
 typedef struct SdsVirtualCastThunk {
     int kind;
     SdsSymbol *definition;

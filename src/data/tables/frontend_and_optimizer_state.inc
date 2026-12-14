@@ -96,10 +96,10 @@ static uint32_t cxx_inline_scope_markers CCM1Q_DATA_AT(cxx_inline_scope_markers)
 static uint32_t cxx_inline_fragments CCM1Q_DATA_AT(cxx_inline_fragments) = 0;
 static int32_t cxx_saved_inline_count CCM1Q_DATA_AT(cxx_saved_inline_count) = 0;
 static uint32_t cxx_inline_owner_records CCM1Q_DATA_AT(cxx_inline_owner_records) = 0;
-static uint32_t initializer_pending_count CCM1Q_DATA_AT(initializer_pending_count) = 0;
+static SdsNameListBlock *pending_initializer_expressions_storage CCM1Q_DATA_AT(pending_initializer_expressions) = 0;
 static uint32_t initializer_not_file_scope CCM1Q_DATA_AT(initializer_not_file_scope) = 0;
 static uint32_t initializer_offset CCM1Q_DATA_AT(initializer_offset) = 0;
-static uint32_t initializer_symbol CCM1Q_DATA_AT(initializer_symbol) = 0;
+static SdsSymbol *initializer_symbol_storage CCM1Q_DATA_AT(initializer_symbol) = 0;
 static uint32_t initializer_has_code CCM1Q_DATA_AT(initializer_has_code) = 0;
 static uint32_t initializer_space_kind CCM1Q_DATA_AT(initializer_space_kind) = 0;
 static uint32_t block_set_bits CCM1Q_DATA_AT(block_set_bits) = 0;
@@ -193,8 +193,8 @@ static int32_t registers_taken CCM1Q_DATA_AT(registers_taken) = 0;
 static uint32_t token_recording_stream CCM1Q_DATA_AT(token_recording_stream) = 0;
 static uint32_t token_replay_list CCM1Q_DATA_AT(token_replay_list) = 0;
 static uint32_t cxx_conflicting_base_path CCM1Q_DATA_AT(cxx_conflicting_base_path) = 0;
-static uint32_t local_static_guard_symbol CCM1Q_DATA_AT(local_static_guard_symbol) = 0;
-static uint32_t initializer_aggregate CCM1Q_DATA_AT(initializer_aggregate) = 0;
+static SdsSymbol *local_static_guard_symbol_storage CCM1Q_DATA_AT(local_static_guard_symbol) = 0;
+static SdsSymbol *initializer_aggregate_storage CCM1Q_DATA_AT(initializer_aggregate) = 0;
 static int32_t cxx_access_flags CCM1Q_DATA_AT(cxx_access_flags) = 0;
 static uint32_t cxx_access_class CCM1Q_DATA_AT(cxx_access_class) = 0;
 static uint32_t copy_operation_synthesis_state_storage CCM1Q_DATA_AT(copy_operation_synthesis_state_storage) = 0;
@@ -361,7 +361,7 @@ CCM1Q_DATA_ALIAS(cxx_inline_scope_markers, cxx_inline_scope_markers, 0)
 CCM1Q_DATA_ALIAS(cxx_inline_fragments, cxx_inline_fragments, 0)
 CCM1Q_DATA_ALIAS(cxx_saved_inline_count, cxx_saved_inline_count, 0)
 CCM1Q_DATA_ALIAS(cxx_inline_owner_records, cxx_inline_owner_records, 0)
-CCM1Q_DATA_ALIAS(initializer_pending_count, initializer_pending_count, 0)
+CCM1Q_DATA_ALIAS(pending_initializer_expressions, pending_initializer_expressions, 0)
 CCM1Q_DATA_ALIAS(initializer_not_file_scope, initializer_not_file_scope, 0)
 CCM1Q_DATA_ALIAS(initializer_offset, initializer_offset, 0)
 CCM1Q_DATA_ALIAS(initializer_symbol, initializer_symbol, 0)

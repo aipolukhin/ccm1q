@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
@@ -11,7 +12,6 @@ int bbl_beg(int);
 int bbl_aexp(int, SdsExpression *);
 int ccm1q_record_existing(int);
 void set_jump_target(int, int);
-SdsAction *bb_iexp_an(int, int, int);
 SdsAction *add_svstk_pop(int, int);
 SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction *split_item,
                                             SdsExpression *argument, int in_sequence)
@@ -70,7 +70,7 @@ SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction
       else
       {
         split_calls_in_tree(&block, split_item, argument->left_operand);
-        bb_iexp_an((int)block, (int)split_item, (int)argument);
+        bb_iexp_an(block, split_item, argument);
       }
       if ( !in_sequence )
         add_svstk_pop((int)block, (int)split_item);
@@ -88,7 +88,7 @@ SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction
           add_svstk_push((int)block, (int)split_item);
         split_calls_in_tree(&block, split_item, argument);
         reset_expression_rewrite_state(argument);
-        bb_iexp_an((int)block, (int)split_item, (int)argument);
+        bb_iexp_an(block, split_item, argument);
         if ( !in_sequence )
           add_svstk_pop((int)block, (int)split_item);
       }

@@ -1,19 +1,18 @@
 /* Looks up or declares the __pure_error handler and restores the working identifier. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 
 char *backend_save_operand_text(char *Source);
 extern char identifier_text;
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_pure_error[];
-int ccm_find_internal_symbol(char);
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
-int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 int cxx_get_pure_virtual_handler(void)
 {
   SdsTypeHeader type_header;
   char *saved_identifier;
-  int pure_handler_symbol;
+  SdsSymbol *pure_handler_symbol;
 
   saved_identifier = backend_save_operand_text(&identifier_text);
   lib_strcpy(&identifier_text, str_pure_error);
@@ -27,5 +26,5 @@ int cxx_get_pure_virtual_handler(void)
     pure_handler_symbol = declare_implicit_with_storage(&type_header, 0, 1, 1);
   }
   ccm_restore_diagnostic_text(&identifier_text, saved_identifier);
-  return pure_handler_symbol;
+  return (int)pure_handler_symbol;
 }

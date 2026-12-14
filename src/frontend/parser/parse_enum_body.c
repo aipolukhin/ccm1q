@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include <limits.h>
 #include "type_queries.h"
 #include "expression_operands.h"
@@ -26,7 +27,6 @@ int next_token(void);
 extern short int_type_width;
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
-int ccm_find_internal_symbol(char);
 int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
 int listing_note_label(char *Buffer, int);
@@ -99,7 +99,7 @@ int parse_enum_body(int tag_record)
     if ( cxx_current_class )
       lookup = (int)cxx_find_nested_tag(cxx_current_class, 0);
     else
-      lookup = ccm_find_internal_symbol(4);
+      lookup = (int)ccm_find_internal_symbol(4);
     if ( lookup )
       report_error_with_text(str_identifier_redefined, (int)&identifier_text);
     if ( listing_open )

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "cxx_record_types.h"
 #include "label_text.h"
 #include "type_queries.h"
@@ -36,7 +37,6 @@ extern int third_frame_register;
 extern int second_frame_register;
 extern char str_invalid_static_initializer[];
 extern SdsVirtualPool *node_pool;
-extern int initializer_aggregate;
 void cxx_queue_static_initialization(SdsTypeHeader *, SdsExpression *);
 unsigned int add_data_pad(int, unsigned int);
 void initialize_scalar(SdsTypeHeader *declared_type)

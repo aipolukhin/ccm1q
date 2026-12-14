@@ -1,26 +1,18 @@
-#include "compiler_abi.h"
+#include "declarator_types.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-int decay_parameter_type(int symbol)
-{
-  int result;
-  SdsTypeHeader source;
-  SdsTypeHeader destination;
-  int symbol_bytes;
 
-  symbol_bytes = symbol;
-  result = ((const SdsSymbol *)symbol)->record_class;
-  if ( result == 104 )
+void decay_parameter_type(SdsSymbol *symbol)
+{
+  SdsTypeHeader parameter_type;
+  SdsTypeHeader pointer_type;
+
+  if (symbol->record_class == SDS_SYMBOL_BASE_CLASS && (symbol->flags & SDS_BASE_VIRTUAL))
   {
-    result = symbol_bytes;
-    if ( (((const SdsSymbol *)symbol_bytes)->flags & SDS_BASE_VIRTUAL) != 0 )
-    {
-      copy_type_header(&source, (unsigned int *)(symbol_bytes + 24));
-      make_pointer_type(&source, &destination);
-      return copy_type_header((unsigned int *)(symbol + 24), &destination);
-    }
+    copy_type_header(&parameter_type, &symbol->type_header);
+    make_pointer_type(&parameter_type, &pointer_type);
+    copy_type_header(&symbol->type_header, &pointer_type);
   }
-  return result;
 }

@@ -2,32 +2,18 @@
 #include "expression_operands.h"
 #include "driver_diagnostics.h"
 #include "ir_action_codes.h"
-
-typedef struct {
-  SdsBasicBlock header;
-  unsigned int branch_exit_storage;
-  SdsExpression *exit_expression;
-} BlockExitView;
-
-typedef struct {
-  unsigned char prefix[18];
-  unsigned short diagnostic_position;
-  signed char record_class;
-} LabelPositionView;
-
-_Static_assert(__builtin_offsetof(BlockExitView, exit_expression) == 48, "compiler block exit offset");
+#include "symbol_kinds.h"
 
 void bb_clnens(SdsAction *actions);
 int push_diagnostic_position(int position);
 int set_diagnostic_position(int position);
 int pop_diagnostic_position(void);
-unsigned int return_third(unsigned int block, unsigned int action, unsigned int expression);
 extern char unknown_exit_before[];
 extern char unknown_action[];
 extern char unknown_exit_after[];
-int bb_chkens(SdsBasicBlock *first_block)
+int bb_chkens(SdsSourceFlowBlock *first_block)
 {
-  for (SdsBasicBlock *block = first_block; block; block = block->next)
+  for (SdsSourceFlowBlock *block = first_block; block; block = block->next)
   {
     bb_clnens(block->first_action);
     switch (block->branch_kind)
@@ -41,7 +27,7 @@ int bb_chkens(SdsBasicBlock *first_block)
       case SDS_BRANCH_RETURN_VALUE:
       case SDS_BRANCH_SWITCH:
       case SDS_BRANCH_JUMP_WITH_CONDITION:
-        reset_expression_rewrite_state(((BlockExitView *)block)->exit_expression);
+        reset_expression_rewrite_state(block->branch_expression);
         break;
       default:
         report_internal_error(unknown_exit_before);
@@ -50,20 +36,19 @@ int bb_chkens(SdsBasicBlock *first_block)
   }
 
   push_diagnostic_position(0);
-  for (SdsBasicBlock *block = first_block; block; block = block->next)
+  for (SdsSourceFlowBlock *block = first_block; block; block = block->next)
   {
     for (SdsAction *action = block->first_action; action; action = action->next)
     {
       unsigned int kind = action->kind;
-      if (kind >= 1 && kind <= 3)
-        action->payload = return_third((unsigned int)block, (unsigned int)action, action->payload);
-      else if (kind == 5)
+      if (kind == SDS_ACTION_SOURCE_LABEL)
       {
-        const LabelPositionView *label = (const LabelPositionView *)action->payload;
-        if (label->record_class >= 32 && label->record_class <= 79)
-          set_diagnostic_position(label->diagnostic_position);
+        const SdsSymbol *label = action->source_label;
+        if (label->record_class >= SDS_SYMBOL_FIRST_STATEMENT_RECORD &&
+            label->record_class <= SDS_SYMBOL_LAST_STATEMENT_RECORD)
+          set_diagnostic_position(label->label_source_position);
       }
-      else if (kind < 4 || kind == 22 || kind > 30)
+      else if (kind < SDS_ACTION_EXPRESSION || kind == 22 || kind > SDS_ACTION_FUNCTION_ENTRY)
         report_internal_error(unknown_action);
     }
     switch (block->branch_kind)
@@ -77,11 +62,7 @@ int bb_chkens(SdsBasicBlock *first_block)
       case SDS_BRANCH_RETURN_VALUE:
       case SDS_BRANCH_SWITCH:
       case SDS_BRANCH_JUMP_WITH_CONDITION:
-      {
-        BlockExitView *view = (BlockExitView *)block;
-        view->exit_expression = (SdsExpression *)return_third((unsigned int)block, 0, (unsigned int)view->exit_expression);
         break;
-      }
       default:
         report_internal_error(unknown_exit_after);
         break;

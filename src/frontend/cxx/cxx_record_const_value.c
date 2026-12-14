@@ -1,12 +1,12 @@
 /* Publish the initializer as an integral constant symbol.
  * The four bytes at +4 hold the constant instead of ordinary symbol flags. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
 
-extern SdsSymbol *initializer_symbol;
 extern int initializer_offset;
 extern int cxx_explicit_scope;
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);

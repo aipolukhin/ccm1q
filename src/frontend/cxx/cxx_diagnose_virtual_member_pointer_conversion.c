@@ -1,5 +1,6 @@
 /* Declare the conversion helper on demand and diagnose unsupported conversions. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -9,7 +10,6 @@
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_cast_mptr[];
-int ccm_find_internal_symbol(char);
 short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char member_pointer_destination_argument_name[4];
@@ -18,7 +18,6 @@ extern char member_pointer_source_argument_name[4];
 extern char member_pointer_adjustment_argument_name[4];
 int cxx_encode_formal_byte_count(int byte_count);
 extern SdsTypeHeader member_pointer_helper_function_type;
-int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 char ccm_raw_template_message(char *Source);
 extern char str_member_pointer_conversion_not_im[];
 SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *temporary, SdsSymbol *source_class, SdsSymbol *target_class, SdsTypeHeader *storage_type)
@@ -32,9 +31,10 @@ SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *tem
   int record_size;
   int byte_count;
   SdsTypeHeader helper_type;
-  int field_record;
+  SdsSymbol *field_record;
   int record_type;
-  int helper_symbol;
+  SdsSymbol *helper_symbol;
+  int symbol_slot;
 
   lib_strcpy(&identifier_text, str_cast_mptr);
   helper_symbol = ccm_find_internal_symbol(0);
@@ -45,21 +45,21 @@ SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *tem
       byte_count = 0;
       push_numbered_scope();
       ccm_create_internal_symbol(&record_type, 0, SDS_SYMBOL_FORMAL_LIST, 0);
-      field_record = *ccm_create_internal_symbol(&helper_symbol, member_pointer_destination_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
+      field_record = (SdsSymbol *)*ccm_create_internal_symbol(&symbol_slot, member_pointer_destination_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
       helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
       helper_type.derivation_count = 1;
       helper_type.derivation_index = -4;
-      copy_type_header((unsigned int *)(field_record + 24), &helper_type);
+      copy_type_header(&field_record->type_header, &helper_type);
       allocate_member_offset(&byte_count, &helper_type, 3, 0);
-      field_record = *ccm_create_internal_symbol(&helper_symbol, member_pointer_source_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
-      copy_type_header((unsigned int *)(field_record + 24), &helper_type);
+      field_record = (SdsSymbol *)*ccm_create_internal_symbol(&symbol_slot, member_pointer_source_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
+      copy_type_header(&field_record->type_header, &helper_type);
       allocate_member_offset(&byte_count, &helper_type, 3, 0);
-      field_record = *ccm_create_internal_symbol(&helper_symbol, member_pointer_adjustment_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
+      field_record = (SdsSymbol *)*ccm_create_internal_symbol(&symbol_slot, member_pointer_adjustment_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
       helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
       helper_type.derivation_count = 0;
-      copy_type_header((unsigned int *)(field_record + 24), &helper_type);
+      copy_type_header(&field_record->type_header, &helper_type);
       allocate_member_offset(&byte_count, &helper_type, 3, 0);
-      ccm_create_internal_symbol(&helper_symbol, 0, SDS_SYMBOL_FORMAL_END, 0);
+      ccm_create_internal_symbol(&symbol_slot, 0, SDS_SYMBOL_FORMAL_END, 0);
       advance_counter();
       record_size = cxx_encode_formal_byte_count(byte_count);
       ((SdsFunctionDescriptor *)record_type)->flags_and_parameter_count = record_size;
@@ -72,7 +72,7 @@ SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *tem
     }
     helper_symbol = declare_implicit_with_storage(&member_pointer_helper_function_type, 0, 1, 1);
   }
-  copy_type_header(&helper_type, (unsigned int *)(helper_symbol + 24));
+  copy_type_header(&helper_type, &helper_symbol->type_header);
   ccm_raw_template_message(str_member_pointer_conversion_not_im);
   return make_int_constant(0);
 }

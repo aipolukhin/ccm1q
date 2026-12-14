@@ -1,5 +1,6 @@
 /* Bind a typedef to a named tag or install a descriptor for an anonymous tag. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -7,7 +8,6 @@
 int nominal_record_unflagged(void);
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
-int ccm_find_internal_symbol(char);
 int report_error_with_text(char *Format, int);
 extern char str_type_already_defined[];
 extern char identifier_text;
@@ -34,7 +34,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
         if (compiler_options.dialect)
         {
             int existing = nominal_record_unflagged()
-                ? (int)cxx_find_nested_tag(cxx_current_class, 1) : ccm_find_internal_symbol(5);
+                ? (int)cxx_find_nested_tag(cxx_current_class, 1) : (int)ccm_find_internal_symbol(5);
             if (existing)
                 report_error_with_text(str_type_already_defined, (int)&identifier_text);
         }
@@ -48,7 +48,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
         {
             char record_class = original->record_class;
             int existing = nominal_record_unflagged()
-                ? (int)cxx_find_nested_tag(cxx_current_class, 1) : ccm_find_internal_symbol(5);
+                ? (int)cxx_find_nested_tag(cxx_current_class, 1) : (int)ccm_find_internal_symbol(5);
             if (existing)
                 report_error_with_text(str_type_already_defined, (int)&identifier_text);
             unsigned int alias_address;

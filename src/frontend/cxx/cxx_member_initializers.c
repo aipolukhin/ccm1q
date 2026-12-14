@@ -1,5 +1,6 @@
 /* Parse and qualify the constructor initializer list, build base and member initialization expressions, and check remaining subobjects. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
@@ -38,7 +39,6 @@ int header_is_function(SdsTypeHeader *type_header);
 int base_type_is_array(SdsTypeHeader *type_header);
 int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
-int ccm_find_internal_symbol(char lookup_flags);
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 SdsSymbol *cxx_find_named_base_for_initializer(SdsSymbol *class_record);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
@@ -157,7 +157,7 @@ static void find_initializer_target(int lookup_flags, int *token, SdsSymbol **me
             if (cxx_find_member_in_class(scope, &base_class, &member_path, &access, 1) > 0)
                 cxx_report_ambiguous_lookup((int)scope, (int)base_class, 0);
         } else {
-            base_class = (SdsSymbol *)ccm_find_internal_symbol(1);
+            base_class = ccm_find_internal_symbol(1);
         }
     } else {
         *member = cxx_find_nested_tag(cxx_current_class, 0);

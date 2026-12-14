@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "flow_blocks.h"
@@ -23,7 +24,6 @@ int bb_beg(void);
 SdsAction *add_statement_expression(int);
 int ccm1q_record_existing(int);
 void set_jump_target(int, int);
-SdsAction *bb_iexp(unsigned int *, int);
 SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement_tree, int split_effects)
 {
   SdsExpression *negated_test;
@@ -111,7 +111,7 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
         return 0;
       }
     }
-    appended_action = bb_iexp((unsigned int *)*block_slot, (int)statement_tree);
+    appended_action = bb_iexp(*block_slot, statement_tree);
   }
   if ( split_off_effects )
     return bb_aen_blk(*block_slot, split_off_effects, 1);

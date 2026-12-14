@@ -9,6 +9,10 @@ typedef struct SdsActionContext {
     SdsAction *tail;
 } SdsActionContext;
 
+SdsAction *bb_iexp(SdsSourceFlowBlock *block, SdsExpression *expression);
+SdsAction *bb_iexp_an(SdsSourceFlowBlock *block, SdsAction *anchor, SdsExpression *expression);
+SdsSourceStatement *new_item(SdsSourceFlowBlock *block, SdsAction *action);
+
 int insert_action_at_head(SdsBasicBlock *block, SdsAction *action, unsigned short flags);
 int insert_action_before(SdsBasicBlock *block, SdsAction *before, SdsAction *action,
                          unsigned short flags);

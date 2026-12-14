@@ -1,12 +1,11 @@
 /* Default-construct the uninitialized tail of a class array, then emit or queue the expression according to storage duration. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "cxx_record_types.h"
 #include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
-extern SdsSymbol *initializer_symbol;
-extern SdsNameListBlock *initializer_pending_count;
 extern SdsNameListBlock *cxx_static_constructor_list;
 extern unsigned int initializer_space_kind;
 extern unsigned int initializer_offset;
@@ -19,7 +18,6 @@ SdsExpression *make_variable_node(int symbol_entry);
 int make_address_of(unsigned char *expression);
 void redirect_static_initializer_actions(int action_kind);
 SdsAction *add_data_pad(unsigned int space, unsigned int size);
-int make_symbol_value(int symbol, int reference_type, int reference_offset);
 SdsExpression *make_address_of_function(int value);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
@@ -50,8 +48,8 @@ void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int 
             redirect_static_initializer_actions(17);
         if (initializer_space_kind != 3)
             add_data_pad(initializer_space_kind, remaining_bytes);
-        int object = make_symbol_value((int)initializer_symbol, (int)element_type, 0);
-        object_address = make_address_of_function(object);
+        SdsExpression *object = make_symbol_value(initializer_symbol, element_type, 0);
+        object_address = make_address_of_function((int)object);
     }
     SdsExpression *tail_address = cxx_make_offset_argument_pair(object_address, offset, element_type);
     SdsTypeHeader array_type;
@@ -77,7 +75,7 @@ void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int 
         initializer_symbol->flags |= 2;
     } else if (initializer_not_file_scope) {
         initializer_has_code = 1;
-        append_symbol_to_block_list((SdsSymbol *)initialization, &initializer_pending_count);
+        append_symbol_to_block_list((SdsSymbol *)initialization, &pending_initializer_expressions);
     } else {
         append_symbol_to_block_list((SdsSymbol *)initialization, &cxx_static_constructor_list);
     }

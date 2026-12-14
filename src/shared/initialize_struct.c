@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -36,7 +37,6 @@ int peek_token(void);
 int header_is_function(SdsTypeHeader *type_header);
 extern char str_initstr_field[];
 void close_initializer_braces(int);
-extern int initializer_symbol;
 void initialize_struct(SdsTypeHeader *struct_type)
 {
   int type_text;
@@ -66,7 +66,7 @@ void initialize_struct(SdsTypeHeader *struct_type)
   if ( type_base_code(struct_type) != 10 )
     report_internal_error(str_initstr);
   braced = accept_left_brace();
-  if ( compiler_options.dialect && !braced && types_assignable(struct_type, (unsigned int *)(initializer_symbol + 24), 1) )
+  if ( compiler_options.dialect && !braced && types_assignable(struct_type, &initializer_symbol->type_header, 1) )
   {
     initialize_scalar(struct_type);
   }

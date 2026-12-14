@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
@@ -14,7 +15,6 @@ unsigned int mark_parameters(SdsTypeHeader *);
 char *lib_strcpy(char *, const char *);
 extern char identifier_text;
 extern char str_operator_new_2[];
-int declare_implicit_with_storage(SdsTypeHeader *, int, int, char);
 int cxx_declare_builtin_operator_new(void)
 {
   push_numbered_scope();
@@ -30,5 +30,5 @@ int cxx_declare_builtin_operator_new(void)
   copy_type_header(&cxx_operator_new_type, &operator_type);
   mark_parameters(&cxx_operator_new_type);
   lib_strcpy(&identifier_text, str_operator_new_2);
-  return declare_implicit_with_storage(&cxx_operator_new_type, 0, 1, 2);
+  return (int)declare_implicit_with_storage(&cxx_operator_new_type, 0, 1, 2);
 }

@@ -784,7 +784,6 @@ dump_type_line
 hex_text_slot_a
 hex_text_slot_b
 hex_text_slot_c
-return_third
 reset_expression_rewrite_state
 emit_stack_pop
 backend_begin_saved_codegen_context

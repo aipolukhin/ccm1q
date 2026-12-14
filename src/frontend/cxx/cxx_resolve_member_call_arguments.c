@@ -12,7 +12,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 char report_error_with_value(char *Format, int);
 extern char str_number_of_arguments_to_function_e[];
-int ccm_find_internal_symbol(char);
 extern char str_number_of_candidate_functions_ex[];
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 char **allocate_saved_token_text(char **text_out, unsigned int bytes);
@@ -133,7 +132,7 @@ SdsExpression *cxx_resolve_member_call_arguments(
     flags = 16;
   if ( first_candidate->record_class != 1 || (first_candidate->flags & 0x20) == 0 )
     goto search_overload_group;
-  record = (SdsSymbol *)ccm_find_internal_symbol(4);
+  record = ccm_find_internal_symbol(4);
   if ( record && record->record_class == 100 )
   {
     flags = 4;
@@ -180,7 +179,7 @@ search_overload_group:
         break;
       if ( (symbol->payload & 0x300000) != 0x200000 )
         break;
-      record = (SdsSymbol *)ccm_find_internal_symbol(0);
+      record = ccm_find_internal_symbol(0);
       if ( !record )
         break;
       call_flags &= ~2u;

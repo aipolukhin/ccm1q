@@ -1,11 +1,11 @@
 /* Resolves a type name in active class or ordinary scopes for speculative declaration parsing, without issuing access diagnostics. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
-int ccm_find_internal_symbol(char);
 extern SdsScopeEntry *scope_stack_top;
 int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char identifier_text;
@@ -14,13 +14,13 @@ SdsSymbol *cxx_find_lookahead_type(int flags, SdsClassLookupState *lookup_state)
 {
   SdsSymbol *symbol;
   if ( flags )
-    symbol = (SdsSymbol *)ccm_find_internal_symbol(flags);
+    symbol = ccm_find_internal_symbol(flags);
   else if ( lookup_state->depth )
   {
     symbol = 0;
     if ( scope_stack_top->lookup_floor )
     {
-      symbol = (SdsSymbol *)ccm_find_internal_symbol(8);
+      symbol = ccm_find_internal_symbol(8);
       if ( symbol && cxx_symbol_scope_id(lookup_state->scopes[0])
           >= cxx_symbol_scope_id(symbol) )
         symbol = 0;
@@ -39,10 +39,10 @@ SdsSymbol *cxx_find_lookahead_type(int flags, SdsClassLookupState *lookup_state)
     }
   }
   else
-    symbol = (SdsSymbol *)ccm_find_internal_symbol(0);
+    symbol = ccm_find_internal_symbol(0);
 
   if ( !symbol )
-    return (SdsSymbol *)ccm_find_internal_symbol(flags | 1);
+    return ccm_find_internal_symbol(flags | 1);
   switch ( symbol->record_class )
   {
     case SDS_SYMBOL_TYPEDEF:
@@ -52,6 +52,6 @@ SdsSymbol *cxx_find_lookahead_type(int flags, SdsClassLookupState *lookup_state)
       return symbol;
   }
   if ( scope_stack_top->lookup_floor && !flags )
-    return (SdsSymbol *)ccm_find_internal_symbol(9);
+    return ccm_find_internal_symbol(9);
   return 0;
 }

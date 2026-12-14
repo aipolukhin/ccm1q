@@ -8066,13 +8066,6 @@
       ]
     },
     {
-      "link_key": "return_third",
-      "file": "optimizer/flow/return_third.c",
-      "include_profile": [
-        "nominal-types"
-      ]
-    },
-    {
       "link_key": "reset_expression_rewrite_state",
       "file": "optimizer/flow/reset_expression_rewrite_state.c",
       "include_profile": [

@@ -12,7 +12,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int base_type_is_array(SdsTypeHeader *);
 SdsExpression *make_variable_node(int);
 SdsExpression *make_address_of(SdsExpression *);
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *make_address_of_function(int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
@@ -30,9 +29,7 @@ extern int cxx_parameter_destructor_count;
 extern SdsNameListBlock *cxx_static_destructor_list;
 SdsExpression *cxx_make_static_initializer_guard(SdsSymbol *);
 SdsAction *add_or_note_expression(int);
-extern SdsNameListBlock *initializer_pending_count;
 extern SdsNameListBlock *cxx_local_static_dtors;
-extern SdsSymbol *local_static_guard_symbol;
 int cxx_queue_declared_object_destructor(SdsSymbol *symbol, int scope_kind)
 {
   SdsExpression *variable_node;
@@ -68,7 +65,7 @@ int cxx_queue_declared_object_destructor(SdsSymbol *symbol, int scope_kind)
   }
   else
   {
-    symbol_node = make_symbol_value((SdsDerivationEntry *)symbol, &type_header, 0);
+    symbol_node = make_symbol_value(symbol, &type_header, 0);
     object_type = (SdsTypeHeader *)make_address_of_function((int)symbol_node);
   }
   if ( ccm_qualifier_test(&type_header, 0xC0u, 3u) )
@@ -133,7 +130,7 @@ int cxx_queue_declared_object_destructor(SdsSymbol *symbol, int scope_kind)
     }
     else
     {
-      if ( !initializer_pending_count )
+      if ( !pending_initializer_expressions )
       {
         guard_created = 1;
         guard_assignment = cxx_make_static_initializer_guard(symbol);

@@ -1,5 +1,6 @@
 /* Resolves the current qualified or unqualified identifier as a destructor, operator or ordinary member and records any base path and access result. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -17,7 +18,6 @@ extern SdsTypeHeader cxx_operator_type;
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
-int ccm_find_internal_symbol(char);
 extern SdsScopeEntry *scope_stack_top;
 SdsSymbol *cxx_lookup_name(int initial_token, int force_unqualified, SdsClassLookupState *lookup_scope, SdsTypeHeader **path_out, int *access_out);
 
@@ -120,14 +120,14 @@ SdsSymbol *cxx_lookup_name(
   {
     if ( lookup_flags )
     {
-      member_out = (SdsSymbol *)ccm_find_internal_symbol(lookup_flags);
+      member_out = ccm_find_internal_symbol(lookup_flags);
     }
     else if ( lookup_scope->depth )
     {
       member_out = 0;
       if ( scope_stack_top->lookup_floor )
       {
-        member_out = (SdsSymbol *)ccm_find_internal_symbol(8);
+        member_out = ccm_find_internal_symbol(8);
         if ( member_out )
         {
           if ( cxx_symbol_scope_id(lookup_scope->scopes[0]) >= (int)cxx_symbol_scope_id(member_out) )
@@ -147,10 +147,10 @@ SdsSymbol *cxx_lookup_name(
     }
     else
     {
-      member_out = (SdsSymbol *)ccm_find_internal_symbol(0);
+      member_out = ccm_find_internal_symbol(0);
     }
     if ( !member_out )
-      member_out = (SdsSymbol *)ccm_find_internal_symbol(lookup_flags | 1);
+      member_out = ccm_find_internal_symbol(lookup_flags | 1);
     if ( member_out
       && (member_out->flags & 0x20) != 0
       && scope_stack_top->scope_number != member_out->payload )

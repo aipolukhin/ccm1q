@@ -1,5 +1,6 @@
 /* Insert a temporary assignment before redirecting the invariant use. */
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
@@ -9,7 +10,6 @@ int item_tree(int);
 extern char temporaries_closed;
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 extern char str_move_invar_temp[];
-SdsAction *bb_iexp_an(int, int, int);
 unsigned int *rebuild_items(unsigned int *);
 int refind_item_objects(void *, SdsExpression *);
 extern char str_move_invar_temp_bad_def_chunk[];
@@ -63,7 +63,7 @@ int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant
   new_assign = make_binary_node(EXPR_ASSIGN, temporary_lvalue, assigned_value, &item_type);
   item_expression->right_operand = temporary;
   reset_expression_rewrite_state(new_assign);
-  assignment_action = bb_iexp_an((int)invariant_item->owner_block, (int)invariant_item->action_or_context, (int)new_assign);
+  assignment_action = bb_iexp_an(invariant_item->owner_block, invariant_item->action_or_context, new_assign);
   assignment_action->inherited_action_word = ((const SdsAction *)invariant_item->action_or_context)->inherited_action_word;
   temp_item = assignment_action->source_statement;
   temp_item->diagnostic_position = invariant_item->diagnostic_position;

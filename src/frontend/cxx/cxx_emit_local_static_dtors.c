@@ -11,7 +11,6 @@ extern SdsNameListBlock *cxx_local_static_dtors;
 extern SdsTypeHeader void_type_header;
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-int make_symbol_value(int symbol, int reference_type, int reference_offset);
 SdsExpression *make_address_of_function(int value);
 int base_type_is_array(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -33,8 +32,8 @@ void cxx_emit_local_static_dtors(void)
             if (ccm_qualifier_test(&object_type, 0xc0, 3))
                 clear_qualifiers(&object_type, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
                          SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
-            int object_value = make_symbol_value((int)object, (int)&object_type, 0);
-            SdsExpression *object_address = make_address_of_function(object_value);
+            SdsExpression *object_value = make_symbol_value(object, &object_type, 0);
+            SdsExpression *object_address = make_address_of_function((int)object_value);
             SdsExpression *cleanup;
             if (base_type_is_array(&object_type)) {
                 cleanup = (SdsExpression *)cxx_build_vector_destructor(object_address, &object_type, 0);
@@ -60,7 +59,7 @@ void cxx_emit_local_static_dtors(void)
 
             SdsExpression *skip = backend_convert_expression_type(make_int_constant(0), &void_type_header);
             cleanup = backend_convert_expression_type(cleanup, &void_type_header);
-            int guard_value = make_symbol_value((int)guard, (int)&guard->type_header, 0);
+            SdsExpression *guard_value = make_symbol_value(guard, &guard->type_header, 0);
             cleanup = make_conditional((unsigned char *)guard_value, cleanup, skip);
             append_symbol_to_block_list((SdsSymbol *)cleanup, &cxx_static_destructor_list);
         }

@@ -11,12 +11,10 @@ SdsAction *append_expression(int, int);
 int is_simple_address(int);
 extern char str_bb_esw_unexpected_side[];
 unsigned int make_temporary(SdsTypeHeader *type_header);
-int return_third(int, int, int);
 SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *selector)
 {
   SdsExpression *temporary_copy;
   SdsExpression *saved_with_effects;
-  SdsExpression *branch_value;
   SdsExpression *address_copy;
   SdsTypeHeader value_type;
   SdsExpression *saved_value;
@@ -86,8 +84,7 @@ SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *s
   }
   exit_block = current_block;
   exit_block->branch_kind = SDS_BRANCH_SWITCH;
-  branch_value = (SdsExpression *)return_third((int)current_block, 0, (int)selector);
-  exit_block->branch_expression = branch_value;
+  exit_block->branch_expression = selector;
   exit_block->case_table = switch_record;
   exit_block->flags |= SDS_BLOCK_ENDED;
   exit_block->branch_target = 0;

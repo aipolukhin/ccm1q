@@ -3,16 +3,13 @@
 #include "ir_action_codes.h"
 
 SdsAction **alloc_action(SdsAction **output);
-unsigned int *new_item(int, int);
 
 int add_entry_action(SdsBasicBlock *entry_block)
 {
-  SdsAction *entry_action;
   SdsAction *output;
 
   alloc_action(&output);
-  entry_action = output;
   output->kind = SDS_ACTION_FUNCTION_ENTRY;
-  entry_action->source_statement = (SdsSourceStatement *)new_item((int)entry_block, (int)output);
+  output->source_statement = new_item((SdsSourceFlowBlock *)entry_block, output);
   return insert_action_before_tail(entry_block, output, 0);
 }

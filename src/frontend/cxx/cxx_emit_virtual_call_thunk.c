@@ -1,5 +1,6 @@
 /* Builds a thunk argument tree from the object, virtual-table offset and slot, then emits the virtual dispatch helper call. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -11,14 +12,12 @@ SdsAction *add_scope_begin(void);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char virtual_call_thunk_name_prefix[];
-int ccm_find_internal_symbol(char);
 short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_virtual_call_helper_parameter[4];
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
-int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 extern int cxx_virtual_call_thunk_member;
 int cxx_vtable_pointer_offset(SdsSymbol *);
 extern int cxx_virtual_call_thunk_class;
@@ -30,7 +29,6 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
 int parameter_bytes(SdsSymbol *);
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsAction *add_statement_expression(int);
 SdsAction *add_scope_end(void);
 int cxx_emit_virtual_call_thunk(int mode)
@@ -44,10 +42,8 @@ int cxx_emit_virtual_call_thunk(int mode)
   SdsExpression *slot_pair;
   SdsSymbol *helper_formals;
   SdsExpression *helper_designator;
-  unsigned int vtable_argument_offset;
   unsigned int helper_argument_layout;
   SdsExpression *virtual_slot_node;
-  SdsDerivationEntry *new_helper_derivation;
   unsigned int virtual_slot;
   /* A previously declared helper needs no new identifier record. */
   int argument_bytes = 0;
@@ -57,8 +53,9 @@ int cxx_emit_virtual_call_thunk(int mode)
   int argument_ordinal;
   unsigned int vtable_offset;
   SdsTypeHeader helper_type;
-  int dispatch_helper;
-  int helper_parameter;
+  SdsSymbol *dispatch_helper;
+  int symbol_slot;
+  SdsSymbol *helper_parameter;
   void *formal_cursor;
 
   add_scope_begin();
@@ -69,22 +66,21 @@ int cxx_emit_virtual_call_thunk(int mode)
     argument_bytes = 0;
     push_numbered_scope();
     ccm_create_internal_symbol((int *)&formal_cursor, 0, SDS_SYMBOL_FORMAL_LIST, 0);
-    helper_parameter = *ccm_create_internal_symbol(&dispatch_helper, str_virtual_call_helper_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
+    helper_parameter = (SdsSymbol *)*ccm_create_internal_symbol(&symbol_slot, str_virtual_call_helper_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
     helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
     helper_type.derivation_count = 2;
     helper_type.derivation_table = cxx_default_function_derivation_table();
     helper_type.derivation_index = -4;
-    copy_type_header((unsigned int *)(helper_parameter + 24), &helper_type);
+    copy_type_header(&helper_parameter->type_header, &helper_type);
     allocate_member_offset(&argument_bytes, &helper_type, 3, 0);
-    ccm_create_internal_symbol(&dispatch_helper, 0, SDS_SYMBOL_FORMAL_END, 0);
+    ccm_create_internal_symbol(&symbol_slot, 0, SDS_SYMBOL_FORMAL_END, 0);
     advance_counter();
     ((SdsFunctionDescriptor *)formal_cursor)->flags_and_parameter_count =
       (((unsigned int)argument_bytes << SDS_FUNCTION_PARAMETER_BYTES_SHIFT) & SDS_FUNCTION_PARAMETER_BYTES_MASK)
       | SDS_FUNCTION_HAS_PROTOTYPE | SDS_FUNCTION_CALLEE_POPS_ARGUMENTS;
     helper_derivation = allocate_derivation_table(1);
-    new_helper_derivation = helper_derivation;
     helper_derivation->kind_or_flags = 2;
-    new_helper_derivation->polymorphic_payload = (unsigned int)formal_cursor;
+    helper_derivation->polymorphic_payload = (unsigned int)formal_cursor;
     helper_type.derivation_count = 1;
     helper_type.derivation_table = helper_derivation;
     helper_type.derivation_index = 0;
@@ -101,21 +97,20 @@ int cxx_emit_virtual_call_thunk(int mode)
   helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_LONG;
   helper_type.derivation_count = 0;
   virtual_slot_node = make_typed_constant(virtual_slot, &helper_type);
-  vtable_argument_offset = vtable_offset;
   this_symbol = cxx_this_symbol();
   this_symbol_node = make_variable_node((int)this_symbol);
   this_argument_node = make_indirection(this_symbol_node);
-  offset_pair = (SdsExpression *)cxx_make_offset_argument_pair(this_argument_node, vtable_argument_offset, &offset_type);
+  offset_pair = cxx_make_offset_argument_pair(this_argument_node, vtable_offset, &offset_type);
   wrapped_offset_pair = make_indirection(offset_pair);
-  slot_pair = (SdsExpression *)make_addition_expression((SdsExpression *)wrapped_offset_pair, (SdsExpression *)virtual_slot_node);
+  slot_pair = make_addition_expression(wrapped_offset_pair, virtual_slot_node);
   argument_tree = make_indirection(slot_pair);
-  formal_cursor = (void *)ccm_function_descriptor((SdsTypeHeader *)(dispatch_helper + 24));
+  formal_cursor = (void *)ccm_function_descriptor(&dispatch_helper->type_header);
   argument_ordinal = 1;
   argument_tree = convert_call_argument(argument_tree, &argument_bytes, &formal_cursor, &argument_ordinal);
   helper_type.derivation_count = 0;
-  helper_formals = (SdsSymbol *)ccm_function_descriptor((SdsTypeHeader *)(dispatch_helper + 24));
+  helper_formals = (SdsSymbol *)ccm_function_descriptor(&dispatch_helper->type_header);
   helper_argument_layout = parameter_bytes(helper_formals);
-  helper_designator = make_symbol_value((SdsDerivationEntry *)dispatch_helper, (SdsTypeHeader *)(dispatch_helper + 24), 0);
+  helper_designator = make_symbol_value(dispatch_helper, &dispatch_helper->type_header, 0);
   argument_tree = make_call_node(EXPR_CALL_WITH_ARGUMENTS, helper_designator, argument_tree, helper_argument_layout, &helper_type);
   add_statement_expression((int)argument_tree);
   add_scope_end();

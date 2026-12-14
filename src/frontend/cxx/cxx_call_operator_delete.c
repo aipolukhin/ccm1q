@@ -1,5 +1,6 @@
 /* Builds the class or global operator delete call for an object pointer. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -14,7 +15,6 @@ char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int b
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 extern SdsTypeHeader *sizeof_result_type;
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
@@ -22,7 +22,6 @@ extern SdsSymbol *diagnostic_function_symbol;
 extern SdsTypeHeader void_type_header;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpression *);
-int ccm_find_internal_symbol(char);
 short push_numbered_scope(void);
 SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
 int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
@@ -31,7 +30,6 @@ extern char operator_delete_pointer_argument_name[4];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
 extern SdsTypeHeader operator_delete_function_type;
 unsigned int mark_parameters(SdsTypeHeader *type_header);
-int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor)
 {
@@ -67,7 +65,7 @@ SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descript
       size_argument = make_typed_constant(descriptor->payload, sizeof_result_type);
     else
       size_argument = 0;
-    callee_node = make_symbol_value((SdsDerivationEntry *)member_out, &operator_type, 0);
+    callee_node = make_symbol_value(member_out, &operator_type, 0);
     if ( path_out )
       descriptor = (SdsSymbol *)ccm_function_descriptor(path_out + 3);
     name_lookup_cache.depth = 0;
@@ -84,7 +82,7 @@ SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descript
   }
   else
   {
-    member_out = (SdsSymbol *)ccm_find_internal_symbol(0);
+    member_out = ccm_find_internal_symbol(0);
     if ( !member_out )
     {
       if ( !operator_delete_function_type.kind_qualifiers )
@@ -102,11 +100,11 @@ SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descript
         copy_type_header(&operator_delete_function_type, &operator_type);
         mark_parameters(&operator_delete_function_type);
       }
-      member_out = (SdsSymbol *)declare_implicit_with_storage(&operator_delete_function_type, 0, 1, 2);
+      member_out = declare_implicit_with_storage(&operator_delete_function_type, 0, 1, 2);
     }
     copy_type_header(&operator_type, &member_out->type_header.kind_qualifiers);
     diagnostic_function_symbol = member_out;
-    global_delete_callee = make_symbol_value((SdsDerivationEntry *)member_out, &operator_type, 0);
+    global_delete_callee = make_symbol_value(member_out, &operator_type, 0);
     global_pointer_argument = backend_convert_expression_type(node, &cxx_void_pointer_type);
     return bcall(global_pointer_argument, global_delete_callee);
   }

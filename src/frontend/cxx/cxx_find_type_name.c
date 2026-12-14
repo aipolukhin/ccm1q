@@ -1,5 +1,6 @@
 /* Resolves qualified and unqualified typedef or tag names, records the class search state and checks access when applicable. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -14,7 +15,6 @@ extern SdsTypeHeader *cxx_access_class;
 extern int cxx_access_flags;
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
 int nominal_record_unflagged(void);
-int ccm_find_internal_symbol(char);
 extern SdsScopeEntry *scope_stack_top;
 int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern unsigned short symbol_length_limit;
@@ -91,14 +91,14 @@ SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_gl
     matched_scope_name = 0;
     if ( lookup_flags )
     {
-      symbol = (SdsSymbol *)ccm_find_internal_symbol(lookup_flags);
+      symbol = ccm_find_internal_symbol(lookup_flags);
     }
     else if ( scope_search->depth )
     {
       symbol = 0;
       if ( scope_stack_top->lookup_floor )
       {
-        symbol = (SdsSymbol *)ccm_find_internal_symbol(8);
+        symbol = ccm_find_internal_symbol(8);
         if ( symbol )
         {
           if ( cxx_symbol_scope_id(scope_search->scopes[0]) >= (int)cxx_symbol_scope_id(symbol) )
@@ -130,7 +130,7 @@ SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_gl
     }
     else
     {
-      symbol = (SdsSymbol *)ccm_find_internal_symbol(0);
+      symbol = ccm_find_internal_symbol(0);
     }
     if ( symbol )
     {
@@ -154,12 +154,12 @@ SdsSymbol *cxx_find_type_name(SdsClassLookupState *scope_search, int start_at_gl
         symbol = 0;
         scope_search->depth = 0;
         if ( scope_stack_top->lookup_floor && !lookup_flags )
-          symbol = (SdsSymbol *)ccm_find_internal_symbol(9);
+          symbol = ccm_find_internal_symbol(9);
       }
     }
     else
     {
-      symbol = (SdsSymbol *)ccm_find_internal_symbol(lookup_flags | 1);
+      symbol = ccm_find_internal_symbol(lookup_flags | 1);
       scope_search->depth = 0;
     }
     if ( lookup_flags )

@@ -26,10 +26,8 @@ unsigned int mark_parameters(SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_vector_apply[];
-int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);
 short queue_cxx_static_initializer(SdsSymbol *symbol);
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 SdsExpression *cxx_build_vector_apply_call(SdsExpression *node, SdsExpression *counterpart, signed int element_size, int array_bytes, SdsSymbol *symbol, SdsSymbol *class_record);
@@ -90,7 +88,7 @@ SdsExpression *cxx_build_vector_apply_call(
   lib_strcpy(&identifier_text, str_vector_apply);
   helper_symbol = find_symbol_of_type(0, &vector_apply_type);
   if ( !helper_symbol )
-    helper_symbol = (SdsSymbol *)declare_implicit_with_storage(&vector_apply_type, 0, 1, 2);
+    helper_symbol = declare_implicit_with_storage(&vector_apply_type, 0, 1, 2);
   if ( symbol->record_class == SDS_SYMBOL_MEMBER )
   {
     lookup_state.depth = 0;
@@ -114,11 +112,11 @@ SdsExpression *cxx_build_vector_apply_call(
   parameter_type.derivation_count = 1;
   parameter_type.derivation_table = cxx_make_vector_apply_formals();
   parameter_type.derivation_index = 0;
-  method_value = make_symbol_value((SdsDerivationEntry *)symbol, &parameter_type, 0);
+  method_value = make_symbol_value(symbol, &parameter_type, 0);
   callback_argument = decay_operand(method_value);
   argument_treed = make_comma_expression(EXPR_COMMA_KEEP_OPERANDS, argument_treec, callback_argument);
   copy_type_header(&parameter_type, &helper_symbol->type_header.kind_qualifiers);
   diagnostic_function_symbol = helper_symbol;
-  helper_callee = make_symbol_value((SdsDerivationEntry *)helper_symbol, &parameter_type, 0);
+  helper_callee = make_symbol_value(helper_symbol, &parameter_type, 0);
   return bcall(argument_treed, helper_callee);
 }

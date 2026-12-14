@@ -145,6 +145,8 @@ _Static_assert(__builtin_offsetof(SdsInvariantWorkItem, next) == 64 &&
                __builtin_offsetof(SdsInvariantWorkItem, state) == 72 &&
                sizeof(SdsInvariantWorkItem) == 76, "loop invariant work item layout");
 
+SdsSourceStatement *allocate_item(void);
+
 void mark_items_one(SdsSourceFlowBlock *block);
 void requeue_def_class_one(SdsSourceFlowBlock *block);
 int queue_by_def_class(SdsInvariantWorkItem *item);

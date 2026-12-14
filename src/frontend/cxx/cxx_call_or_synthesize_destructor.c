@@ -6,7 +6,6 @@
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *cxx_resolve_member_call_arguments(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int, unsigned int *);
 extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
@@ -37,7 +36,7 @@ SdsExpression *cxx_call_or_synthesize_destructor(
   if ( class_destructor )
   {
     copy_type_header(&destructor_type, &class_destructor->type_header);
-    callee_node = make_symbol_value((SdsDerivationEntry *)class_destructor, &destructor_type, 0);
+    callee_node = make_symbol_value(class_destructor, &destructor_type, 0);
     hidden_destructor_argument = make_int_constant(destructor_flags);
     resolved_arguments = cxx_resolve_member_call_arguments(
            &class_destructor,

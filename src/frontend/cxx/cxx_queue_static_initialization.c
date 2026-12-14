@@ -5,15 +5,12 @@
 #include "compiler_operators.h"
 
 extern unsigned int initializer_offset;
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
-extern SdsSymbol *initializer_symbol;
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
 extern int cxx_temporaries_pending;
 extern int initializer_has_code;
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
-extern SdsNameListBlock *initializer_pending_count;
 void redirect_static_initializer_actions(int action_kind);
 extern int initializer_space_kind;
 extern SdsNameListBlock *cxx_static_constructor_list;
@@ -24,7 +21,7 @@ void cxx_queue_static_initialization(SdsTypeHeader *initializer_type, SdsExpress
 void cxx_queue_static_initialization(
     SdsTypeHeader *initializer_type, SdsExpression *initializer_value)
 {
-    SdsDerivationEntry *symbol = (SdsDerivationEntry *)initializer_symbol;
+    SdsSymbol *symbol = initializer_symbol;
     SdsExpression *destination;
     if (initializer_offset) {
         unsigned int byte_offset = initializer_offset;
@@ -43,7 +40,7 @@ void cxx_queue_static_initialization(
     /* The two initialization lists use different action kinds. */
     if (initializer_not_file_scope) {
         initializer_has_code = 1;
-        append_symbol_to_block_list((SdsSymbol *)assignment, &initializer_pending_count);
+        append_symbol_to_block_list((SdsSymbol *)assignment, &pending_initializer_expressions);
         if (initializer_space_kind == 4)
             redirect_static_initializer_actions(16);
     } else {

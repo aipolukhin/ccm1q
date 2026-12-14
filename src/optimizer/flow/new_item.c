@@ -1,17 +1,14 @@
-#include "compiler_abi.h"
+#include "ir_actions.h"
+#include "flow_lists.h"
 
-unsigned int allocate_item(unsigned int **);
 extern int diagnostic_position;
-unsigned int *new_item(int owner_block, int owner_action)
-{
-  SdsSourceStatement *item;
-  unsigned int *allocated_item;
 
-  allocate_item(&allocated_item);
-  item = (SdsSourceStatement *)allocated_item;
-  item->statement_index = (unsigned int)-1;
-  item->owner_block = (void *)owner_block;
-  item->action_or_context = (void *)owner_action;
-  item->diagnostic_position = diagnostic_position;
-  return allocated_item;
+SdsSourceStatement *new_item(SdsSourceFlowBlock *block, SdsAction *action)
+{
+  SdsSourceStatement *statement = allocate_item();
+
+  statement->owner_block = block;
+  statement->action_or_context = action;
+  statement->diagnostic_position = diagnostic_position;
+  return statement;
 }

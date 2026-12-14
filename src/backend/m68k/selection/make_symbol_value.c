@@ -1,11 +1,6 @@
-#include "compiler_abi.h"
 #include "expression_operands.h"
 
-unsigned int make_symbol_reference(int, int, int);
-int make_symbol_value(int symbol, int reference_type, int reference_offset)
+SdsExpression *make_symbol_value(SdsSymbol *symbol, SdsTypeHeader *type_header, int clear_const)
 {
-  SdsExpression *reference;
-
-  reference = (SdsExpression *)make_symbol_reference(symbol, reference_type, reference_offset);
-  return (int)make_indirection(reference);
+  return make_indirection(make_symbol_reference(symbol, type_header, clear_const));
 }

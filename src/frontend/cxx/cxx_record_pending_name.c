@@ -1,9 +1,9 @@
 /* Looks up an identifier outside the innermost class and adds a resolved symbol if its name is absent from the pending list. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 
 extern SdsClassLookupState cxx_class_depth;
-int ccm_find_internal_symbol(char);
 SdsSymbol *find_identifier_in_record_list(const void *);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
 void *cxx_record_pending_name(SdsNameListBlock **pending)
@@ -18,7 +18,7 @@ void *cxx_record_pending_name(SdsNameListBlock **pending)
   int inherited_access;
   SdsSymbol *symbol = cxx_find_in_lookup_scopes(&path, &status, &inherited_access, &search, 2);
   if ( !symbol )
-    symbol = (SdsSymbol *)ccm_find_internal_symbol(1);
+    symbol = ccm_find_internal_symbol(1);
   if ( !symbol )
     return 0;
 

@@ -1,9 +1,0 @@
-/* Return the third argument unchanged. */
-#include "ccm1q_types.h"
-
-ccm1q_u32 return_third(ccm1q_u32 first, ccm1q_u32 second, ccm1q_u32 third)
-{
-    (void)first;
-    (void)second;
-    return third;
-}

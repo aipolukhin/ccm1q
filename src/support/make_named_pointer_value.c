@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 
 unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *name, char symbol_class, int hash_it);
 extern char listing_open;
 int listing_note_label(char *label, int is_definition);
-int make_symbol_value(int symbol, int reference_type, int reference_offset);
 void make_named_pointer_value(SdsExpression *destination, char *name)
 {
     unsigned int symbol_address;
@@ -18,7 +18,7 @@ void make_named_pointer_value(SdsExpression *destination, char *name)
         .derivation_index = -4,
         .derivation_table = NULL,
     };
-    SdsExpression *value = (SdsExpression *)make_symbol_value(symbol_address, (int)&type, 0);
+    SdsExpression *value = make_symbol_value((SdsSymbol *)symbol_address, &type, 0);
     copy_expression_record((unsigned int *)destination, (const unsigned int *)value);
 
     SdsSymbol *symbol = (SdsSymbol *)symbol_address;

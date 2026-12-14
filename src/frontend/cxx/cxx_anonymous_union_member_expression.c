@@ -10,7 +10,6 @@
 int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 SdsExpression *make_variable_node(int);
 int make_address_of(unsigned char *);
-int make_symbol_value(int, int, int);
 SdsExpression *make_address_of_function(int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
@@ -34,7 +33,7 @@ SdsExpression *cxx_anonymous_union_member_expression(const SdsSymbol *alias)
         backing->flags |= 2u;
         base_address = (SdsExpression *)make_address_of((unsigned char *)make_variable_node((int)backing));
     } else {
-        base_address = make_address_of_function(make_symbol_value((int)backing, (int)&union_type, 0));
+        base_address = make_address_of_function((int)make_symbol_value(backing, &union_type, 0));
     }
 
     SdsSymbol *member = (SdsSymbol *)ccm_function_descriptor(&union_type);

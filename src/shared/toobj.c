@@ -1,5 +1,6 @@
 /* Emit the assembler record for a symbol and its encoded type. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
 #include "driver_streams.h"
@@ -26,7 +27,6 @@ extern int saved_register_bytes;
 int lib_flsbuf(int Ch, FILE *File);
 int symbol_debug_flags(const SdsSymbol *symbol, int kind, int check_name);
 int put_number(signed int);
-int decay_parameter_type(int);
 SdsObjectRecordHeader *reset_object_record_encoding(SdsObjectRecordHeader *);
 extern int encoded_name_length;
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -204,7 +204,7 @@ enter_nested_object_mode:
     *asm_output->_ptr++ = ',';
   check_output_stream((int)asm_output);
   put_number(record->saved_token_position);
-  decay_parameter_type(symbol);
+  decay_parameter_type(record);
   reset_object_record_encoding(&object_header);
   word_index = 0;
   encoded_name_length = 0;

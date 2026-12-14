@@ -5,7 +5,6 @@
 
 extern char has_inline_asm;
 SdsAction **alloc_action(SdsAction **output);
-unsigned int *new_item(int, int);
 
 SdsAction *add_asm_action(int block, SdsAsmTextRecord *first_text_record, SdsAsmTextRecord *last_text_record)
 {
@@ -18,7 +17,7 @@ SdsAction *add_asm_action(int block, SdsAsmTextRecord *first_text_record, SdsAsm
   output->kind = SDS_ACTION_INLINE_ASSEMBLY;
   action->first_asm_text_record = first_text_record;
   action->last_asm_text_record = last_text_record;
-  action->source_statement = (SdsSourceStatement *)new_item(block, (int)output);
+  action->source_statement = new_item((SdsSourceFlowBlock *)block, output);
   insert_action_before_tail((SdsBasicBlock *)block, output, 56);
   return output;
 }

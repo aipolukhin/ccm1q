@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "declarator_types.h"
 #include "type_queries.h"
 #include "scanner_tokens.h"
@@ -23,7 +24,6 @@ int next_token(void);
 int peek_token(void);
 int adjust_parameter_type(SdsTypeHeader *type_header);
 extern char str_invalid_class_for_parameter[];
-int ccm_find_internal_symbol(char);
 int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
 extern char str_identifier_cannot_have_q[];
@@ -117,7 +117,7 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
           storage_class[0] = 0;
         if ( identifier_text )
         {
-          scratch_symbol = (SdsSymbol *)ccm_find_internal_symbol(4);
+          scratch_symbol = ccm_find_internal_symbol(4);
           if ( scratch_symbol )
             report_error_with_text(str_identifier_redefined, (int)&identifier_text);
           if ( compiler_options.dialect && cxx_explicit_scope )
@@ -180,7 +180,7 @@ SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol 
     identifier_pending = 0;
     while ( 1 )
     {
-      scratch_symbol = (SdsSymbol *)ccm_find_internal_symbol(4);
+      scratch_symbol = ccm_find_internal_symbol(4);
       if ( scratch_symbol )
         report_error_with_text(str_identifier_redefined, (int)&identifier_text);
       if ( listing_open )

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
 #include "register_text.h"
@@ -46,7 +47,6 @@ extern char ccm_error_missing_internal_name[];
 char *backend_save_operand_text(char *Source);
 extern char identifier_text[256];
 char *lib_strncpy(char *Destination, const char *Source, size_t Count);
-int ccm_find_internal_symbol(char);
 extern char ccm_error_internal_symbol[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char ccm_error_descriptor[];
@@ -290,7 +290,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
         saved_diagnostic = backend_save_operand_text(identifier_text);
         lib_strncpy(identifier_text, internal_name + 1, internal_name_length - 1);
         identifier_text[internal_name_length - 1] = 0;
-        symbol = (SdsSymbol *)ccm_find_internal_symbol(16);
+        symbol = ccm_find_internal_symbol(16);
         if (symbol) {
           if (ccm_derivation_kind(&symbol->type_header) == 2) {
             if (symbol->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION) {

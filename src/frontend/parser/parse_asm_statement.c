@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "scanner_character_classes.h"
 #include "flow_blocks.h"
 #include "scanner_tokens.h"
@@ -19,7 +20,6 @@ extern char asm_symbol_close;
 extern char identifier_extra_char;
 extern int ctype_maximum_bytes;
 int lib_isctype(int C, int Type);
-int ccm_find_internal_symbol(char);
 int report_error_with_text(char *Format, int);
 extern char str_undeclared_symbol[];
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
@@ -114,7 +114,7 @@ int parse_asm_statement(char kind, int no_action)
         else
         {
           identifier_text[symbol_length] = 0;
-          resolved_symbol = ccm_find_internal_symbol(0);
+          resolved_symbol = (int)ccm_find_internal_symbol(0);
           if ( resolved_symbol )
             current_text_record = split_asm_text_record(current_text_record, (SdsSymbol *)resolved_symbol);
           else

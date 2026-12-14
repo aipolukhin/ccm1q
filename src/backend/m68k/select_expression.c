@@ -107,7 +107,6 @@ SdsInstructionRule *backend_select_arm_result_rule(int type_class, int *requires
 int store_arm_through_rule(SdsInstructionRule *rule, SdsExpression *arm);
 extern char str_empty_join_jump[4];
 SdsSymbol *float_constant_label(SdsTypeHeader *snapshot_node, unsigned int *);
-int make_symbol_value(int symbol, int reference_type, int reference_offset);
 extern char literal_fold_mode;
 
 enum {
@@ -1385,8 +1384,8 @@ emit_conditional_result:
     snapshot_node.type_header.kind_qualifiers |= CCM1Q_TYPE_CONST;
     literal_symbol = float_constant_label(&snapshot_node.type_header,
                                           &snapshot_node.constant_word);
-    rewritten_operand = (SdsExpression *)make_symbol_value((int)literal_symbol,
-                                                            (int)&snapshot_node.type_header, 0);
+    rewritten_operand = make_symbol_value(literal_symbol,
+                                                            &snapshot_node.type_header, 0);
     work_node = node;
     copy_expression_record(node, rewritten_operand);
     copy_expression_record(&snapshot_node, work_node);

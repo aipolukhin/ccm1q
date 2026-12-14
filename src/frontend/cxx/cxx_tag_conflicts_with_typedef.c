@@ -1,16 +1,16 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "symbol_kinds.h"
 
 int nominal_record_unflagged(void);
 extern SdsSymbol *cxx_current_class;
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *, char);
-int ccm_find_internal_symbol(char);
 int cxx_tag_conflicts_with_typedef(void)
 {
   const SdsSymbol *record;
   if (nominal_record_unflagged())
     record = cxx_find_nested_tag(cxx_current_class, 0);
   else
-    record = (SdsSymbol *)ccm_find_internal_symbol(4);
+    record = ccm_find_internal_symbol(4);
   return record && record->record_class == SDS_SYMBOL_TYPEDEF;
 }

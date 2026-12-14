@@ -74,7 +74,6 @@ int derivation_has_kind8(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *);
-int ccm_find_internal_symbol(char);
 extern unsigned int int_type_header[2];
 void normalize_constant(SdsExpression *node);
 unsigned int make_variable_node(int);
@@ -83,7 +82,6 @@ SdsSymbol *cxx_this_symbol(void);
 SdsExpression *cxx_static_member_value(SdsSymbol *member);
 int ccm_template_diagnostic(char *Format, int);
 extern char str_primary[];
-unsigned int make_symbol_reference(int, SdsTypeHeader *type_header, int);
 int report_error_with_text(char *Format, int);
 extern char *symbol_use_limit_message;
 extern int symbol_use_limit_active;
@@ -473,7 +471,7 @@ finish_primary_expression:
 lookup_qualified_identifier:
                 cxx_prefix_scope_to_identifier(&name_lookup_cache);
                 copy_type_header(&destination, &found_symbol->type_header);
-                found_symbol = (SdsSymbol *)ccm_find_internal_symbol(name_lookup_cache.scopes[0]->lookup_scope == 0 ? 0 : 4);
+                found_symbol = ccm_find_internal_symbol(name_lookup_cache.scopes[0]->lookup_scope == 0 ? 0 : 4);
                 if ( !found_symbol || (unsigned char)found_symbol->record_class != SDS_SYMBOL_INTEGRAL_CONSTANT )
                 {
                   if ( found_symbol )
@@ -559,7 +557,7 @@ build_typed_constant:
                     goto parse_type_name_record;
                   case SDS_SYMBOL_OVERLOAD_SET:
                     cxx_overload_symbol = found_symbol;
-                    found_symbol = (SdsSymbol *)ccm_find_internal_symbol(16);
+                    found_symbol = ccm_find_internal_symbol(16);
                     if ( !found_symbol )
                       ccm_template_diagnostic(str_primary, (int)&identifier_text);
                     symbol_record = found_symbol;
@@ -572,7 +570,7 @@ select_function_or_union_reference:
                     {
 build_symbol_reference:
                       copy_type_header(&destination, &symbol_record->type_header);
-                      source = (SdsTypeHeader *)make_symbol_reference((int)found_symbol, &destination, 0);
+                      source = (SdsTypeHeader *)make_symbol_reference(found_symbol, &destination, 0);
                       *pending_indirection = 1;
                     }
                     else
@@ -617,7 +615,7 @@ set_implicit_call_object:
                   cxx_descriptor = (SdsTypeHeader *)name_lookup_cache.scopes[name_lookup_cache.depth - 1];
                 }
                 copy_type_header(&destination, &found_symbol->type_header);
-                source = (SdsTypeHeader *)make_symbol_reference((int)found_symbol, &destination, 0);
+                source = (SdsTypeHeader *)make_symbol_reference(found_symbol, &destination, 0);
                 cxx_bind_member_function(source, &destination, (SdsSymbol *)cxx_descriptor);
                 ccm_header_base_step(&destination, source);
                 source = (SdsTypeHeader *)make_indirection(source);
@@ -723,7 +721,7 @@ record_identifier_reference:
       }
       else
       {
-        found_symbol = (SdsSymbol *)ccm_find_internal_symbol(0);
+        found_symbol = ccm_find_internal_symbol(0);
         if ( !found_symbol
           || ((found_symbol->flags & SDS_SYMBOL_LOOKUP_RESTRICTED_TO_SCOPE) != 0)
           && scope_stack_top->scope_number != found_symbol->payload )
@@ -775,7 +773,7 @@ record_identifier_reference:
       destination.derivation_index = 0;
       destination.derivation_table = allocate_derivation_table(1);
       set_derivation(&destination, 0, 3, string_data_label);
-      source = (SdsTypeHeader *)make_symbol_reference((int)found_symbol, &destination, 1);
+      source = (SdsTypeHeader *)make_symbol_reference(found_symbol, &destination, 1);
       *pending_indirection = 1;
       statement_kinds_seen |= SDS_INLINE_BODY_DECLARATION;
       goto parse_postfix_suffixes;

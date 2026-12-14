@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "type_queries.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
@@ -52,7 +53,6 @@ extern int friend_tag_start;
 extern char tag_mark_name_a[4];
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
-int ccm_find_internal_symbol(char);
 extern char str_invalid_use_of_type_3[];
 extern char str_redefinition_of_tag[];
 int expect_token(int);
@@ -450,7 +450,7 @@ start_tagged_type:
           if ( nominal_record_unflagged() )
             tag_symbol = (int)cxx_find_nested_tag(cxx_current_class, 1);
           else
-            tag_symbol = ccm_find_internal_symbol(5);
+            tag_symbol = (int)ccm_find_internal_symbol(5);
           if ( tag_symbol )
           {
             tag_record = (SdsSymbol *)tag_symbol;

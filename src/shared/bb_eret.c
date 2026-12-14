@@ -9,7 +9,6 @@
 
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsAction *add_statement_expression(int);
-int return_third(int, int, int);
 SdsAction *append_expression(int, int);
 extern char str_bb_eret_unexpected_side[];
 int bb_ebcc(SdsExpression *);
@@ -40,13 +39,13 @@ preserve_return_value_during_effects:
       add_statement_expression((int)split_off_effects);
       return_block = current_block;
       return_block->branch_kind = SDS_BRANCH_RETURN_VALUE;
-      return_block->branch_expression = (SdsExpression *)return_third((int)current_block, 0, (int)value_temporary);
+      return_block->branch_expression = value_temporary;
     }
     else
     {
       return_block = current_block;
       return_block->branch_kind = SDS_BRANCH_RETURN_VALUE;
-      return_block->branch_expression = (SdsExpression *)return_third((int)current_block, 0, (int)return_value);
+      return_block->branch_expression = return_value;
     }
     return_block->flags |= SDS_BLOCK_ENDED;
     return (int)return_block;

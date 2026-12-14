@@ -10,7 +10,6 @@
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-extern SdsSymbol *initializer_aggregate;
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
 int derivation_has_kind8(SdsTypeHeader *);
 char *diagnostic_context_text(int);
@@ -24,20 +23,17 @@ void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char temporary_reference_name[4];
 int ccm_new_internal_name_id(void);
-int make_symbol_value(int, int, int);
 int make_temporary(SdsTypeHeader *);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
 SdsExpression *make_variable_node(int);
 int cxx_queue_declared_object_destructor(SdsSymbol *, int);
 int cxx_type_needs_destruction(SdsTypeHeader *);
-extern SdsSymbol *initializer_symbol;
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
 int cxx_is_class_temporary(const SdsExpression *);
 int cxx_passes_class_copy(const SdsTypeHeader *);
 extern int initializer_has_code;
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
-extern SdsNameListBlock *initializer_pending_count;
 extern SdsNameListBlock *cxx_static_constructor_list;
 extern int initializer_not_file_scope;
 SdsExpression *backend_copy_expression_node(const void *);
@@ -108,7 +104,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
     copy_type_header(&temporary_symbol->type_header, &temporary_type);
     *nominal_record_label_slot(temporary_symbol) = ccm_new_internal_name_id();
     initializer_aggregate = temporary_symbol;
-    temporary = (SdsExpression *)make_symbol_value((int)temporary_symbol, (int)&temporary_type, 0);
+    temporary = make_symbol_value(temporary_symbol, &temporary_type, 0);
   }
   else
   {
@@ -143,7 +139,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
   if ( initializer_not_file_scope )
   {
     initializer_has_code = 1;
-    append_symbol_to_block_list((SdsSymbol *)initializer, &initializer_pending_count);
+    append_symbol_to_block_list((SdsSymbol *)initializer, &pending_initializer_expressions);
   }
   else
     append_symbol_to_block_list((SdsSymbol *)initializer, &cxx_static_constructor_list);

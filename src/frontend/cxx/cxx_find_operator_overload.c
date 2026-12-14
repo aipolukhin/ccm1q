@@ -1,5 +1,6 @@
 /* Resolve an operator overload and build a call for its arguments and object. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -13,7 +14,6 @@ int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, Sd
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 int cxx_rank_operator_argument(const SdsSymbol *, SdsTypeHeader *, SdsExpression *, int formal_index);
-int ccm_find_internal_symbol(char);
 int unget_token(void);
 SdsExpression *parse_expression(int);
 int expect_token(int);
@@ -21,7 +21,6 @@ int next_token(void);
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *cxx_resolve_member_call(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags);
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
@@ -99,7 +98,7 @@ int cxx_find_operator_overload(
     /* Search nonmember overloads only for operators that permit them. */
     if ( !selected_operator && operator_token != 11 && operator_token != 13 && operator_token != 15 && operator_token != 31 )
     {
-        for ( selected_operator = (SdsSymbol *)ccm_find_internal_symbol(0); selected_operator; selected_operator = cxx_next_same_name_in_scope(selected_operator, 0) )
+        for ( selected_operator = ccm_find_internal_symbol(0); selected_operator; selected_operator = cxx_next_same_name_in_scope(selected_operator, 0) )
         {
             marked_count = cxx_count_function_parameters(&marked_count, &selected_operator->type_header, 8u);
             if ( marked_count < 0 )
@@ -160,7 +159,7 @@ int cxx_find_operator_overload(
         }
         cxx_check_member_access(selected_operator, 0, 0, path_out, access_out, &argument_tree->type_header, 0);
         copy_type_header(&callee_type, &selected_operator->type_header.kind_qualifiers);
-        callee_node = make_symbol_value((SdsDerivationEntry *)selected_operator, &callee_type, 0);
+        callee_node = make_symbol_value(selected_operator, &callee_type, 0);
         if ( right_operand )
             right_operand = decay_operand(right_operand);
         argument_tree = cxx_resolve_member_call(
@@ -188,7 +187,7 @@ int cxx_find_operator_overload(
         if ( right_operand )
             right_operand = decay_operand(right_operand);
         copy_type_header(&callee_type, &selected_operator->type_header.kind_qualifiers);
-        callee_node = make_symbol_value((SdsDerivationEntry *)selected_operator, &callee_type, 0);
+        callee_node = make_symbol_value(selected_operator, &callee_type, 0);
         full_arguments = cxx_prepend_call_argument((unsigned int)argument_tree, (unsigned int)right_operand);
         argument_tree = cxx_resolve_member_call(&selected_operator, &callee_node->type_header, full_arguments, 0, 0, 0);
     }

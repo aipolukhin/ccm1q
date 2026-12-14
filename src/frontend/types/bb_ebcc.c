@@ -14,14 +14,12 @@ int ccm1q_record_existing(int);
 void set_jump_target(int, int);
 extern char str_bb_ebcc[];
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-int return_third(int, int, int);
 int bb_ebcc(SdsExpression *condition)
 {
   SdsExpression *temporary_copy;
   SdsExpression *saved_condition;
   SdsExpression *operand_temporary_copy;
   SdsExpression *saved_operand;
-  SdsExpression *branch_condition;
   SdsExpression *negated_operand;
   SdsTypeHeader condition_type;
   SdsExpression *condition_temporary;
@@ -119,8 +117,7 @@ int bb_ebcc(SdsExpression *condition)
       }
       branch_block = current_block;
       branch_block->branch_kind = SDS_BRANCH_CONDITIONAL;
-      branch_condition = (SdsExpression *)return_third((int)current_block, 0, (int)hoisted_condition);
-      branch_block->branch_expression = branch_condition;
+      branch_block->branch_expression = hoisted_condition;
       branch_block->flags |= SDS_BLOCK_ENDED;
       return (int)current_block;
     }

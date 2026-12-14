@@ -1,6 +1,7 @@
 /* Expose anonymous union members in the surrounding class or
  * scope. Outside a class the member names share one storage declaration. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
 #include "frontend_scope.h"
@@ -20,7 +21,6 @@ char *lib_strcpy(char *, const char *);
 int nominal_record_unflagged(void);
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *, char);
 void cxx_declare_nested_type(SdsTypeHeader *, int);
-int ccm_find_internal_symbol(char);
 short cxx_insert_symbol_at_scope(SdsSymbol *, short);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);

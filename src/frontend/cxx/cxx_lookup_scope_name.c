@@ -1,5 +1,6 @@
 /* Consumes class qualifiers before ::, resolving each name through the active scope list, base classes and access checks. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
@@ -9,7 +10,6 @@ int next_token(void);
 int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
 char cxx_report_ambiguous_lookup(int, int, int);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *source, int);
-int ccm_find_internal_symbol(char);
 char report_error_with_text(char *Format, int);
 extern char str_invalid_type_name_before[];
 extern char identifier_text;
@@ -87,7 +87,7 @@ int cxx_lookup_scope_name_with_unqualified_token(SdsClassLookupState *lookup_sta
       if ( !scope_record )
       {
         local_lookup_state.depth = 0;
-        scope_record = (SdsSymbol *)ccm_find_internal_symbol(lookup_flags | 1);
+        scope_record = ccm_find_internal_symbol(lookup_flags | 1);
       }
     }
     if ( !scope_record

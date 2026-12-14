@@ -10,12 +10,9 @@ int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char bb_iexp_trace_end[];
 int dump_expression_node(int);
-int return_third(int, int, int);
-unsigned int *new_item(int, int);
 
-SdsAction *bb_iexp(unsigned int *block, int expression)
+SdsAction *bb_iexp(SdsSourceFlowBlock *block, SdsExpression *expression)
 {
-  SdsAction *expression_action;
   SdsAction *output;
 
   alloc_action(&output);
@@ -24,12 +21,11 @@ SdsAction *bb_iexp(unsigned int *block, int expression)
     lib_printf(str_adding_expression_in_bb_iexp_to_a);
     print_hex_word(&debug_output_file, (int)output);
     lib_printf(bb_iexp_trace_end);
-    dump_expression_node(expression);
+    dump_expression_node((int)expression);
   }
-  expression_action = output;
   output->kind = SDS_ACTION_EXPRESSION;
-  expression_action->payload = return_third((int)block, (int)output, expression);
-  expression_action->source_statement = (SdsSourceStatement *)new_item((int)block, (int)output);
+  output->expression = expression;
+  output->source_statement = new_item(block, output);
   insert_action_before_tail((SdsBasicBlock *)block, output, 0x18u);
   return output;
 }

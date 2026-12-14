@@ -29,10 +29,8 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_vector_delete[];
 extern char str_vector_new[];
-int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);
 short queue_cxx_static_initializer(SdsSymbol *symbol);
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 SdsExpression *cxx_build_vector_new_delete_call(int is_destruction, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *object_argument, unsigned int helper_flags);
@@ -105,7 +103,7 @@ SdsExpression *cxx_build_vector_new_delete_call(
   lib_strcpy(&identifier_text, is_destruction ? str_vector_delete : str_vector_new);
   helper_symbol = find_symbol_of_type(0, (const SdsTypeHeader *)helper_type);
   if ( !helper_symbol )
-    helper_symbol = (SdsSymbol *)declare_implicit_with_storage(helper_type, 0, 1, 2);
+    helper_symbol = declare_implicit_with_storage(helper_type, 0, 1, 2);
   if ( symbol->record_class == SDS_SYMBOL_MEMBER )
   {
     lookup_state.depth = 0;
@@ -123,11 +121,11 @@ SdsExpression *cxx_build_vector_new_delete_call(
   parameter_type.derivation_count = 1;
   parameter_type.derivation_table = cxx_make_vector_new_delete_formals(is_destruction);
   parameter_type.derivation_index = 0;
-  method_value = make_symbol_value((SdsDerivationEntry *)symbol, &parameter_type, 0);
+  method_value = make_symbol_value(symbol, &parameter_type, 0);
   callback_argument = decay_operand(method_value);
   argument_treec = make_comma_expression(EXPR_COMMA_KEEP_OPERANDS, argument_treeb, callback_argument);
   copy_type_header(&parameter_type, &helper_symbol->type_header.kind_qualifiers);
   diagnostic_function_symbol = helper_symbol;
-  helper_callee = make_symbol_value((SdsDerivationEntry *)helper_symbol, &parameter_type, 0);
+  helper_callee = make_symbol_value(helper_symbol, &parameter_type, 0);
   return bcall(argument_treec, helper_callee);
 }

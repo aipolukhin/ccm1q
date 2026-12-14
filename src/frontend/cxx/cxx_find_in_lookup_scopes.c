@@ -1,9 +1,9 @@
 /* Searches class scopes from innermost outward and falls back to identifier lookup. Updates the active depth for the result. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 
 int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
-int ccm_find_internal_symbol(char);
 SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, int *access_out, SdsClassLookupState *lookup_state, char lookup_mode)
 {
   int lookup_status;
@@ -24,9 +24,9 @@ SdsSymbol *cxx_find_in_lookup_scopes(SdsTypeHeader **path_out, int *status_out, 
       return matching_member;
     }
   }
-  matching_member = (SdsSymbol *)ccm_find_internal_symbol(lookup_mode);
+  matching_member = ccm_find_internal_symbol(lookup_mode);
   if ( !matching_member && (lookup_mode & 2) != 0 )
-    matching_member = (SdsSymbol *)ccm_find_internal_symbol(lookup_mode | 1);
+    matching_member = ccm_find_internal_symbol(lookup_mode | 1);
   if ( matching_member )
     lookup_state->depth = 0;
   return matching_member;

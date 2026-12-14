@@ -19,7 +19,6 @@ SdsExpression *backend_copy_expression_node(const void *source);
 int ccm_new_internal_name_id(void);
 int new_valued_label_symbol(int label_value, int symbol_class);
 int type_alignment(SdsTypeHeader *type_header);
-SdsExpression *make_symbol_value(SdsDerivationEntry *entry, SdsTypeHeader *type_header, int flags);
 void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset);
 SdsExpression *cxx_member_pointer_argument(SdsExpression *expression, SdsTypeHeader *argument_type)
 {
@@ -77,5 +76,5 @@ SdsExpression *cxx_member_pointer_argument(SdsExpression *expression, SdsTypeHea
     unsigned int width = type_alignment(argument_type);
     add_data_space(2, 0, width, 0, label_text);
     cxx_emit_member_pointer_constant(2, &lowered_type, member, member_offset, virtual_offset);
-    return make_symbol_value((SdsDerivationEntry *)data_label, argument_type, 0);
+    return make_symbol_value(data_label, argument_type, 0);
 }

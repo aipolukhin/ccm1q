@@ -50,6 +50,8 @@ void reset_expression_rewrite_state(SdsExpression *node);
 SdsExpression *only_effects(SdsExpression *node, SdsExpression **pending);
 SdsExpression *effects_of(SdsExpression *node);
 SdsExpression *check_const_assignments(SdsExpression *node);
+SdsExpression *make_symbol_reference(SdsSymbol *symbol, SdsTypeHeader *type_header, int clear_const);
+SdsExpression *make_symbol_value(SdsSymbol *symbol, SdsTypeHeader *type_header, int clear_const);
 SdsExpression *make_symbol_node(SdsSymbol *symbol, SdsTypeHeader *source);
 int same_expression(const SdsExpression *left, const SdsExpression *right);
 

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "options_file.h"
@@ -18,7 +19,6 @@ typedef struct SdsTailCallArgument {
 } SdsTailCallArgument;
 
 extern char has_inline_asm;
-SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 extern char str_opt_recur_no_barg[];
@@ -27,7 +27,6 @@ SdsExpression *make_variable_node(int);
 int count_expression_occurrences(SdsExpression *node, int);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsAction *add_svstk_push(int, int);
-SdsAction *bb_iexp_an(int, int, int);
 SdsAction *add_svstk_pop(int, int);
 int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpression *call)
 {
@@ -67,7 +66,7 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
     argument_list = call->left_operand;
   }
   callee_type = callee->type_header;
-  own_function_value = make_symbol_value((SdsDerivationEntry *)current_function_symbol, &callee_type, 0);
+  own_function_value = make_symbol_value(current_function_symbol, &callee_type, 0);
   if ( !same_expression(callee, own_function_value) )
     return 0;
   if ( !argument_list )
@@ -144,7 +143,7 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
     argument_assignment = make_assignment(EXPR_ASSIGN, argument_target, argument_value);
     add_svstk_push((int)flow_block, (int)before_action);
     reset_expression_rewrite_state(argument_assignment);
-    bb_iexp_an((int)flow_block, (int)before_action, (int)argument_assignment);
+    bb_iexp_an(flow_block, before_action, argument_assignment);
     add_svstk_pop((int)flow_block, (int)before_action);
   }
   for ( index = formal_count - 1; index >= 0; --index )
@@ -155,7 +154,7 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
       saved_assignment = make_assignment(EXPR_ASSIGN, slots[index].formal_read, saved_assignment_value);
       add_svstk_push((int)flow_block, (int)before_action);
       reset_expression_rewrite_state(saved_assignment);
-      bb_iexp_an((int)flow_block, (int)before_action, (int)saved_assignment);
+      bb_iexp_an(flow_block, before_action, saved_assignment);
       add_svstk_pop((int)flow_block, (int)before_action);
     }
   }
@@ -167,10 +166,10 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
       effect_tree = argument_effects->left_operand;
       argument_effects = argument_effects->right_operand;
       reset_expression_rewrite_state(effect_tree);
-      bb_iexp_an((int)flow_block, (int)before_action, (int)effect_tree);
+      bb_iexp_an(flow_block, before_action, effect_tree);
     }
     reset_expression_rewrite_state(argument_effects);
-    bb_iexp_an((int)flow_block, (int)before_action, (int)argument_effects);
+    bb_iexp_an(flow_block, before_action, argument_effects);
     add_svstk_pop((int)flow_block, (int)before_action);
   }
   return 1;

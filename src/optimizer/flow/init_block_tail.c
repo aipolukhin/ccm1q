@@ -5,7 +5,6 @@
 
 
 SdsAction **alloc_action(SdsAction **output);
-unsigned int *new_item(int, int);
 SdsAction *init_block_tail(int block)
 {
   SdsBasicBlock *owner = (SdsBasicBlock *)block;
@@ -21,7 +20,7 @@ SdsAction *init_block_tail(int block)
   output->next = 0;
   output->previous = 0;
   output->kind = SDS_ACTION_BLOCK_TAIL;
-  output->source_statement = (SdsSourceStatement *)new_item(block, (int)output);
+  output->source_statement = new_item((SdsSourceFlowBlock *)block, output);
   owner->first_action = output;
   owner->last_action = output;
   return output;

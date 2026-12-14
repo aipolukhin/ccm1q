@@ -38,7 +38,6 @@ SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int 
 SdsExpression *backend_copy_expression_node(const void *source);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 SdsExpression *make_conditional(SdsExpression *test, SdsExpression *true_value, SdsExpression *false_value);
-SdsExpression *make_symbol_value(SdsSymbol *symbol, SdsTypeHeader *type_header, int flags);
 int make_tagged_type(int type_header, int class_record);
 
 SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_pointer, int through_pointer)
