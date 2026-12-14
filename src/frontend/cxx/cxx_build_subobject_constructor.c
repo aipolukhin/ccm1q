@@ -11,11 +11,9 @@ SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 extern char str_ctdsub[];
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-unsigned int cxx_default_construct_array(SdsTypeHeader *, SdsTypeHeader *, unsigned int);
-int cxx_build_subobject_constructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int constructor_mode);
 
-int cxx_build_subobject_constructor(
-        SdsTypeHeader *source,
+SdsExpression *cxx_build_subobject_constructor(
+        SdsExpression *object,
         SdsSymbol *member_record,
         SdsSymbol *base_record,
         int constructor_mode)
@@ -26,7 +24,7 @@ int cxx_build_subobject_constructor(
   int fixed_offset;
   SdsTypeHeader destination;
   unsigned int byte_offset;
-  SdsTypeHeader *subobject_argument;
+  SdsExpression *subobject_argument;
 
   if ( member_record )
   {
@@ -34,22 +32,23 @@ int cxx_build_subobject_constructor(
   }
   else
   {
-    ccm_header_base_step(source, &destination);
+    ccm_header_base_step(&object->type_header, &destination);
     object_class = complete_struct_descriptor(&destination);
     byte_offset = cxx_base_offset((SdsSymbol *)object_class, base_record, &fixed_offset, 0);
     if ( byte_offset == -1 )
       report_internal_error(str_ctdsub);
     member_record = base_record;
   }
-  copy_type_header(&destination, &member_record->type_header.kind_qualifiers);
-  if ( ccm_qualifier_test(&destination, 0xC0u, 3u) )
+  copy_type_header(&destination, &member_record->type_header);
+  if ( ccm_qualifier_test(&destination, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE) )
     clear_qualifiers(&destination, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
                          SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
   subobject_offset = byte_offset;
-  stable_object = (SdsExpression *)cxx_copy_stable_object_expression(source);
-  subobject_argument = (SdsTypeHeader *)cxx_make_offset_argument_pair(stable_object, subobject_offset, &destination);
+  stable_object = cxx_copy_stable_object_expression(object);
+  subobject_argument = cxx_make_offset_argument_pair(stable_object, subobject_offset, &destination);
   if ( base_type_is_array(&destination) )
     return cxx_default_construct_array(subobject_argument, &destination, 0);
   else
-    return (unsigned int)cxx_call_or_synthesize_constructor((SdsExpression *)subobject_argument, &destination, constructor_mode);
+    return cxx_call_or_synthesize_constructor(subobject_argument, &destination, constructor_mode);
 }

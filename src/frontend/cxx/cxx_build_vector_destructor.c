@@ -8,11 +8,9 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *, int);
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
 SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
 extern SdsTypeHeader *sizeof_result_type;
-unsigned int cxx_build_vector_new_delete_call(int, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *, int);
-int cxx_build_vector_destructor(const void *object_expression, SdsTypeHeader *type_header, int destructor_flags)
+SdsExpression *cxx_build_vector_destructor(const void *object_expression, SdsTypeHeader *type_header, int destructor_flags)
 {
   SdsExpression *object_probe_copy;
   SdsExpression *stable_probe_address;

@@ -1,5 +1,6 @@
 /* Tests whether any direct or inherited base of the class is marked virtual. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);

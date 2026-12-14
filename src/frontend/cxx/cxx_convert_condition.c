@@ -1,13 +1,13 @@
 /* Convert an operand for a conditional test, saving it across temporary
    cleanup when needed. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "type_queries.h"
 
 void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot);
 void cxx_lower_member_pointer_condition(SdsExpression **operand_slot);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern int cxx_operator_conversion_mask;
-int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
 int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **expression_slot, int preserve_value);
 extern int cxx_temporaries_pending;
@@ -21,7 +21,7 @@ void cxx_convert_condition(SdsExpression **operand_slot, char mode)
     } else if (is_struct_or_union_type(operand_type)) {
         SdsTypeDescriptor *class_descriptor = struct_descriptor(operand_type);
         cxx_operator_conversion_mask = (mode & 1) ? 1 : 6;
-        convert_by_conversion_operator((int)class_descriptor, (int)cxx_rank_operator_conversion, operand_slot, 0);
+        convert_by_conversion_operator((SdsSymbol *)class_descriptor, cxx_rank_operator_conversion, operand_slot, 0);
     }
     if (cxx_temporaries_pending && (mode & 2))
         cxx_destroy_temporaries(operand_slot, 1);

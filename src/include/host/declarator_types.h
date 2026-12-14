@@ -10,6 +10,9 @@ int parse_parameter_type(const SdsTypeHeader *specifier, SdsTypeHeader *declared
 int encode_class_name(SdsSymbol *symbol, char *buffer, int position, int buffer_size);
 void decay_parameter_type(SdsSymbol *symbol);
 int class_register_free(SdsTypeHeader *type_header);
+unsigned int parameter_bytes(const SdsFunctionDescriptor *descriptor);
+int descriptor_class_code(unsigned int descriptor_flags);
+int parameters_assignable(SdsSymbol *first, SdsSymbol *second, int flags);
 
 enum SdsMemberLayout {
     SDS_LAYOUT_PARAMETER = 3,

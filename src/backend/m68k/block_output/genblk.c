@@ -239,7 +239,7 @@ finish_pending_label:
               label_symbol->generated_label = pending_label;
               if ( label_symbol->record_class == SDS_SYMBOL_FUNCTION_EXIT )
                 ccm_new_internal_name_id();
-              if ( label_symbol->record_class != 80
+              if ( label_symbol->record_class != SDS_SYMBOL_INTERNAL_BRANCH_LABEL
                 && label_symbol->saved_token_position
                 && (label_symbol->flags & SDS_SOURCE_LABEL_MOVED) == 0 )
               {

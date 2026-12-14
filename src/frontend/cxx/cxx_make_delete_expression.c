@@ -13,7 +13,6 @@ extern char str_cxxdelx[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_type_needs_destruction(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *cxx_build_deleting_destructor(SdsTypeHeader *object_type, SdsExpression *object_address);
 SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_scope, int array_delete)
@@ -49,7 +48,7 @@ SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_sco
     if (array_delete) {
         while (header_is_pointer(&object_type))
             ccm_header_base_step(&object_type, &object_type);
-        SdsExpression *cleanup = (SdsExpression *)cxx_build_vector_destructor(operand, &object_type, 1);
+        SdsExpression *cleanup = cxx_build_vector_destructor(operand, &object_type, 1);
         if (!cleanup)
             report_internal_error(str_cxxdelx);
         return cleanup;

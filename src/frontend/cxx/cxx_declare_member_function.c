@@ -1,5 +1,6 @@
 /* Declares a member or friend function, handles constructor, destructor and conversion forms, records virtual overrides, and saves an inline or synthesized body. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "scanner_token_source.h"
 #include "assembly_output.h"
 #include "driver_diagnostics.h"
@@ -47,7 +48,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char str_global_friend_prefix[];
 char cxx_report_overload_mismatch(SdsTypeHeader *, SdsTypeHeader *);
 extern char str_parameter_list_not_sufficiently_d[];
-int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
 extern char str_function_differs_only_in_return_t[];
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
 int header_is_function(SdsTypeHeader *type_header);

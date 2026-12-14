@@ -64,7 +64,8 @@ enum SdsTagFlags {
 
 enum SdsMemberFunctionFlags {
     SDS_MEMBER_CONSTRUCTOR = 0x04,
-    SDS_MEMBER_DESTRUCTOR = 0x08
+    SDS_MEMBER_DESTRUCTOR = 0x08,
+    SDS_MEMBER_CONVERSION_OPERATOR = 0x10
 };
 
 enum SdsClassRecordFlags {

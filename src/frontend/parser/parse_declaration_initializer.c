@@ -42,7 +42,6 @@ SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
 extern int cxx_temporaries_pending;
 void add_or_note_expression(int);
 int cxx_record_const_value(SdsTypeHeader *, unsigned int);
-unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 int cxx_is_constructed_aggregate(SdsTypeHeader *);
 void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized);
 int parse_declaration_initializer(int declared_symbol, int scope_kind, int initializer_flags)

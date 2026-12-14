@@ -1,5 +1,6 @@
 /* Finds viable class operator new overloads by their first formal parameter and counts the remaining formals. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "cxx_parse_state.h"
 #include "type_queries.h"
 

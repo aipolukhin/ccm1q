@@ -12,7 +12,6 @@
 #include "symbol_kinds.h"
 
 SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
-int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 extern char str_vt_gen[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);

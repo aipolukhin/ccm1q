@@ -1,5 +1,6 @@
 /* An unchecked parameter list is compatible without comparing its parameter types. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"

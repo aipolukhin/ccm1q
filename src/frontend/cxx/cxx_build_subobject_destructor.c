@@ -12,15 +12,13 @@ SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 extern char str_dtsubo[];
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-unsigned int cxx_call_or_synthesize_destructor(SdsExpression *, SdsTypeHeader *type_header, int, int, int);
-int cxx_build_subobject_destructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int destructor_flags, int cleanup_flags, int call_existing_destructor);
 
-int cxx_build_subobject_destructor(
-        SdsTypeHeader *source,
+SdsExpression *cxx_build_subobject_destructor(
+        SdsExpression *object,
         SdsSymbol *member_record,
         SdsSymbol *base_record,
-        int destructor_flags,
-        int cleanup_flags,
+        unsigned int destructor_flags,
+        unsigned int *cleanup_flags,
         int call_existing_destructor)
 {
   SdsTypeDescriptor *object_class;
@@ -34,7 +32,6 @@ int cxx_build_subobject_destructor(
   SdsTypeHeader destination;
   unsigned int byte_offset;
   SdsTypeHeader subobject_pointer_type;
-  const SdsExpression *object = (const SdsExpression *)source;
 
   if ( member_record )
   {
@@ -42,26 +39,27 @@ int cxx_build_subobject_destructor(
   }
   else
   {
-    ccm_header_base_step(source, &destination);
+    ccm_header_base_step(&object->type_header, &destination);
     object_class = complete_struct_descriptor(&destination);
     byte_offset = cxx_base_offset((SdsSymbol *)object_class, base_record, &fixed_offset, 0);
     if ( byte_offset == -1 )
       report_internal_error(str_dtsubo);
     member_record = base_record;
   }
-  copy_type_header(&destination, &member_record->type_header.kind_qualifiers);
-  if ( ccm_qualifier_test(&destination, 0xC0u, 3u) )
+  copy_type_header(&destination, &member_record->type_header);
+  if ( ccm_qualifier_test(&destination, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE) )
     clear_qualifiers(&destination, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
                          SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
   subobject_offset = byte_offset;
-  stable_object = cxx_copy_stable_object_expression(source);
-  offset_argument_pair = (SdsExpression *)cxx_make_offset_argument_pair(stable_object, subobject_offset, &destination);
+  stable_object = cxx_copy_stable_object_expression(object);
+  offset_argument_pair = cxx_make_offset_argument_pair(stable_object, subobject_offset, &destination);
   copy_type_header(&subobject_pointer_type, &offset_argument_pair->type_header);
   if ( !cleanup_flags && object->opcode != EXPR_VARIABLE )
   {
     null_subobject = make_typed_constant(0, &subobject_pointer_type);
     selected_subobject = offset_argument_pair;
-    condition_object = cxx_copy_stable_object_expression(source);
+    condition_object = cxx_copy_stable_object_expression(object);
     offset_argument_pair = make_conditional(condition_object, selected_subobject, null_subobject);
   }
   if ( base_type_is_array(&destination) )

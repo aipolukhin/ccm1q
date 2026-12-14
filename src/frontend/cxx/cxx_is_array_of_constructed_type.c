@@ -1,5 +1,6 @@
 /* Unwraps all array derivations and tests the resulting element type for construction. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "type_queries.h"
 #include "record_copy.h"
 

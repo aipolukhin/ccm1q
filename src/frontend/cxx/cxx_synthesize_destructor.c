@@ -1,5 +1,6 @@
 /* Builds the sequence of member and base destructor calls and optional deallocation. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -7,7 +8,6 @@
 
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-unsigned int cxx_build_subobject_destructor(SdsTypeHeader *source, SdsSymbol *, SdsSymbol *base_record, int, int *, int);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbas[];
@@ -18,9 +18,7 @@ int header_is_function(SdsTypeHeader *type_header);
 extern char str_ivbp[];
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
-unsigned int cxx_call_operator_delete(SdsExpression *node, SdsFunctionDescriptor *descriptor);
 extern SdsTypeHeader void_type_header;
-SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 
 SdsExpression *cxx_synthesize_destructor(
         SdsSymbol *descriptor,
@@ -30,11 +28,11 @@ SdsExpression *cxx_synthesize_destructor(
         unsigned int *cleanup_flags)
 {
   SdsExpression *stabilization_destination;
-  SdsSymbol *virtual_base_cleanup;
-  SdsSymbol *base_cleanup;
-  SdsSymbol *member_cleanup;
+  SdsExpression *virtual_base_cleanup;
+  SdsExpression *base_cleanup;
+  SdsExpression *member_cleanup;
   SdsExpression *stable_object;
-  int deallocation;
+  SdsExpression *deallocation;
   SdsExpression *zero_constant;
   SdsExpression *cleanup_value;
   SdsExpression *null_cleanup_value;
@@ -44,7 +42,7 @@ SdsExpression *cxx_synthesize_destructor(
   SdsExpression *node;
   SdsNameListBlock *cleanup_block;
   SdsSymbol *member;
-  int accumulated_cleanup_flags;
+  unsigned int accumulated_cleanup_flags;
   SdsSymbol *cursor;
   SdsExpression *stabilize_object;
 
@@ -70,8 +68,8 @@ SdsExpression *cxx_synthesize_destructor(
           break;
         if ( !lib_strcmp(cursor->name, str_vbas) )
         {
-          virtual_base_cleanup = (SdsSymbol *)cxx_build_subobject_destructor(&object_expression->type_header, cursor, 0, 0, &accumulated_cleanup_flags, 1);
-          append_symbol_to_block_list(virtual_base_cleanup, &head);
+          virtual_base_cleanup = cxx_build_subobject_destructor(object_expression, cursor, 0, 0, &accumulated_cleanup_flags, 1);
+          append_symbol_to_block_list((SdsSymbol *)virtual_base_cleanup, &head);
         }
       }
     }
@@ -84,10 +82,10 @@ SdsExpression *cxx_synthesize_destructor(
     cursor = next_base_class_record(cursor);
     if ( !cursor )
       break;
-    if ( (cursor->flags & 0x2000000) == 0 )
+    if ( (cursor->flags & SDS_BASE_VIRTUAL) == 0 )
     {
-      base_cleanup = (SdsSymbol *)cxx_build_subobject_destructor(&object_expression->type_header, 0, cursor, 0, &accumulated_cleanup_flags, call_existing_destructor);
-      append_symbol_to_block_list(base_cleanup, &head);
+      base_cleanup = cxx_build_subobject_destructor(object_expression, 0, cursor, 0, &accumulated_cleanup_flags, call_existing_destructor);
+      append_symbol_to_block_list((SdsSymbol *)base_cleanup, &head);
     }
   }
   cursor = descriptor;
@@ -99,13 +97,13 @@ SdsExpression *cxx_synthesize_destructor(
     member = cursor;
     if ( cursor->record_class != SDS_SYMBOL_MEMBER || !lib_strcmp(cursor->name, str_vbst) )
       break;
-    if ( (member->flags & 0x2002000) == 0
+    if ( (member->flags & (SDS_MEMBER_STATIC | SDS_SYMBOL_ANONYMOUS_UNION_ALIAS)) == 0
       && !header_is_function(&member->type_header)
       && lib_strcmp(cursor->name, str_ivbp)
       && cxx_type_needs_destruction(&cursor->type_header) )
     {
-      member_cleanup = (SdsSymbol *)cxx_build_subobject_destructor(&object_expression->type_header, cursor, 0, 2, &accumulated_cleanup_flags, 1);
-      append_symbol_to_block_list(member_cleanup, &head);
+      member_cleanup = cxx_build_subobject_destructor(object_expression, cursor, 0, 2, &accumulated_cleanup_flags, 1);
+      append_symbol_to_block_list((SdsSymbol *)member_cleanup, &head);
     }
   }
   node = 0;
@@ -113,13 +111,13 @@ SdsExpression *cxx_synthesize_destructor(
   {
     cleanup_block = i;
     for ( j = i->count - 1; j >= 0; --j )
-      append_expression_sequence((SdsExpression **)&node, (SdsExpression *)cleanup_block->records[j]);
+      append_expression_sequence(&node, (SdsExpression *)cleanup_block->records[j]);
   }
   if ( (destructor_flags & 1) != 0 )
   {
     stable_object = cxx_copy_stable_object_expression(object_expression);
-    deallocation = cxx_call_operator_delete(stable_object, (SdsFunctionDescriptor *)descriptor);
-    append_expression_sequence((SdsExpression **)&node, (SdsExpression *)deallocation);
+    deallocation = cxx_call_operator_delete(stable_object, descriptor);
+    append_expression_sequence(&node, deallocation);
   }
   if ( node && stabilize_object )
     node = make_comma_expression(EXPR_COMMA, stabilize_object, node);

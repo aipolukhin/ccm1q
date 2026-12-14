@@ -1,5 +1,6 @@
 /* Finds and checks the class operator new, or uses the global allocation function. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "symbol_lookup.h"
 #include "expression_operands.h"
 #include "driver_diagnostics.h"

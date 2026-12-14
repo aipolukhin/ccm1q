@@ -13,7 +13,6 @@ SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
-SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 void cxx_emit_local_static_dtors(void)
 {
@@ -32,7 +31,7 @@ void cxx_emit_local_static_dtors(void)
             SdsExpression *object_address = make_address_of_function(object_value);
             SdsExpression *cleanup;
             if (base_type_is_array(&object_type)) {
-                cleanup = (SdsExpression *)cxx_build_vector_destructor(object_address, &object_type, 0);
+                cleanup = cxx_build_vector_destructor(object_address, &object_type, 0);
             } else {
                 unsigned int cleanup_flags = 0;
                 SdsSymbol *owner = (SdsSymbol *)struct_descriptor(&object_type);

@@ -1,5 +1,6 @@
 /* Builds destruction expressions for by-value class parameters, reverses their order and saves the number of queued expressions. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -14,7 +15,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
-SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 extern SdsTypeHeader void_type_header;
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);

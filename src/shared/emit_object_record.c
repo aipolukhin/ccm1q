@@ -238,7 +238,8 @@ static void encode_object_record_type(SdsSymbol *record, const SdsObjectRecordSc
                                                     symbol_class == SDS_SYMBOL_EXTERNAL_DECLARATION);
         if ( encoded_name_length == -1 && symbol_class != SDS_SYMBOL_EXTERNAL_DECLARATION && compiler_options.dialect )
         {
-          if ( symbol_class == SDS_SYMBOL_MEMBER && header_is_function(&record->type_header) && (record->member_function_flags & 0x1C) != 0 )
+          if ( symbol_class == SDS_SYMBOL_MEMBER && header_is_function(&record->type_header) && (record->member_function_flags & (SDS_MEMBER_CONSTRUCTOR | SDS_MEMBER_DESTRUCTOR |
+                                             SDS_MEMBER_CONVERSION_OPERATOR)) != 0 )
           {
             warned_name = cxx_function_signature_text(record);
             report_single_text_warning(str_argument_types_too_long_for_func, warned_name);
@@ -468,7 +469,8 @@ static void finish_object_record(SdsSymbol *record, const SdsObjectRecordScope *
       else if ( compiler_options.dialect
              && symbol_class == SDS_SYMBOL_MEMBER
              && header_is_function(&record->type_header)
-             && (record->member_function_flags & 0x1C) != 0 )
+             && (record->member_function_flags & (SDS_MEMBER_CONSTRUCTOR | SDS_MEMBER_DESTRUCTOR |
+                                             SDS_MEMBER_CONVERSION_OPERATOR)) != 0 )
       {
         output_stream = asm_output;
         cxx_signature_text = cxx_function_signature_text(record);

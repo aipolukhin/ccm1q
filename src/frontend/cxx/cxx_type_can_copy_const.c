@@ -1,5 +1,6 @@
 /* Tests whether assignment or construction of a class type accepts a const source. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);

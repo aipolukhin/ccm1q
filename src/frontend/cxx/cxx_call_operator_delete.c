@@ -1,5 +1,6 @@
 /* Builds the class or global operator delete call for an object pointer. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "type_queries.h"

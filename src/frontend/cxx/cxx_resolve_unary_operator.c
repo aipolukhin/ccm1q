@@ -1,6 +1,7 @@
 /* Resolve unary operators on a class, supplying the postfix int argument
    for increment and decrement when required. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "scanner_tokens.h"
@@ -10,7 +11,6 @@ extern int cxx_operator_conversion_mask;
 int cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
 extern SdsTypeHeader int_type_header;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
 int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
 int cxx_resolve_unary_operator(int operator_token, SdsExpression **operand_slot, unsigned char *operand_reference, int postfix)
 {
@@ -62,7 +62,7 @@ int cxx_resolve_unary_operator(int operator_token, SdsExpression **operand_slot,
     if ( operator_token != TOKEN_AMPERSAND )
     {
         class_descriptor = struct_descriptor(&operand_type);
-        convert_by_conversion_operator((int)class_descriptor, (int)cxx_rank_operator_conversion, operand_slot, operand_reference);
+        convert_by_conversion_operator((SdsSymbol *)class_descriptor, cxx_rank_operator_conversion, operand_slot, operand_reference);
     }
     return 0;
 }

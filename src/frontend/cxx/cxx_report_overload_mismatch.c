@@ -1,5 +1,6 @@
 /* Selects the diagnostic for a type mismatch, a return-type-only conflict, or a parameter list that cannot distinguish the overload. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "driver_diagnostics.h"
 
 extern char str_type_mismatch_on[];
@@ -8,7 +9,6 @@ int header_is_function(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_function_differs_only_in_return_t[];
 extern char str_parameter_list_not_sufficiently_d[];
-int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
 char cxx_report_overload_mismatch(SdsTypeHeader *declared_type, SdsTypeHeader *prior_type)
 {
   SdsSymbol *declared_formals;

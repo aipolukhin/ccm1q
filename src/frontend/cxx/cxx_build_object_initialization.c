@@ -1,5 +1,6 @@
 /* Select a copy from a compatible single class-valued argument or build the selected constructor call. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -9,7 +10,6 @@ int cxx_argument_tree_count(const SdsExpression *arguments);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot, int build_copy, unsigned int *ambiguous_out);
-int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **node_slot);
 int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
 SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpression *source_expression);

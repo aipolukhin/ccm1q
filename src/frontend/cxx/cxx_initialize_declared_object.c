@@ -13,17 +13,12 @@ extern int cxx_explicit_scope;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-int cxx_default_construct_array(int destination_object, SdsTypeHeader *array_type, int construction_mode);
-SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
-int cxx_has_virtual_base(SdsSymbol *class_or_base);
-SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);
 SdsAction *add_or_note_expression(int);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_static_constructor_list;
 void finish_initializer(void);
 int cxx_queue_declared_object_destructor(SdsSymbol *, int);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type);
-unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
 {
   int cleanup_result;
@@ -37,7 +32,7 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
   SdsExpression *argument_tree;
   SdsExpression *constructor_expression;
   SdsTypeHeader type_header;
-  SdsTypeHeader *object_type;
+  SdsExpression *object_address;
   SdsSymbol *descriptor;
   SdsSymbol *member_record;
 
@@ -57,25 +52,25 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
     if ( declared_record->record_class == SDS_SYMBOL_FRAME_OBJECT )
     {
       variable_node = make_variable_node(declared_record);
-      object_type = (SdsTypeHeader *)make_address_of(variable_node);
+      object_address = make_address_of(variable_node);
     }
     else
     {
       symbol_node = make_symbol_value(declared_record, &type_header, 0);
-      object_type = (SdsTypeHeader *)make_address_of_function(symbol_node);
+      object_address = make_address_of_function(symbol_node);
     }
     if ( ccm_qualifier_test(&type_header, 0xC0u, 3u) )
     {
       clear_qualifiers(&type_header, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
                          SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
-      make_pointer_type(&type_header, object_type);
+      make_pointer_type(&type_header, &object_address->type_header);
     }
     if ( base_type_is_array(&type_header) )
     {
       member_record = first_constructor_record(descriptor);
       if ( member_record )
         cxx_check_member_access(member_record, 0, descriptor, 0, 0, 0, 0);
-      constructor_expression = (SdsExpression *)cxx_default_construct_array((int)object_type, &type_header, 0);
+      constructor_expression = cxx_default_construct_array(object_address, &type_header, 0);
     }
     else
     {
@@ -87,15 +82,15 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
         if ( cxx_has_virtual_base(descriptor) )
         {
           empty_virtual_base_mode = make_int_constant(0);
-          argument_tree = cxx_prepend_call_argument((unsigned int)empty_virtual_base_mode, 0);
+          argument_tree = cxx_prepend_call_argument(empty_virtual_base_mode, 0);
         }
-        constructor_call = cxx_call_with_implicit_object(member_record, (SdsExpression *)object_type, argument_tree);
+        constructor_call = cxx_call_with_implicit_object(member_record, object_address, argument_tree);
         recorded_call = check_const_assignments(constructor_call);
         constructor_expression = effects_of(recorded_call);
       }
       else
       {
-        constructor_expression = cxx_synthesize_default_constructor(descriptor, (SdsExpression *)object_type, 0);
+        constructor_expression = cxx_synthesize_default_constructor(descriptor, object_address, 0);
       }
     }
     pending_initializer_expressions = 0;

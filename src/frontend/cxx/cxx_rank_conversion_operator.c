@@ -1,5 +1,6 @@
 /* Rank the conversion operator result against the target. For a tied class conversion, compare base conversion types before updating the selected rank. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "record_copy.h"
 
 extern SdsTypeHeader conversion_target_type;
@@ -8,7 +9,6 @@ extern int conversion_kind;
 extern int conversion_class_test;
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *parameter_type, SdsExpression *argument);
-int cxx_compare_base_conversion_types(SdsTypeHeader *candidate, SdsTypeHeader *target, SdsTypeHeader *previous, int rank_from_source);
 int cxx_rank_conversion_operator(SdsSymbol *conversion_operator)
 {
     SdsTypeHeader result_type;

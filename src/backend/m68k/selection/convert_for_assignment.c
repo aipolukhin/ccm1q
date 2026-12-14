@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
@@ -17,7 +18,6 @@ extern char str_invalid[];
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 SdsExpression *cxx_convert_member_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index);
 extern char str_incompatible_type_3[];
-unsigned int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
 extern char str_incompatible_type[];
 extern char str_casting_to[];
 extern char implicit_cast_warning;

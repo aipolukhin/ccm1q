@@ -1,11 +1,11 @@
 /* Ranks an operator argument using standard conversion, a class conversion function or a converting constructor. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "type_queries.h"
 #include "record_copy.h"
 
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
 int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *parameter_type, SdsExpression *argument);
-int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
 void ccm_header_base_step(SdsTypeHeader *parameter_type, SdsTypeHeader *destination);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -12,7 +13,6 @@ SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *func
 int cxx_standard_conversion_rank(SdsTypeHeader *, SdsTypeHeader *, SdsExpression *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int derivation_has_kind8(SdsTypeHeader *type_header);
-int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *record, unsigned int flags);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
 SdsExpression *cxx_build_constructor_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int, int);

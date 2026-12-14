@@ -1,5 +1,6 @@
 /* Copies missing default argument expressions into the call and recreates their saved parameter scope. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -11,7 +12,6 @@ extern int default_argument_count;
 extern SdsNameListBlock *cxx_default_argument_scope_markers;
 int cxx_copy_saved_argument_parameters(SdsSymbol *);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-SdsExpression *cxx_append_default_call_arguments(SdsExpression *argument_tree, int formal_index, int formal_count, SdsTypeHeader *function_type);
 
 SdsExpression *cxx_append_default_call_arguments(
         SdsExpression *argument_tree,

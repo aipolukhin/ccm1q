@@ -21,7 +21,7 @@ SdsDerivationEntry *cxx_make_vector_new_delete_formals(int is_destruction)
     argument_bytes = cxx_append_parameter_type(&int_type_header, vector_allocation_formal_count_name, argument_bytes);
   cxx_end_function_descriptor(descriptor, argument_bytes);
   callback_derivation = allocate_derivation_table(1);
-  callback_derivation->kind_or_flags = 2;
+  callback_derivation->kind_or_flags = SDS_DERIVATION_FUNCTION;
   callback_derivation->polymorphic_payload = (unsigned int)descriptor;
   return callback_derivation;
 }

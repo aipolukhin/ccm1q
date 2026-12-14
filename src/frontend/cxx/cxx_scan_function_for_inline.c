@@ -374,7 +374,7 @@ finish_function_declaration:
         cursor->flags &= ~2u;
       unlink_internal_symbol_from_hash(cursor);
     }
-    else if ( symbol->record_class >= 8 && symbol->record_class <= 95 || symbol->record_class == 100 )
+    else if ( symbol->record_class >= 8 && symbol->record_class <= 95 || symbol->record_class == SDS_SYMBOL_OVERLOAD_SET )
     {
       statement_kinds_seen |= SDS_INLINE_BODY_DECLARATION;
       cursor->flags |= 8u;

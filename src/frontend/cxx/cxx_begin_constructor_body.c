@@ -21,7 +21,6 @@ extern char str_ctorbgn[];
 SdsSymbol *cxx_this_symbol(void);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
-int cxx_allocate_single_object(SdsTypeHeader *type_header);
 int bb_ebcc(SdsExpression *condition);
 int bb_beg(void);
 int bb_eret(SdsExpression *return_value);
@@ -30,13 +29,11 @@ SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *left, const char *right);
 int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
-int cxx_build_subobject_constructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int constructor_mode);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsExpression *cxx_build_vtable_initializers(SdsSymbol *class_record, SdsExpression *object);
 int header_is_function(SdsTypeHeader *type_header);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
-int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 void add_or_note_expression(int statement_tree);
 void cxx_begin_constructor_body(void);
 
@@ -69,7 +66,7 @@ void cxx_begin_constructor_body(void)
             expression = (SdsExpression *)get_compiler_list_entry(explicit_initializers, index - 1, cxx_constructor_initializer_count, 1);
         } else {
             SdsExpression *object = constructor_this_value(this_symbol);
-            expression = (SdsExpression *)cxx_build_subobject_constructor(&object->type_header, 0, base, 1);
+            expression = cxx_build_subobject_constructor(object, 0, base, 1);
         }
         append_expression_sequence(&sequence, expression);
     }
@@ -93,7 +90,7 @@ void cxx_begin_constructor_body(void)
         } else if (cxx_is_constructed_aggregate(&member->type_header) ||
                    cxx_is_array_of_constructed_type(&member->type_header)) {
             SdsExpression *object = constructor_this_value(this_symbol);
-            expression = (SdsExpression *)cxx_build_subobject_constructor(&object->type_header, member, 0, 0);
+            expression = cxx_build_subobject_constructor(object, member, 0, 0);
         }
         append_expression_sequence(&sequence, expression);
     }
@@ -110,7 +107,7 @@ static SdsExpression *constructor_this_value(SdsSymbol *this_symbol)
 
 static void emit_constructor_allocation(SdsSymbol *this_symbol, SdsExpression *this_value, SdsTypeHeader *this_type, SdsTypeHeader *class_type)
 {
-    SdsExpression *allocation = (SdsExpression *)cxx_allocate_single_object(class_type);
+    SdsExpression *allocation = cxx_allocate_single_object(class_type);
     if (!allocation)
         return;
     allocation = backend_convert_expression_type(allocation, this_type);
@@ -156,7 +153,7 @@ static SdsExpression *virtual_base_initialization(SdsSymbol *this_symbol, SdsExp
             expression = (SdsExpression *)get_compiler_list_entry(explicit_initializers, index - 1, cxx_constructor_initializer_count, 1);
         } else {
             SdsExpression *object = constructor_this_value(this_symbol);
-            expression = (SdsExpression *)cxx_build_subobject_constructor(&object->type_header, entry, 0, 1);
+            expression = cxx_build_subobject_constructor(object, entry, 0, 1);
         }
         append_expression_sequence(&sequence, expression);
     }

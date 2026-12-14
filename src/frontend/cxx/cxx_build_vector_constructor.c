@@ -16,15 +16,12 @@ extern char str_no_default_constructor_defined_f[];
 char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_virtual_cast_thunk(SdsSymbol *, int);
-unsigned int cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, unsigned int);
 SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *, int, SdsSymbol *);
-SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
-unsigned int cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 extern SdsTypeHeader *sizeof_result_type;
-unsigned int cxx_build_vector_new_delete_call(unsigned int, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *, int);
-int cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeader *type_header, int construction_mode, unsigned int existing_arguments)
+SdsExpression *cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeader *type_header,
+                                            int construction_mode, SdsExpression *existing_arguments)
 {
   char *class_name;
   SdsExpression *null_constant;
@@ -86,7 +83,7 @@ int cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeade
       {
         null_constant = make_int_constant(0);
         initial_arguments = backend_convert_expression_type(null_constant, &source);
-        vector_extent = (SdsExpression *)cxx_synthesize_default_constructor(descriptor, initial_arguments, 0);
+        vector_extent = cxx_synthesize_default_constructor(descriptor, initial_arguments, 0);
         if ( !vector_extent )
           return 0;
       }
@@ -98,8 +95,8 @@ int cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeade
     if ( existing_arguments )
     {
       copied_allocation_size = copy_expression_tree(destination_object);
-      initial_arguments = cxx_prepend_call_argument((unsigned int)copied_allocation_size, existing_arguments);
-      initial_arguments = (SdsExpression *)cxx_call_operator_new(initial_arguments, 0);
+      initial_arguments = cxx_prepend_call_argument(copied_allocation_size, existing_arguments);
+      initial_arguments = cxx_call_operator_new(initial_arguments, 0);
     }
     else
     {

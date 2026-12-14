@@ -1,5 +1,6 @@
 /* Ranks viable call candidates using their argument conversion ranks and parameter types. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "memory_options.h"
@@ -9,7 +10,6 @@
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-unsigned int cxx_compare_base_conversion_types(SdsTypeHeader *type_header, SdsTypeHeader *source, SdsTypeHeader *, int);
 int class_object_or_reference(SdsTypeHeader *type_header, int);
 int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 void *lib_memcpy(void *, const void *Src, size_t Size);

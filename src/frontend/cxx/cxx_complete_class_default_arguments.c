@@ -19,7 +19,6 @@ int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern SdsNameListBlock *cxx_default_argument_fragments;
 extern int default_argument_count;
 extern char position_saved;
-int cxx_type_has_outermost_scope(SdsSymbol *, const SdsClassLookupState *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);

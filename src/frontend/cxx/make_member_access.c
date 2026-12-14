@@ -1,5 +1,6 @@
 /* Validate the member and object types, adjust for class inheritance, and build the field lvalue or method expression and object argument. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "type_queries.h"
@@ -24,7 +25,6 @@ int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
 char *cxx_class_name_text(SdsSymbol *class_record);
 int cxx_base_is_inaccessible(SdsSymbol *derived_class, SdsSymbol *base, int diagnose);
-SdsExpression *cxx_build_base_object_argument(SdsExpression *object_address, SdsSymbol *derived_class, SdsSymbol *base_record);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);

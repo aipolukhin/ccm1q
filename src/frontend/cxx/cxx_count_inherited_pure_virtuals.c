@@ -1,5 +1,6 @@
 /* Counts inherited pure virtual members minus overrides while counting each virtual base only once. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 #include "symbol_kinds.h"
 
@@ -7,7 +8,6 @@ SdsSymbol *next_base_class_record(SdsSymbol *record);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int header_is_function(SdsTypeHeader *type_header);
-int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
 extern char str_pvcnt[];
 int cxx_count_inherited_pure_virtuals(SdsSymbol *class_record, SdsSymbol **visited, int *count)
 {

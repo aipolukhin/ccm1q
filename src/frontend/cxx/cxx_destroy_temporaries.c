@@ -1,5 +1,6 @@
 /* Builds destruction for recorded expression temporaries and preserves the expression value when requested. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -8,7 +9,6 @@ extern SdsNameListBlock *cxx_expression_destructor_records;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *, SdsExpression *, SdsExpression *, unsigned int *);
-SdsExpression *cxx_synthesize_destructor(SdsSymbol *, SdsExpression *, char, int, unsigned int *);
 extern SdsTypeHeader void_type_header;
 SdsSymbol *cxx_find_temporary_companion(const SdsSymbol *);
 void append_expression_sequence(SdsExpression **, SdsExpression *);

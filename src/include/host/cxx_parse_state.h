@@ -12,6 +12,7 @@ extern SdsSymbol *cxx_call_base_path;
 
 enum {
     CXX_CLASS_SCOPE_LIMIT = 16,
+    CXX_VISITED_BASE_LIMIT = 64,
     CXX_CALL_ARGUMENT_LIMIT = 64,
     CXX_OVERLOAD_CANDIDATE_LIMIT = 32,
     CXX_CONVERSION_RANK_BYTES = 68,
@@ -131,6 +132,15 @@ _Static_assert(sizeof(SdsVirtualCastThunkGroup) == 64, "virtual cast thunk group
 
 void cxx_append_identifier_component(const char *component);
 void cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
+typedef int (*SdsConversionRanker)(SdsSymbol *candidate);
+
+int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
+SdsSymbol *find_conversion_operator(SdsSymbol *class_record, SdsConversionRanker rank,
+                                    int *ambiguous_out, SdsSymbol **visited, int *visited_count);
+int convert_by_conversion_operator(SdsSymbol *class_record, SdsConversionRanker rank,
+                                   SdsExpression **node, unsigned char *reference_flag);
+
+int cxx_type_has_outermost_scope(SdsSymbol *descriptor, const SdsClassLookupState *scope);
 void cxx_parse_default_argument(SdsSymbol *formal_parameter, int argument_position);
 
 #endif

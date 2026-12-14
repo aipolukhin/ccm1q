@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "type_queries.h"
 #include "record_copy.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void fcnargmrg(SdsTypeHeader *type_header, SdsTypeHeader *);
-unsigned int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);

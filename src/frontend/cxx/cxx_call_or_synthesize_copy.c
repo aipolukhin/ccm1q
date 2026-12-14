@@ -1,5 +1,6 @@
 /* Calls a matching copy operation or synthesizes the required memberwise copy. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
@@ -7,8 +8,6 @@
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
-SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
-unsigned int cxx_has_virtual_base(SdsSymbol *record);
 extern int copy_operation_synthesis_state;
 char *cxx_class_name_text(SdsSymbol *class_record);
 extern char str_for_class_is_not_accessi[];
@@ -45,7 +44,7 @@ SdsExpression *cxx_call_or_synthesize_copy(
     if ( !assignment_operation && cxx_has_virtual_base(descriptor) )
     {
       hidden_constructor_argument = make_int_constant(copy_flags);
-      source_object = cxx_prepend_call_argument((unsigned int)hidden_constructor_argument, (unsigned int)source_object);
+      source_object = cxx_prepend_call_argument(hidden_constructor_argument, source_object);
     }
     if ( !access_checked && (copy_operation->flags & 0x800) != 0 )
     {

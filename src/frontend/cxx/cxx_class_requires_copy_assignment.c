@@ -1,8 +1,8 @@
 /* Tests a class for a virtual base, virtual table pointer or subobject with nontrivial copy assignment. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "symbol_kinds.h"
 
-int cxx_has_virtual_base(SdsSymbol *class_or_base);
 SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *);

@@ -9,7 +9,6 @@
 extern short data_pointer_width;
 int nominal_record_unflagged(void);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-int cxx_type_has_outermost_scope(void *descriptor, void *reference_record);
 extern SdsClassLookupState cxx_class_depth;
 int argument_promotion_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
@@ -27,7 +26,7 @@ int allocate_member_offset(
         enum SdsMemberLayout layout,
         SdsSymbol *parameter)
 {
-  void *function_descriptor;
+  SdsSymbol *class_descriptor;
   int member_size;
   int actual_type_kind;
   int promoted_kind;
@@ -59,7 +58,8 @@ int allocate_member_offset(
     if ( compiler_options.dialect
       && nominal_record_unflagged()
       && is_struct_or_union_type(type_header)
-      && (function_descriptor = (void *)ccm_function_descriptor(type_header), cxx_type_has_outermost_scope(function_descriptor, &cxx_class_depth)) )
+      && (class_descriptor = (SdsSymbol *)ccm_function_descriptor(type_header),
+          cxx_type_has_outermost_scope(class_descriptor, &cxx_class_depth)) )
     {
       *byte_count += data_pointer_width;
     }

@@ -24,14 +24,13 @@ SdsDerivationEntry *cxx_default_function_derivation_table(void);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsExpression *convert_call_argument(SdsExpression *argument_tree, int *argument_bytes, void **formal_cursor, int *argument_ordinal);
-int parameter_bytes(SdsSymbol *);
 extern SdsExpression *cxx_saved_adjustment_expression;
 char cxx_compile_synthesized_function(int, int, SdsSymbol *, SdsDerivationEntry *, int (*)(int));
 int cxx_emit_saved_thunk_tree(int);
 int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
 {
   SdsExpression *adjustment_constant;
-  SdsSymbol *helper_formals;
+  SdsFunctionDescriptor *helper_formals;
   SdsExpression *helper_designator;
   SdsDerivationEntry *thunk_formals;
   unsigned int helper_argument_layout;
@@ -83,7 +82,7 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
       (((unsigned int)argument_bytes << SDS_FUNCTION_PARAMETER_BYTES_SHIFT) & SDS_FUNCTION_PARAMETER_BYTES_MASK)
       | SDS_FUNCTION_HAS_PROTOTYPE | SDS_FUNCTION_CALLEE_POPS_ARGUMENTS;
     helper_derivation = allocate_derivation_table(1);
-    helper_derivation->kind_or_flags = 2;
+    helper_derivation->kind_or_flags = SDS_DERIVATION_FUNCTION;
     helper_derivation->polymorphic_payload = (unsigned int)formal_cursor;
     result_type.derivation_count = 1;
     result_type.derivation_table = helper_derivation;
@@ -102,7 +101,7 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
   argument_ordinal = 1;
   argument_tree = convert_call_argument(argument_tree, &argument_bytes, &formal_cursor, &argument_ordinal);
   result_type.derivation_count = 0;
-  helper_formals = (SdsSymbol *)ccm_function_descriptor(&adjustment_helper->type_header);
+  helper_formals = (SdsFunctionDescriptor *)ccm_function_descriptor(&adjustment_helper->type_header);
   helper_argument_layout = parameter_bytes(helper_formals);
   helper_designator = make_symbol_value(adjustment_helper, &adjustment_helper->type_header, 0);
   cxx_saved_adjustment_expression = make_call_node(EXPR_CALL_WITH_ARGUMENTS, helper_designator, argument_tree, helper_argument_layout, &result_type);

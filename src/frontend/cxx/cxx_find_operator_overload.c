@@ -1,5 +1,6 @@
 /* Resolve an operator overload and build a call for its arguments and object. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "expression_parser.h"
@@ -21,7 +22,6 @@ int unget_token(void);
 int next_token(void);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 SdsExpression *cxx_resolve_member_call(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags);
-SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 extern char cxx_selected_operator_left_rank;
 extern char selected_call_ranks;
 extern char cxx_selected_operator_right_rank;
@@ -185,7 +185,7 @@ int cxx_find_operator_overload(
             right_operand = decay_operand(right_operand);
         copy_type_header(&callee_type, &selected_operator->type_header.kind_qualifiers);
         callee_node = make_symbol_value(selected_operator, &callee_type, 0);
-        full_arguments = cxx_prepend_call_argument((unsigned int)argument_tree, (unsigned int)right_operand);
+        full_arguments = cxx_prepend_call_argument(argument_tree, right_operand);
         argument_tree = cxx_resolve_member_call(&selected_operator, &callee_node->type_header, full_arguments, 0, 0, 0);
     }
     cxx_selected_operator_left_rank = selected_call_ranks;

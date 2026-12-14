@@ -13,12 +13,10 @@ extern char str_can_t_generate_for_const[];
 extern char str_assignment_operator[];
 extern char str_copy_constructor[];
 int cxx_subobjects_can_copy_const(SdsSymbol *, int);
-unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *cxx_member_address(SdsExpression *);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-unsigned int cxx_build_subobject_copy(SdsTypeHeader *source, SdsExpression *first, SdsSymbol *, SdsSymbol *base_record, unsigned int, int);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbas[];
@@ -30,7 +28,6 @@ extern char str_can_t_generate_for_member[];
 extern char str_assignment_operator_2[];
 extern char str_copy_constructor_2[];
 int cxx_is_constructed_aggregate(SdsTypeHeader *type);
-unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *cxx_build_reference_member_copy(const SdsTypeHeader *, SdsExpression *, SdsExpression *);
@@ -91,7 +88,7 @@ SdsExpression *cxx_synthesize_copy_operation(
   if ( !destination_object )
   {
     make_tagged_type(&source, descriptor);
-    node = (SdsExpression *)cxx_allocate_single_object(&source);
+    node = cxx_allocate_single_object(&source);
     if ( node )
     {
       make_pointer_type(&source, &target_type);
@@ -132,7 +129,7 @@ SdsExpression *cxx_synthesize_copy_operation(
           break;
         if ( !lib_strcmp(cursor->name, str_vbas) )
         {
-          virtual_base_copy = (SdsExpression *)cxx_build_subobject_copy(&destination_object->type_header, source_object, cursor, 0, 1, assignment_operation);
+          virtual_base_copy = cxx_build_subobject_copy(destination_object, source_object, cursor, 0, 1, assignment_operation);
           append_expression_sequence((SdsExpression **)&copy_sequence, (SdsExpression *)virtual_base_copy);
         }
       }
@@ -146,7 +143,7 @@ SdsExpression *cxx_synthesize_copy_operation(
       break;
     if ( (cursor->flags & 0x2000000) == 0 )
     {
-      base_copy = (SdsExpression *)cxx_build_subobject_copy(&destination_object->type_header, source_object, 0, cursor, 1, assignment_operation);
+      base_copy = cxx_build_subobject_copy(destination_object, source_object, 0, cursor, 1, assignment_operation);
       append_expression_sequence((SdsExpression **)&copy_sequence, (SdsExpression *)base_copy);
     }
   }
@@ -181,7 +178,7 @@ SdsExpression *cxx_synthesize_copy_operation(
       {
         member_copy = 0;
         if ( cxx_is_constructed_aggregate(&type) || cxx_is_array_of_constructed_type(&type) )
-          member_copy = (SdsExpression *)cxx_build_subobject_copy(&destination_object->type_header, source_object, cursor, 0, 0, assignment_operation);
+          member_copy = cxx_build_subobject_copy(destination_object, source_object, cursor, 0, 0, assignment_operation);
         if ( member_copy )
         {
 append_member_copy:

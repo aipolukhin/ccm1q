@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -9,7 +10,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);
 SdsExpression *cxx_complete_temporary_initialization(SdsSymbol *, SdsExpression *);
-int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
 char *cxx_class_name_text(SdsSymbol *);
 extern char str_constructor_conversion_ambigui[];
 int convert_struct_value(SdsTypeHeader *type_header, SdsExpression **value_slot, int context)

@@ -35,12 +35,7 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int sizeof_units(SdsTypeHeader *type_header);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
-int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
-int cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeader *type_header, int construction_mode, unsigned int existing_arguments);
-SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int cxx_probe_class_operator_new(SdsTypeHeader *type_header);
-SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
 char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsExpression *cxx_build_default_new_constructor(SdsTypeHeader *object_type, SdsExpression *object_address);
@@ -96,7 +91,7 @@ SdsExpression *cxx_parse_new_expression(int global_scope)
     SdsSymbol *owner = (SdsSymbol *)cxx_underlying_class_descriptor(&object_type);
     if (owner->flags & 0x8000)
         ccm_raw_template_message(str_cannot_instantiate_abstract_clas);
-    SdsExpression *result = (SdsExpression *)cxx_build_vector_constructor(size, &object_type, 1, (unsigned int)placement_arguments);
+    SdsExpression *result = cxx_build_vector_constructor(size, &object_type, 1, placement_arguments);
     if (!result)
         result = cxx_call_operator_new(size, 0);
     ccm_header_base_step(&object_type, &object_type);
@@ -175,7 +170,7 @@ static SdsExpression *build_class_allocation(SdsTypeHeader *object_type, SdsExpr
     if (placement_arguments || overload > 0 || (overload == 0 && global_scope)) {
         SdsExpression *arguments = make_new_size(object_type, 0);
         if (placement_arguments)
-            arguments = cxx_prepend_call_argument((unsigned int)arguments, (unsigned int)placement_arguments);
+            arguments = cxx_prepend_call_argument(arguments, placement_arguments);
         allocation = cxx_call_operator_new(arguments, global_scope ? 0 : owner);
         allocation = backend_convert_expression_type(allocation, &pointer_type);
         temporary = make_temporary(&pointer_type);
@@ -203,7 +198,7 @@ static SdsExpression *build_class_allocation(SdsTypeHeader *object_type, SdsExpr
         if (cxx_suppress_lifetime_inlining) {
             SdsExpression *arguments = make_new_size(object_type, 0);
             if (placement_arguments)
-                arguments = cxx_prepend_call_argument((unsigned int)arguments, (unsigned int)placement_arguments);
+                arguments = cxx_prepend_call_argument(arguments, placement_arguments);
             result = cxx_call_operator_new(arguments, global_scope ? 0 : owner);
         } else {
             result = allocation;
@@ -229,7 +224,7 @@ static SdsExpression *build_plain_allocation(SdsTypeHeader *object_type, SdsExpr
     if (!size)
         size = make_new_size(object_type, 0);
     if (placement_arguments)
-        size = cxx_prepend_call_argument((unsigned int)size, (unsigned int)placement_arguments);
+        size = cxx_prepend_call_argument(size, placement_arguments);
     SdsSymbol *owner = 0;
     if (!global_scope && is_struct_or_union_type(object_type))
         owner = (SdsSymbol *)struct_descriptor(object_type);

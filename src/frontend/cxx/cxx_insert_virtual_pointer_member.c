@@ -1,5 +1,6 @@
 /* Inserts the hidden virtual table or virtual base pointer member and allocates its offset. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "symbol_lookup.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -10,7 +11,6 @@ SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int header_is_function(SdsTypeHeader *type_header);
 extern char str_vptr[];
 extern char str_ivbp[];
-unsigned int cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
 SdsSymbol *cxx_insert_virtual_pointer_member(SdsSymbol *insertion_point, SdsSymbol *base_type, int *pointer_bytes)
 {
   int member_area_start;

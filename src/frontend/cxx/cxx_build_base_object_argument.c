@@ -1,5 +1,6 @@
 /* Adjusts an object expression to the selected base, including the indirect offset through a virtual base pointer. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -8,7 +9,6 @@ int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed
 extern char str_cxxfbcl[];
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-SdsExpression *cxx_build_base_object_argument(SdsExpression *first, SdsSymbol *derived_class, SdsSymbol *base_record);
 
 SdsExpression *cxx_build_base_object_argument(
         SdsExpression *first,

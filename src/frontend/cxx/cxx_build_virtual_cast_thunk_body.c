@@ -11,10 +11,6 @@ SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern SdsScopeEntry *scope_stack_top;
-unsigned int cxx_has_virtual_base(SdsSymbol *record);
-SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *, int);
-SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
-SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
 extern char str_dovcthk[];
 SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int thunk_kind, SdsSymbol *original_method)
@@ -74,7 +70,7 @@ SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int
         {
           source_argument = generated_body;
           virtual_base_flag = make_int_constant(0);
-          generated_body = cxx_prepend_call_argument((unsigned int)virtual_base_flag, (unsigned int)source_argument);
+          generated_body = cxx_prepend_call_argument(virtual_base_flag, source_argument);
         }
 build_method_call:
         method_call = cxx_call_with_implicit_object(original_method, object_expression, generated_body);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "declarator_types.h"
 #include "symbol_lookup.h"
 #include "type_queries.h"
@@ -13,7 +14,6 @@ extern char str_ctor[];
 extern int cxx_lookup_pending;
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
-unsigned int cxx_has_virtual_base(SdsSymbol *record);
 int stack_top_mode(void);
 int begin_parameter_scope(SdsSymbol *owner_class)
 {

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -6,15 +7,13 @@ int header_is_function(SdsTypeHeader *type_header);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int lib_strcmp(const char *Str1, const char *Str2);
-int cxx_visit_base_once(SdsSymbol *, SdsSymbol **, int *);
-SdsSymbol *find_conversion_operator(SdsSymbol *class_record, int (*rank_callback)(SdsSymbol *), unsigned int *ambiguous_out, int access_class, int access_flags);
 
 SdsSymbol *find_conversion_operator(
         SdsSymbol *class_record,
-        int (*rank_callback)(SdsSymbol *),
-        unsigned int *ambiguous_out,
-        int access_class,
-        int access_flags)
+        SdsConversionRanker rank_callback,
+        int *ambiguous_out,
+        SdsSymbol **visited,
+        int *visited_count)
 {
   int candidate_count;
   int rank;
@@ -36,7 +35,7 @@ SdsSymbol *find_conversion_operator(
     member = cursor;
     if ( cursor->record_class != SDS_SYMBOL_MEMBER )
       break;
-    if ( header_is_function(&cursor->type_header) && (member->member_function_flags & 0x10) != 0 )
+    if ( header_is_function(&cursor->type_header) && (member->member_function_flags & SDS_MEMBER_CONVERSION_OPERATOR) != 0 )
     {
       rank = rank_callback(cursor);
       if ( rank <= 0 )
@@ -64,9 +63,9 @@ SdsSymbol *find_conversion_operator(
       if ( !cursor )
         break;
       base_descriptor = (SdsSymbol *)ccm_function_descriptor(&cursor->type_header);
-      if ( !cxx_visit_base_once(base_descriptor, (SdsSymbol **)access_class, (int *)access_flags) )
+      if ( !cxx_visit_base_once(base_descriptor, visited, visited_count) )
       {
-        base_operator = find_conversion_operator(base_descriptor, rank_callback, ambiguous_out, access_class, access_flags);
+        base_operator = find_conversion_operator(base_descriptor, rank_callback, ambiguous_out, visited, visited_count);
         if ( base_operator )
         {
           if ( !best_operator )

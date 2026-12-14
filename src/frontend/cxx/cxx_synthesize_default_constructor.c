@@ -6,11 +6,9 @@
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
-int cxx_build_subobject_constructor(SdsTypeHeader *source, SdsSymbol *, SdsSymbol *base_record, int);
 void append_expression_sequence(SdsExpression **, SdsExpression *);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbas[];
@@ -20,7 +18,6 @@ extern char str_vbst[];
 int header_is_function(SdsTypeHeader *type_header);
 extern char str_ivbp[];
 int cxx_is_constructed_aggregate(SdsTypeHeader *type);
-unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode)
 {
   SdsExpression *allocation_destination;
@@ -43,7 +40,7 @@ SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpr
   if ( !object_expression )
   {
     make_tagged_type(&source, descriptor);
-    node = (SdsExpression *)cxx_allocate_single_object(&source);
+    node = cxx_allocate_single_object(&source);
     if ( node )
     {
       make_pointer_type(&source, &target_type);
@@ -76,7 +73,7 @@ SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpr
           break;
         if ( !lib_strcmp(cursor->name, str_vbas) )
         {
-          node = (SdsExpression *)cxx_build_subobject_constructor(&object_expression->type_header, cursor, 0, 1);
+          node = cxx_build_subobject_constructor(object_expression, cursor, 0, 1);
           append_expression_sequence((SdsExpression **)&initializers, (SdsExpression *)node);
         }
       }
@@ -90,7 +87,7 @@ SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpr
       break;
     if ( (cursor->flags & 0x2000000) == 0 )
     {
-      node = (SdsExpression *)cxx_build_subobject_constructor(&object_expression->type_header, 0, cursor, 1);
+      node = cxx_build_subobject_constructor(object_expression, 0, cursor, 1);
       append_expression_sequence((SdsExpression **)&initializers, (SdsExpression *)node);
     }
   }
@@ -110,7 +107,7 @@ SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpr
       && lib_strcmp(cursor->name, str_ivbp)
       && (cxx_is_constructed_aggregate(&member->type_header) || cxx_is_array_of_constructed_type(&member->type_header)) )
     {
-      node = (SdsExpression *)cxx_build_subobject_constructor(&object_expression->type_header, cursor, 0, 0);
+      node = cxx_build_subobject_constructor(object_expression, cursor, 0, 0);
       append_expression_sequence((SdsExpression **)&initializers, (SdsExpression *)node);
     }
   }

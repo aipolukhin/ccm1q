@@ -1,5 +1,6 @@
 /* Evaluates each actual argument against a candidate formal list and saves its conversion rank. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
@@ -9,7 +10,6 @@ SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *func
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_standard_conversion_rank(SdsTypeHeader *, SdsTypeHeader *, SdsExpression *);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
 int cxx_rank_call_arguments(SdsSymbol *candidate_record, SdsExpression *const *argument_nodes, unsigned char *conversion_ranks, int supplied_arguments, const SdsSymbol *base_record)

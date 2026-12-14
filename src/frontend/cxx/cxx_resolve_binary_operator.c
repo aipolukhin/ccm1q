@@ -1,5 +1,6 @@
 /* Resolves class operands for binary operators, diagnoses conflicting conversions and emits implicit copy assignment when allowed. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -9,7 +10,6 @@
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern int cxx_operator_conversion_mask;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
 int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
 char *cxx_class_name_text(SdsSymbol *class_record);
 extern char str_operator_conversion_ambiguity_fo[];
@@ -178,13 +178,13 @@ allow_arithmetic:
         {
             cxx_operator_conversion_mask &= ~0x10u;
             right_class = struct_descriptor(&right_type);
-            has_conversion = convert_by_conversion_operator((int)right_class, (int)cxx_rank_operator_conversion, 0, 0);
+            has_conversion = convert_by_conversion_operator((SdsSymbol *)right_class, cxx_rank_operator_conversion, 0, 0);
             cxx_operator_conversion_mask = saved_conversion_mask;
         }
         else
         {
             left_class = struct_descriptor(&left_type);
-            has_conversion = convert_by_conversion_operator((int)left_class, (int)cxx_rank_operator_conversion, 0, 0);
+            has_conversion = convert_by_conversion_operator((SdsSymbol *)left_class, cxx_rank_operator_conversion, 0, 0);
         }
     }
     if ( cxx_find_operator_overload(operator_token, &left_type, left_slot, left_reference, &right_type, *right_slot, has_conversion) )
@@ -204,11 +204,11 @@ allow_arithmetic:
         else if ( cxx_selected_operator_left_rank >= 5 && cxx_selected_operator_right_rank >= 5 )
         {
             left_candidate = struct_descriptor(&left_type);
-            if ( convert_by_conversion_operator((int)left_candidate, (int)cxx_rank_operator_conversion, 0, 0) )
+            if ( convert_by_conversion_operator((SdsSymbol *)left_candidate, cxx_rank_operator_conversion, 0, 0) )
             {
                 cxx_operator_conversion_mask &= ~0x10u;
                 right_candidate = struct_descriptor(&right_type);
-                if ( convert_by_conversion_operator((int)right_candidate, (int)cxx_rank_operator_conversion, 0, 0) )
+                if ( convert_by_conversion_operator((SdsSymbol *)right_candidate, cxx_rank_operator_conversion, 0, 0) )
                 {
                     diagnostic_class = struct_descriptor(&left_type);
                     diagnostic_class_name = cxx_class_name_text((SdsSymbol *)diagnostic_class);
@@ -309,29 +309,29 @@ allow_arithmetic:
             {
                 cxx_operator_conversion_mask &= ~0x10u;
                 right_conversion_class = struct_descriptor(&right_type);
-                convert_by_conversion_operator((int)right_conversion_class, (int)cxx_rank_operator_conversion, right_slot, 0);
+                convert_by_conversion_operator((SdsSymbol *)right_conversion_class, cxx_rank_operator_conversion, right_slot, 0);
             }
             else
             {
                 left_conversion_class = struct_descriptor(&left_type);
-                convert_by_conversion_operator((int)left_conversion_class, (int)cxx_rank_operator_conversion, left_slot, left_reference);
+                convert_by_conversion_operator((SdsSymbol *)left_conversion_class, cxx_rank_operator_conversion, left_slot, left_reference);
             }
         }
         else
         {
             left_probe_class = struct_descriptor(&left_type);
-            if ( convert_by_conversion_operator((int)left_probe_class, (int)cxx_rank_operator_conversion, 0, 0) )
+            if ( convert_by_conversion_operator((SdsSymbol *)left_probe_class, cxx_rank_operator_conversion, 0, 0) )
             {
                 cxx_operator_conversion_mask &= ~0x10u;
                 right_probe_class = struct_descriptor(&right_type);
-                if ( convert_by_conversion_operator((int)right_probe_class, (int)cxx_rank_operator_conversion, 0, 0) )
+                if ( convert_by_conversion_operator((SdsSymbol *)right_probe_class, cxx_rank_operator_conversion, 0, 0) )
                 {
                     cxx_operator_conversion_mask = saved_conversion_mask;
                     left_apply_class = struct_descriptor(&left_type);
-                    convert_by_conversion_operator((int)left_apply_class, (int)cxx_rank_operator_conversion, left_slot, left_reference);
+                    convert_by_conversion_operator((SdsSymbol *)left_apply_class, cxx_rank_operator_conversion, left_slot, left_reference);
                     cxx_operator_conversion_mask &= ~0x10u;
                     right_apply_class = struct_descriptor(&right_type);
-                    convert_by_conversion_operator((int)right_apply_class, (int)cxx_rank_operator_conversion, right_slot, 0);
+                    convert_by_conversion_operator((SdsSymbol *)right_apply_class, cxx_rank_operator_conversion, right_slot, 0);
                 }
             }
         }

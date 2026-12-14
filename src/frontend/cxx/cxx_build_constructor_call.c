@@ -1,12 +1,11 @@
 /* Builds and checks a constructor call, adding the virtual base argument for classes that require it. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "expression_operands.h"
 
 SdsSymbol *first_constructor_record(SdsSymbol *);
-SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
-int cxx_has_virtual_base(SdsSymbol *);
 char *cxx_class_name_text(SdsSymbol *);
 extern char str_no_constructor_defined_for_class[];
 SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access)
@@ -22,7 +21,7 @@ SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression
   if ( cxx_has_virtual_base(class_record) )
   {
     SdsExpression *base_argument = make_int_constant(virtual_base_argument);
-    arguments = cxx_prepend_call_argument((unsigned int)base_argument, (unsigned int)arguments);
+    arguments = cxx_prepend_call_argument(base_argument, arguments);
   }
   SdsExpression *call = cxx_call_with_implicit_object(constructor, object_address, arguments);
   SdsExpression *checked_call = check_const_assignments(call);

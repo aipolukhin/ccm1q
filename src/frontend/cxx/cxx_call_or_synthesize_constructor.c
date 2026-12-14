@@ -5,12 +5,10 @@
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-unsigned int cxx_has_virtual_base(SdsSymbol *record);
-unsigned int cxx_synthesize_default_constructor(SdsSymbol *descriptor, int, unsigned int);
 SdsExpression *cxx_call_or_synthesize_constructor(SdsExpression *object_expression, SdsTypeHeader *type_header, unsigned int constructor_mode)
 {
   SdsExpression *checked_expression;
-  int synthesized_initializer;
+  SdsExpression *synthesized_initializer;
   SdsExpression *virtual_base_mode;
   SdsExpression *constructor_call;
   SdsSymbol *descriptor;
@@ -29,8 +27,8 @@ SdsExpression *cxx_call_or_synthesize_constructor(SdsExpression *object_expressi
   }
   else
   {
-    synthesized_initializer = cxx_synthesize_default_constructor(descriptor, (int)object_expression, constructor_mode);
-    checked_expression = check_const_assignments((SdsExpression *)synthesized_initializer);
+    synthesized_initializer = cxx_synthesize_default_constructor(descriptor, object_expression, constructor_mode);
+    checked_expression = check_const_assignments(synthesized_initializer);
   }
   return effects_of(checked_expression);
 }

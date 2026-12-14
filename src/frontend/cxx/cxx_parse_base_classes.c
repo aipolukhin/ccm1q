@@ -1,5 +1,6 @@
 /* Parses base class access, virtual qualification and names, allocates base members, and reports the primary base derivation index. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "scanner_token_source.h"
 #include "symbol_lookup.h"
 #include "type_queries.h"
@@ -19,7 +20,6 @@ extern char str_specified_as_base_class_mor[];
 extern char identifier_text;
 extern char str_inaccessible_base_of_previ[];
 extern char anonymous_base_record_name[4];
-unsigned int cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
 extern int allocation_size;
 extern char str_invalid_base_class_name[];
 extern char str_base_class_name_expected[];

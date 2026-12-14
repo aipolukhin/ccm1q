@@ -1,5 +1,6 @@
 /* Align the next virtual member, reserve its storage, and return its offset. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "type_queries.h"
 #include "options_file.h"
 #include "symbol_kinds.h"

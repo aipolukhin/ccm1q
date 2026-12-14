@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
@@ -22,7 +23,6 @@ int peek_token(void);
 extern char str_missing_around_array_initiali[];
 void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int remaining_bytes);
 int cxx_is_constructed_aggregate(SdsTypeHeader *);
-unsigned int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
 int next_token(void);
 unsigned int close_initializer_braces(int);
 int initialize_array(SdsTypeHeader *array_type)

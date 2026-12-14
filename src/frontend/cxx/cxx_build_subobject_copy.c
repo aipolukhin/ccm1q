@@ -1,5 +1,6 @@
 /* Computes corresponding subobject addresses for a copy and dispatches to the scalar or vector copy builder. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -19,14 +20,13 @@ SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int 
 SdsExpression *cxx_member_address(SdsExpression *);
 SdsExpression *cxx_build_vector_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, int assignment_operation);
 SdsExpression *cxx_call_or_synthesize_copy(SdsExpression *destination_object, SdsExpression *source_object, SdsTypeHeader *type_header, unsigned int copy_flags, int assignment_operation, int access_checked);
-int cxx_build_subobject_copy(SdsTypeHeader *source, SdsExpression *first, SdsSymbol *subobject_record, SdsSymbol *base_record, int copy_flags, int assignment_operation);
 
-int cxx_build_subobject_copy(
-        SdsTypeHeader *source,
+SdsExpression *cxx_build_subobject_copy(
+        SdsExpression *object,
         SdsExpression *first,
         SdsSymbol *subobject_record,
         SdsSymbol *base_record,
-        int copy_flags,
+        unsigned int copy_flags,
         int assignment_operation)
 {
   unsigned int virtual_base_class;
@@ -62,7 +62,7 @@ int cxx_build_subobject_copy(
   SdsExpression *source_subobject;
 
   access_checked = 0;
-  ccm_header_base_step(source, &destination);
+  ccm_header_base_step(&object->type_header, &destination);
   if ( subobject_record )
   {
     byte_offset = subobject_record->payload;
@@ -85,8 +85,9 @@ int cxx_build_subobject_copy(
     subobject_record = base_record;
     base_record = 0;
   }
-  copy_type_header(&destination, &subobject_record->type_header.kind_qualifiers);
-  if ( ccm_qualifier_test(&destination, 0xC0u, 3u) )
+  copy_type_header(&destination, &subobject_record->type_header);
+  if ( ccm_qualifier_test(&destination, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
+                         SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE) )
     clear_qualifiers(&destination, CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE,
                          SDS_DERIVATION_CONST | SDS_DERIVATION_VOLATILE);
   if ( base_record )
@@ -95,38 +96,38 @@ int cxx_build_subobject_copy(
     if ( assignment_operation )
     {
       destination_virtual_pointer_offset = virtual_pointer_offset;
-      stable_destination_pointer = (SdsExpression *)cxx_copy_stable_object_expression(source);
-      offset_argument_pair = (SdsExpression *)cxx_make_offset_argument_pair(stable_destination_pointer, destination_virtual_pointer_offset, &offset_type);
+      stable_destination_pointer = cxx_copy_stable_object_expression(object);
+      offset_argument_pair = cxx_make_offset_argument_pair(stable_destination_pointer, destination_virtual_pointer_offset, &offset_type);
       destination_virtual_base_pointer = make_indirection(offset_argument_pair);
-      destination_subobject = (SdsExpression *)cxx_make_offset_argument_pair(destination_virtual_base_pointer, fixed_offset, &destination);
+      destination_subobject = cxx_make_offset_argument_pair(destination_virtual_base_pointer, fixed_offset, &destination);
     }
     else
     {
       destination_virtual_base_offset = byte_offset;
-      stable_destination_base = (SdsExpression *)cxx_copy_stable_object_expression(source);
-      destination_subobject = (SdsExpression *)cxx_make_offset_argument_pair(stable_destination_base, destination_virtual_base_offset, &destination);
+      stable_destination_base = cxx_copy_stable_object_expression(object);
+      destination_subobject = cxx_make_offset_argument_pair(stable_destination_base, destination_virtual_base_offset, &destination);
     }
     source_virtual_pointer_offset = virtual_pointer_offset;
-    source_base_address = cxx_member_address((SdsExpression *)&first->type_header);
+    source_base_address = cxx_member_address(first);
     stable_source_base_address = cxx_copy_stable_object_expression(source_base_address);
-    source_virtual_base_pointer_slot = (SdsExpression *)cxx_make_offset_argument_pair(stable_source_base_address, source_virtual_pointer_offset, &offset_type);
+    source_virtual_base_pointer_slot = cxx_make_offset_argument_pair(stable_source_base_address, source_virtual_pointer_offset, &offset_type);
     source_virtual_base_pointer = make_indirection(source_virtual_base_pointer_slot);
-    source_virtual_base_address = (SdsExpression *)cxx_make_offset_argument_pair(source_virtual_base_pointer, fixed_offset, &destination);
+    source_virtual_base_address = cxx_make_offset_argument_pair(source_virtual_base_pointer, fixed_offset, &destination);
     source_subobject = make_indirection(source_virtual_base_address);
   }
   else
   {
     destination_member_offset = byte_offset;
-    stable_destination_object = (SdsExpression *)cxx_copy_stable_object_expression(source);
-    destination_subobject = (SdsExpression *)cxx_make_offset_argument_pair(stable_destination_object, destination_member_offset, &destination);
+    stable_destination_object = cxx_copy_stable_object_expression(object);
+    destination_subobject = cxx_make_offset_argument_pair(stable_destination_object, destination_member_offset, &destination);
     source_member_offset = byte_offset;
-    source_object_address = cxx_member_address((SdsExpression *)&first->type_header);
+    source_object_address = cxx_member_address(first);
     stable_source_object_address = cxx_copy_stable_object_expression(source_object_address);
-    source_subobject_address = (SdsExpression *)cxx_make_offset_argument_pair(stable_source_object_address, source_member_offset, &destination);
+    source_subobject_address = cxx_make_offset_argument_pair(stable_source_object_address, source_member_offset, &destination);
     source_subobject = make_indirection(source_subobject_address);
   }
   if ( base_type_is_array(&destination) )
-    return (int)cxx_build_vector_copy(destination_subobject, source_subobject, &destination, assignment_operation);
+    return cxx_build_vector_copy(destination_subobject, source_subobject, &destination, assignment_operation);
   else
-    return (int)cxx_call_or_synthesize_copy(destination_subobject, source_subobject, &destination, copy_flags, assignment_operation, access_checked);
+    return cxx_call_or_synthesize_copy(destination_subobject, source_subobject, &destination, copy_flags, assignment_operation, access_checked);
 }

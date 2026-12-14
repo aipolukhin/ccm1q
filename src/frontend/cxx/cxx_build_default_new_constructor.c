@@ -1,14 +1,12 @@
 /* Build the accessible default constructor call for the allocated object, or synthesize the initialization of its subobjects. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "cxx_parse_state.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-int cxx_has_virtual_base(SdsSymbol *class_or_base);
-SdsExpression *cxx_prepend_call_argument(unsigned int new_argument, unsigned int argument_tree);
-SdsExpression *cxx_synthesize_default_constructor(SdsSymbol *descriptor, SdsExpression *object_expression, int constructor_mode);
 SdsExpression *cxx_build_default_new_constructor(SdsTypeHeader *object_type, SdsExpression *object_address)
 {
     SdsSymbol *owner = (SdsSymbol *)struct_descriptor(object_type);
@@ -23,7 +21,7 @@ SdsExpression *cxx_build_default_new_constructor(SdsTypeHeader *object_type, Sds
     SdsExpression *arguments = 0;
     if (cxx_has_virtual_base(owner)) {
         SdsExpression *virtual_base_flags = make_int_constant(0);
-        arguments = cxx_prepend_call_argument((unsigned int)virtual_base_flags, 0);
+        arguments = cxx_prepend_call_argument(virtual_base_flags, 0);
     }
     SdsExpression *call = cxx_call_with_implicit_object(constructor, object_address, arguments);
     return effects_of(check_const_assignments(call));

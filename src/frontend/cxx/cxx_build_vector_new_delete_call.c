@@ -1,5 +1,6 @@
 /* Declares or finds the vector_new or vector_delete helper and constructs its call arguments. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
@@ -33,7 +34,6 @@ extern char str_vector_new[];
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope);
 short queue_cxx_static_initializer(SdsSymbol *symbol);
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
-SdsExpression *cxx_build_vector_new_delete_call(int is_destruction, SdsSymbol *class_record, SdsSymbol *symbol, SdsExpression *node, SdsExpression *object_argument, unsigned int helper_flags);
 
 SdsExpression *cxx_build_vector_new_delete_call(
         int is_destruction,

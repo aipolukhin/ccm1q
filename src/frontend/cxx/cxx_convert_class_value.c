@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
+#include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 
@@ -7,7 +9,6 @@ extern int conversion_kind;
 extern int conversion_class_test;
 int class_object_or_reference(SdsTypeHeader *type_header, int);
 extern unsigned int conversion_target_type[2];
-int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
 int cxx_rank_conversion_operator(SdsSymbol *conversion_operator);
 int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **node_slot)
 {
@@ -17,7 +18,7 @@ int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_ty
   conversion_kind = 8;
   conversion_class_test = class_object_or_reference(target_type, 0);
   copy_type_header(conversion_target_type, target_type);
-  if ( !convert_by_conversion_operator((int)class_descriptor, (int)cxx_rank_conversion_operator, node_slot, 0) )
+  if ( !convert_by_conversion_operator((SdsSymbol *)class_descriptor, cxx_rank_conversion_operator, node_slot, 0) )
     return 0;
   if ( node_slot && conversion_kind != 1 )
     *node_slot = backend_convert_expression_type(*node_slot, target_type);

@@ -1,5 +1,6 @@
 /* Collects call argument nodes, resolves overloads and default arguments, and builds the implicit object or virtual dispatch operand. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
@@ -27,7 +28,6 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_function(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
-unsigned int cxx_append_default_call_arguments(SdsExpression *, int formal_index, signed int, SdsTypeHeader *function_type);
 char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_member);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
@@ -36,7 +36,6 @@ extern char str_non_const_function_called_f[];
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char member_call_object_parameter_name[];
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-unsigned int cxx_build_base_object_argument(SdsExpression *first, SdsSymbol *derived_class, SdsSymbol *base_record);
 extern char str_no_object_for_member_function[];
 extern char str_cxxcall_scope[];
 extern SdsClassLookupState name_lookup_cache;
@@ -48,7 +47,6 @@ int cxx_is_this_indirection(int);
 int cxx_vtable_pointer_offset(SdsSymbol *record);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
-SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 extern SdsNameListBlock *cxx_referenced_static_functions;
 unsigned int symbol_list_contains(SdsSymbol *, SdsNameListBlock **);
 int cxx_unknown_formal_derivation(void);
@@ -124,14 +122,14 @@ SdsExpression *cxx_resolve_member_call_arguments(
   candidate_count = 0;
   head = 0;
   record = *selected_symbol;
-  if ( first_candidate->record_class == 100 )
+  if ( first_candidate->record_class == SDS_SYMBOL_OVERLOAD_SET )
     flags = 4;
   else
     flags = 16;
   if ( first_candidate->record_class != 1 || (first_candidate->flags & 0x20) == 0 )
     goto search_overload_group;
   record = ccm_find_internal_symbol(4);
-  if ( record && record->record_class == 100 )
+  if ( record && record->record_class == SDS_SYMBOL_OVERLOAD_SET )
   {
     flags = 4;
 search_overload_group:
@@ -140,7 +138,7 @@ search_overload_group:
     {
       do
       {
-        if ( (flags != 4 || record->record_class == 100) && cxx_rank_call_arguments(record, argument_nodes, conversion_ranks, supplied_arguments, implicit_base_record) )
+        if ( (flags != 4 || record->record_class == SDS_SYMBOL_OVERLOAD_SET) && cxx_rank_call_arguments(record, argument_nodes, conversion_ranks, supplied_arguments, implicit_base_record) )
         {
           if ( candidate_count == CXX_OVERLOAD_CANDIDATE_LIMIT )
           {
@@ -223,7 +221,7 @@ count_formal_parameters:
   if ( object_expression && (*selected_symbol)->record_class != SDS_SYMBOL_MEMBER )
     --formal_count;
   if ( candidate_count && formal_count > supplied_arguments )
-    argument_tree = (SdsExpression *)cxx_append_default_call_arguments(argument_tree, supplied_arguments, formal_count, &type_header);
+    argument_tree = cxx_append_default_call_arguments(argument_tree, supplied_arguments, formal_count, &type_header);
   first_candidate = *selected_symbol;
   if ( first_candidate->record_class == SDS_SYMBOL_MEMBER )
   {
@@ -257,7 +255,7 @@ count_formal_parameters:
       record = (SdsSymbol *)struct_descriptor(&destination);
       if ( implicit_base_record )
       {
-        object_expression = (SdsExpression *)cxx_build_base_object_argument(object_expression, record, implicit_base_record);
+        object_expression = cxx_build_base_object_argument(object_expression, record, implicit_base_record);
         record = (SdsSymbol *)ccm_function_descriptor(&implicit_base_record->type_header);
       }
     }
@@ -331,7 +329,7 @@ count_formal_parameters:
         saved_receiver_copy = copy_expression_tree(object_expression);
         object_expression = make_comma_expression(EXPR_COMMA, virtual_dispatch_target, saved_receiver_copy);
       }
-      argument_tree = cxx_prepend_call_argument((unsigned int)object_expression, (unsigned int)argument_tree);
+      argument_tree = cxx_prepend_call_argument(object_expression, argument_tree);
     }
   }
   else
@@ -341,7 +339,7 @@ count_formal_parameters:
     if ( object_expression )
     {
       receiver_value = make_indirection(object_expression);
-      argument_tree = cxx_prepend_call_argument((unsigned int)receiver_value, (unsigned int)argument_tree);
+      argument_tree = cxx_prepend_call_argument(receiver_value, argument_tree);
     }
   }
 finish_call_resolution:

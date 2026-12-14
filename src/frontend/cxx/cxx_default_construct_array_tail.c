@@ -19,7 +19,6 @@ SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-int cxx_default_construct_array(int destination_object, SdsTypeHeader *array_type, int construction_mode);
 void add_or_note_expression(int statement_tree);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int remaining_bytes)
@@ -63,9 +62,9 @@ void cxx_default_construct_array_tail(SdsTypeHeader *element_type, unsigned int 
     array_type.derivation_table = allocate_derivation_table(2);
     set_derivation(&array_type, 0, 3, remaining_bytes);
     set_derivation_at(&array_type, 1, 0, (int)owner);
-    int initialization = cxx_default_construct_array((int)tail_address, &array_type, 0);
+    SdsExpression *initialization = cxx_default_construct_array(tail_address, &array_type, 0);
     if (initializer_symbol->record_class == SDS_SYMBOL_FRAME_OBJECT) {
-        add_or_note_expression(initialization);
+        add_or_note_expression((int)initialization);
         initializer_symbol->flags |= 2;
     } else if (initializer_not_file_scope) {
         initializer_has_code = 1;

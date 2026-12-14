@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "cxx_parse_state.h"
 #include "scanner_token_source.h"
 #include "assembly_output.h"
@@ -18,7 +19,6 @@ extern char str_ctor[];
 extern int cxx_lookup_pending;
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char identifier_text;
-unsigned int cxx_has_virtual_base(SdsSymbol *record);
 extern char str_type_definition_not_allowed_in_t[];
 int next_token(void);
 int peek_token(void);
@@ -36,7 +36,6 @@ extern char str_missing_type_on_prototype_parame[];
 extern int identifier_pending;
 extern char str_missing_parameter_after_comma[];
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
-unsigned int parameter_bytes(SdsFunctionDescriptor *);
 SdsFunctionDescriptor *parse_parameter_list(char *diagnostic_context, SdsSymbol *member_class)
 {
   int argument_count;

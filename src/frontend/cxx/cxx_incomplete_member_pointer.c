@@ -1,6 +1,7 @@
 /* Select a pointer-to-member representation for an incomplete class and
    diagnose incompatible representation options. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "driver_diagnostics.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
@@ -13,7 +14,6 @@ extern char virtual_member_pointer_required_in_multiple_mode[];
 extern char str_pointer_to_member_of_incomplete_c[];
 extern char str_try_using_tmptr_single_or_tmpt[];
 int nominal_record_unflagged(void);
-int cxx_has_virtual_base(SdsSymbol *class_or_base);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 void cxx_incomplete_member_pointer(SdsSymbol *owner)
 {

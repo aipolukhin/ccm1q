@@ -12,7 +12,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);
-SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *object_expression, char destructor_flags, int call_existing_destructor, unsigned int *cleanup_flags);
 extern SdsTypeHeader void_type_header;
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_parameter_destructors;
@@ -72,7 +71,7 @@ int cxx_queue_declared_object_destructor(SdsSymbol *symbol, int scope_kind)
     member_record = cxx_find_class_destructor(declaring_class);
     if ( member_record )
       cxx_check_member_access(member_record, 0, declaring_class, 0, 0, 0, 0);
-    node = (SdsExpression *)cxx_build_vector_destructor(object_type, &type_header, 0);
+    node = cxx_build_vector_destructor(object_type, &type_header, 0);
   }
   else
   {

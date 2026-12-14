@@ -1,5 +1,6 @@
 /* Convert an expression to the requested type, folding constant casts in place. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "m68k_selection.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
@@ -27,7 +28,6 @@ int low_part_offset(SdsTypeHeader *narrow_type, SdsTypeHeader *wide_type);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 int integer_kind_code(SdsTypeHeader *type_header);
 unsigned int fold_pointer_constant(unsigned int *constant_word, int source_type_class, int target_size);
-int cxx_convert_class_value(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsExpression **node);
 
 extern SdsTypeHeader unsigned_long_type_header;
 extern SdsTypeHeader long_type_header;

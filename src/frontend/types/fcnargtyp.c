@@ -1,14 +1,13 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "driver_diagnostics.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_fcnargtyp_no_barg1[];
 extern char str_fcnargtyp_no_barg2[];
-int descriptor_class_code(int);
 extern char str_fcnargtyp_xxxcbp[];
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
 extern char identifier_text;
-unsigned int parameter_bytes(SdsFunctionDescriptor *);
 extern char differing_function_argument_size_warning;
 extern char str_fcnargtyp_bad_category[];
 SdsTypeHeader *fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *second_header)

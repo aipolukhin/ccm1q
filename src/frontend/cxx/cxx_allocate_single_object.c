@@ -1,20 +1,19 @@
 /* Builds the allocation call for a single class object unless the placement-argument lookup claims it. */
 #include "compiler_abi.h"
+#include "cxx_record_types.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 
-unsigned int cxx_probe_class_operator_new(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader *sizeof_result_type;
-unsigned int cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
-int cxx_allocate_single_object(SdsTypeHeader *type_header)
+SdsExpression *cxx_allocate_single_object(SdsTypeHeader *type_header)
 {
   unsigned int object_bytes;
   SdsExpression *size_argument;
   SdsTypeHeader *size_type;
   SdsTypeDescriptor *class_descriptor;
 
-  if ( (int)cxx_probe_class_operator_new(type_header) > 0 )
+  if ( cxx_probe_class_operator_new(type_header) > 0 )
     return 0;
   class_descriptor = struct_descriptor(type_header);
   size_type = sizeof_result_type;

@@ -1,5 +1,6 @@
 /* Resolves operator() and diagnoses a competing conversion to a function pointer for the same object. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -8,7 +9,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern int cxx_operator_conversion_mask;
 int cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
 int cxx_rank_operator_conversion(SdsSymbol *conversion_member);
 char *cxx_class_name_text(SdsSymbol *class_record);
 extern char str_operator_conversion_ambiguity_fo[];
@@ -30,7 +30,7 @@ int cxx_call_operator(SdsExpression **callee_slot, unsigned char *callee_referen
                                               callee_reference, &callee_type, 0, 0);
     SdsTypeDescriptor *callee_class = struct_descriptor(&callee_type);
     SdsExpression **conversion_slot = found_call_operator ? 0 : callee_slot;
-    int found_conversion = convert_by_conversion_operator((int)callee_class, (int)cxx_rank_operator_conversion,
+    int found_conversion = convert_by_conversion_operator((SdsSymbol *)callee_class, cxx_rank_operator_conversion,
                                              conversion_slot, callee_reference);
     if (found_call_operator && found_conversion) {
         callee_class = struct_descriptor(&callee_type);
