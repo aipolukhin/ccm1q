@@ -11,8 +11,7 @@ int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_flags_0x[];
 SdsExpression *backend_copy_expression_node(const void *);
-int copy_words8(unsigned int *, unsigned int *);
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
+int make_node(char opcode, int left_word, int right_word, int result_type);
 int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
 void ccm_release_tree_registers(int);
@@ -40,6 +39,22 @@ SdsExpression *ccm_make_register_load(unsigned int *, unsigned int);
 int inst(SdsInstructionRule **records, SdsExpression *node, SdsInstructionRule *wanted_record, unsigned int flags);
 int ccm1q_table_failure(char *Format, int);
 extern char str_load_0x[];
+static SdsExpression *lower_in_place_update(const SdsExpression *update)
+{
+  SdsExpression *destination = update->left_operand;
+  const SdsExpression *step = update->right_operand;
+  SdsTypeHeader result_type = destination->type_header;
+  SdsExpression *assignment = (SdsExpression *)make_node(
+    EXPR_ADD_ASSIGN, (int)destination, (int)step, (int)&result_type);
+  if ( update->opcode == EXPR_DECREMENT_IN_PLACE )
+  {
+    SdsExpression *opposite_step = backend_copy_expression_node(step);
+    opposite_step->constant_word = -opposite_step->constant_word;
+    return (SdsExpression *)make_node(EXPR_ADD, (int)assignment, (int)opposite_step, (int)&result_type);
+  }
+  return assignment;
+}
+
 int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
 {
   SdsInstructionRule *records[2];
@@ -50,16 +65,6 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
   int load_done;
   unsigned int loaded_register;
   unsigned char node_before[48];
-  const void *indexed_offset;
-  SdsExpression *negated_offset;
-  unsigned int indexed_type[2];
-  unsigned int *indexed_base;
-  ccm1q_expression_view *indexed_sum;
-  const void *rule14_offset;
-  SdsExpression *rule14_negated_offset;
-  unsigned int rule14_type[2];
-  unsigned int *rule14_base;
-  SdsExpression *rule14_sum;
   int type_selector;
   int operands_matched;
   int temporaries_needed;
@@ -84,45 +89,17 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
   effective_flags = load_flags & 0xFFFFFF7F;
   if ( rule->node_opcode == EXPR_NO_VALUE )
   {
-    node_copy = (ccm1q_expression_view *)backend_copy_expression_node(node);
-    type_header = &node->type_header;
+    SdsExpression *argument = backend_copy_expression_node(node);
     node->opcode = EXPR_PUSH_ARGUMENT;
-    *(unsigned short *)&type_header[1].kind_qualifiers = CCM1Q_TYPE_KIND_UNSPECIFIED;
-    if ( node_copy->opcode == EXPR_DECREMENT_IN_PLACE || node_copy->opcode == EXPR_INCREMENT_IN_PLACE )
-    {
-      rule14_base = (unsigned int *)node_copy->value_or_left;
-      rule14_offset = (const void *)node_copy->high_word_or_right;
-      copy_words8(rule14_type, rule14_base);
-      rule14_sum = make_node(EXPR_ADD_ASSIGN, (unsigned int)rule14_base, (unsigned int)rule14_offset, rule14_type);
-      if ( node_copy->opcode == EXPR_DECREMENT_IN_PLACE )
-      {
-        rule14_negated_offset = backend_copy_expression_node(rule14_offset);
-        rule14_negated_offset->value_or_left = -rule14_negated_offset->value_or_left;
-        rule14_sum = make_node(EXPR_ADD, (unsigned int)rule14_sum, (unsigned int)rule14_negated_offset, rule14_type);
-      }
-      node->value_or_left = (unsigned int)rule14_sum;
-    }
-    else
-    {
-      type_header[3].derivation_table = (SdsDerivationEntry *)node_copy;
-    }
+    node->flags = 0;
+    if ( argument->opcode == EXPR_DECREMENT_IN_PLACE || argument->opcode == EXPR_INCREMENT_IN_PLACE )
+      argument = lower_in_place_update(argument);
+    node->left_operand = argument;
     crunch(node, 0, effective_flags, 0, 0, 0);
     return 1;
   }
   if ( node->opcode == EXPR_DECREMENT_IN_PLACE || node->opcode == EXPR_INCREMENT_IN_PLACE )
-  {
-    indexed_base = (unsigned int *)node->value_or_left;
-    indexed_offset = (const void *)node->high_word_or_right;
-    copy_words8(indexed_type, indexed_base);
-    indexed_sum = (ccm1q_expression_view *)make_node(EXPR_ADD_ASSIGN, (unsigned int)indexed_base, (unsigned int)indexed_offset, indexed_type);
-    if ( node->opcode == EXPR_DECREMENT_IN_PLACE )
-    {
-      negated_offset = backend_copy_expression_node(indexed_offset);
-      negated_offset->value_or_left = -negated_offset->value_or_left;
-      indexed_sum = (ccm1q_expression_view *)make_node(EXPR_ADD, (unsigned int)indexed_sum, (unsigned int)negated_offset, indexed_type);
-    }
-    copy_words48((ccm1q_expression_view *)node, indexed_sum);
-  }
+    *node = *lower_in_place_update(node);
   crunch(node, rule, effective_flags, 0, 0, 0);
   while ( 2 )
   {

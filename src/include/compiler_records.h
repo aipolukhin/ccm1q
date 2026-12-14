@@ -441,8 +441,15 @@ struct SdsExpression
   unsigned int pending_effects;
   unsigned int source_use;
   struct SdsSubexpressionOccurrence *subexpression_occurrence;
-  unsigned int value_or_left;
-  unsigned int high_word_or_right;
+  union {
+    unsigned int value_or_left;
+    SdsExpression *left_operand;
+    unsigned int constant_word;
+  };
+  union {
+    unsigned int high_word_or_right;
+    SdsExpression *right_operand;
+  };
   unsigned int flags_or_third;
   union {
     SdsSourceVariableAnalysis *loaded_variable;
@@ -450,6 +457,10 @@ struct SdsExpression
   };
   unsigned int saved_type_class;
 };
+
+_Static_assert(__builtin_offsetof(SdsExpression, left_operand) == 28 &&
+               __builtin_offsetof(SdsExpression, right_operand) == 32 &&
+               sizeof(SdsExpression) == 48, "expression operand layout");
 
 struct SdsInstructionRule
 {
