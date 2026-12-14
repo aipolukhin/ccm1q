@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
 
-extern int push_rules_27;
-extern char fmove_s_push_rule;
-extern int push_rules_28;
-extern char fmove_d_push_rule;
+extern SdsInstructionRule *fmove_s_push_rule_slot;
+extern SdsInstructionRule fmove_s_push_rule;
+extern SdsInstructionRule *fmove_d_push_rule_slot;
+extern SdsInstructionRule fmove_d_push_rule;
 void select_fpu_push_rules(void)
 {
-  push_rules_27 = (int)&fmove_s_push_rule;
-  push_rules_28 = (int)&fmove_d_push_rule;
+  fmove_s_push_rule_slot = &fmove_s_push_rule;
+  fmove_d_push_rule_slot = &fmove_d_push_rule;
 }

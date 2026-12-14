@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
 
-extern int extend_in_place_rules_14;
-extern char fpu_extend_in_place_double_rule;
-extern int extend_in_place_rules_15;
-extern char fpu_extend_in_place_float_rule;
+extern SdsInstructionRule *fpu_extend_in_place_double_rule_slot;
+extern SdsInstructionRule fpu_extend_in_place_double_rule;
+extern SdsInstructionRule *fpu_extend_in_place_float_rule_slot;
+extern SdsInstructionRule fpu_extend_in_place_float_rule;
 void select_fpu_extend_rules(void)
 {
-  extend_in_place_rules_14 = (int)&fpu_extend_in_place_double_rule;
-  extend_in_place_rules_15 = (int)&fpu_extend_in_place_float_rule;
+  fpu_extend_in_place_double_rule_slot = &fpu_extend_in_place_double_rule;
+  fpu_extend_in_place_float_rule_slot = &fpu_extend_in_place_float_rule;
 }

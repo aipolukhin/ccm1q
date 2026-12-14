@@ -1,9 +1,22 @@
 #include "compiler_abi.h"
+#include "instruction_rules.h"
 
 extern char frame_pointer_mode;
-int ccm_frame_offset_fit_allowed(int operand_mode)
+
+int ccm_frame_offset_fit_allowed(int constraint)
 {
-  if ( operand_mode == 16 || operand_mode == 18 || operand_mode == 17 || operand_mode == 21 || operand_mode == 22 )
-    return 1;
-  return frame_pointer_mode == 1 && (operand_mode == 14 || operand_mode == 15);
+  switch (constraint)
+  {
+    case M68K_CONST_WORD_WITH_SIGN:
+    case M68K_CONST_SIGNED_WORD:
+    case M68K_CONST_LONG:
+    case M68K_CONST_SIGNED_WORD_WITH_NEXT_LONG:
+    case M68K_CONST_SIGNED_WORD_WITH_THIRD_LONG:
+      return 1;
+    case M68K_CONST_BYTE_WITH_SIGN:
+    case M68K_CONST_SIGNED_BYTE:
+      return frame_pointer_mode == 1;
+    default:
+      return 0;
+  }
 }

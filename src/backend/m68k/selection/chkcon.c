@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "instruction_rules.h"
 
 unsigned int ccm_adjust_constant_bits(int, int);
 unsigned int constant_fits_width(int, int);
@@ -14,146 +15,146 @@ int chkcon(int constant_word, int selector, int type_header_address)
 
   switch ( selector )
   {
-    case 1:
+    case M68K_CONST_ZERO:
       result = constant_word == 0;
       break;
-    case 2:
+    case M68K_CONST_NONZERO:
       result = constant_word != 0;
       break;
-    case 3:
+    case M68K_CONST_ONE:
       result = constant_word == 1;
       break;
-    case 4:
+    case M68K_CONST_TWO:
       result = constant_word == 2;
       break;
-    case 5:
+    case M68K_CONST_THREE:
       result = constant_word == 3;
       break;
-    case 6:
+    case M68K_CONST_FOUR:
       result = constant_word == 4;
       break;
-    case 7:
+    case M68K_CONST_EIGHT:
       result = constant_word == 8;
       break;
-    case 8:
+    case M68K_CONST_SIXTEEN:
       result = constant_word == 16;
       break;
-    case 9:
+    case M68K_CONST_THIRTY_TWO:
       result = constant_word == 32;
       break;
-    case 10:
+    case M68K_CONST_ADJUSTED_MINUS_ONE:
       result = ccm_adjust_constant_bits(constant_word, type_header_address) == -1;
       break;
-    case 11:
+    case M68K_CONST_ADJUSTED_MINUS_TWO:
       result = ccm_adjust_constant_bits(constant_word, type_header_address) == -2;
       break;
-    case 12:
+    case M68K_CONST_ADJUSTED_MINUS_FOUR:
       result = ccm_adjust_constant_bits(constant_word, type_header_address) == -4;
       break;
-    case 13:
+    case M68K_CONST_ADJUSTED_MINUS_EIGHT:
       result = ccm_adjust_constant_bits(constant_word, type_header_address) == -8;
       break;
-    case 14:
+    case M68K_CONST_BYTE_WITH_SIGN:
       result = constant_fits_width(constant_word, 8);
       break;
-    case 15:
+    case M68K_CONST_SIGNED_BYTE:
       result = fits_signed(constant_word, 8);
       break;
-    case 16:
+    case M68K_CONST_WORD_WITH_SIGN:
       result = constant_fits_width(constant_word, 16);
       break;
-    case 17:
+    case M68K_CONST_SIGNED_WORD:
       result = fits_signed(constant_word, 16);
       break;
-    case 18:
+    case M68K_CONST_LONG:
       result = constant_fits_width(constant_word, 32);
       break;
-    case 19:
+    case M68K_CONST_SIGNED_BYTE_WITH_NEXT_LONG:
       result = fits_signed(constant_word, 8) && fits_signed(constant_word + 4, 8);
       break;
-    case 20:
+    case M68K_CONST_SIGNED_BYTE_WITH_THIRD_LONG:
       result = fits_signed(constant_word, 8) && fits_signed(constant_word + 8, 8);
       break;
-    case 21:
+    case M68K_CONST_SIGNED_WORD_WITH_NEXT_LONG:
       result = fits_signed(constant_word, 16) && fits_signed(constant_word + 4, 16);
       break;
-    case 22:
+    case M68K_CONST_SIGNED_WORD_WITH_THIRD_LONG:
       result = fits_signed(constant_word, 16) && fits_signed(constant_word + 8, 16);
       break;
-    case 23:
+    case M68K_CONST_ONE_THROUGH_EIGHT:
       result = fits_unsigned(constant_word - 1, 3);
       break;
-    case 24:
+    case M68K_CONST_ADJUSTED_MINUS_EIGHT_THROUGH_MINUS_ONE:
       adjusted_word = ccm_adjust_constant_bits(constant_word, type_header_address);
       result = fits_unsigned(-adjusted_word - 1, 3);
       break;
-    case 25:
+    case M68K_CONST_ONE_THROUGH_SIXTEEN:
       result = fits_unsigned(constant_word - 1, 4);
       break;
-    case 26:
+    case M68K_CONST_ONE_THROUGH_THIRTY_TWO:
       result = fits_unsigned(constant_word - 1, 5);
       break;
-    case 31:
+    case M68K_CONST_ONE_BIT_IN_BYTE:
       result = is_single_bit_in((unsigned char)constant_word, 0, 8);
       break;
-    case 32:
+    case M68K_CONST_ONE_BIT_IN_WORD:
       result = is_single_bit_in((unsigned short)constant_word, 0, 16);
       break;
-    case 33:
+    case M68K_CONST_ONE_BIT_IN_WORD_LOW_BYTE:
       result = is_single_bit_in((unsigned short)constant_word, 0, 8);
       break;
-    case 34:
+    case M68K_CONST_ONE_BIT_IN_WORD_HIGH_BYTE:
       result = is_single_bit_in((unsigned short)constant_word, 8, 16);
       break;
-    case 35:
+    case M68K_CONST_ONE_BIT_IN_LONG:
       result = is_single_bit_in(constant_word, 0, 32);
       break;
-    case 36:
+    case M68K_CONST_ONE_BIT_IN_LONG_LOW_BYTE:
       result = is_single_bit_in(constant_word, 0, 8);
       break;
-    case 37:
+    case M68K_CONST_ONE_BIT_IN_LONG_SECOND_BYTE:
       result = is_single_bit_in(constant_word, 8, 16);
       break;
-    case 38:
+    case M68K_CONST_ONE_BIT_IN_LONG_THIRD_BYTE:
       result = is_single_bit_in(constant_word, 16, 24);
       break;
-    case 39:
+    case M68K_CONST_ONE_BIT_IN_LONG_HIGH_BYTE:
       result = is_single_bit_in(constant_word, 24, 32);
       break;
-    case 40:
+    case M68K_CONST_ONE_CLEAR_BIT_IN_BYTE:
       result = is_single_bit_in((unsigned char)~(unsigned char)constant_word, 0, 8);
       break;
-    case 41:
+    case M68K_CONST_ONE_CLEAR_BIT_IN_WORD:
       result = is_single_bit_in((unsigned short)~(unsigned short)constant_word, 0, 16);
       break;
-    case 42:
+    case M68K_CONST_ONE_CLEAR_BIT_IN_WORD_LOW_BYTE:
       result = is_single_bit_in((unsigned short)~(unsigned short)constant_word, 0, 8);
       break;
-    case 43:
+    case M68K_CONST_ONE_CLEAR_BIT_IN_WORD_HIGH_BYTE:
       result = is_single_bit_in((unsigned short)~(unsigned short)constant_word, 8, 16);
       break;
-    case 44:
+    case M68K_CONST_ONE_CLEAR_BIT_IN_LONG:
       result = is_single_bit_in(~constant_word, 0, 32);
       break;
-    case 45:
+    case M68K_CONST_ONE_CLEAR_BIT_IN_LONG_LOW_BYTE:
       result = is_single_bit_in(~constant_word, 0, 8);
       break;
-    case 46:
+    case M68K_CONST_ONE_CLEAR_BIT_IN_LONG_SECOND_BYTE:
       result = is_single_bit_in(~constant_word, 8, 16);
       break;
-    case 47:
+    case M68K_CONST_ONE_CLEAR_BIT_IN_LONG_THIRD_BYTE:
       result = is_single_bit_in(~constant_word, 16, 24);
       break;
-    case 48:
+    case M68K_CONST_ONE_CLEAR_BIT_IN_LONG_HIGH_BYTE:
       result = is_single_bit_in(~constant_word, 24, 32);
       break;
-    case 49:
+    case M68K_CONST_SIGNED_SEVEN_BITS:
       result = fits_signed(constant_word, 7);
       break;
-    case 50:
+    case M68K_CONST_SIGNED_SIX_BITS:
       result = fits_signed(constant_word, 6);
       break;
-    case 51:
+    case M68K_CONST_SIGNED_FIVE_BITS:
       result = fits_signed(constant_word, 5);
       break;
     default:

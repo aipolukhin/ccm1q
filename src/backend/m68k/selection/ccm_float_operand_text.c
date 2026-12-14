@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "instruction_rules.h"
 
 unsigned int ccm_narrow_float_encoding(unsigned int *, int);
 extern char float_operand_text;
@@ -14,7 +15,7 @@ char *ccm_float_operand_text(unsigned int *constant_words, int constant_class)
   unsigned int narrowed_word;
   char *digits_end;
 
-  if ( constant_class == 29 )
+  if ( constant_class == M68K_CONST_FLOAT_ANY_WIDE )
   {
     operand_high = *constant_words;
     operand_low = constant_words[1];

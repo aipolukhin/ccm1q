@@ -329,7 +329,7 @@ int inst(
       if ( left_operand_text
         && ((backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) == 0 || right_operand_text)
         && (!required_temporary_count || (remaining_flags & 4) != 0)
-        && (candidate_rule->temporary_selector_or_busy_preserve != 255 || (remaining_flags & 0x44) != 0) )
+        && (candidate_rule->temporary_selector_or_busy_preserve != TEMPORARY_DISABLED || (remaining_flags & 0x44) != 0) )
       {
         if ( compiler_options.trace_instruction_selection )
           lib_printf(str_inst_using_plate_0x_rbusy_0x, candidate_rule, ccm_busy_register_mask);
@@ -470,7 +470,7 @@ return_after_node_replacement:
       if ( !best_parent_rule
         || required_temporary_count < best_temporary_count
         || required_temporary_count == best_temporary_count
-        && (candidate_rule->temporary_selector_or_busy_preserve != 255 || (remaining_flags & 4) != 0)
+        && (candidate_rule->temporary_selector_or_busy_preserve != TEMPORARY_DISABLED || (remaining_flags & 4) != 0)
         && (best_left_match.score.affinity < left_score.affinity
          || best_left_match.score.affinity == left_score.affinity
          && (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0

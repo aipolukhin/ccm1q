@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
 
-extern char *neg_in_place_rules_3;
-extern char fneg_x_neg_in_place_rule;
-extern char *neg_in_place_rules_4;
+extern SdsInstructionRule *fneg_x_neg_in_place_rule_slot;
+extern SdsInstructionRule fneg_x_neg_in_place_rule;
+extern SdsInstructionRule *single_float_memory_negation_rule_slot;
 void select_fpu_negate_rules(void)
 {
-  neg_in_place_rules_3 = &fneg_x_neg_in_place_rule;
-  neg_in_place_rules_4 = 0;
+  fneg_x_neg_in_place_rule_slot = &fneg_x_neg_in_place_rule;
+  single_float_memory_negation_rule_slot = 0;
 }
