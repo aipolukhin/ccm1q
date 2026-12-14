@@ -264,7 +264,6 @@ emit_branch
 integer_type_like
 fold_pointer_constant
 fold_constant_to_pointer_class
-always_true
 ccm_edit_displacement
 t_gdirect
 emit_switch_jump
@@ -757,7 +756,6 @@ outer_of_function_scope
 backend_query_type_selector
 register_class_conversion
 binary_float_conversion
-unary_conversion_none
 unary_float_conversion
 backend_lower_condition_selector
 condition_rule_list
@@ -771,7 +769,6 @@ ccm_frame_offset_fit_allowed
 chkfcon
 temporary_requirements
 ccm_is_address_register_id
-load_hook_false
 is_small_scale
 float_classes_allowed
 constant_text

@@ -29,7 +29,6 @@ SdsExpression *backend_copy_expression_node(const void *);
 extern unsigned int int_type_header[2];
 extern char backend_normalized_opcodes[];
 int binary_float_conversion(int opcode, int left_type_class, int right_type_class);
-int unary_conversion_none(int ignored_opcode, int ignored_type_class);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 int ccm_is_address_register_id(int operand_register_id);
 int simple_address_operand(SdsExpression *node);
@@ -976,8 +975,7 @@ int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request
         right_type_class = backend_type_class(&snapshot_node.right_operand->type_header);
       if ( backend_normalized_opcodes[opcode]
         && (opcode == EXPR_CONVERT && register_class_conversion(first_type_class, class_size_or_flags)
-         || (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 && binary_float_conversion(opcode, first_type_class, right_type_class)
-         || (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) != 0 && unary_conversion_none(opcode, first_type_class)) )
+         || (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0 && binary_float_conversion(opcode, first_type_class, right_type_class)) )
       {
         prepare_expression_operands(node);
         use_rhs_rule_list = 1;
@@ -1179,8 +1177,7 @@ int select_expression(SdsExpression *node, SdsInstructionRule *rule, int request
             right_type_class = backend_type_class(&snapshot_node.right_operand->type_header);
           if ( (opcode == EXPR_CONVERT && !saved_operand_predicate && (class_size_or_flags = register_class_conversion(first_type_class, class_size_or_flags)) != 0
              || (backend_opcode_class_flags[opcode] & EXPR_CLASS_BINARY) != 0
-             && (class_size_or_flags = binary_float_conversion(opcode, first_type_class, right_type_class)) != 0
-             || (backend_opcode_class_flags[opcode] & EXPR_CLASS_UNARY) != 0 && (class_size_or_flags = unary_conversion_none(opcode, first_type_class)) != 0)
+             && (class_size_or_flags = binary_float_conversion(opcode, first_type_class, right_type_class)) != 0)
             && (class_size_or_flags == 1 || operand_reusable(node)) )
           {
             prepare_expression_operands(second_operand_node);

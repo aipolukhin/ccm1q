@@ -15,7 +15,6 @@ extern FILE debug_output_file;
 extern char str_flags_0x[];
 SdsExpression *backend_copy_expression_node(const void *);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
-int load_hook_false(void);
 void reuse_register_value(unsigned int);
 extern int conflict_register_mask;
 extern unsigned int register_masks[24];
@@ -105,15 +104,6 @@ int load(SdsInstructionRule *rule, SdsExpression *node, int load_flags)
         if ( node->register_id != (unsigned int)-1 )
           ccm_release_tree_registers(node);
         tmpreg(rule, 0);
-        node->register_id = target_register;
-        return 1;
-      }
-      if ( load_hook_false() )
-      {
-        tmpreg(rule, 0);
-        copy_register_reuse_entries(target_register, node->register_id);
-        type_header = &node->type_header;
-        node->opcode = EXPR_REGISTER;
         node->register_id = target_register;
         return 1;
       }

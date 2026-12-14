@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "scanner_character_classes.h"
 #include "scanner_text.h"
@@ -14,7 +15,7 @@ int source_char_line(void);
 extern const char nested_comment_warning;
 extern char str_comment_not_terminated[];
 extern int newline_seen;
-short skip_white_and_comments(int unused, int first_char, int stop_at_newline)
+short skip_white_and_comments(int first_char, int stop_at_newline)
 {
   int state;
   int lookahead;
@@ -29,9 +30,9 @@ short skip_white_and_comments(int unused, int first_char, int stop_at_newline)
     if ( stop_at_newline )
       goto return_whitespace_token;
   }
-  if ( first_char == 99 )
+  if ( first_char == SCANNER_BLOCK_COMMENT )
     state = 1;
-  if ( first_char == 67 )
+  if ( first_char == SCANNER_LINE_COMMENT )
     state = 4;
   while ( 2 )
   {

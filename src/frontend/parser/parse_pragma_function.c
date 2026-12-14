@@ -1,31 +1,30 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "frontend_scope.h"
 #include "scanner_tokens.h"
 
 short expect_pragma_open(void);
-short ccm_scan_token(unsigned int *, int);
 unsigned int copy_token_text(unsigned int *, unsigned char *, int);
-unsigned int push_back_token(unsigned int *);
 extern char str_invalid_pragma_argument[];
 short expect_pragma_close(void);
 short parse_pragma_function(void)
 {
   unsigned char mode_name[256];
   short token_code;
-  unsigned int token[14];
+  SdsTokenBuffer token;
 
   mode_name[0] = 0;
   token_code = expect_pragma_open();
   if ( token_code )
     return token_code;
-  token_code = ccm_scan_token(token, SCANNER_DIRECTIVE);
+  token_code = ccm_scan_token(&token.token, SCANNER_DIRECTIVE);
   if ( token_code == TOKEN_IDENTIFIER )
   {
-    copy_token_text(token, mode_name, 256);
-    ccm_scan_token(token, SCANNER_DIRECTIVE);
+    copy_token_text(token.words, mode_name, 256);
+    ccm_scan_token(&token.token, SCANNER_DIRECTIVE);
   }
-  push_back_token(token);
+  push_back_token(&token.token);
   if ( mode_name[0] )
   {
     if ( !push_stack_mode(mode_name) )

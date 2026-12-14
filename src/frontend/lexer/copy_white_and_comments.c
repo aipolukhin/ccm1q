@@ -1,5 +1,6 @@
 /* Copy source whitespace and comments, diagnosing nested and unterminated comments. */
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "scanner_character_classes.h"
 
@@ -9,8 +10,6 @@ int source_getc(void);
 int source_char_line(void);
 int src_push(int character);
 int line_comments_allowed(void);
-int lib_isctype(int character, int flags);
-extern int ctype_maximum_bytes;
 extern int diagnostic_position;
 extern int newline_seen;
 extern char copy_source_spacing;
@@ -27,8 +26,8 @@ int copy_white_and_comments(int first_character)
     unsigned int character;
 
     out_spaces();
-    if (first_character == 99 || first_character == 67) {
-        state = first_character == 99 ? BLOCK_COMMENT : LINE_COMMENT;
+    if (first_character == SCANNER_BLOCK_COMMENT || first_character == SCANNER_LINE_COMMENT) {
+        state = first_character == SCANNER_BLOCK_COMMENT ? BLOCK_COMMENT : LINE_COMMENT;
         if (copy_source_comments) {
             out_char('/');
             out_char(state == BLOCK_COMMENT ? '*' : '/');
@@ -57,9 +56,7 @@ int copy_white_and_comments(int first_character)
                 }
                 src_push(next_character);
             }
-            if (character < 0x80 &&
-                (ctype_maximum_bytes <= 1 ? native_ctype_table[character] & 8
-                                         : lib_isctype(character, 8))) {
+            if (scanner_character_matches(character, SCANNER_CLASS_SPACE)) {
                 if (character == '\n')
                     saw_newline = 1;
                 if (copy_source_spacing)

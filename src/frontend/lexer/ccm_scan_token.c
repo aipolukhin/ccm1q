@@ -1,421 +1,284 @@
-/* Scan the next token into its source record. Ordinary and wide literals share the
- * text writers. */
+/* Read the next token, leaving the first character of its successor unread. */
 #include "compiler_abi.h"
 #include "driver_diagnostics.h"
 #include "scanner_character_classes.h"
-#include "scanner_tokens.h"
-#include "scanner_text.h"
+#include "scanner_token_source.h"
 
-extern char pushed_back_token;
-extern int token_pushed_back;
-extern int diagnostic_position;
 int source_getc(void);
 int source_char_line(void);
+int src_push(int character);
+int line_comments_allowed(void);
+int dialect_option(void);
+
+extern int token_pushed_back;
 extern int previous_token_line;
 extern int current_token_line;
-extern int ctype_maximum_bytes;
-int lib_isctype(int C, int Type);
-int copy_white_and_comments(int first_character);
-short skip_white_and_comments(int, int C, int);
-int line_comments_allowed(void);
-int src_push(int);
+extern int diagnostic_position;
 extern int newline_seen;
-int scan_quoted_literal(int, int, int);
-char copy_quoted_literal(const SdsScannedTokenText *token, int delimiter, int wide_literal);
 extern char identifier_extra_char;
-short scan_number_token(int, char C);
-int copy_number_text(const SdsScannedTokenText *token, int first_character);
 extern char scanning_header_name;
-int dialect_option(void);
-void out_token(unsigned int *token);
 extern char str_illegal_newline_in_header_file_n[];
-short ccm_scan_token(unsigned int *token, int mode)
-{
-  SdsScannedTokenText *record = (SdsScannedTokenText *)token;
-  int line;
-  int digit_class;
-  int letter_class;
-  char closer;
-  unsigned int ch;
-  int colon_next;
-  int hash_next;
-  int dot_next;
-  int dot_third;
-  int after_slash;
-  int after_l;
-  unsigned int after_dot;
-  int after_op;
-  int after_arrow;
-  short saved_code;
-  short white_code;
-  short token_code;
 
-  if ( token_pushed_back )
-  {
-    ccm_copy_bytes_forward(token, &pushed_back_token, 0x38u);
-    saved_code = record->code;
-    token_pushed_back = 0;
-    if ( (mode != SCANNER_SOURCE || saved_code != TOKEN_SPACE && saved_code != TOKEN_LINE_BREAK)
-      && (mode != SCANNER_DIRECTIVE || saved_code != TOKEN_SPACE) )
-    {
-      diagnostic_position = record->position;
-      return saved_code;
-    }
+static int identifier_extension(int character)
+{
+  return character == '_' || character == (unsigned char)identifier_extra_char;
+}
+
+static int follows_identifier(int character)
+{
+  return scanner_character_matches(character, SCANNER_CLASS_ALNUM) ||
+         identifier_extension(character);
+}
+
+static int starts_number(int character)
+{
+  if (character == '.') {
+    int next = source_getc();
+    src_push(next);
+    if (scanner_character_matches(next, SCANNER_CLASS_DIGIT))
+      return 1;
   }
-  while ( 1 )
-  {
-    while ( 1 )
-    {
-      while ( 1 )
-      {
-start_next_token:
-        ch = source_getc();
-        line = source_char_line();
-        start_token(record, line);
-        previous_token_line = current_token_line;
-        current_token_line = record->position;
-        diagnostic_position = record->position;
-        if ( ch == -1 )
-        {
-          finish_token_text(TOKEN_END_OF_FILE);
-          return TOKEN_END_OF_FILE;
-        }
-        if ( ch >= 0x80 )
-          goto check_comment_start;
-        if ( !(ctype_maximum_bytes <= 1 ? native_ctype_table[ch] & 8 : lib_isctype(ch, 8)) )
-          goto check_comment_start;
-        while ( 1 )
-        {
-          while ( 1 )
-          {
-            if ( mode == SCANNER_COPY_TEXT )
-            {
-              copy_white_and_comments(ch);
-              goto start_next_token;
-            }
-            white_code = skip_white_and_comments((int)token, ch, mode != SCANNER_SOURCE);
-            switch ( mode )
-            {
-              case SCANNER_SOURCE:
-                goto start_next_token;
-              case SCANNER_DIRECTIVE:
-                if ( white_code == TOKEN_LINE_BREAK )
-                  return TOKEN_LINE_BREAK;
-                goto start_next_token;
-              case SCANNER_WHITESPACE:
-                return white_code;
-            }
-check_comment_start:
-            if ( ch != 47 )
-              goto check_wide_literal;
-            after_slash = source_getc();
-            if ( after_slash != 42 )
-              break;
-            ch = 99;
-          }
-          if ( !line_comments_allowed() || after_slash != 47 )
-            break;
-          ch = 67;
-        }
-        src_push(after_slash);
-check_wide_literal:
-        newline_seen = 0;
-        if ( ch != 76 )
-          goto scan_token_body;
-        after_l = source_getc();
-        if ( after_l != 34 && after_l != 39 )
-          break;
-        if ( mode )
-        {
-          scan_quoted_literal((int)token, after_l, 1);
-          finish_token_text(after_l == '"' ? TOKEN_STRING_LITERAL : TOKEN_CHARACTER_LITERAL);
-          return record->code;
-        }
-        copy_quoted_literal(record, after_l, 1);
-      }
-      src_push(after_l);
-scan_token_body:
-      if ( ch < 0x80 && (ctype_maximum_bytes <= 1 ? (letter_class = native_ctype_table[ch] & 0x103) : (letter_class = lib_isctype(ch, 259)), letter_class)
-        || ch == 95
-        || (unsigned char)identifier_extra_char == ch )
-      {
-        do
-        {
-          do
-          {
-            append_token_text_byte(ch);
-            ch = source_getc();
-            if ( ch >= 0x80 )
-              break;
-          }
-          while ( ctype_maximum_bytes <= 1 ? native_ctype_table[ch] & 0x107 : lib_isctype(ch, 263) );
-        }
-        while ( ch == 95 || (unsigned char)identifier_extra_char == ch );
-        src_push(ch);
-        finish_token_text(TOKEN_IDENTIFIER);
-        return TOKEN_IDENTIFIER;
-      }
-      if ( ch != 46
-        || (after_dot = source_getc(), src_push(after_dot), after_dot >= 0x80)
-        || (ctype_maximum_bytes <= 1 ? (digit_class = native_ctype_table[after_dot] & 4) : (digit_class = lib_isctype(after_dot, 4)), !digit_class) )
-      {
-        if ( ch >= 0x80 )
-          break;
-        if ( !(ctype_maximum_bytes <= 1 ? native_ctype_table[ch] & 4 : lib_isctype(ch, 4)) )
-          break;
-      }
-      if ( mode )
-        return scan_number_token((int)token, ch);
-      copy_number_text(record, ch);
-    }
-    if ( scanning_header_name && (ch == 34 || ch == 60) )
+  return scanner_character_matches(character, SCANNER_CLASS_DIGIT);
+}
+
+/* The comment readers start after the opening delimiter. */
+static int whitespace_start(int character)
+{
+  int next;
+
+  if (scanner_character_matches(character, SCANNER_CLASS_SPACE))
+    return character;
+  if (character != '/')
+    return 0;
+  next = source_getc();
+  if (next == '*')
+    return SCANNER_BLOCK_COMMENT;
+  if (line_comments_allowed() && next == '/')
+    return SCANNER_LINE_COMMENT;
+  src_push(next);
+  return 0;
+}
+
+static short scan_identifier(int character)
+{
+  do {
+    append_token_text_byte(character);
+    character = source_getc();
+  } while (follows_identifier(character));
+  src_push(character);
+  finish_token_text(TOKEN_IDENTIFIER);
+  return TOKEN_IDENTIFIER;
+}
+
+static short scan_header_name(int character)
+{
+  int closer = character == '"' ? '"' : '>';
+
+  append_token_text_byte(character);
+  for (;;) {
+    character = source_getc();
+    if (character == closer)
       break;
-    if ( ch == 34 || ch == 39 )
-    {
-      if ( mode )
-      {
-        scan_quoted_literal((int)token, ch, 0);
-        finish_token_text(ch == '"' ? TOKEN_STRING_LITERAL : TOKEN_CHARACTER_LITERAL);
-        return record->code;
-      }
-      copy_quoted_literal(record, ch, 0);
-    }
-    else
-    {
-      append_token_text_byte(ch);
-      switch ( ch )
-      {
-        case '!':
-          token_code = TOKEN_EXCLAMATION;
-          goto read_assignment_suffix;
-        case '#':
-          hash_next = source_getc();
-          if ( hash_next == 35 )
-          {
-            append_token_text_byte('#');
-            token_code = TOKEN_DOUBLE_HASH;
-            finish_token_text(TOKEN_DOUBLE_HASH);
-          }
-          else
-          {
-            src_push(hash_next);
-            token_code = TOKEN_HASH;
-            finish_token_text(TOKEN_HASH);
-          }
-          goto emit_punctuation;
-        case '%':
-          token_code = TOKEN_PERCENT;
-          goto read_assignment_suffix;
-        case '&':
-          token_code = TOKEN_AMPERSAND;
-          goto read_repeated_operator;
-        case '(':
-          token_code = TOKEN_LEFT_PAREN;
-          finish_token_text(TOKEN_LEFT_PAREN);
-          goto emit_punctuation;
-        case ')':
-          token_code = TOKEN_RIGHT_PAREN;
-          finish_token_text(TOKEN_RIGHT_PAREN);
-          goto emit_punctuation;
-        case '*':
-          token_code = TOKEN_STAR;
-          goto read_assignment_suffix;
-        case '+':
-          token_code = TOKEN_PLUS;
-          goto read_repeated_operator;
-        case ',':
-          token_code = TOKEN_COMMA;
-          finish_token_text(TOKEN_COMMA);
-          goto emit_punctuation;
-        case '-':
-          token_code = TOKEN_MINUS;
-          after_op = source_getc();
-          if ( after_op != 62 )
-            goto check_repeated_operator;
-          append_token_text_byte('>');
-          if ( dialect_option() )
-          {
-            after_arrow = source_getc();
-            if ( after_arrow == 42 )
-            {
-              append_token_text_byte('*');
-              token_code = TOKEN_ARROW_STAR;
-              finish_token_text(TOKEN_ARROW_STAR);
-            }
-            else
-            {
-              src_push(after_arrow);
-              token_code = TOKEN_ARROW;
-              finish_token_text(TOKEN_ARROW);
-            }
-          }
-          else
-          {
-            token_code = TOKEN_ARROW;
-            finish_token_text(TOKEN_ARROW);
-          }
-          goto emit_punctuation;
-        case '.':
-          token_code = TOKEN_DOT;
-          dot_next = source_getc();
-          if ( dot_next == 42 && dialect_option() )
-          {
-            append_token_text_byte('*');
-            token_code = TOKEN_DOT_STAR;
-            finish_token_text(TOKEN_DOT_STAR);
-            goto emit_punctuation;
-          }
-          if ( dot_next != 46 )
-          {
-            src_push(dot_next);
-            goto finish_punctuation;
-          }
-          dot_third = source_getc();
-          if ( dot_third != 46 )
-          {
-            src_push(dot_third);
-            src_push(46);
-finish_punctuation:
-            finish_token_text(token_code);
-            goto emit_punctuation;
-          }
-          append_token_text_byte('.');
-          append_token_text_byte('.');
-          token_code = TOKEN_ELLIPSIS;
-          finish_token_text(TOKEN_ELLIPSIS);
-emit_punctuation:
-          if ( mode || token_code == TOKEN_HASH )
-            return token_code;
-          out_token(token);
-          break;
-        case '/':
-          token_code = TOKEN_SLASH;
-          goto read_assignment_suffix;
-        case ':':
-          if ( dialect_option() )
-          {
-            colon_next = source_getc();
-            if ( colon_next == 58 )
-            {
-              append_token_text_byte(':');
-              token_code = TOKEN_SCOPE;
-              finish_token_text(TOKEN_SCOPE);
-            }
-            else
-            {
-              src_push(colon_next);
-              token_code = TOKEN_COLON;
-              finish_token_text(TOKEN_COLON);
-            }
-          }
-          else
-          {
-            token_code = TOKEN_COLON;
-            finish_token_text(TOKEN_COLON);
-          }
-          goto emit_punctuation;
-        case ';':
-          token_code = TOKEN_SEMICOLON;
-          finish_token_text(TOKEN_SEMICOLON);
-          goto emit_punctuation;
-        case '<':
-          token_code = TOKEN_LESS;
-          goto scan_shift_suffix;
-        case '=':
-          token_code = TOKEN_ASSIGN;
-          goto read_assignment_suffix;
-        case '>':
-          token_code = TOKEN_GREATER;
-scan_shift_suffix:
-          after_op = source_getc();
-          if ( after_op != ch )
-            goto check_assignment_suffix;
-          append_token_text_byte(ch);
-          token_code += TOKEN_REPEATED_OPERATOR_DELTA;
-read_assignment_suffix:
-          after_op = source_getc();
-check_assignment_suffix:
-          if ( after_op == 61 )
-          {
-            append_token_text_byte('=');
-            token_code += TOKEN_EQUAL_SUFFIX_DELTA;
-          }
-          else
-          {
-            src_push(after_op);
-          }
-          goto finish_punctuation;
-        case '?':
-          token_code = TOKEN_QUESTION;
-          finish_token_text(TOKEN_QUESTION);
-          goto emit_punctuation;
-        case '[':
-          token_code = TOKEN_LEFT_BRACKET;
-          finish_token_text(TOKEN_LEFT_BRACKET);
-          goto emit_punctuation;
-        case ']':
-          token_code = TOKEN_RIGHT_BRACKET;
-          finish_token_text(TOKEN_RIGHT_BRACKET);
-          goto emit_punctuation;
-        case '^':
-          token_code = TOKEN_CARET;
-          goto read_assignment_suffix;
-        case '{':
-          token_code = TOKEN_LEFT_BRACE;
-          finish_token_text(TOKEN_LEFT_BRACE);
-          goto emit_punctuation;
-        case '|':
-          token_code = TOKEN_PIPE;
-read_repeated_operator:
-          after_op = source_getc();
-check_repeated_operator:
-          if ( after_op != ch )
-            goto check_assignment_suffix;
-          append_token_text_byte(after_op);
-          token_code += TOKEN_REPEATED_OPERATOR_DELTA;
-          goto finish_punctuation;
-        case '}':
-          token_code = TOKEN_RIGHT_BRACE;
-          finish_token_text(TOKEN_RIGHT_BRACE);
-          goto emit_punctuation;
-        case '~':
-          token_code = TOKEN_TILDE;
-          finish_token_text(TOKEN_TILDE);
-          goto emit_punctuation;
-        default:
-          token_code = TOKEN_INVALID_CHARACTER;
-          finish_token_text(TOKEN_INVALID_CHARACTER);
-          goto emit_punctuation;
-      }
-    }
-  }
-  if ( ch == '"' )
-    closer = '"';
-  else
-    closer = '>';
-  ++current_token->text_length;
-  if ( !--token_text_room )
-    goto spill_header_character;
-  *token_text_cursor++ = ch;
-  while ( 1 )
-  {
-    ch = source_getc();
-    if ( closer == ch )
-      break;
-    if ( ch == 10 )
-    {
+    if (character == '\n') {
       ccm_raw_template_message(str_illegal_newline_in_header_file_n);
-      src_push(10);
+      src_push(character);
       break;
     }
-    ++current_token->text_length;
-    if ( --token_text_room )
-      *token_text_cursor++ = ch;
-    else
-spill_header_character:
-      spill_token_text(ch);
+    append_token_text_byte(character);
   }
   append_token_text_byte(closer);
   finish_token_text(TOKEN_HEADER_NAME);
   return TOKEN_HEADER_NAME;
+}
+
+static short assignment_suffix(short code, int next)
+{
+  if (next == '=') {
+    append_token_text_byte(next);
+    return code + TOKEN_EQUAL_SUFFIX_DELTA;
+  }
+  src_push(next);
+  return code;
+}
+
+static short repeated_operator(short code, int character, int next)
+{
+  if (next == character) {
+    append_token_text_byte(next);
+    return code + TOKEN_REPEATED_OPERATOR_DELTA;
+  }
+  return assignment_suffix(code, next);
+}
+
+static int take_character(int expected)
+{
+  int next = source_getc();
+
+  if (next == expected) {
+    append_token_text_byte(next);
+    return 1;
+  }
+  src_push(next);
+  return 0;
+}
+
+static short scan_dot_suffix(void)
+{
+  int next = source_getc();
+
+  if (next == '*' && dialect_option()) {
+    append_token_text_byte(next);
+    return TOKEN_DOT_STAR;
+  }
+  if (next == '.') {
+    int third = source_getc();
+
+    if (third == '.') {
+      append_token_text_byte('.');
+      append_token_text_byte('.');
+      return TOKEN_ELLIPSIS;
+    }
+    src_push(third);
+  }
+  src_push(next);
+  return TOKEN_DOT;
+}
+
+static short scan_punctuation(int character)
+{
+  int next;
+  short code;
+
+  append_token_text_byte(character);
+  switch (character) {
+    case '!': return assignment_suffix(TOKEN_EXCLAMATION, source_getc());
+    case '#': return take_character('#') ? TOKEN_DOUBLE_HASH : TOKEN_HASH;
+    case '%': return assignment_suffix(TOKEN_PERCENT, source_getc());
+    case '&': return repeated_operator(TOKEN_AMPERSAND, character, source_getc());
+    case '(': return TOKEN_LEFT_PAREN;
+    case ')': return TOKEN_RIGHT_PAREN;
+    case '*': return assignment_suffix(TOKEN_STAR, source_getc());
+    case '+': return repeated_operator(TOKEN_PLUS, character, source_getc());
+    case ',': return TOKEN_COMMA;
+    case '-':
+      next = source_getc();
+      if (next != '>')
+        return repeated_operator(TOKEN_MINUS, character, next);
+      append_token_text_byte('>');
+      return dialect_option() && take_character('*') ? TOKEN_ARROW_STAR : TOKEN_ARROW;
+    case '.': return scan_dot_suffix();
+    case '/': return assignment_suffix(TOKEN_SLASH, source_getc());
+    case ':': return dialect_option() && take_character(':') ? TOKEN_SCOPE : TOKEN_COLON;
+    case ';': return TOKEN_SEMICOLON;
+    case '<':
+    case '>':
+      code = character == '<' ? TOKEN_LESS : TOKEN_GREATER;
+      next = source_getc();
+      if (next == character) {
+        append_token_text_byte(next);
+        code += TOKEN_REPEATED_OPERATOR_DELTA;
+        next = source_getc();
+      }
+      return assignment_suffix(code, next);
+    case '=': return assignment_suffix(TOKEN_ASSIGN, source_getc());
+    case '?': return TOKEN_QUESTION;
+    case '[': return TOKEN_LEFT_BRACKET;
+    case ']': return TOKEN_RIGHT_BRACKET;
+    case '^': return assignment_suffix(TOKEN_CARET, source_getc());
+    case '{': return TOKEN_LEFT_BRACE;
+    case '|': return repeated_operator(TOKEN_PIPE, character, source_getc());
+    case '}': return TOKEN_RIGHT_BRACE;
+    case '~': return TOKEN_TILDE;
+    default: return TOKEN_INVALID_CHARACTER;
+  }
+}
+
+short ccm_scan_token(SdsScannedTokenText *token, enum ScannerMode mode)
+{
+  if (token_pushed_back) {
+    short code;
+
+    ccm_copy_bytes_forward(token, pushed_back_token, SCANNER_TOKEN_BYTES);
+    token_pushed_back = 0;
+    code = token->code;
+    if (!(code == TOKEN_SPACE && (mode == SCANNER_SOURCE || mode == SCANNER_DIRECTIVE)) &&
+        !(code == TOKEN_LINE_BREAK && mode == SCANNER_SOURCE)) {
+      diagnostic_position = token->position;
+      return code;
+    }
+  }
+
+  for (;;) {
+    int character = source_getc();
+    int whitespace;
+    int quote;
+    int wide = 0;
+    short code;
+
+    start_token(token, source_char_line());
+    previous_token_line = current_token_line;
+    current_token_line = token->position;
+    diagnostic_position = token->position;
+    if (character == -1) {
+      finish_token_text(TOKEN_END_OF_FILE);
+      return TOKEN_END_OF_FILE;
+    }
+
+    whitespace = whitespace_start(character);
+    if (whitespace) {
+      if (mode == SCANNER_COPY_TEXT) {
+        copy_white_and_comments(whitespace);
+      } else {
+        code = skip_white_and_comments(whitespace, mode != SCANNER_SOURCE);
+        if (mode == SCANNER_WHITESPACE ||
+            (mode == SCANNER_DIRECTIVE && code == TOKEN_LINE_BREAK))
+          return code;
+      }
+      continue;
+    }
+
+    newline_seen = 0;
+    quote = character;
+    if (character == 'L') {
+      int next = source_getc();
+
+      if (next == '"' || next == '\'') {
+        quote = next;
+        wide = 1;
+      } else {
+        src_push(next);
+      }
+    }
+
+    if (!wide) {
+      if (scanner_character_matches(character, SCANNER_CLASS_ALPHA) ||
+          identifier_extension(character))
+        return scan_identifier(character);
+      if (starts_number(character)) {
+        if (mode != SCANNER_COPY_TEXT)
+          return scan_number_token(character);
+        copy_number_text(token, character);
+        continue;
+      }
+
+      if (scanning_header_name && (character == '"' || character == '<'))
+        return scan_header_name(character);
+    }
+
+    if (quote == '"' || quote == '\'') {
+      if (mode != SCANNER_COPY_TEXT) {
+        scan_quoted_literal(quote, wide);
+        finish_token_text(quote == '"' ? TOKEN_STRING_LITERAL : TOKEN_CHARACTER_LITERAL);
+        return token->code;
+      }
+      copy_quoted_literal(token, quote, wide);
+      continue;
+    }
+
+    code = scan_punctuation(character);
+    finish_token_text(code);
+    if (mode != SCANNER_COPY_TEXT || code == TOKEN_HASH)
+      return code;
+    out_token(token);
+  }
 }

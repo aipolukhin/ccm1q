@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "scanner_text.h"
 
@@ -7,9 +8,8 @@ extern char str_illegal_newline_in_character_or_s[];
 extern char suppress_quoted_newline_diagnostic;
 int src_push(int);
 extern char str_empty_character_literal[];
-int scan_quoted_literal(int unused, int quote, int wide)
+void scan_quoted_literal(int quote, int wide)
 {
-  int result;
   int next_char;
   int nonempty;
 
@@ -41,12 +41,10 @@ int scan_quoted_literal(int unused, int quote, int wide)
       src_push(10);
       next_char = quote;
     }
-    result = next_char;
     if ( quote == next_char )
       break;
     nonempty = 1;
   }
   if ( quote == 39 && !nonempty )
-    return ccm_raw_template_message(str_empty_character_literal);
-  return result;
+    ccm_raw_template_message(str_empty_character_literal);
 }

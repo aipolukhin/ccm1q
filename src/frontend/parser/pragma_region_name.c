@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "driver_regions.h"
 #include "scanner_tokens.h"
 
 short expect_pragma_open(void);
-unsigned int ccm_scan_token(char *, int);
 void __stdcall set_mode(void);
 short expect_pragma_close(void);
 extern char str_invalid_pragma_argument[];
@@ -16,17 +16,17 @@ short pragma_region_name(void)
 {
   short open_code;
   short argument_code;
-  char argument[56];
+  SdsTokenBuffer argument;
   char region_name[256];
   char *complaint;
 
   open_code = expect_pragma_open();
   if ( open_code )
     return open_code;
-  argument_code = ccm_scan_token(argument, SCANNER_DIRECTIVE);
+  argument_code = ccm_scan_token(&argument.token, SCANNER_DIRECTIVE);
   if ( flush_unit_block() )
   {
-    if ( argument_code == TOKEN_STRING_LITERAL && argument[16] != 76 && copy_string_token((SdsScannedTokenText *)argument, region_name, 256) )
+    if ( argument_code == TOKEN_STRING_LITERAL && argument.token.text[0] != 'L' && copy_string_token(&argument.token, region_name, 256) )
     {
       complaint = set_region_name(0, region_name);
       if ( complaint )

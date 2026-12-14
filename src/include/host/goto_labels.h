@@ -11,7 +11,7 @@ enum SdsGotoLabelState {
 typedef struct SdsPendingGoto {
     struct SdsPendingGoto *next;
     SdsSourceFlowBlock *source;
-    int scope_mark;
+    int reserved;
 } SdsPendingGoto;
 
 typedef struct SdsGotoLabel {
@@ -35,8 +35,5 @@ SdsGotoLabel *allocate_label_record(void);
 SdsPendingGoto *allocate_pending_goto(void);
 SdsGotoLabel *find_label_record(const char *name);
 void define_label_here(SdsGotoLabel *label, int statement_flags);
-
-int cxx_resolve_goto_scope_mark(const SdsGotoLabel *label, const SdsPendingGoto *pending, int statement_flags);
-void cxx_note_defined_goto(const SdsGotoLabel *label, unsigned int statement_flags);
 
 #endif

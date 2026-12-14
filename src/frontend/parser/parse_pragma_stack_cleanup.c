@@ -1,11 +1,10 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "scanner_tokens.h"
 #include "scanner_text.h"
 
 short expect_pragma_open(void);
-short ccm_scan_token(unsigned int *, int);
-unsigned int push_back_token(unsigned int *);
 unsigned int set_stack_pop_drop_limit(unsigned int);
 extern char str_invalid_pragma_argument[];
 short expect_pragma_close(void);
@@ -19,10 +18,10 @@ short parse_pragma_stack_cleanup(void)
   status = expect_pragma_open();
   if ( status )
     return status;
-  token_code = ccm_scan_token(token.words, SCANNER_DIRECTIVE);
+  token_code = ccm_scan_token(&token.token, SCANNER_DIRECTIVE);
   if ( token_code == TOKEN_RIGHT_PAREN )
   {
-    push_back_token(token.words);
+    push_back_token(&token.token);
     set_stack_pop_drop_limit(0);
   }
   else if ( token_code == TOKEN_NUMBER_TEXT )

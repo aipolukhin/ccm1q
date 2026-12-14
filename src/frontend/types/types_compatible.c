@@ -4,7 +4,6 @@
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
-int always_true(SdsTypeHeader *ignored_type_header);
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second)
 {
   int second_class;
@@ -25,6 +24,6 @@ int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second)
   if ( second_size != sizeof_units(first) )
     return 0;
   return ccm_header_is_integer(first) && ccm_header_is_integer(second)
-      || ccm_header_is_integer(first) && (header_is_pointer(second) || derivation_has_kind8(second)) && always_true(second)
-      || (header_is_pointer(first) || derivation_has_kind8(first)) && ccm_header_is_integer(second) && always_true(first);
+      || ccm_header_is_integer(first) && (header_is_pointer(second) || derivation_has_kind8(second))
+      || (header_is_pointer(first) || derivation_has_kind8(first)) && ccm_header_is_integer(second);
 }

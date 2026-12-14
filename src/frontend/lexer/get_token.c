@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "scanner_text.h"
 #include "scanner_keywords.h"
@@ -16,7 +17,6 @@ extern int diagnostic_position_alternate;
 extern int diagnostic_position;
 extern char saved_name_known;
 extern char presumed_name_known;
-short ccm_scan_token(unsigned int *, int);
 int ccm_process_pragma(void);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char line_directive_keyword[];
@@ -52,11 +52,11 @@ short get_token(void)
   saved_name_known = presumed_name_known;
   while ( 1 )
   {
-    first_code = ccm_scan_token((unsigned int *)scanned_token, SCANNER_SOURCE);
+    first_code = ccm_scan_token((SdsScannedTokenText *)scanned_token, SCANNER_SOURCE);
     token_code = first_code;
     if ( first_code != TOKEN_HASH || (((const SdsScannedTokenText *)scanned_token)->starts_line & 1) == 0 )
       break;
-    directive_code = ccm_scan_token((unsigned int *)scanned_token, SCANNER_DIRECTIVE);
+    directive_code = ccm_scan_token((SdsScannedTokenText *)scanned_token, SCANNER_DIRECTIVE);
     directive_kind = directive_code;
     if ( directive_code != TOKEN_LINE_BREAK )
     {
@@ -79,7 +79,7 @@ invalid_directive:
         directive_name = token_message_text(scanned_token);
         report_error_with_text(str_invalid_directive, directive_name);
         while ( directive_kind != TOKEN_LINE_BREAK )
-          directive_kind = ccm_scan_token((unsigned int *)scanned_token, SCANNER_DIRECTIVE);
+          directive_kind = ccm_scan_token((SdsScannedTokenText *)scanned_token, SCANNER_DIRECTIVE);
       }
     }
   }

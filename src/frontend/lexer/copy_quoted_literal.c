@@ -10,7 +10,6 @@ int src_push(int character);
 extern unsigned char suppress_quoted_newline_diagnostic;
 extern char str_illegal_newline_in_character_or_s[];
 extern char str_empty_character_literal_2[];
-char copy_quoted_literal(const SdsScannedTokenText *token, int delimiter, int wide_literal);
 
 char copy_quoted_literal(
     const SdsScannedTokenText *token, int delimiter, int wide_literal)

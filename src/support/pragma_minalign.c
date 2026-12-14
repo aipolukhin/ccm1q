@@ -1,11 +1,10 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "scanner_tokens.h"
 #include "scanner_text.h"
 
 short expect_pragma_open(void);
-short ccm_scan_token(unsigned int *, int);
-int push_back_token(const void *);
 void set_alignment_floor(int requested_alignment);
 extern char str_invalid_pragma_argument[];
 short expect_pragma_close(void);
@@ -18,11 +17,11 @@ short pragma_minalign(void)
   open_code = expect_pragma_open();
   if ( open_code )
     return open_code;
-  token_code = ccm_scan_token(input.words, SCANNER_DIRECTIVE);
+  token_code = ccm_scan_token(&input.token, SCANNER_DIRECTIVE);
   const char *text = input.token.text;
   if ( token_code == TOKEN_RIGHT_PAREN )
   {
-    push_back_token(input.words);
+    push_back_token(&input.token);
     set_alignment_floor(0);
   }
   else if ( token_code == TOKEN_NUMBER_TEXT && !text[1] && (text[0] == '1' || text[0] == '2' || text[0] == '4') )

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "listing_text.h"
 #include "driver_source.h"
@@ -7,7 +8,6 @@
 #include "source_listing.h"
 #include "scanner_tokens.h"
 
-short ccm_scan_token(unsigned int *, int);
 short scan_signed_decimal(unsigned int *);
 extern int diagnostic_position;
 SdsAction *add_listing_suspend(void);
@@ -38,14 +38,14 @@ short pragma_srcfile(void)
   CcmIncludeEntry *include_entry;
   char *listing_path;
 
-  token = ccm_scan_token(token_record.words, SCANNER_DIRECTIVE);
+  token = ccm_scan_token(&token_record.token, SCANNER_DIRECTIVE);
   if ( token == TOKEN_NUMBER_TEXT )
   {
     entering = token_decimal_value(&token_record.token, 0x7FFFFFFF);
     token = scan_signed_decimal(&line_offset);
     if ( token == TOKEN_NUMBER_TEXT )
     {
-      token = ccm_scan_token(token_record.words, SCANNER_DIRECTIVE);
+      token = ccm_scan_token(&token_record.token, SCANNER_DIRECTIVE);
       if ( token == TOKEN_STRING_LITERAL && token_record.token.text[0] == '"' )
       {
         if ( entering )
@@ -106,7 +106,7 @@ short pragma_srcfile(void)
         }
         if ( entering )
           begin_unit(file_name, presumed_name_known);
-        token = ccm_scan_token(token_record.words, SCANNER_DIRECTIVE);
+        token = ccm_scan_token(&token_record.token, SCANNER_DIRECTIVE);
         if ( token == TOKEN_LINE_BREAK )
           return token;
       }

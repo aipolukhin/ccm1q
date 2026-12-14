@@ -90,7 +90,6 @@ int pop_diagnostic_position(void);
 SdsAction *add_scope_end(void);
 char *copy_token_name(void);
 int close_with_labelled_jump(int, int);
-int cxx_current_scope_mark(void);
 extern char str_goto_needs_label_identifier[];
 extern char keyword_if_text[];
 extern char keyword_else_text[];
@@ -837,14 +836,12 @@ static unsigned int parse_goto_statement(unsigned int statement_flags)
     {
       if ( (goto_flags & SDS_PARSE_NO_ACTIONS) == 0 )
         set_jump_target((int)current_block, (int)goto_label_record->target);
-      if ( compiler_options.dialect )
-        cxx_note_defined_goto(goto_label_record, goto_flags);
     }
     else
     {
       pending_goto = allocate_pending_goto();
       pending_goto->source = current_block;
-      pending_goto->scope_mark = compiler_options.dialect ? cxx_current_scope_mark() : 0;
+      pending_goto->reserved = 0;
       pending_goto->next = goto_label_record->pending;
       goto_label_record->pending = pending_goto;
     }

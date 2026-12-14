@@ -1,15 +1,15 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "scanner_tokens.h"
 
-unsigned int ccm_scan_token(unsigned char *, int);
 extern char str_missing_parenthesis[];
 short expect_pragma_open(void)
 {
   short open_code;
-  unsigned char open_token[56];
+  SdsTokenBuffer open_token;
 
-  open_code = ccm_scan_token(open_token, SCANNER_DIRECTIVE);
+  open_code = ccm_scan_token(&open_token.token, SCANNER_DIRECTIVE);
   if ( open_code == TOKEN_LEFT_PAREN )
     return 0;
   ccm_raw_template_message(str_missing_parenthesis);

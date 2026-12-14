@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "scanner_text.h"
 #include "scanner_tokens.h"
 
-short ccm_scan_token(unsigned int *, int);
 extern char str_filename_too_long[];
 int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
 extern char str_invalid_line_directive[];
@@ -20,14 +20,14 @@ void line_directive(void)
   SdsTokenBuffer input;
   int has_name = 0;
 
-  short code = ccm_scan_token(input.words, SCANNER_DIRECTIVE);
+  short code = ccm_scan_token(&input.token, SCANNER_DIRECTIVE);
   if ( code != TOKEN_NUMBER_TEXT )
     goto invalid_line_directive;
   int line_number = token_decimal_value(&input.token, 0x0fffffffu);
   if ( !line_number )
     goto invalid_line_directive;
 
-  code = ccm_scan_token(input.words, SCANNER_DIRECTIVE);
+  code = ccm_scan_token(&input.token, SCANNER_DIRECTIVE);
   if ( code != TOKEN_LINE_BREAK )
   {
     if ( code != TOKEN_STRING_LITERAL || input.token.text[0] != '"' )
@@ -38,7 +38,7 @@ void line_directive(void)
       goto skip_to_line_break;
     }
     has_name = 1;
-    code = ccm_scan_token(input.words, SCANNER_DIRECTIVE);
+    code = ccm_scan_token(&input.token, SCANNER_DIRECTIVE);
     if ( code != TOKEN_LINE_BREAK )
       goto invalid_line_directive;
   }
@@ -55,5 +55,5 @@ invalid_line_directive:
   ccm_raw_template_message(str_invalid_line_directive);
 skip_to_line_break:
   while ( code != TOKEN_LINE_BREAK )
-    code = ccm_scan_token(input.words, SCANNER_DIRECTIVE);
+    code = ccm_scan_token(&input.token, SCANNER_DIRECTIVE);
 }
