@@ -1,5 +1,5 @@
 /* Link names for the compiler table entries. */
-CCM1Q_DATA_ALIAS(ccm_link_bad_options_file_text, text_bad_options_file, 0)
+CCM1Q_DATA_ALIAS(invalid_options_file, text_bad_options_file, 0)
 CCM1Q_DATA_ALIAS(str_invalid_directive, text_invalid_s_directive, 0)
 CCM1Q_DATA_ALIAS(str_illegal_newline_in_character_or_s, text_illegal_newline_in_character_or_s, 0)
 CCM1Q_DATA_ALIAS(str_illegal_newline_in_header_file_n, text_illegal_newline_in_header_file_n, 0)

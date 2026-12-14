@@ -1,11 +1,11 @@
 .data
 .balign 4
-.globl ccm_link_imp_getcurrentprocessid
-ccm_link_imp_getcurrentprocessid:
+.globl runtime_get_process_id
+runtime_get_process_id:
 .long rt_GetCurrentProcessId
 .data
 .balign 4
-.globl ccm_link_imp_getnumberofconsoleinputevents
-ccm_link_imp_getnumberofconsoleinputevents:
+.globl console_input_events_import
+console_input_events_import:
 .long rt_GetNumberOfConsoleInputEvents
 .section .note.GNU-stack,"",@progbits

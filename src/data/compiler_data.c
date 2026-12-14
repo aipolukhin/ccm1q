@@ -2924,7 +2924,7 @@ static char text_identifier_s_not_followed_by[52] CCM1Q_DATA_AT(text_identifier_
 static char text_in_declarator_not_followed_by_i_2[44] CCM1Q_DATA_AT(text_in_declarator_not_followed_by_i_2) = "~ in declarator not followed by identifier";
 static char text_specified_tmptr_single_but_tmp_4[60] CCM1Q_DATA_AT(text_specified_tmptr_single_but_tmp_4) = "specified -Tmptr=single but -Tmptr=multiple needed for '%s'";
 static char text_specified_tmptr_single_but_tmp_6[60] CCM1Q_DATA_AT(text_specified_tmptr_single_but_tmp_6) = "specified -Tmptr=single but -Tmptr=virtual needed for '%s'";
-static char text_specified_tmptr_multiple_but_t_2[64] CCM1Q_DATA_AT(text_specified_tmptr_multiple_but_t_2) = "specified -Tmptr=multiple but -Tmptr=virtual needed for '%s'";
+static char virtual_member_pointer_declaration_required_text[64] CCM1Q_DATA_AT(virtual_member_pointer_declaration_required_text) = "specified -Tmptr=multiple but -Tmptr=virtual needed for '%s'";
 static char text_abstract_declarator_contains_s[36] CCM1Q_DATA_AT(text_abstract_declarator_contains_s) = "abstract declarator contains '%s'";
 static char text_operator_not_valid_in_this_decla[40] CCM1Q_DATA_AT(text_operator_not_valid_in_this_decla) = "operator not valid in this declarator";
 static char text_dimension_must_be_integral[28] CCM1Q_DATA_AT(text_dimension_must_be_integral) = "dimension must be integral";
@@ -3332,9 +3332,9 @@ static const void * member_pointer_offset_names[2] CCM1Q_DATA_AT(member_pointer_
 static char text_faddr[8] CCM1Q_DATA_AT(text_faddr) = "faddr";
 static char text_memoff[8] CCM1Q_DATA_AT(text_memoff) = "memoff";
 static char text_vbpoff[8] CCM1Q_DATA_AT(text_vbpoff) = "vbpoff";
-static char text_specified_tmptr_single_but_tmp_8[60] CCM1Q_DATA_AT(text_specified_tmptr_single_but_tmp_8) = "specified -Tmptr=single but -Tmptr=virtual needed for '%s'";
+static char virtual_member_pointer_required_in_single_mode_text[60] CCM1Q_DATA_AT(virtual_member_pointer_required_in_single_mode_text) = "specified -Tmptr=single but -Tmptr=virtual needed for '%s'";
 static char text_specified_tmptr_single_but_tmp_10[60] CCM1Q_DATA_AT(text_specified_tmptr_single_but_tmp_10) = "specified -Tmptr=single but -Tmptr=multiple needed for '%s'";
-static char text_specified_tmptr_multiple_but_t_4[64] CCM1Q_DATA_AT(text_specified_tmptr_multiple_but_t_4) = "specified -Tmptr=multiple but -Tmptr=virtual needed for '%s'";
+static char virtual_member_pointer_required_in_multiple_mode_text[64] CCM1Q_DATA_AT(virtual_member_pointer_required_in_multiple_mode_text) = "specified -Tmptr=multiple but -Tmptr=virtual needed for '%s'";
 static char text_pointer_to_member_of_incomplete_c[68] CCM1Q_DATA_AT(text_pointer_to_member_of_incomplete_c) = "Pointer to member of incomplete class '%s' when using -Tmptr=best";
 static char text_try_using_tmptr_single_or_tmpt[68] CCM1Q_DATA_AT(text_try_using_tmptr_single_or_tmpt) = "    Try using -Tmptr=single or -Tmptr=multiple or -Tmptr=virtual";
 static char text_mptrthis[12] CCM1Q_DATA_AT(text_mptrthis) = "mptrthis";
@@ -3428,7 +3428,7 @@ static char text_operator_delete_can_have_at_most[48] CCM1Q_DATA_AT(text_operato
 static char text_second_argument_for_operat[52] CCM1Q_DATA_AT(text_second_argument_for_operat) = "second argument for ++/-- operator must be 'int'";
 static char text_s_must_be_member_function[32] CCM1Q_DATA_AT(text_s_must_be_member_function) = "'%s' must be member function";
 static char text_invalid_return_type_for_operato[40] CCM1Q_DATA_AT(text_invalid_return_type_for_operato) = "invalid return type for 'operator->'";
-static char text_operator_3[12] CCM1Q_DATA_AT(text_operator_3) = "operator\077";
+static char operator_placeholder_name_text[12] CCM1Q_DATA_AT(operator_placeholder_name_text) = "operator\077";
 static char text_s_must_be_member_function_2[32] CCM1Q_DATA_AT(text_s_must_be_member_function_2) = "'%s' must be member function";
 static char text_docnvop[8] CCM1Q_DATA_AT(text_docnvop) = "docnvop";
 static char str_cxx_operator_new[8] CCM1Q_DATA_AT(str_cxx_operator_new) = " new";
@@ -6483,7 +6483,7 @@ static char unknown_object_invariance_text[4] CCM1Q_DATA_AT(unknown_object_invar
 static char text_inv_s[12] CCM1Q_DATA_AT(text_inv_s) = ", inv:%s";
 static char text_ss_0[8] CCM1Q_DATA_AT(text_ss_0) = "%s%s";
 static char object_flag_separator[4] CCM1Q_DATA_AT(object_flag_separator) = "|";
-static char text_bb_clnens_unknown_action_1[32] CCM1Q_DATA_AT(text_bb_clnens_unknown_action_1) = "bb_clnens - unknown action 1";
+static char unknown_cleanup_action_message_text[32] CCM1Q_DATA_AT(unknown_cleanup_action_message_text) = "bb_clnens - unknown action 1";
 static char text_bb_chkens_unknown_block_exit_1[36] CCM1Q_DATA_AT(text_bb_chkens_unknown_block_exit_1) = "bb_chkens - unknown block exit 1";
 static char text_bb_chkens_unknown_action[28] CCM1Q_DATA_AT(text_bb_chkens_unknown_action) = "bb_chkens - unknown action";
 static char text_bb_chkens_unknown_block_exit[32] CCM1Q_DATA_AT(text_bb_chkens_unknown_block_exit) = "bb_chkens - unknown block exit";
@@ -6753,7 +6753,7 @@ static char record_comma_text[4] CCM1Q_DATA_AT(record_comma_text) = ",";
 static char text_stdin[8] CCM1Q_DATA_AT(text_stdin) = "stdin";
 static char quote_newline_text[4] CCM1Q_DATA_AT(quote_newline_text) = "\"\n";
 static char main_debug_symbol_name[8] CCM1Q_DATA_AT(main_debug_symbol_name) = "main";
-static char text_operator_5[12] CCM1Q_DATA_AT(text_operator_5) = "operator";
+static char operator_signature_prefix_text[12] CCM1Q_DATA_AT(operator_signature_prefix_text) = "operator";
 static char text_opt_tail_finding_matches[28] CCM1Q_DATA_AT(text_opt_tail_finding_matches) = "opt_tail: finding matches: ";
 static char tail_merge_candidates_trace_end[4] CCM1Q_DATA_AT(tail_merge_candidates_trace_end) = "\n";
 static char text_opt_tail_pre_merging[24] CCM1Q_DATA_AT(text_opt_tail_pre_merging) = "opt_tail: pre-merging\n";
@@ -6844,7 +6844,7 @@ static char str_thunk_this_parameter[8] CCM1Q_DATA_AT(str_thunk_this_parameter) 
 static char str_thunk_that_parameter[8] CCM1Q_DATA_AT(str_thunk_that_parameter) = "that";
 static char cxx_deferred_definition_message[48] CCM1Q_DATA_AT(cxx_deferred_definition_message) = "\034" "function '%s' could not be generated in-line";
 static char cxx_deferred_destructor_name[4] CCM1Q_DATA_AT(cxx_deferred_destructor_name) = "~";
-static char text_vfcall_4[8] CCM1Q_DATA_AT(text_vfcall_4) = "_vfcall";
+static char virtual_call_thunk_name_prefix_text[8] CCM1Q_DATA_AT(virtual_call_thunk_name_prefix_text) = "_vfcall";
 static char str_virtual_call_helper_parameter[4] CCM1Q_DATA_AT(str_virtual_call_helper_parameter) = {0};
 static char text_dovfthk[8] CCM1Q_DATA_AT(text_dovfthk) = "dovfthk";
 static char text_this_adj[12] CCM1Q_DATA_AT(text_this_adj) = "_this_adj";

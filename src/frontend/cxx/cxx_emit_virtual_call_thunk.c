@@ -8,7 +8,7 @@
 SdsAction *add_scope_begin(void);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-extern char ccm_link_str_vfcall_3[];
+extern char virtual_call_thunk_name_prefix[];
 int ccm_find_internal_symbol(char);
 short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
@@ -64,7 +64,7 @@ int cxx_emit_virtual_call_thunk(int mode)
   void *formal_cursor;
 
   add_scope_begin();
-  lib_strcpy(&identifier_text, ccm_link_str_vfcall_3);
+  lib_strcpy(&identifier_text, virtual_call_thunk_name_prefix);
   dispatch_helper = ccm_find_internal_symbol(0);
   if ( !dispatch_helper )
   {
