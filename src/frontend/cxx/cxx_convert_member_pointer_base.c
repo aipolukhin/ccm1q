@@ -1,5 +1,6 @@
 /* Selects the member-pointer representation and adjustment for conversion between a base and a derived class. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 int ccm_template_error(char *Source);
@@ -8,7 +9,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_has_virtual_base(SdsSymbol *class_or_base);
 SdsExpression *cxx_build_member_pointer_conversion(SdsExpression *operand, SdsSymbol *source_class, SdsSymbol *target_class, unsigned int first_adjustment, unsigned int second_adjustment, int conversion_mode);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *cxx_convert_member_pointer_base(SdsExpression *operand, SdsSymbol *derived_class, SdsSymbol *base_record, int reverse_conversion);
 
 SdsExpression *cxx_convert_member_pointer_base(
@@ -65,7 +65,7 @@ reuse_member_pointer:
       copy_type_derivations(&operand->type_header, &type_header, 0);
       derivation_kind = ccm_derivation_kind(&type_header);
       set_derivation_at(&type_header, 0, derivation_kind, (int)derived_class);
-      copy_words8(&operand->type_header.kind_qualifiers, &type_header.kind_qualifiers);
+      copy_type_header(&operand->type_header.kind_qualifiers, &type_header.kind_qualifiers);
       return operand;
     }
     return cxx_build_member_pointer_conversion(operand, base_class, derived_class, nonvirtual_offset, 0, 0);

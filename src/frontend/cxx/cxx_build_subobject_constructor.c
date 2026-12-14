@@ -1,12 +1,12 @@
 /* Computes the address and type of a base or member subobject, then builds its construction expression. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 int ccm_template_error(char *Source);
 extern char str_ctdsub[];
-int copy_words8(unsigned int *, unsigned int *);
 SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char, int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 unsigned int cxx_copy_stable_object_expression(SdsTypeHeader *);
@@ -43,7 +43,7 @@ int cxx_build_subobject_constructor(
       ccm_template_error(str_ctdsub);
     member_record = base_record;
   }
-  copy_words8(&destination, &member_record->type_header.kind_qualifiers);
+  copy_type_header(&destination, &member_record->type_header.kind_qualifiers);
   if ( ccm_qualifier_test(&destination, 0xC0u, 3u) )
     clear_qualifiers(&destination, 192, 3);
   subobject_offset = byte_offset;

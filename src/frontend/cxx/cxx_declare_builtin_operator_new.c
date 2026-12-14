@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "frontend_scope.h"
 
 short push_numbered_scope(void);
@@ -8,7 +9,6 @@ extern SdsTypeHeader *sizeof_result_type;
 extern char cxx_operator_new_parameter_name[];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *, int);
 int *allocate_derivation_table(int *, short);
-int copy_words8(unsigned int *, unsigned int *);
 extern SdsTypeHeader cxx_operator_new_type;
 unsigned int mark_parameters(SdsTypeHeader *);
 char *lib_strcpy(char *, const char *);
@@ -27,7 +27,7 @@ int cxx_declare_builtin_operator_new(void)
   allocate_derivation_table((int *)&operator_type.derivation_table, 2);
   set_derivation_at(&operator_type, 0, 2, (int)descriptor);
   set_derivation(&operator_type, 1, 4, 0);
-  copy_words8((unsigned int *)&cxx_operator_new_type, (unsigned int *)&operator_type);
+  copy_type_header(&cxx_operator_new_type, &operator_type);
   mark_parameters(&cxx_operator_new_type);
   lib_strcpy(&identifier_text, str_operator_new_2);
   return declare_implicit_with_storage(&cxx_operator_new_type, 0, 1, 2);

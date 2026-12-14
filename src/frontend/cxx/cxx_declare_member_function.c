@@ -1,5 +1,6 @@
 /* Declares a member or friend function, handles constructor, destructor and conversion forms, records virtual overrides, and saves an inline or synthesized body. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "frontend_scope.h"
 #include "symbol_lookup.h"
 #include "scanner_tokens.h"
@@ -25,7 +26,6 @@ extern SdsClassLookupState cxx_class_depth;
 extern char str_tag_name_mismatch_for_destructor[];
 extern char str_conversion_function_cannot_have_a[];
 extern SdsTypeHeader cxx_operator_type;
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -182,7 +182,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
             if ( (cxx_operator_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) >= 9 && (cxx_operator_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) <= 0xC )
               ++work_count;
             copy_type_derivations(function_type, &rebuilt_function_type, work_count);
-            copy_words8((unsigned int *)&conversion_type_copy, (const unsigned int *)&cxx_operator_type);
+            copy_type_header(&conversion_type_copy, &cxx_operator_type);
             work_count = 1;
             while ( conversion_type_copy.derivation_count )
             {
@@ -207,7 +207,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
               set_derivation_at(&rebuilt_function_type, rebuilt_function_type.derivation_count, 0, (int)return_type_descriptor);
             }
             rebuilt_function_type.kind_qualifiers = cxx_operator_type.kind_qualifiers;
-            copy_words8((unsigned int *)function_type, (const unsigned int *)&rebuilt_function_type);
+            copy_type_header((unsigned int *)function_type, &rebuilt_function_type);
           }
           else
           {
@@ -325,7 +325,7 @@ check_member_declaration:
   }
 finish_member_record:
   record_view = record_cursor;
-  copy_words8((unsigned int *)&record_cursor->type_header, (const unsigned int *)function_type);
+  copy_type_header(&record_cursor->type_header, (const unsigned int *)function_type);
   if ( access_bits )
     record_view->flags |= access_bits;
   if ( mark_special_member )

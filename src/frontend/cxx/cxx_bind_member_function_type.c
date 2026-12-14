@@ -1,6 +1,7 @@
 /* Turn a function typedef declared in class scope into a member
  * function type with a new parameter scope and an implicit this argument. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
 
@@ -8,7 +9,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *);
 int push_numbered_scope(void);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 int make_tagged_type(int, int);
-int copy_words8(unsigned int *, unsigned int *);
 SdsSymbol **next_parameter_record(SdsSymbol **, SdsSymbol **);
 extern char implicit_this_name[];
 extern char copied_parameter_name[];
@@ -27,16 +27,16 @@ void cxx_bind_member_function_type(SdsTypeHeader *type, SdsSymbol *owner)
     make_tagged_type((int)&member_type, (int)owner);
     member_type.derivation_count = 1;
     member_type.derivation_index = -5;
-    copy_words8((unsigned int *)&new_parameter->type_header, (unsigned int *)&member_type);
+    copy_type_header(&new_parameter->type_header, &member_type);
 
     while ((*next_parameter_record(&parameter, &parameter))->record_class != SDS_SYMBOL_FORMAL_END) {
         ccm_create_internal_symbol((unsigned int *)&new_parameter, copied_parameter_name, SDS_SYMBOL_FRAME_OBJECT, 0);
         new_parameter->flags = parameter->flags;
-        copy_words8((unsigned int *)&new_parameter->type_header, (unsigned int *)&parameter->type_header);
+        copy_type_header(&new_parameter->type_header, &parameter->type_header);
     }
     ccm_create_internal_symbol((unsigned int *)&new_parameter, 0, SDS_SYMBOL_FORMAL_END, 0);
     advance_counter();
     copy_type_derivations(type, &member_type, 0);
     set_derivation_at(&member_type, 0, 2, (int)scope_start);
-    copy_words8((unsigned int *)type, (unsigned int *)&member_type);
+    copy_type_header((unsigned int *)type, &member_type);
 }

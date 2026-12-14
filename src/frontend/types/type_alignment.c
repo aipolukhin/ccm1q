@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
@@ -14,7 +15,6 @@ int enum_kind_code(SdsTypeHeader *type_header);
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-int copy_words8(unsigned int *, unsigned int *);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int header_is_function(SdsTypeHeader *type_header);
 extern int alignment_ceiling;
@@ -79,7 +79,7 @@ int type_alignment(SdsTypeHeader *type_header)
               record = next_base_class_record(record);
               if ( !record )
                 break;
-              copy_words8(&destination, &record->type_header.kind_qualifiers);
+              copy_type_header(&destination, &record->type_header.kind_qualifiers);
               base_alignment = type_alignment(&destination);
               if ( (record->flags & 0x2000000) != 0 && type_alignment_by_size[data_pointer_width] > base_alignment )
                 base_alignment = type_alignment_by_size[data_pointer_width];
@@ -97,7 +97,7 @@ int type_alignment(SdsTypeHeader *type_header)
               break;
             if ( !compiler_options.dialect || (member->flags & 0x2000000) == 0 && !header_is_function(&member->type_header) )
             {
-              copy_words8(&destination, &member->type_header.kind_qualifiers);
+              copy_type_header(&destination, &member->type_header.kind_qualifiers);
               member_alignment = type_alignment(&destination);
               if ( compiler_options.word_align_aggregates && member_alignment == 4 )
                 member_alignment = 2;

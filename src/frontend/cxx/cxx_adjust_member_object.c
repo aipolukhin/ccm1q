@@ -1,10 +1,10 @@
 /* Accumulates the object offset for the selected base and inserts the virtual-base pointer load when required. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
 int ccm_template_error(char *Source);
 extern char str_cxxmbcl[];
-int copy_words8(unsigned int *, unsigned int *);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *make_indirection(SdsExpression *);
@@ -30,7 +30,7 @@ SdsExpression *cxx_adjust_member_object(
     /* Load the virtual-base pointer and keep the remaining adjustment separate. */
     SdsTypeHeader base_type;
     SdsTypeHeader base_pointer_type;
-    copy_words8(&base_type.kind_qualifiers, &base_record->type_header.kind_qualifiers);
+    copy_type_header(&base_type.kind_qualifiers, &base_record->type_header.kind_qualifiers);
     make_pointer_type(&base_type, &base_pointer_type);
     *byte_offset += fixed_offset;
     SdsExpression *virtual_pointer = (SdsExpression *)

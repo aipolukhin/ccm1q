@@ -1,7 +1,7 @@
 /* Builds the callee node, resolves the member call arguments and emits the call. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *cxx_resolve_member_call_arguments(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int, unsigned int *);
 extern SdsSymbol *diagnostic_function_symbol;
@@ -17,7 +17,7 @@ SdsExpression *cxx_build_implicit_object_call(
   SdsTypeHeader method_type;
   SdsExpression *callee_node;
 
-  copy_words8((unsigned int *)&method_type, (unsigned int *)&method_record->type_header);
+  copy_type_header(&method_type, &method_record->type_header);
   callee_node = make_symbol_value((SdsDerivationEntry *)method_record, &method_type, 0);
   argument_tree = cxx_resolve_member_call_arguments(&method_record, &callee_node->type_header, argument_tree, object_expression, 0, 0, result_flags_address);
   diagnostic_function_symbol = method_record;

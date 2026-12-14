@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 #include "expression_evaluation.h"
 #include "fold_analysis.h"
@@ -11,7 +12,6 @@ int ccm_same_expression(int, int);
 int push_diagnostic_position(int);
 int item_tree(int);
 int pop_diagnostic_position(void);
-void copy_words48(unsigned int *destination, const unsigned int *source);
 int lib_printf(const char *format, ...);
 extern char str_fold_complex_constant_en[];
 int print_hex_word(FILE *stream, int word);
@@ -34,7 +34,7 @@ int fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
     node = backend_convert_expression_type(node, &target_type);
     if (ccm_same_expression((int)destination, (int)node))
       return 0;
-    copy_words48((unsigned int *)destination, (const unsigned int *)node);
+    copy_expression_record((unsigned int *)destination, (const unsigned int *)node);
     push_diagnostic_position(source->diagnostic_position);
     node = (SdsExpression *)item_tree((int)source);
     *changed |= eval_en(node);
@@ -45,7 +45,7 @@ int fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
       lib_printf(fold_complex_input_trace_end);
     }
   } else {
-    copy_words48((unsigned int *)destination, (const unsigned int *)assignment);
+    copy_expression_record((unsigned int *)destination, (const unsigned int *)assignment);
     SdsAction *action = definition->action_or_context;
     action->kind = SDS_ACTION_ELIDED_EXPRESSION;
     mark_label_flag2(block, definition);

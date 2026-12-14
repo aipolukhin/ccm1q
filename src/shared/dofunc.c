@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "expression_splitting.h"
 #include "expression_evaluation.h"
 #include "symbol_lookup.h"
@@ -78,7 +79,6 @@ int parse_parameter_declarations(void);
 extern int frame_link_bytes;
 extern int formal_area_bias;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int copy_words8(unsigned int *, unsigned int *);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 SdsAction *add_nop(void);
 SdsAction *add_param_convert(void);
@@ -407,7 +407,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
     cursor->declaration_block_scope = (unsigned int)current_block_scope;
     if ( !current_record->type_header.kind_qualifiers )
       current_record->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
-    copy_words8(&type_header, &current_record->type_header.kind_qualifiers);
+    copy_type_header(&type_header, &current_record->type_header.kind_qualifiers);
     formal_offset = allocate_member_offset(&formal_area_end, &type_header, 3, (void **)&cursor);
     current_record = cursor;
     if ( formal_offset >= 0 )
@@ -432,7 +432,7 @@ char dofunc(SdsTypeHeader *declarator_type, int storage_class, int (*parse_body)
     {
       if ( compiler_options.dialect && (storage_class == 89 && (current_record->flags & 1) == 0 || cxx_linkage_differs((SdsSymbol *)cursor)) )
         report_error_with_text(str_inconsistent_linkage_for, (int)&identifier_text);
-      copy_words8(&type_header, &current_record->type_header.kind_qualifiers);
+      copy_type_header(&type_header, &current_record->type_header.kind_qualifiers);
       if ( types_assignable(&type_header, &function_type, (compiler_options.dialect != 0) | 0x40) )
       {
         if ( compiler_options.dialect && linkage_symbol && *nominal_record_label_slot(cursor) != linkage_symbol )
@@ -493,7 +493,7 @@ report_definition_overload_mismatch:
       {
         if ( header_is_function(&current_record->type_header) )
         {
-          copy_words8(&type_header, &current_record->type_header.kind_qualifiers);
+          copy_type_header(&type_header, &current_record->type_header.kind_qualifiers);
           if ( !types_assignable(&function_type, &type_header, 1) )
             goto report_definition_overload_mismatch;
         }
@@ -535,7 +535,7 @@ compare_definition_with_declaration:
     current_function_symbol = current_record;
     if ( storage_class == 89 )
       current_record->flags |= 1u;
-    copy_words8(&current_record->type_header.kind_qualifiers, &function_type);
+    copy_type_header(&current_record->type_header.kind_qualifiers, &function_type);
     if ( compiler_options.dialect
       && cursor
       && cursor->record_class == 8

@@ -1,6 +1,7 @@
 /* Compare the code address and displacements of two member pointers.
    Save operands with side effects before comparing their components. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 extern SdsTypeHeader *sizeof_result_type;
@@ -10,7 +11,6 @@ SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_function(SdsTypeHeader *type_header);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 SdsExpression *cxx_stabilize_member_pointer_address(SdsExpression *address_expression, SdsExpression **sequence);
@@ -41,7 +41,7 @@ static SdsExpression *comparison_method(const MemberPointerComparisonOperand *op
 SdsExpression *cxx_build_member_pointer_comparison(int comparison, SdsExpression *left, SdsExpression *right)
 {
     SdsTypeHeader pointer_type, member_type;
-    copy_words8((unsigned int *)&pointer_type, (const unsigned int *)&left->type_header);
+    copy_type_header(&pointer_type, &left->type_header);
     SdsSymbol *owner = (SdsSymbol *)struct_descriptor(&pointer_type);
     ccm_header_base_step(&pointer_type, &member_type);
     SdsExpression *sequence = 0;

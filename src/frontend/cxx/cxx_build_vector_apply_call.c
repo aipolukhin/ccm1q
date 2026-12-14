@@ -1,5 +1,6 @@
 /* Declares or finds vector_apply and pairs the element pointers, count and copy function for the call. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
@@ -19,7 +20,6 @@ SdsDerivationEntry *cxx_make_vector_apply_formals(void);
 extern char vector_apply_function_argument_name[4];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
 int *allocate_derivation_table(int *, short);
-int copy_words8(unsigned int *, unsigned int *);
 extern SdsTypeHeader vector_apply_type;
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
@@ -87,7 +87,7 @@ SdsExpression *cxx_build_vector_apply_call(
     parameter_type.derivation_index = 0;
     allocate_derivation_table((int *)&parameter_type.derivation_table, 1);
     set_derivation_at(&parameter_type, 0, 2, (int)descriptor);
-    copy_words8(&vector_apply_type, &parameter_type);
+    copy_type_header(&vector_apply_type, &parameter_type);
     mark_parameters(&vector_apply_type);
   }
   lib_strcpy(&identifier_text, str_vector_apply);
@@ -120,7 +120,7 @@ SdsExpression *cxx_build_vector_apply_call(
   method_value = make_symbol_value((SdsDerivationEntry *)symbol, &parameter_type, 0);
   callback_argument = decay_operand(method_value);
   argument_treed = make_comma_expression(EXPR_COMMA_KEEP_OPERANDS, argument_treec, callback_argument);
-  copy_words8(&parameter_type, &helper_symbol->type_header.kind_qualifiers);
+  copy_type_header(&parameter_type, &helper_symbol->type_header.kind_qualifiers);
   diagnostic_function_symbol = helper_symbol;
   helper_callee = make_symbol_value((SdsDerivationEntry *)helper_symbol, &parameter_type, 0);
   return bcall(argument_treed, helper_callee);

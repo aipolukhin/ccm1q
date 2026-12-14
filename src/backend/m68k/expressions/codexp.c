@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
@@ -8,7 +9,6 @@ int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
 int backend_type_class(SdsTypeHeader *type_header);
 SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
-int copy_words8(unsigned int *, unsigned int *);
 int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
 ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
 SdsExpression *make_indirection(SdsExpression *);
@@ -51,7 +51,7 @@ void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
       backend_select_result_rule(result_type_class, &requires_nonregister_path);
       if ( requires_nonregister_path )
       {
-        copy_words8(&temporary_type, expression_tree);
+        copy_type_header(&temporary_type, expression_tree);
         temporary_frame_offset = allocate_frame_slot(&temporary_type, 0);
         temporary_address = (SdsExpression *)frame_off(temporary_frame_offset, &temporary_type);
         temporary_object = make_indirection(temporary_address);

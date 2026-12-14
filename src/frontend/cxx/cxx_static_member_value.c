@@ -1,12 +1,12 @@
 /* Create the opcode-12 member address and its opcode-19 lvalue from the active lookup owner. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 
 extern SdsClassLookupState name_lookup_cache;
 SdsExpression **node_allocate(SdsExpression **output);
 int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 SdsExpression *cxx_static_member_value(SdsSymbol *member)
 {
     SdsExpression *address;
@@ -22,7 +22,7 @@ SdsExpression *cxx_static_member_value(SdsSymbol *member)
     SdsExpression *value;
     slot = *node_allocate(&value);
     slot->opcode = EXPR_INDIRECTION;
-    copy_words8((unsigned int *)&slot->type_header, (const unsigned int *)&member->type_header);
+    copy_type_header(&slot->type_header, &member->type_header);
     slot->value_or_left = (unsigned int)address;
     return value;
 }

@@ -1,5 +1,6 @@
 /* Resolve the current allocation of an automatic object before loading it. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "object_uses.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -23,7 +24,6 @@ extern int register_part_layout[];
 extern char str_repl_auto_bad_optimization[];
 int make_register_node(int, unsigned int *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
 extern char str_bad_objref_list[];
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
@@ -138,7 +138,7 @@ void repl_auto(
           ccm_template_error(str_repl_auto_bad_optimization);
         node = (SdsExpression *)make_register_node(location_value, (unsigned int *)&variable->type_header);
         node = backend_convert_expression_type(node, &load_parent->type_header);
-        copy_words48((ccm1q_expression_view *)load_parent, (const ccm1q_expression_view *)node);
+        copy_expression_record((ccm1q_expression_view *)load_parent, (const ccm1q_expression_view *)node);
       }
       address_owner = (void *)address_node->rewrite_owner;
       event_handle = get_act_handle(event_index);
@@ -159,7 +159,7 @@ void repl_auto(
         if ( load_parent )
           load_parent->flags |= auto_load_flags;
         node = (SdsExpression *)frame_off(address_offset + location_value, (int)&variable->type_header);
-        copy_words48((ccm1q_expression_view *)address_node, (const ccm1q_expression_view *)node);
+        copy_expression_record((ccm1q_expression_view *)address_node, (const ccm1q_expression_view *)node);
       }
       else
       {

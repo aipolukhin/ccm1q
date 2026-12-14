@@ -1,5 +1,6 @@
 /* Emit allocation and ordered virtual-base, direct-base, vtable, and member initialization before the constructor body. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -15,7 +16,6 @@ extern char str_vbas[];
 extern char str_ctor[];
 extern char str_ctorbgn[];
 SdsSymbol *cxx_this_symbol(void);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 SdsExpression *make_variable_node(int symbol_entry);
@@ -54,7 +54,7 @@ void cxx_begin_constructor_body(void)
 {
     SdsSymbol *this_symbol = cxx_this_symbol();
     SdsTypeHeader this_type, class_type;
-    copy_words8((unsigned int *)&this_type, (const unsigned int *)&this_symbol->type_header);
+    copy_type_header(&this_type, &this_symbol->type_header);
     ccm_header_base_step(&this_type, &class_type);
 
     SdsNameListBlock *explicit_initializers = cxx_constructor_initializer_list;

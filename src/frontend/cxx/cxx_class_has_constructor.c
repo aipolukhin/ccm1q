@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
 int ccm_derivation_kind(SdsTypeHeader *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
@@ -14,7 +14,7 @@ int is_struct_or_union_type(const SdsTypeHeader *);
 int cxx_class_has_constructor(const SdsTypeHeader *source_type)
 {
   SdsTypeHeader element_type;
-  copy_words8((unsigned int *)&element_type, (const unsigned int *)source_type);
+  copy_type_header(&element_type, (const unsigned int *)source_type);
   while ( ccm_derivation_kind(&element_type) == 3 )
     ccm_header_base_step(&element_type, &element_type);
   if ( !is_struct_or_union_type(&element_type) )

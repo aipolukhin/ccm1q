@@ -1,9 +1,9 @@
 /* Builds a call to a declared destructor or a generated destructor sequence. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *make_int_constant(unsigned int);
 SdsExpression *cxx_resolve_member_call_arguments(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int, unsigned int *);
@@ -38,7 +38,7 @@ SdsExpression *cxx_call_or_synthesize_destructor(
   class_destructor = cxx_find_class_destructor(class_record);
   if ( class_destructor )
   {
-    copy_words8(&destructor_type, &class_destructor->type_header);
+    copy_type_header(&destructor_type, &class_destructor->type_header);
     callee_node = make_symbol_value((SdsDerivationEntry *)class_destructor, &destructor_type, 0);
     hidden_destructor_argument = make_int_constant(destructor_flags);
     resolved_arguments = cxx_resolve_member_call_arguments(

@@ -1,10 +1,10 @@
 /* Evaluates each actual argument against a candidate formal list and saves its conversion rank. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-int copy_words8(unsigned int *, unsigned int *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_standard_conversion_rank(SdsTypeHeader *, SdsTypeHeader *, SdsExpression *);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -50,7 +50,7 @@ int cxx_rank_call_arguments(SdsSymbol *candidate_record, SdsExpression *const *a
   {
     cursor = cxx_find_formal_parameter(0, &candidate_record->type_header, 0);
     if ( cursor )
-      copy_words8(&type_header, &cursor->type_header.kind_qualifiers);
+      copy_type_header(&type_header, &cursor->type_header.kind_qualifiers);
     if ( marked_count )
     {
       ccm_header_base_step(&receiver->type_header, &destination);
@@ -81,7 +81,7 @@ int cxx_rank_call_arguments(SdsSymbol *candidate_record, SdsExpression *const *a
     if ( cursor && cursor->record_class != SDS_SYMBOL_FORMAL_END )
     {
       argument_node = argument_nodes[i];
-      copy_words8(&destination, &argument_node->type_header);
+      copy_type_header(&destination, &argument_node->type_header);
       argument_conversion_rank = cxx_standard_conversion_rank(&destination, &cursor->type_header, argument_node);
     }
     else
@@ -90,7 +90,7 @@ int cxx_rank_call_arguments(SdsSymbol *candidate_record, SdsExpression *const *a
     }
     if ( !argument_conversion_rank )
     {
-      copy_words8(&type_header, &cursor->type_header.kind_qualifiers);
+      copy_type_header(&type_header, &cursor->type_header.kind_qualifiers);
       if ( type_base_code(&destination) == 10 )
         argument_conversion_rank = cxx_convert_class_value(&destination, &type_header, 0);
       if ( !argument_conversion_rank )

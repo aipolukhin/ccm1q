@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
@@ -7,7 +8,6 @@ extern int multiply_method_a;
 extern int multiply_method_b;
 unsigned int make_negate(int);
 unsigned int copy_expression_tree(int);
-unsigned int copy_words8(unsigned char *, int);
 unsigned int make_temporary(unsigned char *);
 unsigned int make_assignment(int, int, int);
 extern char temporaries_closed;
@@ -126,7 +126,7 @@ int multiply_by_constant(int constant_node, int operand)
         }
         else
         {
-          copy_words8(operand_type, operand);
+          copy_type_header(operand_type, operand);
           operand_temporary = make_temporary(operand_type);
           temporary_copy = copy_expression_tree(operand_temporary);
           product = make_assignment(EXPR_ASSIGN, temporary_copy, operand);

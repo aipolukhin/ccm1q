@@ -1,5 +1,6 @@
 /* Follows the primary table chain, resolves overrides, and emits direct entries, pure handlers or adjustment thunks. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "frontend_scope.h"
 #include "ir_data_actions.h"
 #include "nominal_record_fields.h"
@@ -18,7 +19,6 @@ SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text[256];
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 char *cxx_class_name_text(SdsSymbol *class_record);
 char report_error_with_two_texts(char *Format, int, int);
 extern char str_virtual_function_is_amb[];
@@ -127,7 +127,7 @@ int cxx_emit_virtual_table_entries(
       ++next_slot;
       lib_strcpy(saved_identifier, identifier_text);
       lib_strcpy(identifier_text, member_view->name);
-      copy_words8((unsigned int *)&method_type, (const unsigned int *)&member_view->type_header);
+      copy_type_header(&method_type, &member_view->type_header);
       if ( cxx_resolve_virtual_override(table_owner, &override_method, &override_base, &method_type, visited, *count) == 1 && !emit_entries )
       {
         declaring_type_name = cxx_class_name_text(record);
@@ -201,7 +201,7 @@ int cxx_emit_virtual_table_entries(
             member_scope_number = cxx_symbol_scope_id(class_record);
             ccm_create_internal_symbol((unsigned int *)&class_record, identifier_text, 82, 0);
             member_view = class_record;
-            copy_words8((unsigned int *)&class_record->type_header, (const unsigned int *)&override_method->type_header);
+            copy_type_header(&class_record->type_header, &override_method->type_header);
             *nominal_record_label_slot(member_view) = ccm_new_internal_name_id();
             cxx_set_symbol_scope_id(member_view, member_scope_number);
             member_view->payload = this_adjustment;

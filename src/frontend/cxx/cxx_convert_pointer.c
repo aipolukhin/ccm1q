@@ -1,5 +1,6 @@
 /* Converts a pointer expression, including qualifier changes, base subobjects and overloaded function addresses. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 void cxx_check_member_function_address(SdsExpression *, int, int);
@@ -19,7 +20,6 @@ int header_is_void(unsigned char *);
 int backend_type_size_bytes(SdsTypeHeader *);
 int type_base_code(SdsTypeHeader *);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 SdsExpression *cxx_convert_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index)
 {
@@ -45,7 +45,7 @@ SdsExpression *cxx_convert_pointer(SdsTypeHeader *target_type, SdsExpression *ex
   if ( (target_pointee.kind_qualifiers & 0xc0) != 0 )
   {
     SdsTypeHeader unqualified_target;
-    copy_words8((unsigned int *)&unqualified_target, (const unsigned int *)&target_pointee);
+    copy_type_header(&unqualified_target, &target_pointee);
     unqualified_target.kind_qualifiers &= 0x3f;
     if ( types_assignable((unsigned int *)&unqualified_target, (unsigned int *)&source_pointee, 1) )
       return backend_convert_expression_type(expression, target_type);

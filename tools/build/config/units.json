@@ -3092,8 +3092,8 @@
       ]
     },
     {
-      "link_key": "copy_words48",
-      "file": "backend/m68k/selection/copy_words48.c",
+      "link_key": "copy_expression_record",
+      "file": "backend/m68k/selection/copy_expression_record.c",
       "include_profile": [
         "storage"
       ]
@@ -3106,8 +3106,8 @@
       ]
     },
     {
-      "link_key": "copy_words8",
-      "file": "backend/m68k/selection/copy_words8.c",
+      "link_key": "copy_type_header",
+      "file": "backend/m68k/selection/copy_type_header.c",
       "include_profile": [
         "storage"
       ]

@@ -1,10 +1,10 @@
 /* Build integer remainder, with a mask for eligible power-of-two divisors. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 SdsExpression *decay_operand(SdsExpression *source);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int ccm_raw_template_message(char *Source);
 extern char str_cannot_divide_by_zero[];
@@ -40,7 +40,7 @@ SdsExpression *make_remainder_expression(SdsExpression *dividend_operand, SdsExp
   {
     common_type.kind_qualifiers = arithmetic_conversion_code(&dividend->type_header, &divisor->type_header);
     common_type.derivation_count = 0;
-    copy_words8(dividend_type, dividend);
+    copy_type_header(dividend_type, dividend);
     converted_dividend = backend_convert_expression_type(dividend, &common_type);
     converted_divisor = backend_convert_expression_type(divisor, &common_type);
     divisor_node = converted_divisor;

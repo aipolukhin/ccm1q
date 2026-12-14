@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void fcnargmrg(SdsTypeHeader *type_header, SdsTypeHeader *);
@@ -28,8 +28,8 @@ int types_assignable(unsigned int *target_header, unsigned int *source_header, i
   int pointer_level;
   int kind_mask;
 
-  copy_words8(&type_header, target_header);
-  copy_words8(&source, source_header);
+  copy_type_header(&type_header, target_header);
+  copy_type_header(&source, source_header);
   level_difference = 0;
   pointer_level = 0;
   while ( 2 )

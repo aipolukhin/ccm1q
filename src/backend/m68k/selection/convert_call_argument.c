@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 unsigned int diagnostic_context_text(int);
 int report_format_0x12(char *Format, int);
@@ -81,7 +81,7 @@ SdsExpression *convert_call_argument(
     argument_header = &argument_tree->type_header;
     argument_tree->value_or_left = (unsigned int)converted_rest;
     *(unsigned int *)&argument_header[4].kind_qualifiers = converted_first;
-    copy_words8(argument_header, converted_rest);
+    copy_type_header(argument_header, converted_rest);
   }
   else
   {
@@ -109,7 +109,7 @@ SdsExpression *convert_call_argument(
       }
       else
       {
-        copy_words8(&argument_type, &formal_record->type_header.kind_qualifiers);
+        copy_type_header(&argument_type, &formal_record->type_header.kind_qualifiers);
         argument_tree = convert_for_assignment(&argument_type, argument_tree, *argument_ordinal);
         if ( !argument_tree )
           argument_tree = (SdsExpression *)make_int_constant(0);
@@ -127,7 +127,7 @@ SdsExpression *convert_call_argument(
       ccm_raw_template_message(str_argument_cannot_be_void);
       argument_tree = (SdsExpression *)make_int_constant(0);
     }
-    copy_words8(&argument_type, argument_tree);
+    copy_type_header(&argument_type, argument_tree);
     bytes_before = *argument_bytes;
     allocate_member_offset(argument_bytes, &argument_type, 3, 0);
     argument_size = *argument_bytes - bytes_before;

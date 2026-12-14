@@ -1,10 +1,10 @@
 /* Build the comma expression and preserve pending effects from both operands. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 unsigned char *decay_operand(unsigned char *);
 int effects_of(int);
-int copy_words8(unsigned int *, unsigned int *);
 int make_node(char, int, int, int);
 
 int make_comma_expression(int comma_opcode, unsigned char *left_operand, unsigned char *right_operand)
@@ -27,7 +27,7 @@ int make_comma_expression(int comma_opcode, unsigned char *left_operand, unsigne
   }
 
   SdsTypeHeader right_type;
-  copy_words8((unsigned int *)&right_type, (unsigned int *)&right->type_header);
+  copy_type_header(&right_type, &right->type_header);
   SdsExpression *comma = (SdsExpression *)make_node(comma_opcode, (int)left, (int)right, (int)&right_type);
   comma->pending_effects = right_pending;
   return (int)comma;

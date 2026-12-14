@@ -1,10 +1,10 @@
 /* Omit explicit parameter types for unchecked declarations. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int copy_words8(unsigned int *, unsigned int *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 unsigned int encode_class_name(SdsTypeDescriptor *, int, int, int);
@@ -64,7 +64,7 @@ int encode_argument_types(SdsSymbol *function_record, int buffer_address, int cu
         ++cursor_offset;
         if ( (kind_qualifiers & 0xFu) >= 9 && ((kind_qualifiers & 0xFu) <= 0xA || (kind_qualifiers & 0xF) == 0xC) )
         {
-          copy_words8(&source, &parameter->type_header.kind_qualifiers);
+          copy_type_header(&source, &parameter->type_header.kind_qualifiers);
           while ( source.derivation_count )
             ccm_header_base_step(&source, &source);
           underlying_class = struct_descriptor(&source);
@@ -75,7 +75,7 @@ int encode_argument_types(SdsSymbol *function_record, int buffer_address, int cu
         if ( (kind_qualifiers & 0x10) != 0 )
         {
           include_array_extent = 0;
-          copy_words8(&source, &cursor->type_header.kind_qualifiers);
+          copy_type_header(&source, &cursor->type_header.kind_qualifiers);
           while ( 1 )
           {
             derivation_kind = ccm_derivation_kind(&source);

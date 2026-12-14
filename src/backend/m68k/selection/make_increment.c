@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
 SdsExpression *decay_operand(SdsExpression *source);
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *cxx_member_address(SdsExpression *);
 SdsExpression *make_indirection(SdsExpression *);
 int ispvol(SdsTypeHeader *source);
@@ -53,7 +53,7 @@ SdsExpression *make_increment(SdsExpression *operand, int increment_up, int post
      || lvalue->opcode == EXPR_REGISTER
      || compiler_options.dialect && (cxx_find_indirection_operand((const SdsExpression *)lvalue) || cxx_is_class_conditional((const SdsExpression *)lvalue))) )
   {
-    copy_words8(operand_type, type_header);
+    copy_type_header(operand_type, type_header);
     if ( lvalue->opcode != EXPR_INDIRECTION && lvalue->opcode != EXPR_REGISTER )
     {
       member_address = (SdsExpression *)cxx_member_address((SdsExpression *)&lvalue->type_header);

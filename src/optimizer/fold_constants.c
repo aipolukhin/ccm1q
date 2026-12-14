@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 #include "expression_evaluation.h"
 #include "fold_analysis.h"
@@ -12,7 +13,6 @@ int ccm_template_error(char *message);
 extern char str_fold_constants_bad_aop[];
 SdsExpression *copy_expression_tree(SdsExpression *tree);
 int make_node(char opcode, int left, int right, int result_type);
-void copy_words48(unsigned int *destination, const unsigned int *source);
 int lib_printf(const char *format, ...);
 extern char str_folding_constant_0[];
 int print_hex_word(FILE *stream, int word);
@@ -106,7 +106,7 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
       SdsTypeHeader target_type = occurrence->type_header;
       SdsExpression *copy = backend_copy_expression_node(assigned_constant);
       SdsExpression *converted = backend_convert_expression_type(copy, &target_type);
-      copy_words48((unsigned int *)occurrence, (const unsigned int *)converted);
+      copy_expression_record((unsigned int *)occurrence, (const unsigned int *)converted);
       if (compiler_options.dump_function_passes) {
         lib_printf(str_folding_constant);
         print_hex_word(&debug_output_file, (int)assigned_constant);

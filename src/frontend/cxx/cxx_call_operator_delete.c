@@ -1,5 +1,6 @@
 /* Builds the class or global operator delete call for an object pointer. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -9,7 +10,6 @@ extern char identifier_text;
 extern char str_operator_delete_2[];
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 extern SdsTypeHeader *sizeof_result_type;
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
@@ -66,7 +66,7 @@ SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descript
     if ( member_in_class > 0 )
       cxx_report_ambiguous_lookup((int)descriptor, (int)path_out, 0);
     cxx_check_member_access(member_out, 0, descriptor, path_out, access_out, 0, 0);
-    copy_words8(&operator_type, &member_out->type_header.kind_qualifiers);
+    copy_type_header(&operator_type, &member_out->type_header.kind_qualifiers);
     if ( cxx_count_function_parameters(&marked_count, &member_out->type_header, 0) == 2 )
       size_argument = make_typed_constant(descriptor->payload, sizeof_result_type);
     else
@@ -103,12 +103,12 @@ SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descript
         operator_type.derivation_index = 0;
         allocate_derivation_table((int *)&operator_type.derivation_table, 1);
         set_derivation_at(&operator_type, 0, 2, (int)global_delete_formals);
-        copy_words8(&operator_delete_function_type, &operator_type);
+        copy_type_header(&operator_delete_function_type, &operator_type);
         mark_parameters(&operator_delete_function_type);
       }
       member_out = (SdsSymbol *)declare_implicit_with_storage(&operator_delete_function_type, 0, 1, 2);
     }
-    copy_words8(&operator_type, &member_out->type_header.kind_qualifiers);
+    copy_type_header(&operator_type, &member_out->type_header.kind_qualifiers);
     diagnostic_function_symbol = member_out;
     global_delete_callee = make_symbol_value((SdsDerivationEntry *)member_out, &operator_type, 0);
     global_pointer_argument = backend_convert_expression_type(node, &cxx_void_pointer_type);

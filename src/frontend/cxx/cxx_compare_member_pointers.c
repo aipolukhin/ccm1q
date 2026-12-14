@@ -1,5 +1,6 @@
 /* Normalize compatible pointer operands and lower member-pointer comparisons before generic comparison construction. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 extern SdsTypeHeader void_type_header;
@@ -16,7 +17,6 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 char ccm_raw_template_message(char *message);
 SdsExpression *make_int_constant(unsigned int value);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 SdsExpression *cxx_build_member_pointer_comparison(int comparison, SdsExpression *left, SdsExpression *right);
 int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExpression **left, SdsTypeHeader *right_type, SdsExpression **right);
 
@@ -68,7 +68,7 @@ int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExp
                 }
             }
             make_pointer_type(&void_type_header, left_type);
-            copy_words8((unsigned int *)right_type, (const unsigned int *)left_type);
+            copy_type_header((unsigned int *)right_type, (const unsigned int *)left_type);
             *left = backend_convert_expression_type(*left, left_type);
             *right = backend_convert_expression_type(*right, right_type);
         } else if (ccm_header_is_integer(right_type)) {
@@ -87,5 +87,5 @@ int cxx_compare_member_pointers(int comparison, SdsTypeHeader *left_type, SdsExp
 static void convert_comparison_operand(SdsExpression **operand, SdsTypeHeader *type, SdsTypeHeader *target_type)
 {
     *operand = backend_convert_expression_type(*operand, target_type);
-    copy_words8((unsigned int *)type, (const unsigned int *)target_type);
+    copy_type_header((unsigned int *)type, (const unsigned int *)target_type);
 }

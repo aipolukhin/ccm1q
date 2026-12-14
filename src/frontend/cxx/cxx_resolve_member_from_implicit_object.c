@@ -1,5 +1,6 @@
 /* Resolves a member reference in the current class context and builds the implicit object operand or records the method call state. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "cxx_parse_state.h"
 
 char *lib_strcpy(char *Destination, const char *Source);
@@ -18,7 +19,6 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
-int copy_words8(unsigned int *, unsigned int *);
 SdsTypeHeader *add_type_qualifier(SdsTypeHeader *type_header, char, int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
@@ -87,7 +87,7 @@ SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
                                       &byte_offset,
                                       cxx_current_class,
                                       (SdsSymbol *)path_out);
-      copy_words8(&replacement_type, &member_out->type_header.kind_qualifiers);
+      copy_type_header(&replacement_type, &member_out->type_header.kind_qualifiers);
       ccm_header_base_step(&member_or_this_record->type_header, &method_type);
       if ( ccm_qualifier_test(&method_type, 0x40u, 1u) )
         add_type_qualifier(&replacement_type, 64, 1);

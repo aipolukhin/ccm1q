@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
@@ -33,7 +34,6 @@ int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern int member_access_current;
 int *new_scoped_symbol(int *, char *Source, char);
 int nominal_record_unflagged(void);
-int copy_words8(unsigned int *, unsigned int *);
 extern char str_missing_enum_member_after_comma[];
 int parse_enum_body(int tag_record)
 {
@@ -117,7 +117,7 @@ int parse_enum_body(int tag_record)
     }
     symbol[1] = member_value;
     symbol[2] |= 0x400u;
-    copy_words8(symbol + 6, enum_type);
+    copy_type_header(symbol + 6, enum_type);
     if ( next_token() != TOKEN_COMMA )
     {
       after_member = 1;

@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern int conversion_kind;
 extern int conversion_class_test;
 int class_object_or_reference(SdsTypeHeader *type_header, int);
-int copy_words8(unsigned int *, unsigned int *);
 extern unsigned int conversion_target_type[2];
 int convert_by_conversion_operator(int, int, SdsExpression **, unsigned char *);
 int cxx_rank_conversion_operator(SdsSymbol *conversion_operator);
@@ -16,7 +16,7 @@ int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_ty
   class_descriptor = struct_descriptor(type_header);
   conversion_kind = 8;
   conversion_class_test = class_object_or_reference(target_type, 0);
-  copy_words8(conversion_target_type, target_type);
+  copy_type_header(conversion_target_type, target_type);
   if ( !convert_by_conversion_operator((int)class_descriptor, (int)cxx_rank_conversion_operator, node_slot, 0) )
     return 0;
   if ( node_slot && conversion_kind != 1 )

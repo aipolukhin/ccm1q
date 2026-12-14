@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 unsigned int find_conversion_operator(int, int, int *, unsigned char *, int *);
 char *cxx_class_name_text(SdsSymbol *);
@@ -14,7 +15,6 @@ SdsExpression *make_indirection(SdsExpression *);
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *);
 char cxx_check_member_access(SdsSymbol *, int, SdsSymbol *, SdsTypeHeader *, int, SdsTypeHeader *, int);
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpression *, SdsExpression *, SdsSymbol *, unsigned int);
 extern int diagnostic_function_symbol;
@@ -64,7 +64,7 @@ int convert_by_conversion_operator(int class_record, int rank_callback, SdsExpre
       object_node = (SdsExpression *)cxx_member_address((SdsExpression *)&(*node_slot)->type_header);
     }
     cxx_check_member_access((SdsSymbol *)operator_record, 0, (SdsSymbol *)class_record, (SdsTypeHeader *)access_level, access_flags, 0, 0);
-    copy_words8(&operator_type, &operator_record[3].kind_or_flags);
+    copy_type_header(&operator_type, &operator_record[3].kind_or_flags);
     callee_node = make_symbol_value(operator_record, &operator_type, 0);
     argument_tree = (SdsExpression *)cxx_resolve_member_call((SdsSymbol **)&operator_record, &callee_node->type_header, 0, object_node, (SdsSymbol *)access_level, 0);
     diagnostic_function_symbol = (int)operator_record;

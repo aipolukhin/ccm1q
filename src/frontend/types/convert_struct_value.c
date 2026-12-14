@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **, int, unsigned int *);
 int is_struct_or_union_type(const SdsTypeHeader *source_type);
-int copy_words8(unsigned int *, unsigned int *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
 SdsExpression *make_variable_node(int);
@@ -29,7 +29,7 @@ int convert_struct_value(SdsTypeHeader *type_header, const SdsTypeHeader **value
 
   if ( !is_struct_or_union_type(*value_slot) )
     return convert_by_constructor(type_header, (unsigned int **)value_slot, 1, 0);
-  copy_words8(&value_type, *value_slot);
+  copy_type_header(&value_type, *value_slot);
   target_descriptor = struct_descriptor(type_header);
   if ( target_descriptor == struct_descriptor(&value_type) )
   {

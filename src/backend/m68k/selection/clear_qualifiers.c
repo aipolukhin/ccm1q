@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
-int copy_words8(unsigned int *, unsigned int *);
 unsigned int derivation_payload_at(SdsTypeHeader *type_header, int index);
 SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char base_qualifier_mask, int derived_qualifier_mask)
 {
@@ -28,7 +28,7 @@ SdsTypeHeader *clear_qualifiers(SdsTypeHeader *type_header, char base_qualifier_
       break;
     ++index;
   }
-  copy_words8(&previous_type, type_header);
+  copy_type_header(&previous_type, type_header);
   copy_type_derivations(&previous_type, type_header, 0);
   if ( ((unsigned char)derivation_result & 0x10) == 0 )
     return (SdsTypeHeader *)set_derivation(type_header, index, (unsigned int)derivation_result & ~derived_qualifier_mask, 0);

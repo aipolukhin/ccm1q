@@ -1,5 +1,6 @@
 /* Parses base class access, virtual qualification and names, allocates base members, and reports the primary base derivation index. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -20,7 +21,6 @@ extern char str_inaccessible_base_of_previ[];
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char anonymous_base_record_name[4];
 int make_tagged_type(int, int);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 unsigned int cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
 extern int allocation_size;
 extern char str_invalid_base_class_name[];
@@ -135,7 +135,7 @@ int cxx_parse_base_classes(SdsSymbol *derived_class, int private_default)
             }
             else
             {
-              copy_words8((unsigned int *)&base_member_type, (const unsigned int *)&base_member_view->type_header);
+              copy_type_header(&base_member_type, &base_member_view->type_header);
             }
             base_member_offset = cxx_allocate_virtual_member_offset(&allocation_size, &base_member_type);
             record->payload = base_member_offset;

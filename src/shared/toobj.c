@@ -1,5 +1,6 @@
 /* Emit the assembler record for a symbol and its encoded type. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 #include "object_type_encoding.h"
@@ -26,7 +27,6 @@ int put_number(signed int);
 int decay_parameter_type(int);
 SdsObjectRecordHeader *reset_object_record_encoding(SdsObjectRecordHeader *);
 extern int encoded_name_length;
-int copy_words8(unsigned int *, unsigned int *);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
@@ -210,7 +210,7 @@ enter_nested_object_mode:
   encoded_name_length = 0;
   if ( (record->flags & SDS_SYMBOL_HAS_TYPE_RECORD) == 0 )
     goto reset_unencoded_type_record;
-  copy_words8((unsigned int *)&type_header, (unsigned int *)&record->type_header);
+  copy_type_header(&type_header, &record->type_header);
   if ( (type_header.kind_qualifiers & CCM1Q_TYPE_IMPLICIT_SIGNEDNESS) != 0 && (type_header.kind_qualifiers & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_CHAR )
     type_header.kind_qualifiers ^= CCM1Q_TYPE_BASE_MASK;
   type_header.kind_qualifiers &= ~CCM1Q_TYPE_IMPLICIT_SIGNEDNESS;
@@ -335,7 +335,7 @@ reset_unencoded_type_record:
   }
   if ( symbol_class == SDS_SYMBOL_FUNCTION_ENTRY )
   {
-    copy_words8((unsigned int *)&type_header, (unsigned int *)&record->type_header);
+    copy_type_header(&type_header, &record->type_header);
     if ( !object_mode || compiler_options.use_fixed_frame_layout )
     {
       registers_entry_index = derivation_entry_count(&type_header);

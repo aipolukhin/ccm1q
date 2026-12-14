@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
@@ -32,8 +32,8 @@ int function_pointer_conversion_check(unsigned int *target_header, unsigned int 
   SdsTypeHeader target_step;
   SdsTypeHeader source_step;
 
-  copy_words8(&target_step, target_header);
-  copy_words8(&source_step, source_header);
+  copy_type_header(&target_step, target_header);
+  copy_type_header(&source_step, source_header);
   pointer_levels = 2;
   while ( 1 )
   {

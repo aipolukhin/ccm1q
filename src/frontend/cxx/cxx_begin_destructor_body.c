@@ -1,12 +1,12 @@
 /* Emit the destructor null-object return and vtable initializers, or retain the initializer expression during the scan pass. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 extern SdsSymbol *cxx_current_class;
 extern int current_block;
 extern int home_frames_off;
 extern SdsExpression *single_expression_record;
 SdsSymbol *cxx_this_symbol(void);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 SdsExpression *make_variable_node(int symbol_entry);
 SdsExpression *make_indirection(SdsExpression *expression);
 int make_logical_not(unsigned char *expression);
@@ -21,7 +21,7 @@ void cxx_begin_destructor_body(void)
 {
     SdsSymbol *this_symbol = cxx_this_symbol();
     SdsTypeHeader this_type;
-    copy_words8((unsigned int *)&this_type, (const unsigned int *)&this_symbol->type_header);
+    copy_type_header(&this_type, &this_symbol->type_header);
     SdsExpression *this_value = make_indirection(make_variable_node((int)this_symbol));
     SdsExpression *is_null = (SdsExpression *)make_logical_not((unsigned char *)this_value);
     SdsExpression *vtable_target = make_indirection(make_variable_node((int)this_symbol));

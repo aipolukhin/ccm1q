@@ -1,5 +1,6 @@
 /* Walks nested classes, replays recorded inline method bodies and records synthesized definitions. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -23,7 +24,6 @@ char *cxx_rebuild_qualified_scope(SdsClassLookupState *scope);
 char cxx_append_identifier_component(char *name_component);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
 extern SdsSymbol *cxx_function_record;
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 void cxx_scan_function_for_inline(SdsTypeHeader *, int, int);
 short queue_cxx_static_initializer(SdsSymbol *symbol);
 extern SdsSymbol *cxx_inline_method_static_record;
@@ -136,7 +136,7 @@ void cxx_emit_class_inline_bodies(SdsSymbol *parent_class)
           cxx_prefix_scope_to_identifier(&cxx_class_depth);
         }
         cxx_function_record = cursor;
-        copy_words8((unsigned int *)&method_type, (const unsigned int *)&cursor->type_header);
+        copy_type_header(&method_type, &cursor->type_header);
         cxx_scan_function_for_inline(&method_type, 0, 0);
         token_replay_list = previous_replay;
         if ( previous_replay )
@@ -205,7 +205,7 @@ void cxx_emit_class_inline_bodies(SdsSymbol *parent_class)
           parameter_or_symbol->flags |= 0x4009u;
           *nominal_record_label_slot(member_view) = ccm_new_internal_name_id();
           member_view->payload = cxx_saved_inline_count++;
-          copy_words8((unsigned int *)&member_view->type_header, (const unsigned int *)&cursor->type_header);
+          copy_type_header(&member_view->type_header, &cursor->type_header);
         }
       }
     }

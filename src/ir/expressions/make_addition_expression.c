@@ -1,5 +1,6 @@
 /* Build addition. For a pointer and an integer, scale the integer by the element size. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "expression_operands.h"
 
 unsigned char *decay_operand(unsigned char *);
@@ -8,7 +9,6 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
 unsigned int header_is_byte_pointer(SdsTypeHeader *type_header);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
-int copy_words8(unsigned int *, unsigned int *);
 extern int size_type;
 void normalize_constant(SdsExpression *node);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
@@ -67,19 +67,19 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
     if ( header_is_byte_pointer(&left_node->type_header) )
     {
       byte_pointer_int_type = integer_type_like(&left_node->type_header, 1);
-      copy_words8(&result_type, right_type);
+      copy_type_header(&result_type, right_type);
       if ( right_node->opcode == EXPR_SYMBOL )
         offset_type = (SdsTypeHeader *)size_type;
       else
         offset_type = byte_pointer_int_type;
       right_type = &right_node->type_header;
-      copy_words8(right_node, offset_type);
+      copy_type_header(right_node, offset_type);
       normalize_constant(right_node);
       if ( (left_node->opcode == EXPR_SYMBOL || left_node->opcode == EXPR_PC_RELATIVE_SYMBOL)
         && expression_is_literal(right_node) )
       {
         left_node->high_word_or_right += right_node->value_or_left;
-        copy_words8(left_node, &result_type);
+        copy_type_header(left_node, &result_type);
         return left_node;
       }
       else if ( !expression_is_literal(right_node)
@@ -92,7 +92,7 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
       }
       else
       {
-        copy_words8(left_node, &result_type);
+        copy_type_header(left_node, &result_type);
         return left_node;
       }
     }
@@ -124,7 +124,7 @@ SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *sec
         }
         else
         {
-          copy_words8(&result_type, left_node);
+          copy_type_header(&result_type, left_node);
           pointer_address = convert_for_address(left_node, pointer_int_type);
           pointer_offset_sum = make_addition_expression(pointer_address, right_node);
           pointer_offset_sum_int = backend_convert_expression_type(pointer_offset_sum, pointer_int_type);

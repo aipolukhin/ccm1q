@@ -1,5 +1,6 @@
 /* Completes nested class defaults and friend declarations, replaying saved argument tokens and recomputing parameter layout where needed. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -19,7 +20,6 @@ extern char position_saved;
 int cxx_parse_default_argument(SdsSymbol *, int);
 int cxx_type_has_outermost_scope(SdsSymbol *, const SdsClassLookupState *);
 int is_struct_or_union_type(const SdsTypeHeader *source_type);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
@@ -127,7 +127,7 @@ void cxx_complete_class_default_arguments(SdsSymbol *class_record)
           record_view = *next_parameter_record(&formal_cursor, &formal_cursor);
           if ( record_view->record_class == SDS_SYMBOL_FORMAL_END )
             break;
-          copy_words8((unsigned int *)&parameter_type, (const unsigned int *)&record_view->type_header);
+          copy_type_header(&parameter_type, &record_view->type_header);
           if ( is_struct_or_union_type(&parameter_type) && (aggregate_descriptor = struct_descriptor(&parameter_type), !aggregate_descriptor->size)
             || !sizeof_units(&parameter_type) )
           {
@@ -142,7 +142,7 @@ void cxx_complete_class_default_arguments(SdsSymbol *class_record)
       record_view = member_cursor;
       if ( (member_cursor->member_function_flags & 2) != 0 )
       {
-        copy_words8((unsigned int *)&friend_type, (const unsigned int *)&record_view->type_header);
+        copy_type_header(&friend_type, &record_view->type_header);
         if ( record_view->name[0] == 58 )
         {
           lib_strcpy(&identifier_text, &record_view->name[2]);

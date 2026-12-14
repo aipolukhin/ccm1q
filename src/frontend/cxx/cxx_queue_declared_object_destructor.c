@@ -1,9 +1,9 @@
 /* Builds destruction for a declared object and records it for parameter, module or guarded static cleanup. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 int cxx_type_needs_destruction(SdsTypeHeader *input_type);
 SdsTypeDescriptor *cxx_underlying_class_descriptor(unsigned int *original_type);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -59,7 +59,7 @@ int cxx_queue_declared_object_destructor(SdsSymbol *symbol, int scope_kind)
   SdsSymbol *declaring_class;
   SdsSymbol *member_record;
 
-  copy_words8((unsigned int *)&type_header, (const unsigned int *)&symbol->type_header);
+  copy_type_header(&type_header, &symbol->type_header);
   if ( !cxx_type_needs_destruction(&type_header) )
     return 0;
   if ( base_type_is_array(&type_header) )

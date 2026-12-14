@@ -1,8 +1,8 @@
 /* Test whether the assignment takes a call result that requires memory. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 extern char backend_opcode_class_flags[98];
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_void(unsigned char *header_bytes);
 int backend_type_class(SdsTypeHeader *type_header);
@@ -24,7 +24,7 @@ int assigns_memory_result(int assignment_address)
         ? call->value_or_left : call->high_word_or_right);
     SdsTypeHeader callee_type;
     SdsTypeHeader result_type;
-    copy_words8((unsigned int *)&callee_type, (const unsigned int *)&callee->type_header);
+    copy_type_header(&callee_type, &callee->type_header);
     ccm_header_base_step(&callee_type, &result_type);
     if (header_is_void((unsigned char *)&result_type))
         return 0;

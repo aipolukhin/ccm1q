@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -17,7 +17,7 @@ int *replace_descriptor(int *symbols, int new_descriptor, int old_descriptor)
   {
     if ( (symbol[2] & 0x40) != 0 )
     {
-      copy_words8(&type_header, symbol + 6);
+      copy_type_header(&type_header, symbol + 6);
       while ( 1 )
       {
         step_kind = ccm_derivation_kind(&type_header);

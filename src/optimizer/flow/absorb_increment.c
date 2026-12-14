@@ -1,5 +1,6 @@
 /* Absorb an increment at the first eligible neighbouring use. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "object_uses.h"
 #include "liveness_actions.h"
 #include "options_file.h"
@@ -11,11 +12,9 @@ int chkalias(int first, int second);
 int item_tree(int item);
 int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner,
                                     SdsExpression **result, int byte_width);
-int copy_words8(void *destination, const void *source);
 int make_typed_constant(int value, const SdsTypeHeader *type);
 SdsExpression *copy_expression_tree(SdsExpression *expression);
 SdsExpression *make_node(unsigned char opcode, unsigned int left, unsigned int right, SdsTypeHeader *type);
-void copy_words48(SdsExpression *destination, const SdsExpression *source);
 int lib_printf(const char *const format, ...);
 extern char str_ignoring_expression_regular_ac[];
 int print_hex_word(FILE *stream, int word);
@@ -74,13 +73,13 @@ int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceSc
           return 0;
 
         SdsTypeHeader saved_type;
-        copy_words8(&saved_type, indirection);
+        copy_type_header(&saved_type, indirection);
         const SdsExpression *step_value = (const SdsExpression *)step_tree->high_word_or_right;
         unsigned int negated_step = 0u - step_value->value_or_left;
         int step_constant = make_typed_constant((int)negated_step, &saved_type);
         SdsExpression *step_copy = copy_expression_tree(step_tree);
         SdsExpression *adjustment = make_node(EXPR_ADD, (unsigned int)step_copy, (unsigned int)step_constant, &saved_type);
-        copy_words48(indirection, adjustment);
+        copy_expression_record(indirection, adjustment);
         trace_prefix = str_ignoring_expression_regular_ac;
         trace_suffix = absorbed_regular_increment_trace_end;
       }

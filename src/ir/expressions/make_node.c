@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 SdsExpression **node_allocate(SdsExpression **output);
-unsigned int copy_words8(unsigned int *, int);
 int make_node(char opcode, int left_word, int right_word, int result_type)
 {
   SdsExpression *allocated_node;
@@ -13,6 +13,6 @@ int make_node(char opcode, int left_word, int right_word, int result_type)
   node->value_or_left = left_word;
   node->high_word_or_right = right_word;
   node->flags_or_third = 0;
-  copy_words8((unsigned int *)&node->type_header, result_type);
+  copy_type_header(&node->type_header, (const void *)result_type);
   return (int)allocated_node;
 }

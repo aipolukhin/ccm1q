@@ -1,9 +1,9 @@
 /* Looks up a name in a class and selects the overload that matches the input function parameter types. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
 int header_is_function(SdsTypeHeader *type_header);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *type_header, int, int);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);
 SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type)
@@ -14,7 +14,7 @@ SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHea
   overload = cxx_find_nested_tag(lookup_class, 0);
   if ( !header_is_function(requested_type) || !overload || !header_is_function(&overload->type_header) )
     return overload;
-  copy_words8((unsigned int *)&requested_copy, (const unsigned int *)requested_type);
+  copy_type_header(&requested_copy, (const unsigned int *)requested_type);
   do
   {
     if ( !cxx_compare_function_types(&overload->type_header, &requested_copy, 10, 0) )

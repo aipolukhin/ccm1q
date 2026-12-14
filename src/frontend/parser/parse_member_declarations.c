@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 #include "frontend_scope.h"
 #include "scanner_tokens.h"
@@ -58,7 +59,6 @@ extern char str_qualifier_not_allowed_in_me[];
 int cxx_qualifier_allowed(void);
 int report_syntax_error(char *Source);
 extern char str_skipping_garbage_3[];
-int copy_words8(unsigned int *, unsigned int *);
 int header_is_function(SdsTypeHeader *type_header);
 extern char str_members_cannot_be_functions[];
 extern char str_cannot_instantiate_abstract_clas[];
@@ -327,7 +327,7 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
       else
       {
         identifier_text = 0;
-        copy_words8(&member_type, &destination);
+        copy_type_header(&member_type, &destination);
       }
       if ( !header_is_function(&member_type) )
         goto finish_member_type;
@@ -365,7 +365,7 @@ finish_member_type:
           created_symbol = *ccm_create_internal_symbol(&member_symbol, &identifier_text, SDS_SYMBOL_TYPEDEF, 0);
           ((SdsSymbol *)created_symbol)->type_header = member_type;
           if ( typedef_tag_type((unsigned int *)member_symbol, &member_type) )
-            copy_words8(&destination, &member_type);
+            copy_type_header(&destination, &member_type);
           cxx_declare_nested_type(&member_type, 2);
           if ( member_access_flags )
             ((SdsSymbol *)member_symbol)->flags |= member_access_flags;
@@ -384,7 +384,7 @@ finish_member_type:
           scratch_index = type_base_code(&member_type);
           if ( scratch_index == 10 || scratch_index == 768 )
           {
-            copy_words8(&source, &member_type);
+            copy_type_header(&source, &member_type);
             while ( scratch_index == 768 )
             {
               ccm_header_base_step(&source, &source);
@@ -397,7 +397,7 @@ finish_member_type:
               if ( !((const SdsTypeDescriptor *)member_symbol)->size )
               {
                 make_pointer_type(&member_type, &source);
-                copy_words8(&member_type, &source);
+                copy_type_header(&member_type, &source);
               }
             }
             if ( compiler_options.dialect && allocation_mode == 6 && type_base_code(&source) == 10 )

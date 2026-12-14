@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 int tmpreg(SdsInstructionRule *rule, int allow_busy_special);
 SdsExpression *backend_copy_expression_node(const void *source);
 void backend_materialize_expression(SdsExpression *node, int mode);
 SdsExpression *make_address_of_function(int expression);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 int make_register_node(int register_id, unsigned int *type_words);
 int make_node(char opcode, int left, int right, int type_header);
 int crunch(SdsExpression *node, SdsInstructionRule *rule, int flags, int *context, int parent_opcode, int *parent_slot);
@@ -20,7 +20,7 @@ int store_arm_through_rule(SdsInstructionRule *rule, SdsExpression *arm)
   value = make_address_of_function((int)value);
 
   unsigned int value_type[2];
-  copy_words8(value_type, (const unsigned int *)&value->type_header);
+  copy_type_header(value_type, &value->type_header);
   int destination = make_register_node(register_id, value_type);
   SdsExpression *assignment = (SdsExpression *)make_node(EXPR_ASSIGN, destination, (int)value, (int)value_type);
 

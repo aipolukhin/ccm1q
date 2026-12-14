@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
@@ -16,7 +17,6 @@ extern char identifier_text;
 extern char listing_open;
 int report_error_with_text(char *Format, int);
 extern char str_identifier_redefined[];
-int copy_words8(unsigned int *, unsigned int *);
 extern char str_parameter_omitted[];
 int next_token(void);
 int unget_token(void);
@@ -74,7 +74,7 @@ int parse_parameter_declarations(void)
           symbol = found_symbol;
           if ( ((const SdsSymbol *)found_symbol)->type_header.kind_qualifiers )
             report_error_with_text(str_identifier_redefined, (int)&identifier_text);
-          copy_words8((unsigned int *)(symbol + 24), &parameter_type);
+          copy_type_header((unsigned int *)(symbol + 24), &parameter_type);
           if ( storage_class[0] == 84 )
             ((SdsSymbol *)symbol)->flags |= SDS_SYMBOL_PREFER_REGISTER;
           ((SdsSymbol *)symbol)->record_class = SDS_SYMBOL_FRAME_OBJECT;

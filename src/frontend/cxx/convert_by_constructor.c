@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);
-int copy_words8(unsigned int *, unsigned int *);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *descriptor);
 extern char identifier_text;
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
@@ -39,7 +39,7 @@ int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot
   record = first_constructor_record(descriptor);
   if ( !record )
     return 0;
-  copy_words8(&source_type, *value_slot);
+  copy_type_header(&source_type, *value_slot);
   wanted_count = 1;
   converting_constructor = cxx_find_virtual_base_list(descriptor);
   if ( converting_constructor )
@@ -57,7 +57,7 @@ int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot
         goto restore_identifier;
       if ( ambiguous_out && is_struct_or_union_type(&source_type) )
       {
-        copy_words8(&source, &converting_constructor->type_header.kind_qualifiers);
+        copy_type_header(&source, &converting_constructor->type_header.kind_qualifiers);
         if ( derivation_has_kind8(&source) )
           ccm_header_base_step(&source, &source);
         if ( !is_struct_or_union_type(&source) || (class_descriptor_seen = struct_descriptor(&source), class_descriptor_seen != (SdsTypeDescriptor *)descriptor) )

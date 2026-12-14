@@ -1,5 +1,6 @@
 /* Looks up the virtual table symbol in its class scope or declares it with the supplied type. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -9,7 +10,6 @@ int ccm_find_internal_symbol(char);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char identifier_text;
 int ccm_new_internal_name_id(void);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 int ccm_install_internal_symbol(int, int);
 SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up_in_class_scope, const SdsTypeHeader *table_type)
 {
@@ -35,7 +35,7 @@ SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up
   {
     ccm_create_internal_symbol((unsigned int *)&symbol, &identifier_text, look_up_in_class_scope ? 8 : 1, 1);
     *nominal_record_label_slot(symbol) = ccm_new_internal_name_id();
-    copy_words8((unsigned int *)&symbol->type_header, (const unsigned int *)table_type);
+    copy_type_header(&symbol->type_header, (const unsigned int *)table_type);
     const unsigned short scope_number = cxx_symbol_scope_id(lookup_state.scopes[0]);
     cxx_set_symbol_scope_id(symbol, scope_number);
     ccm_install_internal_symbol((int)symbol, scope_number + 1);

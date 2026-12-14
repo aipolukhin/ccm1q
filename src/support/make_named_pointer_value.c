@@ -1,11 +1,10 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *name, char symbol_class, int hash_it);
 extern char listing_open;
 int listing_note_label(char *label, int is_definition);
 int make_symbol_value(int symbol, int reference_type, int reference_offset);
-void copy_words48(unsigned int *destination, const unsigned int *source);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 void make_named_pointer_value(SdsExpression *destination, char *name)
 {
     unsigned int symbol_address;
@@ -20,9 +19,9 @@ void make_named_pointer_value(SdsExpression *destination, char *name)
         .derivation_table = NULL,
     };
     SdsExpression *value = (SdsExpression *)make_symbol_value(symbol_address, (int)&type, 0);
-    copy_words48((unsigned int *)destination, (const unsigned int *)value);
+    copy_expression_record((unsigned int *)destination, (const unsigned int *)value);
 
     SdsSymbol *symbol = (SdsSymbol *)symbol_address;
     type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
-    copy_words8((unsigned int *)&symbol->type_header, (const unsigned int *)&type);
+    copy_type_header(&symbol->type_header, &type);
 }

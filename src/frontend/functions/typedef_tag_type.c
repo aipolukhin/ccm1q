@@ -1,5 +1,6 @@
 /* Bind a typedef to a named tag or install a descriptor for an anonymous tag. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 
 int nominal_record_unflagged(void);
@@ -13,7 +14,6 @@ unsigned int plain_tagged_type(SdsTypeHeader *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 int *new_scoped_symbol(int *, char *Source, char);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern int cxx_class_flags;
 char ccm_template_error(char *Source);
@@ -59,7 +59,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
             ccm1q_symbol_view *alias = (ccm1q_symbol_view *)alias_address;
             alias->payload = 0;
             alias->flags |= 0x4008u;
-            copy_words8((unsigned int *)&alias->type_header, (const unsigned int *)type_header);
+            copy_type_header(&alias->type_header, (const unsigned int *)type_header);
         }
         return 0;
     }
@@ -99,7 +99,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
     ccm1q_symbol_view *alias = (ccm1q_symbol_view *)typedef_record;
     *typedef_record = 0;
     internal_symbol_tail = (int)typedef_record;
-    copy_words8((unsigned int *)&alias->type_header, (const unsigned int *)type_header);
+    copy_type_header(&alias->type_header, (const unsigned int *)type_header);
 
     ccm1q_symbol_view *record = replacement->next;
     if (replacement->record_class == ENUM_TAG)

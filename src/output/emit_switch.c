@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "nominal_record_fields.h"
 #include "switch_strategy.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 int backend_type_class(SdsTypeHeader *type_header);
 SdsInstructionRule *switch_rules(int selector_class);
 void codexp(SdsInstructionRule *, SdsTypeHeader *);
@@ -83,10 +83,10 @@ void emit_switch(int case_set, int switch_block)
   unsigned int best_score_index = 0;
   unsigned int selected_index;
 
-  copy_words8((unsigned int *)&type_header, (unsigned int *)&selector->type_header);
+  copy_type_header(&type_header, &selector->type_header);
   codexp(switch_rules(backend_type_class(&type_header)), &selector->type_header);
   SdsSymbol *selector_symbol = cases->selector_symbol;
-  copy_words8((unsigned int *)&selector_symbol->type_header, (unsigned int *)&type_header);
+  copy_type_header(&selector_symbol->type_header, &type_header);
   if ( compiler_options.emit_debug_info && !compiler_options.limit_debug_info )
   {
     select_section(0);

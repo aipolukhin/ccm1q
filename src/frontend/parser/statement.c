@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "frontend_scope.h"
 #include "switch_strategy.h"
@@ -75,7 +76,6 @@ int warning_enabled(int, char *, ...);
 extern char switch_case_unsigned;
 int fits_unsigned(int, int);
 int fits_signed(int, int);
-int copy_words8(unsigned int *, unsigned int *);
 extern char str_case_value_or_default_already_us[];
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
@@ -441,7 +441,7 @@ parse_declaration_or_expression:
                 if ( warning_enabled(compiler_options.additional_warning_level, unreachable_case_warning, warning_argument_1, warning_argument_2) )
                   report_warning_with_values(unreachable_case_warning, case_value, case_value);
               }
-              copy_words8(&target_type, &switch_case_type);
+              copy_type_header(&target_type, &switch_case_type);
               target_type.kind_qualifiers |= CCM1Q_TYPE_UNSIGNED;
               condition = (SdsTypeHeader *)backend_convert_expression_type((SdsExpression *)condition, &target_type);
               case_value = ((SdsExpression *)condition)->value_or_left;
@@ -1072,7 +1072,7 @@ consume_statement_semicolon:
               ccm_header_base_step(&return_type, &destination);
               if ( ccm_qualifier_test(&destination, 0x40u, 1u) || !ccm_qualifier_test(condition, 0x40u, 1u) )
               {
-                copy_words8(&returned_type, condition);
+                copy_type_header(&returned_type, condition);
                 returned_class_object = (int)cxx_find_indirection_operand((const SdsExpression *)condition);
                 if ( returned_class_object
                   && !types_assignable(&destination, &returned_type, 32)
@@ -1132,7 +1132,7 @@ consume_statement_semicolon:
         condition = (SdsTypeHeader *)parse_parenthesized_condition(0);
         if ( compiler_options.dialect )
           cxx_convert_condition((SdsExpression **)&condition, 3);
-        copy_words8(&target_type, condition);
+        copy_type_header(&target_type, condition);
         if ( !ccm_header_is_integer(&target_type) )
         {
           ccm_raw_template_message(str_switch_expression_must_have_inte);
@@ -1211,7 +1211,7 @@ consume_statement_semicolon:
           body_flags |= 2u;
         }
         switch_record = switch_table_record;
-        copy_words8(&switch_value_type, (unsigned int *)switch_value);
+        copy_type_header(&switch_value_type, (unsigned int *)switch_value);
         bit_width = 8 * backend_type_size_bytes(&switch_value_type);
         if ( switch_record->selector_width == bit_width && switch_record->case_width > bit_width )
         {

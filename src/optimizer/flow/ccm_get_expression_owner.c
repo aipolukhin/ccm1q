@@ -1,6 +1,7 @@
 /* Find an owner with a matching expression in the identity bucket, or create one when
  * the flags permit. */
 #include "ccm1q_types.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 #include "memory_options.h"
 #include "expression_operands.h"
@@ -13,7 +14,6 @@ int vfree(void *,void *);
 ccm1q_u32 ccm_assign_owner_membership(ccm1q_scope_owner_view *);
 int ccm_template_error(char *);
 ccm1q_u32 ccm_header_grouping_key(ccm1q_type_header_view *);
-int copy_words8(void *,const void *);
 void ccm_header_base_step(ccm1q_type_header_view *,ccm1q_type_header_view *);
 int backend_type_class(ccm1q_type_header_view *);
 int ccm_source_lookup(void *,int,int);
@@ -80,7 +80,7 @@ ccm1q_scope_owner_view *ccm_get_expression_owner(
                 owner->register_set_or_grouping_key=ccm_header_grouping_key(&source_view->type_header);
             } else {
                 /* All eight copied bytes are preserved; no zero-filled header. */
-                copy_words8(&stripped_header,&source_view->type_header);
+                copy_type_header(&stripped_header,&source_view->type_header);
                 while(backend_type_class(&stripped_header)==31)
                     ccm_header_base_step(&stripped_header,&stripped_header);
                 owner->guarded_alias_class=(ccm1q_u32)backend_type_class(&stripped_header);

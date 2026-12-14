@@ -1,9 +1,9 @@
 /* Maps operator tokens to spelling or constructs the identifier from a conversion type. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "scanner_tokens.h"
 
 extern int cxx_conversion_spelling_diagnosed;
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 void cxx_spell_conversion_declarator(char *, SdsTypeHeader *);
 void cxx_spell_conversion_base_type(char *Destination, SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
@@ -64,7 +64,7 @@ void cxx_spell_operator_name(int operator_token, const SdsTypeHeader *conversion
   {
     case TOKEN_NONE:
       cxx_conversion_spelling_diagnosed = 0;
-      copy_words8((unsigned int *)&type_copy, (const unsigned int *)conversion_type);
+      copy_type_header(&type_copy, (const unsigned int *)conversion_type);
       cxx_spell_conversion_declarator(derivation_spelling, &type_copy);
       cxx_spell_conversion_base_type(base_spelling, &type_copy);
       lib_strcpy(&identifier_text, str_cxx_operator_conversion_prefix);

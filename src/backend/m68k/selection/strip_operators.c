@@ -1,10 +1,9 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 int ccm_template_error(char *Source);
 extern char str_noside[];
-int copy_words8(unsigned int *, unsigned int *);
-void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
 void strip_operators(ccm1q_expression_view *expression)
 {
   ccm1q_type_header_view saved_type;
@@ -29,9 +28,9 @@ void strip_operators(ccm1q_expression_view *expression)
       }
       else
       {
-        copy_words8((unsigned int *)&saved_type, (unsigned int *)&expression->type_header);
-        copy_words48(destination, (ccm1q_expression_view *)destination->value_or_left);
-        copy_words8((unsigned int *)&destination->type_header, (unsigned int *)&saved_type);
+        copy_type_header(&saved_type, &expression->type_header);
+        copy_expression_record(destination, (ccm1q_expression_view *)destination->value_or_left);
+        copy_type_header(&destination->type_header, &saved_type);
       }
     }
     if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_LEAF) == 0 )

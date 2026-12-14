@@ -1,5 +1,6 @@
 /* Recreates the saved parameter symbols in the active scope and queues their required destruction. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -7,7 +8,6 @@
 extern int internal_symbol_tail;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
-int copy_words8(unsigned int *, unsigned int *);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_expression_destructor_records;
 extern int cxx_temporaries_pending;
@@ -32,7 +32,7 @@ int cxx_copy_saved_argument_parameters(SdsSymbol *saved_formals)
     copied_parameter = symbol;
     symbol->flags = 328;
     copied_parameter->flags |= cursor->flags & 0x8400402;
-    copy_words8(&copied_parameter->type_header.kind_qualifiers, &cursor->type_header.kind_qualifiers);
+    copy_type_header(&copied_parameter->type_header.kind_qualifiers, &cursor->type_header.kind_qualifiers);
     copied_parameter->declaration_block_scope = (unsigned int)current_block_scope;
     if ( (copied_parameter->flags & 2) != 0 && (copied_parameter->flags & 0x8000000) == 0 )
     {

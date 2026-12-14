@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "ir_data_actions.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 extern int initializer_aggregate;
 extern int statement_kinds_seen;
 unsigned char *gensym(unsigned int);
@@ -42,7 +42,7 @@ void finish_initializer(void)
 
   if ( initializer_aggregate )
   {
-    copy_words8(&aggregate_type, (unsigned int *)(initializer_aggregate + 24));
+    copy_type_header(&aggregate_type, (unsigned int *)(initializer_aggregate + 24));
     if ( home_frames_off )
     {
       statement_kinds_seen |= 0x80u;

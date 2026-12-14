@@ -1,9 +1,9 @@
 /* Select a copy from a compatible single class-valued argument or build the selected constructor call. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_argument_tree_count(const SdsExpression *arguments);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 int is_struct_or_union_type(const SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
@@ -21,7 +21,7 @@ SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsEx
         return cxx_build_constructor_call(owner, destination_address, arguments, virtual_base_argument, check_access);
 
     SdsTypeHeader argument_type;
-    copy_words8((unsigned int *)&argument_type, (const unsigned int *)&arguments->type_header);
+    copy_type_header(&argument_type, &arguments->type_header);
     if (!cxx_is_constructed_aggregate(&argument_type) ||
         struct_descriptor(&argument_type) != (SdsTypeDescriptor *)owner) {
         if (!is_struct_or_union_type(&argument_type) || cxx_find_copy_constructor(owner) ||
@@ -32,7 +32,7 @@ SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsEx
     }
 
     /* Convert a compatible base subobject to a reference for the copy. */
-    copy_words8((unsigned int *)&argument_type, (const unsigned int *)&arguments->type_header);
+    copy_type_header(&argument_type, &arguments->type_header);
     if (struct_descriptor(&argument_type) != (SdsTypeDescriptor *)owner) {
         allocate_derivation_table((unsigned int *)&argument_type.derivation_table, 2);
         argument_type.kind_qualifiers = object_type->kind_qualifiers;

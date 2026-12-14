@@ -1,5 +1,6 @@
 /* Resolve and queue the qualified symbol for a member function address. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
@@ -9,7 +10,6 @@ extern char str_cannot_use_static_member_funct[];
 extern char str_cannot_take_address_of_destruc[];
 extern char str_cannot_use_nonstatic_member_fu[];
 int derivation_has_kind16(SdsTypeHeader *);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 char ccm_template_error(char *);
 extern char str_cxxfptr[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
@@ -39,7 +39,7 @@ void cxx_check_member_function_address(SdsExpression *function_expression, int a
   if ( symbol->record_class == SDS_SYMBOL_MEMBER )
   {
     SdsTypeHeader owner_type;
-    copy_words8((unsigned int *)&owner_type, (const unsigned int *)function_type);
+    copy_type_header(&owner_type, (const unsigned int *)function_type);
     if ( !derivation_has_kind16(&owner_type) )
     {
       if ( owner_type.derivation_index <= 0 )

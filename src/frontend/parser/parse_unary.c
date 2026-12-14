@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 #include "options_file.h"
 
@@ -22,7 +23,6 @@ extern char str_storage_class_invalid_in_type_na[];
 unsigned int parse_declared_type(SdsTypeHeader *, SdsTypeHeader *, int);
 unsigned int parse_expression(int);
 extern int identifier_pending;
-int copy_words8(unsigned int *, unsigned int *);
 unsigned int expect_token(int);
 int unget_token(void);
 int sizeof_units(SdsTypeHeader *type_header);
@@ -156,7 +156,7 @@ SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
           {
             operand = (SdsExpression *)parse_expression(operand_flags);
           }
-          copy_words8(&sizeof_type, operand);
+          copy_type_header(&sizeof_type, operand);
         }
         expect_token(TOKEN_RIGHT_PAREN);
       }
@@ -164,7 +164,7 @@ SdsExpression *parse_unary(int parse_flags, unsigned char *pending_indirection)
       {
         unget_token();
         operand = (SdsExpression *)parse_unary_value(operand_flags);
-        copy_words8(&sizeof_type, operand);
+        copy_type_header(&sizeof_type, operand);
       }
       size_value = sizeof_units(&sizeof_type);
       if ( !size_value )

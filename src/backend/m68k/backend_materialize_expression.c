@@ -1,12 +1,12 @@
 /* Materialize an operand in a frame slot when it cannot remain in its register. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 extern int allocation_size;
 int allocate_frame_slot(unsigned char *, char *Source);
 SdsExpression *frame_off(unsigned int member_offset, SdsTypeHeader *offset_type);
 int make_indirection(unsigned char *);
-void copy_words48(void *, const void *);
 SdsSpillBookkeeping *new_closed_spill(int stack_offset, int stack_delta);
 SdsSpillBookkeeping *new_open_spill(void);
 SdsExpression *backend_copy_expression_node(const void *);
@@ -50,7 +50,7 @@ void backend_materialize_expression(SdsExpression *node, int mode)
     materialized->spill_record = 0;
     if ( node->opcode == EXPR_REGISTER && node->value_or_left == (unsigned int)-1 )
     {
-      copy_words48(node, materialized);
+      copy_expression_record(node, materialized);
       new_closed_spill(stack_offset, stack_delta);
     }
     else
@@ -59,7 +59,7 @@ void backend_materialize_expression(SdsExpression *node, int mode)
       materialized->spill_record = record;
       node_copy = backend_copy_expression_node(node);
       spill_assignment = (const void *)make_node(EXPR_ASSIGN, (int)materialized, (int)node_copy, (int)&slot_type);
-      copy_words48(node, spill_assignment);
+      copy_expression_record(node, spill_assignment);
       select_section(0);
       before_position = begin_drop_region();
       crunch((int)node, 0, 80, 0, 0, 0);

@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 #include "switch_strategy.h"
 
 int enum_kind_code(SdsTypeHeader *type_header);
 SdsExpression *copy_expression_tree(unsigned int *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
 unsigned int t_gror(SdsTypeHeader *type_header, int);
 SdsExpression *backend_copy_expression_node(const void *);
 SdsExpression *make_typed_constant(unsigned int, unsigned int *);
@@ -38,7 +38,7 @@ int switch_prepare(SdsSourceFlowBlock *block, unsigned int *base_out, int *bias_
     target_type.derivation_count = 0;
     tree_copy = copy_expression_tree((unsigned int *)destination);
     source = (ccm1q_expression_view *)backend_convert_expression_type(tree_copy, &target_type);
-    copy_words48((ccm1q_expression_view *)destination, source);
+    copy_expression_record((ccm1q_expression_view *)destination, source);
     type_header = destination;
   }
   type_header->kind_qualifiers |= CCM1Q_TYPE_UNSIGNED;

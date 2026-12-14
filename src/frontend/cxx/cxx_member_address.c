@@ -1,17 +1,16 @@
 /* Builds an address expression for a class lvalue or both branches of a conditional lvalue. A temporary preserves the side effects of a shared address operand. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int cxx_is_class_conditional(const SdsExpression *);
 int make_temporary(SdsTypeHeader *);
 unsigned short *copy_expression_tree(unsigned int *);
 SdsExpression *make_assignment(int, unsigned char *, SdsExpression *);
 int make_comma_expression(int, unsigned char *, unsigned char *);
-void copy_words48(unsigned int *, const unsigned int *);
 SdsExpression *backend_convert_expression_type(SdsExpression *, SdsTypeHeader *);
 int has_side_effects(int);
 int cxx_note_addressed_symbol(SdsExpression *, int);
@@ -28,7 +27,7 @@ SdsExpression *cxx_member_address(SdsExpression *expression)
       return make_address_of_function((int)expression);
     expression->high_word_or_right = (unsigned int)cxx_member_address((SdsExpression *)expression->high_word_or_right);
     expression->flags_or_third = (unsigned int)cxx_member_address((SdsExpression *)expression->flags_or_third);
-    copy_words8((unsigned int *)&pointer_type, (const unsigned int *)&expression->type_header);
+    copy_type_header(&pointer_type, &expression->type_header);
     make_pointer_type(&pointer_type, &expression->type_header);
     return expression;
   }
@@ -42,7 +41,7 @@ SdsExpression *cxx_member_address(SdsExpression *expression)
     SdsExpression *assignment = make_assignment(EXPR_ASSIGN, temporary_copy, address_copy);
     SdsExpression *sequence = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)assignment, (unsigned char *)temporary);
     /* Keep the shared node address when replacing its contents. */
-    copy_words48((unsigned int *)address, (const unsigned int *)sequence);
+    copy_expression_record((unsigned int *)address, (const unsigned int *)sequence);
     address = (SdsExpression *)copy_expression_tree((unsigned int *)temporary);
   }
   else

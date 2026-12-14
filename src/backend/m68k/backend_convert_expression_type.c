@@ -2,11 +2,11 @@
  * Convert the value arms of a conditional independently. Fold constants in
  * their encoded integer or floating form before emitting a runtime cast. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
 extern char address_conversion;
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *decay_operand(SdsExpression *source);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int type_base_code(SdsTypeHeader *type_header);
@@ -45,7 +45,6 @@ void normalize_constant(SdsExpression *node);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
 int register_class_fits(SdsTypeHeader *type_header, SdsExpression *node);
 SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second);
-void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 int low_part_offset(SdsTypeHeader *narrow_type, SdsTypeHeader *wide_type);
 SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
@@ -117,9 +116,9 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
     node->high_word_or_right = (unsigned int)then_value;
     node->flags_or_third = (unsigned int)else_value;
     if ( then_value )
-      copy_words8(type_header, then_value);
+      copy_type_header(type_header, then_value);
     else
-      copy_words8(type_header, else_value);
+      copy_type_header(type_header, else_value);
     return node;
   }
   else
@@ -183,7 +182,7 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 convert_pointer_type:
               if ( !types_compatible(target_type, type_header) )
                 return make_unary_node(EXPR_CONVERT, (unsigned int)node, target_type);
-              copy_words8(node, target_type);
+              copy_type_header(node, target_type);
               return node;
             }
           }
@@ -217,7 +216,7 @@ convert_pointer_type:
                   type_header = &node->type_header;
                   target_pointer_class = backend_type_class(target_type);
                   fold_constant_to_pointer_class(&node->value_or_left, target_pointer_class);
-                  copy_words8(type_header, target_type);
+                  copy_type_header(type_header, target_type);
                   return node;
                 case 6:
                 case 7:
@@ -253,7 +252,7 @@ report_invalid_float_pointer_conversion:
                   goto convert_pointer_type;
                 type_header = &node->type_header;
                 node->opcode = EXPR_VOID;
-                copy_words8(type_header, target_type);
+                copy_type_header(type_header, target_type);
                 return node;
               case 2:
               case 3:
@@ -301,7 +300,7 @@ round_to_target_float_width:
                   default:
                     break;
                 }
-                copy_words8(node, target_type);
+                copy_type_header(node, target_type);
                 return node;
               case 9:
                 target_base = enum_kind_code(target_type) & 0xF;
@@ -349,13 +348,13 @@ convert_by_node_opcode:
                                                                8 * target_size,
                                                                target_signed);
                         node->value_or_left = folded_value;
-                        copy_words8(type_header, target_type);
+                        copy_type_header(type_header, target_type);
                         converted_node = node;
                         break;
                       case EXPR_REGISTER:
                         if ( !register_class_fits(target_type, node) )
                           goto convert_pointer_type;
-                        copy_words8(node, target_type);
+                        copy_type_header(node, target_type);
                         converted_node = node;
                         break;
                       case EXPR_NEGATE:
@@ -379,33 +378,33 @@ convert_by_node_opcode:
                             converted_right = backend_convert_expression_type((SdsExpression *)node->high_word_or_right, &work_type);
                             inner_node = make_binary_folded(opcode, inner_node, converted_right);
                             type_header = &node->type_header;
-                            copy_words48((ccm1q_expression_view *)node, (const ccm1q_expression_view *)inner_node);
+                            copy_expression_record((ccm1q_expression_view *)node, (const ccm1q_expression_view *)inner_node);
                           }
-                          copy_words8(type_header, &work_type);
+                          copy_type_header(type_header, &work_type);
                         }
                         goto convert_pointer_type;
                       case EXPR_INDIRECTION:
                         target_size = low_part_offset(target_type, type_header);
                         if ( target_size < 0 )
                           goto convert_pointer_type;
-                        copy_words8(&work_type, &((SdsExpression *)node->value_or_left)->type_header);
+                        copy_type_header(&work_type, &((SdsExpression *)node->value_or_left)->type_header);
                         inner_node = make_typed_constant(target_size, &work_type);
                         work_type.kind_qualifiers = CCM1Q_TYPE_KIND_UNSPECIFIED;
                         work_type.derivation_count = 1;
                         work_type.derivation_index = -4;
                         type_header = &node->type_header;
-                        copy_words8((unsigned int *)node->value_or_left, &work_type);
+                        copy_type_header((unsigned int *)node->value_or_left, &work_type);
                         inner_node = make_addition_expression((SdsExpression *)node->value_or_left, inner_node);
                         type_header = &node->type_header;
                         node->value_or_left = (unsigned int)inner_node;
-                        copy_words8(type_header, target_type);
+                        copy_type_header(type_header, target_type);
                         converted_node = node;
                         break;
                       case EXPR_CONVERT:
                         if ( ccm_type_widths[source_base] > target_size )
                         {
                           inner_node = (SdsExpression *)node->value_or_left;
-                          copy_words8(&work_type, inner_node);
+                          copy_type_header(&work_type, inner_node);
                           if ( !ccm_header_is_integer(&work_type) || header_is_bit_field(&work_type) )
                           {
                             type_header = &node->type_header;
@@ -436,7 +435,7 @@ convert_by_node_opcode:
                           work_type = (SdsTypeHeader){.kind_qualifiers = target_base | target_type->kind_qualifiers & CCM1Q_TYPE_UNSIGNED};
                           type_header = &node->type_header;
                           node->opcode = EXPR_MULTIPLY;
-                          copy_words8(type_header, &work_type);
+                          copy_type_header(type_header, &work_type);
                         }
                         goto convert_pointer_type;
                       default:
@@ -459,7 +458,7 @@ convert_by_node_opcode:
                     pointer_fold_size = target_size;
                     pointer_constant_class = backend_type_class(&node->type_header);
                     fold_pointer_constant(&node->value_or_left, pointer_constant_class, pointer_fold_size);
-                    copy_words8(type_header, target_type);
+                    copy_type_header(type_header, target_type);
                     normalize_constant((SdsExpression *)type_header);
                     converted_node = node;
                     break;

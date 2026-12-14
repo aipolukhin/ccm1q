@@ -1,5 +1,6 @@
 /* Scans a function body, records the inline candidate and restores the enclosing function and parser state. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "ir_actions.h"
 #include "goto_labels.h"
 #include "symbol_lookup.h"
@@ -19,7 +20,6 @@ extern char identifier_text;
 extern int function_call_count;
 extern int block_nesting_depth;
 extern short scope_initializer_counts[64];
-int copy_words8(unsigned int *, unsigned int *);
 extern SdsTypeHeader function_type;
 
 extern int current_block;
@@ -159,7 +159,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
   do
     saved_function_state.initializer_counts[block_nesting_depth] = scope_initializer_counts[block_nesting_depth];
   while ( block_nesting_depth-- );
-  copy_words8(&saved_function_state.type.kind_qualifiers, &function_type.kind_qualifiers);
+  copy_type_header(&saved_function_state.type.kind_qualifiers, &function_type.kind_qualifiers);
   save_action_context((SdsBasicBlock *)current_block, &saved_action_context);
   node_allocate(&output);
   if ( definition_token == 77 )
@@ -231,7 +231,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
       symbol = cursor;
       cursor->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
     }
-    copy_words8(&comparison_type, &symbol->type_header.kind_qualifiers);
+    copy_type_header(&comparison_type, &symbol->type_header.kind_qualifiers);
     parameter_flags = allocate_member_offset(&allocation_size, &comparison_type, 3, (void **)&cursor);
     symbol = cursor;
   }
@@ -250,7 +250,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
         cursor->flags |= 1u;
         needs_redeclaration_fixup = 1;
       }
-      copy_words8(&comparison_type, &symbol->type_header.kind_qualifiers);
+      copy_type_header(&comparison_type, &symbol->type_header.kind_qualifiers);
       if ( !types_assignable(&function_type, &comparison_type, 1) )
         goto incompatible_prototype;
       prior_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&comparison_type);
@@ -278,7 +278,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
     }
     else
     {
-      copy_words8(&comparison_type, &symbol->type_header.kind_qualifiers);
+      copy_type_header(&comparison_type, &symbol->type_header.kind_qualifiers);
       if ( (symbol->record_class == 16 || symbol->record_class == 8)
         && header_is_function(&comparison_type)
         && !types_assignable(&function_type, &comparison_type, 1) )
@@ -303,7 +303,7 @@ finish_function_declaration:
     if ( cxx_compare_function_types(definition_type, &cxx_function_record->type_header, 0, 0) )
       ccm_raw_template_message(str_function_definition_not_same_as_d_2);
     else
-      copy_words8(&cxx_function_record->type_header.kind_qualifiers, definition_type);
+      copy_type_header(&cxx_function_record->type_header.kind_qualifiers, definition_type);
     if ( (cxx_function_record->flags & 0x4000) == 0 && cursor && cursor->record_class == 1 )
       ccm_raw_template_message(str_function_called_before_defined_a);
     cxx_function_record->flags |= 0x4000u;
@@ -330,7 +330,7 @@ finish_function_declaration:
   symbol->flags |= 0x4009u;
   if ( function_label )
     *nominal_record_label_slot(symbol) = function_label;
-  copy_words8(&symbol->type_header.kind_qualifiers, &function_type);
+  copy_type_header(&symbol->type_header.kind_qualifiers, &function_type);
   symbol->saved_token_position = token_position;
   labels_used = 1;
   symbol->payload = cxx_saved_inline_count;
@@ -428,7 +428,7 @@ finish_function_declaration:
   }
   /* Restore the action stream and parser state of the enclosing definition. */
   restore_action_context((SdsBasicBlock *)current_block, &saved_action_context);
-  copy_words8(&function_type.kind_qualifiers, &saved_function_state.type.kind_qualifiers);
+  copy_type_header(&function_type.kind_qualifiers, &saved_function_state.type.kind_qualifiers);
   block_nesting_depth = saved_nesting_depth;
   do
     scope_initializer_counts[saved_nesting_depth] = saved_function_state.initializer_counts[saved_nesting_depth];

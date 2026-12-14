@@ -1,11 +1,11 @@
 /* Build an integer-valued comparison and fold cases that can be decided while
  * preserving operand effects. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "expression_operands.h"
 
 unsigned char *decay_operand(unsigned char *);
-int copy_words8(unsigned int *, unsigned int *);
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 int integer_kind_code(SdsTypeHeader *type_header);
 char narrow_comparison_type(unsigned char *, int, int, char);
@@ -148,7 +148,7 @@ convert_comparison_operands:
           left_operand = right_operand;
           right_operand = comma_swap_operand;
         }
-        copy_words8(right_operand, int_type_header);
+        copy_type_header(right_operand, int_type_header);
         return make_comma_expression(EXPR_COMMA, left_operand, right_operand);
       }
       else if ( !expression_is_literal(left_node)
@@ -219,7 +219,7 @@ convert_comparison_operands:
           }
         }
         left_node->value_or_left = folded_result;
-        copy_words8(left_node, int_type_header);
+        copy_type_header(left_node, int_type_header);
         return left_operand;
       }
     }
@@ -235,7 +235,7 @@ convert_comparison_operands:
     if ( header_is_pointer(&left_type) )
     {
       address_integer_type = integer_type_like(&left_type, 0);
-      copy_words8(&common_type, &left_type);
+      copy_type_header(&common_type, &left_type);
       left_operand = convert_for_address(left_operand, address_integer_type);
     }
     else if ( ccm_header_is_integer(&left_type) )

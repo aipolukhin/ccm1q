@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 
 int *new_scoped_symbol(int *, char *, char);
@@ -6,7 +7,6 @@ extern char cxx_member_pointer_record_name[];
 short push_new_scope(void);
 char *lib_strcpy(char *, const char *);
 extern char identifier_text;
-int copy_words8(unsigned int *, unsigned int *);
 int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
 int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
 void advance_scope_stack(void);
@@ -30,7 +30,7 @@ SdsDerivationEntry *cxx_make_member_pointer_record(
   {
     SdsTypeHeader member_type;
     lib_strcpy(&identifier_text, field_names[field]);
-    copy_words8((unsigned int *)&member_type, (unsigned int *)field_types[field]);
+    copy_type_header(&member_type, (unsigned int *)field_types[field]);
     SdsSymbol *member = (SdsSymbol *)
         add_member_symbol((SdsSymbol *)record_address, &member_type, 0);
     int byte_offset = allocate_member_offset(&byte_count, &member_type, 5, 0);

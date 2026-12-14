@@ -1,9 +1,9 @@
 /* Builds constructor expressions for an object declaration and calls the destruction bookkeeping for its scope. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 extern SdsSymbol *cxx_current_class;
 extern SdsClassLookupState name_lookup_cache;
 extern int cxx_explicit_scope;
@@ -54,7 +54,7 @@ int cxx_initialize_declared_object(SdsSymbol *declared_record, int scope_kind)
   SdsSymbol *descriptor;
   SdsSymbol *member_record;
 
-  copy_words8((unsigned int *)&type_header, (const unsigned int *)&declared_record->type_header);
+  copy_type_header(&type_header, &declared_record->type_header);
   saved_current_class = cxx_current_class;
   /* At the outermost lookup level, use the scope header entry. */
   if ( !cxx_current_class && cxx_explicit_scope && name_lookup_cache.depth >= 0 )

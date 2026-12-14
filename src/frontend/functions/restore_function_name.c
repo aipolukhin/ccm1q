@@ -1,5 +1,6 @@
 /* Restore the function name and C++ lookup state saved by the declarator. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
 
@@ -10,7 +11,6 @@ extern int cxx_lookup_pending;
 extern int cxx_scope_qualifier;
 extern int cxx_operator_symbol;
 extern SdsClassLookupState name_lookup_cache;
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 extern SdsTypeHeader cxx_operator_type;
 int restore_function_name(int saved_address)
 {
@@ -25,6 +25,6 @@ int restore_function_name(int saved_address)
     cxx_operator_symbol = saved->operator_symbol;
     int copy_result = cxx_copy_lookup_state(&name_lookup_cache, &saved->lookup_cache);
     if (cxx_scope_qualifier && !cxx_operator_symbol)
-        return copy_words8((unsigned int *)&cxx_operator_type, (const unsigned int *)&saved->operator_type);
+        return copy_type_header(&cxx_operator_type, &saved->operator_type);
     return copy_result;
 }

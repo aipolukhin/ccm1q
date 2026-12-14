@@ -1,5 +1,6 @@
 /* Collects call argument nodes, resolves overloads and default arguments, and builds the implicit object or virtual dispatch operand. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -21,7 +22,6 @@ SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int l
 SdsSymbol *cxx_choose_overload_candidate(int *candidate_count, int supplied_arguments, SdsNameListBlock *head, SdsExpression *const *argument_nodes, char *const *conversion_rank_rows, SdsSymbol *base_record);
 char cxx_report_qualified_call_error(SdsSymbol *, char *, SdsTypeHeader *);
 extern char str_call_to_function_is_ambiguo[];
-int copy_words8(unsigned int *, unsigned int *);
 int ccm_template_error(char *Source);
 extern char str_cxxcall_local[];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -204,17 +204,17 @@ search_overload_group:
         candidate_count = -1;
       }
     }
-    copy_words8(&type_header, &symbol->type_header.kind_qualifiers);
+    copy_type_header(&type_header, &symbol->type_header.kind_qualifiers);
     if ( flags == 4 )
     {
-      copy_words8(&destination, &symbol->type_header.kind_qualifiers);
+      copy_type_header(&destination, &symbol->type_header.kind_qualifiers);
       symbol = find_symbol_of_type(SDS_LOOKUP_FILE_SCOPE_ONLY, &destination);
       if ( !symbol )
         ccm_template_error(str_cxxcall_local);
     }
     if ( *selected_symbol != symbol )
     {
-      copy_words8(callee_type, &type_header);
+      copy_type_header(callee_type, &type_header);
       i = (SdsExpression *)callee_node->value_or_left;
       i->value_or_left = (unsigned int)symbol;
       make_pointer_type(&type_header, &i->type_header);
@@ -225,7 +225,7 @@ search_overload_group:
   candidate_count = header_is_function(&(*selected_symbol)->type_header)
      && (record = (SdsSymbol *)ccm_function_descriptor(&(*selected_symbol)->type_header)) != 0
      && (record->parameter_flags & SDS_NOMINAL_UNCHECKED_PARAMETERS) != 0;
-  copy_words8(&type_header, &(*selected_symbol)->type_header.kind_qualifiers);
+  copy_type_header(&type_header, &(*selected_symbol)->type_header.kind_qualifiers);
 count_formal_parameters:
   formal_count = cxx_count_function_parameters((int *)&flags, &type_header, 8u);
   if ( formal_count < 0 )
@@ -313,7 +313,7 @@ count_formal_parameters:
       }
       byte_offset = cxx_vtable_pointer_offset(record);
       i = (SdsExpression *)callee_node->value_or_left;
-      copy_words8(&method_type, i);
+      copy_type_header(&method_type, i);
       make_pointer_type(&method_type, &type_header);
       destination.kind_qualifiers = CCM1Q_TYPE_KIND_LONG;
       destination.derivation_count = 0;
@@ -368,7 +368,7 @@ finish_call_resolution:
       unknown_formal_entry = cxx_unknown_formal_derivation();
       set_derivation_at(&destination, 0, SDS_DERIVATION_FUNCTION,
                         ((const SdsDerivationEntry *)unknown_formal_entry)->polymorphic_payload);
-      copy_words8(callee_type, &destination);
+      copy_type_header(callee_type, &destination);
     }
     (*selected_symbol)->flags |= 0x10000u;
     if ( !candidate_count )

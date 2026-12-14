@@ -1,8 +1,8 @@
 /* Checks an aggregate, its bases and its members for assignment that needs a synthesized class copy operation. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -19,7 +19,7 @@ int cxx_subobject_requires_copy_assignment(const SdsTypeHeader *declared_type)
   SdsSymbol *descriptor;
   SdsSymbol *record;
 
-  copy_words8((unsigned int *)&type_header, (const unsigned int *)declared_type);
+  copy_type_header(&type_header, (const unsigned int *)declared_type);
   while ( ccm_derivation_kind(&type_header) == 3 )
     ccm_header_base_step(&type_header, &type_header);
   if ( is_struct_or_union_type(&type_header) )

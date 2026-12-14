@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "expression_evaluation.h"
 #include "fold_analysis.h"
 #include "ir_action_codes.h"
 #include "options_file.h"
 
-void copy_words48(unsigned int *destination, const unsigned int *source);
 int lib_printf(const char *format, ...);
 extern char str_fold_intermediate_en[];
 int print_hex_word(FILE *stream, int word);
@@ -20,7 +20,7 @@ int fold_intermediate(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
                       SdsExpression *assignment, SdsExpression *destination,
                       unsigned int *changed)
 {
-  copy_words48((unsigned int *)destination, (const unsigned int *)assignment->high_word_or_right);
+  copy_expression_record((unsigned int *)destination, (const unsigned int *)assignment->high_word_or_right);
   SdsAction *action = definition->action_or_context;
   action->kind = SDS_ACTION_ELIDED_EXPRESSION;
   mark_label_flag2(block, definition);

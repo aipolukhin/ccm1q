@@ -1,12 +1,12 @@
 /* Creates an optional temporary definition, prepares the global function context and compiles the generated body through its callback. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "nominal_record_fields.h"
 #include "symbol_lookup.h"
 
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 extern SdsSymbol *cxx_function_record;
 char dofunc(SdsTypeHeader *, int, int (*)(int));
 char cxx_compile_synthesized_function(int create_temporary_definition, int mark_definition, SdsSymbol *function_record, SdsDerivationEntry *formal_derivation, int (*emit_body)(int))
@@ -23,7 +23,7 @@ char cxx_compile_synthesized_function(int create_temporary_definition, int mark_
   {
     lib_strcpy(&identifier_text, function_record->name);
     definition_symbol = (SdsSymbol *)*ccm_create_internal_symbol((unsigned int *)&temporary_symbol, &identifier_text, 82, 0);
-    copy_words8((unsigned int *)&definition_symbol->type_header, (const unsigned int *)&function_type);
+    copy_type_header(&definition_symbol->type_header, &function_type);
     *nominal_record_label_slot(definition_symbol) = *nominal_record_label_slot(function_record);
     function_record->flags |= 8u;
     function_record = temporary_symbol;

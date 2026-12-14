@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "compiler_operators.h"
 
 int ccm_template_error(char *Source);
 extern char str_trkenr[];
-int copy_words8(unsigned int *, unsigned int *);
 extern SdsReuseEntry *reuse_entries;
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
@@ -27,7 +27,7 @@ SdsExpression *trkenr_value(int register_node)
   if ( ((const SdsExpression *)register_node)->opcode != EXPR_REGISTER )
     ccm_template_error(str_trkenr);
   node_register = node_words[7];
-  copy_words8(&node_type, node_words);
+  copy_type_header(&node_type, node_words);
   for ( entry = reuse_entries; ; entry = entry->next )
   {
     if ( !entry )
@@ -44,6 +44,6 @@ SdsExpression *trkenr_value(int register_node)
   }
   clone = backend_clone_expression_form(&found_entry->expression->type_header.kind_qualifiers, 1);
   if ( clone )
-    copy_words8(clone, &node_type);
+    copy_type_header(clone, &node_type);
   return clone;
 }

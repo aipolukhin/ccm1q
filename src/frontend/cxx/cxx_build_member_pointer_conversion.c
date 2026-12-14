@@ -1,5 +1,6 @@
 /* Updates the stored fields of a member pointer and builds the null-preserving or virtual-base conversion sequence. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -25,7 +26,6 @@ SdsExpression *make_conditional(SdsExpression *, SdsExpression *node, SdsExpress
 SdsExpression *make_comma_expression(int, SdsExpression *, SdsExpression *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *, SdsSymbol *, SdsSymbol *, SdsTypeHeader *);
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *backend_copy_expression_node(const void *);
 SdsExpression *cxx_build_member_pointer_conversion(SdsExpression *operand, SdsSymbol *source_class, SdsSymbol *target_class, unsigned int first_adjustment, unsigned int second_adjustment, int conversion_mode);
 
@@ -209,14 +209,14 @@ SdsExpression *cxx_build_member_pointer_conversion(
   else
   {
     temporary = make_temporary(sizeof_result_type);
-    copy_words8(&field_pointer_type, operand);
+    copy_type_header(&field_pointer_type, operand);
     untyped_operand = backend_copy_expression_node(operand);
-    copy_words8(untyped_operand, sizeof_result_type);
+    copy_type_header(untyped_operand, sizeof_result_type);
     adjustment_constant = make_typed_constant(first_adjustment, sizeof_result_type);
     adjusted_value = (SdsExpression *)make_addition_expression((ccm1q_expression_view *)untyped_operand, (ccm1q_expression_view *)adjustment_constant);
     simple_assignment = make_assignment(EXPR_ASSIGN, temporary, adjusted_value);
     temporary = copy_expression_tree(temporary);
-    copy_words8(temporary, &field_pointer_type);
+    copy_type_header(temporary, &field_pointer_type);
     return make_comma_expression(EXPR_COMMA, simple_assignment, temporary);
   }
 }

@@ -1,10 +1,10 @@
 /* Lower an indirect member reference or constant symbol for the backend. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
 SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 SdsExpression *make_typed_constant(unsigned int, unsigned int *);
 extern char second_frame_used;
 int derivation_has_kind16(SdsTypeHeader *type_header);
@@ -38,7 +38,7 @@ void cxx_normalize_member_or_constant_operand(SdsExpression **operand_slot)
   if ( symbol->record_class == SDS_SYMBOL_INTEGRAL_CONSTANT )
   {
     SdsTypeHeader type;
-    copy_words8((unsigned int *)&type, (const unsigned int *)&symbol->type_header);
+    copy_type_header(&type, &symbol->type_header);
     *operand_slot = make_typed_constant(symbol->payload, (unsigned int *)&type);
   }
 }

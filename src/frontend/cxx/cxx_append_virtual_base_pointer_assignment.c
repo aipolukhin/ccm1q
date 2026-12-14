@@ -1,8 +1,8 @@
 /* Builds and appends the virtual base pointer assignment at the computed subobject offset. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int cxx_copy_stable_object_expression(int);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
@@ -27,7 +27,7 @@ void cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chai
   SdsTypeHeader type_header;
   SdsSymbol *virtual_base_member;
 
-  copy_words8(&type_header, virtual_base_type_header);
+  copy_type_header(&type_header, virtual_base_type_header);
   make_pointer_type(&type_header, &destination);
   base_offset_object = (SdsExpression *)cxx_copy_stable_object_expression(object_expression);
   offset_argument_pair = (SdsExpression *)cxx_make_offset_argument_pair(base_offset_object, byte_offset, &destination);

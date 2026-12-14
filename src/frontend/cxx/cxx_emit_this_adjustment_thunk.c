@@ -1,5 +1,6 @@
 /* Builds the adjustment-helper call for a method symbol and compiles it as a synthesized function. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
@@ -16,7 +17,6 @@ int ccm_find_internal_symbol(char);
 short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_adjustment_helper_first_parameter[4];
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 extern SdsTypeHeader *sizeof_result_type;
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_adjustment_helper_second_parameter[8];
@@ -75,14 +75,14 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
     push_numbered_scope();
     ccm_create_internal_symbol((int *)&formal_cursor, 0, SDS_SYMBOL_FORMAL_LIST, 0);
     symbol_view = (SdsSymbol *)*ccm_create_internal_symbol(&adjustment_helper, str_adjustment_helper_first_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
-    copy_words8((unsigned int *)&symbol_view->type_header, (const unsigned int *)sizeof_result_type);
+    copy_type_header(&symbol_view->type_header, (const unsigned int *)sizeof_result_type);
     allocate_member_offset(&argument_bytes, sizeof_result_type, 3, 0);
     symbol_view = (SdsSymbol *)*ccm_create_internal_symbol(&adjustment_helper, str_adjustment_helper_second_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
     result_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
     result_type.derivation_count = 2;
     result_type.derivation_table = cxx_default_function_derivation_table();
     result_type.derivation_index = -4;
-    copy_words8((unsigned int *)&symbol_view->type_header, (const unsigned int *)&result_type);
+    copy_type_header(&symbol_view->type_header, &result_type);
     allocate_member_offset(&argument_bytes, &result_type, 3, 0);
     ccm_create_internal_symbol(&adjustment_helper, 0, SDS_SYMBOL_FORMAL_END, 0);
     advance_counter();

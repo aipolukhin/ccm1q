@@ -1,5 +1,6 @@
 /* Assigns virtual base and member offsets, synthesizes the needed copy declaration, and updates the class flags for the selected member-pointer representation. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -23,7 +24,6 @@ SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, i
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_operator_2[];
-int copy_words8(unsigned int *, unsigned int *);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 int cxx_subobjects_can_copy_const(SdsSymbol *class_record, int assignment_operation);
 extern SdsNameListBlock *cxx_pending_names_count[17];
@@ -116,7 +116,7 @@ void cxx_complete_virtual_class_layout(SdsSymbol *defining_class)
         member_record = (SdsSymbol *)*ccm_create_internal_symbol((int *)&cursor, str_operator_2, SDS_SYMBOL_MEMBER, 0);
         member_record->payload = 0x200000;
         member_record->flags |= 0x4004008u;
-        copy_words8(&member_record->type_header.kind_qualifiers, &type_header);
+        copy_type_header(&member_record->type_header.kind_qualifiers, &type_header);
         if ( cxx_subobjects_can_copy_const(defining_class, 1) )
         {
           cursor = (SdsSymbol *)ccm_function_descriptor(&type_header);

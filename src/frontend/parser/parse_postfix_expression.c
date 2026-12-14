@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "frontend_scope.h"
 #include "symbol_lookup.h"
 #include "compiler_operators.h"
@@ -73,7 +74,6 @@ int derivation_has_kind8(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *);
-int copy_words8(unsigned int *, unsigned int *);
 int ccm_find_internal_symbol(char);
 int make_register_node(int, unsigned int *);
 int make_typed_constant(int, unsigned int *);
@@ -480,12 +480,12 @@ finish_primary_expression:
                 cxx_push_class_scope(&name_lookup_cache, (SdsSymbol *)cxx_descriptor);
 lookup_qualified_identifier:
                 cxx_prefix_scope_to_identifier(&name_lookup_cache);
-                copy_words8(&destination, (unsigned int *)&found_symbol->type_header);
+                copy_type_header(&destination, &found_symbol->type_header);
                 found_symbol = (SdsSymbol *)ccm_find_internal_symbol(name_lookup_cache.scopes[0]->lookup_scope == 0 ? 0 : 4);
                 if ( !found_symbol || (unsigned char)found_symbol->record_class != SDS_SYMBOL_INTEGRAL_CONSTANT )
                 {
                   if ( found_symbol )
-                    copy_words8(&destination, (unsigned int *)&found_symbol->type_header);
+                    copy_type_header(&destination, &found_symbol->type_header);
                   found_symbol = declare_implicit_symbol(&destination, parse_flags & 4, 1);
                 }
 dispatch_identifier_use:
@@ -519,12 +519,12 @@ dispatch_identifier_use:
                         symbol_record = found_symbol;
                       }
 build_typed_constant:
-                      copy_words8(&destination, (unsigned int *)&symbol_record->type_header);
+                      copy_type_header(&destination, &symbol_record->type_header);
                       source = (SdsTypeHeader *)make_typed_constant(symbol_record->payload, int_type_header);
                       type_header = source;
                       if ( compiler_options.dialect )
                       {
-                        copy_words8(type_header, &destination);
+                        copy_type_header(type_header, &destination);
                       }
                       else
                       {
@@ -579,7 +579,7 @@ select_function_or_union_reference:
                     if ( (symbol_record->flags & SDS_SYMBOL_INTERNAL_LINKAGE) != 0 )
                     {
 build_symbol_reference:
-                      copy_words8(&destination, (unsigned int *)&symbol_record->type_header);
+                      copy_type_header(&destination, &symbol_record->type_header);
                       source = (SdsTypeHeader *)make_symbol_reference((int)found_symbol, &destination, 0);
                       *pending_indirection = 1;
                     }
@@ -624,7 +624,7 @@ set_implicit_call_object:
                 {
                   cxx_descriptor = (SdsTypeHeader *)name_lookup_cache.scopes[name_lookup_cache.depth - 1];
                 }
-                copy_words8(&destination, (unsigned int *)&found_symbol->type_header);
+                copy_type_header(&destination, &found_symbol->type_header);
                 source = (SdsTypeHeader *)make_symbol_reference((int)found_symbol, &destination, 0);
                 cxx_bind_member_function(source, &destination, (SdsSymbol *)cxx_descriptor);
                 ccm_header_base_step(&destination, source);
@@ -646,7 +646,7 @@ set_implicit_call_object:
                 source->kind_qualifiers = CCM1Q_TYPE_KIND_UNSPECIFIED;
                 type_header->derivation_count = 1;
                 type_header->derivation_index = -4;
-                copy_words8(&member_type, (unsigned int *)&found_symbol->type_header);
+                copy_type_header(&member_type, &found_symbol->type_header);
                 if ( ccm_qualifier_test(&destination, 0x40u, 1u) )
                   add_type_qualifier(&member_type, 64, 1);
                 if ( ccm_qualifier_test(&destination, 0x80u, 2u) )
@@ -818,9 +818,9 @@ record_identifier_reference:
         }
         else
         {
-          copy_words8(&target_type, type_header);
+          copy_type_header(&target_type, type_header);
           target_type.kind_qualifiers = char_kind_code;
-          copy_words8(&char_constant_type, type_header);
+          copy_type_header(&char_constant_type, type_header);
           source = (SdsTypeHeader *)backend_convert_expression_type((SdsExpression *)source, &target_type);
           source = (SdsTypeHeader *)backend_convert_expression_type((SdsExpression *)source, &char_constant_type);
           type_header = source;

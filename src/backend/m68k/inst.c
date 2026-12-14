@@ -1,5 +1,6 @@
 /* Match instruction rules for the entire expression and materialize deferred operands. */
 #include "ccm_backend_views.h"
+#include "record_copy.h"
 #include "template_output.h"
 #include "register_reuse.h"
 #include "m68k_selection.h"
@@ -20,8 +21,6 @@ extern char str_inst_0[];
 extern short register_type_class_masks[];
 int backend_type_class(SdsTypeHeader *node_or_type_view);
 int backend_query_type_selector(SdsTypeHeader *node_or_type_view);
-int copy_words8(unsigned int *, unsigned int *);
-void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *saved_assignment_source);
 extern unsigned int register_masks[24];
 extern int registers_taken;
 extern int backend_context_register_mask;
@@ -202,9 +201,9 @@ int inst(
         && (register_masks[(int)BACKEND_LEFT_WORD(node_or_type_view)] & registers_taken) == 0 )
       {
         node_or_type_view = &node->type_header;
-        copy_words8(left_header_words, node);
-        copy_words48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)right_node);
-        copy_words8(node_or_type_view, left_header_words);
+        copy_type_header(left_header_words, node);
+        copy_expression_record((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)right_node);
+        copy_type_header(node_or_type_view, left_header_words);
         return 1;
       }
     }
@@ -260,7 +259,7 @@ int inst(
     {
       left_operand_text = backend_save_operand_text(backend_operand_text);
       left_operand_mask = backend_operand_mask;
-      copy_words8(left_header_words, backend_operand_header_words);
+      copy_type_header(left_header_words, backend_operand_header_words);
       left_score = (SdsMatchScore){.affinity = 1};
     }
     else
@@ -292,7 +291,7 @@ int inst(
       {
         right_operand_text = backend_save_operand_text(backend_operand_text);
         right_operand_mask = backend_operand_mask;
-        copy_words8(right_header_words, backend_operand_header_words);
+        copy_type_header(right_header_words, backend_operand_header_words);
         right_score = (SdsMatchScore){.affinity = 1};
       }
       else
@@ -335,8 +334,8 @@ int inst(
         if ( compiler_options.trace_instruction_selection )
           lib_printf(str_inst_using_plate_0x_rbusy_0x, candidate_rule, ccm_busy_register_mask);
         node_replaced = 0;
-        copy_words8(&left_operand_type, left_header_words);
-        copy_words8(&right_operand_type, right_header_words);
+        copy_type_header(&left_operand_type, left_header_words);
+        copy_type_header(&right_operand_type, right_header_words);
         close_call_spills(node);
         preserved_register_mask = backend_expand_rule_template(
                                                        candidate_rule,
@@ -408,9 +407,9 @@ int inst(
                 backend_release_operand_text((int)left_operand_text);
                 ccm_release_tree_registers((int)left_node);
                 node_or_type_view = &node->type_header;
-                copy_words8(left_header_words, node);
-                copy_words48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)right_node);
-                copy_words8(node_or_type_view, left_header_words);
+                copy_type_header(left_header_words, node);
+                copy_expression_record((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)right_node);
+                copy_type_header(node_or_type_view, left_header_words);
 return_after_node_replacement:
                 backend_context_register_mask = 0;
                 if ( compiler_options.trace_instruction_selection )
@@ -458,9 +457,9 @@ return_after_node_replacement:
         {
           strip_operators((ccm1q_expression_view *)left_node);
           node_or_type_view = &node->type_header;
-          copy_words8(left_header_words, node);
-          copy_words48((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)left_node);
-          copy_words8(node_or_type_view, left_header_words);
+          copy_type_header(left_header_words, node);
+          copy_expression_record((ccm1q_expression_view *)node_or_type_view, (ccm1q_expression_view *)left_node);
+          copy_type_header(node_or_type_view, left_header_words);
         }
         goto return_after_node_replacement;
       }
@@ -612,7 +611,7 @@ consider_normalization_fallback:
         pending_left_node = backend_clone_expression_form((ccm1q_expression_view *)left_node, 0);
         if ( left_node->opcode == EXPR_REGISTER )
           backend_materialize_expression(left_node, 0);
-        copy_words8(left_header_words, node);
+        copy_type_header(left_header_words, node);
         rewritten_operand = make_node(opcode, (unsigned int)left_node, (unsigned int)right_node, left_header_words);
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_ASSIGN;
@@ -759,9 +758,9 @@ consider_normalization_fallback:
   if ( !node_replaced && saved_destination_operand && opcode != EXPR_PUSH_ARGUMENT && node->opcode != EXPR_CONDITION_CODES )
   {
     node_or_type_view = &node->type_header;
-    copy_words8(left_header_words, node);
-    copy_words48((ccm1q_expression_view *)node_or_type_view, saved_destination_operand);
-    copy_words8(node_or_type_view, left_header_words);
+    copy_type_header(left_header_words, node);
+    copy_expression_record((ccm1q_expression_view *)node_or_type_view, saved_destination_operand);
+    copy_type_header(node_or_type_view, left_header_words);
   }
   registers_taken &= ~loaded_register_mask;
   invalidate_dependency_mask(loaded_register_mask);
@@ -771,7 +770,7 @@ consider_normalization_fallback:
   {
     rewritten_operand = ccm_make_register_store(saved_left_node, left_register);
     node_or_type_view = &node->type_header;
-    copy_words48((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
+    copy_expression_record((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
   }
   else if ( saved_left_node )
   {
@@ -780,7 +779,7 @@ consider_normalization_fallback:
     {
       left_node = ccm_make_register_store(saved_left_node, left_register);
       node_or_type_view = &rewritten_operand->type_header;
-      copy_words48((ccm1q_expression_view *)rewritten_operand, (ccm1q_expression_view *)left_node);
+      copy_expression_record((ccm1q_expression_view *)rewritten_operand, (ccm1q_expression_view *)left_node);
       left_node = rewritten_operand;
     }
     else

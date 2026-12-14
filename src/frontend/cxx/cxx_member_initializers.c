@@ -1,5 +1,6 @@
 /* Parse and qualify the constructor initializer list, build base and member initialization expressions, and check remaining subobjects. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -48,7 +49,6 @@ SdsSymbol *cxx_this_symbol(void);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_variable_node(int symbol_entry);
 SdsExpression *make_indirection(SdsExpression *operand);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_type);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
@@ -197,7 +197,7 @@ static void find_initializer_target(int lookup_flags, int *token, SdsSymbol **me
 static SdsExpression *build_member_initializer(SdsSymbol *member, SdsExpression *object, SdsExpression *arguments, int argument_count)
 {
     SdsTypeHeader member_type;
-    copy_words8((unsigned int *)&member_type, (const unsigned int *)&member->type_header);
+    copy_type_header(&member_type, &member->type_header);
     if (derivation_has_kind8(&member_type))
         cxx_reference_to_pointer_type((unsigned int *)&member_type, (int)&member_type);
     if (ccm_qualifier_test(&member_type, 0xc0, 3))
@@ -242,7 +242,7 @@ static SdsExpression *build_base_initializer(SdsSymbol *base_path, SdsSymbol **b
         ccm_template_error(str_ctinit_2);
 
     SdsTypeHeader base_type;
-    copy_words8((unsigned int *)&base_type, (const unsigned int *)&base_path->type_header);
+    copy_type_header(&base_type, &base_path->type_header);
     SdsExpression *address = cxx_make_offset_argument_pair(object, byte_offset, &base_type);
     return cxx_build_object_initialization(&base_type, address, arguments, 1, 0);
 }

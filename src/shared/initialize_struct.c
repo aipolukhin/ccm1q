@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "bit_field_layout.h"
 #include "expression_operands.h"
 #include "memory_options.h"
@@ -16,7 +17,6 @@ SdsAction *add_data_int(unsigned int, unsigned int, unsigned int);
 extern int initializer_space_kind;
 unsigned int add_data_pad(int, int);
 extern char str_initstr_bckwrd[];
-int copy_words8(unsigned int *, unsigned int *);
 unsigned char bit_field_kind_code(SdsTypeHeader *type_header);
 extern short ccm_type_widths[];
 SdsExpression **node_allocate(SdsExpression **output);
@@ -105,7 +105,7 @@ void initialize_struct(SdsTypeHeader *struct_type)
         }
         if ( member->payload != data_offset )
           ccm_template_error(str_initstr_bckwrd);
-        copy_words8(&member_type, &cursor->type_header.kind_qualifiers);
+        copy_type_header(&member_type, &cursor->type_header.kind_qualifiers);
         if ( header_is_bit_field(&member_type) )
         {
           field_type.kind_qualifiers = bit_field_kind_code(&member_type);

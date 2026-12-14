@@ -1,5 +1,6 @@
 /* Parse an optional placement list, type and initializer for new. Build scalar or vector allocation and any guarded initialization. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 extern int cxx_operator_new_access;
@@ -27,7 +28,6 @@ int expect_token(int token);
 int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_class_out, unsigned char *inline_out, unsigned char *linkage_out);
 int parse_declared_type(SdsTypeHeader *specifier_type, SdsTypeHeader *declared_type, int declarator_flags);
 char ccm_raw_template_message(char *message);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 int base_type_is_array(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int header_is_function(SdsTypeHeader *type_header);
@@ -141,7 +141,7 @@ static SdsExpression *parse_new_type(SdsTypeHeader *object_type, int parenthesiz
         if (base_type_is_array(object_type))
             return variable_dimension;
     } else if (peek_token() == TOKEN_OPEN_BRACKET) {
-        copy_words8((unsigned int *)&specifier_type, (const unsigned int *)object_type);
+        copy_type_header(&specifier_type, (const unsigned int *)object_type);
         parse_declared_type(&specifier_type, object_type, 50);
         return variable_dimension;
     }
@@ -228,7 +228,7 @@ static SdsExpression *build_class_allocation(SdsTypeHeader *object_type, SdsExpr
         cxx_suppress_lifetime_inlining = 1;
     }
     if (!header_is_void((unsigned char *)&result->type_header))
-        copy_words8((unsigned int *)&result->type_header, (const unsigned int *)&pointer_type);
+        copy_type_header(&result->type_header, &pointer_type);
     if (cxx_suppress_lifetime_inlining) {
         cxx_suppress_lifetime_inlining = 0;
         return result;
@@ -258,12 +258,12 @@ static SdsExpression *build_plain_allocation(SdsTypeHeader *object_type, SdsExpr
         return allocation;
 
     SdsTypeHeader writable_pointer_type, result_type;
-    copy_words8((unsigned int *)&writable_pointer_type, (const unsigned int *)&allocation->type_header);
-    copy_words8((unsigned int *)&result_type, (const unsigned int *)&writable_pointer_type);
+    copy_type_header(&writable_pointer_type, &allocation->type_header);
+    copy_type_header(&result_type, &writable_pointer_type);
     if (ccm_qualifier_test(object_type, 0xc0, 3)) {
         clear_qualifiers(object_type, (char)0xc0, 3);
         make_pointer_type(object_type, &writable_pointer_type);
-        copy_words8((unsigned int *)&allocation->type_header, (const unsigned int *)&writable_pointer_type);
+        copy_type_header(&allocation->type_header, &writable_pointer_type);
     }
 
     SdsExpression *temporary = (SdsExpression *)make_temporary(&writable_pointer_type);

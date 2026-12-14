@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -15,7 +15,7 @@ int cxx_type_needs_destruction(SdsTypeHeader *input_type)
   SdsSymbol *class_record;
   SdsSymbol *member_scan;
 
-  copy_words8((unsigned int *)&normalized_type, (const unsigned int *)input_type);
+  copy_type_header(&normalized_type, (const unsigned int *)input_type);
   while ( ccm_derivation_kind(&normalized_type) == 3 )
     ccm_header_base_step(&normalized_type, &normalized_type);
   if ( normalized_type.derivation_count )

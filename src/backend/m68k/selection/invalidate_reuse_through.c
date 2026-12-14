@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "memory_options.h"
 #include "compiler_operators.h"
 
 int invalidate_reuse_of(int);
 extern SdsReuseEntry *reuse_entries;
-void copy_words48(ccm1q_expression_view *destination, const ccm1q_expression_view *source);
 SdsExpression *backend_copy_expression_node(const void *);
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
 SdsExpression *make_register_node(unsigned int, unsigned int *);
@@ -42,7 +42,7 @@ int invalidate_reuse_through(int invalid_through)
         {
           if ( indirection_copy )
           {
-            copy_words48((ccm1q_expression_view *)operand_copy, (const ccm1q_expression_view *)entry_match->expression);
+            copy_expression_record((ccm1q_expression_view *)operand_copy, (const ccm1q_expression_view *)entry_match->expression);
           }
           else
           {

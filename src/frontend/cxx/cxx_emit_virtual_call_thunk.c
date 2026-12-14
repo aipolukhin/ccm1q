@@ -1,5 +1,6 @@
 /* Builds a thunk argument tree from the object, virtual-table offset and slot, then emits the virtual dispatch helper call. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "frontend_scope.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
@@ -13,7 +14,6 @@ short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_virtual_call_helper_parameter[4];
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 int *allocate_derivation_table(int *, short);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
@@ -76,7 +76,7 @@ int cxx_emit_virtual_call_thunk(int mode)
     helper_type.derivation_count = 2;
     helper_type.derivation_table = cxx_default_function_derivation_table();
     helper_type.derivation_index = -4;
-    copy_words8((unsigned int *)(helper_parameter + 24), (const unsigned int *)&helper_type);
+    copy_type_header((unsigned int *)(helper_parameter + 24), &helper_type);
     allocate_member_offset(&argument_bytes, &helper_type, 3, 0);
     ccm_create_internal_symbol(&dispatch_helper, 0, SDS_SYMBOL_FORMAL_END, 0);
     advance_counter();

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "expression_operands.h"
 
@@ -12,7 +13,6 @@ extern char str_different_structure_types_at[];
 int make_int_constant(int);
 extern char str_pointers_have_different_types_at[];
 extern char str_member_pointers_have_different_t[];
-int copy_words8(unsigned int *, unsigned int *);
 extern char str_invalid_type_combination_at[];
 int ccm_header_is_integer(SdsTypeHeader *type_header);
 int header_is_pointer(SdsTypeHeader *type_header);
@@ -83,7 +83,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
              && ccm_header_is_integer(first_value_type)
              && header_is_pointer(second_value_type) )
       {
-        copy_words8(&target_type, second_value_type);
+        copy_type_header(&target_type, second_value_type);
         first_value = backend_convert_expression_type(first_value, &target_type);
       }
       else
@@ -96,7 +96,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
           ccm_raw_template_message(str_invalid_type_combination_at);
           return (SdsExpression *)make_int_constant(0);
         }
-        copy_words8(&target_type, first_value_type);
+        copy_type_header(&target_type, first_value_type);
         second_value = backend_convert_expression_type(second_value, &target_type);
       }
     }
@@ -105,7 +105,7 @@ SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_v
   tested_condition = make_logical_not(negated_condition);
   if ( !expression_is_literal((const SdsExpression *)tested_condition) )
   {
-    copy_words8(&target_type, first_value);
+    copy_type_header(&target_type, first_value);
     if ( first_value->opcode == EXPR_CONSTANT || second_value->opcode != EXPR_CONSTANT )
     {
       return (SdsExpression *)make_ternary_node(EXPR_CONDITIONAL, tested_condition, (int)first_value, (int)second_value, (int)&target_type);

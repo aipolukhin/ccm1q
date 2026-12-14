@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "register_reuse.h"
 #include "m68k_selection.h"
 #include "memory_options.h"
@@ -13,7 +14,6 @@ extern char str_flags_0x[];
 SdsExpression *backend_copy_expression_node(const void *);
 int make_node(char opcode, int left_word, int right_word, int result_type);
 int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
-void copy_words48(ccm1q_expression_view *destination, ccm1q_expression_view *source);
 void ccm_release_tree_registers(int);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 int load_hook_false(void);
@@ -236,7 +236,7 @@ build_load_rule_list:
         node_copy = (ccm1q_expression_view *)backend_copy_expression_node(node);
         node_copy = (ccm1q_expression_view *)ccm_make_register_load(node_copy, target_register);
         type_header = &node->type_header;
-        copy_words48((ccm1q_expression_view *)node, node_copy);
+        copy_expression_record((ccm1q_expression_view *)node, node_copy);
         inst(records, node, 0, effective_flags | 0x14);
         continue;
       }

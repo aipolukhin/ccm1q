@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int copy_words8(unsigned int *, unsigned int *);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 int parameter_bytes(SdsSymbol *descriptor)
 {
@@ -18,7 +18,7 @@ int parameter_bytes(SdsSymbol *descriptor)
     record = *next_parameter_record(&cursor, &cursor);
     if ( record->record_class == SDS_SYMBOL_FORMAL_END )
       break;
-    copy_words8(&type_header, &record->type_header.kind_qualifiers);
+    copy_type_header(&type_header, &record->type_header.kind_qualifiers);
     if ( !type_header.kind_qualifiers )
       type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
     allocate_member_offset(&byte_count, &type_header, 3, 0);

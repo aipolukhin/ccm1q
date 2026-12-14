@@ -1,5 +1,6 @@
 /* Resolves an out-of-class member definition, adjusts special-member declarations and checks the declaration against the class member. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
@@ -7,7 +8,6 @@ extern SdsClassLookupState name_lookup_cache;
 char ccm_raw_template_message(char *Source);
 extern char str_constructor_destructor_cannot_ha[];
 extern char identifier_text[256];
-int copy_words8(unsigned int *, unsigned int *);
 extern int cxx_lookup_pending;
 extern char str_constructor_destructor_must_be_f[];
 int header_is_function(SdsTypeHeader *type_header);
@@ -76,7 +76,7 @@ SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int
         prepared_type.derivation_count = 2;
         set_derivation(&prepared_type, 1, 4, 0);
         set_derivation_at(&prepared_type, 2, 0, (int)lookup_class);
-        copy_words8(function_type, &prepared_type);
+        copy_type_header(function_type, &prepared_type);
         identifier_text[0] = 0;
       }
     }
@@ -108,7 +108,7 @@ SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int
       }
       if ( explicit_type_seen )
         ccm_raw_template_message(str_conversion_function_cannot_have_r);
-      copy_words8(function_type, &matching_member_function->type_header.kind_qualifiers);
+      copy_type_header(function_type, &matching_member_function->type_header.kind_qualifiers);
     }
     if ( header_is_function(function_type) )
     {
@@ -119,7 +119,7 @@ SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int
         if ( formal_record->record_class != SDS_SYMBOL_FORMAL_END && !lib_strcmp(formal_record->name, member_definition_object_parameter_name) )
         {
           byte_count = 0;
-          copy_words8(&prepared_type, &formal_record->type_header.kind_qualifiers);
+          copy_type_header(&prepared_type, &formal_record->type_header.kind_qualifiers);
           allocate_member_offset(&byte_count, &prepared_type, 3, 0);
           cursor = formal_record->next;
           formal_record = start;
@@ -174,7 +174,7 @@ SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int
                 copy_type_derivations(function_type, &type_header, 0);
                 marked_count = ccm_derivation_kind(&type_header);
                 set_derivation(&type_header, 0, marked_count, byte_count);
-                copy_words8(function_type, &type_header);
+                copy_type_header(function_type, &type_header);
               }
             }
           }

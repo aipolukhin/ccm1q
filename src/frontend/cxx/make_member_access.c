@@ -1,5 +1,6 @@
 /* Validate the member and object types, adjust for class inheritance, and build the field lvalue or method expression and object argument. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 extern char str_member_pointer_must_follow_op[];
@@ -13,7 +14,6 @@ extern SdsTypeHeader cxx_member_data_pointer_virtual_base_type;
 extern SdsTypeHeader *sizeof_result_type;
 extern int cxx_call_object;
 
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 char ccm_raw_template_message(char *message);
 SdsExpression *make_int_constant(unsigned int value);
 int derivation_has_kind16(SdsTypeHeader *type_header);
@@ -52,7 +52,7 @@ SdsExpression *make_comma_expression(int opcode, SdsExpression *first, SdsExpres
 SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_pointer, int through_pointer)
 {
     SdsTypeHeader member_pointer_type;
-    copy_words8((unsigned int *)&member_pointer_type, (const unsigned int *)&member_pointer->type_header);
+    copy_type_header(&member_pointer_type, &member_pointer->type_header);
     if (!derivation_has_kind16(&member_pointer_type)) {
         ccm_raw_template_message(through_pointer ? str_member_pointer_must_follow_o : str_member_pointer_must_follow_op);
         return make_int_constant(0);
@@ -174,7 +174,7 @@ SdsExpression *make_member_access(SdsExpression *object, SdsExpression *member_p
         } else {
             SdsExpression *lvalue = *node_allocate(&result);
             lvalue->opcode = EXPR_INDIRECTION;
-            copy_words8((unsigned int *)&lvalue->type_header, (const unsigned int *)&member_type);
+            copy_type_header(&lvalue->type_header, &member_type);
             SdsExpression *member_address = cxx_copy_stable_object_expression(member_pointer);
             SdsExpression *function_address = cxx_make_offset_argument_pair(member_address, 0, &member_pointer_type);
             result->value_or_left = (unsigned int)make_indirection(function_address);

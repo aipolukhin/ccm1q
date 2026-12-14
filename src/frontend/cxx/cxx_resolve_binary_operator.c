@@ -1,9 +1,9 @@
 /* Resolves class operands for binary operators, diagnoses conflicting conversions and emits implicit copy assignment when allowed. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int copy_words8(unsigned int *, unsigned int *);
 int is_struct_or_union_type(const SdsTypeHeader *source_type);
 extern int cxx_operator_conversion_mask;
 int header_is_pointer(SdsTypeHeader *type_header);
@@ -78,7 +78,7 @@ int cxx_resolve_binary_operator(int operator_token, SdsExpression **left_slot, u
     if ( *left_reference )
         ccm_header_base_step(&(*left_slot)->type_header, &left_type);
     else
-        copy_words8(&left_type, *left_slot);
+        copy_type_header(&left_type, *left_slot);
     if ( is_struct_or_union_type(&left_type) )
     {
         class_on_right = 0;
@@ -152,7 +152,7 @@ allow_arithmetic:
             break;
     }
     saved_conversion_mask = cxx_operator_conversion_mask;
-    copy_words8(&right_type, *right_slot);
+    copy_type_header(&right_type, *right_slot);
     has_conversion = 0;
     if ( single_class_operand && operator_token != TOKEN_COMMA )
     {

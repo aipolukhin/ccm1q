@@ -1,5 +1,6 @@
 /* Replace inline formal reads with rebound symbols or copies of the arguments. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 #include "symbol_operands.h"
@@ -7,7 +8,6 @@
 int poll_break(void);
 extern int poll_break_counter;
 unsigned short *copy_expression_tree(unsigned int *);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSymbol *const *formals, SdsExpression *const *arguments, int argument_count, int *replaced)
 {
   if ( (unsigned int)++poll_break_counter >= 10 )
@@ -49,7 +49,7 @@ SdsExpression *cxx_substitute_inline_arguments(SdsExpression *expression, SdsSym
           argument_copy->flags |= 4;
           argument_copy->saved_type_class = expression->saved_type_class;
         }
-        copy_words8((unsigned int *)&argument_copy->type_header, (const unsigned int *)&expression->type_header);
+        copy_type_header(&argument_copy->type_header, &expression->type_header);
         return argument_copy;
       }
     }

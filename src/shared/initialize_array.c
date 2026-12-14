@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 
@@ -8,7 +9,6 @@ unsigned int base_type_is_array(SdsTypeHeader *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
-int copy_words8(unsigned int *, unsigned int *);
 int accept_left_brace(void);
 unsigned int emit_string_data(int, int, int, unsigned int);
 extern int initializer_space_kind;

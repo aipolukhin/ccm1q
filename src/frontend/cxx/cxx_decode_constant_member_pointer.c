@@ -1,9 +1,9 @@
 /* Decode a constant displacement, a member record, or its cast wrapper. Preserve the cast type when resolving the wrapped constant. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 SdsSymbol *cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSymbol *expected_owner, int *member_offset, int *virtual_offset);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset)
 {
     *member = 0;
@@ -21,7 +21,7 @@ int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbo
         SdsExpression *operand = (SdsExpression *)expression->value_or_left;
         if (operand->opcode == EXPR_SYMBOL) {
             *member = cxx_resolve_member_pointer_constant(operand, owner, member_offset, virtual_offset);
-            copy_words8((unsigned int *)&operand->type_header, (const unsigned int *)&expression->type_header);
+            copy_type_header(&operand->type_header, &expression->type_header);
             *expression_slot = operand;
             return 1;
         }

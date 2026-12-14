@@ -1,5 +1,6 @@
 /* Parse a parenthesized type name as a scalar conversion or class temporary. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 
 extern const int cxx_simple_cast_token_count;
@@ -8,7 +9,6 @@ extern const unsigned char cxx_simple_cast_type_kinds[];
 extern char str_too_many_arguments_for_simple_ty[];
 int next_token(void);
 int unget_token(void);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 int make_tagged_type(int type_header, int descriptor);
 SdsExpression *parse_expression(int parser_flags);
 SdsExpression *decay_operand(SdsExpression *operand);
@@ -42,7 +42,7 @@ int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_
     SdsTypeHeader type = {0};
     if (token == TOKEN_IDENTIFIER) {
         if (type_name->record_class == SDS_SYMBOL_TYPEDEF)
-            copy_words8((unsigned int *)&type, (const unsigned int *)&type_name->type_header);
+            copy_type_header(&type, &type_name->type_header);
         else
             make_tagged_type((int)&type, (int)type_name);
     } else {

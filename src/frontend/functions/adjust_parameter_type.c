@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 
 int ccm_raw_template_message(char *Source);
@@ -6,7 +7,6 @@ extern char str_invalid_void_parameter[];
 int header_is_void(unsigned char *);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-int copy_words8(unsigned int *, unsigned int *);
 int cxx_is_abstract_class(SdsTypeHeader *, int);
 extern char str_cannot_instantiate_abstract_clas[];
 int adjust_parameter_type(SdsTypeHeader *type_header)
@@ -25,11 +25,11 @@ int adjust_parameter_type(SdsTypeHeader *type_header)
   if ( parameter_derivation == 2 )
   {
     make_pointer_type(type_header, &destination);
-    copy_words8(type_header, &destination);
+    copy_type_header(type_header, &destination);
   }
   else if ( parameter_derivation == 3 )
   {
-    copy_words8(&destination, type_header);
+    copy_type_header(&destination, type_header);
     copy_type_derivations(&destination, type_header, 0);
     set_derivation(type_header, 0, 4, 0);
   }

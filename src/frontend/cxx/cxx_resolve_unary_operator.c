@@ -1,10 +1,10 @@
 /* Resolve unary operators on a class, supplying the postfix int argument
    for increment and decrement when required. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "scanner_tokens.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *operand_type);
-int copy_words8(unsigned int *, unsigned int *);
 int is_struct_or_union_type(const SdsTypeHeader *source_type);
 extern int cxx_operator_conversion_mask;
 int cxx_find_operator_overload(int operator_token, SdsTypeHeader *left_type, SdsExpression **left_slot, unsigned char *left_reference, SdsTypeHeader *right_type, SdsExpression *right_operand, int restrict_user_conversions);
@@ -21,7 +21,7 @@ int cxx_resolve_unary_operator(int operator_token, SdsExpression **operand_slot,
     if ( *operand_reference )
         ccm_header_base_step(&(*operand_slot)->type_header, &operand_type);
     else
-        copy_words8(&operand_type.kind_qualifiers, &(*operand_slot)->type_header.kind_qualifiers);
+        copy_type_header(&operand_type.kind_qualifiers, &(*operand_slot)->type_header.kind_qualifiers);
     if ( !is_struct_or_union_type(&operand_type) )
         return 0;
     switch ( operator_token )

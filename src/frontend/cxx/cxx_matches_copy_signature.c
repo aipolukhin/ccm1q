@@ -1,9 +1,9 @@
 /* Checks the parameter count and final parameter class reference for a copy operation. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
-int copy_words8(unsigned int *, unsigned int *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 int is_struct_or_union_type(const SdsTypeHeader *source_type);
@@ -31,7 +31,7 @@ int cxx_matches_copy_signature(
   formal_parameter = cxx_find_formal_parameter(requested_formal_count - 1, &member->type_header, 8u);
   if ( !formal_parameter )
     return 1;
-  copy_words8(&type_header, &formal_parameter->type_header.kind_qualifiers);
+  copy_type_header(&type_header, &formal_parameter->type_header.kind_qualifiers);
   if ( (ccm_derivation_kind(&type_header) & 8) != 0 )
     ccm_header_base_step(&type_header, &type_header);
   return is_struct_or_union_type(&type_header) && struct_descriptor(&type_header) == (SdsTypeDescriptor *)descriptor;

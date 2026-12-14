@@ -1,5 +1,6 @@
 /* Qualifies a member name, looks up the matching type and inserts a declaration into the class scope when absent. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_lookup.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -8,7 +9,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text[256];
 char cxx_append_identifier_component(char *name_component);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 int unlink_internal_symbol_from_hash(SdsSymbol *symbol);
 short cxx_insert_symbol_at_scope(SdsSymbol *, short);
 int ccm_install_internal_symbol(int, int);
@@ -26,7 +26,7 @@ SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsCla
     cxx_append_identifier_component(scope->scopes[scope->depth - 1]->name);
   }
   cxx_prefix_scope_to_identifier(scope);
-  copy_words8((unsigned int *)&requested_type, (const unsigned int *)&member_record->type_header);
+  copy_type_header(&requested_type, &member_record->type_header);
   symbol = find_symbol_of_type(0, &requested_type);
   if ( !symbol )
   {

@@ -1,5 +1,6 @@
 /* Finds and checks the class operator new, or uses the global allocation function. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "cxx_parse_state.h"
 
 char *lib_strcpy(char *Destination, const char *Source);
@@ -7,7 +8,6 @@ extern char identifier_text;
 extern char str_operator_new_2[];
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
@@ -38,7 +38,7 @@ SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *cl
     if ( member_in_class > 0 )
       cxx_report_ambiguous_lookup((int)class_record, (int)path_out, 0);
     cxx_check_member_access(member_out, 0, class_record, path_out, access_out[0], 0, 0);
-    copy_words8(&operator_type, &member_out->type_header.kind_qualifiers);
+    copy_type_header(&operator_type, &member_out->type_header.kind_qualifiers);
     callee_node = make_symbol_value((SdsDerivationEntry *)member_out, &operator_type, 0);
     if ( path_out )
       class_record = (SdsSymbol *)ccm_function_descriptor(path_out + 3);
@@ -53,7 +53,7 @@ SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *cl
     member_out = (SdsSymbol *)ccm_find_internal_symbol(0);
     if ( !member_out )
       ccm_template_error(str_newcall);
-    copy_words8(&operator_type, &member_out->type_header.kind_qualifiers);
+    copy_type_header(&operator_type, &member_out->type_header.kind_qualifiers);
     callee_node = make_symbol_value((SdsDerivationEntry *)member_out, &operator_type, 0);
     global_arguments = (SdsExpression *)cxx_resolve_member_call(&member_out, &callee_node->type_header, argument_tree, 0, 0, 0);
     diagnostic_function_symbol = member_out;

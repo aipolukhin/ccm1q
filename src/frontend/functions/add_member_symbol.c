@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
@@ -10,7 +11,6 @@ extern char identifier_text;
 int listing_note_label(char *Buffer, int);
 extern char listing_open;
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
-int copy_words8(unsigned int *, unsigned int *);
 void cxx_declare_nested_type(SdsTypeHeader *type_header, int);
 int add_member_symbol(SdsSymbol *owner_record, SdsTypeHeader *member_type, int member_flags)
 {
@@ -26,7 +26,7 @@ int add_member_symbol(SdsSymbol *owner_record, SdsTypeHeader *member_type, int m
   if ( listing_open )
     listing_note_label(&identifier_text, 1);
   member_address = *ccm_create_internal_symbol(&symbol_address, &identifier_text, SDS_SYMBOL_MEMBER, 0);
-  copy_words8((unsigned int *)(member_address + 24), member_type);
+  copy_type_header((unsigned int *)(member_address + 24), member_type);
   if ( member_flags )
     ((SdsSymbol *)member_address)->flags |= member_flags;
   if ( compiler_options.dialect )

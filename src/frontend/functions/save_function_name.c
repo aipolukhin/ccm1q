@@ -1,5 +1,6 @@
 /* Save the current function name while parsing its declarator. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
 
@@ -10,7 +11,6 @@ extern int cxx_lookup_pending;
 extern int cxx_scope_qualifier;
 extern int cxx_operator_symbol;
 extern SdsClassLookupState name_lookup_cache;
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 extern SdsTypeHeader cxx_operator_type;
 int save_function_name(unsigned int *saved_words)
 {
@@ -25,6 +25,6 @@ int save_function_name(unsigned int *saved_words)
     saved->operator_symbol = cxx_operator_symbol;
     int copy_result = cxx_copy_lookup_state(&saved->lookup_cache, &name_lookup_cache);
     if (cxx_scope_qualifier && !cxx_operator_symbol)
-        return copy_words8((unsigned int *)&saved->operator_type, (const unsigned int *)&cxx_operator_type);
+        return copy_type_header(&saved->operator_type, &cxx_operator_type);
     return copy_result;
 }

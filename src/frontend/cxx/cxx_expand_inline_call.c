@@ -1,6 +1,7 @@
 /* Expand an inline call with up to eight arguments. Queue the callee and
    report a warning when the call stays out of line. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "options_file.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -31,7 +32,6 @@ SdsExpression *cxx_copy_saved_argument_tree(unsigned int *, SdsSymbol *, SdsSymb
 SdsExpression *cxx_substitute_inline_arguments(SdsExpression *, SdsSymbol *const *, SdsExpression *const *, int, int *);
 SdsExpression *make_int_constant(unsigned int);
 extern SdsTypeHeader void_type_header;
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 int derivation_has_kind8(SdsTypeHeader *);
 int header_is_void(unsigned char *);
 SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
@@ -131,12 +131,12 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
           expression = (SdsExpression *)make_comma_expression(EXPR_COMMA, (unsigned char *)expression, (unsigned char *)void_value);
         }
         else if ( derivation_has_kind8(result_type) )
-          copy_words8((unsigned int *)&expression->type_header, (const unsigned int *)result_type);
+          copy_type_header(&expression->type_header, (const unsigned int *)result_type);
         else
           expression = backend_convert_expression_type(expression, result_type);
 
         SdsTypeHeader expression_type;
-        copy_words8((unsigned int *)&expression_type, (const unsigned int *)&expression->type_header);
+        copy_type_header(&expression_type, &expression->type_header);
         *result = make_unary_node(EXPR_INLINE_CALL_RESULT, (unsigned int)expression, (unsigned int *)&expression_type);
         return 1;
       }

@@ -1,9 +1,9 @@
 /* Ranks an argument against a parameter type, including promotions, qualifying changes, matching function overloads and accessible base conversions. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 int derivation_has_kind8(SdsTypeHeader *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int header_is_function(SdsTypeHeader *);
@@ -33,7 +33,7 @@ int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *pa
     ccm_header_base_step(argument_type, &actual);
   }
   else
-    copy_words8((unsigned int *)&actual, (const unsigned int *)argument_type);
+    copy_type_header(&actual, (const unsigned int *)argument_type);
 
   if ( base_type_is_array((unsigned char *)&actual) )
   {
@@ -42,7 +42,7 @@ int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *pa
   }
   else if ( header_is_function(&actual) )
   {
-    copy_words8((unsigned int *)&scratch, (const unsigned int *)&actual);
+    copy_type_header(&scratch, &actual);
     make_pointer_type(&scratch, &actual);
     if ( argument && argument->opcode == EXPR_INDIRECTION )
       argument = (SdsExpression *)argument->value_or_left;
@@ -53,7 +53,7 @@ int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *pa
     ccm_header_base_step(parameter_type, &expected);
   }
   else
-    copy_words8((unsigned int *)&expected, (const unsigned int *)parameter_type);
+    copy_type_header(&expected, (const unsigned int *)parameter_type);
 
   if ( types_assignable((unsigned int *)&actual, (unsigned int *)&expected, 1) )
     return EXACT_MATCH;
@@ -118,7 +118,7 @@ int cxx_standard_conversion_rank(SdsTypeHeader *argument_type, SdsTypeHeader *pa
     return QUALIFICATION_MATCH;
   if ( (expected_target.kind_qualifiers & 0xc0) != 0 )
   {
-    copy_words8((unsigned int *)&scratch, (const unsigned int *)&expected_target);
+    copy_type_header(&scratch, &expected_target);
     scratch.kind_qualifiers &= 0x3f;
     if ( types_assignable((unsigned int *)&scratch, (unsigned int *)&actual_target, 1) )
       return QUALIFICATION_MATCH;

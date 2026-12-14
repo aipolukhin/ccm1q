@@ -1,9 +1,9 @@
 /* Clone an expression form after resolving addressing forms that require rewriting,
  * subject to tracking mode. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 SdsExpression *backend_copy_expression_node(const void *);
 int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
@@ -42,7 +42,7 @@ SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tr
     {
       index_left = (unsigned int *)clone_source->value_or_left;
       index_right = (const void *)clone_source->high_word_or_right;
-      copy_words8(index_type, index_left);
+      copy_type_header(index_type, index_left);
       rebuilt_index = make_node(EXPR_ADD_ASSIGN, (unsigned int)index_left, (unsigned int)index_right, index_type);
       if ( opcode == EXPR_DECREMENT_IN_PLACE )
       {

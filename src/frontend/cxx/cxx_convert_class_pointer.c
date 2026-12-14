@@ -1,5 +1,6 @@
 /* Adjust a class pointer, reference, or member pointer for a base conversion. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 #include "compiler_operators.h"
 
@@ -8,7 +9,6 @@ char ccm_raw_template_message(char *Source);
 extern char str_illegal_member_pointer_conversio[];
 int ccm_header_is_integer(SdsTypeHeader *type_header);
 int header_is_function(SdsTypeHeader *type_header);
-int copy_words8(unsigned int *, unsigned int *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *make_unary_node(unsigned char, unsigned int, unsigned int *);
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous_out, int *access_out);
@@ -77,7 +77,7 @@ int cxx_convert_class_pointer(SdsExpression **expression_slot, SdsTypeHeader *ta
     {
       if ( !ccm_header_is_integer(source_type) || ((SdsExpression *)source_type)->value_or_left && header_is_function(&target_object_type) )
         ccm_raw_template_message(str_illegal_member_pointer_conversio);
-      copy_words8(*expression_slot, target_type);
+      copy_type_header(*expression_slot, target_type);
       return 1;
     }
     else if ( derivation_has_kind16(source_type) && (source_is_function = header_is_function(source_type), source_is_function == header_is_function(target_type)) )
@@ -89,7 +89,7 @@ int cxx_convert_class_pointer(SdsExpression **expression_slot, SdsTypeHeader *ta
         if ( ((const SdsExpression *)source_type)->opcode == EXPR_SYMBOL )
           *expression_slot = make_unary_node(EXPR_CONVERT, (unsigned int)*expression_slot, target_type);
         else
-          copy_words8(*expression_slot, target_type);
+          copy_type_header(*expression_slot, target_type);
         return 1;
       }
       else
@@ -123,7 +123,7 @@ int cxx_convert_class_pointer(SdsExpression **expression_slot, SdsTypeHeader *ta
                                           reverse_conversion);
         if ( *expression_slot )
         {
-          copy_words8(*expression_slot, target_type);
+          copy_type_header(*expression_slot, target_type);
           return 1;
         }
         else
@@ -146,7 +146,7 @@ invalid_member_pointer_conversion:
   {
     if ( derivation_has_kind8(target_type) )
     {
-      copy_words8(&source_object_type, source_type);
+      copy_type_header(&source_object_type, source_type);
       object_address = cxx_member_address(*expression_slot);
       make_pointer_type(&target_object_type, &offset_type);
       reference_cast = 1;
@@ -165,7 +165,7 @@ invalid_member_pointer_conversion:
       }
       ccm_header_base_step(source_type, &source_object_type);
       object_address = *expression_slot;
-      copy_words8(&offset_type, target_type);
+      copy_type_header(&offset_type, target_type);
       reference_cast = 0;
     }
     if ( type_base_code(&target_object_type) != 10 || type_base_code(&source_object_type) != 10 )
@@ -253,7 +253,7 @@ invalid_member_pointer_conversion:
       }
       else if ( reference_cast )
       {
-        copy_words8(object_address, &offset_type);
+        copy_type_header(object_address, &offset_type);
         *expression_slot = make_indirection(object_address);
         return 1;
       }
@@ -267,7 +267,7 @@ invalid_member_pointer_conversion:
 no_base_adjustment:
       if ( reference_cast )
       {
-        copy_words8(object_address, &offset_type);
+        copy_type_header(object_address, &offset_type);
         *expression_slot = make_indirection(object_address);
         return 1;
       }

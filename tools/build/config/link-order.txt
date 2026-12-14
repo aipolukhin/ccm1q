@@ -313,9 +313,9 @@ test_condition
 constant_condition
 crunch
 crunch_node_operands
-copy_words48
+copy_expression_record
 copy_derivations
-copy_words8
+copy_type_header
 ccm_create_internal_symbol
 allocate_location_symbol
 new_scoped_symbol

@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int bb_ebcc(int);
 int bb_beg(void);
@@ -24,7 +24,7 @@ unsigned int *bb_esw_conditional(int switch_record, unsigned int *conditional, i
   int join_jump;
   SdsExpression *temporary;
 
-  copy_words8(&conditional_type, conditional);
+  copy_type_header(&conditional_type, conditional);
   temporary = make_temporary(&conditional_type);
   condition_jump = bb_ebcc(conditional[7]);
   bb_beg();

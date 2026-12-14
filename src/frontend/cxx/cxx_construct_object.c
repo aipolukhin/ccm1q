@@ -1,5 +1,6 @@
 /* Parse direct or copy initialization of an object and attach its construction expression to the local block or static initialization queue. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "scanner_tokens.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -17,7 +18,6 @@ extern char str_constructor_conversion_ambiguity[];
 int base_type_is_array(SdsTypeHeader *type_header);
 int layout_initializer_type(SdsTypeHeader *type_header);
 char ccm_raw_template_message(char *message);
-unsigned int copy_words8(unsigned int *destination, const unsigned int *source);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_begin_full_expression(void);
 SdsExpression *make_variable_node(int symbol_entry);
@@ -58,7 +58,7 @@ void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized)
         if (parenthesized)
             ccm_raw_template_message(str_cannot_use_initializer_with_a_2);
         if (layout_initializer_type(object_type))
-            copy_words8((unsigned int *)&initializer_symbol->type_header, (const unsigned int *)object_type);
+            copy_type_header(&initializer_symbol->type_header, (const unsigned int *)object_type);
         return;
     }
 
@@ -100,7 +100,7 @@ void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized)
         if (is_struct_or_union_type(&value->type_header) &&
             struct_descriptor(&value->type_header) != (SdsTypeDescriptor *)owner) {
             SdsTypeHeader value_type;
-            copy_words8((unsigned int *)&value_type, (const unsigned int *)&value->type_header);
+            copy_type_header(&value_type, &value->type_header);
             int converts_by_constructor = convert_by_constructor(object_type, (unsigned int **)&value, 0, 0);
             if (cxx_convert_class_value(&value_type, object_type, converts_by_constructor ? 0 : &value) &&
                 converts_by_constructor)

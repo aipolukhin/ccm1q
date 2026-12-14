@@ -1,5 +1,6 @@
 /* Declares or finds the vector_new or vector_delete helper and constructs its call arguments. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
@@ -22,7 +23,6 @@ SdsDerivationEntry *cxx_make_vector_new_delete_formals(int is_destruction);
 extern char vector_allocation_function_argument_name[4];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
 int *allocate_derivation_table(int *, short);
-int copy_words8(unsigned int *, unsigned int *);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
@@ -103,7 +103,7 @@ SdsExpression *cxx_build_vector_new_delete_call(
       set_derivation(&parameter_type, 1, 4, 0);
     }
     set_derivation_at(&parameter_type, 0, 2, (int)descriptor);
-    copy_words8(helper_type, &parameter_type);
+    copy_type_header(helper_type, &parameter_type);
     mark_parameters(helper_type);
   }
   lib_strcpy(&identifier_text, is_destruction ? str_vector_delete : str_vector_new);
@@ -130,7 +130,7 @@ SdsExpression *cxx_build_vector_new_delete_call(
   method_value = make_symbol_value((SdsDerivationEntry *)symbol, &parameter_type, 0);
   callback_argument = decay_operand(method_value);
   argument_treec = make_comma_expression(EXPR_COMMA_KEEP_OPERANDS, argument_treeb, callback_argument);
-  copy_words8(&parameter_type, &helper_symbol->type_header.kind_qualifiers);
+  copy_type_header(&parameter_type, &helper_symbol->type_header.kind_qualifiers);
   diagnostic_function_symbol = helper_symbol;
   helper_callee = make_symbol_value((SdsDerivationEntry *)helper_symbol, &parameter_type, 0);
   return bcall(argument_treec, helper_callee);

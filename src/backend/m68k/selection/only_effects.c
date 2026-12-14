@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 unsigned int make_comma_expression(int, unsigned int, int);
 unsigned char *decay_operand(unsigned char *);
 int ispvol(int);
-int copy_words8(unsigned int *, unsigned int *);
 int make_node(char, int, int, int);
 int effects_of(int);
 int ccm1q_table_failure(char *Format, int);
@@ -55,7 +55,7 @@ int only_effects(int effects_expression, unsigned int *pending_out)
     {
       if ( right_effects )
       {
-        copy_words8(right_type, right_effects);
+        copy_type_header(right_type, right_effects);
         return make_node(EXPR_COMMA, left_effects, (int)right_effects, (int)right_type);
       }
       else

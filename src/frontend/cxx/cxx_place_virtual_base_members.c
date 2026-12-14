@@ -1,5 +1,6 @@
 /* Adds the virtual-base start marker, records each virtual base once and allocates its object offset. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
@@ -9,7 +10,6 @@ extern char str_vbst[];
 extern int allocation_size;
 extern SdsSymbol *cxx_current_class;
 extern char str_vboa[];
-int copy_words8(unsigned int *, unsigned int *);
 unsigned int cxx_allocate_virtual_member_offset(int *, SdsTypeHeader *type_header);
 int cxx_needs_virtual_base_offset_slot(const SdsSymbol *);
 extern char str_vbas[];
@@ -56,14 +56,14 @@ void cxx_place_virtual_base_members(
           record_words = (unsigned int *)*ccm_create_internal_symbol(&inserted_record, str_vboa, SDS_SYMBOL_MEMBER, 0);
           member_type.kind_qualifiers = CCM1Q_TYPE_KIND_LONG;
           member_type.derivation_count = 0;
-          copy_words8(record_words + 6, &member_type);
+          copy_type_header(record_words + 6, &member_type);
           extra_slot_offset = cxx_allocate_virtual_member_offset(&allocation_size, &member_type);
           ((SdsSymbol *)inserted_record)->payload = extra_slot_offset;
         }
       }
       record_words = (unsigned int *)*ccm_create_internal_symbol(&inserted_record, str_vbas, SDS_SYMBOL_MEMBER, 0);
-      copy_words8(record_words + 6, &record->type_header.kind_qualifiers);
-      copy_words8(&member_type, record_words + 6);
+      copy_type_header(record_words + 6, &record->type_header.kind_qualifiers);
+      copy_type_header(&member_type, record_words + 6);
       virtual_base_offset = cxx_allocate_virtual_member_offset(&allocation_size, &member_type);
       ((SdsSymbol *)inserted_record)->payload = virtual_base_offset;
     }

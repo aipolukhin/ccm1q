@@ -1,10 +1,10 @@
 /* Normalizes reference call results and materializes class and member-pointer results. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 
 int cxx_reference_to_pointer_type(unsigned int *source_type, int destination_type);
 SdsExpression *make_indirection(SdsExpression *);
-int copy_words8(unsigned int *, unsigned int *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *backend_copy_expression_node(const void *);
@@ -36,7 +36,7 @@ void cxx_after_call(SdsExpression **result_slot)
         SdsTypeHeader pointee_type;
         SdsTypeHeader *storage_type;
 
-        copy_words8(&member_type.kind_qualifiers, &result_type->kind_qualifiers);
+        copy_type_header(&member_type.kind_qualifiers, &result_type->kind_qualifiers);
         ccm_header_base_step(&member_type, &pointee_type);
         const SdsTypeDescriptor *member_descriptor = struct_descriptor(&member_type);
         *result_slot = backend_copy_expression_node(*result_slot);
@@ -53,15 +53,15 @@ void cxx_after_call(SdsExpression **result_slot)
 
         /* Evaluate the call in the physical representation and yield the
               temporary through a node carrying the declared member-pointer type. */
-        copy_words8(&(*result_slot)->type_header.kind_qualifiers, &storage_type->kind_qualifiers);
+        copy_type_header(&(*result_slot)->type_header.kind_qualifiers, &storage_type->kind_qualifiers);
         SdsExpression *storage = make_temporary(storage_type);
         SdsExpression *typed_result = copy_expression_tree(&storage->type_header.kind_qualifiers);
-        copy_words8(&typed_result->type_header.kind_qualifiers, &member_type.kind_qualifiers);
+        copy_type_header(&typed_result->type_header.kind_qualifiers, &member_type.kind_qualifiers);
         SdsExpression *assignment = make_assignment(EXPR_ASSIGN, storage, *result_slot);
         *result_slot = make_comma_expression(EXPR_COMMA, assignment, typed_result);
     } else if (is_struct_or_union_type(result_type)) {
         SdsTypeHeader object_type;
-        copy_words8(&object_type.kind_qualifiers, &result_type->kind_qualifiers);
+        copy_type_header(&object_type.kind_qualifiers, &result_type->kind_qualifiers);
         SdsSymbol *temporary = cxx_make_object_temporary(&object_type);
         SdsExpression *call_result = *result_slot;
         SdsExpression *temporary_symbol = make_variable_node((int)temporary);

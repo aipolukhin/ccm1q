@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 
@@ -12,7 +13,6 @@ int make_register_node(int, unsigned int *);
 int frame_off(int, int);
 int make_indirection(unsigned char *);
 unsigned int make_assignment(int, int, SdsExpression *node);
-int copy_words8(unsigned int *, unsigned int *);
 int argument_promotion_code(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 void repl_param(SdsAction *parameter_context)
@@ -74,7 +74,7 @@ void repl_param(SdsAction *parameter_context)
     }
     else if ( entry_action->kind == SDS_ACTION_CONVERT_PARAMETER )
     {
-      copy_words8(&target_type, &parameter_analysis->type_header.kind_qualifiers);
+      copy_type_header(&target_type, &parameter_analysis->type_header.kind_qualifiers);
       promoted_type[0] = argument_promotion_code(&target_type);
       promoted_type[1] = 0;
       if ( location_class[0] == 97 )

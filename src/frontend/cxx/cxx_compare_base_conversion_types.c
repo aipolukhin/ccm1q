@@ -1,9 +1,9 @@
 /* Compares the relative class base distances for two argument conversion types. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 
 int derivation_has_kind16(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int copy_words8(unsigned int *, unsigned int *);
 int header_is_pointer(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_base_class_distance(SdsSymbol *, const SdsSymbol *);
@@ -36,10 +36,10 @@ int cxx_compare_base_conversion_types(
       if ( header_is_pointer(source) )
         ccm_header_base_step(source, &destination);
       else
-        copy_words8(&destination, source);
+        copy_type_header(&destination, source);
       argument_class = struct_descriptor(&destination);
       if ( derivation_has_kind16(type_header) )
-        copy_words8(&destination, type_header);
+        copy_type_header(&destination, type_header);
       else
         ccm_header_base_step(type_header, &destination);
       if ( rank_from_source )
@@ -56,7 +56,7 @@ int cxx_compare_base_conversion_types(
       if ( new_distance )
       {
         if ( derivation_has_kind16(best_conversion_type) )
-          copy_words8(&destination, best_conversion_type);
+          copy_type_header(&destination, best_conversion_type);
         else
           ccm_header_base_step(best_conversion_type, &destination);
         if ( rank_from_source )
@@ -78,7 +78,7 @@ int cxx_compare_base_conversion_types(
           }
           else
           {
-            copy_words8(best_conversion_type, type_header);
+            copy_type_header(best_conversion_type, type_header);
             return 1;
           }
         }
@@ -94,7 +94,7 @@ int cxx_compare_base_conversion_types(
     }
     else
     {
-      copy_words8(best_conversion_type, type_header);
+      copy_type_header(best_conversion_type, type_header);
       return 1;
     }
   }

@@ -1,12 +1,12 @@
 /* Ranks viable call candidates using their argument conversion ranks and parameter types. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "memory_options.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
-int copy_words8(unsigned int *, unsigned int *);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
 unsigned int cxx_compare_base_conversion_types(SdsTypeHeader *type_header, SdsTypeHeader *source, SdsTypeHeader *, int);
@@ -60,7 +60,7 @@ SdsSymbol *cxx_choose_overload_candidate(int *candidate_count, int supplied_argu
     if ( base_record )
       make_pointer_type(&base_record->type_header, &destination);
     else
-      copy_words8(&destination, &object_expression->type_header);
+      copy_type_header(&destination, &object_expression->type_header);
   }
   for ( index = 0; supplied_arguments >= index && argument_nodes[index]; ++index )
   {
@@ -68,7 +68,7 @@ SdsSymbol *cxx_choose_overload_candidate(int *candidate_count, int supplied_argu
     has_exact_qualifiers = 0;
     candidate_mask = 0;
     candidate_bit = 1;
-    copy_words8(&type_header, &argument_nodes[index]->type_header);
+    copy_type_header(&type_header, &argument_nodes[index]->type_header);
     if ( type_header.derivation_count )
       actual_qualifiers = ccm_derivation_kind(&type_header) & 3;
     else
@@ -102,13 +102,13 @@ SdsSymbol *cxx_choose_overload_candidate(int *candidate_count, int supplied_argu
         }
         if ( !flags && candidate->record_class == SDS_SYMBOL_MEMBER && (candidate->flags & 0x2000000) != 0 )
         {
-          copy_words8(&formal_type, &destination);
+          copy_type_header(&formal_type, &destination);
         }
         else
         {
           formal_parameter = cxx_find_formal_parameter(formal_index, &candidate->type_header, flags);
           if ( formal_parameter )
-            copy_words8(&formal_type, &formal_parameter->type_header.kind_qualifiers);
+            copy_type_header(&formal_type, &formal_parameter->type_header.kind_qualifiers);
         }
         if ( (int)*rank_slot == current_rank && *rank_slot == 4 && class_object_or_reference(&type_header, 0) )
           base_preference = cxx_compare_base_conversion_types(&formal_type, &type_header, &best_conversion_type, 1);
@@ -118,7 +118,7 @@ SdsSymbol *cxx_choose_overload_candidate(int *candidate_count, int supplied_argu
           *rank_slot = current_rank;
           has_exact_qualifiers = 0;
           if ( !base_preference && *rank_slot == 4 && class_object_or_reference(&type_header, 0) )
-            copy_words8(&best_conversion_type, &formal_type);
+            copy_type_header(&best_conversion_type, &formal_type);
           base_preference = 0;
         }
         if ( (int)*rank_slot == current_rank && !base_preference )
@@ -147,7 +147,7 @@ SdsSymbol *cxx_choose_overload_candidate(int *candidate_count, int supplied_argu
               if ( *rank_slot == 4 )
               {
                 if ( class_object_or_reference(&type_header, 0) )
-                  copy_words8(&best_conversion_type, &formal_type);
+                  copy_type_header(&best_conversion_type, &formal_type);
               }
             }
             else if ( has_exact_qualifiers && formal_qualifiers && actual_qualifiers == formal_qualifiers )

@@ -1,5 +1,6 @@
 /* Builds memberwise construction or assignment through bases and data members, including virtual base handling. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
@@ -31,7 +32,6 @@ extern char str_vbas[];
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsExpression *cxx_build_vtable_initializers(SdsSymbol *, SdsExpression *);
 extern char str_vbst[];
-int copy_words8(unsigned int *, unsigned int *);
 extern int copy_operation_synthesis_state;
 extern char str_can_t_generate_for_member[];
 extern char str_assignment_operator_2[];
@@ -178,7 +178,7 @@ SdsExpression *cxx_synthesize_copy_operation(
       break;
     if ( (member->flags & 0x2002000) == 0 && !header_is_function(&member->type_header) && member->name[0] != 58 )
     {
-      copy_words8(&type, &member->type_header.kind_qualifiers);
+      copy_type_header(&type, &member->type_header.kind_qualifiers);
       if ( ccm_qualifier_test(&type, 0x40u, 1u) )
       {
         if ( copy_operation_synthesis_state )

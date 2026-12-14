@@ -1,5 +1,6 @@
 /* Resolve an operator overload and build a call for its arguments and object. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "scanner_tokens.h"
 #include "symbol_kinds.h"
 
@@ -22,7 +23,6 @@ SdsExpression *make_int_constant(unsigned int);
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *expression);
 char cxx_check_member_access(SdsSymbol *member_record, int qualified_lookup, SdsSymbol *declaring_class, SdsTypeHeader *base_path, int inherited_access, SdsTypeHeader *receiver_type, int check_static_context);
-int copy_words8(unsigned int *, unsigned int *);
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 SdsExpression *cxx_resolve_member_call(SdsSymbol **selected_symbol, SdsTypeHeader *callee_type, SdsExpression *argument_tree, SdsExpression *object_expression, SdsSymbol *implicit_base_record, unsigned int call_flags);
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
@@ -161,7 +161,7 @@ int cxx_find_operator_overload(
             argument_tree = cxx_member_address(*left_slot);
         }
         cxx_check_member_access(selected_operator, 0, 0, path_out, access_out, &argument_tree->type_header, 0);
-        copy_words8(&callee_type, &selected_operator->type_header.kind_qualifiers);
+        copy_type_header(&callee_type, &selected_operator->type_header.kind_qualifiers);
         callee_node = make_symbol_value((SdsDerivationEntry *)selected_operator, &callee_type, 0);
         if ( right_operand )
             right_operand = decay_operand(right_operand);
@@ -189,7 +189,7 @@ int cxx_find_operator_overload(
         argument_tree = decay_operand(argument_tree);
         if ( right_operand )
             right_operand = decay_operand(right_operand);
-        copy_words8(&callee_type, &selected_operator->type_header.kind_qualifiers);
+        copy_type_header(&callee_type, &selected_operator->type_header.kind_qualifiers);
         callee_node = make_symbol_value((SdsDerivationEntry *)selected_operator, &callee_type, 0);
         full_arguments = cxx_prepend_call_argument((unsigned int)argument_tree, (unsigned int)right_operand);
         argument_tree = cxx_resolve_member_call(&selected_operator, &callee_node->type_header, full_arguments, 0, 0, 0);

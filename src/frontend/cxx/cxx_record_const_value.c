@@ -1,6 +1,7 @@
 /* Publish the initializer as an integral constant symbol.
  * The four bytes at +4 hold the constant instead of ordinary symbol flags. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
 
@@ -9,7 +10,6 @@ extern int initializer_offset;
 extern int cxx_explicit_scope;
 int ccm_header_is_integer(SdsTypeHeader *);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
-int copy_words8(unsigned int *, unsigned int *);
 int types_assignable(unsigned int *, unsigned int *, int);
 SdsAction *find_last_block_action_of_kind(int);
 
@@ -21,7 +21,7 @@ int cxx_record_const_value(SdsTypeHeader *type, unsigned int value)
     if (symbol->record_class == SDS_SYMBOL_FRAME_OBJECT || (!(symbol->flags & 1u) && cxx_explicit_scope)) {
         SdsSymbol *constant;
         ccm_create_internal_symbol((unsigned int *)&constant, symbol->name, SDS_SYMBOL_INTEGRAL_CONSTANT, 1);
-        copy_words8((unsigned int *)&constant->type_header, (unsigned int *)type);
+        copy_type_header(&constant->type_header, (unsigned int *)type);
         __builtin_memcpy(&constant->payload, &value, sizeof(value));
         if (constant->record_class != SDS_SYMBOL_FRAME_OBJECT)
             return 0;

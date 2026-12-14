@@ -1,5 +1,6 @@
 /* Binds a reference to a compatible object or materializes a temporary with the required initialization and cleanup. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "register_reuse.h"
 #include "options_file.h"
 #include "nominal_record_fields.h"
@@ -9,7 +10,6 @@
 
 extern SdsSymbol *initializer_aggregate;
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
-unsigned int copy_words8(unsigned int *, const unsigned int *);
 int derivation_has_kind8(SdsTypeHeader *);
 int types_assignable(unsigned int *, unsigned int *, int);
 char *diagnostic_context_text(int);
@@ -65,7 +65,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
   SdsTypeHeader referent_type;
   SdsTypeHeader value_type;
   ccm_header_base_step(reference_type, &referent_type);
-  copy_words8((unsigned int *)&value_type, (const unsigned int *)&initializer->type_header);
+  copy_type_header(&value_type, &initializer->type_header);
   if ( derivation_has_kind8(&value_type) && types_assignable((unsigned int *)reference_type, (unsigned int *)&value_type, 1) )
     return initializer;
 
@@ -106,14 +106,14 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
 
   SdsTypeHeader temporary_type;
   SdsExpression *temporary;
-  copy_words8((unsigned int *)&temporary_type, (const unsigned int *)&referent_type);
+  copy_type_header(&temporary_type, &referent_type);
   clear_qualifiers(&temporary_type, 64, 1);
   if ( declaration_initializer && initializer_symbol->record_class != SDS_SYMBOL_FRAME_OBJECT )
   {
     SdsSymbol *temporary_symbol;
     ccm_create_internal_symbol((unsigned int *)&temporary_symbol, temporary_reference_name, 8, 0);
     temporary_symbol->flags |= 9;
-    copy_words8((unsigned int *)&temporary_symbol->type_header, (const unsigned int *)&temporary_type);
+    copy_type_header(&temporary_symbol->type_header, &temporary_type);
     *nominal_record_label_slot(temporary_symbol) = ccm_new_internal_name_id();
     initializer_aggregate = temporary_symbol;
     temporary = (SdsExpression *)make_symbol_value((int)temporary_symbol, (int)&temporary_type, 0);

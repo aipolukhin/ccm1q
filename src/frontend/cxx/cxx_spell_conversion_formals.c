@@ -1,9 +1,9 @@
 /* Formats the parameter list for a function derivation within a conversion operator name. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int copy_words8(unsigned int *, unsigned int *);
 void cxx_spell_conversion_declarator(char *Source, SdsTypeHeader *type_header);
 void cxx_spell_conversion_base_type(char *Destination, SdsTypeHeader *type_header);
 void cxx_append_conversion_spelling(char *, const char *);
@@ -24,7 +24,7 @@ void cxx_spell_conversion_formals(char *parameter_list, SdsSymbol *cursor)
     parameter_record = *next_parameter_record(&cursor, &cursor);
     if ( parameter_record->record_class == SDS_SYMBOL_FORMAL_END )
       break;
-    copy_words8(&parameter_type, &parameter_record->type_header.kind_qualifiers);
+    copy_type_header(&parameter_type, &parameter_record->type_header.kind_qualifiers);
     cxx_spell_conversion_declarator(declarator_spelling, &parameter_type);
     cxx_spell_conversion_base_type(base_spelling, &parameter_type);
     if ( i )

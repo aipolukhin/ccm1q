@@ -1,12 +1,12 @@
 /* An unchecked parameter list is compatible without comparing its parameter types. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "symbol_kinds.h"
 
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char destination_parameter_object_name[];
 extern char source_parameter_object_name[];
-int copy_words8(unsigned int *, unsigned int *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int ccm_derivation_kind(SdsTypeHeader *type_header);
 int types_assignable(unsigned int *, unsigned int *, int);
@@ -58,8 +58,8 @@ int parameters_assignable(SdsSymbol *target_cursor, SdsSymbol *source_cursor, in
         return 0;
     }
     leading_names = 0;
-    copy_words8(&type_header, &target_cursor->type_header.kind_qualifiers);
-    copy_words8(&source, &source_cursor->type_header.kind_qualifiers);
+    copy_type_header(&type_header, &target_cursor->type_header.kind_qualifiers);
+    copy_type_header(&source, &source_cursor->type_header.kind_qualifiers);
     if ( !types_assignable(&type_header, &source, mode & 0xFFFFFFF5) )
     {
       if ( (mode & 2) == 0 )

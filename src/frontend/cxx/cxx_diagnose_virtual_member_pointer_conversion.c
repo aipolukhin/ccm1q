@@ -1,5 +1,6 @@
 /* Declare the conversion helper on demand and diagnose unsupported conversions. */
 #include "compiler_abi.h"
+#include "record_copy.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
 
@@ -10,7 +11,6 @@ int ccm_find_internal_symbol(char);
 short push_numbered_scope(void);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char member_pointer_destination_argument_name[4];
-int copy_words8(unsigned int *, unsigned int *);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char member_pointer_source_argument_name[4];
 extern char member_pointer_adjustment_argument_name[4];
@@ -49,15 +49,15 @@ SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *tem
       helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
       helper_type.derivation_count = 1;
       helper_type.derivation_index = -4;
-      copy_words8((unsigned int *)(field_record + 24), &helper_type);
+      copy_type_header((unsigned int *)(field_record + 24), &helper_type);
       allocate_member_offset(&byte_count, &helper_type, 3, 0);
       field_record = *ccm_create_internal_symbol(&helper_symbol, member_pointer_source_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
-      copy_words8((unsigned int *)(field_record + 24), &helper_type);
+      copy_type_header((unsigned int *)(field_record + 24), &helper_type);
       allocate_member_offset(&byte_count, &helper_type, 3, 0);
       field_record = *ccm_create_internal_symbol(&helper_symbol, member_pointer_adjustment_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
       helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
       helper_type.derivation_count = 0;
-      copy_words8((unsigned int *)(field_record + 24), &helper_type);
+      copy_type_header((unsigned int *)(field_record + 24), &helper_type);
       allocate_member_offset(&byte_count, &helper_type, 3, 0);
       ccm_create_internal_symbol(&helper_symbol, 0, SDS_SYMBOL_FORMAL_END, 0);
       advance_counter();
@@ -68,11 +68,11 @@ SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *tem
       helper_type.derivation_index = 0;
       allocate_derivation_table((int *)&helper_type.derivation_table, 1);
       set_derivation_at(&helper_type, 0, 2, record_type);
-      copy_words8(&member_pointer_helper_function_type, &helper_type);
+      copy_type_header(&member_pointer_helper_function_type, &helper_type);
     }
     helper_symbol = declare_implicit_with_storage(&member_pointer_helper_function_type, 0, 1, 1);
   }
-  copy_words8(&helper_type, (unsigned int *)(helper_symbol + 24));
+  copy_type_header(&helper_type, (unsigned int *)(helper_symbol + 24));
   ccm_raw_template_message(str_member_pointer_conversion_not_im);
   return make_int_constant(0);
 }
