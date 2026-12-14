@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "memory_options.h"
 #include "options_file.h"
 #include "subexpression_analysis.h"
@@ -10,7 +11,6 @@ int promote_costly_objects(void);
 int replace_common_subexpression(void);
 int scan_block_subexpressions(const SdsSourceFlowBlock *block);
 extern SdsVirtualPool *tail_merge_pool;
-unsigned int dump_blocks(const SdsBasicBlock *block);
 int local_subexpressions(SdsBasicBlock *first_block)
 {
   int result;
@@ -38,7 +38,7 @@ int local_subexpressions(SdsBasicBlock *first_block)
     if ( compiler_options.dump_function_passes )
     {
       if ( total_replacements )
-        return dump_blocks(first_block);
+        return dump_blocks((const SdsSourceFlowBlock *)first_block);
     }
   }
   return result;

@@ -23,8 +23,6 @@ extern char identifier_text[256];
 size_t lib_strlen(const char *);
 void *lib_memcpy(void *, const void *, size_t);
 char *cxx_rebuild_qualified_scope(SdsClassLookupState *scope);
-char cxx_append_identifier_component(char *name_component);
-char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
 extern SdsSymbol *cxx_function_record;
 void cxx_scan_function_for_inline(SdsTypeHeader *, int, int);
 short queue_cxx_static_initializer(SdsSymbol *symbol);

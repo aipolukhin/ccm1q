@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
 
 int alias_class_merge(int, int);
-SdsSourceRewriteUse *new_rewrite_use(void);
 SdsSourceUseRecord *add_alias_class_use(void *current_context, unsigned int alias_class)
 {
   SdsSourceStatement *context = current_context;

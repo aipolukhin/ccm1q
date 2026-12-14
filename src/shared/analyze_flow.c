@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "flow_lists.h"
 #include "dominator_links.h"
 #include "options_file.h"
@@ -6,7 +7,6 @@
 long phase_begin(const char *format, const char *name);
 extern char str_finding_block_predecessors[];
 extern char str_empty_predecessors;
-unsigned int *find_block_predecessors(unsigned int *);
 int phase_end(void);
 extern char str_finding_depth_first_ordering[];
 extern char str_empty_depth_first;
@@ -24,7 +24,6 @@ extern char no_deadcode_mark[];
 extern char deadcode_mark[];
 int fold_expressions(int *, int, unsigned int *, int);
 int fold_branches(unsigned int *, int, int);
-unsigned int dump_blocks(void *);
 extern char str_reaching_definitions_analysis[];
 extern char str_empty_reaching_definitions;
 unsigned int rd_local_sets(SdsSourceFlowBlock *first_block);
@@ -34,11 +33,9 @@ extern char str_empty_dominators;
 int find_dominators(unsigned int *);
 extern char str_finding_loops[];
 extern char str_empty_loops;
-unsigned int dump_block_predecessors(void *);
 void dump_dominators_and_loops(const SdsSourceFlowBlock *);
 extern char str_finding_loop_invariants[];
 extern char str_empty_loop_invariants;
-int find_loop_invariants(int);
 extern char str_assigning_indexed_action_indexes[];
 extern char str_empty_indexed_actions;
 int assign_indexed_action_indexes(void *first_block);
@@ -194,7 +191,7 @@ int analyze_flow(void *first_block)
   }
   if ( compiler_options.report_phase_timing )
     phase_begin(str_finding_loop_invariants, (const char *)&str_empty_loop_invariants);
-  find_loop_invariants((int)first_block);
+  find_loop_invariants(first_block);
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( compiler_options.report_phase_timing )

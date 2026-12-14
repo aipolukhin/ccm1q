@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -9,7 +10,6 @@
 
 SdsExpression *backend_copy_expression_node(const void *);
 int push_diagnostic_position(int);
-int item_tree(int);
 int pop_diagnostic_position(void);
 int lib_printf(const char *format, ...);
 extern char str_fold_complex_constant_en[];
@@ -35,7 +35,7 @@ int fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
       return 0;
     copy_expression_record((unsigned int *)destination, (const unsigned int *)node);
     push_diagnostic_position(source->diagnostic_position);
-    node = (SdsExpression *)item_tree((int)source);
+    node = item_tree(source);
     *changed |= eval_en(node);
     pop_diagnostic_position();
     if (compiler_options.dump_function_passes) {

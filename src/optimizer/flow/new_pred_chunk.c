@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 
-extern SdsSourceNeighborChunk *pred_chunk_free_list;
 SdsSourceNeighborChunk **allocate_predecessor_chunk(SdsSourceNeighborChunk **output);
 
 SdsSourceNeighborChunk *new_pred_chunk(void)

@@ -5,50 +5,44 @@
 #include "ir_action_codes.h"
 #include "fold_analysis.h"
 
-unsigned int statements_alias(int, unsigned int);
-int actions_between_have_kind2(int start_handle_address, int end_handle_address);
-int count_flagged_nodes(SdsExpression *node, short);
-int count_expression_occurrences(int, int);
 int can_fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
                      SdsExpression *assignment, SdsExpression **operand_out)
 {
-  if ( has_side_effects(assignment->left_operand) )
+  SdsTypeHeader assignment_type;
+  SdsExpression *operand;
+  SdsSourceStatement *exit;
+
+  if (has_side_effects(assignment->left_operand))
     return 0;
-  SdsTypeHeader assignment_type = assignment->type_header;
-  /* A conditional exit must test the logical negation of the candidate operand. */
-  if ( block->branch_kind == SDS_BRANCH_CONDITIONAL )
-  {
-    *operand_out = block->branch_expression;
-    if ( (*operand_out)->opcode == EXPR_LOGICAL_NOT )
-    {
-      *operand_out = (*operand_out)->left_operand;
-      if ( same_expression(*operand_out, assignment->left_operand) )
-      {
-        if ( same_type_class(&(*operand_out)->type_header, &assignment_type) && !count_flagged_nodes(*operand_out, 48) )
-          return !statements_alias((int)definition, (int)block->statement_tail) && !actions_between_have_kind2((int)definition, (int)block->statement_tail);
-      }
-      if ( assignment->opcode == EXPR_ASSIGN
-        && same_expression(*operand_out, assignment->right_operand)
-        && !count_expression_occurrences((int)assignment->right_operand, (int)assignment->left_operand)
-        && same_type_class(&(*operand_out)->type_header, &assignment_type) )
-      {
-        return !statements_alias((int)definition, (int)block->statement_tail) && !actions_between_have_kind2((int)definition, (int)block->statement_tail);
-      }
-    }
-    return 0;
+
+  assignment_type = assignment->type_header;
+  switch (block->branch_kind) {
+    case SDS_BRANCH_CONDITIONAL:
+      /* For a conditional exit the fold is into the negated operand. */
+      *operand_out = block->branch_expression;
+      if ((*operand_out)->opcode != EXPR_LOGICAL_NOT)
+        return 0;
+      operand = (*operand_out)->left_operand;
+      break;
+    case SDS_BRANCH_RETURN_VALUE:
+      operand = block->branch_expression;
+      break;
+    default:
+      return 0;
   }
-  if ( block->branch_kind != SDS_BRANCH_RETURN_VALUE )
-    return 0;
-  *operand_out = block->branch_expression;
-  if ( (!same_expression(*operand_out, assignment->left_operand)
-     || !same_type_class(&(*operand_out)->type_header, &assignment_type)
-     || count_flagged_nodes(*operand_out, 48))
-    && (assignment->opcode != EXPR_ASSIGN
-     || !same_expression(*operand_out, assignment->right_operand)
-     || count_expression_occurrences((int)assignment->right_operand, (int)assignment->left_operand)
-     || !same_type_class(&(*operand_out)->type_header, &assignment_type)) )
-  {
-    return 0;
+  *operand_out = operand;
+
+  /* A fold into the destination must preserve its address updates. */
+  if (!(same_expression(operand, assignment->left_operand) &&
+        same_type_class(&operand->type_header, &assignment_type) &&
+        !count_flagged_nodes(operand, EXPR_ADDRESS_UPDATE))) {
+    if (assignment->opcode != EXPR_ASSIGN ||
+        !same_expression(operand, assignment->right_operand) ||
+        count_expression_occurrences(assignment->right_operand, assignment->left_operand) ||
+        !same_type_class(&operand->type_header, &assignment_type))
+      return 0;
   }
-  return !statements_alias((int)definition, (int)block->statement_tail) && !actions_between_have_kind2((int)definition, (int)block->statement_tail);
+
+  exit = block->statement_tail;
+  return !statements_alias(definition, exit) && !has_temporary_binding_between(definition, exit);
 }

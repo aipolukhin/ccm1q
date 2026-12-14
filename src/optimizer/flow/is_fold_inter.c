@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "bitmap.h"
 #include "options_file.h"
 #include "fold_analysis.h"
@@ -10,9 +11,7 @@ extern char str_is_fold_inter[];
 int dump_expression_node(int);
 int is_flagged_variable_indirection(int);
 int assigns_memory_result(int);
-int find_single_occurrence(SdsExpression *node, int);
 int chkalias(int, int);
-int actions_between_have_kind2(int, int);
 int is_fold_inter(SdsSourceFlowBlock *fold_block, SdsSourceStatement *definition_item,
                   SdsExpression *assignment, SdsExpression **fold_target)
 {
@@ -33,7 +32,7 @@ int is_fold_inter(SdsSourceFlowBlock *fold_block, SdsSourceStatement *definition
     return 0;
   if ( fold_block->branch_kind != SDS_BRANCH_CONDITIONAL && fold_block->branch_kind != SDS_BRANCH_RETURN_VALUE )
     return 0;
-  *fold_target = (SdsExpression *)find_single_occurrence(fold_block->branch_expression, (int)indirection);
+  *fold_target = find_single_occurrence(fold_block->branch_expression, indirection);
   if ( !*fold_target )
     return 0;
 
@@ -57,5 +56,5 @@ int is_fold_inter(SdsSourceFlowBlock *fold_block, SdsSourceStatement *definition
       }
     }
   }
-  return !actions_between_have_kind2((int)definition_item, (int)branch);
+  return !has_temporary_binding_between(definition_item, branch);
 }

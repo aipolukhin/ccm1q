@@ -1,12 +1,12 @@
 /* Copy the directory prefix of the program path. Resolve a
  * relative prefix against the current DOS directory. */
 #include "compiler_abi.h"
+#include "driver_source.h"
 
 extern char *program_path;
 extern size_t program_base_offset;
 char *lib_strncpy(char *, const char *, size_t);
 char *lib_getcwd(char *, int);
-int is_absolute_path(char *);
 char *join_path(char *, char *);
 size_t lib_strlen(const char *);
 char *lib_strcpy(char *, const char *);

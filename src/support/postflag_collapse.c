@@ -13,7 +13,6 @@ SdsExpression *backend_copy_expression_node(const void *);
 int lib_printf(const char *const Format, ...);
 extern char str_postflag_collapse_action_index[];
 extern char str_preflag_ba_last_action_index[];
-int find_single_occurrence(SdsExpression *node, int);
 extern char str_preflag_not_last_action_index[];
 int postflag_collapse(int *block_list)
 {
@@ -101,7 +100,7 @@ int postflag_collapse(int *block_list)
         SdsExpression *pattern = backend_copy_expression_node(read);
         const SdsExpression *address = read->left_operand;
         pattern->left_operand = backend_copy_expression_node(address->left_operand);
-        SdsExpression *occurrence = (SdsExpression *)find_single_occurrence(neighbor_action->expression, (int)pattern);
+        SdsExpression *occurrence = find_single_occurrence(neighbor_action->expression, pattern);
         if ( occurrence )
         {
           *occurrence = *read;

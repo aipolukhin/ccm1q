@@ -132,7 +132,6 @@ extern char shift_registers_allowed;
 int phase_end(void);
 int clear_expression_identity_buckets(void);
 extern char str_branch_folding[];
-unsigned int dump_blocks(SdsBasicBlock *);
 int fold_branches(unsigned int *, int, int);
 int lib_printf(const char *const Format, ...);
 extern char str_function[];
@@ -461,15 +460,15 @@ static void fold_function_branches(SdsBasicBlock *first_block, int exit_block)
   if ( compiler_options.report_phase_timing )
     phase_begin(str_branch_folding, current_function_symbol->name);
   if ( compiler_options.dump_branch_folding )
-    dump_blocks(first_block);
+    dump_blocks((const SdsSourceFlowBlock *)first_block);
   remove_tail_recursion((SdsSourceFlowBlock *)first_block, (SdsSourceFlowBlock *)exit_block);
   if ( compiler_options.dump_branch_folding )
-    dump_blocks(first_block);
+    dump_blocks((const SdsSourceFlowBlock *)first_block);
   tail_merged_flag = 0;
   fold_branches((unsigned int *)first_block, 0, 1);
   split_calls((SdsSourceFlowBlock *)first_block);
   if ( compiler_options.dump_branch_folding )
-    dump_blocks(first_block);
+    dump_blocks((const SdsSourceFlowBlock *)first_block);
   tail_merged_flag = 0;
   fold_branches((unsigned int *)first_block, 0, 1);
   if ( compiler_options.report_phase_timing )
@@ -485,7 +484,7 @@ static int analyze_function_objects(SdsBasicBlock *first_block)
   if ( compiler_options.dump_function_passes )
   {
     lib_printf(str_function, current_function_symbol->name);
-    dump_blocks(first_block);
+    dump_blocks((const SdsSourceFlowBlock *)first_block);
   }
   if ( compiler_options.report_phase_timing )
     phase_begin(str_finding_objects, current_function_symbol->name);
@@ -521,7 +520,7 @@ static int analyze_function_objects(SdsBasicBlock *first_block)
     find_scopes(first_block);
     refresh_loop_analysis(first_block);
     if ( compiler_options.dump_function_passes )
-      dump_blocks(first_block);
+      dump_blocks((const SdsSourceFlowBlock *)first_block);
     if ( compiler_options.report_phase_timing )
       phase_begin(str_scrubbing_expressions, current_function_symbol->name);
     scrub_expressions(first_block);
@@ -530,7 +529,7 @@ static int analyze_function_objects(SdsBasicBlock *first_block)
     if ( compiler_options.report_phase_timing )
       phase_end();
     if ( compiler_options.dump_function_passes )
-      dump_blocks(first_block);
+      dump_blocks((const SdsSourceFlowBlock *)first_block);
   }
   compiler_options.track_scope_lifetimes = saved_scope_lifetimes;
   return scopes_found_early;
@@ -608,7 +607,7 @@ static void allocate_function_resources(SdsBasicBlock *first_block, int scopes_f
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( compiler_options.dump_function_passes )
-    dump_blocks(first_block);
+    dump_blocks((const SdsSourceFlowBlock *)first_block);
   if ( compiler_options.report_phase_timing )
     phase_begin(str_scrubbing_expressions_ii, current_function_symbol->name);
   postflag_collapse((int *)first_block);
@@ -620,7 +619,7 @@ static void allocate_function_resources(SdsBasicBlock *first_block, int scopes_f
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( compiler_options.dump_function_passes )
-    dump_blocks(first_block);
+    dump_blocks((const SdsSourceFlowBlock *)first_block);
 }
 
 static void generate_function_body(SdsBasicBlock *first_block)

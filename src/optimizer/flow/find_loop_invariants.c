@@ -1,15 +1,13 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "options_file.h"
 #include "flow_lists.h"
 
-extern int invariant_analysis_first_block;
 extern char has_inline_asm;
 int lib_printf(const char *const Format, ...);
 extern char str_loop_invariants[];
-unsigned int dump_block_predecessors(int);
 void dump_dominators_and_loops(const SdsSourceFlowBlock *);
-unsigned int dump_blocks(int);
-int find_loop_invariants(int first_block)
+int find_loop_invariants(SdsSourceFlowBlock *first_block)
 {
   int result;
 
@@ -26,7 +24,7 @@ int find_loop_invariants(int first_block)
       {
         lib_printf(str_loop_invariants);
         dump_block_predecessors(invariant_analysis_first_block);
-        dump_dominators_and_loops((const SdsSourceFlowBlock *)invariant_analysis_first_block);
+        dump_dominators_and_loops(invariant_analysis_first_block);
         return dump_blocks(invariant_analysis_first_block);
       }
     }

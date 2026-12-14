@@ -25,7 +25,7 @@ int expressions_equal(const SdsExpression *left, const SdsExpression *right, int
     return 0;
   if ( opcode == EXPR_INDIRECTION )
   {
-    if ( ((left->flags ^ right->flags) & 0x30) != 0 )
+    if ( ((left->flags ^ right->flags) & EXPR_ADDRESS_UPDATE) != 0 )
       return 0;
     if ( ispvol((unsigned int)left->left_operand) || ispvol((unsigned int)right->left_operand) )
       compare_saw_volatile = 1;

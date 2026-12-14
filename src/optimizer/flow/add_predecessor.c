@@ -1,12 +1,9 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 
-SdsSourceNeighborChunk *new_pred_chunk(void);
 
-void add_predecessor(int successor_address, int predecessor_address)
+void add_predecessor(SdsSourceFlowBlock *successor, SdsSourceFlowBlock *predecessor)
 {
-  SdsSourceFlowBlock *successor = (SdsSourceFlowBlock *)successor_address;
-  SdsSourceFlowBlock *predecessor = (SdsSourceFlowBlock *)predecessor_address;
-
   if (!successor)
     return;
   if (!successor->neighbor_chunks)

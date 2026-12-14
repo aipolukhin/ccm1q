@@ -19,7 +19,6 @@ extern unsigned int char_type_class;
 int note_alias_implicit_definition(unsigned int alias_class, SdsExpression *expression);
 extern char str_rfind_objects_bad_post_pre[];
 void note_use_related_both(SdsExpression *expression_or_null, SdsSourceScopeOwner *owner_identity, int);
-extern void *current_use_context;
 int chkalias(int, int);
 int rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode, SdsExpression *indirection, int access_opcode, int access_kind)
 {
@@ -126,7 +125,7 @@ int rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode,
   }
   if ( opcode == EXPR_INDIRECTION )
   {
-    if ( (tree_node->flags & 0x30) != 0 )
+    if ( (tree_node->flags & EXPR_ADDRESS_UPDATE) != 0 )
     {
       incremented_operand = tree_node->left_operand;
       updated_owner = incremented_operand->left_operand->source_owner;
@@ -197,7 +196,7 @@ int rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode,
           operand_class = backend_type_class(&node_copy.left_operand->type_header);
           if ( operand_class != node_class )
           {
-            for ( class_use = ((const SdsSourceStatement *)current_use_context)->first_use;
+            for ( class_use = current_use_context->first_use;
                   class_use && !class_use->alias_class; class_use = class_use->next )
               ;
             if ( class_use && class_use->alias_definition_count )

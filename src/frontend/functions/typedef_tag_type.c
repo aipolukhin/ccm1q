@@ -1,5 +1,6 @@
 /* Bind a typedef to a named tag or install a descriptor for an anonymous tag. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 #include "symbol_lookup.h"
@@ -12,7 +13,6 @@ SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
 extern char str_type_already_defined[];
 extern char identifier_text;
-unsigned int plain_tagged_type(SdsTypeHeader *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 int *new_scoped_symbol(int *, char *Source, char);

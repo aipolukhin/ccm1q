@@ -2,7 +2,6 @@
 #include "object_uses.h"
 
 SdsSourceUseRecord *add_alias_class_use(void *current_context, unsigned int alias_class);
-extern void *current_use_context;
 int note_alias_read(unsigned int alias_class, SdsExpression *expression)
 {
   int result;

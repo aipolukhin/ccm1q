@@ -2,7 +2,6 @@
 #include "expression_operands.h"
 #include "object_uses.h"
 
-extern void *current_use_context;
 char alias_access_kind(int, SdsTypeHeader *type_header);
 void note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode);
 void note_variable_use(SdsSourceStatement *current_context, SdsSymbol *source_record)

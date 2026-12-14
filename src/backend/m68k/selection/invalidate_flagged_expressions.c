@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "register_text.h"
 #include "options_file.h"
 
@@ -7,7 +8,6 @@ extern char str_inveflag_eflag_0x[];
 extern SdsReuseEntry *reuse_entries;
 extern char str_inveflag[];
 int reuse_list_remove(SdsReuseEntry **head, SdsReuseEntry *entry);
-int count_flagged_nodes(SdsExpression *node, short node_flags);
 SdsReuseEntry *invalidate_flagged_expressions(short node_flags)
 {
   SdsReuseEntry *result;

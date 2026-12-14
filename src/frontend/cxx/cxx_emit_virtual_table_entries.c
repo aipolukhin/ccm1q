@@ -25,7 +25,6 @@ extern char str_virtual_function_is_amb[];
 int cxx_resolve_virtual_override(SdsSymbol *lookup_class, SdsSymbol **, SdsSymbol **, SdsTypeHeader *requested_type, SdsSymbol **, int);
 extern char str_vt_gen_2[];
 size_t lib_strlen(const char *Str);
-char cxx_append_identifier_component(char *name_component);
 extern char str_vtbl[];
 SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *, int, const SdsTypeHeader *);
 extern char str_vtable_pure_entry_prefix[];

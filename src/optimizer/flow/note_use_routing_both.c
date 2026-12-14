@@ -2,7 +2,6 @@
 #include "object_uses.h"
 
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-extern void *current_use_context;
 void note_use_routing_both(SdsExpression *expression_or_null, void *owner_identity, int suppress_counting)
 {
   SdsSourceRewriteUse *source_use;

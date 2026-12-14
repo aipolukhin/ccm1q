@@ -47,7 +47,7 @@ next_reaching_definition:
         report_internal_error(str_scan_defs);
     }
     while ( definition->is_free );
-    if ( list_contains(current_invariant_loop, (const SdsSourceFlowBlock *)definition->saved_context_value) )
+    if ( list_contains(current_invariant_loop, definition->definition_block) )
       break;
     ++outside_definitions;
     if ( inside_definitions )
@@ -55,7 +55,7 @@ next_reaching_definition:
   }
   if ( ++inside_definitions <= 1 && !outside_definitions )
   {
-    switch ( *((unsigned char *)definition->current_context + 72) )
+    switch ( *((unsigned char *)definition->definition_statement + 72) )
     {
       case 0:
         report_internal_error(str_scan_defs_2);

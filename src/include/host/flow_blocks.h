@@ -36,4 +36,20 @@ SdsSourceFlowBlock *bb_esw_conditional(SdsSourceBranchTable *cases, SdsExpressio
 SdsAction *bb_aen_blk(SdsSourceFlowBlock *block, SdsExpression *expression,
                       int split_effects);
 
+SdsExpression *item_tree(const SdsSourceStatement *statement);
+void find_block_predecessors(SdsSourceFlowBlock *first);
+void add_predecessor(SdsSourceFlowBlock *successor, SdsSourceFlowBlock *predecessor);
+SdsSourceNeighborChunk *new_pred_chunk(void);
+void free_pred_chunk(SdsSourceNeighborChunk *chunk);
+int opt_tail(SdsSourceFlowBlock *first);
+int find_loop_invariants(SdsSourceFlowBlock *first);
+int dump_blocks(const SdsSourceFlowBlock *first);
+int dump_blocks_to_stream(FILE *stream, const SdsSourceFlowBlock *first);
+int dump_block_action(FILE *stream, const SdsAction *action, const SdsSourceFlowBlock *block);
+int dump_block_predecessors(const SdsSourceFlowBlock *first);
+#ifndef CCM1Q_DATA_SECTION
+extern SdsSourceNeighborChunk *pred_chunk_free_list;
+extern SdsSourceFlowBlock *invariant_analysis_first_block;
+#endif
+
 #endif

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "expression_evaluation.h"
@@ -13,7 +14,6 @@ extern FILE debug_output_file;
 extern char str_into_folden_3[];
 extern char fold_intermediate_trace_end[];
 int push_diagnostic_position(int);
-int item_tree(int);
 int pop_diagnostic_position(void);
 
 int fold_intermediate(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
@@ -33,7 +33,7 @@ int fold_intermediate(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
   }
   SdsSourceStatement *source = block->statement_tail;
   push_diagnostic_position(source->diagnostic_position);
-  SdsExpression *tree = (SdsExpression *)item_tree((int)source);
+  SdsExpression *tree = item_tree(source);
   if (!has_side_effects(tree))
     *changed |= eval_en(tree);
   return pop_diagnostic_position();

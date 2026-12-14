@@ -68,4 +68,15 @@ SdsExpression *make_conditional(SdsExpression *condition, SdsExpression *first_v
 SdsExpression *make_negate(SdsExpression *node);
 SdsExpression *frame_off(unsigned int offset, SdsTypeHeader *type_header);
 
+int count_flagged_nodes(SdsExpression *node, short node_flags);
+int count_expression_occurrences(SdsExpression *tree, const SdsExpression *target);
+SdsExpression *find_first_same_expression(SdsExpression *tree, const SdsExpression *target);
+SdsExpression *find_single_occurrence(SdsExpression *tree, const SdsExpression *target);
+void count_same_expression(SdsExpression *node);
+#ifndef CCM1Q_DATA_SECTION
+extern SdsExpression *first_same_expression;
+extern const SdsExpression *same_expression_target;
+extern int same_expression_count;
+#endif
+
 #endif

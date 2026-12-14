@@ -1,5 +1,6 @@
 /* Maps operator tokens to spelling or constructs the identifier from a conversion type. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "scanner_tokens.h"
@@ -8,9 +9,8 @@ extern int cxx_conversion_spelling_diagnosed;
 void cxx_spell_conversion_declarator(char *, SdsTypeHeader *);
 void cxx_spell_conversion_base_type(char *Destination, SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
-extern char identifier_text;
+extern char identifier_text[];
 extern char str_cxx_operator_conversion_prefix[];
-char cxx_append_identifier_component(char *name_component);
 extern char str_cxx_operator_less_than[];
 extern char str_cxx_operator_greater_than[];
 extern char str_cxx_operator_plus[];
@@ -55,7 +55,7 @@ extern char str_opname[];
 extern char str_cxx_operator_prefix[];
 void cxx_spell_operator_name(int operator_token, const SdsTypeHeader *conversion_type)
 {
-  char *operator_spelling;
+  const char *operator_spelling;
   SdsTypeHeader type_copy;
   char derivation_spelling[256];
   char base_spelling[256];
@@ -64,138 +64,137 @@ void cxx_spell_operator_name(int operator_token, const SdsTypeHeader *conversion
   {
     case TOKEN_NONE:
       cxx_conversion_spelling_diagnosed = 0;
-      copy_type_header(&type_copy, (const unsigned int *)conversion_type);
+      copy_type_header(&type_copy, conversion_type);
       cxx_spell_conversion_declarator(derivation_spelling, &type_copy);
       cxx_spell_conversion_base_type(base_spelling, &type_copy);
-      lib_strcpy(&identifier_text, str_cxx_operator_conversion_prefix);
+      lib_strcpy(identifier_text, str_cxx_operator_conversion_prefix);
       cxx_append_identifier_component(base_spelling);
       cxx_append_identifier_component(derivation_spelling);
       return;
     case TOKEN_LESS:
       operator_spelling = str_cxx_operator_less_than;
-      goto publish_spelling;
+      break;
     case TOKEN_GREATER:
       operator_spelling = str_cxx_operator_greater_than;
-      goto publish_spelling;
+      break;
     case TOKEN_PLUS:
       operator_spelling = str_cxx_operator_plus;
-      goto publish_spelling;
+      break;
     case TOKEN_MINUS:
       operator_spelling = str_cxx_operator_minus;
-      goto publish_spelling;
+      break;
     case TOKEN_AMPERSAND:
       operator_spelling = str_cxx_operator_and;
-      goto publish_spelling;
+      break;
     case TOKEN_PIPE:
       operator_spelling = str_cxx_operator_or;
-      goto publish_spelling;
+      break;
     case TOKEN_STAR:
       operator_spelling = str_cxx_operator_multiply;
-      goto publish_spelling;
+      break;
     case TOKEN_SLASH:
       operator_spelling = str_cxx_operator_divide;
-      goto publish_spelling;
+      break;
     case TOKEN_PERCENT:
       operator_spelling = str_cxx_operator_remainder;
-      goto publish_spelling;
+      break;
     case TOKEN_CARET:
       operator_spelling = str_cxx_operator_xor;
-      goto publish_spelling;
+      break;
     case TOKEN_ASSIGN:
       operator_spelling = str_cxx_operator_assign;
-      goto publish_spelling;
+      break;
     case TOKEN_EXCLAMATION:
       operator_spelling = str_cxx_operator_logical_not;
-      goto publish_spelling;
+      break;
     case TOKEN_LEFT_PAREN:
       operator_spelling = str_cxx_operator_call;
-      goto publish_spelling;
+      break;
     case TOKEN_LEFT_BRACKET:
       operator_spelling = str_cxx_operator_subscript;
-      goto publish_spelling;
+      break;
     case TOKEN_LESS_EQUAL:
       operator_spelling = str_cxx_operator_less_equal;
-      goto publish_spelling;
+      break;
     case TOKEN_GREATER_EQUAL:
       operator_spelling = str_cxx_operator_greater_equal;
-      goto publish_spelling;
+      break;
     case TOKEN_ADD_ASSIGN:
       operator_spelling = str_cxx_operator_add_assign;
-      goto publish_spelling;
+      break;
     case TOKEN_SUBTRACT_ASSIGN:
       operator_spelling = str_cxx_operator_subtract_assign;
-      goto publish_spelling;
+      break;
     case TOKEN_AND_ASSIGN:
       operator_spelling = str_cxx_operator_and_assign;
-      goto publish_spelling;
+      break;
     case TOKEN_OR_ASSIGN:
       operator_spelling = str_cxx_operator_or_assign;
-      goto publish_spelling;
+      break;
     case TOKEN_MULTIPLY_ASSIGN:
       operator_spelling = str_cxx_operator_multiply_assign;
-      goto publish_spelling;
+      break;
     case TOKEN_DIVIDE_ASSIGN:
       operator_spelling = str_cxx_operator_divide_assign;
-      goto publish_spelling;
+      break;
     case TOKEN_REMAINDER_ASSIGN:
       operator_spelling = str_cxx_operator_remainder_assign;
-      goto publish_spelling;
+      break;
     case TOKEN_XOR_ASSIGN:
       operator_spelling = str_cxx_operator_xor_assign;
-      goto publish_spelling;
+      break;
     case TOKEN_EQUAL:
       operator_spelling = str_cxx_operator_equal;
-      goto publish_spelling;
+      break;
     case TOKEN_NOT_EQUAL:
       operator_spelling = str_cxx_operator_not_equal;
-      goto publish_spelling;
+      break;
     case TOKEN_ARROW:
       operator_spelling = str_cxx_operator_arrow;
-      goto publish_spelling;
+      break;
     case TOKEN_SHIFT_LEFT:
       operator_spelling = str_cxx_operator_left_shift;
-      goto publish_spelling;
+      break;
     case TOKEN_SHIFT_RIGHT:
       operator_spelling = str_cxx_operator_right_shift;
-      goto publish_spelling;
+      break;
     case TOKEN_INCREMENT:
       operator_spelling = str_cxx_operator_increment;
-      goto publish_spelling;
+      break;
     case TOKEN_DECREMENT:
       operator_spelling = str_cxx_operator_decrement;
-      goto publish_spelling;
+      break;
     case TOKEN_LOGICAL_AND:
       operator_spelling = str_cxx_operator_logical_and;
-      goto publish_spelling;
+      break;
     case TOKEN_LOGICAL_OR:
       operator_spelling = str_cxx_operator_logical_or;
-      goto publish_spelling;
+      break;
     case TOKEN_TILDE:
       operator_spelling = str_cxx_operator_complement;
-      goto publish_spelling;
+      break;
     case TOKEN_COMMA:
       operator_spelling = str_cxx_operator_comma;
-      goto publish_spelling;
+      break;
     case TOKEN_SHIFT_LEFT_ASSIGN:
       operator_spelling = str_cxx_operator_left_shift_assign;
-      goto publish_spelling;
+      break;
     case TOKEN_SHIFT_RIGHT_ASSIGN:
       operator_spelling = str_cxx_operator_right_shift_assign;
-      goto publish_spelling;
+      break;
     case TOKEN_ARROW_STAR:
       operator_spelling = str_cxx_operator_arrow_star;
-      goto publish_spelling;
+      break;
     case TOKEN_KEYWORD_DELETE:
       operator_spelling = str_cxx_operator_delete;
-      goto publish_spelling;
+      break;
     case TOKEN_KEYWORD_NEW:
       operator_spelling = str_cxx_operator_new;
-      goto publish_spelling;
+      break;
     default:
       report_internal_error(str_opname);
-publish_spelling:
-      lib_strcpy(&identifier_text, str_cxx_operator_prefix);
-      cxx_append_identifier_component(operator_spelling);
-      return;
   }
+
+  lib_strcpy(identifier_text, str_cxx_operator_prefix);
+  cxx_append_identifier_component(operator_spelling);
 }

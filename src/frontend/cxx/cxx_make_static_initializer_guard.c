@@ -13,7 +13,6 @@ char *backend_save_operand_text(char *Source);
 extern char identifier_text;
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_init_2[];
-char cxx_append_identifier_component(char *name_component);
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern SdsTypeHeader shift_count_type;
 int ccm_new_internal_name_id(void);

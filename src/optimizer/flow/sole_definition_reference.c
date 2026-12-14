@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "expression_operands.h"
 #include "options_file.h"
 #include "fold_analysis.h"
 
-int item_tree(int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 
 SdsSourceUseRecord *sole_definition_reference(SdsSourceStatement *definition)
@@ -18,7 +18,7 @@ SdsSourceUseRecord *sole_definition_reference(SdsSourceStatement *definition)
       return 0;
     const SdsSourceScopeOwner *owner = use->owner_identity;
     if ((owner->owner_flags & (SDS_OWNER_VARIANT | SDS_OWNER_MORTAL)) == (SDS_OWNER_VARIANT | SDS_OWNER_MORTAL)) {
-      const SdsExpression *assignment = (const SdsExpression *)item_tree((int)definition);
+      const SdsExpression *assignment = item_tree(definition);
       if (!assignment || has_side_effects(assignment->right_operand) ||
           ccm_qualifier_test(&assignment->left_operand->type_header, 0x80u, 2u) ||
           !compiler_options.honor_volatile_qualifiers)

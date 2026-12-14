@@ -1,18 +1,17 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "bitmap.h"
 #include "options_file.h"
 #include "fold_analysis.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 
-int item_tree(int);
 extern int stack_pointer_register;
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
 int block_tests_symbol(const SdsSourceFlowBlock *block,
                        const SdsSourceScopeOwner *tested_owner,
                        const SdsSourceStatement *definition,
                        unsigned int caller_comparison_word);
-int actions_between_have_kind2(int, int);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int membership_set_bits;
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
@@ -64,7 +63,7 @@ enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
   membership = owner_identity->membership_index;
   if ( !definition_item->live_in || membership == (unsigned int)-1 || bv_test(definition_item->live_in, membership) )
     return SDS_FOLD_USE_REJECTED;
-  item_expression = (SdsExpression *)item_tree((int)definition_item);
+  item_expression = item_tree(definition_item);
   if ( item_expression )
   {
     if ( item_expression->opcode == EXPR_ASSIGN )
@@ -118,7 +117,7 @@ enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
   }
   if ( !*use_out )
     return SDS_FOLD_USE_REJECTED;
-  if ( actions_between_have_kind2((int)definition_item, (int)fold_item) )
+  if ( has_temporary_binding_between(definition_item, fold_item) )
     return SDS_FOLD_USE_REJECTED;
   live_needed = 0;
   live_kept = 0;

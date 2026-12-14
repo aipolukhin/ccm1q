@@ -4,9 +4,7 @@
 #include "object_uses.h"
 #include "ir_action_codes.h"
 
-int refind_item_objects(void *, SdsExpression *);
 extern char str_find_obj_an[];
-int clear_use_list(int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -54,7 +52,7 @@ int find_obj_an(SdsSourceFlowBlock *block, SdsAction *action)
     case SDS_ACTION_COLLAPSED_INCREMENT:
     case SDS_ACTION_ELIDED_EXPRESSION:
 clear_action_uses:
-      clear_use_list((int)statement);
+      clear_use_list(statement);
       break;
     case SDS_ACTION_FUNCTION_ENTRY:
       cursor = (SdsSymbol *)ccm_function_descriptor(&function_type);

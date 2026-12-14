@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
 
-SdsSourceRewriteUse *new_rewrite_use(void);
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing)
 {
   SdsSourceStatement *context = context_handle;

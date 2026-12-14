@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
 
-extern int rewrite_use_free_list;
 SdsSourceRewriteUse **allocate_rewrite_use(SdsSourceRewriteUse **output);
 SdsSourceRewriteUse *new_rewrite_use(void)
 {
@@ -9,8 +9,8 @@ SdsSourceRewriteUse *new_rewrite_use(void)
 
   if ( rewrite_use_free_list )
   {
-    output = (SdsSourceRewriteUse *)rewrite_use_free_list;
-    rewrite_use_free_list = *(unsigned int *)rewrite_use_free_list;
+    output = rewrite_use_free_list;
+    rewrite_use_free_list = output->next;
   }
   else
   {

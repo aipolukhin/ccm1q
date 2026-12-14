@@ -1,5 +1,6 @@
 /* Absorb an increment at the first eligible neighbouring use. */
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "object_uses.h"
@@ -10,7 +11,6 @@
 #include "ir_action_codes.h"
 
 int chkalias(int first, int second);
-int item_tree(int item);
 int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner,
                                     SdsExpression **result, int byte_width);
 int lib_printf(const char *const format, ...);
@@ -19,7 +19,6 @@ int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
 extern char absorbed_regular_increment_trace_end[];
 int is_flagged_variable_indirection(int expression);
-int find_single_occurrence(SdsExpression *node, int expression);
 SdsPendingAddressIncrement **allocate_pending_address_increment(SdsPendingAddressIncrement **slot);
 SdsPendingAddressIncrement *append_pending_address_increment(SdsPendingAddressIncrement *increment);
 extern char str_ignoring_expression_post_pre_a[];
@@ -55,7 +54,7 @@ int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceSc
       if (!use_count)
         continue;
 
-      SdsExpression *other_tree = (SdsExpression *)item_tree((int)other);
+      SdsExpression *other_tree = item_tree(other);
       SdsExpression *indirection;
       int indirect_count = find_indirect_of(other_tree, owner, &indirection, abs32(step));
       const char *trace_prefix;
@@ -66,8 +65,8 @@ int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceSc
         SdsExpression *target = other_tree->left_operand;
         if (other_tree->opcode != EXPR_ASSIGN || !is_flagged_variable_indirection((int)target))
           return 0;
-        SdsExpression *last_tree = (SdsExpression *)item_tree((int)((SdsSourceFlowBlock *)block)->statement_tail);
-        if (!find_single_occurrence(last_tree, (int)target))
+        SdsExpression *last_tree = item_tree(((SdsSourceFlowBlock *)block)->statement_tail);
+        if (!find_single_occurrence(last_tree, target))
           return 0;
 
         SdsTypeHeader saved_type;
@@ -83,7 +82,7 @@ int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceSc
       }
       else
       {
-        if (indirect_count != 1 || (indirection->flags & 0x30))
+        if (indirect_count != 1 || (indirection->flags & EXPR_ADDRESS_UPDATE))
           return 0;
         SdsPendingAddressIncrement *pending;
         allocate_pending_address_increment(&pending);
@@ -97,7 +96,7 @@ int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceSc
         pending->indirection = indirection;
         pending->next = 0;
         append_pending_address_increment(pending);
-        indirection->flags |= backward ? 0x10 : 0x20;
+        indirection->flags |= backward ? EXPR_POST_UPDATE : EXPR_PRE_UPDATE;
         trace_prefix = str_ignoring_expression_post_pre_a;
         trace_suffix = absorbed_address_increment_trace_end;
       }

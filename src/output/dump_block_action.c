@@ -1,5 +1,6 @@
 /* Print an action using the payload layout of its action kind. */
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "driver_regions.h"
 #include "ir_action_codes.h"
@@ -11,10 +12,9 @@ int print_action_source_record(FILE *, const SdsSourceStatement *);
 int print_record_allocation(FILE *, const char *, void *);
 int dump_expression_node(int);
 char *format_dump_symbol_class(char *, char);
-int dump_block_action(FILE *, const SdsAction *, const SdsBasicBlock *);
 
 int dump_block_action(FILE *stream, const SdsAction *action,
-                              const SdsBasicBlock *block)
+                              const SdsSourceFlowBlock *block)
 {
     lib_fprintf(stream, "\t");
     print_hex_word(stream, (int)action);
@@ -105,8 +105,8 @@ int dump_block_action(FILE *stream, const SdsAction *action,
         print_action_source_record(stream, source);
         if (block->branch_kind == SDS_BRANCH_CONDITIONAL || block->branch_kind == SDS_BRANCH_JUMP_WITH_CONDITION
             || block->branch_kind == SDS_BRANCH_RETURN_VALUE || block->branch_kind == SDS_BRANCH_SWITCH) {
-            const SdsExpression *expression = ((const SdsSourceFlowBlock *)block)->branch_expression;
-            print_record_allocation(stream, "\t", block->source_context);
+            const SdsExpression *expression = block->branch_expression;
+            print_record_allocation(stream, "\t", block->statement_tail);
             dump_expression_node((int)expression);
         }
         break;

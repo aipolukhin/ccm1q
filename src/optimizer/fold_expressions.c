@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "statement_allocation.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -8,8 +9,6 @@
 
 int bbc_hascode(int);
 unsigned int lv_repair_block(int *);
-int item_tree(int);
-unsigned int foldable_constant_definition(unsigned int *, int);
 int fold_expressions(int *block_list, int fold_mode, unsigned int *changed_word, int allow_uses)
 {
   SdsExpression *definition_tree;
@@ -19,7 +18,7 @@ int fold_expressions(int *block_list, int fold_mode, unsigned int *changed_word,
   SdsExpression *fold_target;
   SdsExpression *complex_target;
   SdsSourceStatement *next_item;
-  int next_tree;
+  SdsExpression *next_tree;
   SdsSourceUseRecord *use_record;
   int folded_use;
   SdsSourceStatement *use_item;
@@ -55,9 +54,9 @@ examine_next_block:
       sole_use = sole_definition_reference(definition_item);
       if ( sole_use )
       {
-        if ( foldable_constant_definition((unsigned int *)definition_item, (int)sole_use) )
+        if ( foldable_constant_definition(definition_item, sole_use) )
         {
-          definition_tree = (SdsExpression *)item_tree((int)definition_item);
+          definition_tree = item_tree(definition_item);
           constants_folded = fold_constants(definition_item, sole_use, definition_tree, changed_word);
           block_changed |= constants_folded;
         }
@@ -89,14 +88,14 @@ examine_next_block:
       }
       else if ( allow_uses )
       {
-        definition_node = (SdsExpression *)item_tree((int)definition_item);
+        definition_node = item_tree(definition_item);
         if ( definition_node )
         {
           if ( (backend_opcode_class_flags[definition_node->opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 )
           {
             for ( next_item = definition_item->next; next_item; next_item = next_item->next )
             {
-              next_tree = item_tree((int)next_item);
+              next_tree = item_tree(next_item);
               if ( next_tree )
                 break;
             }
@@ -117,7 +116,7 @@ examine_next_block:
                 {
                   if ( !next_item )
                     break;
-                  next_tree = item_tree((int)next_item);
+                  next_tree = item_tree(next_item);
                   if ( next_tree )
                     break;
                 }

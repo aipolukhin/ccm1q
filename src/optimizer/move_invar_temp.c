@@ -1,16 +1,16 @@
 /* Insert a temporary assignment before redirecting the invariant use. */
 #include "compiler_abi.h"
+#include "object_uses.h"
+#include "flow_blocks.h"
 #include "ir_actions.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 #include "flow_lists.h"
 
-int item_tree(int);
 extern char temporaries_closed;
 extern char str_move_invar_temp[];
 unsigned int *rebuild_items(unsigned int *);
-int refind_item_objects(void *, SdsExpression *);
 extern char str_move_invar_temp_bad_def_chunk[];
 extern char str_move_invar_temp_bad_vndx[];
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
@@ -49,7 +49,7 @@ int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant
   unsigned int record_index;
   char closed_before;
 
-  item_expression = (SdsExpression *)item_tree((int)invariant_item);
+  item_expression = item_tree(invariant_item);
   item_type = item_expression->type_header;
   closed_before = temporaries_closed;
   temporaries_closed = 0;

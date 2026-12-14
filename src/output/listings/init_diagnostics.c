@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_source.h"
 
-char *set_program_path(char *Str);
 int set_report_context(const char *program_name, void (*on_fatal_exit)(void));
 _Noreturn void fatal_error_exit(void);
 extern int (*resync_hook)(unsigned int);

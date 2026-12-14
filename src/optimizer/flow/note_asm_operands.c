@@ -3,8 +3,6 @@
 #include "object_uses.h"
 #include "symbol_kinds.h"
 
-extern void *current_use_context;
-int clear_use_list(int);
 char alias_access_kind(int, SdsTypeHeader *type_header);
 void note_use_routing(SdsExpression *expression_or_null, void *owner_identity, int);
 void note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode);
@@ -13,7 +11,7 @@ extern char str_bad_asmt_type[];
 void note_asm_operands(SdsSourceStatement *statement, const SdsAsmTextRecord *pieces)
 {
   current_use_context = statement;
-  clear_use_list((int)statement);
+  clear_use_list(statement);
   for ( const SdsAsmTextRecord *piece = pieces; piece; piece = piece->next )
   {
     if ( piece->kind == SDS_ASM_LITERAL_TEXT )

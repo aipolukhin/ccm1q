@@ -25,4 +25,14 @@ void set_expression_use(SdsExpression *expression, SdsSourceUseRecord *source_us
 void set_owner_access(SdsSourceScopeOwner *owner, signed char access_kind, const SdsCostPair *cost,
                       SdsExpression *expression, const SdsCostPair *inner_cost);
 
+#ifndef CCM1Q_DATA_SECTION
+extern SdsSourceStatement *current_use_context;
+extern SdsSourceRewriteUse *rewrite_use_free_list;
+#endif
+void clear_use_list(SdsSourceStatement *statement);
+int refind_item_objects(SdsSourceStatement *statement, SdsExpression *expression);
+SdsSourceRewriteUse *new_rewrite_use(void);
+void free_rewrite_use(SdsSourceRewriteUse *use);
+void free_objdef(const SdsSourceScopeOwner *owner, unsigned int definition_index);
+
 #endif

@@ -1,9 +1,9 @@
 /* Save the program name and fatal-exit callback and read the COL setting. */
 #include "compiler_abi.h"
+#include "driver_source.h"
 
 extern const char *report_program_name;
 extern void (*fatal_exit_hook)(void);
-char *environment_value(char *variable_name);
 extern char column_environment_name[4];
 extern char show_column;
 int set_report_context(const char *program_name, void (*on_fatal_exit)(void))

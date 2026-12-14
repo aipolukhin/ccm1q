@@ -605,14 +605,14 @@ struct SdsSourceRelatedRecord
   struct SdsSourceRelatedRecord *next;
   unsigned int record_index;
   SdsSourceScopeOwner *owner;
-  unsigned int saved_context_value;
-  void *current_context;
+  SdsSourceFlowBlock *definition_block;
+  SdsSourceStatement *definition_statement;
   signed char is_free;
   unsigned char free_flag_padding[3];
 };
 
-_Static_assert(__builtin_offsetof(SdsSourceRelatedRecord, saved_context_value) == 0x0c &&
-               __builtin_offsetof(SdsSourceRelatedRecord, current_context) == 0x10 &&
+_Static_assert(__builtin_offsetof(SdsSourceRelatedRecord, definition_block) == 0x0c &&
+               __builtin_offsetof(SdsSourceRelatedRecord, definition_statement) == 0x10 &&
                __builtin_offsetof(SdsSourceRelatedRecord, is_free) == 0x14 &&
                sizeof(SdsSourceRelatedRecord) == 0x18, "related definition record layout");
 

@@ -14,7 +14,6 @@ SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int header_is_function(SdsTypeHeader *type_header);
 size_t lib_strlen(const char *Str);
 extern char identifier_text[256];
-char cxx_append_identifier_component(char *name_component);
 extern char str_vtbl[];
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);

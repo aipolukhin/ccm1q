@@ -12,7 +12,6 @@
 
 int lib_printf(const char *const Format, ...);
 extern char str_starting_opt_freq[];
-unsigned int dump_blocks(void *);
 extern SdsSourceBinding *ccm1q_cost_head;
 extern int allocation_list_head;
 extern int allocation_list_tail;

@@ -24,7 +24,6 @@ int close_unit_symbol(void);
 void lib_free(void *Block);
 int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
 int join_path(char *Str, char *Source);
-int is_absolute_path(char *Str);
 SdsAction *bb_aopen(char *Source);
 int begin_unit(char *Source, int);
 extern char str_invalid_pragma_srcfile[];

@@ -278,7 +278,7 @@ enum M68kRegisterOperation {
 extern short backend_opcode_register_classes[EXPRESSION_OPCODE_COUNT];
 
 extern struct SdsInstructionRule **backend_parent_rules_by_opcode[EXPRESSION_OPCODE_COUNT];
-struct SdsInstructionRule **init_parent_rule_tables(void);
+void init_parent_rule_tables(void);
 
 extern struct SdsInstructionRule *fpu_conversion_rules[];
 extern struct SdsInstructionRule *fpu_library_fintrz_conversion_rules[];

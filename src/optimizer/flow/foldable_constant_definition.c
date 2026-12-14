@@ -1,14 +1,14 @@
 #include "compiler_abi.h"
+#include "fold_analysis.h"
+#include "flow_blocks.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 
-unsigned int item_tree(int);
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
-int is_foldable_leaf(int);
-int foldable_constant_definition(int definition_item, int definition_reference)
+int foldable_constant_definition(const SdsSourceStatement *statement,
+                                 const SdsSourceUseRecord *definition)
 {
-  SdsExpression *assignment = (SdsExpression *)item_tree(definition_item);
-  const SdsSourceUseRecord *definition = (const SdsSourceUseRecord *)definition_reference;
+  const SdsExpression *assignment = item_tree(statement);
   const SdsSourceScopeOwner *owner = definition->owner_identity;
   if ( definition->alias_class )
     return 0;
@@ -18,8 +18,8 @@ int foldable_constant_definition(int definition_item, int definition_reference)
   {
     if ( assignment->opcode == EXPR_ASSIGN )
     {
-      SdsExpression *value = assignment->right_operand;
-      if ( is_foldable_leaf((int)value) )
+      const SdsExpression *value = assignment->right_operand;
+      if ( is_foldable_leaf(value) )
       {
         if ( !header_is_pointer(&value->type_header) || value->opcode != EXPR_CONSTANT )
           return 1;

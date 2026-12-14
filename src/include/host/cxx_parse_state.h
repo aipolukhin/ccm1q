@@ -124,4 +124,7 @@ _Static_assert(sizeof(SdsNameListBlock) == 8, "SDS list record array offset");
 _Static_assert(sizeof(SdsVirtualCastThunk) == 16, "virtual cast thunk size");
 _Static_assert(sizeof(SdsVirtualCastThunkGroup) == 64, "virtual cast thunk group size");
 
+void cxx_append_identifier_component(const char *component);
+void cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
+
 #endif

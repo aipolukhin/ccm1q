@@ -7,8 +7,6 @@
 
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text[256];
-char cxx_append_identifier_component(char *name_component);
-char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
 int unlink_internal_symbol_from_hash(SdsSymbol *symbol);
 short cxx_insert_symbol_at_scope(SdsSymbol *, short);
 int ccm_install_internal_symbol(int, int);

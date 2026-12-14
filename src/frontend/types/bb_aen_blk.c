@@ -14,7 +14,6 @@ int dump_expression_node(int);
 extern char str_bb_aen_blk[];
 void conditional_statement_value(int);
 int ispvol(SdsTypeHeader *source);
-int count_expression_occurrences(SdsExpression *node, int);
 extern char str_bb_aen_blk2[];
 extern char str_bb_aen_blk_bad_side[];
 extern char str_bb_aen_blk_2[];
@@ -69,7 +68,7 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
     && statement_tree->opcode == EXPR_INDIRECTION
     && ispvol(&statement_tree->left_operand->type_header)
     && !has_side_effects(statement_tree->left_operand)
-    && count_expression_occurrences(split_off_effects, (int)statement_tree) )
+    && count_expression_occurrences(split_off_effects, statement_tree) )
   {
     statement_tree = 0;
   }

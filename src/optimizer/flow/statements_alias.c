@@ -1,12 +1,12 @@
 #include "compiler_abi.h"
+#include "fold_analysis.h"
 
 int chkalias(int, int);
-int statements_alias(int first_item, int second_item)
+
+int statements_alias(const SdsSourceStatement *first, const SdsSourceStatement *second)
 {
   int second_alias_class;
-  const SdsSourceStatement *second = (const SdsSourceStatement *)second_item;
   const SdsSourceUseRecord *second_reference;
-  const SdsSourceStatement *first = (const SdsSourceStatement *)first_item;
   const SdsSourceUseRecord *first_reference;
 
   for ( second_reference = second->first_use; second_reference && !second_reference->implicit_alias_definition_count; second_reference = second_reference->next )

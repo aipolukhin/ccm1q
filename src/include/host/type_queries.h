@@ -43,4 +43,6 @@ int class_size_bytes(unsigned int type_class);
 unsigned int ccm_adjust_constant_bits(int value, SdsTypeHeader *type_header);
 void make_tagged_type(SdsTypeHeader *type, const SdsSymbol *tag);
 
+int plain_tagged_type(const SdsTypeHeader *type);
+
 #endif

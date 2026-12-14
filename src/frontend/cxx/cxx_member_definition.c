@@ -15,8 +15,6 @@ int header_is_function(SdsTypeHeader *type_header);
 extern char str_illegal_use_of_complement_operat[];
 int lib_strcmp(const char *Str1, const char *Str2);
 SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
-char cxx_append_identifier_component(char *name_component);
-char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
 extern char str_conversion_function_cannot_have_a[];
 int cxx_count_function_parameters(int *marked_count, const SdsTypeHeader *function_type, unsigned int flags);
 extern char str_operator_applies_only_to_funct[];

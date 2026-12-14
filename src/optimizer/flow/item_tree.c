@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_action_codes.h"
 
-int item_tree(int statement_address)
+SdsExpression *item_tree(const SdsSourceStatement *statement)
 {
-  const SdsSourceStatement *statement = (const SdsSourceStatement *)statement_address;
   const SdsAction *action = statement->action_or_context;
 
   switch ( action->kind )
@@ -11,7 +11,7 @@ int item_tree(int statement_address)
     case SDS_ACTION_EXPRESSION:
     case SDS_ACTION_BIND_TEMPORARY:
     case SDS_ACTION_ASSIGN_PARAMETER:
-      return (int)action->expression;
+      return action->expression;
     case SDS_ACTION_BLOCK_TAIL:
       break;
     default:
@@ -25,7 +25,7 @@ int item_tree(int statement_address)
     case SDS_BRANCH_RETURN_VALUE:
     case SDS_BRANCH_SWITCH:
     case SDS_BRANCH_JUMP_WITH_CONDITION:
-      return (int)block->branch_expression;
+      return block->branch_expression;
     default:
       return 0;
   }

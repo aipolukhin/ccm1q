@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
+#include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
@@ -10,7 +12,6 @@
 #include "options_file.h"
 
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-int item_tree(int);
 extern char backend_normalized_opcodes[];
 extern char str_fold_constants_bad_aop[];
 int lib_printf(const char *format, ...);
@@ -21,9 +22,6 @@ extern char str_into[];
 extern char fold_constant_operand_trace_end[];
 int push_diagnostic_position(int position);
 int pop_diagnostic_position(void);
-int refind_item_objects(void *, SdsExpression *);
-int is_foldable_leaf(int);
-int find_first_same_expression(SdsExpression *node, int);
 SdsExpression *backend_copy_expression_node(const void *);
 extern char str_folding_constant[];
 extern char str_into_3[];
@@ -33,7 +31,7 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
                    const SdsExpression *assignment, unsigned int *changed)
 {
   void *owner_identity = definition_use->owner_identity;
-  unsigned int assigned_variable = (unsigned int)assignment->left_operand;
+  const SdsExpression *assigned_variable = assignment->left_operand;
   SdsExpression *assigned_constant = assignment->right_operand;
   int folded = 0;
 
@@ -45,11 +43,11 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
       continue;
     }
 
-    SdsExpression *tree = (SdsExpression *)item_tree((int)statement);
+    SdsExpression *tree = item_tree(statement);
     if (use->definition_count) {
       int opcode = (signed char)tree->opcode;
       if (!(backend_opcode_class_flags[opcode] & EXPR_CLASS_ASSIGNMENT) || opcode == EXPR_ASSIGN ||
-          !is_foldable_leaf((int)tree->right_operand))
+          !is_foldable_leaf(tree->right_operand))
         break;
 
       SdsExpression *read = tree->left_operand;
@@ -98,7 +96,7 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
 
     int replaced = 0;
     for (;;) {
-      SdsExpression *occurrence = (SdsExpression *)find_first_same_expression(tree, assigned_variable);
+      SdsExpression *occurrence = find_first_same_expression(tree, assigned_variable);
       if (!occurrence)
         break;
       SdsTypeHeader target_type = occurrence->type_header;

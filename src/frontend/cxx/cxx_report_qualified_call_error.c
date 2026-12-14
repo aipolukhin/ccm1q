@@ -9,9 +9,7 @@ extern char identifier_text;
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 extern SdsClassLookupState name_lookup_cache;
-char cxx_append_identifier_component(char *name_component);
 extern char identifier_text_second[];
-char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope);
 char cxx_report_qualified_call_error(SdsSymbol *callee_record, char *message_format, SdsTypeHeader *object_type)
 {
   SdsTypeDescriptor *receiver_class;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "fold_analysis.h"
 #include "driver_diagnostics.h"
 #include "instruction_rules.h"
 #include "expression_operands.h"
@@ -22,7 +23,6 @@ extern char str_remove_sides_unexpected_side[];
 int type_fits_register(SdsTypeHeader *type_header);
 int is_simple_address(int);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-int is_foldable_leaf(int);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int parent_opcode,
                  SdsExpression **assigned_slot)
@@ -373,7 +373,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
         }
       }
     }
-    if ( tree_opcode == EXPR_ASSIGN && is_foldable_leaf((int)second) && !header_is_bit_field(&tree_node->type_header) )
+    if ( tree_opcode == EXPR_ASSIGN && is_foldable_leaf(second) && !header_is_bit_field(&tree_node->type_header) )
     {
       if ( same_type_class(&first->type_header, &second->type_header) )
       {
@@ -399,7 +399,7 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
       if ( tree_opcode != EXPR_ASSIGN
         || header_is_bit_field(&tree_node->type_header)
         || second->opcode != EXPR_COMMA
-        || !is_foldable_leaf((int)second->right_operand) )
+        || !is_foldable_leaf(second->right_operand) )
       {
         copy_type_header(&assignment_result_type, tree_node);
         if ( is_simple_address((int)first) )

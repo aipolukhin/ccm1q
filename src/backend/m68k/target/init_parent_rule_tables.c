@@ -81,7 +81,7 @@ static SdsInstructionRule **const default_parent_rules[EXPRESSION_OPCODE_COUNT] 
     [EXPR_BITWISE_OR] = bitwise_or_rules,
 };
 
-SdsInstructionRule **init_parent_rule_tables(void)
+void init_parent_rule_tables(void)
 {
     unsigned int opcode;
 
@@ -89,6 +89,4 @@ SdsInstructionRule **init_parent_rule_tables(void)
         SdsInstructionRule **rules = default_parent_rules[opcode];
         backend_parent_rules_by_opcode[opcode] = rules && rules[0] ? rules : 0;
     }
-    /* The driver initializer returns the last table index in a pointer-sized result. */
-    return (SdsInstructionRule **)(EXPRESSION_OPCODE_COUNT - 1);
 }

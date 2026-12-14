@@ -455,7 +455,7 @@ fold_expressions
 foldable_constant_definition
 fold_constants
 find_fold_use
-actions_between_have_kind2
+has_temporary_binding_between
 refresh_moved_objects
 fold_exp
 block_tests_symbol

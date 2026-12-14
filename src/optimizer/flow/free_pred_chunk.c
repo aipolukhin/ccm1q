@@ -1,9 +1,8 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 
-extern int pred_chunk_free_list;
-unsigned int *free_pred_chunk(unsigned int *chunk)
+void free_pred_chunk(SdsSourceNeighborChunk *chunk)
 {
-  *chunk = pred_chunk_free_list;
-  pred_chunk_free_list = (int)chunk;
-  return chunk;
+  chunk->next = pred_chunk_free_list;
+  pred_chunk_free_list = chunk;
 }

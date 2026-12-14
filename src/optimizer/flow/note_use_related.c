@@ -2,7 +2,6 @@
 #include "object_uses.h"
 
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-extern void *current_use_context;
 unsigned int related_record_index(SdsSourceScopeOwner *owner);
 SdsSourceOwnerIndexChunk *add_related_index(SdsSourceUseRecord *source_use, unsigned int related_index);
 void note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode)

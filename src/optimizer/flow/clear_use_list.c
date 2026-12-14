@@ -1,17 +1,14 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
 
-SdsSourceRewriteUse *free_rewrite_use(SdsSourceRewriteUse *use);
-int clear_use_list(int context_address)
+void clear_use_list(SdsSourceStatement *statement)
 {
-  SdsSourceRewriteUse **use_head = (SdsSourceRewriteUse **)(context_address + 28);
-  SdsSourceRewriteUse *use;
-  SdsSourceRewriteUse *following_use;
+  SdsSourceUseRecord *use = statement->first_use;
 
-  for ( use = *use_head; use; use = following_use )
-  {
-    following_use = use->next;
+  while (use) {
+    SdsSourceUseRecord *next = use->next;
     free_rewrite_use(use);
+    use = next;
   }
-  *use_head = 0;
-  return context_address;
+  statement->first_use = 0;
 }

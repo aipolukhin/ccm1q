@@ -3,18 +3,17 @@
 #include "cxx_parse_state.h"
 
 char *lib_strcpy(char *, const char *);
-extern char identifier_text;
-char cxx_append_identifier_component(char *);
+extern char identifier_text[];
 extern char str_qualified_friend_separator[];
-char cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope)
+void cxx_prefix_scope_to_identifier(const SdsClassLookupState *scope)
 {
   char original_name[256];
-  lib_strcpy(original_name, &identifier_text);
-  identifier_text = 0;
+  lib_strcpy(original_name, identifier_text);
+  identifier_text[0] = 0;
   for ( int index = 0; index < scope->depth; ++index )
   {
     cxx_append_identifier_component(scope->scopes[index]->name);
     cxx_append_identifier_component(str_qualified_friend_separator);
   }
-  return cxx_append_identifier_component(original_name);
+  cxx_append_identifier_component(original_name);
 }

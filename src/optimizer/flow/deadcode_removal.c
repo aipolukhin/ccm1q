@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
+#include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "bitmap.h"
@@ -8,11 +10,9 @@
 #include "options_file.h"
 #include "symbol_kinds.h"
 
-int item_tree(int statement);
 int push_diagnostic_position(int position);
 extern char unused_value_warning;
 int pop_diagnostic_position(void);
-int refind_item_objects(void *, SdsExpression *);
 int lib_printf(const char *const format, ...);
 extern char str_deadcode_removal[];
 int print_hex_word(FILE *stream, int);
@@ -67,7 +67,7 @@ int deadcode_removal(SdsSourceFlowBlock *block, unsigned int *block_emptied)
       if ( reference_count != 1 || !sole_definition )
         continue;
 
-      SdsExpression *expression = (SdsExpression *)item_tree((int)statement);
+      SdsExpression *expression = item_tree(statement);
       if ( !(backend_opcode_class_flags[(signed char)expression->opcode] & EXPR_CLASS_CHANGES_OPERAND) )
         continue;
 

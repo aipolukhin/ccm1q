@@ -1,6 +1,7 @@
 /* Insert a unique entry block before the loop header, redirect the
  * incoming edges from outside the loop and splice the dominator links. */
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "options_file.h"
 #include "dominator_links.h"
@@ -12,7 +13,6 @@ int lib_printf(const char *const Format, ...);
 extern char str_not_adding_preheader_to_very_fir[];
 extern char str_add_preheader_1[];
 void sub_pred(int, int);
-void add_predecessor(int, int);
 int add_predecessors(int, int);
 int rpl_succ(int, int, int);
 extern char str_add_preheader_2[];
@@ -85,7 +85,7 @@ int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
       } else {
         /* Removing the edge moves another predecessor into this slot. */
         sub_pred((int)header, (int)predecessor);
-        add_predecessor((int)preheader, (int)predecessor);
+        add_predecessor(preheader, predecessor);
         if (rpl_succ((int)predecessor, (int)header, (int)preheader)) {
           add_predecessors((int)header, -1);
           add_predecessors((int)preheader, 1);
@@ -93,7 +93,7 @@ int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
       }
     }
   }
-  add_predecessor((int)header, (int)preheader);
+  add_predecessor(header, preheader);
 
   if (block_set_bits <= block_ordinal_count)
     report_internal_error(str_add_preheader_2);

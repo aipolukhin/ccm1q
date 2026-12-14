@@ -1,16 +1,9 @@
-#include "compiler_abi.h"
+#include "type_queries.h"
 
-int plain_tagged_type(unsigned char *type_bytes)
+int plain_tagged_type(const SdsTypeHeader *type)
 {
-  int result;
-  int base_kind;
-
-  result = false;
-  if ( !type_bytes[1] )
-  {
-    base_kind = *type_bytes & 0xF;
-    if ( base_kind == 10 || base_kind == 12 || base_kind == 9 )
-      return true;
-  }
-  return result;
+  int base_kind = type->kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
+  return !type->derivation_count &&
+         (base_kind == CCM1Q_TYPE_KIND_STRUCT || base_kind == CCM1Q_TYPE_KIND_UNION ||
+          base_kind == CCM1Q_TYPE_KIND_ENUM);
 }

@@ -1,5 +1,7 @@
 /* Insert a temporary definition and replace each occurrence with its use. */
 #include "compiler_abi.h"
+#include "object_uses.h"
+#include "flow_blocks.h"
 #include "ir_actions.h"
 #include "expression_operands.h"
 #include "options_file.h"
@@ -12,8 +14,6 @@ int lib_printf(const char *const format, ...);
 extern char str_replacing_common_subexpression[];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-int item_tree(int item_address);
-int refind_item_objects(void *item, SdsExpression *expression);
 int *rebuild_block_items(void *block);
 
 int replace_common_subexpression(void)
@@ -49,7 +49,7 @@ int replace_common_subexpression(void)
     SdsExpression *assignment = make_binary_node(EXPR_ASSIGN, assign_target, value_copy, &occurrence_type);
     SdsSourceStatement *first_item = occurrence->item;
     SdsAction *inserted_action = bb_iexp_an(first_item->owner_block, first_item->action_or_context, assignment);
-    SdsExpression *inserted_tree = (SdsExpression *)item_tree((int)inserted_action->source_statement);
+    SdsExpression *inserted_tree = item_tree(inserted_action->source_statement);
     refind_item_objects(inserted_action->source_statement, inserted_tree);
     rebuild_block_items(first_item->owner_block);
 
@@ -61,7 +61,7 @@ int replace_common_subexpression(void)
       *expression = *temporary_copy;
       expression->type_header = occurrence_type;
       SdsSourceStatement *item = occurrence->item;
-      refind_item_objects(item, (SdsExpression *)item_tree((int)item));
+      refind_item_objects(item, item_tree(item));
     }
   }
   return replaced_count;

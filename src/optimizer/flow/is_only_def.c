@@ -20,7 +20,7 @@ int is_only_def(SdsSourceStatement *item)
   definition_owner = definition_use->owner_identity;
   for ( related_definition = definition_owner->related_records; related_definition; related_definition = related_definition->next )
   {
-    if ( !related_definition->is_free && related_definition->current_context != item && list_contains(current_invariant_loop, (const SdsSourceFlowBlock *)related_definition->saved_context_value) )
+    if ( !related_definition->is_free && related_definition->definition_statement != item && list_contains(current_invariant_loop, related_definition->definition_block) )
       return 0;
   }
   index_chunk = definition_use->record_indices;

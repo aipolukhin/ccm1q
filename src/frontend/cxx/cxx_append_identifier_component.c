@@ -1,25 +1,27 @@
 /* Append an identifier component and report truncation at 255 characters. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "driver_diagnostics.h"
 
 size_t lib_strlen(const char *Str);
-extern char identifier_text;
+extern char identifier_text[];
 char *lib_strncat(char *Destination, const char *Source, size_t Count);
 extern char str_qualified_name_exceeds_255_chara[];
 char *lib_strcat(char *Destination, const char *Source);
-char cxx_append_identifier_component(char *name_component)
+void cxx_append_identifier_component(const char *name_component)
 {
   size_t component_length;
   size_t available;
 
-  available = 255 - lib_strlen(&identifier_text);
+  available = 255 - lib_strlen(identifier_text);
   component_length = lib_strlen(name_component);
   if ( component_length > available )
   {
     if ( !available )
-      return (char)component_length;
-    lib_strncat(&identifier_text, name_component, available);
-    return ccm_raw_template_message(str_qualified_name_exceeds_255_chara);
+      return;
+    lib_strncat(identifier_text, name_component, available);
+    ccm_raw_template_message(str_qualified_name_exceeds_255_chara);
+    return;
   }
-  return (char)(unsigned int)lib_strcat(&identifier_text, name_component);
+  lib_strcat(identifier_text, name_component);
 }

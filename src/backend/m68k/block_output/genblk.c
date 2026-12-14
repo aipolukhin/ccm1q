@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "expression_operands.h"
@@ -17,7 +18,6 @@ extern int frame_register;
 extern int reserved_registers;
 extern SdsSymbol *last_statement_symbol;
 extern char genblk_cleared_flag;
-unsigned int dump_blocks(SdsBasicBlock *);
 int ccm_new_internal_name_id(void);
 void mark_label_awaiting_code(SdsSymbol *);
 int debug_line_wanted(const SdsSymbol *);
@@ -180,7 +180,7 @@ int genblk(SdsBasicBlock *first_block)
     last_statement_symbol = 0;
     genblk_cleared_flag = 0;
     if ( compiler_options.dump_flow_optimization )
-      dump_blocks(first_block);
+      dump_blocks((const SdsSourceFlowBlock *)first_block);
     label_awaiting_code = 0;
     label_start_action = 0;
     fold_label_symbol = 0;

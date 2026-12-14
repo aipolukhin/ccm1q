@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "options_file.h"
 #include "branch_folding.h"
 #include "ir_action_codes.h"
@@ -11,7 +12,6 @@ int bb_aire(int, int);
 unsigned int no_code_after(int *);
 int block_ends_in_jump(int);
 int warn_unreachable_code(void);
-unsigned int opt_tail(unsigned int *);
 unsigned int *rebuild_items(unsigned int *);
 int fold_branches(unsigned int *first_block, int fold_mode, int tail_pass)
 {
@@ -96,7 +96,7 @@ merge_jump_block_actions:
     any_changes = opt_fold(entry, final_flags | unreachable, fold_mode) | jump_fold_changes;
     if ( unreachable_last_line )
       warn_unreachable_code();
-    if ( tail_pass && opt_tail(first_block) )
+    if ( tail_pass && opt_tail((SdsSourceFlowBlock *)first_block) )
     {
       any_changes |= 1u;
       tail_changed = 1;

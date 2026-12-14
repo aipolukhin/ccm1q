@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "compiler_operators.h"
 #include "fold_analysis.h"
 #include "ir_action_codes.h"
 
-int item_tree(int statement_address);
 
 int block_tests_symbol(const SdsSourceFlowBlock *block,
                        const SdsSourceScopeOwner *tested_owner,
@@ -28,7 +28,7 @@ int block_tests_symbol(const SdsSourceFlowBlock *block,
       return 1;
   }
 
-  const SdsExpression *assignment = (const SdsExpression *)item_tree((int)definition);
+  const SdsExpression *assignment = item_tree(definition);
   if (assignment->opcode == EXPR_ASSIGN) {
     const SdsExpression *source = assignment->right_operand;
     if (source->source_owner && condition_owner == source->source_owner)

@@ -5176,8 +5176,8 @@
       ]
     },
     {
-      "link_key": "actions_between_have_kind2",
-      "file": "optimizer/flow/actions_between_have_kind2.c",
+      "link_key": "has_temporary_binding_between",
+      "file": "optimizer/flow/has_temporary_binding_between.c",
       "include_profile": [
         "compiler-records"
       ]

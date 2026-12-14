@@ -21,7 +21,6 @@ extern char identifier_text;
 extern char identifier_text_second;
 extern char str_constructor_cannot_be_virtual[];
 extern char str_constructor_has_argument_of_its_o[];
-int plain_tagged_type(unsigned char *);
 extern int cxx_lookup_pending;
 extern SdsClassLookupState cxx_class_depth;
 extern char str_tag_name_mismatch_for_destructor[];
@@ -42,8 +41,6 @@ void cxx_merge_function_defaults(SdsSymbol *owning_class, SdsTypeHeader *type_he
 int listing_note_label(char *Buffer, int);
 extern char listing_open;
 SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
-char cxx_append_identifier_component(char *name_component);
-char cxx_prefix_scope_to_identifier(const SdsClassLookupState *);
 extern char str_friend_member_function_not_d[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_global_friend_prefix[];
@@ -144,7 +141,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
             record_view = *next_parameter_record(&record_cursor, &record_cursor);
             if ( record_view->record_class == SDS_SYMBOL_FORMAL_END )
               break;
-            if ( plain_tagged_type(&record_view->type_header.kind_qualifiers)
+            if ( plain_tagged_type(&record_view->type_header)
               && (SdsSymbol *)ccm_function_descriptor(&record_view->type_header) == cxx_current_class )
             {
               ccm_raw_template_message(str_constructor_has_argument_of_its_o);

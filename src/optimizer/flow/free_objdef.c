@@ -1,16 +1,15 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
 #include "driver_diagnostics.h"
 
 extern char str_free_objdef[];
-int *free_objdef(int owner_address, int definition_index)
+void free_objdef(const SdsSourceScopeOwner *owner, unsigned int definition_index)
 {
-  const SdsSourceScopeOwner *owner = (const SdsSourceScopeOwner *)owner_address;
   SdsSourceRelatedRecord *definition;
 
-  for ( definition = owner->related_records; definition && (definition->is_free || definition->record_index != (unsigned int)definition_index); definition = definition->next )
+  for ( definition = owner->related_records; definition && (definition->is_free || definition->record_index != definition_index); definition = definition->next )
     ;
   if ( !definition )
     report_internal_error(str_free_objdef);
   definition->is_free = 1;
-  return (int *)definition;
 }

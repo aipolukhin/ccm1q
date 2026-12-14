@@ -19,4 +19,13 @@ extern char srcpath_directory[1028];
 void begin_source_file(CompilerStream *stream, char *presumed_source, int keyword_mode);
 int note_source_directory(char *source);
 
+char *environment_value(const char *variable_name);
+int is_absolute_path(const char *path);
+int file_accessible(const char *file_name, int access_mode);
+void next_path_element(const char **cursor, const char **element, unsigned int *length);
+void find_on_path(int access_mode, const char *name, const char *paths,
+                  char *found_path, int path_size);
+void find_executable(const char *name, const char *paths, char *found_path, int path_size);
+char *set_program_path(char *program_name);
+
 #endif

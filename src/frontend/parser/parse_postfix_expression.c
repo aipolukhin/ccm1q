@@ -67,7 +67,6 @@ int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_
 int derivation_has_kind8(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-char cxx_prefix_scope_to_identifier(const SdsClassLookupState *);
 extern unsigned int int_type_header[2];
 void normalize_constant(SdsExpression *node);
 extern SdsClassLookupState cxx_class_depth;

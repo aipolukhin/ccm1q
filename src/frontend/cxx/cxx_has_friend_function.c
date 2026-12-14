@@ -1,12 +1,12 @@
 /* Saves the current token spelling, searches friend function declarations by qualified name, and restores the spelling. */
 #include "compiler_abi.h"
+#include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 char *backend_save_operand_text(char *Source);
 extern char identifier_text;
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_scope_prefix[];
-char cxx_append_identifier_component(char *Source);
 extern SdsSymbol *cxx_current_class;
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int header_is_function(SdsTypeHeader *type_header);

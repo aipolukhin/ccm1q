@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
+#include "flow_blocks.h"
 #include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "expression_evaluation.h"
@@ -6,9 +8,7 @@
 #include "ir_action_codes.h"
 #include "options_file.h"
 
-int item_tree(int);
 extern char str_fold_exp[];
-int find_single_occurrence(SdsExpression *node, int);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 int lib_printf(const char *format, ...);
 extern char str_fold_exp_action[];
@@ -20,12 +20,12 @@ extern char fold_exp_trace_end[];
 
 int fold_exp(SdsSourceStatement *definition, const SdsSourceUseRecord *use)
 {
-  SdsExpression *assignment = (SdsExpression *)item_tree((int)definition);
+  SdsExpression *assignment = item_tree(definition);
   SdsSourceStatement *use_item = use->context_handle;
-  SdsExpression *use_tree = (SdsExpression *)item_tree((int)use_item);
+  SdsExpression *use_tree = item_tree(use_item);
   if (!assignment || !use_tree)
     report_internal_error(str_fold_exp);
-  SdsExpression *occurrence = (SdsExpression *)find_single_occurrence(use_tree, (int)assignment->left_operand);
+  SdsExpression *occurrence = find_single_occurrence(use_tree, assignment->left_operand);
   if (!occurrence || !same_type_class(&occurrence->type_header, &assignment->type_header))
     return 0;
 
@@ -34,7 +34,7 @@ int fold_exp(SdsSourceStatement *definition, const SdsSourceUseRecord *use)
   if (!same_type_class(&target_type, &value->type_header))
     value = convert_for_address(value, &target_type);
   ccm_copy_bytes_forward(occurrence, value, sizeof(*occurrence));
-  eval_en((SdsExpression *)item_tree((int)use_item));
+  eval_en(item_tree(use_item));
   SdsAction *action = definition->action_or_context;
   action->kind = SDS_ACTION_ELIDED_EXPRESSION;
   if (compiler_options.dump_function_passes) {

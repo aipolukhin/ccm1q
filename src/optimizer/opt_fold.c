@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "object_uses.h"
@@ -9,7 +10,6 @@
 
 int lib_printf(const char *const Format, ...);
 extern char str_starting_opt_fold[];
-unsigned int dump_blocks(int *);
 int poll_break(void);
 extern int poll_break_counter;
 int *rebuild_block_items(unsigned int *);
@@ -69,7 +69,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
   {
     lib_printf(str_starting_opt_fold, fold_flags, fold_pass);
     if ( !compiler_options.fold_branches )
-      dump_blocks((int *)first_block);
+      dump_blocks(first_block);
   }
   any_changes = 0;
   if ( !compiler_options.fold_branches )
@@ -80,7 +80,7 @@ int opt_fold(SdsSourceFlowBlock *first_block, unsigned int fold_flags, int fold_
     any_changes |= changes;
     changes = 0;
     if ( compiler_options.dump_flow_optimization )
-      dump_blocks((int *)first_block);
+      dump_blocks(first_block);
     previous_block = 0;
     for ( block = first_block; block; block = block->next )
     {

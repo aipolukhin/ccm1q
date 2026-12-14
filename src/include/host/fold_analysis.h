@@ -32,4 +32,11 @@ SdsSourceUseRecord *sole_definition_reference(SdsSourceStatement *definition);
 const SdsSourceUseRecord *first_live_use(const SdsSourceStatement *definition);
 void mark_label_flag2(SdsSourceFlowBlock *block, const SdsSourceStatement *definition);
 
+int has_temporary_binding_between(const SdsSourceStatement *first,
+                                  const SdsSourceStatement *last);
+int statements_alias(const SdsSourceStatement *first, const SdsSourceStatement *second);
+int foldable_constant_definition(const SdsSourceStatement *statement,
+                                 const SdsSourceUseRecord *definition);
+int is_foldable_leaf(const SdsExpression *node);
+
 #endif

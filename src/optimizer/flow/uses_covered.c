@@ -19,12 +19,12 @@ int uses_covered(const SdsSourceStatement *definition)
     const SdsSourceScopeOwner *owner = use->owner_identity;
     for (const SdsSourceRelatedRecord *record = owner->related_records; record; record = record->next) {
       if (record->is_free ||
-          !list_contains(current_invariant_loop, (const SdsSourceFlowBlock *)record->saved_context_value) ||
+          !list_contains(current_invariant_loop, record->definition_block) ||
           !bv_test(definition->reaching_definitions_in, record->record_index))
         continue;
 
       const SdsInvariantWorkItem *item = (const SdsInvariantWorkItem *)invariant_queue.head;
-      while (item && record->current_context != &item->statement)
+      while (item && record->definition_statement != &item->statement)
         item = item->next;
       if (!item)
         return 0;

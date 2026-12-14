@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_action_codes.h"
 #include "tail_merging.h"
 #include "memory_options.h"
 #include "options_file.h"
 
-unsigned int *find_block_predecessors(unsigned int *first_block);
 int poll_break(void);
 extern int poll_break_counter;
 extern SdsTailMergeGroup *tail_match_groups;
@@ -28,9 +28,8 @@ extern char tail_redirect_branch_separator[];
 extern char tail_redirect_branch_arrow[];
 extern char tail_redirect_trace_end[];
 extern char str_opt_tail_post_merging_changes[];
-unsigned int dump_blocks(unsigned int *);
 extern SdsVirtualPool *tail_merge_pool;
-int opt_tail(unsigned int *first_block)
+int opt_tail(SdsSourceFlowBlock *first_block)
 {
   int unmatchable_exit;
   unsigned int split_count;
@@ -56,12 +55,12 @@ int opt_tail(unsigned int *first_block)
 
   block_number = 0;
   changes = 0;
-  for ( block = (SdsSourceFlowBlock *)first_block; block; block = block->next )
+  for ( block = first_block; block; block = block->next )
     block->block_number = ++block_number;
   if ( !compiler_options.merge_common_block_tails )
     return changes;
   find_block_predecessors(first_block);
-  for ( block = (SdsSourceFlowBlock *)first_block; block; block = block->next )
+  for ( block = first_block; block; block = block->next )
   {
     if ( (unsigned int)++poll_break_counter >= 0xA )
       poll_break();

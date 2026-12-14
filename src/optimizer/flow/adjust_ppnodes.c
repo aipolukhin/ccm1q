@@ -1,5 +1,7 @@
 /* Rebind pending increments when a use is moved to another item. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
+#include "flow_blocks.h"
 #include "options_file.h"
 #include "address_increments.h"
 
@@ -7,8 +9,6 @@ int lib_printf(const char *const format, ...);
 extern char str_adjust_ppnodes_begin[];
 SdsPendingAddressIncrement *reset_counter_once(int reset);
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-int item_tree(int item);
-int find_single_occurrence(SdsExpression *node, int expression);
 extern char str_adjusting_old[];
 int print_hex_word(FILE *stream, int word);
 extern FILE debug_output_file;
@@ -26,8 +26,8 @@ int adjust_ppnodes(SdsSourceStatement *old_item, SdsSourceStatement *new_item)
     pending->use_item = new_item;
     pending->use = find_rewrite_use(new_item, pending->owner, 0);
     SdsExpression *old_indirection = pending->indirection;
-    SdsExpression *new_tree = (SdsExpression *)item_tree((int)new_item);
-    pending->indirection = (SdsExpression *)find_single_occurrence(new_tree, (int)old_indirection);
+    SdsExpression *new_tree = item_tree(new_item);
+    pending->indirection = find_single_occurrence(new_tree, old_indirection);
     if (compiler_options.dump_function_passes)
     {
       lib_printf(str_adjusting_old);

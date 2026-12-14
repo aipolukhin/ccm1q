@@ -1,11 +1,11 @@
 /* Initialise the process digits and compiler-owned TMP directory. */
 #include "compiler_abi.h"
+#include "driver_source.h"
 
 DWORD __stdcall lib_GetCurrentProcessId(void);
 int lib_sprintf(char *destination, const char *format, ...);
 extern char temporary_process_digits[8];
 extern char temporary_process_format[];
-char *environment_value(char *name);
 extern char tmp_environment_name[];
 extern char *temporary_directory;
 size_t lib_strlen(const char *text);

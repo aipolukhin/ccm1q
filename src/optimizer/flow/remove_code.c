@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "object_uses.h"
 #include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
 unsigned int *unlink_action(int, int *);
-int clear_use_list(int);
 extern char str_unknown_action_2[];
 int bbc_hascode(int);
 int remove_code(int block_address, int action_address)
@@ -32,7 +32,7 @@ int remove_code(int block_address, int action_address)
           unlink_action(block_address, (int *)action);
           statement = action->source_statement;
           if ( statement )
-            clear_use_list((int)statement);
+            clear_use_list(statement);
           action = next_action;
           break;
         case SDS_ACTION_INLINE_ASSEMBLY:

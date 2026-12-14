@@ -20,7 +20,6 @@ int cxx_parse_qualified_destructor_name(int *token_out, SdsClassLookupState *loo
 extern char identifier_text;
 extern char identifier_text_second[];
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char lookup_mode);
-char cxx_append_identifier_component(char *name_component);
 
 SdsSymbol *cxx_find_member(
         int member_token,
