@@ -11,7 +11,6 @@ int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
 int lib_strcmp(const char *, const char *);
-int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *, unsigned int, SdsTypeHeader *);
 extern SdsNameListBlock *cxx_anonymous_member_paths;
 extern int cxx_anonymous_member_path_count;

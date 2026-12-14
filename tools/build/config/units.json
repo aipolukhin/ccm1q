@@ -7891,8 +7891,8 @@
       ]
     },
     {
-      "link_key": "chkcon",
-      "file": "backend/m68k/selection/chkcon.c",
+      "link_key": "constant_matches_constraint",
+      "file": "backend/m68k/selection/constant_matches_constraint.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -9653,8 +9653,8 @@
       ]
     },
     {
-      "link_key": "ispvol",
-      "file": "backend/m68k/selection/ispvol.c",
+      "link_key": "pointer_access_is_volatile",
+      "file": "backend/m68k/selection/pointer_access_is_volatile.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -10366,8 +10366,8 @@
       ]
     },
     {
-      "link_key": "nonzero",
-      "file": "backend/m68k/selection/nonzero.c",
+      "link_key": "float_words_nonzero",
+      "file": "backend/m68k/selection/float_words_nonzero.c",
       "include_profile": [
         "basic-records"
       ]

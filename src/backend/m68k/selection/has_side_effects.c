@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 #include "expression_operands.h"
 
-int ispvol(int);
 int ccm1q_table_failure(char *Format, int);
 extern char str_has_effects[];
 int has_side_effects(const SdsExpression *node)
@@ -17,7 +17,7 @@ int has_side_effects(const SdsExpression *node)
   if ( (backend_opcode_class_flags[visited_opcode] & EXPR_CLASS_LEAF) != 0 )
     return 0;
   if ( (backend_opcode_class_flags[visited_opcode] & EXPR_CLASS_DIRECT_EFFECT) != 0
-    || visited_opcode == EXPR_INDIRECTION && ispvol((int)node->left_operand)
+    || visited_opcode == EXPR_INDIRECTION && pointer_access_is_volatile(&node->left_operand->type_header)
     || visited_opcode == EXPR_INLINE_CALL_RESULT
     || visited_opcode == EXPR_DECREMENT_IN_PLACE
     || visited_opcode == EXPR_INCREMENT_IN_PLACE

@@ -3,7 +3,6 @@
 #include "type_queries.h"
 #include "compiler_operators.h"
 
-int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int cxx_conditional_binds_reference(const SdsExpression *expression, SdsTypeHeader *referent_type)
 {

@@ -14,7 +14,6 @@ int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_vbas[];
 extern char str_cpysub_2[];
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 SdsExpression *cxx_member_address(SdsExpression *);

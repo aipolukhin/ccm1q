@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "options_file.h"
@@ -10,7 +11,6 @@ int poll_break(void);
 extern int poll_break_counter;
 extern char str_assigning_to_a_variable_declared[];
 extern int const_assignment_allowed;
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsExpression *check_const_assignments(SdsExpression *node)
 {
   int tree_opcode_code;

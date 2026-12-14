@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "target_profile.h"
 
 extern char *long_multiply_assign_rule_slot;
 extern char long_multiply_assign_rules_supplementary_forms;

@@ -1,40 +1,32 @@
 #include "compiler_abi.h"
+#include "float_arithmetic.h"
 
-int ccm_divide_fp(int, int, int);
-extern char double_1e304;
-int ccm_multiply_fp(int, int, int);
-extern char powers_of_ten_base;
-extern char powers_of_ten_16_base;
-int scale_by_power_of_ten(int scaled_double, int decimal_exponent, int divide_by_power)
+extern const unsigned int double_1e304[2];
+extern const unsigned int powers_of_ten_base[][2];
+extern const unsigned int powers_of_ten_16_base[][2];
+
+int scale_by_power_of_ten(unsigned int *words, int decimal_exponent, int divide_by_power)
 {
-  int low_exponent_digit;
-  int high_exponent_digit;
+  enum { EXPONENT_STEP = 16, HIGH_EXPONENT_LIMIT = 304, TOTAL_EXPONENT_LIMIT = 608 };
+  int (*scale)(unsigned int *, const unsigned int *, const unsigned int *) =
+      divide_by_power ? ccm_divide_fp : ccm_multiply_fp;
+  unsigned int exponent;
+  unsigned int low_digit;
+  unsigned int high_digit;
 
-  if ( decimal_exponent >= 608 )
+  if (decimal_exponent >= TOTAL_EXPONENT_LIMIT)
     return 0;
-  if ( decimal_exponent > 304 )
-  {
-    decimal_exponent -= 304;
-    if ( divide_by_power )
-      ccm_divide_fp(scaled_double, scaled_double, (int)&double_1e304);
-    else
-      ccm_multiply_fp(scaled_double, scaled_double, (int)&double_1e304);
+  if (decimal_exponent > HIGH_EXPONENT_LIMIT) {
+    decimal_exponent -= HIGH_EXPONENT_LIMIT;
+    scale(words, words, double_1e304);
   }
-  low_exponent_digit = decimal_exponent & 0xF;
-  if ( (decimal_exponent & 0xF) != 0 )
-  {
-    if ( divide_by_power )
-      ccm_divide_fp(scaled_double, scaled_double, (int)&powers_of_ten_base + 8 * low_exponent_digit);
-    else
-      ccm_multiply_fp(scaled_double, scaled_double, (int)&powers_of_ten_base + 8 * low_exponent_digit);
-  }
-  high_exponent_digit = ((unsigned int)decimal_exponent >> 4) & 0x1F;
-  if ( high_exponent_digit )
-  {
-    if ( divide_by_power )
-      ccm_divide_fp(scaled_double, scaled_double, (int)&powers_of_ten_16_base + 8 * high_exponent_digit);
-    else
-      ccm_multiply_fp(scaled_double, scaled_double, (int)&powers_of_ten_16_base + 8 * high_exponent_digit);
-  }
+
+  exponent = decimal_exponent;
+  low_digit = exponent % EXPONENT_STEP;
+  high_digit = (exponent / EXPONENT_STEP) & 31;
+  if (low_digit)
+    scale(words, words, powers_of_ten_base[low_digit]);
+  if (high_digit)
+    scale(words, words, powers_of_ten_16_base[high_digit]);
   return 1;
 }

@@ -43,7 +43,6 @@ int cxx_argument_tree_count(const SdsExpression *arguments);
 SdsSymbol *cxx_this_symbol(void);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int derivation_has_kind8(SdsTypeHeader *type_header);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsExpression *destination_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);

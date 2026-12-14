@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
+#include "float_arithmetic.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "options_file.h"
@@ -20,19 +22,16 @@ extern char shift_assignments_normalized;
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
 void normalize_constant(SdsExpression *node);
-unsigned int header_is_byte_pointer(SdsTypeHeader *type_header);
 extern char str_invalid_type_for[];
 extern char str_op_assign_add[];
 extern char str_op_assign_sub[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_multiplication_expression(SdsExpression *, SdsExpression *);
 extern char no_pointer_scaling;
-int nonzero(unsigned int *);
 extern char str_op_assign_mod[];
 extern char str_op_assign_mul[];
 extern char str_op_assign_div[];
 extern char str_cannot_divide_by_zero[];
-unsigned int power_of_two(unsigned int);
 extern char str_op_assign_lshift[];
 extern char str_op_assign_rshift[];
 extern SdsTypeHeader shift_count_type;
@@ -72,7 +71,7 @@ SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, vo
   SdsTypeHeader right_type;
   SdsTypeHeader left_type;
   SdsTypeHeader common_type;
-  unsigned int *power_decomposition;
+  const SdsPowerOfTwo *power_decomposition;
   int width_mask;
   SdsExpression *right_node;
   SdsExpression *left_operand;
@@ -251,7 +250,7 @@ build_additive_assignment:
           right_operand = backend_convert_expression_type(right_operand, &left_type);
         return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       }
-      if ( nonzero(right_node->constant_words) )
+      if ( float_words_nonzero(right_node->constant_words) )
         goto build_additive_assignment;
       return left_operand;
     case '6':
@@ -316,27 +315,27 @@ report_division_by_zero:
             }
             if ( left_opcode == EXPR_INDIRECTION )
             {
-              power_decomposition = (unsigned int *)power_of_two(right_constant_value);
-              if ( !*power_decomposition && !power_decomposition[1] )
+              power_decomposition = power_of_two(right_constant_value);
+              if ( !power_decomposition->out_of_range && !power_decomposition->inexact )
               {
-                multiply_shift_count = make_int_constant(power_decomposition[3]);
+                multiply_shift_count = make_int_constant(power_decomposition->exponent);
                 return (SdsExpression *)make_assignment(EXPR_SHIFT_LEFT_ASSIGN, (unsigned char *)left_operand, multiply_shift_count);
               }
             }
           }
           else if ( (left_type.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) != 0 )
           {
-            power_decomposition = (unsigned int *)power_of_two(right_constant_value);
-            if ( !*power_decomposition && !power_decomposition[1] )
+            power_decomposition = power_of_two(right_constant_value);
+            if ( !power_decomposition->out_of_range && !power_decomposition->inexact )
             {
               if ( assignment_opcode == EXPR_REMAINDER_ASSIGN )
               {
-                modulo_mask_constant = make_typed_constant(power_decomposition[2] - 1, &common_type);
+                modulo_mask_constant = make_typed_constant(power_decomposition->value - 1, &common_type);
                 return (SdsExpression *)make_assignment(EXPR_AND_ASSIGN, (unsigned char *)left_operand, modulo_mask_constant);
               }
               else
               {
-                divide_shift_count = make_int_constant(power_decomposition[3]);
+                divide_shift_count = make_int_constant(power_decomposition->exponent);
                 return (SdsExpression *)make_assignment(EXPR_SHIFT_RIGHT_ASSIGN, (unsigned char *)left_operand, divide_shift_count);
               }
             }
@@ -348,7 +347,7 @@ report_division_by_zero:
       }
       else
       {
-        if ( nonzero(right_node->constant_words) )
+        if ( float_words_nonzero(right_node->constant_words) )
           return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
         if ( assignment_opcode != EXPR_MULTIPLY_ASSIGN )
           goto report_division_by_zero;

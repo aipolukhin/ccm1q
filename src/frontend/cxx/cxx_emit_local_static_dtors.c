@@ -10,7 +10,6 @@ extern SdsNameListBlock *cxx_static_destructor_list;
 extern SdsNameListBlock *cxx_local_static_dtors;
 extern SdsTypeHeader void_type_header;
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_class_destructor(SdsSymbol *class_record);
 SdsExpression *cxx_build_implicit_object_call(SdsSymbol *method_record, SdsExpression *object_expression, SdsExpression *argument_tree, unsigned int *result_flags_address);

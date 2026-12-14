@@ -15,6 +15,10 @@ int ccm_derivation_kind(const void *record);
 int header_is_void(const void *record);
 int header_is_bit_field(const void *record);
 int header_is_pointer(const void *record);
+int header_is_byte_pointer(SdsTypeHeader *type_header);
+int pointer_access_is_volatile(SdsTypeHeader *type_header);
+int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask,
+                       unsigned int derived_kind_mask);
 int is_struct_or_union_type(const void *record);
 int ccm_header_is_floating(const void *record);
 int ccm_header_is_integer(const void *record);

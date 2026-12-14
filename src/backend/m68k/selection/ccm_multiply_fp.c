@@ -5,8 +5,6 @@ int ccm_multiply_mantissas(unsigned int *product_high, unsigned int *product_low
     const unsigned int *left_high, const unsigned int *left_low,
     const unsigned int *right_high, const unsigned int *right_low);
 int ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record);
-int ccm_multiply_fp(unsigned int *destination, const unsigned int *first,
-                           const unsigned int *second);
 
 int ccm_multiply_fp(unsigned int *destination, const unsigned int *first, const unsigned int *second)
 {

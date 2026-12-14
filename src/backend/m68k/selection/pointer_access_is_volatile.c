@@ -5,10 +5,8 @@
 
 extern char str_ispvol_not_ptr[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-int ispvol(int type_header_address)
+int pointer_access_is_volatile(SdsTypeHeader *type_header)
 {
-  SdsTypeHeader *type_header = (SdsTypeHeader *)type_header_address;
   SdsTypeHeader pointed_to_type;
 
   if ( !header_is_pointer(type_header) )
@@ -16,5 +14,5 @@ int ispvol(int type_header_address)
   if ( !compiler_options.honor_volatile_qualifiers )
     return 1;
   ccm_header_base_step(type_header, &pointed_to_type);
-  return ccm_qualifier_test(&pointed_to_type, 128, 2);
+  return ccm_qualifier_test(&pointed_to_type, CCM1Q_TYPE_VOLATILE, SDS_DERIVATION_VOLATILE);
 }

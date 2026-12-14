@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "compiler_operators.h"
 
-int ispvol(int);
 int is_simple_address(int expression)
 {
   const SdsExpression *node = (const SdsExpression *)expression;
@@ -14,7 +14,7 @@ int is_simple_address(int expression)
   expression_opcode = (signed char)node->opcode;
   if ( (backend_opcode_class_flags[expression_opcode] & EXPR_CLASS_LEAF) != 0 )
     return 1;
-  if ( expression_opcode != EXPR_INDIRECTION || ispvol((int)node->left_operand) )
+  if ( expression_opcode != EXPR_INDIRECTION || pointer_access_is_volatile(&node->left_operand->type_header) )
     return 0;
   indirect_address = node->left_operand;
   address_opcode = (signed char)indirect_address->opcode;

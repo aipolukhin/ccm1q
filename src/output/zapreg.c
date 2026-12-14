@@ -10,9 +10,8 @@ int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char register_count;
 void backend_invalidate_register_mask(unsigned int mask);
 extern unsigned int register_masks[24];
-char ccm_template_diagnostic(char *Format, int);
 extern char str_zapreg_bad_zap[];
-int zapreg(const char *text)
+void zapreg(const char *text)
 {
   int letter;
   size_t name_length;
@@ -51,7 +50,7 @@ int zapreg(const char *text)
   if ( register_names[register_index] )
   {
     backend_invalidate_register_mask(register_masks[register_index]);
-    return 0;
+    return;
   }
-  return ccm_template_diagnostic(str_zapreg_bad_zap, (int)name);
+  ccm_template_diagnostic(str_zapreg_bad_zap, name);
 }

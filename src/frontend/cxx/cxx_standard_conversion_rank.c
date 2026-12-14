@@ -8,7 +8,6 @@ void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
 int derivation_has_kind8(SdsTypeHeader *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 int header_is_function(SdsTypeHeader *);
-int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 int cxx_integral_promotion_code(SdsTypeHeader *);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);

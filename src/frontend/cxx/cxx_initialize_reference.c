@@ -15,7 +15,6 @@
 void ccm_header_base_step(SdsTypeHeader *, SdsTypeHeader *);
 int derivation_has_kind8(SdsTypeHeader *);
 extern char str_incompatible_type_for_referenc[];
-int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 void cxx_normalize_member_or_constant_operand(SdsExpression **);
 SdsExpression *cxx_member_address(SdsExpression *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);

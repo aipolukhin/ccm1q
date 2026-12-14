@@ -1,11 +1,6 @@
 #include "driver_diagnostics.h"
 #include "driver_memory.h"
-
-enum {
-    POWER_OUT_OF_RANGE,
-    POWER_INEXACT,
-    POWER_EXPONENT = 3,
-};
+#include "host_scalar_types.h"
 
 void read_memory_option(int letter, char *text)
 {
@@ -43,21 +38,21 @@ void read_memory_option(int letter, char *text)
             if (end == scale_text || *end) {
                 report_fatal_error(memory_scale_suffix_error);
             }
-            const int *power = power_of_two(minimum_pool_scale);
-            if (power[POWER_OUT_OF_RANGE] || power[POWER_INEXACT]) {
+            const SdsPowerOfTwo *power = power_of_two(minimum_pool_scale);
+            if (power->out_of_range || power->inexact) {
                 report_fatal_error(explicit_memory_scale_power_error);
             }
-            resize_virtual_pool_options(power[POWER_EXPONENT]);
+            resize_virtual_pool_options(power->exponent);
         }
     } else {
         read_option_list(letter, text, memory_option_groups);
         pool_disk_disabled = !pool_disk_option;
         if (minimum_pool_scale) {
-            const int *power = power_of_two(minimum_pool_scale);
-            if (power[POWER_OUT_OF_RANGE] || power[POWER_INEXACT]) {
+            const SdsPowerOfTwo *power = power_of_two(minimum_pool_scale);
+            if (power->out_of_range || power->inexact) {
                 report_fatal_with_text(memory_scale_power_error, minimum_scale_option_name);
             }
-            resize_virtual_pool_options(power[POWER_EXPONENT]);
+            resize_virtual_pool_options(power->exponent);
         }
     }
 

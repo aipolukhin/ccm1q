@@ -1,11 +1,11 @@
 /* Resolves successive class qualifiers in the saved identifier, leaving the full spelling intact on exit. A space ends qualifier splitting. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 
 char *lib_strcpy(char *, const char *);
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *, char);
-char ccm_template_diagnostic(char *, int);
 extern char str_bldmcql[];
 extern char identifier_text[256];
 char *cxx_rebuild_qualified_scope(SdsClassLookupState *scope)
@@ -32,7 +32,7 @@ char *cxx_rebuild_qualified_scope(SdsClassLookupState *scope)
     qualifier = scope->depth ? cxx_find_nested_tag(qualifier, 1)
                              : ccm_find_internal_symbol(1);
     if ( !qualifier )
-      ccm_template_diagnostic(str_bldmcql, (int)qualified_name);
+      ccm_template_diagnostic(str_bldmcql, qualified_name);
     scope->scopes[scope->depth] = qualifier;
   }
   return lib_strcpy(identifier_text, qualified_name);

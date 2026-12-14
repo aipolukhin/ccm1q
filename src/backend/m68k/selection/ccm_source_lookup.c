@@ -1,11 +1,11 @@
 /* Check whether source-variable policy allows lookup and optionally require an
  * available class register. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "declarator_types.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 extern char has_inline_asm;
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
 

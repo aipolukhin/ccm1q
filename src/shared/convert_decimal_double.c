@@ -1,13 +1,10 @@
 #include "compiler_abi.h"
+#include "float_arithmetic.h"
 
 unsigned int *zero_double_words(unsigned int *);
-int scale_by_power_of_ten(int, int, int);
-int ccm_multiply_fp(int, int, int);
-extern char double_ten;
-int ccm_add_fp(unsigned int *, unsigned int *, unsigned int *);
+extern const unsigned int double_ten[2];
 extern unsigned int decimal_digit_double_words[10][2];
 unsigned int negate_fp(unsigned int *, unsigned int *);
-int nonzero(unsigned int *);
 int convert_decimal_double(unsigned int *result_double, char **text_cursor, int characters_left)
 {
   int decimal_exponent;
@@ -59,11 +56,11 @@ int convert_decimal_double(unsigned int *result_double, char **text_cursor, int 
       {
         if ( pending_zeros )
         {
-          if ( !scale_by_power_of_ten((int)result_double, pending_zeros, 0) )
+          if ( !scale_by_power_of_ten(result_double, pending_zeros, 0) )
             overflowed = 1;
           pending_zeros = 0;
         }
-        ccm_multiply_fp((int)result_double, (int)result_double, (int)&double_ten);
+        ccm_multiply_fp(result_double, result_double, double_ten);
         ccm_add_fp(result_double, result_double, decimal_digit_double_words[*scan - '0']);
       }
     }
@@ -81,7 +78,7 @@ int convert_decimal_double(unsigned int *result_double, char **text_cursor, int 
   }
   if ( pending_zeros )
   {
-    if ( !scale_by_power_of_ten((int)result_double, pending_zeros, 0) )
+    if ( !scale_by_power_of_ten(result_double, pending_zeros, 0) )
       overflowed = 1;
     pending_zeros = 0;
   }
@@ -111,11 +108,11 @@ int convert_decimal_double(unsigned int *result_double, char **text_cursor, int 
           {
             if ( pending_zeros )
             {
-              if ( !scale_by_power_of_ten((int)result_double, pending_zeros, 0) )
+              if ( !scale_by_power_of_ten(result_double, pending_zeros, 0) )
                 overflowed = 1;
               pending_zeros = 0;
             }
-            ccm_multiply_fp((int)result_double, (int)result_double, (int)&double_ten);
+            ccm_multiply_fp(result_double, result_double, double_ten);
             ccm_add_fp(result_double, result_double, decimal_digit_double_words[*scan - '0']);
           }
         }
@@ -197,7 +194,7 @@ int convert_decimal_double(unsigned int *result_double, char **text_cursor, int 
     divide_by_power = 1;
     total_exponent = -total_exponent;
   }
-  if ( !scale_by_power_of_ten((int)result_double, total_exponent, divide_by_power) )
+  if ( !scale_by_power_of_ten(result_double, total_exponent, divide_by_power) )
   {
     if ( divide_by_power )
       underflowed = 1;
@@ -216,7 +213,7 @@ int convert_decimal_double(unsigned int *result_double, char **text_cursor, int 
   {
     if ( underflowed )
       zero_double_words(result_double);
-    if ( nonzero(result_double) || !significant_digits )
+    if ( float_words_nonzero(result_double) || !significant_digits )
       return 0;
     else
       return 2;

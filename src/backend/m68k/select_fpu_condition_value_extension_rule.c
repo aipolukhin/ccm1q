@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "target_profile.h"
 #include "instruction_rules.h"
 
 extern SdsInstructionRule *floating_condition_value_rules[];

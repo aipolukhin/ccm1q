@@ -64,7 +64,6 @@ void normalize_constant(SdsExpression *node);
 extern SdsClassLookupState cxx_class_depth;
 SdsSymbol *cxx_this_symbol(void);
 SdsExpression *cxx_static_member_value(SdsSymbol *member);
-int ccm_template_diagnostic(char *Format, int);
 extern char str_primary[];
 extern char *symbol_use_limit_message;
 extern int symbol_use_limit_active;
@@ -74,7 +73,6 @@ int ccm1q_table_failure(char *Format, int);
 extern char str_primary_3[];
 int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner);
 SdsExpression *cxx_adjust_member_object(SdsExpression *, unsigned int *, SdsSymbol *, SdsSymbol *);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 SdsSymbol *cxx_undeclared_name(int allow_implicit_declaration, unsigned char parse_flags);
 void *cxx_record_pending_name(SdsNameListBlock **);
@@ -666,7 +664,7 @@ build_typed_constant:
                     cxx_overload_symbol = found_symbol;
                     found_symbol = ccm_find_internal_symbol(16);
                     if ( !found_symbol )
-                      ccm_template_diagnostic(str_primary, (int)identifier_text);
+                      ccm_template_diagnostic(str_primary, identifier_text);
                     symbol_record = found_symbol;
 select_function_or_union_reference:
                     if ( !compiler_options.dialect || (symbol_record->flags & SDS_SYMBOL_ANONYMOUS_UNION_ALIAS) == 0 )

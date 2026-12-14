@@ -1,18 +1,16 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
+#include "float_arithmetic.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 
-int ccm_add_fp(unsigned int *output, const unsigned int *first, const unsigned int *second);
-int ccm_multiply_fp(unsigned int *output, const unsigned int *first, const unsigned int *second);
 void normalize_constant(SdsExpression *node);
 int integer_kind_code(SdsTypeHeader *type_header);
 int fits_kind(int, int, int);
 extern short ccm_type_widths[];
 extern int low_bit_masks[34];
-int nonzero(unsigned int *);
 extern int add_constant_first_threshold;
 extern char keep_single_bit_constant_second;
-int is_single_bit_in(int, int, int);
 SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second)
 {
   SdsExpression *complemented_first;
@@ -119,7 +117,7 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
       }
     }
     else if ( expression_is_literal(second)
-           && !nonzero(second->constant_words) )
+           && !float_words_nonzero(second->constant_words) )
     {
       if ( opcode == EXPR_ADD )
         return first;

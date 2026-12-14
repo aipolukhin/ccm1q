@@ -1,5 +1,6 @@
 /* Intern a floating constant in the pool for its storage width. */
 #include "compiler_abi.h"
+#include "float_arithmetic.h"
 #include "type_queries.h"
 
 typedef struct SdsFloatConstantEntry {
@@ -15,7 +16,6 @@ _Static_assert(sizeof(SdsFloatConstantEntry) == 16 &&
 
 extern SdsFloatConstantEntry *float_constants_4;
 extern SdsFloatConstantEntry *float_constants_8;
-int ccm_compare_fp(const unsigned int *left, const unsigned int *right);
 unsigned int *allocate_block16(unsigned int *slot);
 int emit_aligned_label(int section, int alignment);
 void emit_float_constant(int section, unsigned int *words, int width);

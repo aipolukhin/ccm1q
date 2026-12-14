@@ -65,7 +65,6 @@ extern char str_inconsistent_linkage_for[];
 int cxx_linkage_differs(SdsSymbol *);
 extern char str_identifier_redefined[];
 int cxx_class_has_constructor(const SdsTypeHeader *);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int ccm_new_internal_name_id(void);
 extern int initializer_space_kind;
 void redirect_static_initializer_actions(int);

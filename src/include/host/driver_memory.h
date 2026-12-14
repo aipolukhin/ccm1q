@@ -6,7 +6,6 @@
 void read_memory_option(int letter, char *text);
 
 long lib_strtol(const char *, char **, int);
-int *power_of_two(int);
 int parse_memory_bytes(const char *, char **, int);
 int count_virtual_pool_bytes(const SdsVirtualPoolOptions *);
 void resize_virtual_pool_options(int);

@@ -5,8 +5,6 @@
 
 int poll_break(void);
 extern int poll_break_counter;
-int ispvol(int type_header_address);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 
 int reads_volatile(SdsExpression *tree)
 {
@@ -20,7 +18,7 @@ int reads_volatile(SdsExpression *tree)
   {
     const SdsExpression *address = tree->left_operand;
     SdsTypeHeader pointed_type = address->type_header;
-    if ( header_is_pointer(&pointed_type) ? ispvol((int)&pointed_type)
+    if ( header_is_pointer(&pointed_type) ? pointer_access_is_volatile(&pointed_type)
       : ccm_qualifier_test(&tree->type_header, CCM1Q_TYPE_VOLATILE, 2) )
       return 1;
   }

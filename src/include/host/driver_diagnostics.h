@@ -11,6 +11,7 @@ extern struct SdsSymbol *diagnostic_function_symbol;
 
 int ccm_pragma_warning(const char *message);
 char ccm_raw_template_message(const char *message);
+void ccm_template_diagnostic(const char *format, const char *text);
 char *diagnostic_context_text(int argument_index);
 char report_fatal_error(char *message);
 char report_error_with_text(const char *format, int text);

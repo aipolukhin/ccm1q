@@ -38,7 +38,6 @@ unsigned int place_new_label(int);
 extern int home_frames_off;
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 extern int const_assignment_allowed;
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsExpression *cxx_destroy_temporaries(SdsExpression **, int);
 extern int cxx_temporaries_pending;
 void add_or_note_expression(int);

@@ -12,7 +12,6 @@ char *cxx_class_name_text(SdsSymbol *class_record);
 extern char str_can_t_generate_for_const[];
 extern char str_assignment_operator[];
 extern char str_copy_constructor[];
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int cxx_subobjects_can_copy_const(SdsSymbol *, int);
 unsigned int cxx_allocate_single_object(SdsTypeHeader *type_header);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);

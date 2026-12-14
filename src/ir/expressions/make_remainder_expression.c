@@ -1,5 +1,6 @@
 /* Build integer remainder, with a mask for eligible power-of-two divisors. */
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
@@ -10,7 +11,6 @@ int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_
 extern char str_cannot_divide_by_zero[];
 void normalize_constant(SdsExpression *node);
 SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
-int *power_of_two(int);
 extern char str_invalid_type_for[];
 extern char str_op_mod[];
 SdsExpression *make_remainder_expression(SdsExpression *dividend_operand, SdsExpression *divisor_operand)
@@ -21,7 +21,7 @@ SdsExpression *make_remainder_expression(SdsExpression *dividend_operand, SdsExp
   int divisor_value;
   SdsTypeHeader common_type;
   char dividend_type[8];
-  int *power_info;
+  const SdsPowerOfTwo *power_info;
   SdsExpression *divisor_node;
   SdsExpression *dividend;
   SdsExpression *converted_dividend;
@@ -53,8 +53,8 @@ SdsExpression *make_remainder_expression(SdsExpression *dividend_operand, SdsExp
       return make_comma_expression(EXPR_COMMA, converted_dividend, converted_zero);
     }
     if ( (common_type.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) == 0 && (dividend_type[0] & 0x20) == 0
-      || (power_info = power_of_two(divisor_value), *power_info)
-      || power_info[1] )
+      || (power_info = power_of_two(divisor_value), power_info->out_of_range)
+      || power_info->inexact )
     {
 build_remainder_expression:
       if ( converted_dividend->opcode != EXPR_CONSTANT
@@ -77,7 +77,7 @@ build_remainder_expression:
     }
     else
     {
-      low_bits_mask = make_typed_constant(power_info[2] - 1, &common_type);
+      low_bits_mask = make_typed_constant(power_info->value - 1, &common_type);
       return make_binary_converted(EXPR_BITWISE_AND, converted_dividend, low_bits_mask);
     }
   }

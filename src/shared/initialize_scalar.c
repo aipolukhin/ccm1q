@@ -13,7 +13,6 @@
 SdsExpression *cxx_initialize_reference(SdsTypeHeader *, SdsExpression *, int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int cxx_record_const_value(SdsTypeHeader *, unsigned int);
 SdsAction *add_data_float(unsigned int, unsigned int *, unsigned int);
 extern int initializer_space_kind;

@@ -4,7 +4,6 @@
 #include "ir_action_codes.h"
 
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-int ccm_template_diagnostic(char *Format, int);
 extern char str_uninitialized_intermediate[];
 int push_diagnostic_position(int);
 extern char use_before_definition_warning;
@@ -35,7 +34,7 @@ void bind_use_life(SdsSourceStatement *statement, SdsSourceScopeOwner *owner)
       if ( variable->flags & 0x400000 )
       {
         if ( compiler_options.fold_branches && compiler_options.extended_branch_folding )
-          ccm_template_diagnostic(str_uninitialized_intermediate, (int)variable->name);
+          ccm_template_diagnostic(str_uninitialized_intermediate, variable->name);
       }
       else if ( warning_enabled(compiler_options.additional_warning_level, &use_before_definition_warning) )
       {

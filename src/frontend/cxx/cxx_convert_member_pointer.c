@@ -15,7 +15,6 @@ void cxx_check_member_function_address(SdsExpression *function_expression, int a
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
 int header_is_function(SdsTypeHeader *type_header);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int lookup_flags);

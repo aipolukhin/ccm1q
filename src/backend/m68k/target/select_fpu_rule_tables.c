@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "target_profile.h"
 
 void select_fpu_test_rules(void);
 void select_fpu_add_rules(void);

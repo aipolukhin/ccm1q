@@ -1,10 +1,8 @@
 #include "compiler_abi.h"
+#include "float_arithmetic.h"
 #include "instruction_rules.h"
 
-unsigned int nonzero(unsigned int *);
-unsigned int ccm_narrow_float_encoding(unsigned int *destination, const unsigned int *words);
 unsigned int ccm1q_convert_scalar_to_pair(void *destination, const void *source);
-int ccm_compare_fp(const unsigned int *left, const unsigned int *right);
 int ccm1q_table_failure(char *Format, int);
 extern char str_chkfcon[];
 int chkfcon(unsigned int *constant_words, int selector)
@@ -16,7 +14,7 @@ int chkfcon(unsigned int *constant_words, int selector)
   switch ( selector )
   {
     case M68K_CONST_FLOAT_ZERO:
-      result = nonzero(constant_words) == 0;
+      result = float_words_nonzero(constant_words) == 0;
       break;
     case M68K_CONST_FLOAT_EXACT_SINGLE:
       ccm_narrow_float_encoding(&rounded_word, constant_words);

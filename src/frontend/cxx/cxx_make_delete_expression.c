@@ -11,7 +11,6 @@ extern char str_array_must_be_deleted_using_s[];
 extern char str_pointer_to_const_cannot_be_delet[];
 extern char str_cxxdelx[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int cxx_type_needs_destruction(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression *cxx_call_operator_delete(SdsExpression *node, SdsSymbol *descriptor);

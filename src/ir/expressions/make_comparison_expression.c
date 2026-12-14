@@ -1,6 +1,7 @@
 /* Build an integer-valued comparison and fold cases that can be decided while
  * preserving operand effects. */
 #include "compiler_abi.h"
+#include "float_arithmetic.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -15,8 +16,6 @@ extern short ccm_type_widths[];
 extern char str_variable_being_compared_to_ou[];
 extern char str_unsigned_4[];
 extern unsigned int int_type_header[2];
-int ccm_compare_fp(const unsigned int *, const unsigned int *);
-int nonzero(unsigned int *);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 extern char str_comparing_pointer_to_integer[];
@@ -107,7 +106,7 @@ SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *
     }
     if ( expression_is_literal(right_operand)
       && (!ccm_header_is_integer(&right_operand->type_header)
-        ? (right_constant_is_zero = !nonzero(right_operand->constant_words))
+        ? (right_constant_is_zero = !float_words_nonzero(right_operand->constant_words))
         : (right_constant_is_zero = right_operand->constant_word == 0),
           right_constant_is_zero) )
     {

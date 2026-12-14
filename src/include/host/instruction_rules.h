@@ -287,4 +287,7 @@ extern struct SdsInstructionRule *conversion_rules[];
 void copy_fpu_conversion_rules(void);
 void select_fpu_assign_tables(void);
 
+struct SdsTypeHeader;
+int constant_matches_constraint(int constant_word, int selector, struct SdsTypeHeader *type);
+
 #endif

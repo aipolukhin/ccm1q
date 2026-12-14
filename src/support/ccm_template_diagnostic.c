@@ -2,9 +2,9 @@
 #include "driver_diagnostics.h"
 
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
-extern char diagnostic_message;
-char ccm_template_diagnostic(char *message_format, int message_argument)
+extern char diagnostic_message[512];
+void ccm_template_diagnostic(const char *format, const char *text)
 {
-  lib_sprintf(&diagnostic_message, message_format, message_argument);
-  return report_diagnostic(0x229u);
+  lib_sprintf(diagnostic_message, format, text);
+  report_diagnostic(0x229u);
 }

@@ -23,7 +23,6 @@ int cxx_begin_full_expression(void);
 void redirect_static_initializer_actions(int action_kind);
 SdsAction *add_data_pad(unsigned int space, unsigned int size);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int next_token(void);

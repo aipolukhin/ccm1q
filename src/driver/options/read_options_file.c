@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "target_profile.h"
 #include <stdint.h>
 
 #include "driver_diagnostics.h"
@@ -10,7 +11,6 @@
 int read_fully(char *buffer, size_t size, size_t count, CompilerStream *stream);
 void *malloc_or_fatal(size_t size);
 int parse_target_spec(int option, char *text);
-int trgt_init(unsigned short magic, int target_index);
 void disable_pool_disk(void);
 _Noreturn void rt_quick_exit(int status);
 

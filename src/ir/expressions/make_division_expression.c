@@ -1,5 +1,7 @@
 /* Build division and use a shift sequence for eligible power-of-two divisors. */
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
+#include "float_arithmetic.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
@@ -7,11 +9,8 @@
 #include "compiler_operators.h"
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
-int nonzero(unsigned int *);
-int ccm_divide_fp(unsigned int *, int, int);
 void normalize_constant(SdsExpression *node);
 extern char str_cannot_divide_by_zero[];
-int *power_of_two(int);
 extern char str_invalid_type_for[];
 extern char str_op_div[];
 SdsExpression *make_division_expression(SdsExpression *dividend_operand, SdsExpression *divisor_operand, int exact_division)
@@ -20,7 +19,7 @@ SdsExpression *make_division_expression(SdsExpression *dividend_operand, SdsExpr
   int divisor_value;
   SdsTypeHeader common_type;
   char dividend_type[8];
-  int *power_info;
+  const SdsPowerOfTwo *power_info;
   SdsExpression *divisor_node;
   SdsExpression *dividend;
   SdsExpression *converted_dividend;
@@ -50,9 +49,9 @@ SdsExpression *make_division_expression(SdsExpression *dividend_operand, SdsExpr
       }
       else
       {
-        if ( !nonzero(divisor_node->constant_words) )
+        if ( !float_words_nonzero(divisor_node->constant_words) )
           goto report_division_by_zero;
-        ccm_divide_fp(converted_dividend->constant_words, (int)converted_dividend->constant_words, (int)divisor_node->constant_words);
+        ccm_divide_fp(converted_dividend->constant_words, converted_dividend->constant_words, divisor_node->constant_words);
       }
       normalize_constant(converted_dividend);
       return converted_dividend;
@@ -73,14 +72,14 @@ report_division_by_zero:
         if ( (common_type.kind_qualifiers & CCM1Q_TYPE_UNSIGNED) != 0 || (dividend_type[0] & 0x20) != 0 || exact_division )
         {
           power_info = power_of_two(divisor_value);
-          if ( !*power_info && !power_info[1] )
+          if ( !power_info->out_of_range && !power_info->inexact )
           {
-            shift_count = make_int_constant(power_info[3]);
+            shift_count = make_int_constant(power_info->exponent);
             return make_shift_expression(EXPR_SHIFT_RIGHT, converted_dividend, shift_count);
           }
         }
       }
-      else if ( !nonzero(divisor_node->constant_words) )
+      else if ( !float_words_nonzero(divisor_node->constant_words) )
       {
         goto report_division_by_zero;
       }

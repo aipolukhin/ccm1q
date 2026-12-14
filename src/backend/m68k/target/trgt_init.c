@@ -14,7 +14,6 @@ extern char str_missing_default_profile[];
 extern char str_missing_target_index[];
 extern unsigned short target_magic;
 extern int target_index_word;
-int trgt_init(unsigned short magic, int target_index);
 
 /* O(P + O + T) time and O(1) space for P processor selectors, O option
  * selectors, and T entries in the target name table. */

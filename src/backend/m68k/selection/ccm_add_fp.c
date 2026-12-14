@@ -5,13 +5,13 @@ int ccm_add_fp(unsigned int *output, const unsigned int *first, const unsigned i
   SdsFloatRecord left, right, saved;
   unsigned int low_word;
 
-  if (!nonzero((unsigned int *)first)) {
+  if (!float_words_nonzero(first)) {
     low_word = second[1];
     output[0] = second[0];
     output[1] = low_word;
     return (int)low_word;
   }
-  if (!nonzero((unsigned int *)second)) {
+  if (!float_words_nonzero(second)) {
     low_word = first[1];
     output[0] = first[0];
     output[1] = low_word;

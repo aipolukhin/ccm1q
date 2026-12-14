@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "target_profile.h"
 #include "driver_diagnostics.h"
 #include "ascii_text.h"
 
@@ -7,7 +8,6 @@ int find_target_entry(char *);
 extern char target_entry_family_bytes[];
 extern char target_entry_option_bytes[];
 extern short target_entry_magic_words[];
-int trgt_init(unsigned short, int n);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char target_name_buffer;
 extern char str_option_3[];

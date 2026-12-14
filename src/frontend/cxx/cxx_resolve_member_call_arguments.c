@@ -1,5 +1,6 @@
 /* Collects call argument nodes, resolves overloads and default arguments, and builds the implicit object or virtual dispatch operand. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -31,7 +32,6 @@ char cxx_replay_member_access(SdsSymbol *pending_member, SdsSymbol *resolved_mem
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsSymbol *cxx_find_formal_parameter(int formal_index, const SdsTypeHeader *function_type, unsigned int flags);
 extern char str_non_volatile_function_calle[];
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 extern char str_non_const_function_called_f[];
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char member_call_object_parameter_name[];

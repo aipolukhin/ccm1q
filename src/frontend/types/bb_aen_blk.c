@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "ir_actions.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
@@ -13,7 +14,6 @@ extern char str_presented_to_bb_aen_blk[];
 int dump_expression_node(int);
 extern char str_bb_aen_blk[];
 void conditional_statement_value(int);
-int ispvol(SdsTypeHeader *source);
 extern char str_bb_aen_blk2[];
 extern char str_bb_aen_blk_bad_side[];
 extern char str_bb_aen_blk_2[];
@@ -66,7 +66,7 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
   if ( statement_tree
     && split_off_effects
     && statement_tree->opcode == EXPR_INDIRECTION
-    && ispvol(&statement_tree->left_operand->type_header)
+    && pointer_access_is_volatile(&statement_tree->left_operand->type_header)
     && !has_side_effects(statement_tree->left_operand)
     && count_expression_occurrences(split_off_effects, statement_tree) )
   {

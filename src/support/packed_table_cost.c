@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "switch_strategy.h"
 #include "switch_cost.h"
 
-int *power_of_two(int);
 unsigned int *packed_table_cost(unsigned int table, int operand, unsigned int *second_sum, unsigned int *first_sum, int *chosen)
 {
   SdsSwitchCaseIterator current;
@@ -13,7 +13,7 @@ unsigned int *packed_table_cost(unsigned int table, int operand, unsigned int *s
   SdsSwitchCaseIterator *following_iterator;
   int next_key;
   int current_key;
-  int *entry_count_power;
+  const SdsPowerOfTwo *entry_count_power;
   unsigned int *result;
   unsigned int entries;
   const SdsSwitchCostRow *cost;
@@ -55,7 +55,7 @@ unsigned int *packed_table_cost(unsigned int table, int operand, unsigned int *s
   }
   *second_sum += cost->binary_setup_space + cost->key.space * ((3 * entries_left) >> 1);
   entry_count_power = power_of_two(entries_left);
-  *first_sum += cost->key.time * entry_count_power[3];
+  *first_sum += cost->key.time * entry_count_power->exponent;
   result = first_sum;
   if ( !*first_sum )
   {

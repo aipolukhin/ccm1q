@@ -1,8 +1,8 @@
 /* Negate the right operand into separate storage before adding. */
 #include "compiler_abi.h"
+#include "float_arithmetic.h"
 
 unsigned int negate_fp(unsigned int *negated, unsigned int *operand);
-int ccm_add_fp(unsigned int *result, const unsigned int *left, const unsigned int *right);
 int ccm_subtract_fp(unsigned int *result, const unsigned int *left, unsigned int *right)
 {
     unsigned int negated_right[2];

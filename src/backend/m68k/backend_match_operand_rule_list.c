@@ -13,7 +13,6 @@ extern unsigned int register_masks[24];
 extern unsigned int ccm_busy_register_mask;
 int ccm_count_tree_nodes(SdsExpression *node);
 int ccm_frame_offset_fit_allowed(int);
-int chkcon(int, int, SdsTypeHeader *);
 int chkfcon(unsigned int *, int);
 int ccm1q_table_failure(char *Format, int);
 extern char str_modes[];
@@ -219,7 +218,7 @@ static bool constant_fits_rule(SdsExpression *snapshot, SdsInstructionRule *rule
       if (!ccm_frame_offset_fit_allowed(constraint))
         return 0;
     }
-    else if (!chkcon((int)snapshot->constant_word, constraint, type))
+    else if (!constant_matches_constraint((int)snapshot->constant_word, constraint, type))
       return 0;
   }
   return !ccm_header_is_floating(type) || chkfcon(&snapshot->constant_word, constraint);

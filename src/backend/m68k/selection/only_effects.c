@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 
-int ispvol(int address);
 int ccm1q_table_failure(char *format, int opcode);
 extern char str_i_only_effects[];
 
@@ -26,7 +26,7 @@ SdsExpression *only_effects(SdsExpression *expression, SdsExpression **pending)
   if (classes & EXPR_CLASS_LEAF)
     return 0;
   if ((classes & EXPR_CLASS_DIRECT_EFFECT) ||
-      (opcode == EXPR_INDIRECTION && ispvol((int)node->left_operand)) ||
+      (opcode == EXPR_INDIRECTION && pointer_access_is_volatile(&node->left_operand->type_header)) ||
       opcode == EXPR_INLINE_CALL_RESULT || opcode == EXPR_DECREMENT_IN_PLACE ||
       opcode == EXPR_INCREMENT_IN_PLACE || opcode == EXPR_PUSH_ARGUMENT)
     return node;

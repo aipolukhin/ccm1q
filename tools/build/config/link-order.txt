@@ -764,7 +764,7 @@ backend_condition_preparation_rules
 switch_rules
 backend_select_result_rule
 backend_select_arm_result_rule
-chkcon
+constant_matches_constraint
 ccm_frame_offset_fit_allowed
 chkfcon
 temporary_requirements
@@ -960,7 +960,7 @@ base_type_is_array
 type_is_aggregate_or_function
 ccm_qualifier_test
 add_type_qualifier
-ispvol
+pointer_access_is_volatile
 reads_volatile
 backend_type_class
 class_size_bytes
@@ -1035,7 +1035,7 @@ fits_kind
 fold_to_width
 report_format2_0x1b
 report_format_0x12
-nonzero
+float_words_nonzero
 double_is_infinite
 double_is_denormal
 zero_double_words

@@ -15,21 +15,13 @@ extern char ccm_temporary_error_text[];
 int ccm_choose_temporaries(SdsInstructionRule ***, unsigned int, SdsInstructionRule **, int);
 void backend_invalidate_register_mask(unsigned int);
 extern unsigned int register_masks[24];
-extern SdsInstructionRule *ccm_current_rule;
-extern SdsExpression *ccm_current_node;
-extern char *ccm_left_operand;
-extern char *ccm_right_operand;
-extern unsigned int rule_output_scratch[3];
-extern int ccm_internal_name_ids[];
-extern int ccm_temporary_count;
-extern SdsInstructionRule **ccm_selected_temporaries;
 extern unsigned int ccm_busy_register_mask;
 
 unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpression *node,
                                           unsigned int excluded_mask, char *left, char *right) {
   SdsInstructionRule ***slot_lists;
   SdsInstructionRule **candidates;
-  SdsInstructionRule *choices[9];
+  SdsInstructionRule *choices[SDS_TEMPLATE_TEMPORARY_LIMIT];
   unsigned char saved_busy[12];
   SdsTypeHeader slot_header;
   SdsExpression *slot_expression;
@@ -59,7 +51,7 @@ unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpress
       }
     }
     if (!count) {
-      if (ccm_choose_temporaries(slot_lists, excluded_mask, choices, 9) == -1)
+      if (ccm_choose_temporaries(slot_lists, excluded_mask, choices, SDS_TEMPLATE_TEMPORARY_LIMIT) == -1)
         report_internal_error(ccm_temporary_error_text);
       while (*slot_lists++) {
         rule = choices[count];
@@ -74,8 +66,7 @@ unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpress
   ccm_left_operand = left;
   ccm_right_operand = right;
   asm_template_cursor = asm_template_buffer;
-  __builtin_memset(rule_output_scratch, 0, sizeof(rule_output_scratch));
-  ccm_internal_name_ids[0] = 0;
+  __builtin_memset(ccm_internal_name_ids, 0, sizeof(ccm_internal_name_ids));
   ccm_temporary_count = count;
   ccm_selected_temporaries = choices;
   sds_replace(record->template_pointer, 0, 0);

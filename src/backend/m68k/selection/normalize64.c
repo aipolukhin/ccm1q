@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 
-unsigned int leading_zeros64(unsigned int, int);
 int sds_shift_left(int, int *, int, int);
 
 int normalize64(int high_part, int *low_part)

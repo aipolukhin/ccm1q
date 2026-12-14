@@ -1,5 +1,6 @@
 /* Open a virtual pool and allocate the initial buffer groups. */
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "memory_options.h"
 
 extern int next_pool_tag;
@@ -7,7 +8,6 @@ extern size_t allocation_reserve_size;
 void *allocate_counted_new(const char *pool_tag, const char *allocation_tag, size_t byte_count);
 extern char str_virtual_space[];
 char report_virtual_pool_memory_failure(const char *pool_tag);
-int *power_of_two(int);
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char diagnostic_message;
 extern char str_empty_26[];
@@ -45,8 +45,8 @@ SdsVirtualPool *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitH
     pool->pool_flags = 0;
     pool->on_limit = on_limit;
 
-    const int *buffer_power = power_of_two(options->block_size);
-    if (buffer_power[0] || buffer_power[1] || buffer_power[2] < 4 || buffer_power[2] > 0x4000)
+    const SdsPowerOfTwo *buffer_power = power_of_two(options->block_size);
+    if (buffer_power->out_of_range || buffer_power->inexact || buffer_power->value < 4 || buffer_power->value > 0x4000)
     {
         lib_sprintf(&diagnostic_message, str_empty_26, pool->tag);
         char *message_end = lib_strchr(&diagnostic_message, 0);
@@ -55,11 +55,11 @@ SdsVirtualPool *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitH
         lib_sprintf(message_end, bad_pool_buffer_size_line_end);
         report_virtual_memory_failure();
     }
-    pool->buffer_bytes = buffer_power[2];
-    pool->buffer_shift = (unsigned char)buffer_power[3];
+    pool->buffer_bytes = buffer_power->value;
+    pool->buffer_shift = (unsigned char)buffer_power->exponent;
 
-    const int *capacity_power = power_of_two(options->buffers_per_set);
-    if (capacity_power[0] || capacity_power[1] || capacity_power[2] < 2 || capacity_power[2] > 0x4000)
+    const SdsPowerOfTwo *capacity_power = power_of_two(options->buffers_per_set);
+    if (capacity_power->out_of_range || capacity_power->inexact || capacity_power->value < 2 || capacity_power->value > 0x4000)
     {
         lib_sprintf(&diagnostic_message, str_empty_28, pool->tag);
         char *message_end = lib_strchr(&diagnostic_message, 0);
@@ -68,12 +68,12 @@ SdsVirtualPool *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitH
         lib_sprintf(message_end, bad_pool_capacity_line_end);
         report_virtual_memory_failure();
     }
-    unsigned short initial_groups = capacity_power[2];
+    unsigned short initial_groups = capacity_power->value;
     pool->group_capacity = initial_groups;
     pool->buffers_per_group = buffers_per_group;
 
-    const int *group_power = power_of_two(pool->buffers_per_group);
-    if (group_power[0] || group_power[2] < 2 || group_power[2] > 64)
+    const SdsPowerOfTwo *group_power = power_of_two(pool->buffers_per_group);
+    if (group_power->out_of_range || group_power->value < 2 || group_power->value > 64)
     {
         lib_sprintf(&diagnostic_message, str_empty_30, pool->tag);
         char *message_end = lib_strchr(&diagnostic_message, 0);
@@ -83,7 +83,7 @@ SdsVirtualPool *vopen(const SdsVirtualPoolOptions *options, SdsVirtualPoolLimitH
         report_virtual_memory_failure();
     }
     /* The group check uses the rounded power even for an inexact buffer count. */
-    unsigned int buffer_index_bits = (unsigned char)group_power[3];
+    unsigned int buffer_index_bits = (unsigned char)group_power->exponent;
     pool->group_shift = pool->buffer_shift + buffer_index_bits;
     pool->buffer_index_mask = (1u << buffer_index_bits) - 1;
     pool->buffer_offset_mask = (1u << pool->buffer_shift) - 1;

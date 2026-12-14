@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "flow_blocks.h"
 #include "expression_operands.h"
 #include "options_file.h"
 #include "fold_analysis.h"
 
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 
 SdsSourceUseRecord *sole_definition_reference(SdsSourceStatement *definition)
 {

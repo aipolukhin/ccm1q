@@ -15,7 +15,6 @@ int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
 int argument_promotion_code(SdsTypeHeader *type_header);
 extern char str_argument_cannot_be_void[];
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsTypeHeader signed_char_type_header;
 SdsExpression *cxx_copy_construct(SdsExpression *, SdsExpression *);

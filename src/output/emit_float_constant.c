@@ -1,10 +1,10 @@
 /* Emit the encoded floating constant in the selected assembler section. */
 #include "compiler_abi.h"
+#include "float_arithmetic.h"
 #include "assembly_output.h"
 #include "stream_io.h"
 #include "driver_streams.h"
 
-unsigned int ccm_narrow_float_encoding(unsigned int *destination, const unsigned int *words);
 extern char byte_order_flag;
 void emit_float_constant(int section, unsigned int *words, int width)
 {

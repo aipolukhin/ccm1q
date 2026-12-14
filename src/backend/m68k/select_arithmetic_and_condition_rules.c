@@ -1,20 +1,13 @@
 #include "compiler_abi.h"
 #include "target_profile.h"
 
-int select_bit_field_test_rule(void);
-int select_long_multiply_assign_rules(void);
 void select_long_divide_assign_rules(void);
 void select_long_remainder_assign_rules(void);
-int select_byte_extension_rule(void);
 void __stdcall select_condition_value_extension_rule(void);
-int select_fpu_condition_value_extension_rule(void);
 void __stdcall select_divide_assign_alternative(void);
 void __stdcall select_remainder_assign_alternative(void);
-int select_fbcc_condition_rules(void);
-short select_arithmetic_and_condition_rules(void)
+void select_arithmetic_and_condition_rules(void)
 {
-  short result;
-
   if ( target_profile.cpu_flags & M68K_CPU_BIT_FIELD )
     select_bit_field_test_rule();
   if ( target_profile.cpu_flags & M68K_CPU_LONG_MULTIPLY_DIVIDE )
@@ -31,8 +24,6 @@ short select_arithmetic_and_condition_rules(void)
     select_divide_assign_alternative();
     select_remainder_assign_alternative();
   }
-  result = (short)target_profile.instruction_features;
-  if ( (target_profile.instruction_features & M68K_FPU_BRANCH) != 0 )
-    return select_fbcc_condition_rules();
-  return result;
+  if (target_profile.instruction_features & M68K_FPU_BRANCH)
+    select_fbcc_condition_rules();
 }

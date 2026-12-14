@@ -11,7 +11,6 @@ char *lib_strcat(char *Destination, const char *Source);
 extern char type_dump_open_parenthesis[];
 extern char type_dump_close_parenthesis[];
 extern char type_dump_const_suffix[];
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 extern char type_dump_volatile_suffix[];
 extern char str_s_3[];
 extern char type_dump_separator[];

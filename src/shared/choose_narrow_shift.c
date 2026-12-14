@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 #include "type_queries.h"
 #include "options_file.h"
 #include "switch_cost.h"
 
 extern const SdsSwitchCostRow shift_cost_rows[];
-unsigned int narrow_shifted_width(unsigned int bits, unsigned int width, int shift);
 
 int choose_narrow_shift(SdsSourceFlowBlock *block, unsigned int *time,
                         unsigned int *space, const SdsSwitchCostRow **cost_row,

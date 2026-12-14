@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "target_profile.h"
 
 extern char *delegate_integers_and_pointers_operand_rules;
 extern char scaled_index_forms_supplementary_forms;

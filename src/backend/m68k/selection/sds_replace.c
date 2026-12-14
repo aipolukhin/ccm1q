@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "float_arithmetic.h"
 #include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
@@ -11,7 +12,6 @@
 
 enum { TEMPLATE_STACK_COUNT_DECLARED = 0x200000 };
 
-extern SdsExpression *ccm_current_node;
 int ccm_lowest_set_bit(int);
 char *ccm_emit_constant_part(int);
 extern char ccm_error_wide_constant[];
@@ -21,21 +21,15 @@ size_t lib_strlen(const char *Str);
 extern int ccm_adjusted_negative_constant;
 char *format_number(char *Destination, unsigned int, int);
 extern char ccm_error_byte_constant[];
-unsigned int ccm_narrow_float_encoding(unsigned int *destination, const unsigned int *words);
 extern short ccm_type_widths[];
 extern char ccm_error_float_part[];
 char *ccm_float_operand_text(unsigned int *words, int constant_class);
-extern SdsInstructionRule *ccm_current_rule;
 int ccm1q_table_failure(char *Format, int);
 extern char ccm_error_constant_opcode[];
-int ccm_template_diagnostic(char *Format, int);
 extern char ccm_error_temporary[];
-extern int ccm_temporary_count;
-extern SdsInstructionRule **ccm_selected_temporaries;
-extern char *ccm_left_operand;
 extern char ccm_drop_left_fragment;
 char *lib_strchr(const char *Str, int Val);
-extern char ccm_special_temporary_selected;
+extern unsigned char ccm_special_temporary_selected;
 extern char ccm_error_stack_directive[];
 extern short data_pointer_width;
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
@@ -56,10 +50,8 @@ extern SdsTypeHeader right_operand_type;
 extern char ccm_error_duplicate_name[];
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern SdsTypeHeader left_operand_type;
-extern int ccm_internal_name_ids[];
 int ccm_new_internal_name_id(void);
 extern int stack_alignment;
-extern char *ccm_right_operand;
 extern char *ccm_fragment_x;
 extern char *ccm_fragment_y;
 extern char *ccm_fragment_z;
@@ -74,38 +66,254 @@ extern char ccm_error_output_overflow[];
 int ccm_missing_template_diagnostic(char *Format, int);
 extern char ccm_error_missing_template[];
 
-/* Track the temporary registers used while expanding a replacement template. */
+static void append_template_text(const char *text)
+{
+  lib_strcpy(asm_template_cursor, text);
+  asm_template_cursor += lib_strlen(asm_template_cursor);
+}
 
-char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
+static void append_template_number(unsigned int word, int is_signed)
+{
+  format_number(asm_template_cursor, word, is_signed);
+  asm_template_cursor += lib_strlen(asm_template_cursor);
+}
+
+static const char *write_template_integer(const char *cursor, int directive,
+                                          SdsExpression *node)
+{
+  SdsTypeHeader *type = &node->type_header;
+  int stack_relative = (node->flags & EXPR_STACK_OFFSET) != 0;
+  int number = node->constant_word;
+  unsigned int bytes;
+  int modifier = 0;
+  int is_signed;
+
+  if (directive == '~')
+    number = ccm_lowest_set_bit(~number);
+  else if (directive == '%')
+    number = ccm_lowest_set_bit(number);
+  else if (cursor[0] == ':' && cursor[1] == 's') {
+    cursor += 2;
+    number = ccm_adjust_constant_bits(number, type);
+  }
+
+  if (*cursor == ':') {
+    modifier = cursor[1];
+    if (modifier == 'b' || modifier == 'B' || modifier == 'w')
+      cursor += 2;
+  }
+  bytes = (unsigned int)number;
+  switch (modifier) {
+  case 'w':
+    if (stack_relative)
+      report_internal_error(ccm_error_wide_constant);
+    ccm_emit_constant_part(bytes >> 16);
+    ccm_emit_constant_part((ccm1q_u16)bytes);
+    break;
+  case 'B':
+    ccm_emit_constant_part(bytes >> 24);
+    ccm_emit_constant_part((bytes >> 16) & 255u);
+    /* A long constant ends with the same two bytes as a short constant. */
+    /* fall through */
+  case 'b':
+    if (stack_relative)
+      report_internal_error(ccm_error_byte_constant);
+    ccm_emit_constant_part((bytes >> 8) & 255u);
+    ccm_emit_constant_part((unsigned char)bytes);
+    break;
+  default:
+    is_signed = !(type->kind_qualifiers & CCM1Q_TYPE_UNSIGNED) && ccm_header_is_integer(type);
+    if (stack_relative) {
+      *asm_template_cursor++ = '%';
+      if (!compiler_options.use_fixed_frame_layout &&
+          ((!is_signed && !number) || (is_signed && number <= 0))) {
+        append_template_text(ccm_constant_adjust_text);
+        ccm_adjusted_negative_constant = 1;
+      }
+      if (!is_signed || number >= 0)
+        *asm_template_cursor++ = '+';
+    }
+    append_template_number(bytes, is_signed);
+    break;
+  }
+  return cursor;
+}
+
+static const char *write_template_float(const char *cursor, SdsExpression *node)
+{
+  unsigned int kind = node->type_header.kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
+  unsigned int first;
+  unsigned int second;
+  int part;
+
+  if (*cursor != ':') {
+    append_template_text(ccm_float_operand_text(node->constant_words,
+                                                ccm_current_rule->opcode_dependent_aux));
+    return cursor;
+  }
+
+  if (ccm_type_widths[kind] == 8) {
+    first = node->constant_word;
+    second = node->constant_high_word;
+  } else {
+    ccm_narrow_float_encoding(&first, node->constant_words);
+    second = 0;
+  }
+  part = cursor[1];
+  if (part == '0')
+    append_template_number(first, 0);
+  else if (part == '1')
+    append_template_number(second, 0);
+  else
+    report_internal_error(ccm_error_float_part);
+  return cursor + 2;
+}
+
+static const char *write_template_constant(const char *cursor, int directive)
+{
+  SdsExpression *node = ccm_current_node;
+  SdsTypeHeader *type = &node->type_header;
+
+  switch (node->opcode) {
+  case EXPR_CONSTANT:
+    if (ccm_header_is_integer(type) || header_is_pointer(type))
+      return write_template_integer(cursor, directive, node);
+    if (ccm_header_is_floating(type))
+      return write_template_float(cursor, node);
+    break;
+  case EXPR_SYMBOL:
+  case EXPR_PC_RELATIVE_SYMBOL:
+    *asm_template_cursor++ = '_';
+    append_template_text(ccm_symbol_text(node->symbol));
+    if ((int)node->symbol_addend > 0)
+      *asm_template_cursor++ = '+';
+    if (node->symbol_addend)
+      append_template_number(node->symbol_addend, 1);
+    return cursor;
+  }
+  ccm1q_table_failure(ccm_error_constant_opcode, (signed char)node->opcode);
+  return cursor;
+}
+
+/* Expand the stack adjustment and associate its argument count with a name. */
+static const char *write_template_stack_count(const char *cursor, const char *internal_name,
+                                              unsigned int internal_name_length)
+{
+  char count_text[12];
+  char *saved_diagnostic;
+  SdsSymbol *symbol;
+  int requested_count;
+  SdsFunctionDescriptor *descriptor;
+
+  if (*cursor < '0' || *cursor > '9')
+    report_internal_error(ccm_error_stack_directive);
+  requested_count = data_pointer_width * (*cursor++ - '0');
+  if (!requested_count)
+    return cursor;
+  if (ccm_internal_stack_adjustment) {
+    format_number(count_text, (unsigned int)requested_count, 0);
+    lib_sprintf(asm_template_cursor, ccm_stack_format, count_text);
+    asm_template_cursor = lib_strchr(asm_template_cursor, 0);
+  }
+  if (!internal_name_length) {
+    report_internal_error(ccm_error_missing_internal_name);
+    return cursor;
+  }
+  saved_diagnostic = backend_save_operand_text(identifier_text);
+  lib_strncpy(identifier_text, internal_name + 1, internal_name_length - 1);
+  identifier_text[internal_name_length - 1] = 0;
+  symbol = ccm_find_internal_symbol(SDS_LOOKUP_FILE_SCOPE_ONLY);
+  if (symbol) {
+    if (ccm_derivation_kind(&symbol->type_header) == SDS_DERIVATION_FUNCTION) {
+      if (symbol->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION) {
+        if (symbol->flags & SDS_SYMBOL_LOOKUP_RESTRICTED_TO_SCOPE)
+          ccm_template_diagnostic(ccm_error_internal_symbol, identifier_text);
+        symbol->flags |= TEMPLATE_STACK_COUNT_DECLARED;
+        symbol->payload = (unsigned int)requested_count;
+      }
+      descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&symbol->type_header);
+      if (!descriptor)
+        report_internal_error(ccm_error_descriptor);
+      ccm_set_descriptor_count(descriptor, requested_count, identifier_text, 1);
+    } else if (symbol->record_class != SDS_SYMBOL_EXTERNAL_DECLARATION ||
+               !(symbol->flags & TEMPLATE_STACK_COUNT_DECLARED) ||
+               symbol->payload != (unsigned int)requested_count)
+      ccm_template_diagnostic(ccm_error_internal_symbol, identifier_text);
+  } else {
+    symbol = ccm_create_internal_symbol(identifier_text,
+                               SDS_SYMBOL_EXTERNAL_DECLARATION, 1);
+    symbol->flags |= TEMPLATE_STACK_COUNT_DECLARED;
+    symbol->lookup_scope = 0;
+    symbol->payload = (unsigned int)requested_count;
+    ccm_install_internal_symbol(symbol, 1);
+  }
+  ccm_restore_diagnostic_text(identifier_text, saved_diagnostic);
+  return cursor;
+}
+
+/* Expand the operand before applying any displacement or address edits. */
+static const char *expand_template_operand(const char *cursor, const char *template_text,
+                                          const char *fragment, int skip_quotes)
+{
+  int modifier;
+  char *fragment_start;
+  int displacement;
+  const char *closing_percent;
+
+  modifier = 0;
+  if (*cursor == ':' &&
+      (modifier = (unsigned char)ccm_digit_values[(unsigned char)cursor[1]]) <= 9) {
+    if ((lib_strchr(fragment, '`') || lib_strchr(fragment, '\'')) && modifier)
+      ccm_template_diagnostic(ccm_error_quoted_operand, template_text);
+    cursor += 2;
+  } else
+    modifier = 0;
+  fragment_start = asm_template_cursor;
+  sds_replace(fragment, modifier, skip_quotes);
+  if (cursor[0] == ':' && cursor[1] == 'x') {
+    cursor += 2;
+    displacement = 0;
+    while ((modifier = (unsigned char)ccm_digit_values[(unsigned char)*cursor]) < 16) {
+      /* Accumulate hexadecimal displacements modulo the target word size. */
+      displacement = (int)((unsigned int)displacement * 16u + (unsigned int)modifier);
+      ++cursor;
+    }
+    if (displacement)
+      ccm_edit_displacement((unsigned int)displacement, fragment_start, &asm_template_cursor,
+                            asm_template_buffer + SDS_TEMPLATE_BUFFER_SIZE);
+    if (*cursor == ';')
+      ++cursor;
+    else if (*cursor == '%') {
+      closing_percent = lib_strchr(++cursor, '%');
+      if (!closing_percent)
+        ccm_template_diagnostic(ccm_error_address_fragment, template_text);
+      ccm_edit_address_fragment(cursor, (int)(closing_percent - cursor), fragment_start,
+                                &asm_template_cursor,
+                                asm_template_buffer + SDS_TEMPLATE_BUFFER_SIZE);
+      cursor = closing_percent + 1;
+    }
+  }
+  return cursor;
+}
+
+/* Braces select an alternative and repeated operands skip quoted fragments. */
+char *sds_replace(const char *text, int target_region, int skip_quoted_text)
+{
   const char *cursor = text;
   const char *fragment;
-  char *fragment_start;
   const char *internal_name = 0;
-  const char *closing_percent;
-  char *saved_diagnostic;
-  char *symbol_name;
-  const char *register_name;
-  SdsSymbol *symbol;
-  SdsFunctionDescriptor *descriptor;
-  SdsExpression *node;
-  SdsTypeHeader *header;
   unsigned int internal_name_length = 0;
-  unsigned int narrow_float_word;
-  int constant_bits;
-  int float_part_first, float_part_second;
-  int displacement;
-  unsigned char temporary_seen[9] = {0};
-  char left_seen = 0, right_seen = 0, fragment_seen;
-  char count_text[12];
-  int region_count = 0, brace_depth = 0;
-  int character, directive, modifier, quote, index;
-  int signed_constant, requested_count;
+  unsigned char temporary_seen[SDS_TEMPLATE_TEMPORARY_LIMIT] = {0};
+  int left_seen = 0;
+  int right_seen = 0;
+  int region_count = 0;
+  int brace_depth = 0;
+  int character, directive, index;
+  int requested_count, fragment_seen;
 
   if (!cursor) {
     if (ccm_current_rule->node_opcode == EXPR_REGISTER) {
-      register_name = ccm_register_text(ccm_current_rule->opcode_dependent_aux);
-      lib_strcpy(asm_template_cursor, register_name);
-      asm_template_cursor += lib_strlen(register_name);
+      append_template_text(ccm_register_text(ccm_current_rule->opcode_dependent_aux));
     } else
       ccm_missing_template_diagnostic(ccm_error_missing_template, (int)ccm_current_rule);
     goto terminate_output;
@@ -114,7 +322,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
     if (!*cursor)
       goto terminate_output;
     while ((*cursor == '`' || *cursor == '\'') && skip_quoted_text) {
-      quote = *cursor++;
+      int quote = *cursor++;
       while (*cursor) {
         character = *cursor++;
         if (character == quote)
@@ -132,100 +340,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
       case '%':
       case '0':
       case '~':
-        node = ccm_current_node;
-        header = &node->type_header;
-        if (node->opcode == EXPR_CONSTANT) {
-          if (ccm_header_is_integer(header) || header_is_pointer(header)) {
-            if (directive == '~')
-              constant_bits = ccm_lowest_set_bit(~(int)node->constant_word);
-            else if (directive == '%')
-              constant_bits = ccm_lowest_set_bit((int)node->constant_word);
-            else if (cursor[0] == ':' && cursor[1] == 's') {
-              cursor += 2;
-              constant_bits =
-                  (int)ccm_adjust_constant_bits((int)node->constant_word, header);
-            } else
-              constant_bits = (int)node->constant_word;
-            modifier = 0;
-            if (*cursor == ':') {
-              modifier = cursor[1];
-              if (modifier == 'b' || modifier == 'B' || modifier == 'w')
-                cursor += 2;
-            }
-            if (modifier == 'B') {
-              ccm_emit_constant_part((unsigned int)constant_bits >> 24);
-              ccm_emit_constant_part(((unsigned int)constant_bits >> 16) & 255u);
-            } else if (modifier != 'b') {
-              if (modifier == 'w') {
-                if (node->flags & 8u)
-                  report_internal_error(ccm_error_wide_constant);
-                ccm_emit_constant_part((unsigned int)constant_bits >> 16);
-                ccm_emit_constant_part((ccm1q_u16)constant_bits);
-              } else {
-                signed_constant = !(header->kind_qualifiers & CCM1Q_TYPE_UNSIGNED) &&
-                                  ccm_header_is_integer(header);
-                if (node->flags & 8u) {
-                  *asm_template_cursor++ = '%';
-                  if (!compiler_options.use_fixed_frame_layout &&
-                      ((!signed_constant && !constant_bits) ||
-                       (signed_constant && constant_bits <= 0))) {
-                    lib_strcpy(asm_template_cursor, ccm_constant_adjust_text);
-                    asm_template_cursor += lib_strlen(asm_template_cursor);
-                    ccm_adjusted_negative_constant = 1;
-                  }
-                  if (!signed_constant || constant_bits >= 0)
-                    *asm_template_cursor++ = '+';
-                }
-                format_number(asm_template_cursor, (unsigned int)constant_bits, signed_constant);
-                asm_template_cursor += lib_strlen(asm_template_cursor);
-              }
-              continue;
-            }
-            if (node->flags & 8u)
-              report_internal_error(ccm_error_byte_constant);
-            ccm_emit_constant_part(((unsigned int)constant_bits >> 8) & 255u);
-            ccm_emit_constant_part((unsigned char)constant_bits);
-          } else if (ccm_header_is_floating(header)) {
-            if (*cursor == ':') {
-              ++cursor;
-              if (ccm_type_widths[header->kind_qualifiers & 15u] == 8) {
-                float_part_first = (int)node->constant_word;
-                float_part_second = (int)node->constant_high_word;
-              } else {
-                ccm_narrow_float_encoding(&narrow_float_word, node->constant_words);
-                float_part_first = (int)narrow_float_word;
-                float_part_second = 0;
-              }
-              character = *cursor++;
-              if (character == '0')
-                format_number(asm_template_cursor, (unsigned int)float_part_first, 0);
-              else if (character == '1')
-                format_number(asm_template_cursor, (unsigned int)float_part_second, 0);
-              else
-                report_internal_error(ccm_error_float_part);
-              if (character == '0' || character == '1')
-                asm_template_cursor += lib_strlen(asm_template_cursor);
-            } else {
-              fragment = ccm_float_operand_text(node->constant_words,
-                                                ccm_current_rule->opcode_dependent_aux);
-              lib_strcpy(asm_template_cursor, fragment);
-              asm_template_cursor += lib_strlen(asm_template_cursor);
-            }
-          } else
-            ccm1q_table_failure(ccm_error_constant_opcode, (signed char)node->opcode);
-        } else if (node->opcode == EXPR_SYMBOL || node->opcode == EXPR_PC_RELATIVE_SYMBOL) {
-          *asm_template_cursor++ = '_';
-          symbol_name = ccm_symbol_text(node->symbol);
-          lib_strcpy(asm_template_cursor, symbol_name);
-          asm_template_cursor += lib_strlen(asm_template_cursor);
-          if ((int)node->symbol_addend > 0)
-            *asm_template_cursor++ = '+';
-          if (node->symbol_addend) {
-            format_number(asm_template_cursor, node->symbol_addend, 1);
-            asm_template_cursor += lib_strlen(asm_template_cursor);
-          }
-        } else
-          ccm1q_table_failure(ccm_error_constant_opcode, (signed char)node->opcode);
+        cursor = write_template_constant(cursor, directive);
         continue;
       case '(':
         *asm_template_cursor++ = '$';
@@ -245,10 +360,10 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
       case '8':
       case '9':
         index = directive - '1';
-        fragment_seen = (char)temporary_seen[index];
+        fragment_seen = temporary_seen[index];
         temporary_seen[index] = 1;
         if (index >= ccm_temporary_count)
-          ccm_template_diagnostic(ccm_error_temporary, (int)text);
+          ccm_template_diagnostic(ccm_error_temporary, text);
         fragment = ccm_selected_temporaries[index]->template_pointer;
         if (!fragment)
           fragment = ccm_register_text(ccm_selected_temporaries[index]->opcode_dependent_aux);
@@ -268,49 +383,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
           cursor = ccm_skip_fragment(cursor, 'Z');
         continue;
       case 'J':
-        if (*cursor < '0' || *cursor > '9')
-          report_internal_error(ccm_error_stack_directive);
-        requested_count = data_pointer_width * (*cursor++ - '0');
-        if (!requested_count)
-          continue;
-        if (ccm_internal_stack_adjustment) {
-          format_number(count_text, (unsigned int)requested_count, 0);
-          lib_sprintf(asm_template_cursor, ccm_stack_format, count_text);
-          asm_template_cursor = lib_strchr(asm_template_cursor, 0);
-        }
-        if (!internal_name_length) {
-          report_internal_error(ccm_error_missing_internal_name);
-          continue;
-        }
-        saved_diagnostic = backend_save_operand_text(identifier_text);
-        lib_strncpy(identifier_text, internal_name + 1, internal_name_length - 1);
-        identifier_text[internal_name_length - 1] = 0;
-        symbol = ccm_find_internal_symbol(16);
-        if (symbol) {
-          if (ccm_derivation_kind(&symbol->type_header) == 2) {
-            if (symbol->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION) {
-              if (symbol->flags & SDS_SYMBOL_LOOKUP_RESTRICTED_TO_SCOPE)
-                ccm_template_diagnostic(ccm_error_internal_symbol, (int)identifier_text);
-              symbol->flags |= TEMPLATE_STACK_COUNT_DECLARED;
-              symbol->payload = (unsigned int)requested_count;
-            }
-            descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&symbol->type_header);
-            if (!descriptor)
-              report_internal_error(ccm_error_descriptor);
-            ccm_set_descriptor_count(descriptor, requested_count, identifier_text, 1);
-          } else if (symbol->record_class != SDS_SYMBOL_EXTERNAL_DECLARATION ||
-                     !(symbol->flags & TEMPLATE_STACK_COUNT_DECLARED) ||
-                     symbol->payload != (unsigned int)requested_count)
-            ccm_template_diagnostic(ccm_error_internal_symbol, (int)identifier_text);
-        } else {
-          symbol = ccm_create_internal_symbol(identifier_text,
-                                     SDS_SYMBOL_EXTERNAL_DECLARATION, 1);
-          symbol->flags |= TEMPLATE_STACK_COUNT_DECLARED;
-          symbol->lookup_scope = 0;
-          symbol->payload = (unsigned int)requested_count;
-          ccm_install_internal_symbol(symbol, 1);
-        }
-        ccm_restore_diagnostic_text(identifier_text, saved_diagnostic);
+        cursor = write_template_stack_count(cursor, internal_name, internal_name_length);
         continue;
       case 'K':
         report_internal_error(ccm_error_directive_K);
@@ -327,8 +400,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
       case 'R':
         requested_count = backend_type_size_bytes(&right_operand_type);
       format_size:
-        format_number(asm_template_cursor, (unsigned int)requested_count, 0);
-        asm_template_cursor += lib_strlen(asm_template_cursor);
+        append_template_number((unsigned int)requested_count, 0);
         continue;
       case 'N':
         if (internal_name)
@@ -356,13 +428,10 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
         *asm_template_cursor++ = '_';
         if (!ccm_internal_name_ids[index])
           ccm_internal_name_ids[index] = ccm_new_internal_name_id();
-        symbol_name = format_internal_label((unsigned int)ccm_internal_name_ids[index]);
-        lib_strcpy(asm_template_cursor, symbol_name);
-        asm_template_cursor += lib_strlen(asm_template_cursor);
+        append_template_text(format_internal_label((unsigned int)ccm_internal_name_ids[index]));
         continue;
       case 'm':
-        format_number(asm_template_cursor, (unsigned int)stack_alignment, 0);
-        asm_template_cursor += lib_strlen(asm_template_cursor);
+        append_template_number((unsigned int)stack_alignment, 0);
         continue;
       case 'l':
         fragment = ccm_left_operand;
@@ -398,42 +467,10 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
           ccm_note_call_clobbers();
         }
       expand_operand:
-        modifier = 0;
-        if (*cursor == ':' &&
-            (modifier = (unsigned char)ccm_digit_values[(unsigned char)cursor[1]]) <= 9) {
-          if ((lib_strchr(fragment, '`') || lib_strchr(fragment, '\'')) && modifier)
-            ccm_template_diagnostic(ccm_error_quoted_operand, (int)text);
-          cursor += 2;
-        } else
-          modifier = 0;
-        fragment_start = asm_template_cursor;
-        sds_replace(fragment, modifier, fragment_seen);
-        if (cursor[0] == ':' && cursor[1] == 'x') {
-          cursor += 2;
-          displacement = 0;
-          while ((modifier = (unsigned char)ccm_digit_values[(unsigned char)*cursor]) < 16) {
-            /* Accumulate hexadecimal displacements modulo the target word size. */
-            displacement = (int)((unsigned int)displacement * 16u + (unsigned int)modifier);
-            ++cursor;
-          }
-          if (displacement)
-            ccm_edit_displacement((unsigned int)displacement, fragment_start, &asm_template_cursor,
-                                  asm_template_buffer + SDS_TEMPLATE_BUFFER_SIZE);
-          if (*cursor == ';')
-            ++cursor;
-          else if (*cursor == '%') {
-            closing_percent = lib_strchr(++cursor, '%');
-            if (!closing_percent)
-              ccm_template_diagnostic(ccm_error_address_fragment, (int)text);
-            ccm_edit_address_fragment(cursor, (int)(closing_percent - cursor), fragment_start,
-                                      &asm_template_cursor,
-                                      asm_template_buffer + SDS_TEMPLATE_BUFFER_SIZE);
-            cursor = closing_percent + 1;
-          }
-        }
+        cursor = expand_template_operand(cursor, text, fragment, fragment_seen);
         continue;
       default:
-        ccm_template_diagnostic(ccm_error_directive, (int)text);
+        ccm_template_diagnostic(ccm_error_directive, text);
         continue;
       }
     }
@@ -458,7 +495,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
   copy_literal:
     /* Compare the cursor against the buffer limit. */
     if (asm_template_cursor >= asm_template_buffer + SDS_TEMPLATE_BUFFER_SIZE - 1)
-      ccm_template_diagnostic(ccm_error_output_overflow, (int)text);
+      ccm_template_diagnostic(ccm_error_output_overflow, text);
     *asm_template_cursor++ = cursor[-1];
   }
 terminate_output:

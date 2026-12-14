@@ -37,7 +37,6 @@ extern short register_type_class_masks[];
 extern char split_constant_compound_assignments;
 int unary_float_conversion(int opcode, int type_class);
 int rule_register_supports(int, char);
-int ccm_qualifier_test(SdsTypeHeader *snapshot_node, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 extern int pending_stack_pop_bytes;
 extern int stack_pop_region_begin;
 extern int stack_pop_region_end;

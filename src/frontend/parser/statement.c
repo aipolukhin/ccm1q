@@ -104,7 +104,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 extern char str_trying_to_return_const_as_a_non[];
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsExpression *cxx_convert_reference_return(SdsTypeHeader *target, SdsExpression *value, int argument_index);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
 int derivation_has_kind8(SdsTypeHeader *type_header);

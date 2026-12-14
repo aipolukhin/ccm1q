@@ -13,7 +13,13 @@ int ccm_encode_fp(unsigned int *destination, SdsFloatRecord *record);
 int sds_shift(unsigned int *high, int *low, int distance, int fill);
 int add64(unsigned int *high, unsigned int *low,
           unsigned int *addend_high, unsigned int *addend_low);
-int nonzero(unsigned int *words);
+int float_words_nonzero(const unsigned int *words);
+int ccm_add_fp(unsigned int *output, const unsigned int *first, const unsigned int *second);
+int ccm_compare_fp(const unsigned int *left, const unsigned int *right);
+int ccm_divide_fp(unsigned int *output, const unsigned int *first, const unsigned int *second);
+int ccm_multiply_fp(unsigned int *output, const unsigned int *first, const unsigned int *second);
+unsigned int ccm_narrow_float_encoding(unsigned int *output, const unsigned int *words);
+int scale_by_power_of_ten(unsigned int *words, int decimal_exponent, int divide_by_power);
 void divide64(unsigned int *remainder_high, int *remainder_low,
               int quotient_high, int *quotient_low,
               unsigned int *divisor_high, unsigned int *divisor_low);

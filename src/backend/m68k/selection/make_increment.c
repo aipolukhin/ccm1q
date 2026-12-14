@@ -7,7 +7,6 @@
 #include "compiler_operators.h"
 
 SdsExpression *cxx_member_address(SdsExpression *);
-int ispvol(SdsTypeHeader *source);
 extern char str_invalid_operand_for_or[];
 SdsExpression *cxx_find_indirection_operand(const SdsExpression *);
 int cxx_is_class_conditional(const SdsExpression *);
@@ -52,7 +51,7 @@ SdsExpression *make_increment(SdsExpression *operand, int increment_up, int post
       lvalue = make_indirection(member_address);
     }
     volatile_address = lvalue->opcode == EXPR_INDIRECTION
-       && (address_operand = &lvalue->left_operand->type_header, ispvol(address_operand))
+       && (address_operand = &lvalue->left_operand->type_header, pointer_access_is_volatile(address_operand))
        && !has_side_effects(lvalue->left_operand);
     if ( postfix && has_side_effects(lvalue) )
     {

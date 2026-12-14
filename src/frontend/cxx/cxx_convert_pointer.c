@@ -14,7 +14,6 @@ int header_is_function(SdsTypeHeader *);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
 extern char str_incompatible_function_pointers[];
-int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 int pointer_targets_compatible(SdsTypeHeader *, SdsTypeHeader *);
 SdsExpression *cxx_convert_pointer(SdsTypeHeader *target_type, SdsExpression *expression, int argument_index)
 {

@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "host_scalar_types.h"
 
-int leading_zero_count(int);
-int leading_zeros64(int high_word, int low_word)
+int leading_zeros64(unsigned int high_word, unsigned int low_word)
 {
   if ( high_word )
     return leading_zero_count(high_word);

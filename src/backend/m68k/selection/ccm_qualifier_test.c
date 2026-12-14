@@ -2,7 +2,6 @@
 #include "type_queries.h"
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 
 int ccm_qualifier_test(
         SdsTypeHeader *type_header,
@@ -15,9 +14,9 @@ int ccm_qualifier_test(
   derivation_kind = ccm_derivation_kind(type_header);
   if ( !derivation_kind )
     return (type_header->kind_qualifiers & qualifier_mask) != 0;
-  if ( derivation_kind == 2 )
+  if ( derivation_kind == SDS_DERIVATION_FUNCTION )
     return 0;
-  if ( derivation_kind != 3 )
+  if ( derivation_kind != SDS_DERIVATION_ARRAY )
     return (derivation_kind & derived_kind_mask) != 0;
   ccm_header_base_step(type_header, &destination);
   return ccm_qualifier_test(&destination, qualifier_mask, derived_kind_mask);

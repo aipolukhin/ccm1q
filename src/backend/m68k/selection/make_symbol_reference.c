@@ -3,7 +3,6 @@
 #include "type_queries.h"
 
 int header_is_function(SdsTypeHeader *type_header);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsExpression *backend_copy_expression_node(const void *source);
 SdsExpression *make_addition_expression(SdsExpression *left, SdsExpression *right);
 extern SdsExpression second_frame_base_node;

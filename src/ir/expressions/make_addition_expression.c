@@ -7,7 +7,6 @@
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
-unsigned int header_is_byte_pointer(SdsTypeHeader *type_header);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
 extern int size_type;
 void normalize_constant(SdsExpression *node);

@@ -97,4 +97,16 @@ _Static_assert(__builtin_offsetof(SdsTargetProfile, cpu_flags) == 12, "target CP
 _Static_assert(__builtin_offsetof(SdsTargetProfileEntry, profile) == 4, "target profile entry");
 _Static_assert(sizeof(SdsTargetProfileEntry) == 20, "target profile entry size");
 
+int trgt_init(unsigned short magic, int target_index);
+void select_arithmetic_and_condition_rules(void);
+void select_bit_field_test_rule(void);
+void select_byte_extension_rule(void);
+void select_displacement_address_form(void);
+void select_fbcc_condition_rules(void);
+void select_fpu_condition_value_extension_rule(void);
+void select_fpu_rule_tables(void);
+void select_indexed_address_rules(void);
+void select_long_multiply_assign_rules(void);
+void select_scaled_index_forms(void);
+
 #endif

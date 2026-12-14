@@ -13,6 +13,7 @@
 #include "driver_streams.h"
 #include "flow_blocks.h"
 #include "flow_lists.h"
+#include "host_scalar_types.h"
 #include "frontend_scope.h"
 #include "instruction_rules.h"
 #include "inline_assembly.h"

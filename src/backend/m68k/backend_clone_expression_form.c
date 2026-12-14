@@ -13,7 +13,6 @@ extern unsigned int register_masks[24];
 extern int registers_taken;
 extern char clone_memory_class;
 unsigned int alias_class_merge(int, int);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tracking_mode)
 {
   SdsExpression *scale_copy;

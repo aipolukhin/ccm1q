@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "float_arithmetic.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 
-int nonzero(unsigned int *);
 extern short long_type_width;
 unsigned int fold_pointer_constant(unsigned int *constant_word, int source_type_class, int target_size);
 int constant_is_nonzero(int node_address)
@@ -20,7 +20,7 @@ int constant_is_nonzero(int node_address)
   if ( !header_is_pointer(type_header) )
   {
     unsigned int words[] = {node->constant_word, node->constant_high_word};
-    return nonzero(words);
+    return float_words_nonzero(words);
   }
   constant_word = node->constant_word;
   long_bytes = long_type_width;

@@ -11,7 +11,6 @@ extern short target_magic;
 extern int target_index_word;
 extern char m32r_target_prefix[];
 int find_target_entry(char *name);
-int trgt_init(short magic, int index);
 char *lib_strchr(const char *text, int character);
 int try_apply_target_spec(char *text, int replace_family_options)
 {
@@ -52,6 +51,6 @@ int try_apply_target_spec(char *text, int replace_family_options)
     }
     if (!replace_family_options)
         option_bits |= (unsigned short)target_magic & family_bits;
-    trgt_init((short)(processor_bits | option_bits), processor_index);
+    trgt_init(processor_bits | option_bits, processor_index);
     return 1;
 }

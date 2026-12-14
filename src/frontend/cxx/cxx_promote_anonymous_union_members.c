@@ -12,7 +12,6 @@
 #include "symbol_kinds.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
-int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 int header_is_function(SdsTypeHeader *);
 char *lib_strcpy(char *, const char *);
 int nominal_record_unflagged(void);

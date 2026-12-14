@@ -7,9 +7,7 @@
 
 SdsSubexpressionOccurrence *note_subexpression(SdsExpression *expression, int weight);
 
-int ispvol(int type_header_address);
 extern char str_scan_exp[];
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int header_is_function(SdsTypeHeader *type_header);
 
 int scan_exp(SdsExpression *expression)
@@ -40,7 +38,7 @@ int scan_exp(SdsExpression *expression)
   else if (flags & 0x20)
   {
     SdsExpression *operand = expression->left_operand;
-    left_weight = opcode == EXPR_INDIRECTION && ispvol((int)operand) ? -1 : scan_exp(operand);
+    left_weight = opcode == EXPR_INDIRECTION && pointer_access_is_volatile(&operand->type_header) ? -1 : scan_exp(operand);
     if (opcode == EXPR_INDIRECTION && left_weight == 3 && operand->opcode == EXPR_ADD)
     {
       SdsExpression *offset = operand->left_operand;

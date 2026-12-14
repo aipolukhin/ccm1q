@@ -1,5 +1,6 @@
 /* Diagnoses uninitialized virtual and direct bases, class-valued members, const members and reference members. A declared constructor satisfies the class-completion check. */
 #include "cxx_record_types.h"
+#include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "symbol_kinds.h"
 
@@ -20,7 +21,6 @@ extern char str_constructor_for_member_inac[];
 extern char str_const_member[];
 extern char str_reference_member[];
 int derivation_has_kind8(SdsTypeHeader *type_header);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 extern char str_ivbp[];
 SdsSymbol *first_constructor_record(SdsSymbol *descriptor);

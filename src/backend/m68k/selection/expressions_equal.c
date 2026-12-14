@@ -1,11 +1,10 @@
 #include "compiler_abi.h"
+#include "float_arithmetic.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 #include "expression_operands.h"
 
 extern int compare_saw_volatile;
-unsigned int ispvol(unsigned int);
-int ccm_compare_fp(int, int);
 int expressions_equal(const SdsExpression *left, const SdsExpression *right, int comparison_mode)
 {
   int right_operands_equal;
@@ -27,7 +26,7 @@ int expressions_equal(const SdsExpression *left, const SdsExpression *right, int
   {
     if ( ((left->flags ^ right->flags) & EXPR_ADDRESS_UPDATE) != 0 )
       return 0;
-    if ( ispvol((unsigned int)left->left_operand) || ispvol((unsigned int)right->left_operand) )
+    if ( pointer_access_is_volatile(&left->left_operand->type_header) || pointer_access_is_volatile(&right->left_operand->type_header) )
       compare_saw_volatile = 1;
   }
   switch ( opcode )
@@ -41,7 +40,7 @@ int expressions_equal(const SdsExpression *left, const SdsExpression *right, int
       return right->condition_code == left->condition_code;
     case EXPR_CONSTANT:
       if ( ccm_header_is_floating((SdsTypeHeader *)&left->type_header) )
-        return ccm_compare_fp((int)left->constant_words, (int)right->constant_words) == 0;
+        return ccm_compare_fp(left->constant_words, right->constant_words) == 0;
       else
         return ((left->flags ^ right->flags) & 8) == 0
             && right->constant_word == left->constant_word;

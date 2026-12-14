@@ -2,18 +2,17 @@
 
 static SdsExpression *ccm_current_node CCM1Q_DATA_AT(ccm_current_node) = 0;
 static SdsInstructionRule *ccm_current_rule CCM1Q_DATA_AT(ccm_current_rule) = 0;
-static int32_t ccm_internal_name_ids CCM1Q_DATA_AT(ccm_internal_name_ids) = 0;
-static uint32_t rule_output_scratch[3] CCM1Q_DATA_AT(rule_output_scratch) = {0};
+static int ccm_internal_name_ids[SDS_TEMPLATE_NAME_COUNT] CCM1Q_DATA_AT(ccm_internal_name_ids) = {0};
 static uint8_t ccm_special_temporary_selected CCM1Q_DATA_AT(ccm_special_temporary_selected) = 0;
 CCM1Q_ZERO_SPAN(7);
 static uint8_t rputs_forward_text[2048] CCM1Q_DATA_AT(rputs_forward_text) = {0};
-static uint32_t ccm_left_operand CCM1Q_DATA_AT(ccm_left_operand) = 0;
+static char *ccm_left_operand CCM1Q_DATA_AT(ccm_left_operand) = 0;
 CCM1Q_ZERO_SPAN(4);
 static char rputs_pending[1024] CCM1Q_DATA_AT(rputs_pending) = {0};
 static char *asm_template_cursor CCM1Q_DATA_AT(asm_template_cursor) = 0;
-static uint32_t ccm_temporary_count CCM1Q_DATA_AT(ccm_temporary_count) = 0;
+static int ccm_temporary_count CCM1Q_DATA_AT(ccm_temporary_count) = 0;
 static SdsInstructionRule **ccm_selected_temporaries CCM1Q_DATA_AT(ccm_selected_temporaries) = 0;
-static uint32_t ccm_right_operand CCM1Q_DATA_AT(ccm_right_operand) = 0;
+static char *ccm_right_operand CCM1Q_DATA_AT(ccm_right_operand) = 0;
 CCM1Q_ZERO_SPAN(8);
 static uint8_t float_operand_text CCM1Q_DATA_AT(float_operand_text) = 0;
 static char float_operand_digits[23] CCM1Q_DATA_AT(float_operand_digits) = {0};
@@ -112,10 +111,7 @@ CCM1Q_ZERO_SPAN(3);
 static uint32_t poll_hook CCM1Q_DATA_AT(poll_hook) = 0;
 static uint32_t allocated_bytes CCM1Q_DATA_AT(allocated_bytes) = 0;
 CCM1Q_ZERO_SPAN(4);
-static uint32_t power_out_of_range CCM1Q_DATA_AT(power_out_of_range) = 0;
-static uint32_t power_inexact CCM1Q_DATA_AT(power_inexact) = 0;
-static uint32_t power_value CCM1Q_DATA_AT(power_value) = 0;
-static uint32_t power_exponent CCM1Q_DATA_AT(power_exponent) = 0;
+static SdsPowerOfTwo power_of_two_result CCM1Q_DATA_AT(power_of_two_result) = {0};
 static uint32_t page_length CCM1Q_DATA_AT(page_length) = 0;
 static uint32_t page_lines_remaining CCM1Q_DATA_AT(page_lines_remaining) = 0;
 static uint32_t program_base_offset CCM1Q_DATA_AT(program_base_offset) = 0;
@@ -184,7 +180,7 @@ static uint32_t reserved_registers CCM1Q_DATA_AT(reserved_registers) = 0;
 CCM1Q_DATA_ALIAS(ccm_current_node, ccm_current_node, 0)
 CCM1Q_DATA_ALIAS(ccm_current_rule, ccm_current_rule, 0)
 CCM1Q_DATA_ALIAS(ccm_internal_name_ids, ccm_internal_name_ids, 0)
-CCM1Q_DATA_ALIAS(rule_output_scratch, rule_output_scratch, 0)
+CCM1Q_DATA_ALIAS(rule_output_scratch, ccm_internal_name_ids, 4)
 CCM1Q_DATA_ALIAS(ccm_special_temporary_selected, ccm_special_temporary_selected, 0)
 CCM1Q_DATA_ALIAS(rputs_workspace, rputs_forward_text, 0)
 CCM1Q_DATA_ALIAS(ccm_left_operand, ccm_left_operand, 0)
@@ -264,10 +260,10 @@ CCM1Q_DATA_ALIAS(poll_hook_pending, poll_hook_pending, 0)
 CCM1Q_DATA_ALIAS(poll_hook_immediate, poll_hook_immediate, 0)
 CCM1Q_DATA_ALIAS(poll_hook, poll_hook, 0)
 CCM1Q_DATA_ALIAS(allocated_bytes, allocated_bytes, 0)
-CCM1Q_DATA_ALIAS(power_out_of_range, power_out_of_range, 0)
-CCM1Q_DATA_ALIAS(power_inexact, power_inexact, 0)
-CCM1Q_DATA_ALIAS(power_value, power_value, 0)
-CCM1Q_DATA_ALIAS(power_exponent, power_exponent, 0)
+CCM1Q_DATA_ALIAS(power_of_two_result, power_of_two_result, 0)
+CCM1Q_DATA_ALIAS(power_inexact, power_of_two_result, 4)
+CCM1Q_DATA_ALIAS(power_value, power_of_two_result, 8)
+CCM1Q_DATA_ALIAS(power_exponent, power_of_two_result, 12)
 CCM1Q_DATA_ALIAS(page_length, page_length, 0)
 CCM1Q_DATA_ALIAS(page_lines_remaining, page_lines_remaining, 0)
 CCM1Q_DATA_ALIAS(program_base_offset, program_base_offset, 0)

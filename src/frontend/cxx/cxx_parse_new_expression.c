@@ -36,7 +36,6 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int sizeof_units(SdsTypeHeader *type_header);
 int cxx_is_constructed_aggregate(SdsTypeHeader *type_header);
 int cxx_is_array_of_constructed_type(SdsTypeHeader *type_header);
-int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int cxx_build_vector_constructor(SdsExpression *destination_object, SdsTypeHeader *type_header, int construction_mode, unsigned int existing_arguments);
 SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
