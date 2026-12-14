@@ -1,5 +1,6 @@
 /* Resolve an inherited member and redeclare its access in the derived class. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
@@ -16,7 +17,6 @@ SdsSymbol *cxx_resolve_accessible_base_path(int, SdsSymbol *, int *, int *);
 char *cxx_class_name_text(SdsSymbol *);
 int header_is_function(SdsTypeHeader *);
 SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *, unsigned int);
-int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
 
 void cxx_access_declaration(SdsSymbol *derived_class, int requested_access)
 {
@@ -72,6 +72,6 @@ void cxx_access_declaration(SdsSymbol *derived_class, int requested_access)
 
     SdsTypeHeader base_type = {0};
     make_tagged_type(&base_type, access_path);
-    SdsSymbol *entry = (SdsSymbol *)add_member_symbol(derived_class, &base_type, requested_access);
+    SdsSymbol *entry = add_member_symbol(derived_class, &base_type, requested_access);
     entry->flags |= 0x2000u;
 }

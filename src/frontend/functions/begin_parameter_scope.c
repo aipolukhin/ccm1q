@@ -1,13 +1,13 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
+#include "symbol_lookup.h"
 #include "type_queries.h"
 #include "frontend_scope.h"
 #include "options_file.h"
 #include "symbol_kinds.h"
 
 int push_numbered_scope(void);
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 extern char implicit_object_parameter_name[];
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_dtor[];
 extern char str_ctor[];
 extern int cxx_lookup_pending;
@@ -25,27 +25,27 @@ int begin_parameter_scope(SdsSymbol *owner_class)
 
   byte_count = 0;
   push_numbered_scope();
-  ccm_create_internal_symbol((unsigned int *)&scope_start, 0, SDS_SYMBOL_FORMAL_LIST, 0);
+  scope_start = (SdsFunctionDescriptor *)ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_LIST, 0);
   if ( owner_class )
   {
-    ccm_create_internal_symbol((unsigned int *)&parameter_or_scope_end, implicit_object_parameter_name, SDS_SYMBOL_FRAME_OBJECT, 0);
+    parameter_or_scope_end = ccm_create_internal_symbol(implicit_object_parameter_name, SDS_SYMBOL_FRAME_OBJECT, 0);
     parameter_or_scope_end->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
     make_tagged_type(&type_header, owner_class);
     type_header.derivation_count = 1;
     type_header.derivation_index = -5;
     parameter_or_scope_end->type_header = type_header;
-    allocate_member_offset(&byte_count, &type_header, 3, 0);
+    allocate_member_offset(&byte_count, &type_header, SDS_LAYOUT_PARAMETER, 0);
     if ( !lib_strcmp(&identifier_text, owner_class->name) && (cxx_lookup_pending || cxx_has_virtual_base(owner_class)) )
     {
-      ccm_create_internal_symbol((unsigned int *)&parameter_or_scope_end, &str_dtor[(str_ctor - str_dtor) & ((cxx_lookup_pending != 0) - 1)], SDS_SYMBOL_FRAME_OBJECT, 0);
+      parameter_or_scope_end = ccm_create_internal_symbol(&str_dtor[(str_ctor - str_dtor) & ((cxx_lookup_pending != 0) - 1)], SDS_SYMBOL_FRAME_OBJECT, 0);
       parameter_or_scope_end->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
       type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
       type_header.derivation_count = 0;
       parameter_or_scope_end->type_header = type_header;
-      allocate_member_offset(&byte_count, &type_header, 3, 0);
+      allocate_member_offset(&byte_count, &type_header, SDS_LAYOUT_PARAMETER, 0);
     }
   }
-  ccm_create_internal_symbol((unsigned int *)&parameter_or_scope_end, 0, SDS_SYMBOL_FORMAL_END, 0);
+  parameter_or_scope_end = ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_END, 0);
   advance_counter();
   if ( stack_top_mode() )
     parameter_flags = 2;

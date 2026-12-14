@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_unit.h"
 #include "scanner_token_source.h"
 #include "driver_diagnostics.h"
 #include "listing_text.h"
@@ -15,17 +16,12 @@ extern char home_frames_wanted;
 extern char source_listing_open;
 extern char presumed_name_known;
 int malloc_or_fatal(size_t Size);
-extern int include_stack;
-extern int unit_symbol;
 extern char labels_used;
 extern int presumed_name_depth;
 SdsAction *add_listing_resume(void);
-int close_unit_symbol(void);
 void lib_free(void *Block);
 int copy_string_token(SdsScannedTokenText *token, char *output, int capacity);
-int join_path(char *Str, char *Source);
 SdsAction *bb_aopen(char *Source);
-int begin_unit(char *Source, int);
 extern char str_invalid_pragma_srcfile[];
 short pragma_srcfile(void)
 {
@@ -62,13 +58,13 @@ short pragma_srcfile(void)
           include_entry->previous = include_stack;
           include_entry->unit_symbol = unit_symbol;
           include_entry->labels_used = labels_used;
-          include_stack = (int)include_entry;
+          include_stack = include_entry;
           depth_edge = presumed_name_depth++ == -1;
           presumed_name_known = !depth_edge && presumed_name_depth != 1;
         }
         else
         {
-          include_entry = (CcmIncludeEntry *)include_stack;
+          include_entry = include_stack;
           if ( !include_entry )
             goto invalid_srcfile;
           depth_edge = presumed_name_depth-- == 1;
@@ -93,7 +89,7 @@ short pragma_srcfile(void)
           if ( is_absolute_path(file_name) )
             listing_path = file_name;
           else
-            listing_path = (char *)join_path(srcpath_directory, file_name);
+            listing_path = join_path(srcpath_directory, file_name);
           if ( listing_path )
           {
             source_listing_open = 1;

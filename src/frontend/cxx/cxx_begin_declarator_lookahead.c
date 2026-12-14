@@ -1,8 +1,8 @@
 /* Saves symbol, replay and identifier state, then establishes a token recorder if needed. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 
-extern SdsSymbol *internal_symbol_tail;
 extern SdsTokenReplay *token_replay_list;
 extern SdsTokenReplay *token_recording_stream;
 extern SdsTokenReplay cxx_lookahead_token_stream;

@@ -12,7 +12,6 @@ extern int cxx_explicit_scope;
 extern SdsClassLookupState name_lookup_cache;
 int peek_token(void);
 int cxx_unknown_formal_derivation(void);
-unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *identifier, char symbol_class, int hash_it);
 SdsSymbol *cxx_undeclared_name(int allow_implicit_declaration, unsigned char parse_flags)
 {
     SdsTypeHeader recovery_type;
@@ -30,10 +29,8 @@ SdsSymbol *cxx_undeclared_name(int allow_implicit_declaration, unsigned char par
     if (allow_implicit_declaration || recovery_type.derivation_count)
         return declare_implicit_symbol(&recovery_type, parse_flags & 4, 0);
 
-    unsigned int symbol_out;
-    SdsSymbol *symbol = (SdsSymbol *)*ccm_create_internal_symbol(
-        &symbol_out, &identifier_text, SDS_SYMBOL_FRAME_OBJECT, 1);
+    SdsSymbol *symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_FRAME_OBJECT, 1);
     symbol->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
     symbol->type_header.derivation_count = 0;
-    return (SdsSymbol *)symbol_out;
+    return symbol;
 }

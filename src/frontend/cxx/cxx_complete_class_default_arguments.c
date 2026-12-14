@@ -1,5 +1,6 @@
 /* Completes nested class defaults and friend declarations, replaying saved argument tokens and recomputing parameter layout where needed. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_lookup.h"
@@ -22,7 +23,6 @@ int cxx_parse_default_argument(SdsSymbol *, int);
 int cxx_type_has_outermost_scope(SdsSymbol *, const SdsClassLookupState *);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int sizeof_units(SdsTypeHeader *type_header);
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
 extern char str_member_layout_context[4];
 char *lib_strcpy(char *Destination, const char *Source);
@@ -134,7 +134,7 @@ void cxx_complete_class_default_arguments(SdsSymbol *class_record)
             parameter_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
             parameter_type.derivation_count = 0;
           }
-          allocate_member_offset(&argument_bytes, &parameter_type, 3, 0);
+          allocate_member_offset(&argument_bytes, &parameter_type, SDS_LAYOUT_PARAMETER, 0);
         }
         function_descriptor->flags_and_parameter_count = 3;
         ccm_set_descriptor_count(function_descriptor, argument_bytes, str_member_layout_context, 1);

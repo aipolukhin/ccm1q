@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 #include "cxx_record_types.h"
@@ -24,15 +25,12 @@ void finish_initializer(void);
 SdsExpression *parse_postfix_value(int);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char str_cannot_use_initializer_with_a[];
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char anonymous_name_a[4];
 int ccm_new_internal_name_id(void);
 extern int initializer_space_kind;
 int cxx_begin_full_expression(void);
-int *new_scoped_symbol(int *, char *Source, char);
 extern char anonymous_name_b[4];
 short push_new_scope(void);
-int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
 void advance_scope_stack(void);
 extern char anonymous_name_c[4];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -64,7 +62,6 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
   SdsTypeHeader constant_type;
   int in_braces;
   SdsExpression *initializer_value;
-  int constant_symbol_slot;
   SdsExpression *initialized_target;
   SdsSymbol *constant_symbol;
   unsigned int constant_label_id;
@@ -131,7 +128,7 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
     {
       if ( parenthesized )
         ccm_raw_template_message(str_cannot_use_initializer_with_a);
-      constant_symbol = (SdsSymbol *)*ccm_create_internal_symbol(&constant_symbol_slot, anonymous_name_a, SDS_SYMBOL_DEFINITION, 0);
+      constant_symbol = ccm_create_internal_symbol(anonymous_name_a, SDS_SYMBOL_DEFINITION, 0);
       constant_symbol->flags |= SDS_SYMBOL_SUPPRESS_OUTPUT;
       constant_label_id = ccm_new_internal_name_id();
       constant_symbol->generated_label = constant_label_id;
@@ -151,18 +148,18 @@ int parse_declaration_initializer(int declared_symbol, int scope_kind, int initi
         cxx_begin_full_expression();
       if ( base_code == 768 )
       {
-        symbol_view = (SdsSymbol *)*new_scoped_symbol(&declared_symbol, anonymous_name_b, SDS_SYMBOL_STRUCT_TAG);
+        symbol_view = (SdsSymbol *)(declared_symbol = (int)new_scoped_symbol(anonymous_name_b, SDS_SYMBOL_STRUCT_TAG));
         struct_bytes = backend_type_size_bytes(&type_header);
         symbol_view->payload = struct_bytes;
         symbol_view->flags |= 0x88u;
         make_tagged_type(&struct_type, symbol_view);
         push_new_scope();
-        member_slot = add_member_symbol((SdsSymbol *)declared_symbol, &type_header, 0);
+        member_slot = (unsigned int)add_member_symbol((SdsSymbol *)declared_symbol, &type_header, 0);
         symbol_view = (SdsSymbol *)member_slot;
         symbol_view->payload = 0;
         symbol_view->flags |= 8u;
         advance_scope_stack();
-        symbol_view = (SdsSymbol *)*ccm_create_internal_symbol(&member_slot, anonymous_name_c, SDS_SYMBOL_STRUCT_END, 0);
+        symbol_view = (SdsSymbol *)(member_slot = (int)ccm_create_internal_symbol(anonymous_name_c, SDS_SYMBOL_STRUCT_END, 0));
         symbol_view->payload = 0;
         symbol_view->flags |= 8u;
         make_pointer_type(&struct_type, &type_header);

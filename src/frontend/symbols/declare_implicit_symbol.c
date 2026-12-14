@@ -18,10 +18,8 @@ extern SdsScopeEntry *scope_stack_top;
 SdsTypeHeader *fcnargtyp(SdsTypeHeader *, SdsTypeHeader *);
 extern char str_identifier_redefined[];
 extern char str_using_previous_type_for[];
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *name, char, int);
 int ccm_new_internal_name_id(void);
 int header_is_function(SdsTypeHeader *);
-int ccm_install_internal_symbol(int symbol, int minimum_scope);
 
 SdsSymbol *declare_implicit_symbol(SdsTypeHeader *type_header,
                                   int allow_local_redeclaration,
@@ -144,7 +142,7 @@ SdsSymbol *declare_implicit_symbol(SdsTypeHeader *type_header,
   local_binding = scope_stack_top->scope_number && !assign_internal_name;
   if ( local_binding && !symbol )
   {
-    ccm_create_internal_symbol((unsigned int *)&symbol, &identifier_text,
+    symbol = ccm_create_internal_symbol(&identifier_text,
                                SDS_SYMBOL_EXTERNAL_DECLARATION, 1);
     symbol->type_header = *type_header;
     symbol->flags |= SDS_SYMBOL_LOOKUP_RESTRICTED_TO_SCOPE;
@@ -155,7 +153,7 @@ SdsSymbol *declare_implicit_symbol(SdsTypeHeader *type_header,
       internal_name = ccm_new_internal_name_id();
       symbol->generated_label = internal_name;
     }
-    ccm_install_internal_symbol((int)symbol, 1);
+    ccm_install_internal_symbol(symbol, 1);
   }
   if ( local_binding && visible_symbol
     && visible_symbol->record_class == SDS_SYMBOL_OVERLOAD_SET
@@ -166,7 +164,7 @@ SdsSymbol *declare_implicit_symbol(SdsTypeHeader *type_header,
     && (allow_local_redeclaration
      || find_symbol_of_type(SDS_LOOKUP_STOP_AT_FILE_SCOPE, type_header))) )
   {
-    ccm_create_internal_symbol((unsigned int *)&symbol, &identifier_text,
+    symbol = ccm_create_internal_symbol(&identifier_text,
                                local_binding ? SDS_SYMBOL_OVERLOAD_SET
                                              : SDS_SYMBOL_EXTERNAL_DECLARATION,
                                1);
@@ -178,7 +176,7 @@ SdsSymbol *declare_implicit_symbol(SdsTypeHeader *type_header,
       if ( scope_stack_top->scope_number )
       {
         symbol->lookup_scope = 0;
-        ccm_install_internal_symbol((int)symbol, 1);
+        ccm_install_internal_symbol(symbol, 1);
       }
     }
   }

@@ -1,5 +1,6 @@
 /* Creates an object temporary and queues destruction when required, with a companion record for a nested expression. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
@@ -7,7 +8,6 @@
 
 int mkinter(const SdsTypeHeader *source_header);
 int cxx_type_needs_destruction(SdsTypeHeader *);
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern SdsTypeHeader shift_count_type;
 extern int cxx_nested_expression_depth;
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
@@ -22,7 +22,7 @@ SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *object_type)
   if ( cxx_nested_expression_depth )
   {
     SdsSymbol *companion;
-    ccm_create_internal_symbol((unsigned int *)&companion, temporary->name, SDS_SYMBOL_FRAME_OBJECT, 0);
+    companion = ccm_create_internal_symbol(temporary->name, SDS_SYMBOL_FRAME_OBJECT, 0);
     companion->flags = 0x10a;
     companion->flags |= temporary->flags & 0x400400;
     copy_type_header(&companion->type_header, &shift_count_type);

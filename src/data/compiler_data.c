@@ -23,6 +23,7 @@
 #include "scanner_keywords.h"
 #include "scanner_text.h"
 #include "options_file.h"
+#include "object_type_encoding.h"
 #include "peephole_state.h"
 #include "switch_strategy.h"
 #include "switch_cost.h"

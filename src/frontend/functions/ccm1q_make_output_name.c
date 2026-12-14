@@ -1,5 +1,6 @@
 /* Build a temporary path from the three-character prefix and process digits. */
 #include "compiler_abi.h"
+#include "driver_source.h"
 
 char *set_temporary_prefix(void);
 extern char temporary_prefix_ready;
@@ -7,7 +8,6 @@ int lib_sprintf(char *destination, const char *format, ...);
 extern char temporary_basename[16];
 extern char temporary_name_format[];
 extern char temporary_process_digits[8];
-char *join_path(char *directory, char *path);
 extern char *temporary_directory;
 char *ccm1q_make_output_name(const char *prefix)
 {

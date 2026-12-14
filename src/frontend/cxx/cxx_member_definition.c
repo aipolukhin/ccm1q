@@ -1,5 +1,6 @@
 /* Resolves an out-of-class member definition, adjusts special-member declarations and checks the declaration against the class member. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -23,7 +24,6 @@ extern int cxx_scope_qualifier;
 extern int cxx_operator_symbol;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char member_definition_object_parameter_name[];
 SdsSymbol *cxx_find_unmarked_nonpure_virtual(SdsSymbol *class_record);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
@@ -115,7 +115,7 @@ SdsSymbol *cxx_member_definition(int scope_kind, int explicit_storage_class, int
         {
           byte_count = 0;
           copy_type_header(&prepared_type, &formal_record->type_header.kind_qualifiers);
-          allocate_member_offset(&byte_count, &prepared_type, 3, 0);
+          allocate_member_offset(&byte_count, &prepared_type, SDS_LAYOUT_PARAMETER, 0);
           cursor = formal_record->next;
           formal_record = start;
           start->next = cursor;

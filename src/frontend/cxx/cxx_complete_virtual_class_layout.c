@@ -1,5 +1,6 @@
 /* Assigns virtual base and member offsets, synthesizes the needed copy declaration, and updates the class flags for the selected member-pointer representation. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "record_copy.h"
@@ -22,7 +23,6 @@ int header_is_function(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_copy_assignment(SdsSymbol *descriptor);
 SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_operator_2[];
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 int cxx_subobjects_can_copy_const(SdsSymbol *class_record, int assignment_operation);
@@ -112,7 +112,7 @@ void cxx_complete_virtual_class_layout(SdsSymbol *defining_class)
         set_derivation(&type_header, 1, 8, 0);
         set_derivation_at(&type_header, 2, 0, (int)defining_class);
         mark_parameters(&type_header);
-        member_record = (SdsSymbol *)*ccm_create_internal_symbol((int *)&cursor, str_operator_2, SDS_SYMBOL_MEMBER, 0);
+        member_record = cursor = ccm_create_internal_symbol(str_operator_2, SDS_SYMBOL_MEMBER, 0);
         member_record->payload = 0x200000;
         member_record->flags |= 0x4004008u;
         copy_type_header(&member_record->type_header.kind_qualifiers, &type_header);

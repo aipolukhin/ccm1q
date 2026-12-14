@@ -7,7 +7,6 @@ extern char *program_path;
 extern size_t program_base_offset;
 char *lib_strncpy(char *, const char *, size_t);
 char *lib_getcwd(char *, int);
-char *join_path(char *, char *);
 size_t lib_strlen(const char *);
 char *lib_strcpy(char *, const char *);
 char *copy_program_directory(char *destination, size_t capacity)

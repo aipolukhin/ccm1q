@@ -1,14 +1,14 @@
 /* Builds a synthesized method parameter list and derivation descriptor, including the reserved this and that names. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
+#include "symbol_lookup.h"
 #include "type_queries.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
 
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *parameter_type);
 short push_numbered_scope(void);
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_thunk_this_parameter[];
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_dtor[];
 extern char str_thunk_that_parameter[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -26,23 +26,23 @@ SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, i
   make_pointer_type(type_header, &parameter_type);
   byte_count = 0;
   push_numbered_scope();
-  ccm_create_internal_symbol((int *)&formal_list, 0, SDS_SYMBOL_FORMAL_LIST, 0);
-  ccm_create_internal_symbol((int *)&parameter_symbol, str_thunk_this_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
+  formal_list = (SdsFunctionDescriptor *)ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_LIST, 0);
+  parameter_symbol = ccm_create_internal_symbol(str_thunk_this_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
   parameter_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
   parameter_symbol->type_header = parameter_type;
-  allocate_member_offset(&byte_count, &parameter_type, 3, 0);
+  allocate_member_offset(&byte_count, &parameter_type, SDS_LAYOUT_PARAMETER, 0);
   if ( thunk_kind == 2 )
   {
-    ccm_create_internal_symbol((int *)&parameter_symbol, str_dtor, SDS_SYMBOL_FRAME_OBJECT, 0);
+    parameter_symbol = ccm_create_internal_symbol(str_dtor, SDS_SYMBOL_FRAME_OBJECT, 0);
     parameter_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
     parameter_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
     parameter_type.derivation_count = 0;
     parameter_symbol->type_header = parameter_type;
-    allocate_member_offset(&byte_count, &parameter_type, 3, 0);
+    allocate_member_offset(&byte_count, &parameter_type, SDS_LAYOUT_PARAMETER, 0);
   }
   else if ( thunk_kind == 3 || thunk_kind == 4 )
   {
-    ccm_create_internal_symbol((int *)&parameter_symbol, str_thunk_that_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
+    parameter_symbol = ccm_create_internal_symbol(str_thunk_that_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
     parameter_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
     parameter_type.derivation_table = allocate_derivation_table(2);
     parameter_type.kind_qualifiers = type_header->kind_qualifiers;
@@ -52,9 +52,9 @@ SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, i
     class_referent = ccm_function_descriptor(type_header);
     set_derivation_at(&parameter_type, 1, 0, class_referent);
     parameter_symbol->type_header = parameter_type;
-    allocate_member_offset(&byte_count, &parameter_type, 3, 0);
+    allocate_member_offset(&byte_count, &parameter_type, SDS_LAYOUT_PARAMETER, 0);
   }
-  ccm_create_internal_symbol((int *)&parameter_symbol, 0, SDS_SYMBOL_FORMAL_END, 0);
+  parameter_symbol = ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_END, 0);
   advance_counter();
   formal_list_flags = cxx_encode_formal_byte_count(byte_count);
   formal_list->flags_and_parameter_count = formal_list_flags;

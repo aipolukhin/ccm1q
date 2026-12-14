@@ -1,5 +1,6 @@
 /* Follows the primary table chain, resolves overrides, and emits direct entries, pure handlers or adjustment thunks. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
@@ -36,7 +37,6 @@ SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *, SdsClassLookupState
 extern char str_vt_gen2[];
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_static_initializers;
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 int ccm_new_internal_name_id(void);
 extern SdsNameListBlock *cxx_deferred_virtual_thunks;
 extern char str_vtable_function_entry_prefix[];
@@ -194,7 +194,7 @@ int cxx_emit_virtual_table_entries(
           if ( this_adjustment )
           {
             member_scope_number = cxx_symbol_scope_id(class_record);
-            ccm_create_internal_symbol((unsigned int *)&class_record, identifier_text, 82, 0);
+            class_record = ccm_create_internal_symbol(identifier_text, 82, 0);
             member_view = class_record;
             copy_type_header(&class_record->type_header, &override_method->type_header);
             *nominal_record_label_slot(member_view) = ccm_new_internal_name_id();

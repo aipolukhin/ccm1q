@@ -1,5 +1,6 @@
 /* Builds a thunk argument tree from the object, virtual-table offset and slot, then emits the virtual dispatch helper call. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "symbol_lookup.h"
 #include "type_queries.h"
 #include "expression_operands.h"
@@ -13,10 +14,8 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char virtual_call_thunk_name_prefix[];
 short push_numbered_scope(void);
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_virtual_call_helper_parameter[4];
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 extern int cxx_virtual_call_thunk_member;
 int cxx_vtable_pointer_offset(SdsSymbol *);
@@ -53,7 +52,6 @@ int cxx_emit_virtual_call_thunk(int mode)
   unsigned int vtable_offset;
   SdsTypeHeader helper_type;
   SdsSymbol *dispatch_helper;
-  int symbol_slot;
   SdsSymbol *helper_parameter;
   void *formal_cursor;
 
@@ -64,15 +62,15 @@ int cxx_emit_virtual_call_thunk(int mode)
   {
     argument_bytes = 0;
     push_numbered_scope();
-    ccm_create_internal_symbol((int *)&formal_cursor, 0, SDS_SYMBOL_FORMAL_LIST, 0);
-    helper_parameter = (SdsSymbol *)*ccm_create_internal_symbol(&symbol_slot, str_virtual_call_helper_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
+    formal_cursor = ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_LIST, 0);
+    helper_parameter = ccm_create_internal_symbol(str_virtual_call_helper_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
     helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
     helper_type.derivation_count = 2;
     helper_type.derivation_table = cxx_default_function_derivation_table();
     helper_type.derivation_index = -4;
     copy_type_header(&helper_parameter->type_header, &helper_type);
-    allocate_member_offset(&argument_bytes, &helper_type, 3, 0);
-    ccm_create_internal_symbol(&symbol_slot, 0, SDS_SYMBOL_FORMAL_END, 0);
+    allocate_member_offset(&argument_bytes, &helper_type, SDS_LAYOUT_PARAMETER, 0);
+    ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_END, 0);
     advance_counter();
     ((SdsFunctionDescriptor *)formal_cursor)->flags_and_parameter_count =
       (((unsigned int)argument_bytes << SDS_FUNCTION_PARAMETER_BYTES_SHIFT) & SDS_FUNCTION_PARAMETER_BYTES_MASK)

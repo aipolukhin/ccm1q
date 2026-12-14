@@ -17,7 +17,8 @@ int format_current_position(unsigned int flags);
 void clear_source_name_hook(void);
 extern char srcpath_directory[1028];
 void begin_source_file(CompilerStream *stream, char *presumed_source, int keyword_mode);
-int note_source_directory(char *source);
+void note_source_directory(char *source);
+char *join_path(char *directory, char *path);
 
 char *environment_value(const char *variable_name);
 int is_absolute_path(const char *path);

@@ -37,8 +37,8 @@ static char object_mode_stack CCM1Q_DATA_AT(object_mode_stack) = 0;
 CCM1Q_ZERO_SPAN(63);
 static uint32_t object_mode_depth CCM1Q_DATA_AT(object_mode_depth) = 0;
 CCM1Q_ZERO_SPAN(4);
-static uint8_t encoded_name_buffer CCM1Q_DATA_AT(encoded_name_buffer) = 0;
-static uint8_t encoded_name_and_scope_stack_storage[855] CCM1Q_DATA_AT(encoded_name_and_scope_stack_storage) = {0};
+static unsigned char encoded_name_buffer[OBJECT_ENCODED_NAME_CAPACITY] CCM1Q_DATA_AT(encoded_name_buffer) = {0};
+static SdsScopeEntry scope_stack_entries[150] CCM1Q_DATA_AT(scope_stack_entries) = {{0}};
 static uint32_t scope_stack_base CCM1Q_DATA_AT(scope_stack_base) = 0;
 static uint8_t object_mode CCM1Q_DATA_AT(object_mode) = 0;
 CCM1Q_ZERO_SPAN(3);
@@ -211,7 +211,7 @@ CCM1Q_DATA_ALIAS(scope_number, scope_number, 0)
 CCM1Q_DATA_ALIAS(object_mode_stack, object_mode_stack, 0)
 CCM1Q_DATA_ALIAS(object_mode_depth, object_mode_depth, 0)
 CCM1Q_DATA_ALIAS(encoded_name_buffer, encoded_name_buffer, 0)
-CCM1Q_DATA_ALIAS(scope_stack_limit, encoded_name_and_scope_stack_storage, 255)
+CCM1Q_DATA_ALIAS(scope_stack_limit, scope_stack_entries, 0)
 CCM1Q_DATA_ALIAS(scope_stack_base, scope_stack_base, 0)
 CCM1Q_DATA_ALIAS(object_mode, object_mode, 0)
 CCM1Q_DATA_ALIAS(encoded_name_length, encoded_name_length, 0)

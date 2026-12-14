@@ -25,7 +25,6 @@ unsigned int clear_unreachable_statement(int);
 extern char identifier_text;
 extern char str_statement_label_already_use[];
 int bb_beg(void);
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern int token_position;
 extern char labels_used;
 SdsAction *add_label_action(unsigned int *, unsigned int);
@@ -80,7 +79,6 @@ void cxx_convert_condition(SdsExpression **, char);
 extern char str_missing_while_for_do_stateme[];
 int bb_ebcc(SdsExpression *);
 SdsAction *add_scope_begin(void);
-extern SdsSymbol *internal_symbol_tail;
 int peek_token(void);
 int ccm1q_record_existing(int);
 SdsSourceFlowBlock *ccm1q_set_node_record(SdsSourceFlowBlock *, SdsExpression *);
@@ -184,8 +182,7 @@ static unsigned int parse_named_statement(unsigned int statement_flags, unsigned
   SdsGotoLabel *label_record;
   int next_token_value;
   int result_flags = 0;
-  int label_entry;
-  int label_symbol;
+  SdsSymbol *label;
   unsigned int label_flags;
 
   next_token_value = next_token();
@@ -202,12 +199,12 @@ static unsigned int parse_named_statement(unsigned int statement_flags, unsigned
       if ( (label_flags & SDS_PARSE_NO_ACTIONS) == 0 )
       {
         bb_beg();
-        label_entry = *ccm_create_internal_symbol(&label_symbol, &identifier_text, SDS_SYMBOL_USER_LABEL, 0);
-        ((SdsSymbol *)label_entry)->generated_label = 0;
-        ((SdsSymbol *)label_entry)->flags &= ~SDS_SYMBOL_SOURCE_LABEL;
-        ((SdsSymbol *)label_entry)->label_source_position = token_position;
+        label = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_USER_LABEL, 0);
+        label->generated_label = 0;
+        label->flags &= ~SDS_SYMBOL_SOURCE_LABEL;
+        label->label_source_position = token_position;
         labels_used = 1;
-        add_label_action((unsigned int *)current_block, label_symbol);
+        add_label_action((unsigned int *)current_block, (unsigned int)label);
       }
       define_label_here(label_record, label_flags);
       if ( (label_flags & SDS_PARSE_NO_ACTIONS) == 0 )

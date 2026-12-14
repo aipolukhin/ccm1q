@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "driver_streams.h"
 #include "options_file.h"
 
-extern SdsSymbol *internal_symbol_head;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_tosssym_no_barg2[];
 extern char unknown_function_argument_size_warning;

@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 int parameter_bytes(SdsSymbol *descriptor)
 {
   SdsTypeHeader type_header;
@@ -21,7 +21,7 @@ int parameter_bytes(SdsSymbol *descriptor)
     copy_type_header(&type_header, &record->type_header.kind_qualifiers);
     if ( !type_header.kind_qualifiers )
       type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
-    allocate_member_offset(&byte_count, &type_header, 3, 0);
+    allocate_member_offset(&byte_count, &type_header, SDS_LAYOUT_PARAMETER, 0);
   }
   return byte_count;
 }

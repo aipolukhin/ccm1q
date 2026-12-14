@@ -1,10 +1,9 @@
 /* Assign pending bit-field members to one storage unit and clear the pending state. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 
 extern short short_type_width;
 extern short char_type_width;
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header,
-                                           int allocation_mode, void **diagnostic_context);
 extern short ccm_type_widths[];
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 void flush_bit_fields(SdsSymbol **first_member, int *byte_count,

@@ -1,5 +1,6 @@
 /* Scans a function body, records the inline candidate and restores the enclosing function and parser state. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "expression_operands.h"
 #include "driver_diagnostics.h"
 #include "instruction_rules.h"
@@ -48,7 +49,6 @@ int parse_parameter_declarations(void);
 extern int frame_link_bytes;
 extern int formal_area_bias;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 extern char inline_function_linkage_warning;
 extern char str_dofunc_no_barg2_2[];
@@ -68,8 +68,6 @@ extern char missing_prototype_main_name[];
 extern char str_function_definition_not_same_as_d_2[];
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
 extern char str_function_called_before_defined_a[];
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
-int ccm_install_internal_symbol(int, int);
 int peek_token(void);
 extern int token_position;
 extern char labels_used;
@@ -77,7 +75,6 @@ extern int cxx_saved_inline_count;
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_inline_owner_records;
 short queue_cxx_static_initializer(SdsSymbol *symbol);
-extern int internal_symbol_tail;
 extern int symbol_use_limit_active;
 extern short symbol_use_limit_position;
 extern char *symbol_use_limit_message;
@@ -221,7 +218,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
       cursor->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
     }
     copy_type_header(&comparison_type, &symbol->type_header.kind_qualifiers);
-    parameter_flags = allocate_member_offset(&allocation_size, &comparison_type, 3, (void **)&cursor);
+    parameter_flags = allocate_member_offset(&allocation_size, &comparison_type, SDS_LAYOUT_PARAMETER, cursor);
     symbol = cursor;
   }
   requested_count = allocation_size - (frame_link_bytes + formal_area_bias);
@@ -306,11 +303,8 @@ finish_function_declaration:
   }
   else
   {
-    unsigned int symbol_address;
-
-    ccm_create_internal_symbol(&symbol_address, &identifier_text, 8, 1);
-    current_function_symbol = (SdsSymbol *)symbol_address;
-    ccm_install_internal_symbol((int)current_function_symbol, definition_descriptor->parameter_scope_id);
+    current_function_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_DEFINITION, 1);
+    ccm_install_internal_symbol(current_function_symbol, definition_descriptor->parameter_scope_id);
   }
   body_token = peek_token();
   symbol = current_function_symbol;
@@ -329,7 +323,7 @@ finish_function_declaration:
     append_symbol_to_block_list((SdsSymbol *)token_replay_list->first, &cxx_inline_owner_records);
   if ( needs_redeclaration_fixup )
     queue_cxx_static_initializer(cursor);
-  local_declaration_head = (SdsSymbol *)internal_symbol_tail;
+  local_declaration_head = internal_symbol_tail;
   allocation_size = 0;
   if ( scope_stack_top->scope_number )
   {

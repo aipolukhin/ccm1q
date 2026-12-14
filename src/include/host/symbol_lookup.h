@@ -4,6 +4,18 @@
 #include "../compiler_records.h"
 
 extern SdsSymbol *current_function_symbol;
+#ifndef CCM1Q_DATA_SECTION
+extern SdsSymbol *internal_symbol_head;
+extern SdsSymbol *internal_symbol_tail;
+#endif
+
+SdsSymbol *ccm_create_internal_symbol(const char *name, char symbol_class, int hash_name);
+SdsSymbol *new_scoped_symbol(const char *name, char symbol_class);
+void ccm_install_internal_symbol(SdsSymbol *symbol, int minimum_scope);
+SdsSymbol *find_member_record(SdsSymbol *owner);
+int parse_enum_body(SdsSymbol *tag);
+SdsSymbol *add_member_symbol(SdsSymbol *owner, SdsTypeHeader *type, int member_flags);
+int typedef_tag_type(SdsSymbol *typedef_record, SdsTypeHeader *type_header);
 
 enum SdsSymbolLookupFlags {
     SDS_LOOKUP_TAG = 1,

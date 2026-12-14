@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "memory_options.h"
@@ -8,8 +9,6 @@ extern int saved_register_bytes;
 extern int object_mode_depth;
 extern int scope_stack_base;
 int reset_scope_stack(void);
-extern int internal_symbol_head;
-extern int internal_symbol_tail;
 extern int identifier_buckets[256];
 extern SdsVirtualPool *symbol_pool;
 extern SdsVirtualPool *node_pool;

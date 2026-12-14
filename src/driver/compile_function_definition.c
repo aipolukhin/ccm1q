@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "m68k_selection.h"
 #include "driver_diagnostics.h"
 #include "instruction_rules.h"
@@ -73,7 +74,6 @@ int parse_parameter_declarations(void);
 extern int frame_link_bytes;
 extern int formal_area_bias;
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 SdsAction *add_nop(void);
 SdsAction *add_param_convert(void);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
@@ -101,10 +101,8 @@ extern char str_definition_4[];
 extern char prototype_exempt_name_2[];
 extern char str_function_definition_not_same_as_d[];
 int cxx_compare_function_types(SdsTypeHeader *, SdsTypeHeader *, int, int);
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 extern int token_position;
 extern char labels_used;
-int ccm_install_internal_symbol(int, int);
 extern int diagnostic_function_symbol;
 extern char str_argument_names_required_in_fu[];
 extern char str_dofunc_lsdtlist[];
@@ -221,7 +219,7 @@ static int assign_function_parameter_offsets(SdsFunctionDescriptor *function_des
     if ( !current_record->type_header.kind_qualifiers )
       current_record->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
     copy_type_header(&type_header, &current_record->type_header.kind_qualifiers);
-    formal_offset = allocate_member_offset(&formal_area_end, &type_header, 3, (void **)&cursor);
+    formal_offset = allocate_member_offset(&formal_area_end, &type_header, SDS_LAYOUT_PARAMETER, cursor);
     current_record = cursor;
     if ( formal_offset >= 0 )
     {
@@ -965,10 +963,7 @@ char compile_function_definition(SdsTypeHeader *declarator_type, int storage_cla
     argument_bytes = 0;
   if ( storage_class != SDS_SYNTHESIZED_FUNCTION )
   {
-    unsigned int symbol_address;
-
-    ccm_create_internal_symbol(&symbol_address, &identifier_text, SDS_SYMBOL_FUNCTION_ENTRY, 1);
-    current_record = (SdsSymbol *)symbol_address;
+    current_record = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_FUNCTION_ENTRY, 1);
     current_function_symbol = current_record;
     if ( storage_class == TOKEN_KEYWORD_STATIC )
       current_record->flags |= SDS_SYMBOL_INTERNAL_LINKAGE;
@@ -988,7 +983,7 @@ char compile_function_definition(SdsTypeHeader *declarator_type, int storage_cla
     }
     if ( compiler_options.dialect && cursor && cursor->declared_linkage != 1 )
       current_record->declared_linkage = cursor->declared_linkage;
-    ccm_install_internal_symbol((int)current_function_symbol, function_descriptor->parameter_scope_id);
+    ccm_install_internal_symbol(current_function_symbol, function_descriptor->parameter_scope_id);
     if ( linkage_symbol )
       current_function_symbol->generated_label = linkage_symbol;
   }

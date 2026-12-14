@@ -1,27 +1,24 @@
 /* Allocate and link a symbol, then hash its name when requested. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "frontend_scope.h"
 #include "memory_options.h"
 #include "symbol_kinds.h"
 
 size_t lib_strlen(const char *text);
 extern SdsVirtualPool *symbol_pool;
-extern SdsSymbol *internal_symbol_tail;
-extern SdsSymbol *internal_symbol_head;
 extern SdsScopeEntry *scope_stack_top;
 extern char current_storage_class;
 int identifier_hash(const char *identifier);
 extern SdsSymbol *identifier_buckets[256];
 char *lib_strcpy(char *destination, const char *source);
 
-unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *name,
-                                         char symbol_class, int hash_it)
+SdsSymbol *ccm_create_internal_symbol(const char *name, char symbol_class, int hash_name)
 {
   size_t allocation_size = name ? sizeof(SdsSymbol) + lib_strlen(name)
                                 : __builtin_offsetof(SdsSymbol, type_header);
   SdsSymbol *symbol = (SdsSymbol *)bufd_ptrs(symbol_pool, allocation_size);
 
-  *symbol_out = (unsigned int)symbol;
   if ( internal_symbol_tail )
     internal_symbol_tail->next = symbol;
   else
@@ -42,7 +39,7 @@ unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *name,
     symbol->type_header.derivation_count = 0;
     symbol->type_header.derivation_index = 0;
     symbol->hash_next = 0;
-    if ( hash_it && *name )
+    if ( hash_name && *name )
     {
       int bucket = identifier_hash(name);
       symbol->hash_next = identifier_buckets[bucket];
@@ -50,5 +47,5 @@ unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *name,
     }
     lib_strcpy(symbol->name, name);
   }
-  return symbol_out;
+  return symbol;
 }

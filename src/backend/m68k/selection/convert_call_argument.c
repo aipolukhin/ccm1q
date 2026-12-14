@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -14,7 +15,6 @@ int derivation_kind_at(SdsTypeHeader *type_header, int index);
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);
 int argument_promotion_code(SdsTypeHeader *type_header);
 extern char str_argument_cannot_be_void[];
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern SdsTypeHeader signed_char_type_header;
@@ -117,7 +117,7 @@ SdsExpression *convert_call_argument(
     }
     copy_type_header(&argument_type, argument_tree);
     bytes_before = *argument_bytes;
-    allocate_member_offset(argument_bytes, &argument_type, 3, 0);
+    allocate_member_offset(argument_bytes, &argument_type, SDS_LAYOUT_PARAMETER, 0);
     argument_size = *argument_bytes - bytes_before;
     ++*argument_ordinal;
     if ( compiler_options.dialect && cxx_passes_class_copy(&argument_type) )

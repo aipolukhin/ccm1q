@@ -14,15 +14,12 @@ extern SdsSymbol *cxx_current_class;
 extern char str_type_already_defined[];
 extern char identifier_text;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
-int *new_scoped_symbol(int *, char *Source, char);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern char str_tag_not_found_for_typd[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char anonymous_typedef_tag_prefix[];
 char *lib_strcat(char *Destination, const char *Source);
-extern int internal_symbol_tail;
-int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
+int typedef_tag_type(SdsSymbol *typedef_record, SdsTypeHeader *type_header)
 {
     enum {
         MEMBER_RECORD = 98, STRUCT_TAG = 't', STRUCT_END = 'u',
@@ -50,12 +47,11 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
                 ? (int)cxx_find_nested_tag(cxx_current_class, 1) : (int)ccm_find_internal_symbol(5);
             if (existing)
                 report_error_with_text(str_type_already_defined, (int)&identifier_text);
-            unsigned int alias_address;
+            SdsSymbol *alias;
             if (cxx_current_class)
-                ccm_create_internal_symbol(&alias_address, &identifier_text, record_class, 0);
+                alias = ccm_create_internal_symbol(&identifier_text, record_class, 0);
             else
-                new_scoped_symbol((int *)&alias_address, &identifier_text, record_class);
-            SdsSymbol *alias = (SdsSymbol *)alias_address;
+                alias = new_scoped_symbol(&identifier_text, record_class);
             alias->payload = 0;
             alias->flags |= 0x4008u;
             copy_type_header(&alias->type_header, (const unsigned int *)type_header);
@@ -69,17 +65,16 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
     if (original != previous)
         report_internal_error(str_tag_not_found_for_typd);
 
-    int replacement_address;
+    SdsSymbol *replacement;
     if (compiler_options.dialect)
-        new_scoped_symbol(&replacement_address, &identifier_text, 0);
+        replacement = new_scoped_symbol(&identifier_text, 0);
     else
     {
         char internal_name[260];
         lib_strcpy(internal_name, anonymous_typedef_tag_prefix);
         lib_strcat(internal_name, &identifier_text);
-        new_scoped_symbol(&replacement_address, internal_name, 0);
+        replacement = new_scoped_symbol(internal_name, 0);
     }
-    SdsSymbol *replacement = (SdsSymbol *)replacement_address;
     replace_descriptor(tag_definition_predecessor, replacement, previous);
     tag_definition_predecessor->next = replacement;
     replacement->next = previous->next;
@@ -93,17 +88,16 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
         replacement->flags |= SDS_TAG_ANONYMOUS_TYPEDEF;
     }
 
-    set_derivation_at(type_header, 0, 0, replacement_address);
-    SdsSymbol *alias = (SdsSymbol *)typedef_record;
-    *typedef_record = 0;
-    internal_symbol_tail = (int)typedef_record;
-    copy_type_header(&alias->type_header, (const unsigned int *)type_header);
+    set_derivation_at(type_header, 0, 0, (unsigned int)replacement);
+    typedef_record->next = 0;
+    internal_symbol_tail = typedef_record;
+    copy_type_header(&typedef_record->type_header, type_header);
 
     SdsSymbol *record = replacement->next;
     if (replacement->record_class == ENUM_TAG)
     {
         if (record->record_class == MEMBER_RECORD)
-            set_derivation_at(&record->type_header, 0, 0, replacement_address);
+            set_derivation_at(&record->type_header, 0, 0, (unsigned int)replacement);
     }
     else if (compiler_options.dialect)
     {
@@ -118,7 +112,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
                 --nesting_depth;
             if (!nesting_depth && (record_class == STRUCT_END || record_class == UNION_END || record_class == RELATED_TYPE)
                 && *(const unsigned char *)&record->type_header)
-                set_derivation_at(&record->type_header, 0, 0, replacement_address);
+                set_derivation_at(&record->type_header, 0, 0, (unsigned int)replacement);
             record = record->next;
         }
     }

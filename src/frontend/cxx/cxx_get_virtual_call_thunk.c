@@ -1,5 +1,6 @@
 /* Look up the indexed thunk or allocate a named thunk and record its owner, preserving the current identifier text. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
 
@@ -15,7 +16,6 @@ char *backend_save_operand_text(char *text);
 char *lib_strcpy(char *destination, const char *source);
 char *lib_strcat(char *destination, const char *source);
 size_t lib_strlen(const char *text);
-unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *identifier, char symbol_class, int hash_it);
 int ccm_new_internal_name_id(void);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 int symbol_list_contains(const SdsSymbol *record, SdsNameListBlock *const *head);
@@ -49,9 +49,7 @@ SdsSymbol *cxx_get_virtual_call_thunk(SdsSymbol *owner, SdsSymbol *method)
         lib_strcat(&identifier_text, method_name);
     }
 
-    unsigned int slot;
-    ccm_create_internal_symbol(&slot, &identifier_text, 'R', 0);
-    SdsSymbol *symbol = (SdsSymbol *)slot;
+    SdsSymbol *symbol = ccm_create_internal_symbol(&identifier_text, 'R', 0);
     *nominal_record_label_slot(symbol) = ccm_new_internal_name_id();
     symbol->flags |= 1;
     append_symbol_to_block_list(symbol, &cxx_virtual_call_symbols);

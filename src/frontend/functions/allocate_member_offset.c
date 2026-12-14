@@ -1,6 +1,8 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "driver_streams.h"
 #include "type_queries.h"
+#include "symbol_kinds.h"
 #include "cxx_parse_state.h"
 #include "options_file.h"
 
@@ -18,31 +20,29 @@ SdsAction *add_param_decl(SdsSourceVariableAnalysis *, int);
 SdsAction *add_home_arg(int offset, const char *home_name);
 extern char home_frames_wanted;
 extern int home_frames_off;
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 
 int allocate_member_offset(
         int *byte_count,
         SdsTypeHeader *type_header,
-        int allocation_mode,
-        void **diagnostic_context)
+        enum SdsMemberLayout layout,
+        SdsSymbol *parameter)
 {
   void *function_descriptor;
   int member_size;
   int actual_type_kind;
   int promoted_kind;
   SdsTypeHeader target_type;
-  char *parameter_record;
   int member_offset;
   int alignment_or_low_offset;
 
-  if ( allocation_mode == 6 )
+  if ( layout == SDS_LAYOUT_UNION_MEMBER )
   {
     member_offset = 0;
     member_size = backend_type_size_bytes(type_header);
     if ( *byte_count < member_size )
       *byte_count = member_size;
   }
-  else if ( allocation_mode == 5 )
+  else if ( layout == SDS_LAYOUT_STRUCT_MEMBER )
   {
     alignment_or_low_offset = type_alignment(type_header);
     if ( compiler_options.word_align_aggregates && alignment_or_low_offset == 4 )
@@ -67,13 +67,13 @@ int allocate_member_offset(
     {
       *byte_count += backend_type_size_bytes(type_header);
     }
-    promoted_kind = argument_promotion_code(type_header) & 0xF;
+    promoted_kind = argument_promotion_code(type_header) & CCM1Q_TYPE_BASE_MASK;
     if ( promoted_kind )
     {
-      actual_type_kind = type_base_code(&type_header->kind_qualifiers);
+      actual_type_kind = type_base_code(type_header);
       if ( actual_type_kind != promoted_kind )
       {
-        if ( actual_type_kind != 9 || (actual_type_kind = enum_kind_code(type_header) & 0xF, actual_type_kind != promoted_kind) )
+        if ( actual_type_kind != CCM1Q_TYPE_KIND_ENUM || (actual_type_kind = enum_kind_code(type_header) & CCM1Q_TYPE_BASE_MASK, actual_type_kind != promoted_kind) )
         {
           *byte_count += ccm_type_widths[promoted_kind] - ccm_type_widths[actual_type_kind];
           target_type.kind_qualifiers = promoted_kind;
@@ -88,26 +88,12 @@ int allocate_member_offset(
     }
     while ( ((stack_alignment - 1) & *byte_count) != 0 )
       ++*byte_count;
-    if ( !home_frames_off && allocation_mode == 3 && diagnostic_context )
-    {
-      add_param_decl((SdsSourceVariableAnalysis *)*diagnostic_context, abs32(member_offset));
-    }
-    else if ( !home_frames_off )
-    {
-      if ( home_frames_wanted )
-      {
-        if ( asm_output )
-        {
-          if ( diagnostic_context )
-          {
-            parameter_record = (char *)*diagnostic_context;
-            if ( (parameter_record[8] & 0x40) != 0 )
-            {
-              if ( parameter_record[48] )
-                add_home_arg(abs32(member_offset), parameter_record + 48);
-            }
-          }
-        }
+    if (!home_frames_off && parameter) {
+      if (layout == SDS_LAYOUT_PARAMETER) {
+        add_param_decl((SdsSourceVariableAnalysis *)parameter, abs32(member_offset));
+      } else if (home_frames_wanted && asm_output &&
+                 (parameter->flags & SDS_SYMBOL_HAS_TYPE_RECORD) && parameter->name[0]) {
+        add_home_arg(abs32(member_offset), parameter->name);
       }
     }
   }

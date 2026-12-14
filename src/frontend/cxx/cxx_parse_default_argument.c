@@ -1,5 +1,6 @@
 /* Parses and converts a default argument under the default-expression diagnostic state and stores its node and scope marker. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
@@ -8,7 +9,6 @@ extern int symbol_use_limit_active;
 extern char *symbol_use_limit_message;
 extern char str_illegal_use_of_auto_or_parameter[];
 extern short symbol_use_limit_position;
-extern SdsSymbol *internal_symbol_tail;
 SdsExpression *parse_nested(int, int);
 extern int diagnostic_function_symbol;
 SdsExpression *convert_for_assignment(SdsTypeHeader *first_type, SdsExpression *node, int);

@@ -50,8 +50,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char ccm_error_descriptor[];
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count,
                               const char *diagnostic_context, int diagnostic_mode);
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
-int ccm_install_internal_symbol(int, int);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 extern char ccm_error_directive_K[];
 extern SdsTypeHeader right_operand_type;
@@ -305,12 +303,12 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
                      symbol->payload != (unsigned int)requested_count)
             ccm_template_diagnostic(ccm_error_internal_symbol, (int)identifier_text);
         } else {
-          ccm_create_internal_symbol((int *)&symbol, identifier_text,
+          symbol = ccm_create_internal_symbol(identifier_text,
                                      SDS_SYMBOL_EXTERNAL_DECLARATION, 1);
           symbol->flags |= TEMPLATE_STACK_COUNT_DECLARED;
           symbol->lookup_scope = 0;
           symbol->payload = (unsigned int)requested_count;
-          ccm_install_internal_symbol((int)symbol, 1);
+          ccm_install_internal_symbol(symbol, 1);
         }
         ccm_restore_diagnostic_text(identifier_text, saved_diagnostic);
         continue;

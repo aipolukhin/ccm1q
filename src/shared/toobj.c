@@ -33,8 +33,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern char str_toobj_no_barg[];
-int encode_argument_types(SdsSymbol *, int, int, int, int);
-extern unsigned char encoded_name_buffer;
 char *cxx_function_signature_text(SdsSymbol *);
 extern char str_argument_types_too_long_for_func[];
 int header_is_function(SdsTypeHeader *type_header);
@@ -230,7 +228,9 @@ enter_nested_object_mode:
         report_internal_error(str_toobj_no_barg);
       if ( encoded_name_length != -1 )
       {
-        encoded_name_length = encode_argument_types((SdsSymbol *)encoded_words[word_index + 64], (int)&encoded_name_buffer, encoded_name_length, 256, symbol_class);
+        encoded_name_length = encode_argument_types(function_descriptor, encoded_name_buffer,
+                                                    encoded_name_length, OBJECT_ENCODED_NAME_CAPACITY,
+                                                    symbol_class == SDS_SYMBOL_EXTERNAL_DECLARATION);
         if ( encoded_name_length == -1 && symbol_class != SDS_SYMBOL_EXTERNAL_DECLARATION && compiler_options.dialect )
         {
           if ( symbol_class == SDS_SYMBOL_MEMBER && header_is_function(&record->type_header) && (record->member_function_flags & 0x1C) != 0 )
@@ -255,7 +255,7 @@ enter_nested_object_mode:
             derivation_word = 0x10000;
         }
       }
-      else if ( (encoded_words[word_index + 64]->flags_and_parameter_count & 0x80000000) == 0 || ((unsigned char)encoded_words[word_index + 64]->declaration_flags & 8) == 0 )
+      else if ( (encoded_words[word_index + 64]->flags_and_parameter_count & SDS_FUNCTION_UNCHECKED_PARAMETERS) == 0 || ((unsigned char)encoded_words[word_index + 64]->declaration_flags & 8) == 0 )
       {
         derivation_word = word_index++ | 0x80000000;
       }
@@ -277,7 +277,7 @@ enter_nested_object_mode:
       derivation_kind = 1;
       if ( encoded_name_length != -1 )
       {
-        encoded_name_length = encode_class_name((SdsSymbol *)member_descriptor, (char *)&encoded_name_buffer, encoded_name_length, 256);
+        encoded_name_length = encode_class_name((SdsSymbol *)member_descriptor, (char *)encoded_name_buffer, encoded_name_length, OBJECT_ENCODED_NAME_CAPACITY);
         if ( encoded_name_length == -1 && symbol_class != SDS_SYMBOL_EXTERNAL_DECLARATION && compiler_options.dialect )
         {
           class_name_text = (int)cxx_class_name_text((SdsSymbol *)member_descriptor);
@@ -288,7 +288,7 @@ enter_nested_object_mode:
       {
         if ( encoded_name_length != -1 )
         {
-          encoded_name_length = encode_member_pointer(member_descriptor, &encoded_name_buffer, encoded_name_length, 256);
+          encoded_name_length = encode_member_pointer(member_descriptor, encoded_name_buffer, encoded_name_length, OBJECT_ENCODED_NAME_CAPACITY);
           if ( encoded_name_length == -1 && symbol_class != SDS_SYMBOL_EXTERNAL_DECLARATION )
             report_format_0x12(str_could_not_encode_member_pointer_f, (int)record->name);
         }
@@ -311,7 +311,7 @@ enter_nested_object_mode:
       encoded_words[word_index + 64] = (SdsFunctionDescriptor *)aggregate_descriptor;
       if ( encoded_name_length != -1 )
       {
-        encoded_name_length = encode_class_name((SdsSymbol *)encoded_words[word_index + 64], (char *)&encoded_name_buffer, encoded_name_length, 256);
+        encoded_name_length = encode_class_name((SdsSymbol *)encoded_words[word_index + 64], (char *)encoded_name_buffer, encoded_name_length, OBJECT_ENCODED_NAME_CAPACITY);
         if ( encoded_name_length == -1 && symbol_class != SDS_SYMBOL_EXTERNAL_DECLARATION && compiler_options.dialect )
         {
           aggregate_name_text = (int)cxx_class_name_text((SdsSymbol *)encoded_words[word_index + 64]);
@@ -324,7 +324,7 @@ enter_nested_object_mode:
   }
   if ( !add_type_base_word(&object_header, (unsigned int *)encoded_words, type_header.kind_qualifiers, derivation_word)
     || encoded_name_length > 0 && !add_encoded_name_words(&object_header, (unsigned int *)encoded_words,
-        (const unsigned char *)&encoded_name_buffer, encoded_name_length) )
+        encoded_name_buffer, encoded_name_length) )
   {
 reset_unencoded_type_record:
     reset_object_record_encoding(&object_header);

@@ -1,6 +1,7 @@
-/* Omit explicit parameter types for unchecked declarations. */
+/* Encode formal parameter types into the object-file name suffix. */
 #include "compiler_abi.h"
 #include "declarator_types.h"
+#include "object_type_encoding.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "options_file.h"
@@ -11,176 +12,158 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-int lib_strcmp(const char *Str1, const char *Str2);
+int lib_strcmp(const char *first, const char *second);
 extern char encoded_argument_object_name[];
-int encode_argument_types(SdsSymbol *function_record, int buffer_address, int cursor_offset, int buffer_size, int require_formals)
-{
-  SdsTypeDescriptor *underlying_class;
-  signed int array_extent_bytes;
-  SdsTypeDescriptor *member_pointer_class;
-  SdsSymbol *nested_function;
-  char include_array_extent;
-  SdsTypeHeader destination;
-  int kind_qualifiers;
-  unsigned int array_length;
-  SdsSymbol *implicit_object_parameter;
-  int derivation_kind;
-  SdsTypeHeader source;
-  SdsSymbol *parameter;
-  SdsSymbol *cursor;
-  int extent_offset;
 
-  if ( cursor_offset < 0 )
-    return -1;
-  if ( (function_record->parameter_flags & SDS_NOMINAL_UNCHECKED_PARAMETERS) == 0 )
-  {
-    implicit_object_parameter = 0;
-    cursor = function_record;
-    while ( 1 )
-    {
-      next_parameter_record(&cursor, &cursor);
-      if ( !cursor )
-        break;
-      parameter = cursor;
-      if ( cursor->record_class == SDS_SYMBOL_FORMAL_END )
-        break;
-      if ( compiler_options.dialect && !lib_strcmp(parameter->name, encoded_argument_object_name) )
-      {
-        implicit_object_parameter = cursor;
-      }
-      else
-      {
-        kind_qualifiers = parameter->type_header.kind_qualifiers;
-        if ( (kind_qualifiers & 0x10) != 0 && (kind_qualifiers & 0xF) == 2 )
-          kind_qualifiers ^= 0xFu;
-        if ( parameter->type_header.derivation_count )
-          kind_qualifiers |= 0x10u;
-        else
-          kind_qualifiers &= ~0x10u;
-        if ( cursor_offset + 1 > buffer_size )
-          return -1;
-        *(unsigned char *)(cursor_offset + buffer_address) = kind_qualifiers;
-        ++cursor_offset;
-        if ( (kind_qualifiers & 0xFu) >= 9 && ((kind_qualifiers & 0xFu) <= 0xA || (kind_qualifiers & 0xF) == 0xC) )
-        {
-          copy_type_header(&source, &parameter->type_header.kind_qualifiers);
-          while ( source.derivation_count )
-            ccm_header_base_step(&source, &source);
-          underlying_class = struct_descriptor(&source);
-          cursor_offset = encode_class_name((SdsSymbol *)underlying_class, (char *)buffer_address, cursor_offset, buffer_size);
-          if ( cursor_offset < 0 )
-            return -1;
-        }
-        if ( (kind_qualifiers & 0x10) != 0 )
-        {
-          include_array_extent = 0;
-          copy_type_header(&source, &cursor->type_header.kind_qualifiers);
-          while ( 1 )
-          {
-            derivation_kind = ccm_derivation_kind(&source);
-            if ( !derivation_kind )
-              break;
-            if ( (derivation_kind & 0x18) != 0 )
-            {
-              if ( cursor_offset + 1 > buffer_size )
-                return -1;
-              *(unsigned char *)(cursor_offset + buffer_address) = 1;
-              ++cursor_offset;
-            }
-            if ( cursor_offset + 1 > buffer_size )
-              return -1;
-            *(unsigned char *)(cursor_offset + buffer_address) = derivation_kind;
-            ++cursor_offset;
-            if ( (derivation_kind & 4) != 0 )
-            {
-              include_array_extent = 1;
-            }
-            else if ( derivation_kind == 3 )
-            {
-              if ( cursor_offset + 4 > buffer_size )
-                return -1;
-              ccm_header_base_step(&source, &destination);
-              if ( include_array_extent )
-              {
-                array_extent_bytes = ccm_header_mode_word(&source);
-                array_length = array_extent_bytes / backend_type_size_bytes(&destination);
-              }
-              else
-              {
-                array_length = 0;
-              }
-              *(unsigned char *)(cursor_offset + buffer_address) = (array_length >> 21) & 0x7F;
-              extent_offset = cursor_offset + 1;
-              *(unsigned char *)(extent_offset + buffer_address) = (array_length >> 14) & 0x7F;
-              *(unsigned char *)(++extent_offset + buffer_address) = (array_length >> 7) & 0x7F;
-              *(unsigned char *)(extent_offset + 1 + buffer_address) = array_length & 0x7F;
-              cursor_offset = extent_offset + 2;
-              include_array_extent = 1;
-            }
-            else if ( (derivation_kind & 8) != 0 )
-            {
-              if ( cursor_offset + 1 > buffer_size )
-                return -1;
-              *(unsigned char *)(cursor_offset + buffer_address) = 0;
-              ++cursor_offset;
-              include_array_extent = 1;
-            }
-            else if ( (derivation_kind & 0x10) != 0 )
-            {
-              member_pointer_class = struct_descriptor(&source);
-              cursor_offset = encode_class_name((SdsSymbol *)member_pointer_class, (char *)buffer_address, cursor_offset, buffer_size);
-              if ( cursor_offset < 0 )
-                return -1;
-              include_array_extent = 1;
-            }
-            else
-            {
-              nested_function = (SdsSymbol *)ccm_function_descriptor(&source);
-              cursor_offset = encode_argument_types(nested_function, buffer_address, cursor_offset, buffer_size, require_formals);
-              if ( cursor_offset < 0 )
-                return -1;
-              include_array_extent = 0;
-            }
-            ccm_header_base_step(&source, &source);
-          }
-          if ( cursor_offset + 1 > buffer_size )
-            return -1;
-          *(unsigned char *)(cursor_offset + buffer_address) = 0;
-          ++cursor_offset;
-        }
-      }
+enum {
+  ARGUMENT_CODE_DERIVED_TYPE = 0x10,
+  ARGUMENT_CODE_VARIADIC = 0x20,
+  ARGUMENT_CODE_IMPLICIT_OBJECT = 0x0b,
+  ARGUMENT_CODE_COMPLEX_DERIVATION = 1,
+  ARGUMENT_ARRAY_LENGTH_BYTES = 4,
+  ARGUMENT_ARRAY_LENGTH_SHIFT = 7,
+  ARGUMENT_ARRAY_LENGTH_MASK = (1 << ARGUMENT_ARRAY_LENGTH_SHIFT) - 1
+};
+
+static int encode_parameter_derivations(SdsTypeHeader *type, unsigned char *buffer,
+                                        int offset, int capacity, int require_formals)
+{
+  int include_array_extent = 0;
+  int kind;
+
+  while ((kind = ccm_derivation_kind(type)) != 0) {
+    if (kind & (SDS_DERIVATION_REFERENCE | SDS_DERIVATION_MEMBER_POINTER)) {
+      if (offset >= capacity)
+        return -1;
+      buffer[offset++] = ARGUMENT_CODE_COMPLEX_DERIVATION;
     }
-    if ( cursor && cursor->record_class == SDS_SYMBOL_FORMAL_END && cursor_offset + 1 <= buffer_size )
-    {
-      kind_qualifiers = 0;
-      if ( implicit_object_parameter )
-      {
-        kind_qualifiers = implicit_object_parameter->type_header.kind_qualifiers & 0xC0 | 0xB;
-        if ( kind_qualifiers == 11 )
-          kind_qualifiers = 0;
-      }
-      if ( (cursor->formal_parameter_flags & 1) != 0 )
-        *(unsigned char *)(cursor_offset + buffer_address) = kind_qualifiers | 0x20;
-      else
-        *(unsigned char *)(cursor_offset + buffer_address) = kind_qualifiers;
-      return cursor_offset + 1;
-    }
-    else
-    {
+    if (offset >= capacity)
       return -1;
+    buffer[offset++] = kind;
+
+    if (kind & SDS_DERIVATION_POINTER) {
+      include_array_extent = 1;
+    } else if (kind == SDS_DERIVATION_ARRAY) {
+      unsigned int extent = 0;
+      SdsTypeHeader element;
+      int shift;
+
+      if (offset + ARGUMENT_ARRAY_LENGTH_BYTES > capacity)
+        return -1;
+      ccm_header_base_step(type, &element);
+      if (include_array_extent) {
+        int bytes = ccm_header_mode_word(type);
+        extent = bytes / backend_type_size_bytes(&element);
+      }
+      for (shift = (ARGUMENT_ARRAY_LENGTH_BYTES - 1) * ARGUMENT_ARRAY_LENGTH_SHIFT;
+           shift >= 0; shift -= ARGUMENT_ARRAY_LENGTH_SHIFT)
+        buffer[offset++] = (extent >> shift) & ARGUMENT_ARRAY_LENGTH_MASK;
+      include_array_extent = 1;
+    } else if (kind & SDS_DERIVATION_REFERENCE) {
+      if (offset >= capacity)
+        return -1;
+      buffer[offset++] = 0;
+      include_array_extent = 1;
+    } else if (kind & SDS_DERIVATION_MEMBER_POINTER) {
+      SdsSymbol *owner = (SdsSymbol *)struct_descriptor(type);
+
+      offset = encode_class_name(owner, (char *)buffer, offset, capacity);
+      if (offset < 0)
+        return -1;
+      include_array_extent = 1;
+    } else {
+      SdsFunctionDescriptor *function = (SdsFunctionDescriptor *)ccm_function_descriptor(type);
+
+      offset = encode_argument_types(function, buffer, offset, capacity, require_formals);
+      if (offset < 0)
+        return -1;
+      include_array_extent = 0;
+    }
+    ccm_header_base_step(type, type);
+  }
+
+  if (offset >= capacity)
+    return -1;
+  buffer[offset++] = 0;
+  return offset;
+}
+
+int encode_argument_types(const SdsFunctionDescriptor *function, unsigned char *buffer,
+                          int offset, int capacity, int require_formals)
+{
+  const SdsSymbol *implicit_object = 0;
+  SdsSymbol *cursor;
+  unsigned int ending = 0;
+
+  if (offset < 0)
+    return -1;
+  if (function->flags_and_parameter_count & SDS_FUNCTION_UNCHECKED_PARAMETERS) {
+    if (require_formals || offset >= capacity)
+      return -1;
+    buffer[offset++] = 0;
+    return offset;
+  }
+
+  cursor = (SdsSymbol *)function;
+  for (;;) {
+    int code;
+    int base_kind;
+
+    next_parameter_record(&cursor, &cursor);
+    if (!cursor)
+      return -1;
+    if (cursor->record_class == SDS_SYMBOL_FORMAL_END)
+      break;
+    if (compiler_options.dialect && !lib_strcmp(cursor->name, encoded_argument_object_name)) {
+      implicit_object = cursor;
+      continue;
+    }
+
+    code = cursor->type_header.kind_qualifiers;
+    if ((code & CCM1Q_TYPE_IMPLICIT_SIGNEDNESS) &&
+        (code & CCM1Q_TYPE_BASE_MASK) == CCM1Q_TYPE_KIND_CHAR)
+      code ^= CCM1Q_TYPE_BASE_MASK;
+    if (cursor->type_header.derivation_count)
+      code |= ARGUMENT_CODE_DERIVED_TYPE;
+    else
+      code &= ~ARGUMENT_CODE_DERIVED_TYPE;
+    if (offset >= capacity)
+      return -1;
+    buffer[offset++] = code;
+
+    base_kind = code & CCM1Q_TYPE_BASE_MASK;
+    if (base_kind == CCM1Q_TYPE_KIND_ENUM || base_kind == CCM1Q_TYPE_KIND_STRUCT ||
+        base_kind == CCM1Q_TYPE_KIND_UNION) {
+      SdsTypeHeader base;
+      SdsSymbol *tag;
+
+      copy_type_header(&base, &cursor->type_header);
+      while (base.derivation_count)
+        ccm_header_base_step(&base, &base);
+      tag = (SdsSymbol *)struct_descriptor(&base);
+      offset = encode_class_name(tag, (char *)buffer, offset, capacity);
+      if (offset < 0)
+        return -1;
+    }
+    if (code & ARGUMENT_CODE_DERIVED_TYPE) {
+      SdsTypeHeader derived;
+
+      copy_type_header(&derived, &cursor->type_header);
+      offset = encode_parameter_derivations(&derived, buffer, offset, capacity, require_formals);
+      if (offset < 0)
+        return -1;
     }
   }
-  else if ( require_formals == 1 )
-  {
+
+  if (offset >= capacity)
     return -1;
+  if (implicit_object) {
+    ending = implicit_object->type_header.kind_qualifiers & (CCM1Q_TYPE_CONST | CCM1Q_TYPE_VOLATILE);
+    if (ending)
+      ending |= ARGUMENT_CODE_IMPLICIT_OBJECT;
   }
-  else if ( cursor_offset + 1 <= buffer_size )
-  {
-    *(unsigned char *)(cursor_offset + buffer_address) = 0;
-    return cursor_offset + 1;
-  }
-  else
-  {
-    return -1;
-  }
+  if (cursor->formal_parameter_flags & SDS_FORMAL_VARIADIC)
+    ending |= ARGUMENT_CODE_VARIADIC;
+  buffer[offset++] = ending;
+  return offset;
 }

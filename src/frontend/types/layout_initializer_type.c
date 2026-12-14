@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "type_queries.h"
 #include "options_file.h"
 
 extern int cxx_constructor_initializer;
 extern int initializer_offset;
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 unsigned int initialize_array(SdsTypeHeader *source);
 void cxx_construct_object(SdsTypeHeader *object_type, int parenthesized);
@@ -24,7 +24,7 @@ int layout_initializer_type(SdsTypeHeader *type_header)
   open_bound = 0;
   byte_count = initializer_offset;
   if ( base_code != 768 || ccm_header_mode_word(type_header) )
-    initializer_offset = allocate_member_offset(&byte_count, type_header, 5, 0);
+    initializer_offset = allocate_member_offset(&byte_count, type_header, SDS_LAYOUT_STRUCT_MEMBER, 0);
   if ( base_code == 768 )
   {
     open_bound = initialize_array(type_header);

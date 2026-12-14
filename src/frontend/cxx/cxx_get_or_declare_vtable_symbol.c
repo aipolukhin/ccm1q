@@ -7,10 +7,8 @@
 #include "cxx_parse_state.h"
 
 extern SdsScopeEntry *scope_stack_top;
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char identifier_text;
 int ccm_new_internal_name_id(void);
-int ccm_install_internal_symbol(int, int);
 SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up_in_class_scope, const SdsTypeHeader *table_type)
 {
   SdsClassLookupState lookup_state;
@@ -33,12 +31,12 @@ SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up
   }
   else
   {
-    ccm_create_internal_symbol((unsigned int *)&symbol, &identifier_text, look_up_in_class_scope ? 8 : 1, 1);
+    symbol = ccm_create_internal_symbol(&identifier_text, look_up_in_class_scope ? 8 : 1, 1);
     *nominal_record_label_slot(symbol) = ccm_new_internal_name_id();
     copy_type_header(&symbol->type_header, (const unsigned int *)table_type);
     const unsigned short scope_number = cxx_symbol_scope_id(lookup_state.scopes[0]);
     cxx_set_symbol_scope_id(symbol, scope_number);
-    ccm_install_internal_symbol((int)symbol, scope_number + 1);
+    ccm_install_internal_symbol(symbol, scope_number + 1);
   }
   return symbol;
 }

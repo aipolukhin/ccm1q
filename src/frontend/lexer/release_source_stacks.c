@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "source_listing.h"
 
-extern int include_stack;
 void lib_free(void *Block);
 extern int listing_stack;
 int close_stream_slot(FILE **);
@@ -10,12 +10,12 @@ void clear_source_name_hook(void);
 void release_source_stacks(int reserved)
 {
   void *listing_cell;
-  void *include_cell;
+  CcmIncludeEntry *include_cell;
 
   while ( include_stack )
   {
-    include_cell = (void *)include_stack;
-    include_stack = *(unsigned int *)include_stack;
+    include_cell = include_stack;
+    include_stack = include_cell->previous;
     lib_free(include_cell);
   }
   while ( listing_stack )

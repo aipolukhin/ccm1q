@@ -2,6 +2,7 @@
  * A friend declared here also moves the newly introduced tag records out
  * of the declaring class's symbol chain. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
@@ -9,7 +10,6 @@
 
 extern SdsSymbol *cxx_current_class;
 extern SdsSymbol *friend_tag_start;
-extern SdsSymbol *internal_symbol_tail;
 extern SdsScopeEntry *scope_stack_top;
 extern SdsClassLookupState cxx_class_depth;
 extern int friend_tag_declared_here;
@@ -18,7 +18,6 @@ extern char friend_record_name[];
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
 SdsSymbol *cxx_next_friend_class_record(SdsSymbol *);
 short cxx_insert_symbol_at_scope(SdsSymbol *, short);
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 SdsSymbol *cxx_add_friend(SdsSymbol *friend_list, SdsTypeHeader *type)
 {
     SdsTypeDescriptor *friend_type = struct_descriptor(type);
@@ -46,7 +45,7 @@ SdsSymbol *cxx_add_friend(SdsSymbol *friend_list, SdsTypeHeader *type)
     }
 
     SdsSymbol *friend_record;
-    ccm_create_internal_symbol((unsigned int *)&friend_record, friend_record_name, 'i', 0);
+    friend_record = ccm_create_internal_symbol(friend_record_name, 'i', 0);
     copy_type_header(&friend_record->type_header, (unsigned int *)type);
     return friend_list;
 }

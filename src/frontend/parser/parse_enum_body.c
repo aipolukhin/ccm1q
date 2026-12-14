@@ -29,12 +29,10 @@ extern SdsSymbol *cxx_current_class;
 extern char str_identifier_redefined[];
 int listing_note_label(char *Buffer, int);
 extern char listing_open;
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern int member_access_current;
-int *new_scoped_symbol(int *, char *Source, char);
 int nominal_record_unflagged(void);
 extern char str_missing_enum_member_after_comma[];
-int parse_enum_body(int tag_record)
+int parse_enum_body(SdsSymbol *tag_record)
 {
   SdsExpression *value_expression;
   int result;
@@ -51,7 +49,7 @@ int parse_enum_body(int tag_record)
   allocation_size = compiler_options.enum_width;
   if ( peek_token() == TOKEN_RIGHT_BRACE && !compiler_options.dialect )
     ccm_raw_template_message(str_invalid_enum_list);
-  make_tagged_type(&enum_type, (SdsSymbol *)tag_record);
+  make_tagged_type(&enum_type, tag_record);
   after_member = 1;
   while ( next_token() == TOKEN_IDENTIFIER )
   {
@@ -104,13 +102,13 @@ int parse_enum_body(int tag_record)
       listing_note_label(&identifier_text, 1);
     if ( nominal_record_unflagged() )
     {
-      symbol = (SdsSymbol *)*ccm_create_internal_symbol(&lookup, &identifier_text, SDS_SYMBOL_MEMBER, 0);
+      symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_MEMBER, 0);
       if ( member_access_current )
         symbol->flags |= member_access_current;
     }
     else
     {
-      symbol = (SdsSymbol *)*new_scoped_symbol(&lookup, &identifier_text, SDS_SYMBOL_MEMBER);
+      symbol = new_scoped_symbol(&identifier_text, SDS_SYMBOL_MEMBER);
     }
     symbol->payload = (unsigned int)member_value;
     symbol->flags |= SDS_MEMBER_HAS_CONSTANT_VALUE;

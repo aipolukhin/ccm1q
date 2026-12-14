@@ -1,25 +1,24 @@
 #include <stddef.h>
-#include <stdint.h>
+#include "symbol_lookup.h"
+#include "symbol_kinds.h"
 
 #include "driver_source.h"
 #include "options_file.h"
 
-enum { DIRECTORY_SYMBOL_CLASS = 101, DIRECTORY_SYMBOL_LIMIT = 200 };
+enum { DIRECTORY_SYMBOL_LIMIT = 200 };
 
 char *lib_strncpy(char *destination, const char *source, size_t count);
 int basename_offset(char *path);
-char *join_path(char *directory, char *path);
-unsigned int *ccm_create_internal_symbol(unsigned int *symbol, char *name, char symbol_class, int hash_it);
 
-int note_source_directory(char *source)
+void note_source_directory(char *source)
 {
     if (!compiler_options.emit_debug_info) {
-        return 0;
+        return;
     }
     const char *path = source;
     if (!is_absolute_path(source)) {
         if (!srcpath_directory[0]) {
-            return 0;
+            return;
         }
         path = join_path(srcpath_directory, source);
     }
@@ -29,9 +28,8 @@ int note_source_directory(char *source)
     directory[sizeof(directory) - 1] = 0;
     int directory_length = basename_offset(directory);
     if (!directory_length || directory_length >= DIRECTORY_SYMBOL_LIMIT) {
-        return directory_length;
+        return;
     }
     directory[directory_length] = 0;
-    unsigned int symbol;
-    return (int)(intptr_t)ccm_create_internal_symbol(&symbol, directory, DIRECTORY_SYMBOL_CLASS, 0);
+    ccm_create_internal_symbol(directory, SDS_SYMBOL_SOURCE_DIRECTORY, 0);
 }

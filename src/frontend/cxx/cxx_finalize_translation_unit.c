@@ -1,5 +1,6 @@
 /* Reports undefined static functions and emits pending virtual tables, adjustment thunks, and module initialization and destruction routines. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "type_queries.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
@@ -31,7 +32,6 @@ char cxx_compile_synthesized_function(int, int, SdsSymbol *, SdsDerivationEntry 
 int cxx_emit_virtual_call_thunk(int);
 int header_is_function(SdsTypeHeader *type_header);
 extern SdsNameListBlock *cxx_static_constructor_list;
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_init[];
 int ccm_new_internal_name_id(void);
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
@@ -154,7 +154,7 @@ void cxx_finalize_translation_unit(void)
     if ( cxx_static_constructor_list )
     {
       cxx_static_constructor_list = reverse_symbol_list_blocks(cxx_static_constructor_list);
-      ccm_create_internal_symbol((int *)&cursor, str_init, 82, 0);
+      cursor = ccm_create_internal_symbol(str_init, 82, 0);
       member_view = cursor;
       *nominal_record_label_slot(member_view) = ccm_new_internal_name_id();
       member_view->flags |= 1u;
@@ -173,7 +173,7 @@ void cxx_finalize_translation_unit(void)
     }
     if ( cxx_static_destructor_list )
     {
-      ccm_create_internal_symbol((int *)&cursor, str_exit, 82, 0);
+      cursor = ccm_create_internal_symbol(str_exit, 82, 0);
       member_view = cursor;
       *nominal_record_label_slot(member_view) = ccm_new_internal_name_id();
       member_view->flags |= 1u;

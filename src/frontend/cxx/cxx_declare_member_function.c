@@ -45,7 +45,6 @@ extern char str_friend_member_function_not_d[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char str_global_friend_prefix[];
 char cxx_report_overload_mismatch(SdsTypeHeader *, SdsTypeHeader *);
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char str_parameter_list_not_sufficiently_d[];
 int parameters_assignable(SdsSymbol *cursor, SdsSymbol *start, int);
 extern char str_function_differs_only_in_return_t[];
@@ -267,7 +266,7 @@ int cxx_declare_member_function(char specifier_code, char mark_special_member, S
     if ( record_cursor && !types_assignable(function_type, &record_cursor->type_header.kind_qualifiers, 1) )
       cxx_report_overload_mismatch(function_type, &record_cursor->type_header);
     if ( !declaration_scope || !record_cursor )
-      ccm_create_internal_symbol((unsigned int *)&record_cursor, &identifier_text, SDS_SYMBOL_MEMBER, 0);
+      record_cursor = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_MEMBER, 0);
     goto finish_member_record;
   }
   record_cursor = cxx_find_matching_member_function(cxx_current_class, function_type);
@@ -301,7 +300,7 @@ check_member_declaration:
       lib_strcat(&identifier_text, str_destructor_delimiter);
     cxx_append_identifier_component(declaration_scope->name);
   }
-  ccm_create_internal_symbol((unsigned int *)&record_cursor, &identifier_text, SDS_SYMBOL_MEMBER, 0);
+  record_cursor = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_MEMBER, 0);
   if ( (declaration_bits & 0xC0000) != 0 )
   {
     stored_name = record_cursor->name;

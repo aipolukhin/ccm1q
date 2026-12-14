@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "declarator_types.h"
@@ -73,11 +74,8 @@ extern char str_union_may_not_have_static_data_m[];
 int listing_note_label(char *Buffer, int);
 extern char listing_open;
 extern char str_member_has_same_name_as_class[];
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
-int typedef_tag_type(unsigned int *, SdsTypeHeader *type_header);
 extern char str_static_members_not_allowed_for_l[];
 extern SdsScopeEntry *scope_stack_top;
-int add_member_symbol(SdsSymbol *, SdsTypeHeader *, int);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 void cxx_check_union_member(SdsTypeHeader *);
@@ -92,7 +90,6 @@ extern char str_only_integer_and_unsigned_fields[];
 void declare_bit_field(SdsSymbol **first_member, int *byte_count, signed char *used_bits,
                                       int allocation_mode, SdsSymbol *owner_record,
                                       SdsTypeHeader *member_type, int width, int member_flags);
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 extern char str_union_may_not_have_virtual_funct[];
 int cxx_declare_member_function(char, char, SdsTypeHeader *, int, int, char);
@@ -138,7 +135,6 @@ int parse_member_declarations(int allocation_mode, SdsSymbol *struct_record, int
   SdsTypeHeader member_type;
   SdsSymbol *saved_class_record;
   SdsTypeHeader *type_header;
-  int created_symbol;
   SdsSymbol *saved_tag_predecessor;
   int field_width;
   int member_offset;
@@ -352,13 +348,13 @@ finish_member_type:
             listing_note_label(&identifier_text, 1);
           if ( !lib_strcmp(struct_record->name, &identifier_text) )
             report_error_with_text(str_member_has_same_name_as_class, (int)&identifier_text);
-          created_symbol = *ccm_create_internal_symbol(&member_symbol, &identifier_text, SDS_SYMBOL_TYPEDEF, 0);
-          ((SdsSymbol *)created_symbol)->type_header = member_type;
-          if ( typedef_tag_type((unsigned int *)member_symbol, &member_type) )
+          SdsSymbol *alias = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_TYPEDEF, 0);
+          alias->type_header = member_type;
+          if ( typedef_tag_type(alias, &member_type) )
             copy_type_header(&destination, &member_type);
           cxx_declare_nested_type(&member_type, 2);
           if ( member_access_flags )
-            ((SdsSymbol *)member_symbol)->flags |= member_access_flags;
+            alias->flags |= member_access_flags;
         }
         else if ( (char)member_storage == 89 )
         {
@@ -366,7 +362,7 @@ finish_member_type:
             report_error_with_text(str_member_has_same_name_as_class, (int)&identifier_text);
           if ( scope_stack_top->lookup_floor )
             ccm_raw_template_message(str_static_members_not_allowed_for_l);
-          member_symbol = add_member_symbol(struct_record, &member_type, member_access_flags);
+          member_symbol = (unsigned int)add_member_symbol(struct_record, &member_type, member_access_flags);
           ((SdsSymbol *)member_symbol)->flags |= SDS_MEMBER_STATIC;
         }
         else
@@ -383,7 +379,6 @@ finish_member_type:
             if ( scratch_index == 10 )
             {
               member_symbol = (int)complete_struct_descriptor(&source);
-              created_symbol = member_symbol;
               if ( !((const SdsTypeDescriptor *)member_symbol)->size )
               {
                 make_pointer_type(&member_type, &source);
@@ -437,7 +432,7 @@ finish_member_type:
           else
           {
             member_offset = allocate_member_offset(&allocation_size, &member_type, allocation_mode, 0);
-            member_symbol = add_member_symbol(struct_record, &member_type, member_access_flags);
+            member_symbol = (unsigned int)add_member_symbol(struct_record, &member_type, member_access_flags);
             ((SdsSymbol *)member_symbol)->payload = member_offset;
           }
         }

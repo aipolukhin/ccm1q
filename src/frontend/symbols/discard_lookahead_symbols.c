@@ -1,8 +1,8 @@
 /* Unlinks newer symbols from the hash, frees their symbol-pool storage and reestablishes the saved tail. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "memory_options.h"
 
-extern SdsSymbol *internal_symbol_tail;
 int unlink_internal_symbol_from_hash(SdsSymbol *);
 extern SdsVirtualPool *symbol_pool;
 SdsSymbol *discard_lookahead_symbols(SdsSymbol *saved_tail)

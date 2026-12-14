@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "type_queries.h"
@@ -35,16 +36,13 @@ int cxx_linkage_specification(void);
 extern char str_unrecognized_linkage_type_specif[];
 extern char str_linkage_specifier_not_valid_in_t[];
 int peek_token(void);
-extern int internal_symbol_tail;
 int find_declared_symbol(int, int);
 extern char str_invalid_use_of_type[];
 extern char str_tag_already_defined[];
 extern char str_type_already_defined[];
 int cxx_tag_conflicts_with_typedef(void);
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern int member_access_current;
 SdsSymbol *cxx_new_nested_tag(char);
-int *new_scoped_symbol(int *, char *Source, char);
 int nominal_record_unflagged(void);
 extern int friend_tag_start;
 extern char tag_mark_name_a[4];
@@ -57,7 +55,6 @@ SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 extern int allocation_size;
 extern int registers_taken;
 short push_new_scope(void);
-unsigned int parse_enum_body(int);
 int parse_member_declarations(int allocation_mode, SdsSymbol *, int, int, int);
 void advance_scope_stack(void);
 extern char tag_mark_name_b[4];
@@ -87,7 +84,7 @@ int parse_type_specifiers(SdsTypeHeader *type_header, unsigned char *storage_cla
   int saved_registers_taken;
   enum SdsSymbolKind tag_end_kind;
   int const_keyword;
-  int tag_symbol;
+  SdsSymbol *tag_symbol;
   int qualifier_bits;
   int size_keyword;
   int tag_kind;
@@ -134,19 +131,19 @@ end_specifier_scan:
         copy_token_name();
 resolve_typedef_name:
         cxx_declaration_seen = 0;
-        tag_symbol = find_typedef_symbol(scope_prefixed);
+        tag_symbol = (SdsSymbol *)find_typedef_symbol(scope_prefixed);
         if ( tag_symbol )
         {
           typedef_found = 1;
-          cxx_access_symbol = tag_symbol;
+          cxx_access_symbol = (int)tag_symbol;
           if ( listing_open )
             listing_note_label(&identifier_text, 0);
           base_keyword = TOKEN_KEYWORD_STRUCT;
-          tag_record = (SdsSymbol *)tag_symbol;
+          tag_record = tag_symbol;
           if ( tag_record->record_class == SDS_SYMBOL_TYPEDEF )
             *type_header = tag_record->type_header;
           else
-            make_tagged_type(type_header, (SdsSymbol *)tag_symbol);
+            make_tagged_type(type_header, tag_symbol);
           if ( cxx_pending_names_count )
             cxx_record_pending_name((SdsNameListBlock **)&cxx_pending_names);
           continue;
@@ -363,7 +360,7 @@ set_storage_class:
       case TOKEN_KEYWORD_STRUCT:
         goto set_class_record_kinds;
       case TOKEN_KEYWORD_TYPEDEF:
-        tag_definition_predecessor = (SdsSymbol *)internal_symbol_tail;
+        tag_definition_predecessor = internal_symbol_tail;
         if ( *storage_class_out && (*storage_class_out != 77 || !linkage_out || *linkage_out == 1) )
           ccm_raw_template_message(str_invalid_type_combination);
         *storage_class_out = token_value;
@@ -397,12 +394,12 @@ start_tagged_type:
           if ( token_value != TOKEN_LEFT_BRACE && (!compiler_options.dialect || tag_kind == SDS_SYMBOL_ENUM_TAG || token_value != TOKEN_COLON) )
           {
             unget_token();
-            tag_symbol = find_declared_symbol(token_value, (char)*storage_class_out);
+            tag_symbol = (SdsSymbol *)find_declared_symbol(token_value, (char)*storage_class_out);
             if ( tag_symbol )
             {
               if ( listing_open )
                 listing_note_label(&identifier_text, 0);
-              tag_record = (SdsSymbol *)tag_symbol;
+              tag_record = tag_symbol;
               if ( tag_record->record_class == tag_kind )
               {
                 if ( compiler_options.dialect && (tag_record->flags & 0x4000) != 0 )
@@ -421,41 +418,41 @@ start_tagged_type:
                 report_error_with_text(str_type_already_defined, (int)&identifier_text);
               if ( nominal_record_unflagged() && token_value == TOKEN_SEMICOLON )
               {
-                tag_record = (SdsSymbol *)*ccm_create_internal_symbol(&tag_symbol, &identifier_text, tag_kind, 0);
+                tag_record = tag_symbol = ccm_create_internal_symbol(&identifier_text, tag_kind, 0);
                 if ( member_access_current )
                   tag_record->flags |= member_access_current;
               }
               else if ( compiler_options.dialect )
               {
-                tag_symbol = (int)cxx_new_nested_tag(tag_kind);
-                tag_record = (SdsSymbol *)tag_symbol;
+                tag_symbol = cxx_new_nested_tag(tag_kind);
+                tag_record = tag_symbol;
               }
               else
               {
-                tag_record = (SdsSymbol *)*new_scoped_symbol(&tag_symbol, &identifier_text, tag_kind);
+                tag_record = tag_symbol = new_scoped_symbol(&identifier_text, tag_kind);
               }
               tag_record->payload = 0;
               new_tag_created = 1;
-              friend_tag_start = tag_symbol;
-              ccm_create_internal_symbol((int *)&cursor, tag_mark_name_a, tag_end_kind, 0);
+              friend_tag_start = (int)tag_symbol;
+              cursor = ccm_create_internal_symbol(tag_mark_name_a, tag_end_kind, 0);
               cursor->payload = 0;
             }
-            make_tagged_type(type_header, (SdsSymbol *)tag_symbol);
+            make_tagged_type(type_header, tag_symbol);
             continue;
           }
           if ( nominal_record_unflagged() )
-            tag_symbol = (int)cxx_find_nested_tag(cxx_current_class, 1);
+            tag_symbol = cxx_find_nested_tag(cxx_current_class, 1);
           else
-            tag_symbol = (int)ccm_find_internal_symbol(5);
+            tag_symbol = ccm_find_internal_symbol(5);
           if ( tag_symbol )
           {
-            tag_record = (SdsSymbol *)tag_symbol;
+            tag_record = tag_symbol;
             if ( (tag_record->flags & 0x80u) == 0 )
             {
               if ( compiler_options.dialect && (tag_record->flags & 0x4000) != 0 )
                 report_error_with_text(str_invalid_use_of_type_3, (int)&identifier_text);
               else
-                outer_tag = (SdsSymbol *)tag_symbol;
+                outer_tag = tag_symbol;
             }
             else
             {
@@ -477,16 +474,16 @@ start_tagged_type:
         }
         if ( compiler_options.dialect && identifier_text && !tag_symbol && !outer_tag && cxx_tag_conflicts_with_typedef() )
           report_error_with_text(str_type_already_defined, (int)&identifier_text);
-        symbol_tail_before = internal_symbol_tail;
+        symbol_tail_before = (int)internal_symbol_tail;
         if ( nominal_record_unflagged() )
         {
-          tag_record = (SdsSymbol *)*ccm_create_internal_symbol(&tag_symbol, &identifier_text, tag_kind, 0);
+          tag_record = tag_symbol = ccm_create_internal_symbol(&identifier_text, tag_kind, 0);
           if ( member_access_current )
             tag_record->flags |= member_access_current;
         }
         else
         {
-          tag_record = (SdsSymbol *)*new_scoped_symbol(&tag_symbol, &identifier_text, tag_kind);
+          tag_record = tag_symbol = new_scoped_symbol(&identifier_text, tag_kind);
         }
         tag_record->payload = 0;
         tag_record->flags |= 0x80u;
@@ -501,13 +498,13 @@ start_tagged_type:
             tag_record->flags |= SDS_CLASS_VIRTUAL_INHERITANCE;
           }
         }
-        make_tagged_type(type_header, (SdsSymbol *)tag_symbol);
+        make_tagged_type(type_header, tag_symbol);
         if ( outer_tag )
         {
           tag_record = outer_tag;
           outer_tag->type_header = *type_header;
           tag_record->flags |= 8u;
-          ((SdsSymbol *)tag_symbol)->flags |= tag_record->flags &
+          tag_symbol->flags |= tag_record->flags &
               (SDS_CLASS_MULTIPLE_INHERITANCE | SDS_CLASS_VIRTUAL_INHERITANCE);
           next_member_record(&cursor, &outer_tag);
           if ( cursor )
@@ -529,19 +526,20 @@ start_tagged_type:
             cxx_copy_lookup_state(&saved_class_lookup, &cxx_class_depth);
             cxx_class_depth.depth = 0;
           }
-          parse_member_declarations(6 - (aggregate_keyword == TOKEN_KEYWORD_STRUCT), (SdsSymbol *)tag_symbol, symbol_tail_before, class_keyword, token_value == TOKEN_COLON);
+          parse_member_declarations(aggregate_keyword == TOKEN_KEYWORD_STRUCT
+              ? SDS_LAYOUT_STRUCT_MEMBER : SDS_LAYOUT_UNION_MEMBER, tag_symbol, symbol_tail_before, class_keyword, token_value == TOKEN_COLON);
           if ( saved_class_lookup.depth )
             cxx_copy_lookup_state(&cxx_class_depth, &saved_class_lookup);
         }
         advance_scope_stack();
         defines_type = 1;
-        ccm_create_internal_symbol((int *)&cursor, tag_mark_name_b, tag_end_kind, 0);
+        cursor = ccm_create_internal_symbol(tag_mark_name_b, tag_end_kind, 0);
         cursor->payload = 0;
         if ( compiler_options.dialect && cxx_current_class )
           make_tagged_type(&cursor->type_header, cxx_current_class);
         if ( aggregate_keyword != TOKEN_KEYWORD_ENUM )
         {
-          tag_record = (SdsSymbol *)tag_symbol;
+          tag_record = tag_symbol;
           tag_record->payload = allocation_size;
           struct_alignment = type_alignment(type_header);
           if ( struct_alignment )
@@ -552,7 +550,7 @@ start_tagged_type:
           if ( compiler_options.word_align_aggregates && (allocation_size & 1) != 0 )
             ++allocation_size;
         }
-        tag_record = (SdsSymbol *)tag_symbol;
+        tag_record = tag_symbol;
         tag_record->payload = allocation_size;
         allocation_size = saved_allocation_size;
         registers_taken = saved_registers_taken;

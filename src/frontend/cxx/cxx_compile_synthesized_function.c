@@ -7,7 +7,6 @@
 
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern SdsSymbol *cxx_function_record;
 char cxx_compile_synthesized_function(int create_temporary_definition, int mark_definition, SdsSymbol *function_record, SdsDerivationEntry *formal_derivation, int (*emit_body)(int))
 {
@@ -22,7 +21,7 @@ char cxx_compile_synthesized_function(int create_temporary_definition, int mark_
   if ( create_temporary_definition )
   {
     lib_strcpy(&identifier_text, function_record->name);
-    definition_symbol = (SdsSymbol *)*ccm_create_internal_symbol((unsigned int *)&temporary_symbol, &identifier_text, 82, 0);
+    definition_symbol = temporary_symbol = ccm_create_internal_symbol(&identifier_text, 82, 0);
     copy_type_header(&definition_symbol->type_header, &function_type);
     *nominal_record_label_slot(definition_symbol) = *nominal_record_label_slot(function_record);
     function_record->flags |= 8u;

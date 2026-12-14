@@ -1,6 +1,7 @@
 /* Expose anonymous union members in the surrounding class or
  * scope. Outside a class the member names share one storage declaration. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "type_queries.h"
 #include "symbol_lookup.h"
 #include "driver_diagnostics.h"
@@ -11,7 +12,6 @@
 #include "symbol_kinds.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
-int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 int header_is_function(SdsTypeHeader *);
 char *lib_strcpy(char *, const char *);
@@ -19,7 +19,6 @@ int nominal_record_unflagged(void);
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *, char);
 void cxx_declare_nested_type(SdsTypeHeader *, int);
 short cxx_insert_symbol_at_scope(SdsSymbol *, short);
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
 SdsAction *add_local_decl(unsigned int);
 int ccm_new_internal_name_id(void);
@@ -29,7 +28,6 @@ SdsNameListBlock *split_symbol_list_at_snapshot(SdsNameListBlock **, SdsNameList
 void prepend_symbol_list_blocks(SdsNameListBlock **, SdsNameListBlock *);
 extern SdsClassLookupState cxx_class_depth;
 extern SdsSymbol *cxx_current_class;
-extern SdsSymbol *internal_symbol_tail;
 extern SdsNameListBlock *cxx_pending_names;
 extern SdsNameListBlock *cxx_class_pending_names;
 /* Slots 1..16 are the class scope list heads at cxx_class_scopes. */
@@ -122,7 +120,7 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
             }
 
             unsigned int alias_word;
-            ccm_create_internal_symbol(&alias_word, &identifier_text, backing_class, 1);
+            alias_word = (unsigned int)ccm_create_internal_symbol(&identifier_text, backing_class, 1);
             SdsSymbol *alias = (SdsSymbol *)alias_word;
             if (!backing_action) {
                 append_symbol_to_block_list(alias, &cxx_anonymous_member_paths);

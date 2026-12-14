@@ -6,7 +6,6 @@
 #include "symbol_lookup.h"
 
 int lib_strcmp(const char *Str1, const char *Str2);
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 void cxx_rebind_initializer_symbols(SdsExpression *expression)
 {
   SdsSymbol *symbol;
@@ -27,7 +26,7 @@ void cxx_rebind_initializer_symbols(SdsExpression *expression)
             ;
           if ( !replacement )
           {
-            ccm_create_internal_symbol((int *)&replacement, symbol->name, SDS_SYMBOL_FRAME_OBJECT, 0);
+            replacement = ccm_create_internal_symbol(symbol->name, SDS_SYMBOL_FRAME_OBJECT, 0);
             replacement->flags = SDS_SYMBOL_LOCAL_OBJECT | SDS_SYMBOL_HAS_TYPE_RECORD |
                                  SDS_SYMBOL_SUPPRESS_OUTPUT | SDS_SYMBOL_REFERENCED;
             replacement->flags |= symbol->flags & (SDS_SYMBOL_TEMPORARY | SDS_SYMBOL_ADDRESS_TAKEN);

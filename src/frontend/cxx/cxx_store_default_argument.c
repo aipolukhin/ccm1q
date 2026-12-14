@@ -1,13 +1,12 @@
 /* Adds or replaces a stored default expression and its paired synthetic scope descriptor. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
 
 SdsSymbol *set_reverse_compiler_list_entry(SdsNameListBlock *, int, int, SdsSymbol *);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-extern SdsSymbol *internal_symbol_tail;
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 void *cxx_store_default_argument(SdsSymbol *expression_record, SdsSymbol *declaration, SdsNameListBlock **expression_blocks, SdsNameListBlock **scope_blocks, int argument_index, int existing_count);
 
 void *cxx_store_default_argument(
@@ -40,13 +39,13 @@ void *cxx_store_default_argument(
     if ( next_declaration )
     {
       next_declaration = internal_symbol_tail;
-      ccm_create_internal_symbol((unsigned int *)&scope_marker, 0, SDS_SYMBOL_FORMAL_LIST, 0);
+      scope_marker = ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_LIST, 0);
       scope_marker->flags |= 8u;
       internal_symbol_tail = next_declaration;
       next_declaration = declaration->next;
       scope_marker->next = next_declaration;
       declaration->next = scope_marker;
-      ccm_create_internal_symbol((unsigned int *)&next_declaration, 0, SDS_SYMBOL_FORMAL_END, 0);
+      next_declaration = ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_END, 0);
       next_declaration->flags |= 8u;
     }
   }

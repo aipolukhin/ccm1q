@@ -65,7 +65,6 @@ extern char str_type_mismatch_on[];
 extern char str_inconsistent_linkage_for[];
 int cxx_linkage_differs(SdsSymbol *);
 extern char str_identifier_redefined[];
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 int cxx_class_has_constructor(const SdsTypeHeader *);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 int ccm_new_internal_name_id(void);
@@ -90,7 +89,6 @@ extern char str_name_missing_for_declaration[];
 extern char str_static_extern_must_apply_to_obje[];
 struct SdsNameListBlock;
 void cxx_promote_anonymous_union_members(int, int, SdsTypeHeader *, struct SdsNameListBlock *const *, const short *);
-int typedef_tag_type(unsigned int *, SdsTypeHeader *type_header);
 enum SdsDeclarationScope {
     DECLARATION_FILE_SCOPE = 1,
     DECLARATION_REACHABLE_BLOCK = 2,
@@ -406,7 +404,7 @@ determine_declaration_storage:
             if ( !storage_class && effective_storage == TOKEN_KEYWORD_STATIC && !declared_symbol )
               storage_class = TOKEN_KEYWORD_STATIC;
             if ( !declared_symbol || declared_symbol->record_class != SDS_SYMBOL_EXTERNAL_DECLARATION )
-              ccm_create_internal_symbol((unsigned int *)&declared_symbol, &identifier_text, SDS_SYMBOL_DEFINITION, 1);
+              declared_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_DEFINITION, 1);
             declared_symbol->type_header = type_header;
             if ( compiler_options.dialect && current_storage_class != symbol_linkage )
               declared_symbol->declared_linkage = symbol_linkage;
@@ -529,7 +527,7 @@ determine_declaration_storage:
             report_error_with_text(str_identifier_redefined, (int)&identifier_text);
           if ( listing_open )
             listing_note_label(&identifier_text, 1);
-          ccm_create_internal_symbol((unsigned int *)&declared_symbol, &identifier_text, SDS_SYMBOL_REGISTER_OBJECT, 1);
+          declared_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_REGISTER_OBJECT, 1);
           declared_symbol->type_header = type_header;
           declared_symbol->payload = register_number;
         }
@@ -543,7 +541,7 @@ check_redefined_symbol:
             report_error_with_text(str_identifier_redefined, (int)&identifier_text);
           if ( listing_open )
             listing_note_label(&identifier_text, 1);
-          ccm_create_internal_symbol((unsigned int *)&declared_symbol, &identifier_text, SDS_SYMBOL_FRAME_OBJECT, 1);
+          declared_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_FRAME_OBJECT, 1);
           declared_symbol->type_header = type_header;
           declared_symbol->payload = 0;
           declared_symbol->flags |= SDS_SYMBOL_LOCAL_OBJECT;
@@ -628,9 +626,9 @@ report_missing_declaration_name:
           report_error_with_text(str_identifier_redefined, (int)&identifier_text);
         if ( listing_open )
           listing_note_label(&identifier_text, 1);
-        ccm_create_internal_symbol((unsigned int *)&declared_symbol, &identifier_text, SDS_SYMBOL_TYPEDEF, 1);
+        declared_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_TYPEDEF, 1);
         declared_symbol->type_header = type_header;
-        if ( typedef_tag_type((unsigned int *)declared_symbol, &type_header) )
+        if ( typedef_tag_type(declared_symbol, &type_header) )
           specifier_type = type_header;
         goto finish_declarator;
       default:

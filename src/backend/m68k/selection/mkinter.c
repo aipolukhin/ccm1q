@@ -10,9 +10,7 @@ extern char str_t[];
 extern int temporaries_count;
 extern char str_mkinter[];
 extern char temporaries_closed;
-extern SdsSymbol *internal_symbol_tail;
 extern int return_label;
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *name, char, int);
 int mkinter(const SdsTypeHeader *source_header)
 {
   SdsSymbol *first_local;
@@ -39,7 +37,7 @@ int mkinter(const SdsTypeHeader *source_header)
   {
     move_to_function = 0;
   }
-  ccm_create_internal_symbol((unsigned int *)&temporary, temporary_name, SDS_SYMBOL_FRAME_OBJECT, 0);
+  temporary = ccm_create_internal_symbol(temporary_name, SDS_SYMBOL_FRAME_OBJECT, 0);
   temporary->flags = SDS_SYMBOL_TEMPORARY | SDS_SYMBOL_LOCAL_OBJECT
                    | SDS_SYMBOL_REFERENCED | SDS_SYMBOL_SUPPRESS_OUTPUT;
   temporary_type = *source_header;

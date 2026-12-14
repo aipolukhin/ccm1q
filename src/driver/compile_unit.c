@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "symbol_kinds.h"
 #include "driver_diagnostics.h"
 #include "frontend_scope.h"
 #include "symbol_lookup.h"
@@ -8,7 +9,7 @@
 #include "function_codegen.h"
 #include "options_file.h"
 
-enum { CODE_SECTION = 0, NO_SECTION = 8, INTERNAL_SYMBOL_SUPPRESS_OUTPUT = 8 };
+enum { CODE_SECTION = 0, NO_SECTION = 8 };
 
 struct SdsBasicBlock;
 struct SdsSymbol;
@@ -28,13 +29,12 @@ int lib_fputs(const char *text, CompilerStream *stream);
 extern char *option_directive;
 extern char list_off_directive[];
 unsigned int *tosssym(void);
-extern InternalSymbolHeader *internal_symbol_head;
 int toobj(int symbol, int second_pass);
 extern CompilerStream *final_output;
 extern CompilerStream debug_output_file;
 int stream_close_checked(CompilerStream *stream);
 
-uintptr_t compile_unit(void)
+void compile_unit(void)
 {
     current_function_symbol = 0;
     cxx_current_class = NULL;
@@ -60,9 +60,9 @@ uintptr_t compile_unit(void)
         lib_fputs(option_directive, asm_output);
         lib_fputs(list_off_directive, asm_output);
         tosssym();
-        for (InternalSymbolHeader *symbol = internal_symbol_head; symbol; symbol = symbol->next) {
-            if (!(symbol->flags & INTERNAL_SYMBOL_SUPPRESS_OUTPUT)) {
-                toobj((int)(intptr_t)symbol, 0);
+        for (SdsSymbol *symbol = internal_symbol_head; symbol; symbol = symbol->next) {
+            if (!(symbol->flags & SDS_SYMBOL_SUPPRESS_OUTPUT)) {
+                toobj((int)symbol, 0);
             }
         }
     }
@@ -71,7 +71,6 @@ uintptr_t compile_unit(void)
     final_output = NULL;
     asm_output = NULL;
     if (closing_output != &debug_output_file) {
-        return (uintptr_t)stream_close_checked(closing_output);
+        stream_close_checked(closing_output);
     }
-    return (uintptr_t)&debug_output_file;
 }

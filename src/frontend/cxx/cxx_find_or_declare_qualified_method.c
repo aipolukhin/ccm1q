@@ -9,7 +9,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text[256];
 int unlink_internal_symbol_from_hash(SdsSymbol *symbol);
 short cxx_insert_symbol_at_scope(SdsSymbol *, short);
-int ccm_install_internal_symbol(int, int);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsClassLookupState *scope)
 {
   int synthesized_name;
@@ -34,7 +33,7 @@ SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *member_record, SdsCla
     {
       unlink_internal_symbol_from_hash(symbol);
       cxx_insert_symbol_at_scope(symbol, cxx_symbol_scope_id(symbol));
-      ccm_install_internal_symbol((int)symbol, cxx_symbol_scope_id(symbol) + 1);
+      ccm_install_internal_symbol(symbol, cxx_symbol_scope_id(symbol) + 1);
     }
     if ( (member_record->flags & 0x4000) != 0 )
       symbol->flags |= 1u;

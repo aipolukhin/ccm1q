@@ -9,4 +9,13 @@ int encode_class_name(SdsSymbol *symbol, char *buffer, int position, int buffer_
 void decay_parameter_type(SdsSymbol *symbol);
 int class_register_free(SdsTypeHeader *type_header);
 
+enum SdsMemberLayout {
+    SDS_LAYOUT_PARAMETER = 3,
+    SDS_LAYOUT_STRUCT_MEMBER = 5,
+    SDS_LAYOUT_UNION_MEMBER = 6
+};
+
+int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header,
+                           enum SdsMemberLayout layout, SdsSymbol *parameter);
+
 #endif

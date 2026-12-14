@@ -1,5 +1,6 @@
 /* Binds a reference to a compatible object or materializes a temporary with the required initialization and cleanup. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -18,7 +19,6 @@ int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 void cxx_normalize_member_or_constant_operand(SdsExpression **);
 SdsExpression *cxx_member_address(SdsExpression *);
 void make_pointer_type(SdsTypeHeader *, SdsTypeHeader *);
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 extern char temporary_reference_name[4];
 int ccm_new_internal_name_id(void);
 SdsSymbol *cxx_make_object_temporary(SdsTypeHeader *);
@@ -93,7 +93,7 @@ SdsExpression *cxx_initialize_reference(SdsTypeHeader *reference_type, SdsExpres
   if ( declaration_initializer && initializer_symbol->record_class != SDS_SYMBOL_FRAME_OBJECT )
   {
     SdsSymbol *temporary_symbol;
-    ccm_create_internal_symbol((unsigned int *)&temporary_symbol, temporary_reference_name, 8, 0);
+    temporary_symbol = ccm_create_internal_symbol(temporary_reference_name, 8, 0);
     temporary_symbol->flags |= 9;
     copy_type_header(&temporary_symbol->type_header, &temporary_type);
     *nominal_record_label_slot(temporary_symbol) = ccm_new_internal_name_id();

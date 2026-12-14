@@ -688,6 +688,7 @@ struct SdsSymbol
   struct SdsSymbol *next;
   union {
     unsigned int payload;
+    unsigned int source_debug_mode;
     int signed_payload;
     unsigned short vtable_slot;
     struct {
@@ -1072,6 +1073,7 @@ struct SdsSpillBookkeeping
 enum SdsFunctionDescriptorFlags {
   SDS_FUNCTION_HAS_PROTOTYPE = 1u,
   SDS_FUNCTION_CALLEE_POPS_ARGUMENTS = 2u,
+  SDS_FUNCTION_UNCHECKED_PARAMETERS = 0x80000000u,
   SDS_FUNCTION_PARAMETER_BYTES_SHIFT = 2,
   SDS_FUNCTION_PARAMETER_BYTES_MASK = 0x1fffcu
 };

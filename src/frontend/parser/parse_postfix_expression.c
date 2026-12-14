@@ -56,7 +56,6 @@ extern char str_structure_should_precede_member[];
 int derivation_kind_at(SdsTypeHeader *type_header, int index);
 extern char str_need_member_after_or[];
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
-unsigned int find_member_record(SdsSymbol *cursor);
 SdsExpression * cxx_member_fallback(SdsExpression *);
 unsigned int describe_type_text(SdsTypeHeader *);
 extern char str_has_no_member[];
@@ -94,9 +93,7 @@ extern int cxx_pending_names_count;
 int cxx_validate_implicit_member_object(SdsSymbol *);
 extern char str_not_followed_by_identifier[];
 extern char str_undeclared_symbol[];
-unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 extern SdsScopeEntry *scope_stack_top;
-int ccm_install_internal_symbol(int, int);
 int peek_token(void);
 extern int char_kind_code;
 int ccm_new_internal_name_id(void);
@@ -394,7 +391,7 @@ check_callable_type:
               else
               {
                 member_struct_descriptor = complete_struct_descriptor(&destination);
-                found_symbol = (SdsSymbol *)find_member_record((SdsSymbol *)member_struct_descriptor);
+                found_symbol = find_member_record((SdsSymbol *)member_struct_descriptor);
               }
               if ( !found_symbol )
               {
@@ -724,17 +721,17 @@ record_identifier_reference:
             report_error_with_text(str_undeclared_symbol, (int)&identifier_text);
             if ( scope_stack_top->scope_number && !found_symbol )
             {
-              ccm_create_internal_symbol((unsigned int *)&found_symbol, &identifier_text, SDS_SYMBOL_EXTERNAL_DECLARATION, 1);
+              found_symbol = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_EXTERNAL_DECLARATION, 1);
               symbol_record = found_symbol;
               found_symbol->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
               symbol_record->type_header.derivation_count = 0;
               symbol_record->flags |= SDS_SYMBOL_LOOKUP_RESTRICTED_TO_SCOPE;
               symbol_record->lookup_scope = 0;
               symbol_record->payload = scope_stack_top->scope_number;
-              ccm_install_internal_symbol((int)found_symbol, 1);
+              ccm_install_internal_symbol(found_symbol, 1);
             }
             if ( !found_symbol || scope_stack_top->scope_number && ccm_find_internal_symbol(8) )
-              ccm_create_internal_symbol((unsigned int *)&found_symbol, &identifier_text, scope_stack_top->scope_number ? SDS_SYMBOL_OVERLOAD_SET : SDS_SYMBOL_EXTERNAL_DECLARATION, 1);
+              found_symbol = ccm_create_internal_symbol(&identifier_text, scope_stack_top->scope_number ? SDS_SYMBOL_OVERLOAD_SET : SDS_SYMBOL_EXTERNAL_DECLARATION, 1);
             symbol_record = found_symbol;
             found_symbol->type_header.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
             symbol_record->type_header.derivation_count = 0;

@@ -1,5 +1,6 @@
 /* Builds the adjustment-helper call for a method symbol and compiles it as a synthesized function. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
@@ -16,10 +17,8 @@ extern SdsScopeEntry *scope_stack_top;
 extern char str_dovfthk[];
 extern char str_this_adj[];
 short push_numbered_scope(void);
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_adjustment_helper_first_parameter[4];
 extern SdsTypeHeader *sizeof_result_type;
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_adjustment_helper_second_parameter[8];
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
@@ -45,7 +44,6 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
   int argument_ordinal;
   SdsTypeHeader result_type;
   SdsSymbol *adjustment_helper;
-  int symbol_slot;
   SdsSymbol *symbol_view;
   void *formal_cursor;
 
@@ -68,18 +66,18 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
   {
     argument_bytes = 0;
     push_numbered_scope();
-    ccm_create_internal_symbol((int *)&formal_cursor, 0, SDS_SYMBOL_FORMAL_LIST, 0);
-    symbol_view = (SdsSymbol *)*ccm_create_internal_symbol(&symbol_slot, str_adjustment_helper_first_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
+    formal_cursor = ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_LIST, 0);
+    symbol_view = ccm_create_internal_symbol(str_adjustment_helper_first_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
     copy_type_header(&symbol_view->type_header, sizeof_result_type);
-    allocate_member_offset(&argument_bytes, sizeof_result_type, 3, 0);
-    symbol_view = (SdsSymbol *)*ccm_create_internal_symbol(&symbol_slot, str_adjustment_helper_second_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
+    allocate_member_offset(&argument_bytes, sizeof_result_type, SDS_LAYOUT_PARAMETER, 0);
+    symbol_view = ccm_create_internal_symbol(str_adjustment_helper_second_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
     result_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
     result_type.derivation_count = 2;
     result_type.derivation_table = cxx_default_function_derivation_table();
     result_type.derivation_index = -4;
     copy_type_header(&symbol_view->type_header, &result_type);
-    allocate_member_offset(&argument_bytes, &result_type, 3, 0);
-    ccm_create_internal_symbol(&symbol_slot, 0, SDS_SYMBOL_FORMAL_END, 0);
+    allocate_member_offset(&argument_bytes, &result_type, SDS_LAYOUT_PARAMETER, 0);
+    ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_END, 0);
     advance_counter();
     ((SdsFunctionDescriptor *)formal_cursor)->flags_and_parameter_count =
       (((unsigned int)argument_bytes << SDS_FUNCTION_PARAMETER_BYTES_SHIFT) & SDS_FUNCTION_PARAMETER_BYTES_MASK)

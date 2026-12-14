@@ -1,14 +1,14 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
+#include "symbol_lookup.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 
-unsigned int *ccm_create_internal_symbol(unsigned int *symbol_out, char *name, char symbol_class, int hash_it);
 extern char listing_open;
 int listing_note_label(char *label, int is_definition);
 void make_named_pointer_value(SdsExpression *destination, char *name)
 {
-    unsigned int symbol_address;
-    ccm_create_internal_symbol(&symbol_address, name, 1, 1);
+    SdsSymbol *symbol = ccm_create_internal_symbol(name, SDS_SYMBOL_EXTERNAL_DECLARATION, 1);
     if (listing_open)
         listing_note_label(name, 0);
 
@@ -18,10 +18,9 @@ void make_named_pointer_value(SdsExpression *destination, char *name)
         .derivation_index = -4,
         .derivation_table = NULL,
     };
-    SdsExpression *value = make_symbol_value((SdsSymbol *)symbol_address, &type, 0);
+    SdsExpression *value = make_symbol_value(symbol, &type, 0);
     copy_expression_record((unsigned int *)destination, (const unsigned int *)value);
 
-    SdsSymbol *symbol = (SdsSymbol *)symbol_address;
     type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
     copy_type_header(&symbol->type_header, &type);
 }

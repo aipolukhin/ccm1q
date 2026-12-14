@@ -1,6 +1,17 @@
 #ifndef CCM1Q_OBJECT_TYPE_ENCODING_H
 #define CCM1Q_OBJECT_TYPE_ENCODING_H
 
+#include "../compiler_records.h"
+
+enum { OBJECT_ENCODED_NAME_CAPACITY = 256 };
+
+#ifndef CCM1Q_DATA_SECTION
+extern unsigned char encoded_name_buffer[OBJECT_ENCODED_NAME_CAPACITY];
+#endif
+
+int encode_argument_types(const SdsFunctionDescriptor *function, unsigned char *buffer,
+                          int offset, int capacity, int require_formals);
+
 enum {
     OBJECT_TYPE_FIRST_MODE_SHIFT = 8,
     OBJECT_TYPE_SECOND_MODE_SHIFT = 11,

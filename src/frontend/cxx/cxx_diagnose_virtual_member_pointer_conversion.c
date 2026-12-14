@@ -1,5 +1,6 @@
 /* Declare the conversion helper on demand and diagnose unsupported conversions. */
 #include "compiler_abi.h"
+#include "declarator_types.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "expression_operands.h"
@@ -12,9 +13,7 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern char str_cast_mptr[];
 short push_numbered_scope(void);
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char member_pointer_destination_argument_name[4];
-int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char member_pointer_source_argument_name[4];
 extern char member_pointer_adjustment_argument_name[4];
 int cxx_encode_formal_byte_count(int byte_count);
@@ -34,7 +33,6 @@ SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *tem
   SdsSymbol *field_record;
   int record_type;
   SdsSymbol *helper_symbol;
-  int symbol_slot;
 
   lib_strcpy(&identifier_text, str_cast_mptr);
   helper_symbol = ccm_find_internal_symbol(0);
@@ -44,22 +42,22 @@ SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *tem
     {
       byte_count = 0;
       push_numbered_scope();
-      ccm_create_internal_symbol(&record_type, 0, SDS_SYMBOL_FORMAL_LIST, 0);
-      field_record = (SdsSymbol *)*ccm_create_internal_symbol(&symbol_slot, member_pointer_destination_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
+      record_type = (int)ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_LIST, 0);
+      field_record = ccm_create_internal_symbol(member_pointer_destination_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
       helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
       helper_type.derivation_count = 1;
       helper_type.derivation_index = -4;
       copy_type_header(&field_record->type_header, &helper_type);
-      allocate_member_offset(&byte_count, &helper_type, 3, 0);
-      field_record = (SdsSymbol *)*ccm_create_internal_symbol(&symbol_slot, member_pointer_source_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
+      allocate_member_offset(&byte_count, &helper_type, SDS_LAYOUT_PARAMETER, 0);
+      field_record = ccm_create_internal_symbol(member_pointer_source_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
       copy_type_header(&field_record->type_header, &helper_type);
-      allocate_member_offset(&byte_count, &helper_type, 3, 0);
-      field_record = (SdsSymbol *)*ccm_create_internal_symbol(&symbol_slot, member_pointer_adjustment_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
+      allocate_member_offset(&byte_count, &helper_type, SDS_LAYOUT_PARAMETER, 0);
+      field_record = ccm_create_internal_symbol(member_pointer_adjustment_argument_name, SDS_SYMBOL_FRAME_OBJECT, 0);
       helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_INT;
       helper_type.derivation_count = 0;
       copy_type_header(&field_record->type_header, &helper_type);
-      allocate_member_offset(&byte_count, &helper_type, 3, 0);
-      ccm_create_internal_symbol(&symbol_slot, 0, SDS_SYMBOL_FORMAL_END, 0);
+      allocate_member_offset(&byte_count, &helper_type, SDS_LAYOUT_PARAMETER, 0);
+      ccm_create_internal_symbol(0, SDS_SYMBOL_FORMAL_END, 0);
       advance_counter();
       record_size = cxx_encode_formal_byte_count(byte_count);
       ((SdsFunctionDescriptor *)record_type)->flags_and_parameter_count = record_size;

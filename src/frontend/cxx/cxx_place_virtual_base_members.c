@@ -1,11 +1,11 @@
 /* Adds the virtual-base start marker, records each virtual base once and allocates its object offset. */
 #include "compiler_abi.h"
+#include "symbol_lookup.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_vbst[];
 extern int allocation_size;
 extern SdsSymbol *cxx_current_class;
@@ -21,7 +21,6 @@ void cxx_place_virtual_base_members(
 {
   SdsSymbol *result;
   int virtual_base_offset;
-  int inserted_record;
   SdsTypeHeader member_type;
   SdsSymbol *inserted_member;
   SdsSymbol *base;
@@ -40,13 +39,13 @@ void cxx_place_virtual_base_members(
     {
       if ( *count == 1 )
       {
-        inserted_member = (SdsSymbol *)*ccm_create_internal_symbol(&inserted_record, str_vbst, SDS_SYMBOL_MEMBER, 0);
+        inserted_member = ccm_create_internal_symbol(str_vbst, SDS_SYMBOL_MEMBER, 0);
         inserted_member->payload = allocation_size;
         inserted_member->flags |= 8u;
         cxx_current_class->flags &= ~0x2000000u;
         cxx_current_class->flags |= 0x4000000u;
       }
-      inserted_member = (SdsSymbol *)*ccm_create_internal_symbol(&inserted_record, str_vbas, SDS_SYMBOL_MEMBER, 0);
+      inserted_member = ccm_create_internal_symbol(str_vbas, SDS_SYMBOL_MEMBER, 0);
       copy_type_header(&inserted_member->type_header, &record->type_header);
       copy_type_header(&member_type, &inserted_member->type_header);
       virtual_base_offset = cxx_allocate_virtual_member_offset(&allocation_size, &member_type);
