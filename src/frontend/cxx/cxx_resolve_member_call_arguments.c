@@ -1,5 +1,6 @@
 /* Collects call argument nodes, resolves overloads and default arguments, and builds the implicit object or virtual dispatch operand. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "symbol_lookup.h"
@@ -23,7 +24,6 @@ SdsSymbol *cxx_next_same_name_in_scope(SdsSymbol *initial_symbol, unsigned int l
 SdsSymbol *cxx_choose_overload_candidate(int *candidate_count, int supplied_arguments, SdsNameListBlock *head, SdsExpression *const *argument_nodes, char *const *conversion_rank_rows, SdsSymbol *base_record);
 char cxx_report_qualified_call_error(SdsSymbol *, char *, SdsTypeHeader *);
 extern char str_call_to_function_is_ambiguo[];
-int ccm_template_error(char *Source);
 extern char str_cxxcall_local[];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 int header_is_function(SdsTypeHeader *type_header);
@@ -205,7 +205,7 @@ search_overload_group:
       copy_type_header(&destination, &symbol->type_header.kind_qualifiers);
       symbol = find_symbol_of_type(SDS_LOOKUP_FILE_SCOPE_ONLY, &destination);
       if ( !symbol )
-        ccm_template_error(str_cxxcall_local);
+        report_internal_error(str_cxxcall_local);
     }
     if ( *selected_symbol != symbol )
     {
@@ -287,7 +287,7 @@ count_formal_parameters:
       else
       {
         if ( !name_lookup_cache.depth )
-          ccm_template_error(str_cxxcall_scope);
+          report_internal_error(str_cxxcall_scope);
         cxx_copy_lookup_state(&lookup_state, &name_lookup_cache);
       }
       *selected_symbol = cxx_find_or_declare_qualified_method(*selected_symbol, &lookup_state);
@@ -298,7 +298,7 @@ count_formal_parameters:
     {
       unsigned int vtable_entry_offset = (unsigned short)byte_offset;
       if ( !record )
-        ccm_template_error(str_vfcall_2);
+        report_internal_error(str_vfcall_2);
       if ( (byte_offset & 0x400000) != 0
         && cxx_function_record
         && (cxx_function_record->member_function_flags & 4) != 0

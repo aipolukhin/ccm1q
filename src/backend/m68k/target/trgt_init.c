@@ -1,5 +1,6 @@
 /* Load the base processor profile and combine its selected options. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "target_profile.h"
 
 int merge_target_option_bits(SdsTargetProfile *profile, const SdsTargetProfileEntry *option,
@@ -9,7 +10,6 @@ extern const SdsTargetProfileEntry target_processor_table[];
 extern const SdsTargetProfileEntry target_option_table[];
 extern const SdsTargetEntry target_table[];
 extern unsigned char target_family_filter;
-char ccm_template_error(char *message);
 extern char str_missing_default_profile[];
 extern char str_missing_target_index[];
 extern unsigned short target_magic;
@@ -31,7 +31,7 @@ int trgt_init(unsigned short magic, int target_index)
                 ? TARGET_MAGIC_DEFAULT_COLDFIRE : TARGET_MAGIC_M68000;
             if (default_magic == processor_magic)
             {
-                ccm_template_error(str_missing_default_profile);
+                report_internal_error(str_missing_default_profile);
                 return 0;
             }
             processor_magic = magic = default_magic;
@@ -70,7 +70,7 @@ int trgt_init(unsigned short magic, int target_index)
             ++target_index;
         if (!target_table[target_index].magic)
         {
-            ccm_template_error(str_missing_target_index);
+            report_internal_error(str_missing_target_index);
             return 0;
         }
     }

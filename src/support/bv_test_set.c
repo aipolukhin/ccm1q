@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-char ccm_template_error(char *message);
 extern unsigned int bitmap_bit_masks[32];
 extern char invalid_bitmap_index[];
 int bv_test_set(SdsBitmapChunk *bitmap, unsigned int bit_index)
@@ -12,7 +12,7 @@ int bv_test_set(SdsBitmapChunk *bitmap, unsigned int bit_index)
     bitmap = bitmap->next;
   }
   if (!bitmap)
-    ccm_template_error(invalid_bitmap_index);
+    report_internal_error(invalid_bitmap_index);
 
   unsigned int *word = bitmap->words + word_index;
   unsigned int mask = bitmap_bit_masks[bit_index & 31];

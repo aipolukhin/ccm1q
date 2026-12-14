@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
-int ccm_template_error(char *Source);
 extern char str_noside[];
 void strip_operators(ccm1q_expression_view *expression)
 {
@@ -16,7 +16,7 @@ void strip_operators(ccm1q_expression_view *expression)
     {
       opcode = (char)expression->opcode;
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_CALL) != 0 )
-        ccm_template_error(str_noside);
+        report_internal_error(str_noside);
       if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_CHANGES_OPERAND) == 0 && opcode != EXPR_DECREMENT_IN_PLACE && opcode != EXPR_INCREMENT_IN_PLACE )
         break;
       destination = expression;

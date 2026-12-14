@@ -1,12 +1,12 @@
 /* Decode a constant member pointer and emit its data for the current initializer space. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "record_copy.h"
 
 extern int initializer_space_kind;
 extern char str_mptrinit[];
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_decode_constant_member_pointer(SdsExpression **expression_slot, SdsSymbol *owner, SdsSymbol **member, int *member_offset, int *virtual_offset);
-char ccm_template_error(char *message) __attribute__((noreturn));
 void *cxx_emit_member_pointer_constant(unsigned int space, SdsTypeHeader *pointer_type, SdsSymbol *member, int member_offset, int virtual_offset);
 void *cxx_emit_member_pointer_initializer(SdsExpression *value, SdsTypeHeader *type_header)
 {
@@ -16,6 +16,6 @@ void *cxx_emit_member_pointer_initializer(SdsExpression *value, SdsTypeHeader *t
     SdsSymbol *member;
     int member_offset, virtual_offset;
     if (!cxx_decode_constant_member_pointer(&value, owner, &member, &member_offset, &virtual_offset))
-        ccm_template_error(str_mptrinit);
+        report_internal_error(str_mptrinit);
     return cxx_emit_member_pointer_constant(initializer_space_kind, type_header, member, member_offset, virtual_offset);
 }

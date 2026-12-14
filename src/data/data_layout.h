@@ -16,7 +16,7 @@ _Static_assert(sizeof(void *) == 4, "compiler data requires a 32-bit host ABI");
 #define CCM1Q_ZERO_SPAN_NAME_(line) layout_bytes_##line
 #define CCM1Q_ZERO_SPAN_NAME(line) CCM1Q_ZERO_SPAN_NAME_(line)
 #define CCM1Q_ZERO_SPAN_(qualifiers, count) \
-    static qualifiers uint8_t CCM1Q_ZERO_SPAN_NAME(__LINE__)[count] \
+    static qualifiers uint8_t CCM1Q_ZERO_SPAN_NAME(__COUNTER__)[count] \
         __attribute__((used, section(CCM1Q_DATA_SECTION), aligned(1))) = {0}
 #define CCM1Q_ZERO_SPAN(count) CCM1Q_ZERO_SPAN_(, count)
 #define CCM1Q_CONSTANT_ZERO_SPAN(count) CCM1Q_ZERO_SPAN_(const, count)

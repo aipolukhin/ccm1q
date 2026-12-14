@@ -1,6 +1,7 @@
 /* Insert a unique entry block before the loop header, redirect the
  * incoming edges from outside the loop and splice the dominator links. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "options_file.h"
 #include "dominator_links.h"
 #include "flow_lists.h"
@@ -9,7 +10,6 @@
 int new_block(void);
 int lib_printf(const char *const Format, ...);
 extern char str_not_adding_preheader_to_very_fir[];
-int ccm_template_error(char *Source);
 extern char str_add_preheader_1[];
 void sub_pred(int, int);
 void add_predecessor(int, int);
@@ -45,7 +45,7 @@ int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
   while (previous && previous->next != header)
     previous = previous->next;
   if (!previous)
-    ccm_template_error(str_add_preheader_1);
+    report_internal_error(str_add_preheader_1);
 
   if ((header->flags & SDS_BLOCK_NO_FALL_THROUGH_ENTRY)
       && list_contains(loop, previous)) {
@@ -96,7 +96,7 @@ int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
   add_predecessor((int)header, (int)preheader);
 
   if (block_set_bits <= block_ordinal_count)
-    ccm_template_error(str_add_preheader_2);
+    report_internal_error(str_add_preheader_2);
   preheader->dominator_index = block_ordinal((int)preheader);
   preheader->depth_first_order = header->depth_first_order;
   preheader->next_in_reverse_flow_order = header->next_in_reverse_flow_order;
@@ -123,7 +123,7 @@ int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
     while (sibling && sibling->next_dominator_sibling != header)
       sibling = sibling->next_dominator_sibling;
     if (!sibling)
-      ccm_template_error(str_add_preheader);
+      report_internal_error(str_add_preheader);
     sibling->next_dominator_sibling = preheader;
   }
 

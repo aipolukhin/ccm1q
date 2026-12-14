@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "peephole_state.h"
 
 extern PeepholeStage peephole_after_word_move;
@@ -12,7 +13,6 @@ extern PeepholeStage peephole_after_increment_of_move_destination;
 extern PeepholeStage peephole_after_move_to_address_register;
 extern PeepholeStage peephole_after_move_from_address_register;
 extern PeepholeStage peephole_after_long_register_move;
-int ccm_template_error(char *Source);
 extern char str_peepcmts_bad_state[];
 extern enum PeepholeState peephole_state;
 size_t lib_strlen(const char *Str);
@@ -61,7 +61,7 @@ int peepcmts(char *comment)
       stage = &peephole_after_long_register_move;
       break;
     default:
-      ccm_template_error(str_peepcmts_bad_state);
+      report_internal_error(str_peepcmts_bad_state);
 reset_comment_scan:
       stage = 0;
       break;

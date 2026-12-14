@@ -1,5 +1,6 @@
 /* Builds a call to a declared destructor or a generated destructor sequence. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "record_copy.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -10,7 +11,6 @@ SdsExpression *cxx_resolve_member_call_arguments(SdsSymbol **, SdsTypeHeader *, 
 extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 SdsExpression *cxx_synthesize_destructor(SdsSymbol *descriptor, SdsExpression *, char, int, unsigned int *);
-int ccm_template_error(char *Source);
 extern char str_dtdobj[];
 int check_const_assignments(int);
 SdsExpression *effects_of(int);
@@ -62,7 +62,7 @@ SdsExpression *cxx_call_or_synthesize_destructor(
   }
   else if ( call_cleanup_flags )
   {
-    ccm_template_error(str_dtdobj);
+    report_internal_error(str_dtdobj);
   }
   checked_cleanup = check_const_assignments((int)argument_tree);
   return effects_of(checked_cleanup);

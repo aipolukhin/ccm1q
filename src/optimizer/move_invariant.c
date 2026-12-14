@@ -1,5 +1,6 @@
 /* Move the action and its definition records into the loop preheader. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_lists.h"
 #include "ir_action_codes.h"
 
@@ -7,7 +8,6 @@ int item_tree(int);
 void reset_expression_rewrite_state(int);
 SdsAction *bb_iexp_an(int, int, int);
 unsigned int *rebuild_items(unsigned int *);
-int ccm_template_error(char *Source);
 extern char str_move_invariant_bad_def_chunk[];
 extern char str_move_invariant_bad_def[];
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
@@ -39,14 +39,14 @@ int move_invariant(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_
     {
       index_chunk = use_record->record_indices;
       if ( index_chunk->next || index_chunk->count != 1 )
-        ccm_template_error(str_move_invariant_bad_def_chunk);
+        report_internal_error(str_move_invariant_bad_def_chunk);
       SdsSourceScopeOwner *owner = use_record->owner_identity;
       for ( definition = owner->related_records;
             definition && (definition->is_free || definition->record_index != index_chunk->indices[0]);
             definition = definition->next )
         ;
       if ( !definition )
-        ccm_template_error(str_move_invariant_bad_def);
+        report_internal_error(str_move_invariant_bad_def);
       definition->saved_context_value = (unsigned int)preheader;
       definition->current_context = moved_item;
     }

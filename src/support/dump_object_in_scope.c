@@ -1,8 +1,8 @@
 /* Test the scope bitmap for an object with variant storage. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "bitmap.h"
 
-char ccm_template_error(const char *);
 int dump_object_in_scope(const SdsSourceScopeOwner *, unsigned int);
 
 int dump_object_in_scope(const SdsSourceScopeOwner *owner, unsigned int event_index)
@@ -11,7 +11,7 @@ int dump_object_in_scope(const SdsSourceScopeOwner *owner, unsigned int event_in
         return 1;
     const SdsSourceBitmapPayload *payload = owner->source_analysis_or_payload;
     if (!payload) {
-        ccm_template_error("object_in_scope");
+        report_internal_error("object_in_scope");
         return 0;
     }
     SdsBitmapChunk *bitmap = payload->lifetime_descriptor->bitmap;

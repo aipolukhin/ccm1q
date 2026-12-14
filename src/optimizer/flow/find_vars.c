@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "bitmap.h"
 
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
@@ -10,7 +11,6 @@ int bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 SdsSourceBinding *merge_record_binding(SdsSourceScopeOwner *owner, unsigned int statement_index, const SdsBitmapChunk *incoming_owner_mask);
 SdsSourceBinding *set_objref_life(void *context, void *owner_identity, SdsSourceBinding *selected_binding);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-int ccm_template_error(char *Source);
 extern char str_find_vars_addflag[];
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
@@ -87,7 +87,7 @@ record_destination_binding:
                 set_objref_life(statement_entry, owner_entry, destination_binding);
                 break;
               default:
-                ccm_template_error(str_find_vars_addflag);
+                report_internal_error(str_find_vars_addflag);
                 break;
             }
           }

@@ -13,7 +13,6 @@ int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_flags_0x[];
 SdsExpression *backend_copy_expression_node(const void *);
-int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 void ccm_release_tree_registers(int);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 int load_hook_false(void);

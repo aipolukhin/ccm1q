@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
 typedef struct {
@@ -17,7 +18,6 @@ _Static_assert(__builtin_offsetof(BlockExitView, exit_expression) == 48, "compil
 
 void bb_clnens(SdsAction *actions);
 void reset_expression_rewrite_state(int expression);
-char ccm_template_error(char *message);
 int push_diagnostic_position(int position);
 int set_diagnostic_position(int position);
 int pop_diagnostic_position(void);
@@ -44,7 +44,7 @@ int bb_chkens(SdsBasicBlock *first_block)
         reset_expression_rewrite_state((int)((BlockExitView *)block)->exit_expression);
         break;
       default:
-        ccm_template_error(unknown_exit_before);
+        report_internal_error(unknown_exit_before);
         break;
     }
   }
@@ -64,7 +64,7 @@ int bb_chkens(SdsBasicBlock *first_block)
           set_diagnostic_position(label->diagnostic_position);
       }
       else if (kind < 4 || kind == 22 || kind > 30)
-        ccm_template_error(unknown_action);
+        report_internal_error(unknown_action);
     }
     switch (block->branch_kind)
     {
@@ -83,7 +83,7 @@ int bb_chkens(SdsBasicBlock *first_block)
         break;
       }
       default:
-        ccm_template_error(unknown_exit_after);
+        report_internal_error(unknown_exit_after);
         break;
     }
   }

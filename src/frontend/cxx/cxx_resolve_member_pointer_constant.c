@@ -1,5 +1,6 @@
 /* Resolve the named member and compute its fixed and virtual offsets. Choose the qualified method or virtual-call thunk for a function member. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 
 extern char identifier_text;
@@ -10,7 +11,6 @@ char *lib_strcpy(char *destination, const char *source);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 int cxx_find_member_in_class(SdsSymbol *owner, SdsSymbol **member, SdsTypeHeader **path, int *access, char lookup_mode);
 int header_is_function(SdsTypeHeader *type_header);
-void ccm_template_error(char *message) __attribute__((noreturn));
 SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *derived_class, int *ambiguous, int *access);
 char cxx_report_ambiguous_lookup(int lookup_class, int path, int base_class);
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base, int *fixed_offset, int *virtual_offset);
@@ -29,7 +29,7 @@ SdsSymbol *cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSym
     int access;
     if (cxx_find_member_in_class(declaring_class, &found_member, &member_path, &access, 0) < 0
         || (!header_is_function(&member->type_header) && found_member != member))
-        ccm_template_error(str_mptrcon_1);
+        report_internal_error(str_mptrcon_1);
 
     const int data_displacement = header_is_function(&member->type_header)
                                 ? 0 : member->payload + 1;
@@ -55,7 +55,7 @@ SdsSymbol *cxx_resolve_member_pointer_constant(SdsExpression *expression, SdsSym
         int fixed_offset;
         base_displacement = cxx_base_offset(expected_owner, base_path, &fixed_offset, virtual_offset);
         if (base_displacement == -1)
-            ccm_template_error(str_mptrcon);
+            report_internal_error(str_mptrcon);
         if (fixed_offset == -1) {
             *virtual_offset = 0;
             if (reverse_path)

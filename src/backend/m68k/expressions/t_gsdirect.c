@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "label_text.h"
 #include "register_text.h"
 #include "driver_streams.h"
@@ -9,7 +10,6 @@ extern char count_scratch_register;
 extern char dc_byte_text[];
 extern char dc_word_text[];
 extern char dc_long_text[];
-int ccm_template_error(char *Source);
 extern char str_t_gsdirect[];
 int spill_temporary_register(int);
 extern char d1_operand_rule;
@@ -61,7 +61,7 @@ char *t_gsdirect(const SdsExpression *selector, unsigned int offsets_label, unsi
       *value_directive_out = dc_long_text;
       break;
     default:
-      ccm_template_error(str_t_gsdirect);
+      report_internal_error(str_t_gsdirect);
       break;
   }
   spill_temporary_register((int)&d1_operand_rule);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "bit_field_layout.h"
@@ -13,8 +14,7 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 int make_int_constant(int);
 extern SdsTypeHeader shift_count_type;
 int make_shift_expression(int opcode, SdsTypeHeader *value, SdsTypeHeader *count);
-int crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
-int assign_bit_field(int assign_node)
+int assign_bit_field(SdsExpression *assignment)
 {
   unsigned int container_bits;
   SdsTypeHeader *mask_constant;
@@ -35,7 +35,6 @@ int assign_bit_field(int assign_node)
   SdsExpression *extract_node;
   SdsTypeHeader target_type;
   int container_kind;
-  SdsExpression *assignment = (SdsExpression *)assign_node;
   unsigned int field_shift;
   int needs_clear;
   SdsExpression *assigned_value;
@@ -44,8 +43,8 @@ int assign_bit_field(int assign_node)
 
   if ( assignment->opcode != EXPR_ASSIGN || (!ccm_header_is_integer(&assignment->type_header) && !header_is_pointer(&assignment->type_header)) )
     return 0;
-  destination_field = (SdsExpression *)assignment->value_or_left;
-  assigned_value = (SdsExpression *)assignment->high_word_or_right;
+  destination_field = assignment->left_operand;
+  assigned_value = assignment->right_operand;
   field_view = &destination_field->type_header;
   if ( destination_field->opcode == EXPR_INDIRECTION && header_is_bit_field((unsigned char *)field_view) )
   {
@@ -56,7 +55,7 @@ int assign_bit_field(int assign_node)
     field_view = &assigned_value->type_header;
     if ( assigned_value->opcode != EXPR_CONVERT )
       return 0;
-    source_field = (SdsExpression *)assigned_value->value_or_left;
+    source_field = assigned_value->left_operand;
     field_view = &source_field->type_header;
     if ( source_field->opcode != EXPR_INDIRECTION || !header_is_bit_field((unsigned char *)field_view) )
       return 0;
@@ -73,7 +72,7 @@ int assign_bit_field(int assign_node)
     field_mask = low_bit_masks[field_bits];
     needs_clear = 1;
     if ( expression_is_literal(assigned_value) )
-      needs_clear = (field_mask & (int)assigned_value->value_or_left) != field_mask;
+      needs_clear = (field_mask & (int)assigned_value->constant_word) != field_mask;
     mask_constant = (SdsTypeHeader *)make_typed_constant(field_mask, &target_type);
     masked_value = make_bitwise_expression(EXPR_BITWISE_AND, &assigned_value->type_header, mask_constant);
     assigned_value = backend_convert_expression_type(masked_value, &target_type);
@@ -99,14 +98,14 @@ int assign_bit_field(int assign_node)
       destination_field = make_binary_node(EXPR_AND_ASSIGN,
               destination_field, clear_mask, &target_type);
     }
-    assignment->value_or_left = (unsigned int)destination_field;
-    assignment->high_word_or_right = (unsigned int)assigned_value;
-    crunch((ccm1q_expression_view *)assigned_value, 0, 0, 0, 0, 0);
-    crunch((ccm1q_expression_view *)destination_field, 0, 16, 0, 0, 0);
+    assignment->left_operand = destination_field;
+    assignment->right_operand = assigned_value;
+    crunch(assigned_value, 0, 0, 0, 0, 0);
+    crunch(destination_field, 0, 16, 0, 0, 0);
     merged_assignment = make_assignment(EXPR_OR_ASSIGN, destination_field, assigned_value);
     target_type = assignment->type_header;
     *assignment = *merged_assignment;
-    crunch((ccm1q_expression_view *)assign_node, 0, 16, 0, 0, 0);
+    crunch(assignment, 0, 16, 0, 0, 0);
     assignment->type_header = target_type;
   }
   else
@@ -122,8 +121,8 @@ int assign_bit_field(int assign_node)
     target_type = source_field->type_header;
     field_width_constant = (SdsExpression *)make_int_constant(field_bits);
     extract_node = make_binary_node(EXPR_BIT_FIELD_EXTRACT, source_field, field_width_constant, &target_type);
-    assigned_value->value_or_left = (unsigned int)extract_node;
-    crunch((ccm1q_expression_view *)assign_node, 0, 16, 0, 0, 0);
+    assigned_value->left_operand = extract_node;
+    crunch(assignment, 0, 16, 0, 0, 0);
   }
   return 1;
 }

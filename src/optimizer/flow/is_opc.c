@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "options_file.h"
 
-int ccm_template_error(char *Source);
 extern char str_is_opc[];
 int is_opc(int node)
 {
@@ -77,7 +77,7 @@ int is_opc(int node)
       result = 1;
       break;
     default:
-      ccm_template_error(str_is_opc);
+      report_internal_error(str_is_opc);
       return 0;
   }
   return result;

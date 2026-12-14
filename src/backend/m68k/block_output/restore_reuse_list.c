@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "register_text.h"
 #include "driver_streams.h"
 #include "options_file.h"
@@ -6,7 +7,6 @@
 extern SdsReuseEntry *reuse_entries;
 SdsReuseEntry *reuse_entry_free(SdsReuseEntry *entry);
 SdsReuseEntry *copy_reuse_list(SdsReuseEntry **head, const SdsReuseEntry *source_list);
-int ccm_template_error(char *Source);
 extern char str_settrklist[];
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_settrklist_theass_regs_0x[];
@@ -43,7 +43,7 @@ int restore_reuse_list(SdsReuseSnapshot *snapshot)
   }
   else
   {
-    ccm_template_error(str_settrklist);
+    report_internal_error(str_settrklist);
   }
   result = compiler_options.trace_register_value_reuse;
   if ( compiler_options.trace_register_value_reuse )

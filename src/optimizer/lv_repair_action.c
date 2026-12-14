@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "options_file.h"
 #include "liveness_actions.h"
 #include "ir_action_codes.h"
@@ -9,7 +10,6 @@ int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char lv_repair_action_trace_end[];
 void bv_clear(SdsBitmapChunk *destination);
-int ccm_template_error(char *Source);
 extern char str_lv_repair_action[];
 SdsBitmapChunk *alias_class_owners(unsigned int class_index);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
@@ -33,7 +33,7 @@ void lv_repair_action(SdsSourceStatement *statement)
   }
   else
   {
-    ccm_template_error(str_lv_repair_action);
+    report_internal_error(str_lv_repair_action);
   }
 
   const SdsSourceFlowBlock *block = statement->owner_block;

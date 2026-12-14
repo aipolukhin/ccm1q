@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "label_text.h"
 #include "driver_streams.h"
 #include "switch_strategy.h"
 
-char ccm_template_error(char *message);
 extern char str_gen_tabentry[];
 int lib_fprintf(FILE *stream, const char *format, ...);
 extern char str_empty_24[];
@@ -17,7 +17,7 @@ int gen_tabentry(const SdsSourceBranchTable *cases, unsigned int entry_index,
   for (; chunk && entry_index >= chunk->count; chunk = chunk->next)
     entry_index -= chunk->count;
   if (!chunk)
-    return ccm_template_error(str_gen_tabentry);
+    report_internal_error(str_gen_tabentry);
 
   const SdsSwitchCase *entry = &chunk->entries[entry_index];
   const char *label = format_internal_label(entry->target_block->emission_label);

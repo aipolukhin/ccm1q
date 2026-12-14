@@ -1,5 +1,6 @@
 /* Resolve and queue the qualified symbol for a member function address. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 #include "symbol_kinds.h"
@@ -10,7 +11,6 @@ extern char str_cannot_use_static_member_funct[];
 extern char str_cannot_take_address_of_destruc[];
 extern char str_cannot_use_nonstatic_member_fu[];
 int derivation_has_kind16(SdsTypeHeader *);
-char ccm_template_error(char *);
 extern char str_cxxfptr[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol *cxx_find_or_declare_qualified_method(SdsSymbol *, SdsClassLookupState *);
@@ -43,12 +43,12 @@ void cxx_check_member_function_address(SdsExpression *function_expression, int a
     if ( !derivation_has_kind16(&owner_type) )
     {
       if ( owner_type.derivation_index <= 0 )
-        ccm_template_error(str_cxxfptr);
+        report_internal_error(str_cxxfptr);
       else
       {
         --owner_type.derivation_index;
         if ( !derivation_has_kind16(&owner_type) )
-          ccm_template_error(str_cxxfptr);
+          report_internal_error(str_cxxfptr);
       }
     }
     SdsClassLookupState lookup_state;

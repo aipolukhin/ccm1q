@@ -1,5 +1,6 @@
 /* Bind a typedef to a named tag or install a descriptor for an anonymous tag. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "options_file.h"
 
@@ -16,7 +17,6 @@ unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int
 int *new_scoped_symbol(int *, char *Source, char);
 int lib_strcmp(const char *Str1, const char *Str2);
 extern int cxx_class_flags;
-char ccm_template_error(char *Source);
 extern char str_tag_not_found_for_typd[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char anonymous_typedef_tag_prefix[];
@@ -69,7 +69,7 @@ int typedef_tag_type(unsigned int *typedef_record, SdsTypeHeader *type_header)
     int *active_tag_slot = (int *)cxx_class_flags;
     ccm1q_symbol_view *previous = (ccm1q_symbol_view *)*active_tag_slot;
     if (original != previous)
-        ccm_template_error(str_tag_not_found_for_typd);
+        report_internal_error(str_tag_not_found_for_typd);
 
     int replacement_address;
     if (compiler_options.dialect)

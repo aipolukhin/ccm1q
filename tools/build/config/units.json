@@ -10225,8 +10225,8 @@
       ]
     },
     {
-      "link_key": "ccm_template_error",
-      "file": "output/diagnostics/ccm_template_error.c",
+      "link_key": "report_internal_error",
+      "file": "output/diagnostics/report_internal_error.c",
       "include_profile": [
         "compiler-records"
       ]

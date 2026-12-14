@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "statement_allocation.h"
 
 extern unsigned int statement_count;
-int ccm_template_error(char *Source);
 extern char str_avail_asn_no_ran[];
 extern char str_avail_asn[];
 long long avail_asn(void *selection_bitmap, int reset_event_flags)
@@ -42,7 +42,7 @@ long long avail_asn(void *selection_bitmap, int reset_event_flags)
         if ( chunk_used == chunk_count )
         {
           if ( !next_chunk )
-            ccm_template_error(str_avail_asn_no_ran);
+            report_internal_error(str_avail_asn_no_ran);
           chunk = next_chunk;
           next_chunk = next_chunk->next;
           chunk_count = chunk->count;
@@ -79,6 +79,6 @@ long long avail_asn(void *selection_bitmap, int reset_event_flags)
   if ( in_run )
     last_chunk->lifetime_marks[last_index] |= STATEMENT_ENDS_LIVE_RANGE;
   if ( !or_flags )
-    ccm_template_error(str_avail_asn);
+    report_internal_error(str_avail_asn);
   return pack_statement_allocation(minimum, or_flags);
 }

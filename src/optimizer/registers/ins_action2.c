@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
-int ccm_template_error(char *Source);
 extern char str_ins_action2_end_of_list[];
 extern char str_ins_action2_unknown_action_3[];
 extern char str_ins_action2_unknown_action[];
@@ -37,7 +37,7 @@ int ins_action2(
     while ( !stop_forward )
     {
       if ( !position )
-        ccm_template_error(str_ins_action2_end_of_list);
+        report_internal_error(str_ins_action2_end_of_list);
       switch ( position->kind )
       {
         case SDS_ACTION_EXPRESSION:
@@ -90,7 +90,7 @@ int ins_action2(
           }
           break;
         default:
-          ccm_template_error(str_ins_action2_unknown_action_3);
+          report_internal_error(str_ins_action2_unknown_action_3);
           break;
       }
     }
@@ -156,7 +156,7 @@ int ins_action2(
             }
             break;
           default:
-            ccm_template_error(str_ins_action2_unknown_action);
+            report_internal_error(str_ins_action2_unknown_action);
             break;
         }
       }

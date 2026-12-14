@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_lists.h"
 #include "symbol_kinds.h"
 
 SdsSourceBinding *find_binding_at(SdsSourceScopeOwner *owner, unsigned int position, int list_selector);
-int ccm_template_error(char *message);
 extern char str_get_life_info[];
 extern char str_get_life_info_2[];
 extern unsigned int statement_count;
@@ -27,7 +27,7 @@ SdsSourceBinding *get_life_info(SdsLifeInfo *info, SdsSourceVariableAnalysis *va
 
     unsigned int location_kind = (event->packed_location >> SDS_LOCATION_KIND_SHIFT) & SDS_LOCATION_KIND_MASK;
     if (location_kind > 2)
-      return (SdsSourceBinding *)ccm_template_error(str_get_life_info);
+      report_internal_error(str_get_life_info);
     info->event = event;
     if (location_kind) {
       info->kind = SDS_LIFE_HAS_LOCATION;
@@ -41,7 +41,7 @@ SdsSourceBinding *get_life_info(SdsLifeInfo *info, SdsSourceVariableAnalysis *va
   while (event && event->next && event->next->record_class == SDS_SYMBOL_OBJECT_PIECE)
     event = event->next;
   if (!event || !event->next)
-    ccm_template_error(str_get_life_info_2);
+    report_internal_error(str_get_life_info_2);
   if (event && event->event_position == statement_count - 1 && (event->flags & SDS_LOCATION_FUNCTION_END))
     info->kind = SDS_LIFE_MARKED_FUNCTION_END;
   else

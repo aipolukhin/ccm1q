@@ -1014,7 +1014,7 @@ constant_is_nonzero
 make_logical_not
 make_indirection
 make_increment
-ccm_template_error
+report_internal_error
 install_poll_hook
 poll_break
 vopen

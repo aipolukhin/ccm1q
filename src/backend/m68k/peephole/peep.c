@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "driver_streams.h"
 #include "driver_regions.h"
 
@@ -10,7 +11,6 @@ extern char peep_pending_text;
 int poll_break(void);
 extern int poll_break_counter;
 extern char peep_input_line[256];
-int ccm_template_error(char *Source);
 extern char str_peep_comment_start[];
 extern char str_peep_comment_end[];
 extern char str_peep_compiler_comments[];
@@ -81,18 +81,18 @@ int peep(FILE *assembly_input)
         if ( !lib_strncmp(peep_input_line, str_compiler_comment_start, 3u) )
         {
           if ( in_compiler_comment )
-            ccm_template_error(str_peep_comment_start);
+            report_internal_error(str_peep_comment_start);
           in_compiler_comment = 1;
         }
         else if ( !lib_strncmp(peep_input_line, str_compiler_comment_end, 3u) )
         {
           if ( !in_compiler_comment )
-            ccm_template_error(str_peep_comment_end);
+            report_internal_error(str_peep_comment_end);
           in_compiler_comment = 0;
         }
         else if ( lib_strncmp(peep_input_line, str_compiler_comment_line, 2u) )
         {
-          ccm_template_error(str_peep_compiler_comments);
+          report_internal_error(str_peep_compiler_comments);
         }
       }
       else if ( !in_compiler_comment )
@@ -161,7 +161,7 @@ copy_line_text:
             if ( peep_input_line[0] == 59 )
               peep_pending_text = 0;
             else
-              ccm_template_error(str_peeper);
+              report_internal_error(str_peeper);
           }
           do
           {

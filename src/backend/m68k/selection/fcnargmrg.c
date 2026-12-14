@@ -1,8 +1,8 @@
 /* Reconcile argument size and prototype information across redeclarations. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-int ccm_template_error(char *Source);
 extern char str_fcnargmrg_no_barg1[];
 extern char str_fcnargmrg_no_barg2[];
 unsigned int descriptor_class_code(unsigned int);
@@ -26,9 +26,9 @@ void fcnargmrg(SdsTypeHeader *first_header, SdsTypeHeader *second_header)
   first_descriptor = (const SdsFunctionDescriptor *)ccm_function_descriptor(first_header);
   descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(second_header);
   if ( !first_descriptor )
-    ccm_template_error(str_fcnargmrg_no_barg1);
+    report_internal_error(str_fcnargmrg_no_barg1);
   if ( !descriptor )
-    ccm_template_error(str_fcnargmrg_no_barg2);
+    report_internal_error(str_fcnargmrg_no_barg2);
   first_descriptor_word = first_descriptor->flags_and_parameter_count;
   first_class = descriptor_class_code(first_descriptor_word);
   flags_and_parameter_count = descriptor->flags_and_parameter_count;
@@ -51,7 +51,7 @@ void fcnargmrg(SdsTypeHeader *first_header, SdsTypeHeader *second_header)
     case 14:
     case 38:
     case 62:
-      ccm_template_error(str_fcnargmrg_xxxcbp);
+      report_internal_error(str_fcnargmrg_xxxcbp);
       break;
     case 7:
     case 12:
@@ -93,7 +93,7 @@ set_merged_argument_count:
       ccm_set_descriptor_count(descriptor, (first_descriptor_word & SDS_FUNCTION_PARAMETER_BYTES_MASK) >> SDS_FUNCTION_PARAMETER_BYTES_SHIFT, &identifier_text, 1);
       break;
     default:
-      ccm_template_error(str_fcnargmrg_bad_category);
+      report_internal_error(str_fcnargmrg_bad_category);
       break;
   }
 }

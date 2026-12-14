@@ -1,5 +1,6 @@
 /* Parse and qualify the constructor initializer list, build base and member initialization expressions, and check remaining subobjects. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -44,7 +45,6 @@ SdsSymbol *cxx_resolve_accessible_base_path(int requested_base, SdsSymbol *deriv
 int cxx_has_direct_base_record(SdsSymbol *target_base, SdsSymbol *base_scan);
 char report_error_with_text(char *format, int reported_text);
 char ccm_raw_template_message(char *message);
-char ccm_template_error(char *message) __attribute__((noreturn));
 char report_format_0x12(char *format, int reported_text);
 int cxx_argument_tree_count(const SdsExpression *arguments);
 SdsSymbol *cxx_this_symbol(void);
@@ -226,7 +226,7 @@ static SdsExpression *build_base_initializer(SdsSymbol *base_path, SdsSymbol **b
     SdsSymbol *owner = (SdsSymbol *)complete_struct_descriptor(object_type);
     int byte_offset = cxx_base_offset(owner, base_path, &fixed_offset, 0);
     if (byte_offset == -1)
-        ccm_template_error(str_ctinit);
+        report_internal_error(str_ctinit);
 
     SdsSymbol *base_class = (SdsSymbol *)ccm_function_descriptor(&base_path->type_header);
     if (base_path->flags & 0x2000000) {
@@ -237,7 +237,7 @@ static SdsExpression *build_base_initializer(SdsSymbol *base_path, SdsSymbol **b
         *base_entry = base_path;
     }
     if (!*base_entry)
-        ccm_template_error(str_ctinit_2);
+        report_internal_error(str_ctinit_2);
 
     SdsTypeHeader base_type;
     copy_type_header(&base_type, &base_path->type_header);

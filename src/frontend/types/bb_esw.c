@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "flow_blocks.h"
 #include "expression_evaluation.h"
@@ -8,7 +9,6 @@
 
 SdsAction *append_expression(int, int);
 int is_simple_address(int);
-int ccm_template_error(char *Source);
 extern char str_bb_esw_unexpected_side[];
 unsigned int make_temporary(SdsTypeHeader *type_header);
 int return_third(int, int, int);
@@ -55,7 +55,7 @@ SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *s
     if ( value_opcode == EXPR_CONDITIONAL || value_opcode == EXPR_CONDITIONAL_EFFECTS )
     {
       if ( selector->pending_effects )
-        ccm_template_error(str_bb_esw_unexpected_side);
+        report_internal_error(str_bb_esw_unexpected_side);
       return bb_esw_conditional(switch_record, selector, split_off_effects);
     }
     if ( remove_sides(selector, &split_off_effects, EXPR_VOID, 0) )

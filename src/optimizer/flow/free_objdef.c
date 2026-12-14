@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-int ccm_template_error(char *Source);
 extern char str_free_objdef[];
 int *free_objdef(int owner_address, int definition_index)
 {
@@ -10,7 +10,7 @@ int *free_objdef(int owner_address, int definition_index)
   for ( definition = owner->related_records; definition && (definition->is_free || definition->record_index != (unsigned int)definition_index); definition = definition->next )
     ;
   if ( !definition )
-    ccm_template_error(str_free_objdef);
+    report_internal_error(str_free_objdef);
   definition->is_free = 1;
   return (int *)definition;
 }

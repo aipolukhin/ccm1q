@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ascii_text.h"
 
 extern char *target_parts[8];
@@ -6,7 +7,6 @@ extern char m32r_parts_prefix[];
 extern char str_trgt_strv[];
 char *target_name_text(unsigned short magic);
 char *lib_strchr(const char *text, int character);
-char ccm_template_error(char *message);
 char **target_name_parts(unsigned short magic)
 {
     char *part = target_name_text(magic);
@@ -30,9 +30,7 @@ char **target_name_parts(unsigned short magic)
     }
 
     if (count == limit) {
-        /* Diagnostic 0x229 terminates via ccm_template_error. */
-        ccm_template_error(str_trgt_strv);
-        return NULL;
+        report_internal_error(str_trgt_strv);
     }
     target_parts[count] = NULL;
     return target_parts;

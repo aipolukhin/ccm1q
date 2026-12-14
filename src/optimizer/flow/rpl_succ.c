@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
-int ccm_template_error(char *Source);
 extern char str_rpl_succ[];
 extern char str_rpl_succ2[];
 extern char str_rpl_succ3[];
@@ -25,7 +25,7 @@ int rpl_succ(int block_address, int old_address, int new_address)
       return 0;
     case SDS_BRANCH_FALL_THROUGH:
       if ( block->next != new_successor )
-        ccm_template_error(str_rpl_succ);
+        report_internal_error(str_rpl_succ);
       return 0;
     case SDS_BRANCH_JUMP:
     case SDS_BRANCH_RETURN_VALUE:
@@ -33,7 +33,7 @@ int rpl_succ(int block_address, int old_address, int new_address)
     case SDS_BRANCH_JUMP_WITH_CONDITION:
       old_target = block->branch_target;
       if ( old_target != old_successor && old_target != new_successor )
-        ccm_template_error(str_rpl_succ2);
+        report_internal_error(str_rpl_succ2);
       block->branch_target = new_successor;
       return 1;
     case SDS_BRANCH_CONDITIONAL:
@@ -50,7 +50,7 @@ int rpl_succ(int block_address, int old_address, int new_address)
         }
         else if ( block->next != new_successor )
         {
-          ccm_template_error(str_rpl_succ3);
+          report_internal_error(str_rpl_succ3);
         }
         return 0;
       }
@@ -83,7 +83,7 @@ int rpl_succ(int block_address, int old_address, int new_address)
         }
       }
       if ( !replaced )
-        ccm_template_error(str_rpl_succ4);
+        report_internal_error(str_rpl_succ4);
       return 1;
     default:
       return 1;

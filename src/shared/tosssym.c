@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "driver_streams.h"
 #include "options_file.h"
 
 extern ccm1q_symbol_view *internal_symbol_head;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-char ccm_template_error(char *Source);
 extern char str_tosssym_no_barg2[];
 int report_warning_with_text(char *Format, int);
 extern char unknown_function_argument_size_warning;
@@ -40,7 +40,7 @@ unsigned int *tosssym(void)
                     {
                         unsigned int descriptor = ccm_function_descriptor(type_header);
                         if (!descriptor)
-                            ccm_template_error(str_tosssym_no_barg2);
+                            report_internal_error(str_tosssym_no_barg2);
                         if (!descriptor_count_applies(((const SdsFunctionDescriptor *)descriptor)->flags_and_parameter_count))
                             report_warning_with_text(&unknown_function_argument_size_warning, (int)symbol->name);
                     }
@@ -66,9 +66,9 @@ unsigned int *tosssym(void)
                 {
                     unsigned int descriptor = ccm_function_descriptor(type_header);
                     if (!descriptor)
-                        ccm_template_error(str_tosssym_no_barg);
+                        report_internal_error(str_tosssym_no_barg);
                     if (!descriptor_count_applies(((const SdsFunctionDescriptor *)descriptor)->flags_and_parameter_count))
-                        ccm_template_error(str_tosssym_bad_barg);
+                        report_internal_error(str_tosssym_bad_barg);
                     if (((const SdsFunctionDescriptor *)descriptor)->flags_and_parameter_count & SDS_FUNCTION_CALLEE_POPS_ARGUMENTS)
                         unmark_parameters(type_header);
                 }
@@ -90,7 +90,7 @@ unsigned int *tosssym(void)
                         if (symbol_class == 56 || symbol_class >= 64)
                         {
                             if (!next)
-                                ccm_template_error(str_tosssym);
+                                report_internal_error(str_tosssym);
                             next->flags |= 8;
                             next = next->next;
                         }

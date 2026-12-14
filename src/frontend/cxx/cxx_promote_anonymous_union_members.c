@@ -1,6 +1,7 @@
 /* Expose anonymous union members in the surrounding class or
  * scope. Outside a class the member names share one storage declaration. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "label_text.h"
 #include "frontend_scope.h"
 #include "ir_data_actions.h"
@@ -10,7 +11,6 @@
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
 char ccm_raw_template_message(const char *);
 char report_error_with_text(const char *, int);
-char ccm_template_error(const char *);
 int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 int backend_type_size_bytes(SdsTypeHeader *);
@@ -220,13 +220,13 @@ void cxx_promote_anonymous_union_members(int allocation_mode, int storage_class,
         while (previous && previous->next != descriptor)
             previous = previous->next;
         if (!previous)
-            ccm_template_error("doanon");
+            report_internal_error("doanon");
         previous->next = descriptor->next;
         SdsSymbol *last = previous->next;
         while (last && last->next != internal_symbol_tail)
             last = last->next;
         if (!last)
-            ccm_template_error("doanon");
+            report_internal_error("doanon");
         last->next = 0;
         internal_symbol_tail = last;
         if (cxx_class_pending_names) {

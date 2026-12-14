@@ -1,12 +1,12 @@
 /* Resolve the current allocation of an automatic object before loading it. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "object_uses.h"
 #include "compiler_operators.h"
 #include "symbol_kinds.h"
 
-int ccm_template_error(char *Source);
 extern char str_repl_freq_bad_auto_exp[];
 void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
 SdsEventHandleRecord *get_act_handle(unsigned int event_index);
@@ -81,7 +81,7 @@ void repl_auto(
       }
     }
     if ( !source_variable )
-      ccm_template_error(str_repl_freq_bad_auto_exp);
+      report_internal_error(str_repl_freq_bad_auto_exp);
     variable = source_variable;
     if ( source_variable->storage_class == SDS_SYMBOL_SPLIT_OBJECT )
     {
@@ -110,18 +110,18 @@ void repl_auto(
     }
     else
     {
-      ccm_template_error(str_repl_auto_bad_class);
+      report_internal_error(str_repl_auto_bad_class);
     }
     variable = source_variable;
     if ( location_class[0] == SDS_SYMBOL_REGISTER_OBJECT )
     {
       if ( !load_parent )
-        ccm_template_error(str_repl_freq_bad_ent);
+        report_internal_error(str_repl_freq_bad_ent);
       variable_type_class = backend_type_class(&variable->type_header);
       if ( variable_type_class == backend_type_class(&load_parent->type_header) )
       {
         if ( address_offset )
-          ccm_template_error(str_repl_freq_bad_offset);
+          report_internal_error(str_repl_freq_bad_offset);
         register_node = load_parent;
         load_parent->opcode = EXPR_REGISTER;
         register_node->value_or_left = location_value;
@@ -135,7 +135,7 @@ void repl_auto(
         read_class_size = class_size_bytes(read_class);
         part_layout = register_part_layout[variable_class_size] & 0xF;
         if ( !part_layout && address_offset || part_layout && address_offset + read_class_size != variable_class_size )
-          ccm_template_error(str_repl_auto_bad_optimization);
+          report_internal_error(str_repl_auto_bad_optimization);
         node = make_register_node(location_value, &variable->type_header);
         node = backend_convert_expression_type(node, &load_parent->type_header);
         copy_expression_record((ccm1q_expression_view *)load_parent, (const ccm1q_expression_view *)node);
@@ -144,7 +144,7 @@ void repl_auto(
       event_handle = get_act_handle(event_index);
       object_reference = find_rewrite_use(event_handle, address_owner, 0);
       if ( !object_reference )
-        ccm_template_error(str_bad_objref_list);
+        report_internal_error(str_bad_objref_list);
       object_reference->phase_data = (unsigned int)load_parent;
     }
     else

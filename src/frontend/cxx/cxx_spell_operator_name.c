@@ -1,5 +1,6 @@
 /* Maps operator tokens to spelling or constructs the identifier from a conversion type. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "scanner_tokens.h"
 
@@ -50,7 +51,6 @@ extern char str_cxx_operator_right_shift_assign[];
 extern char str_cxx_operator_arrow_star[];
 extern char str_cxx_operator_delete[];
 extern char str_cxx_operator_new[];
-char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_opname[];
 extern char str_cxx_operator_prefix[];
 void cxx_spell_operator_name(int operator_token, const SdsTypeHeader *conversion_type)
@@ -192,7 +192,7 @@ void cxx_spell_operator_name(int operator_token, const SdsTypeHeader *conversion
       operator_spelling = str_cxx_operator_new;
       goto publish_spelling;
     default:
-      ccm_template_error(str_opname);
+      report_internal_error(str_opname);
 publish_spelling:
       lib_strcpy(&identifier_text, str_cxx_operator_prefix);
       cxx_append_identifier_component(operator_spelling);

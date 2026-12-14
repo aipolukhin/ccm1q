@@ -1,6 +1,7 @@
 
 
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "bitmap.h"
 #include "flow_lists.h"
 
@@ -9,7 +10,6 @@ extern unsigned int definition_set_bits;
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int free_bitmap(SdsBitmapChunk *bitmap);
 SdsSourceRelatedRecord *get_def_handle(unsigned int event_index);
-int ccm_template_error(char *Source);
 extern char str_scan_defs[];
 extern SdsLoopRecord *current_invariant_loop;
 extern char str_scan_defs_2[];
@@ -44,7 +44,7 @@ next_reaching_definition:
       }
       definition = get_def_handle(definition_index);
       if ( !definition )
-        ccm_template_error(str_scan_defs);
+        report_internal_error(str_scan_defs);
     }
     while ( definition->is_free );
     if ( list_contains(current_invariant_loop, (const SdsSourceFlowBlock *)definition->saved_context_value) )
@@ -58,7 +58,7 @@ next_reaching_definition:
     switch ( *((unsigned char *)definition->current_context + 72) )
     {
       case 0:
-        ccm_template_error(str_scan_defs_2);
+        report_internal_error(str_scan_defs_2);
         goto record_conservative_classification;
       case 1:
 record_conservative_classification:

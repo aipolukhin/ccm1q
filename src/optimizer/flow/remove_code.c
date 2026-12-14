@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
 unsigned int *unlink_action(int, int *);
 int clear_use_list(int);
-int ccm_template_error(char *Source);
 extern char str_unknown_action_2[];
 int bbc_hascode(int);
 int remove_code(int block_address, int action_address)
@@ -60,7 +60,7 @@ int remove_code(int block_address, int action_address)
           action = action->next;
           break;
         default:
-          ccm_template_error(str_unknown_action_2);
+          report_internal_error(str_unknown_action_2);
           break;
       }
     }

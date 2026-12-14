@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 SdsSourceBinding *new_binding_at(SdsSourceScopeOwner *owner, unsigned int raw_context, int list_selector);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
-int ccm_template_error(char *Source);
 extern char str_add_acts[];
 void add_acts(SdsSourceScopeOwner *owner, SdsSourceStatement *first, SdsSourceStatement *inclusive_last);
 
@@ -42,7 +42,7 @@ void add_acts(
       if ( statement_use )
       {
         if ( statement_use->invariant_binding )
-          ccm_template_error(str_add_acts);
+          report_internal_error(str_add_acts);
         statement_use->invariant_binding = binding;
       }
     }

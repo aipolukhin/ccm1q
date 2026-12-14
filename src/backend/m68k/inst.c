@@ -1,5 +1,6 @@
 /* Match instruction rules for the entire expression and materialize deferred operands. */
 #include "ccm_backend_views.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "driver_streams.h"
 #include "type_queries.h"
@@ -19,7 +20,6 @@ extern FILE debug_output_file;
 extern char str_wantpl_0x_flags_0x[];
 int dump_expression_node(int);
 extern SdsTypeHeader *codegen_expression_root;
-int ccm_template_error(char *Source);
 extern char str_inst_0[];
 extern short register_type_class_masks[];
 int backend_type_class(SdsTypeHeader *node_or_type_view);
@@ -62,13 +62,10 @@ extern char str_coding[];
 extern FILE error_output_file;
 extern char str_inst_no_match_and_not_crunched[];
 SdsInstructionRule *select_push_operand_rule(void);
-int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 extern char str_inst_notcrunched[];
 int expression_has_indirection(SdsExpression *);
 extern char str_inst_no_match_or_almost_match_f[];
 int split_compound_assignment(SdsExpression *);
-int test_bit_field(SdsExpression *destination, int);
-int assign_bit_field(SdsExpression *);
 extern char str_inst_last_gasp_try_moving_to_me[];
 void backend_materialize_expression(SdsExpression *node, int mode);
 int is_direct_operand_opcode(int);
@@ -100,7 +97,7 @@ int inst(
   ccm1q_expression_view *saved_destination_operand;
   unsigned int loaded_register_mask;
   int materialized_operand;
-  unsigned int destination_operand_slot;
+  SdsExpression *destination_operand;
   int right_opcode_for_assignment;
   unsigned int preserved_register_mask;
   int right_opcode_for_rule;
@@ -161,7 +158,7 @@ int inst(
   remaining_flags = flags & 0xFFFFFEFF;
   next_parent_rule = rule_list;
   if ( !rule_list )
-    ccm_template_error(str_inst_0);
+    report_internal_error(str_inst_0);
   node_or_type_view = &node->type_header;
   opcode = (char)node->opcode;
   if ( wanted_rule
@@ -449,7 +446,7 @@ return_after_node_replacement:
           node->opcode = EXPR_CONDITION_CODES;
           BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)candidate_rule->opcode_dependent_aux;
           if ( !BACKEND_LEFT_WORD(node_or_type_view) )
-            ccm_template_error(str_inst_data);
+            report_internal_error(str_inst_data);
         }
         else
         {
@@ -504,7 +501,7 @@ try_next_parent_rule:
   {
     report_message_0x29(str_coding);
     side_expression((SdsExpression *)node, 0, &error_output_file);
-    ccm_template_error(str_coding);
+    report_internal_error(str_coding);
 consider_normalization_fallback:
     if ( allow_normalization_fallback && (!best_parent_rule || best_parent_rule->node_opcode == EXPR_REGISTER || best_parent_rule->node_opcode == EXPR_PUSH_ARGUMENT && !expression_has_indirection(node)) )
     {
@@ -534,8 +531,8 @@ consider_normalization_fallback:
         operand_opcode = (char)rewritten_operand->opcode;
         if ( (backend_opcode_class_flags[operand_opcode] & EXPR_CLASS_LEAF) == 0 && operand_opcode != EXPR_INDIRECTION )
         {
-          destination_operand_slot = node->value_or_left;
-          crunch(rewritten_operand, 0, 0, 0, 51, (int *)&destination_operand_slot);
+          destination_operand = node->left_operand;
+          crunch(rewritten_operand, 0, 0, 0, EXPR_ASSIGN, &destination_operand);
           crunch(
             (SdsExpression *)node->value_or_left,
             0,
@@ -548,7 +545,7 @@ consider_normalization_fallback:
       }
       else
       {
-        ccm_template_error(str_inst_notcrunched);
+        report_internal_error(str_inst_notcrunched);
       }
     }
     if ( best_parent_rule )

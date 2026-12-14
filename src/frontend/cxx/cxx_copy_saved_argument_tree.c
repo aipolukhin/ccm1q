@@ -1,12 +1,12 @@
 /* Copies a saved default argument and rebinds its symbol leaves to the active parameter records. */
 #include "expression_operands.h"
+#include "driver_diagnostics.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
 #include "compiler_operators.h"
 
 SdsExpression *backend_copy_expression_node(const void *);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
-int ccm_template_error(char *Source);
 extern char str_cpysnen[];
 SdsExpression *cxx_copy_saved_argument_tree(const SdsExpression *saved_expression, SdsSymbol *previous_formals, SdsSymbol **active_formals)
 {
@@ -52,7 +52,7 @@ SdsExpression *cxx_copy_saved_argument_tree(const SdsExpression *saved_expressio
                 break;
             }
             if ( !cursor )
-              ccm_template_error(str_cpysnen);
+              report_internal_error(str_cpysnen);
             copied_expression->value_or_left = (unsigned int)cursor;
           }
         }

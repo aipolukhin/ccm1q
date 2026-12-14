@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-int ccm_template_error(char *Source);
 extern char str_chkalias_tcb[];
 extern unsigned int shift_count_type_class;
 extern unsigned int char_type_class;
@@ -10,7 +10,7 @@ int chkalias(int first_class, int second_class)
   int result;
 
   if ( second_class < 1 || second_class > 21 && second_class != 31 )
-    ccm_template_error(str_chkalias_tcb);
+    report_internal_error(str_chkalias_tcb);
   if ( first_class == shift_count_type_class || first_class == char_type_class || first_class == 19 )
     return 1;
   if ( second_class == shift_count_type_class || second_class == char_type_class || second_class == 19 )
@@ -61,7 +61,7 @@ int chkalias(int first_class, int second_class)
       result = 1;
       break;
     default:
-      ccm_template_error(str_chkalias);
+      report_internal_error(str_chkalias);
 reject_alias_pair:
       result = 0;
       break;

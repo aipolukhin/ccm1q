@@ -1,5 +1,6 @@
 /* Builds the adjustment-helper call for a method symbol and compiles it as a synthesized function. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -12,7 +13,6 @@
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 extern SdsScopeEntry *scope_stack_top;
-int ccm_template_error(char *Source);
 extern char str_dovfthk[];
 extern char str_this_adj[];
 int ccm_find_internal_symbol(char);
@@ -64,7 +64,7 @@ int cxx_emit_this_adjustment_thunk(SdsSymbol *thunk_record)
   }
   target_symbol = (SdsDerivationEntry *)find_symbol_of_type(0, &symbol_view->type_header);
   if ( !target_symbol )
-    ccm_template_error(str_dovfthk);
+    report_internal_error(str_dovfthk);
   if ( cxx_symbol_scope_id(thunk_record) )
     ++scope_stack_top;
   lib_strcpy(&identifier_text, str_this_adj);

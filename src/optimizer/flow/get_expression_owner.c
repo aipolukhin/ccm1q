@@ -1,11 +1,11 @@
 #include "expression_operands.h"
+#include "driver_diagnostics.h"
 #include "flow_lists.h"
 #include "instruction_rules.h"
 #include "memory_options.h"
 #include "object_uses.h"
 #include "symbol_kinds.h"
 
-char ccm_template_error(char *message);
 unsigned int ccm_header_grouping_key(SdsTypeHeader *type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_class(SdsTypeHeader *type);
@@ -18,11 +18,11 @@ static void classify_variable_owner(SdsSourceScopeOwner *owner, SdsSymbol *symbo
 {
   owner->owner_flags |= SDS_OWNER_MORTAL;
   if (owner->promotion_expression->opcode != EXPR_VARIABLE) {
-    ccm_template_error(ccm_bad_owner_expression);
+    report_internal_error(ccm_bad_owner_expression);
     return;
   }
   if (!symbol)
-    ccm_template_error(ccm_missing_owner_source);
+    report_internal_error(ccm_missing_owner_source);
   if (symbol->flags & SDS_SYMBOL_FORMAL_PARAMETER) {
     owner->owner_flags |= SDS_OWNER_ARGUMENT;
     owner->argument_frame_offset = symbol->payload;

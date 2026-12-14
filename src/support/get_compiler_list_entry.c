@@ -1,13 +1,13 @@
 /* Reads a slot from 16-entry blocks stored in either forward or reverse order. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 
-char ccm_template_error(char *);
 extern char str_vlget[];
 int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward)
 {
   if ( count <= index )
-    ccm_template_error(str_vlget);
+    report_internal_error(str_vlget);
 
   int block_index = index / 16;
   if ( forward )

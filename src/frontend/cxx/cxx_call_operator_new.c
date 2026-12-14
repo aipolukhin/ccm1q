@@ -1,5 +1,6 @@
 /* Finds and checks the class operator new, or uses the global allocation function. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "cxx_parse_state.h"
 
@@ -15,7 +16,6 @@ SdsExpression *cxx_resolve_member_call(SdsSymbol **, SdsTypeHeader *, SdsExpress
 extern SdsSymbol *diagnostic_function_symbol;
 SdsExpression *bcall(SdsExpression *argument_tree, SdsExpression *callee_node);
 int ccm_find_internal_symbol(char);
-int ccm_template_error(char *Source);
 extern char str_newcall[];
 int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *class_record)
@@ -52,7 +52,7 @@ SdsExpression *cxx_call_operator_new(SdsExpression *argument_tree, SdsSymbol *cl
   {
     member_out = (SdsSymbol *)ccm_find_internal_symbol(0);
     if ( !member_out )
-      ccm_template_error(str_newcall);
+      report_internal_error(str_newcall);
     copy_type_header(&operator_type, &member_out->type_header.kind_qualifiers);
     callee_node = make_symbol_value((SdsDerivationEntry *)member_out, &operator_type, 0);
     global_arguments = (SdsExpression *)cxx_resolve_member_call(&member_out, &callee_node->type_header, argument_tree, 0, 0, 0);

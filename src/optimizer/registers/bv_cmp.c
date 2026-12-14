@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-int ccm_template_error(char *Source);
 extern char str_bv_cmp_svect[];
 extern char str_bv_cmp_count[];
 extern char str_bv_cmp_dvect[];
@@ -11,9 +11,9 @@ int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second)
   while ( first )
   {
     if ( !second )
-      ccm_template_error(str_bv_cmp_svect);
+      report_internal_error(str_bv_cmp_svect);
     if ( first->word_count != second->word_count )
-      ccm_template_error(str_bv_cmp_count);
+      report_internal_error(str_bv_cmp_count);
     for ( i = 0; first->word_count > i; ++i )
     {
       if ( first->words[i] != second->words[i] )
@@ -23,6 +23,6 @@ int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second)
     second = second->next;
   }
   if ( second )
-    ccm_template_error(str_bv_cmp_dvect);
+    report_internal_error(str_bv_cmp_dvect);
   return 0;
 }

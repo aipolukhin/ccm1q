@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "fold_analysis.h"
 #include "ir_action_codes.h"
 #include "options_file.h"
 
 int item_tree(int);
-int ccm_template_error(char *message);
 extern char str_fold_last[];
 int find_single_occurrence(SdsExpression *node, int);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
@@ -22,7 +22,7 @@ int fold_last(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
   SdsExpression *assignment = (SdsExpression *)item_tree((int)definition);
   SdsExpression *use_tree = (SdsExpression *)item_tree((int)use->context_handle);
   if (!assignment || !use_tree)
-    ccm_template_error(str_fold_last);
+    report_internal_error(str_fold_last);
   SdsExpression *occurrence = (SdsExpression *)find_single_occurrence(use_tree, assignment->value_or_left);
   if (!occurrence || !same_type_class(&occurrence->type_header, &assignment->type_header))
     return 0;

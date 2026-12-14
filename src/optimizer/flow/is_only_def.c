@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_lists.h"
 #include "fold_analysis.h"
 
-int ccm_template_error(char *Source);
 extern char str_is_only_def[];
 extern SdsLoopRecord *current_invariant_loop;
 extern char str_is_only_def_2[];
@@ -16,7 +16,7 @@ int is_only_def(SdsSourceStatement *item)
 
   definition_use = first_live_use(item);
   if ( !definition_use )
-    ccm_template_error(str_is_only_def);
+    report_internal_error(str_is_only_def);
   definition_owner = definition_use->owner_identity;
   for ( related_definition = definition_owner->related_records; related_definition; related_definition = related_definition->next )
   {
@@ -25,6 +25,6 @@ int is_only_def(SdsSourceStatement *item)
   }
   index_chunk = definition_use->record_indices;
   if ( !index_chunk || index_chunk->count != 1 )
-    ccm_template_error(str_is_only_def_2);
+    report_internal_error(str_is_only_def_2);
   return bit_exclusive((int)definition_owner, index_chunk->indices[0], (int)current_invariant_loop->entry_block) != 0;
 }

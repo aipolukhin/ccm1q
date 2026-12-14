@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "label_text.h"
 #include "register_text.h"
 #include "type_queries.h"
@@ -13,7 +14,6 @@ extern SdsExpression *ccm_current_node;
 int ccm_lowest_set_bit(int);
 unsigned int ccm_adjust_constant_bits(int, unsigned char *);
 char *ccm_emit_constant_part(int);
-int ccm_template_error(char *Source);
 extern char ccm_error_wide_constant[];
 char *lib_strcpy(char *Destination, const char *Source);
 extern char ccm_constant_adjust_text[];
@@ -163,7 +163,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
             } else if (modifier != 'b') {
               if (modifier == 'w') {
                 if (node->flags & 8u)
-                  ccm_template_error(ccm_error_wide_constant);
+                  report_internal_error(ccm_error_wide_constant);
                 ccm_emit_constant_part((unsigned int)constant_bits >> 16);
                 ccm_emit_constant_part((ccm1q_u16)constant_bits);
               } else {
@@ -187,7 +187,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
               continue;
             }
             if (node->flags & 8u)
-              ccm_template_error(ccm_error_byte_constant);
+              report_internal_error(ccm_error_byte_constant);
             ccm_emit_constant_part(((unsigned int)constant_bits >> 8) & 255u);
             ccm_emit_constant_part((unsigned char)constant_bits);
           } else if (ccm_header_is_floating(header)) {
@@ -207,7 +207,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
               else if (character == '1')
                 format_number(asm_template_cursor, (unsigned int)float_part_second, 0);
               else
-                ccm_template_error(ccm_error_float_part);
+                report_internal_error(ccm_error_float_part);
               if (character == '0' || character == '1')
                 asm_template_cursor += lib_strlen(asm_template_cursor);
             } else {
@@ -274,7 +274,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
         continue;
       case 'J':
         if (*cursor < '0' || *cursor > '9')
-          ccm_template_error(ccm_error_stack_directive);
+          report_internal_error(ccm_error_stack_directive);
         requested_count = data_pointer_width * (*cursor++ - '0');
         if (!requested_count)
           continue;
@@ -284,7 +284,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
           asm_template_cursor = lib_strchr(asm_template_cursor, 0);
         }
         if (!internal_name_length) {
-          ccm_template_error(ccm_error_missing_internal_name);
+          report_internal_error(ccm_error_missing_internal_name);
           continue;
         }
         saved_diagnostic = backend_save_operand_text(identifier_text);
@@ -301,7 +301,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
             }
             descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&symbol->type_header);
             if (!descriptor)
-              ccm_template_error(ccm_error_descriptor);
+              report_internal_error(ccm_error_descriptor);
             ccm_set_descriptor_count(descriptor, requested_count, identifier_text, 1);
           } else if (symbol->record_class != SDS_SYMBOL_EXTERNAL_DECLARATION ||
                      !(symbol->flags & TEMPLATE_STACK_COUNT_DECLARED) ||
@@ -318,7 +318,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
         ccm_restore_diagnostic_text(identifier_text, saved_diagnostic);
         continue;
       case 'K':
-        ccm_template_error(ccm_error_directive_K);
+        report_internal_error(ccm_error_directive_K);
         continue;
       case 'L':
         requested_count = backend_type_size_bytes(&left_operand_type);
@@ -337,7 +337,7 @@ char *sds_replace(const char *text, int target_region, int skip_quoted_text) {
         continue;
       case 'N':
         if (internal_name)
-          ccm_template_error(ccm_error_duplicate_name);
+          report_internal_error(ccm_error_duplicate_name);
         internal_name = cursor;
         cursor = ccm_skip_fragment(cursor, 0);
         internal_name_length = (unsigned int)(cursor - internal_name);

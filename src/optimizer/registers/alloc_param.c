@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "bitmap.h"
 #include "options_file.h"
 
-int ccm_template_error(char *Source);
 extern char str_alloc_param[];
 int record_allocation(int, char, int);
 int test_and_mark_binding(int);
@@ -25,7 +25,7 @@ int alloc_param(
   if ( source_variable->storage_class == 97 )
   {
     if ( compiler_options.allocate_registers_by_frequency )
-      ccm_template_error(str_alloc_param);
+      report_internal_error(str_alloc_param);
     record_allocation((int)binding, 97, source_variable->storage_value);
     if ( *already_placed )
     {

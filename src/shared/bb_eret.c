@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "flow_blocks.h"
 #include "expression_evaluation.h"
@@ -10,7 +11,6 @@ SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsAction *add_statement_expression(int);
 int return_third(int, int, int);
 SdsAction *append_expression(int, int);
-int ccm_template_error(char *Source);
 extern char str_bb_eret_unexpected_side[];
 int bb_ebcc(ccm1q_expression_view *);
 int bb_beg(void);
@@ -73,7 +73,7 @@ preserve_return_value_during_effects:
     goto preserve_return_value_during_effects;
   }
   if ( return_value->pending_effects )
-    ccm_template_error(str_bb_eret_unexpected_side);
+    report_internal_error(str_bb_eret_unexpected_side);
   false_jump = bb_ebcc((ccm1q_expression_view *)return_value->value_or_left);
   bb_beg();
   bb_eret((SdsExpression *)return_value->flags_or_third);

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_lists.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
@@ -9,7 +10,6 @@ unsigned int *remove_life(unsigned int *, unsigned int *);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-int ccm_template_error(char *source);
 extern char str_remove_lives[];
 int bv_is_sub_null(unsigned int *, unsigned int *);
 int free_bitmap(SdsBitmapChunk *bitmap);
@@ -72,7 +72,7 @@ SdsSourceScopeOwner *remove_lives(void)
                              ? SDS_SYMBOL_REGISTER_OBJECT : SDS_SYMBOL_FRAME_OBJECT;
       variable->storage_value = sds_location_value(location);
       if (!location)
-        ccm_template_error(str_remove_lives);
+        report_internal_error(str_remove_lives);
       variable->location_records = last->next;
     }
     free_bitmap(bindings);

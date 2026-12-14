@@ -447,6 +447,8 @@ struct SdsExpression
     unsigned int value_or_left;
     SdsExpression *left_operand;
     unsigned int constant_word;
+    unsigned int register_id;
+    unsigned int condition_code;
   };
   union {
     unsigned int high_word_or_right;
@@ -454,6 +456,9 @@ struct SdsExpression
   };
   union {
     unsigned int flags_or_third;
+    unsigned int comparison_options;
+    unsigned int logical_not_options;
+    unsigned int argument_stack_bytes;
     SdsExpression *third_operand;
   };
   union {

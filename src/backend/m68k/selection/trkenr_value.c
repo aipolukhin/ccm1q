@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "register_text.h"
 #include "driver_streams.h"
@@ -6,7 +7,6 @@
 #include "options_file.h"
 #include "compiler_operators.h"
 
-int ccm_template_error(char *Source);
 extern char str_trkenr[];
 extern SdsReuseEntry *reuse_entries;
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
@@ -25,7 +25,7 @@ SdsExpression *trkenr_value(int register_node)
 
   node_words = (unsigned int *)register_node;
   if ( ((const SdsExpression *)register_node)->opcode != EXPR_REGISTER )
-    ccm_template_error(str_trkenr);
+    report_internal_error(str_trkenr);
   node_register = node_words[7];
   copy_type_header(&node_type, node_words);
   for ( entry = reuse_entries; ; entry = entry->next )

@@ -1,10 +1,10 @@
 /* Copies an implicit object expression after checking it is safe to evaluate again. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "options_file.h"
 
 int has_side_effects(int);
-char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_cpythis[];
 SdsExpression *cxx_copy_stable_object_expression(const void *object_expression)
 {
@@ -18,5 +18,5 @@ SdsExpression *cxx_copy_stable_object_expression(const void *object_expression)
   if ( !has_effects )
     return copy_expression_tree(object_expression);
   /* Internal diagnostic 0x229 terminates through the compiler exit routine. */
-  ccm_template_error(str_cpythis);
+  report_internal_error(str_cpythis);
 }

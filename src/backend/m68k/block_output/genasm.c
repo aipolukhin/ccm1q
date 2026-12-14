@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "label_text.h"
 #include "register_text.h"
@@ -11,7 +12,6 @@ extern char asm_base_label_prefix[];
 char *format_number(char *offset_text, unsigned int, int);
 extern char asm_negative_offset_sign[];
 extern int ccm_adjusted_negative_constant;
-int ccm_template_error(char *Source);
 extern char str_genasm_bad_symbol[];
 extern char str_genasm_bad_type[];
 int lib_flsbuf(int Ch, FILE *File);
@@ -94,13 +94,13 @@ int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
           genasm_put_raw(register_name, &any_written, &line_begun, piece_raw_mode);
           break;
         default:
-          ccm_template_error(str_genasm_bad_symbol);
+          report_internal_error(str_genasm_bad_symbol);
           break;
       }
     }
     else
     {
-      ccm_template_error(str_genasm_bad_type);
+      report_internal_error(str_genasm_bad_type);
     }
   }
   if ( line_begun )

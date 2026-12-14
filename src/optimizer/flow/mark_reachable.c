@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
-int ccm_template_error(char *Source);
 extern char str_bad_block_exit[];
 void mark_reachable(unsigned int *block_address)
 {
@@ -38,7 +38,7 @@ void mark_reachable(unsigned int *block_address)
         }
         break;
       default:
-        ccm_template_error(str_bad_block_exit);
+        report_internal_error(str_bad_block_exit);
         break;
     }
   }

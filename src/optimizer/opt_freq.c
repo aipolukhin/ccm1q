@@ -1,6 +1,7 @@
 /* Query available assignments
  * over the lifetime bitmap when the descriptor has a nonzero context count. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "statement_allocation.h"
 #include "flow_lists.h"
@@ -26,7 +27,6 @@ SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 int record_allocation(int, char, int);
 int ccm_source_lookup(SdsSourceVariableAnalysis *source_variable, int require_register_lookup, int force_policy);
 extern char has_inline_asm;
-int ccm_template_error(char *Source);
 extern char str_opt_freq_no_obj_ndx[];
 long long avail_asn(void *selection_bitmap, int reset_event_flags);
 int mark_frame_lives(int, int);
@@ -147,7 +147,7 @@ void opt_freq(void *phase_graph)
     {
       parameter_owner = find_source_object_owner(source_variable);
       if ( !parameter_owner )
-        ccm_template_error(str_opt_freq_no_obj_ndx);
+        report_internal_error(str_opt_freq_no_obj_ndx);
       if ( source_variable->storage_class != 102 )
         parameter_owner->owner_flags |= SDS_OWNER_AUTO_ADDRESS;
       for ( frame_parameter_binding = parameter_owner->first_binding;
@@ -182,7 +182,7 @@ void opt_freq(void *phase_graph)
     else if ( (source_variable->flags & 0x100) != 0 && source_variable->storage_class != 97 )
     {
       if ( source_variable->storage_class != 96 && source_variable->storage_class != 102 )
-        ccm_template_error(str_opt_freq_bad_locvar);
+        report_internal_error(str_opt_freq_bad_locvar);
       if ( ((compiler_options.allocate_registers_by_frequency == 0 ? 2 : 0x20000) & local_variable->flags) != 0
         || has_inline_asm
         || compiler_options.scope_owner_limit && compiler_options.scope_owner_limit <= (unsigned int)(owner_ordinal_count + 1) )
@@ -233,7 +233,7 @@ void opt_freq(void *phase_graph)
             {
               address_taken_variable = source_variable;
               if ( source_variable->storage_class != 96 )
-                ccm_template_error(str_bad_objn_address);
+                report_internal_error(str_bad_objn_address);
               if ( (local_owner->owner_flags & SDS_OWNER_ADDRESS_EXPRESSION) != 0
                 || !ccm_source_lookup(source_variable, 0, 0)
                 || !alloc_reg_scope(source_variable) )

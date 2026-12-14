@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -11,7 +12,6 @@
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
 int item_tree(int);
 extern char backend_normalized_opcodes[];
-int ccm_template_error(char *message);
 extern char str_fold_constants_bad_aop[];
 int lib_printf(const char *format, ...);
 extern char str_folding_constant_0[];
@@ -69,7 +69,7 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
           break;
       }
       if (normalized_opcode >= EXPRESSION_OPCODE_COUNT)
-        ccm_template_error(str_fold_constants_bad_aop);
+        report_internal_error(str_fold_constants_bad_aop);
 
       SdsTypeHeader constant_type = assigned_constant->type_header;
       SdsExpression *right_copy = copy_expression_tree((SdsExpression *)tree->high_word_or_right);

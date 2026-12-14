@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "frontend_scope.h"
 #include "ir_action_codes.h"
 
@@ -7,7 +8,6 @@ extern unsigned int statement_count;
 int bv_count_bits(unsigned int *);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-int ccm_template_error(char *Source);
 extern char str_find_scopes_6[];
 extern char str_find_scopes_unknown_action[];
 SdsBasicBlock *find_scopes(SdsBasicBlock *first_block)
@@ -90,7 +90,7 @@ SdsBasicBlock *find_scopes(SdsBasicBlock *first_block)
             scope = scope->parent;
             scope->next_child = next_sibling;
             if ( !scope )
-              ccm_template_error(str_find_scopes_6);
+              report_internal_error(str_find_scopes_6);
             parent_bitmap = scope->statements;
             bv_or(parent_bitmap, bitmap);
             bitmap = parent_bitmap;
@@ -98,7 +98,7 @@ SdsBasicBlock *find_scopes(SdsBasicBlock *first_block)
           }
           break;
         default:
-          ccm_template_error(str_find_scopes_unknown_action);
+          report_internal_error(str_find_scopes_unknown_action);
           break;
       }
     }

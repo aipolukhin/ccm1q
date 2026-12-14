@@ -1,12 +1,12 @@
 /* Clone an expression form after resolving addressing forms that require rewriting,
  * subject to tracking mode. */
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 
 SdsExpression *backend_copy_expression_node(const void *);
-int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 extern int clone_dependency_mask;
 extern unsigned int register_masks[24];
 SdsExpression *trkenr_value(int);

@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 
-int ccm_template_error(char *Source);
 extern char str_repl_param[];
 extern int frame_link_bytes;
 void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
@@ -38,7 +38,7 @@ void repl_param(SdsAction *parameter_context)
   context = parameter_context;
   source_analysis = (SdsSourceVariableAnalysis *)parameter_context->payload;
   if ( !source_analysis )
-    ccm_template_error(str_repl_param);
+    report_internal_error(str_repl_param);
   if ( frame_pointer_mode == SDS_FRAME_STACK_BYTE_DISPLACEMENT || frame_pointer_mode == SDS_FRAME_STACK_WORD_DISPLACEMENT )
     source_analysis->parameter_offset -= frame_link_bytes;
   if ( source_analysis->storage_class == 102 )
@@ -53,7 +53,7 @@ void repl_param(SdsAction *parameter_context)
   parameter_analysis = source_analysis;
   next = context->next;
   if ( !next )
-    ccm_template_error(str_repl_param_2);
+    report_internal_error(str_repl_param_2);
   entry_action = next;
   next->source_statement = 0;
   if ( location_class[0] )

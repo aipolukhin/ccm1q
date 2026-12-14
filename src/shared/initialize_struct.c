@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "bit_field_layout.h"
@@ -8,7 +9,6 @@
 #include "options_file.h"
 #include "symbol_kinds.h"
 
-int ccm_template_error(char *Source);
 extern char str_initstr[];
 int accept_left_brace(void);
 void initialize_scalar(SdsTypeHeader *);
@@ -67,7 +67,7 @@ void initialize_struct(SdsTypeHeader *struct_type)
   pending_word = 0;
   pending_word_bytes = 0;
   if ( type_base_code(struct_type) != 10 )
-    ccm_template_error(str_initstr);
+    report_internal_error(str_initstr);
   braced = accept_left_brace();
   if ( compiler_options.dialect && !braced && types_assignable(struct_type, (unsigned int *)(initializer_symbol + 24), 1) )
   {
@@ -101,7 +101,7 @@ void initialize_struct(SdsTypeHeader *struct_type)
           }
         }
         if ( member->payload != data_offset )
-          ccm_template_error(str_initstr_bckwrd);
+          report_internal_error(str_initstr_bckwrd);
         copy_type_header(&member_type, &cursor->type_header.kind_qualifiers);
         if ( header_is_bit_field(&member_type) )
         {
@@ -163,9 +163,9 @@ void initialize_struct(SdsTypeHeader *struct_type)
       }
     }
     if ( next_member_offset != data_offset )
-      ccm_template_error(str_initstr_bckwrd);
+      report_internal_error(str_initstr_bckwrd);
     if ( pending_word_bytes )
-      ccm_template_error(str_initstr_field);
+      report_internal_error(str_initstr_field);
     close_initializer_braces(braced);
   }
 }

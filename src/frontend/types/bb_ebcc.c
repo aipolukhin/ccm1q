@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "flow_blocks.h"
 #include "expression_evaluation.h"
@@ -7,7 +8,6 @@
 #include "ir_action_codes.h"
 
 SdsAction *append_expression(int, int);
-int ccm_template_error(char *Source);
 extern char str_bb_ebcc_unexpected_side[];
 int bb_beg(void);
 int ccm1q_record_existing(int);
@@ -56,7 +56,7 @@ int bb_ebcc(ccm1q_expression_view *condition)
   else if ( condition_opcode == EXPR_CONDITIONAL || condition_opcode == EXPR_CONDITIONAL_EFFECTS )
   {
     if ( condition->pending_effects )
-      ccm_template_error(str_bb_ebcc_unexpected_side);
+      report_internal_error(str_bb_ebcc_unexpected_side);
     test_jump = bb_ebcc((ccm1q_expression_view *)condition->value_or_left);
     bb_beg();
     else_jump = bb_ebcc((ccm1q_expression_view *)condition->third_or_mode);
@@ -81,7 +81,7 @@ int bb_ebcc(ccm1q_expression_view *condition)
       eval_en((SdsExpression *)condition);
     hoisted_condition = hoist_comma_effects(&current_block, (SdsExpression *)condition, EXPR_VOID);
     if ( !hoisted_condition )
-      ccm_template_error(str_bb_ebcc);
+      report_internal_error(str_bb_ebcc);
     if ( constant_condition(hoisted_condition, &constant_value) )
     {
       if ( split_off_effects )

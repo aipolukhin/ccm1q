@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "scanner_tokens.h"
 #include "options_file.h"
 
-int ccm_template_error(char *Source);
 extern char str_initary[];
 unsigned int base_type_is_array(SdsTypeHeader *);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -44,7 +44,7 @@ int initialize_array(SdsTypeHeader *array_type)
 
   open_bound = 0;
   if ( !base_type_is_array(array_type) )
-    ccm_template_error(str_initary);
+    report_internal_error(str_initary);
   ccm_header_base_step(array_type, &element_type);
   element_bytes = backend_type_size_bytes(&element_type);
   remaining = ccm_header_mode_word(array_type);

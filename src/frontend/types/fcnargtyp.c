@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-int ccm_template_error(char *Source);
 extern char str_fcnargtyp_no_barg1[];
 extern char str_fcnargtyp_no_barg2[];
 int descriptor_class_code(int);
@@ -26,9 +26,9 @@ SdsTypeHeader *fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *second_heade
   first_descriptor = (const SdsFunctionDescriptor *)ccm_function_descriptor(type_header);
   descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(second_header);
   if ( !first_descriptor )
-    ccm_template_error(str_fcnargtyp_no_barg1);
+    report_internal_error(str_fcnargtyp_no_barg1);
   if ( !descriptor )
-    ccm_template_error(str_fcnargtyp_no_barg2);
+    report_internal_error(str_fcnargtyp_no_barg2);
   first_descriptor_word = first_descriptor->flags_and_parameter_count;
   first_class = descriptor_class_code(first_descriptor_word);
   second_word = descriptor->flags_and_parameter_count;
@@ -48,7 +48,7 @@ SdsTypeHeader *fcnargtyp(SdsTypeHeader *type_header, SdsTypeHeader *second_heade
     case 14:
     case 38:
     case 62:
-      ccm_template_error(str_fcnargtyp_xxxcbp);
+      report_internal_error(str_fcnargtyp_xxxcbp);
       goto keep_original_argument_type;
     case 7:
       descriptor->flags_and_parameter_count &= ~2u;
@@ -115,7 +115,7 @@ keep_original_argument_type:
       result = type_header;
       break;
     default:
-      result = (SdsTypeHeader *)ccm_template_error(str_fcnargtyp_bad_category);
+      report_internal_error(str_fcnargtyp_bad_category);
       break;
   }
   return result;

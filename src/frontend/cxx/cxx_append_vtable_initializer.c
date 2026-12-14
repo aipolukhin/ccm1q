@@ -1,5 +1,6 @@
 /* Finds the table symbol and adds an assignment of its address to the class virtual table pointer. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "cxx_parse_state.h"
 #include "compiler_operators.h"
@@ -7,7 +8,6 @@
 
 SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_vtp_set[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
@@ -55,7 +55,7 @@ int cxx_append_vtable_initializer(
     goto find_virtual_method;
   cursor = next_base_class_record(class_record);
   if ( !cursor )
-    ccm_template_error(str_vtp_set);
+    report_internal_error(str_vtp_set);
   base_class = (SdsSymbol *)ccm_function_descriptor(&cursor->type_header);
   if ( cxx_append_vtable_initializer(table_owner, base_class, cursor, object_expression, assignments) )
     return 1;

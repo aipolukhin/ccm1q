@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "statement_allocation.h"
 
-int ccm_template_error(char *message);
 extern char update_statement_allocation_message[];
 
 unsigned int update_statement_allocation(const SdsSourceStatement *statement,
@@ -11,7 +11,7 @@ unsigned int update_statement_allocation(const SdsSourceStatement *statement,
   SdsStatementAllocationChunk *chunk = statement_allocation_chunk_at(&index);
 
   if (!chunk)
-    ccm_template_error(update_statement_allocation_message);
+    report_internal_error(update_statement_allocation_message);
   SdsStatementAllocation *entry = &chunk->entries[index];
   entry->registers |= registers;
   if (entry->frame_offset > frame_offset) {

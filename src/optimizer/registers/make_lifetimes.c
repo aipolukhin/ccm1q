@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cost_order.h"
 #include "options_file.h"
 
-int ccm_template_error(char *Source);
 extern char str_make_lifetimes[];
 extern char str_make_lifetimes_inv[];
 int make_lifetimes(SdsSourceFlowBlock *first_block)
@@ -40,7 +40,7 @@ int make_lifetimes(SdsSourceFlowBlock *first_block)
               while ( variant_binding && variant_binding->redirect_binding )
                 variant_binding = variant_binding->redirect_binding;
               if ( !variant_binding )
-                ccm_template_error(str_make_lifetimes);
+                report_internal_error(str_make_lifetimes);
               k->variant_binding = variant_binding;
               variant_binding->occurrence_count += multiplicity;
               variant_binding->weighted_occurrence_count += weight_or_dominator_rank * multiplicity;
@@ -51,7 +51,7 @@ int make_lifetimes(SdsSourceFlowBlock *first_block)
               while ( invariant_binding && invariant_binding->redirect_binding )
                 invariant_binding = invariant_binding->redirect_binding;
               if ( !invariant_binding )
-                ccm_template_error(str_make_lifetimes_inv);
+                report_internal_error(str_make_lifetimes_inv);
               k->invariant_binding = invariant_binding;
               invariant_binding->occurrence_count += multiplicity;
               invariant_binding->weighted_occurrence_count += weight_or_dominator_rank * multiplicity;

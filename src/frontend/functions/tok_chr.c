@@ -1,12 +1,12 @@
 /* Resume the literal decoder across the token's continuation cells. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 
 int decode_string_char(char **cursor, char *end_flag);
 extern char *token_literal_cursor;
 extern char string_escape_overflow;
 extern const SdsTokenTextFragment *token_literal_next_cell;
-char ccm_template_error(char *message);
 extern char str_tok_chr[];
 int tok_chr(char *end_flag, char *overflow_flag)
 {
@@ -20,7 +20,7 @@ int tok_chr(char *end_flag, char *overflow_flag)
 
         if (!token_literal_next_cell)
         {
-            ccm_template_error(str_tok_chr);
+            report_internal_error(str_tok_chr);
             return decoded_character;
         }
         token_literal_cursor = (char *)token_literal_next_cell->text;

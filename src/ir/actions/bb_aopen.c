@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "ir_actions.h"
 #include "ir_action_codes.h"
 
 size_t lib_strlen(const char *Str);
-int ccm_template_error(char *Source);
 extern char str_bb_aopen[];
 char *lib_strcpy(char *Destination, const char *Source);
 SdsAction **alloc_action(SdsAction **output);
@@ -19,7 +19,7 @@ SdsAction *bb_aopen(char *text)
 
   text_size = lib_strlen(text) + 1;
   if ( text_size > 1026 )
-    ccm_template_error(str_bb_aopen);
+    report_internal_error(str_bb_aopen);
   lib_strcpy(text_copy, text);
   alloc_action(&output);
   action = output;

@@ -1,5 +1,6 @@
 /* Adjust a class pointer, reference, or member pointer for a base conversion. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -25,7 +26,6 @@ int derivation_kind_at(SdsTypeHeader *type_header, int index);
 int derivation_has_kind8(SdsTypeHeader *type_header);
 extern char str_cannot_convert_virtual_base_to_d[];
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
-int ccm_template_error(char *Source);
 extern char str_cxxcast_base[];
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int has_side_effects(int);
@@ -195,7 +195,7 @@ invalid_member_pointer_conversion:
               &fixed_offset,
               &virtual_pointer_offset);
       if ( nonvirtual_offset == -1 )
-        ccm_template_error(str_cxxcast_base);
+        report_internal_error(str_cxxcast_base);
       if ( fixed_offset != -1 || nonvirtual_offset )
       {
         /* Evaluate a shared pointer operand once before the null test and adjustment. */

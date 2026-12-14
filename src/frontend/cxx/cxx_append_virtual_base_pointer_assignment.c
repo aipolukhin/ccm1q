@@ -1,5 +1,6 @@
 /* Builds and appends the virtual base pointer assignment at the computed subobject offset. */
 #include "cxx_record_types.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -8,7 +9,6 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsSymbol *cxx_find_virtual_base_member(SdsSymbol *descriptor, SdsSymbol *base_type);
-char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_vbp_set[];
 void append_expression_sequence(SdsExpression **, SdsExpression *);
 void cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chain, SdsExpression *object_expression, SdsSymbol *descriptor, const SdsTypeHeader *virtual_base_type_header, unsigned int byte_offset)
@@ -33,7 +33,7 @@ void cxx_append_virtual_base_pointer_assignment(SdsExpression **initializer_chai
   virtual_base_type = (SdsSymbol *)ccm_function_descriptor(&type_header);
   virtual_base_member = cxx_find_virtual_base_member(descriptor, virtual_base_type);
   if ( !virtual_base_member )
-    ccm_template_error(str_vbp_set);
+    report_internal_error(str_vbp_set);
   member_offset = virtual_base_member->payload;
   member_offset_object = cxx_copy_stable_object_expression(object_expression);
   base_pointer_value = (SdsExpression *)cxx_make_offset_argument_pair(member_offset_object, member_offset, &type_header);

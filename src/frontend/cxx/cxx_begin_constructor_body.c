@@ -1,5 +1,6 @@
 /* Emit allocation and ordered virtual-base, direct-base, vtable, and member initialization before the constructor body. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "flow_blocks.h"
@@ -34,7 +35,6 @@ int lib_strcmp(const char *left, const char *right);
 int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 int cxx_build_subobject_constructor(SdsTypeHeader *source, SdsSymbol *member_record, SdsSymbol *base_record, int constructor_mode);
 void append_expression_sequence(SdsExpression **sequence, SdsExpression *expression);
-char ccm_template_error(char *message) __attribute__((noreturn));
 SdsExpression *make_conditional(unsigned char *condition, SdsExpression *first_value, SdsExpression *second_value);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 SdsExpression *cxx_build_vtable_initializers(SdsSymbol *class_record, SdsExpression *object);
@@ -167,7 +167,7 @@ static SdsExpression *virtual_base_initialization(SdsSymbol *this_symbol, SdsExp
 
     SdsSymbol *constructor_flags = this_symbol->next;
     if (constructor_flags->record_class != SDS_SYMBOL_FRAME_OBJECT || lib_strcmp(constructor_flags->name, str_ctor))
-        ccm_template_error(str_ctorbgn);
+        report_internal_error(str_ctorbgn);
     SdsExpression *flags_value = constructor_this_value(constructor_flags);
     class_type->kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
     class_type->derivation_count = 0;

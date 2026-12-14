@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -11,40 +12,37 @@ unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 extern int low_bit_masks[34];
 SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *type_header, SdsTypeHeader *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
-int crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
-int test_bit_field(int test_node, int crunch_flags)
+int test_bit_field(SdsExpression *test_node, int crunch_flags)
 {
   int container_bits;
   SdsTypeHeader *mask_constant;
   SdsExpression *masked;
-  unsigned char *not_masked;
+  SdsExpression *negated_test;
   int field_bits;
   SdsTypeHeader *field_operand;
   SdsTypeHeader container_type;
-  SdsTypeHeader *field_view;
   int field_shift;
   SdsExpression *truth_value;
 
-  if ( ((const SdsExpression *)test_node)->opcode != EXPR_TEST_VALUE )
+  if ( test_node->opcode != EXPR_TEST_VALUE )
     return 0;
-  field_operand = &((SdsExpression *)((SdsExpression *)test_node)->value_or_left)->type_header;
-  field_view = field_operand;
+  field_operand = &test_node->left_operand->type_header;
   if ( !header_is_bit_field(field_operand) )
     return 0;
-  field_bits = backend_type_size_bytes(field_view);
-  container_type.kind_qualifiers = bit_field_kind_code(field_view);
+  field_bits = backend_type_size_bytes(field_operand);
+  container_type.kind_qualifiers = bit_field_kind_code(field_operand);
   container_type.derivation_count = 0;
   container_bits = 8 * ccm_type_widths[container_type.kind_qualifiers & CCM1Q_TYPE_BASE_MASK];
-  field_shift = container_bits - (field_bits + (unsigned char)(ccm_header_mode_word(field_view) >> 16));
+  field_shift = container_bits - (field_bits + (unsigned char)(ccm_header_mode_word(field_operand) >> 16));
   copy_type_header(field_operand, &container_type);
   mask_constant = (SdsTypeHeader *)make_typed_constant(low_bit_masks[field_bits] << field_shift, &container_type);
   masked = make_bitwise_expression(EXPR_BITWISE_AND, field_operand, mask_constant);
   truth_value = backend_convert_expression_type(masked, &container_type);
-  not_masked = (unsigned char *)make_logical_not(truth_value);
-  truth_value = make_logical_not(not_masked);
-  copy_type_header(&container_type, (unsigned int *)test_node);
-  copy_expression_record((ccm1q_expression_view *)test_node, (const ccm1q_expression_view *)truth_value);
-  copy_type_header((unsigned int *)test_node, &container_type);
-  crunch((ccm1q_expression_view *)test_node, 0, crunch_flags, 0, 0, 0);
+  negated_test = make_logical_not(truth_value);
+  truth_value = make_logical_not(negated_test);
+  copy_type_header(&container_type, &test_node->type_header);
+  copy_expression_record(test_node, truth_value);
+  copy_type_header(&test_node->type_header, &container_type);
+  crunch(test_node, 0, crunch_flags, 0, 0, 0);
   return 1;
 }

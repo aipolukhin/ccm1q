@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-char ccm_template_error(char *message);
 void out_token(unsigned int *token)
 {
     (void)token;
-    ccm_template_error("out_token");
+    report_internal_error("out_token");
 }

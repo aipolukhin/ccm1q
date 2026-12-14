@@ -1,5 +1,6 @@
 /* Print an action using the payload layout of its action kind. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "driver_regions.h"
 #include "ir_action_codes.h"
 
@@ -10,7 +11,6 @@ int print_action_source_record(FILE *, const SdsSourceStatement *);
 int print_record_allocation(FILE *, const char *, void *);
 int dump_expression_node(int);
 char *format_dump_symbol_class(char *, char);
-char ccm_template_error(const char *);
 int dump_block_action(FILE *, const SdsAction *, const SdsBasicBlock *);
 
 int dump_block_action(FILE *stream, const SdsAction *action,
@@ -111,7 +111,7 @@ int dump_block_action(FILE *stream, const SdsAction *action,
         }
         break;
     default:
-        ccm_template_error("unknown action - 1");
+        report_internal_error("unknown action - 1");
         break;
     }
     return lib_fprintf(stream, "\n");

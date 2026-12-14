@@ -1,12 +1,12 @@
 /* Collect references used by a candidate expression. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "subexpression_analysis.h"
 #include "compiler_operators.h"
 
 SdsSubexpressionReference *push_oref_pair(SdsSubexpression *candidate, SdsSourceUseRecord *reference);
 SdsSubexpressionReference *copy_orefs(SdsSubexpression *candidate, const SdsSubexpressionOccurrence *occurrence);
 
-char ccm_template_error(char *message);
 extern char str_add_orefs[];
 
 void add_orefs(SdsSubexpression *candidate, SdsExpression *expression)
@@ -34,6 +34,6 @@ void add_orefs(SdsSubexpression *candidate, SdsExpression *expression)
   }
   else if (opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS)
   {
-    ccm_template_error(str_add_orefs);
+    report_internal_error(str_add_orefs);
   }
 }

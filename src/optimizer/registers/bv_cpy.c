@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-int ccm_template_error(char *Source);
 extern char str_bv_cpy_svect[];
 extern char str_bv_cpy_count[];
 extern char str_bv_cpy_dvect[];
@@ -11,14 +11,14 @@ void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source)
   while ( destination )
   {
     if ( !source )
-      ccm_template_error(str_bv_cpy_svect);
+      report_internal_error(str_bv_cpy_svect);
     if ( source->word_count != destination->word_count )
-      ccm_template_error(str_bv_cpy_count);
+      report_internal_error(str_bv_cpy_count);
     for ( i = 0; destination->word_count > i; ++i )
       destination->words[i] = source->words[i];
     destination = destination->next;
     source = source->next;
   }
   if ( source )
-    ccm_template_error(str_bv_cpy_dvect);
+    report_internal_error(str_bv_cpy_dvect);
 }

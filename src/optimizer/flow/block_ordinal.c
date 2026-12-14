@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-int ccm_template_error(char *Source);
 extern char str_too_many_blocks[];
 extern int block_ordinal_count;
 int block_ordinal(int block)
@@ -9,7 +9,7 @@ int block_ordinal(int block)
   if ( source->dominator_index != (unsigned int)-1 )
     return source->dominator_index;
   if ( (unsigned int)(block_ordinal_count + 1) >= 0xFFFFFFFE )
-    ccm_template_error(str_too_many_blocks);
+    report_internal_error(str_too_many_blocks);
   append_index_entry(&block_handle_chunks, (void *)block);
   return block_ordinal_count++;
 }

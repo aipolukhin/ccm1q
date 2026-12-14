@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
-int ccm_template_error(char *Source);
 extern char str_is_mem_exit[];
 extern char str_is_mem_exit_2[];
 int is_mem_exit(int block_address)
@@ -13,12 +13,12 @@ int is_mem_exit(int block_address)
   switch ( block->branch_kind )
   {
     case SDS_BRANCH_NONE:
-      ccm_template_error(str_is_mem_exit);
+      report_internal_error(str_is_mem_exit);
       return 0;
     case SDS_BRANCH_FALL_THROUGH:
       if ( !block->next )
       {
-        ccm_template_error(str_is_mem_exit_2);
+        report_internal_error(str_is_mem_exit_2);
         return 0;
       }
       return (block->next->flags & SDS_BLOCK_MARKED_LOOP_MEMBER) == 0;

@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-int ccm_template_error(char *Source);
 extern char str_bv_is_and_null_svect[];
 extern char str_bv_is_and_null_count[];
 extern char str_bv_is_and_null_dvect[];
@@ -12,10 +12,10 @@ int bv_is_and_null(const SdsBitmapChunk *first, const SdsBitmapChunk *second)
   while ( first )
   {
     if ( !second )
-      ccm_template_error(str_bv_is_and_null_svect);
+      report_internal_error(str_bv_is_and_null_svect);
     word_count = first->word_count;
     if ( second->word_count != word_count )
-      ccm_template_error(str_bv_is_and_null_count);
+      report_internal_error(str_bv_is_and_null_count);
     for ( i = 0; word_count > i; ++i )
     {
       if ( (second->words[i] & first->words[i]) != 0 )
@@ -25,6 +25,6 @@ int bv_is_and_null(const SdsBitmapChunk *first, const SdsBitmapChunk *second)
     second = second->next;
   }
   if ( second )
-    ccm_template_error(str_bv_is_and_null_dvect);
+    report_internal_error(str_bv_is_and_null_dvect);
   return 1;
 }

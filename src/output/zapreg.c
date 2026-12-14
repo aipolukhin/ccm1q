@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "register_text.h"
 
 char *lib_strchr(const char *Str, int Val);
-char ccm_template_error(char *Source);
 extern char str_zapreg_zap_bad_partition[];
 char *copy_register_name(const char *source, size_t count, char *destination, int buffer_size);
 size_t lib_strlen(const char *Str);
@@ -26,7 +26,7 @@ int zapreg(const char *text)
   {
     close = lib_strchr(++name, 125);
     if ( !close )
-      ccm_template_error(str_zapreg_zap_bad_partition);
+      report_internal_error(str_zapreg_zap_bad_partition);
     name = copy_register_name(name, close - name, name_copy, 20);
   }
   else

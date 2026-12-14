@@ -1,8 +1,8 @@
 /* Form an identity key from the opcode and the leaf value or child keys. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 
-int ccm_template_error(char *message);
 extern char str_hashen[];
 
 unsigned int ccm_expression_identity(const SdsExpression *tree)
@@ -28,7 +28,7 @@ unsigned int ccm_expression_identity(const SdsExpression *tree)
         key += tree->value_or_left + tree->high_word_or_right;
         break;
       default:
-        ccm_template_error(str_hashen);
+        report_internal_error(str_hashen);
         break;
     }
     return key;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -20,7 +21,6 @@ extern char has_inline_asm;
 SdsExpression *make_symbol_value(SdsDerivationEntry *, SdsTypeHeader *, int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 extern SdsTypeHeader function_type;
-int ccm_template_error(char *Source);
 extern char str_opt_recur_no_barg[];
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsExpression *make_variable_node(int);
@@ -86,7 +86,7 @@ int opt_recur(SdsSourceFlowBlock *flow_block, SdsAction *before_action, SdsExpre
     return 0;
   function_descriptor = (SdsSymbol *)ccm_function_descriptor(&function_type);
   if ( !function_descriptor )
-    ccm_template_error(str_opt_recur_no_barg);
+    report_internal_error(str_opt_recur_no_barg);
   cursor = function_descriptor;
   for ( formal_count = 0; ; ++formal_count )
   {

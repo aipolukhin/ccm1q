@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "options_file.h"
@@ -13,7 +14,6 @@ int is_reference_expression(int);
 SdsExpression *make_conditional(unsigned char *, SdsExpression *, SdsExpression *);
 SdsExpression *make_binary_expression(int opcode, SdsExpression *left, SdsExpression *right);
 SdsExpression *make_comparison_expression(int opcode, SdsExpression *left, SdsExpression *right);
-int ccm_template_error(char *message);
 extern char str_eval_en_unknown_binary_op[];
 SdsExpression *make_negate(SdsExpression *node);
 SdsExpression *make_complement(SdsExpression *node);
@@ -67,7 +67,7 @@ int eval_en(SdsExpression *tree)
       case 40:
         return 0;
       default:
-        ccm_template_error(str_eval_en_unknown_unary_op);
+        report_internal_error(str_eval_en_unknown_unary_op);
         return 0;
     }
   }
@@ -129,7 +129,7 @@ int eval_en(SdsExpression *tree)
       case EXPR_INCREMENT_IN_PLACE:
         return 0;
       default:
-        ccm_template_error(str_eval_en_unknown_binary_op);
+        report_internal_error(str_eval_en_unknown_binary_op);
         return 0;
     }
   }

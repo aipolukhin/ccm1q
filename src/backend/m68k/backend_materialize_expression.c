@@ -1,5 +1,6 @@
 /* Materialize an operand in a frame slot when it cannot remain in its register. */
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "compiler_operators.h"
@@ -12,7 +13,6 @@ SdsSpillBookkeeping *new_open_spill(void);
 SdsExpression *backend_copy_expression_node(const void *);
 int select_section(int);
 int begin_drop_region(void);
-int crunch(int, int, int, int *, int, int *);
 int end_drop_region(void);
 int spill_record_set(SdsSpillBookkeeping *record, int before_position, int after_position, int stack_offset, int stack_delta);
 unsigned int ccm_release_register(int);
@@ -61,7 +61,7 @@ void backend_materialize_expression(SdsExpression *node, int mode)
       copy_expression_record(node, spill_assignment);
       select_section(0);
       before_position = begin_drop_region();
-      crunch((int)node, 0, 80, 0, 0, 0);
+      crunch(node, 0, 80, 0, 0, 0);
       delta_argument = stack_delta;
       drop_end_position = end_drop_region();
       spill_record_set(record, before_position, drop_end_position, stack_offset, delta_argument);

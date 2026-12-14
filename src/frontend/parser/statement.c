@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -55,7 +56,6 @@ char ccm_pragma_warning(char *Source);
 extern char no_effect_warning;
 int expect_token(int);
 int cxx_declaration_follows(int, int);
-int ccm_template_error(char *Source);
 extern char str_blknest[];
 int compound_statement(int);
 int scope_bytes_above(int);
@@ -1204,7 +1204,7 @@ static unsigned int parse_switch_statement(unsigned int statement_flags)
   else
   {
     if ( ++block_nesting_depth == 64 )
-      ccm_template_error(str_blknest_2);
+      report_internal_error(str_blknest_2);
     scope_initializer_counts[block_nesting_depth] = 0;
     body_flags = statement((switch_flags & (SDS_PARSE_NO_ACTIONS | SDS_PARSE_ALLOW_CONTINUE))
                            | SDS_PARSE_CONTROLLED_STATEMENT | SDS_STATEMENT_UNREACHABLE
@@ -1450,7 +1450,7 @@ unsigned int statement(int parse_flags)
       unget_token();
       enter_block_scope(1);
       if (++block_nesting_depth == 64)
-        ccm_template_error(str_blknest);
+        report_internal_error(str_blknest);
       result_flags = compound_statement(statement_flags);
       --block_nesting_depth;
       leave_block_scope(1);

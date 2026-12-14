@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "compiler_operators.h"
 #include "expression_splitting.h"
 #include "ir_action_codes.h"
 
-int ccm_template_error(char *Source);
 extern char str_split_calls_1_bad_action[];
 extern char str_split_calls_1[];
 extern char str_split_calls_1_bad_action_3[];
@@ -51,7 +51,7 @@ int split_calls(SdsSourceFlowBlock *block)
           break;
         case SDS_ACTION_BIND_TEMPORARY:
         case SDS_ACTION_ASSIGN_PARAMETER:
-          ccm_template_error(str_split_calls_1_bad_action);
+          report_internal_error(str_split_calls_1_bad_action);
           break;
         case SDS_ACTION_BLOCK_TAIL:
           switch ( block->branch_kind )
@@ -71,7 +71,7 @@ int split_calls(SdsSourceFlowBlock *block)
               *exit_tree = *split_exit;
               break;
             default:
-              ccm_template_error(str_split_calls_1);
+              report_internal_error(str_split_calls_1);
               break;
           }
           break;
@@ -105,7 +105,7 @@ int split_calls(SdsSourceFlowBlock *block)
               break;
             case SDS_ACTION_BIND_TEMPORARY:
             case SDS_ACTION_ASSIGN_PARAMETER:
-              ccm_template_error(str_split_calls_1_bad_action_3);
+              report_internal_error(str_split_calls_1_bad_action_3);
               break;
             case SDS_ACTION_BLOCK_TAIL:
               switch ( block->branch_kind )
@@ -130,7 +130,7 @@ int split_calls(SdsSourceFlowBlock *block)
                   }
                   break;
                 default:
-                  ccm_template_error(str_split_calls_1_3);
+                  report_internal_error(str_split_calls_1_3);
                   break;
               }
               break;
@@ -158,7 +158,7 @@ int split_calls(SdsSourceFlowBlock *block)
             break;
           case SDS_ACTION_BIND_TEMPORARY:
           case SDS_ACTION_ASSIGN_PARAMETER:
-            ccm_template_error(str_split_calls_bad_action);
+            report_internal_error(str_split_calls_bad_action);
             break;
           case SDS_ACTION_BLOCK_TAIL:
             switch ( block->branch_kind )
@@ -180,7 +180,7 @@ int split_calls(SdsSourceFlowBlock *block)
                 }
                 break;
               default:
-                ccm_template_error(str_split_calls);
+                report_internal_error(str_split_calls);
                 break;
             }
             break;

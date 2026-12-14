@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "options_file.h"
 
 extern SdsSourceBinding *ccm1q_cost_head;
 int poll_break(void);
 extern int poll_break_counter;
-int ccm_template_error(char *Source);
 extern char str_allocfreq_null_sn[];
 int alloc_param(SdsSourceBinding *binding, SdsSourceVariableAnalysis *source_variable, signed char *already_placed);
 extern char str_allocfreq_savings_0[];
@@ -40,7 +40,7 @@ restart_binding_sweep:
       goto advance_binding;
     source_variable = (SdsSourceVariableAnalysis *)scope_or_alias_owner_candidate->source_analysis_or_payload;
     if ( !source_variable )
-      ccm_template_error(str_allocfreq_null_sn);
+      report_internal_error(str_allocfreq_null_sn);
     if ( (source_variable->flags & 0x200) != 0 )
     {
       if ( !alloc_param(binding, source_variable, &already_placed) )
@@ -57,7 +57,7 @@ allocate_related_expression:
         binding->occurrence_scale -= cost_parent_chain->occurrence_scale;
         binding->weighted_occurrence_scale -= cost_parent_chain->weighted_occurrence_scale;
         if ( binding->occurrence_scale < 0 || binding->weighted_occurrence_scale < 0 )
-          ccm_template_error(str_allocfreq_savings_0);
+          report_internal_error(str_allocfreq_savings_0);
         binding->weighted_score = weighted_cost(
                                        (const SdsCostPair *)&binding->occurrence_scale,
                                        (const SdsCostPair *)&binding->occurrence_count);

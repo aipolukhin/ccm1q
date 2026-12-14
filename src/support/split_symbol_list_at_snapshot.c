@@ -1,9 +1,9 @@
 /* Restore the saved symbol-list block and count. Return later records in
  * list order. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 
-char ccm_template_error(const char *);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
 void prepend_symbol_list_blocks(SdsNameListBlock **, SdsNameListBlock *);
 SdsNameListBlock *split_symbol_list_at_snapshot(SdsNameListBlock **, SdsNameListBlock *, short);
@@ -16,7 +16,7 @@ SdsNameListBlock *split_symbol_list_at_snapshot(SdsNameListBlock **head,
     while (*link && *link != saved_block)
         link = &(*link)->next;
     if (!*link || saved_block->count < saved_count)
-        ccm_template_error("vlspl");
+        report_internal_error("vlspl");
 
     SdsNameListBlock *added = 0;
     for (int i = saved_count; i < saved_block->count; ++i)

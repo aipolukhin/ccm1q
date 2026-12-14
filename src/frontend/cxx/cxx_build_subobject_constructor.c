@@ -1,5 +1,6 @@
 /* Computes the address and type of a base or member subobject, then builds its construction expression. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -8,7 +9,6 @@
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
-int ccm_template_error(char *Source);
 extern char str_ctdsub[];
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 ccm1q_expression_view *cxx_make_offset_argument_pair(SdsExpression *first, unsigned int byte_offset, SdsTypeHeader *offset_type);
@@ -40,7 +40,7 @@ int cxx_build_subobject_constructor(
     object_class = complete_struct_descriptor(&destination);
     byte_offset = cxx_base_offset((SdsSymbol *)object_class, base_record, &fixed_offset, 0);
     if ( byte_offset == -1 )
-      ccm_template_error(str_ctdsub);
+      report_internal_error(str_ctdsub);
     member_record = base_record;
   }
   copy_type_header(&destination, &member_record->type_header.kind_qualifiers);

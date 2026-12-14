@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_kinds.h"
 #include "object_uses.h"
 #include "ir_action_codes.h"
 
 int refind_item_objects(void *, SdsExpression *);
-int ccm_template_error(char *Source);
 extern char str_find_obj_an[];
 int clear_use_list(int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
@@ -47,7 +47,7 @@ int find_obj_an(SdsSourceFlowBlock *block, SdsAction *action)
           size_sum = refind_item_objects(statement, block->branch_expression);
           break;
         default:
-          ccm_template_error(str_find_obj_an);
+          report_internal_error(str_find_obj_an);
           break;
       }
       break;
@@ -69,7 +69,7 @@ clear_action_uses:
       alias_definition_index_limit = definition_count;
       break;
     default:
-      ccm_template_error(str_find_obj_an_bad_action);
+      report_internal_error(str_find_obj_an_bad_action);
       break;
   }
   return size_sum;

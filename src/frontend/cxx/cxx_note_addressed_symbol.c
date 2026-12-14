@@ -1,5 +1,6 @@
 /* Checks an address operand, selects its matching declaration when needed, and marks or queues the addressed symbol. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "frontend_scope.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -17,7 +18,6 @@ int lib_strcmp(const char *, const char *);
 extern char str_main_symbol[];
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *, SdsNameListBlock **);
 extern SdsNameListBlock *cxx_static_initializers;
-char ccm_template_error(char *);
 extern char str_cxaddr[];
 int header_is_function(SdsTypeHeader *);
 int cxx_note_addressed_symbol(SdsExpression *expression, int unwrap_indirection)
@@ -54,7 +54,7 @@ int cxx_note_addressed_symbol(SdsExpression *expression, int unwrap_indirection)
       if ( same_name->record_class != SDS_SYMBOL_FRAME_OBJECT
         || cxx_symbol_scope_id(same_name) != cxx_symbol_scope_id(symbol) )
       {
-        ccm_template_error(str_cxaddr);
+        report_internal_error(str_cxaddr);
       }
       symbol = same_name;
       expression->value_or_left = (unsigned int)symbol;

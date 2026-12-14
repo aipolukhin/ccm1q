@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-int ccm_template_error(char *Source);
 extern char str_bv_set[];
 extern int bitmap_bit_masks[32];
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value)
@@ -16,7 +16,7 @@ unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_va
     head = head->next;
   }
   if ( !head )
-    ccm_template_error(str_bv_set);
+    report_internal_error(str_bv_set);
   bit_mask = bitmap_bit_masks[bit_index & 0x1F];
   if ( nonzero_value )
   {

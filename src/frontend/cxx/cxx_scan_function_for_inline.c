@@ -1,5 +1,6 @@
 /* Scans a function body, records the inline candidate and restores the enclosing function and parser state. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "instruction_rules.h"
 #include "function_codegen.h"
 #include "type_queries.h"
@@ -37,7 +38,6 @@ int ccm_new_internal_name_id(void);
 extern char current_storage_class;
 extern SdsSymbol *cxx_function_record;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-int ccm_template_error(char *Source);
 extern char str_dofunc_no_barg_2[];
 unsigned int unmark_parameters(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -191,7 +191,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
   copy_type_derivations(definition_type, &function_type, 2);
   definition_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&function_type);
   if ( !definition_descriptor )
-    ccm_template_error(str_dofunc_no_barg_2);
+    report_internal_error(str_dofunc_no_barg_2);
   unmark_parameters(&function_type);
   ccm_header_base_step(&function_type, &return_type);
   returns_plain_int = 0;
@@ -251,7 +251,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
         goto incompatible_prototype;
       prior_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&comparison_type);
       if ( !prior_descriptor )
-        ccm_template_error(str_dofunc_no_barg2_2);
+        report_internal_error(str_dofunc_no_barg2_2);
       if ( ((definition_descriptor->flags_and_parameter_count & 2 ^ (unsigned char)prior_descriptor->flags_and_parameter_count) & 2) != 0 )
       {
         definition_descriptor->flags_and_parameter_count &= 0x80000001;

@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "register_text.h"
 #include "driver_streams.h"
 
 int backend_type_class(SdsTypeHeader *type_header);
 int class_size_bytes(unsigned int type_class);
-int ccm_template_error(char *Source);
 extern char str_t_gror_1[];
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char str_ror_b[];
@@ -25,7 +25,7 @@ int t_gror(SdsTypeHeader *selector_header, int rotate_count)
   width_bytes = class_size_bytes(selector_class);
   register_text = register_names[((const SdsExpression *)selector_header)->value_or_left];
   if ( 8 * width_bytes <= rotate_count )
-    ccm_template_error(str_t_gror_1);
+    report_internal_error(str_t_gror_1);
   switch ( width_bytes )
   {
     case 1:
@@ -78,7 +78,7 @@ int t_gror(SdsTypeHeader *selector_header, int rotate_count)
         return lib_fprintf(asm_output, str_ro_l, long_direction, rotate_count, register_text);
       break;
     default:
-      return ccm_template_error(str_t_gror_2);
+      report_internal_error(str_t_gror_2);
   }
   return result;
 }

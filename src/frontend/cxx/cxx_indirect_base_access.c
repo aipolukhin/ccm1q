@@ -1,10 +1,10 @@
 /* Walks direct bases to find the requested inherited base record and compute its access. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_find_base_record_access(SdsSymbol *, SdsSymbol *, unsigned int *);
-char ccm_template_error(char *Source);
 extern char str_getibclacc[];
 int cxx_indirect_base_access(int target_base_address, SdsSymbol *owner_class)
 {
@@ -24,5 +24,5 @@ int cxx_indirect_base_access(int target_base_address, SdsSymbol *owner_class)
       return inherited_access;
   }
   /* The internal diagnostic uses code 0x229 and exits before returning. */
-  return ccm_template_error(str_getibclacc);
+  report_internal_error(str_getibclacc);
 }

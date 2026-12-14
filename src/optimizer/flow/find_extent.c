@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
 #include "tail_merging.h"
 
-int ccm_template_error(char *Source);
 extern char str_find_extent_bn1_exit[];
 extern char str_find_extent_bn2_exit[];
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
@@ -51,7 +51,7 @@ void find_extent(SdsTailMatch *extent_out, SdsSourceFlowBlock *first_block, SdsS
         goto compare_second_exit_kind;
       goto return_extent;
     default:
-      ccm_template_error(str_find_extent_bn1_exit);
+      report_internal_error(str_find_extent_bn1_exit);
 compare_second_exit_kind:
       switch ( second_exit_kind )
       {
@@ -69,7 +69,7 @@ compare_second_exit_kind:
             goto return_extent;
           break;
         default:
-          ccm_template_error(str_find_extent_bn2_exit);
+          report_internal_error(str_find_extent_bn2_exit);
           break;
       }
       extent.first.block = first_block;

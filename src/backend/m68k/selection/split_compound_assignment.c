@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
@@ -8,8 +9,6 @@ int backend_type_class(SdsTypeHeader *header);
 extern char backend_normalized_opcodes[];
 unsigned int make_binary_expression(int opcode, int left, int right);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *type);
-int crunch(SdsExpression *node, SdsInstructionRule *rule, int flags, int *jump_pair,
-           int context_opcode, int *context_operand);
 
 int split_compound_assignment(int assignment_address)
 {

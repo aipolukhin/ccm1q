@@ -1,43 +1,43 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "record_copy.h"
 #include "instruction_rules.h"
 
-int crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
 void crunch_node_operands(SdsExpression *node)
 {
-  unsigned int negate_type[2];
-  ccm1q_expression_view *negated_operand;
-  ccm1q_expression_view *right_operand;
-  ccm1q_expression_view snapshot;
+  SdsTypeHeader negate_type;
+  SdsExpression *negated_operand;
+  SdsExpression *right_operand;
+  SdsExpression snapshot;
 
-  copy_expression_record(&snapshot, (const ccm1q_expression_view *)node);
+  copy_expression_record(&snapshot, node);
   if ( snapshot.opcode == EXPR_ADD )
   {
     if ( backend_parent_rules_by_opcode[EXPR_SUBTRACT] )
     {
-      right_operand = (ccm1q_expression_view *)snapshot.high_word_or_right;
+      right_operand = snapshot.right_operand;
       if ( right_operand->opcode == EXPR_NEGATE )
       {
         snapshot.opcode = EXPR_SUBTRACT;
         node->opcode = EXPR_SUBTRACT;
         negated_operand = right_operand;
-        copy_type_header(negate_type, right_operand);
-        copy_expression_record(negated_operand, (const ccm1q_expression_view *)negated_operand->value_or_left);
-        copy_type_header(negated_operand, negate_type);
+        copy_type_header(&negate_type, &right_operand->type_header);
+        copy_expression_record(negated_operand, negated_operand->left_operand);
+        copy_type_header(&negated_operand->type_header, &negate_type);
       }
     }
   }
   if ( (backend_opcode_class_flags[(char)snapshot.opcode] & EXPR_CLASS_BINARY) != 0 )
     crunch(
-      (ccm1q_expression_view *)snapshot.high_word_or_right,
+      snapshot.right_operand,
       0,
       0,
       0,
       (char)snapshot.opcode,
-      (int *)&snapshot.value_or_left);
+      &snapshot.left_operand);
   if ( (backend_opcode_class_flags[(char)snapshot.opcode] & EXPR_CLASS_UNARY) == 0 || (backend_opcode_class_flags[(char)snapshot.opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 )
     crunch(
-      (ccm1q_expression_view *)snapshot.value_or_left,
+      snapshot.left_operand,
       0,
       16,
       0,
@@ -45,7 +45,7 @@ void crunch_node_operands(SdsExpression *node)
       0);
   else
     crunch(
-      (ccm1q_expression_view *)snapshot.value_or_left,
+      snapshot.left_operand,
       0,
       0,
       0,

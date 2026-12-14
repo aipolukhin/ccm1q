@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "options_file.h"
 #include "expression_operands.h"
@@ -46,7 +47,6 @@ extern char str_op_assign_or[];
 extern char str_op_assign_xor[];
 extern char str_op_assign_and[];
 extern int low_bit_masks[34];
-int ccm_template_error(char *Source);
 extern char str_bassign[];
 SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, void *raw_right_operand)
 {
@@ -416,6 +416,6 @@ replace_product_with_zero_assignment:
       }
       return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
     default:
-      return (SdsExpression *)ccm_template_error(str_bassign);
+      report_internal_error(str_bassign);
   }
 }

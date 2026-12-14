@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 
@@ -10,7 +11,6 @@ char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 int cxx_find_member_in_class(SdsSymbol *, SdsSymbol **, SdsTypeHeader **, int *, char);
 char cxx_report_ambiguous_lookup(int, int, int);
-int ccm_template_error(char *Source);
 extern char str_docnvop[];
 SdsExpression *make_address_of_function(int);
 SdsExpression *cxx_member_address(SdsExpression *);
@@ -52,7 +52,7 @@ int convert_by_conversion_operator(int class_record, int rank_callback, SdsExpre
     if ( !operator_ambiguous && overload_rank > 0 )
       cxx_report_ambiguous_lookup(class_record, access_level, 0);
     if ( !operator_record )
-      ccm_template_error(str_docnvop);
+      report_internal_error(str_docnvop);
     if ( reference_flag && *reference_flag )
     {
       object_value = make_indirection(*node_slot);

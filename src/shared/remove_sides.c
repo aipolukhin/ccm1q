@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "instruction_rules.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -17,7 +18,6 @@ int has_side_effects(int);
 int make_temporary(SdsTypeHeader *type_header);
 int header_is_scalar(SdsTypeHeader *type_header);
 int derivation_has_kind8(SdsTypeHeader *type_header);
-int ccm_template_error(char *Source);
 extern char str_remove_sides_ecalli_agg[];
 extern char str_remove_sides_ecalli_other[];
 extern char str_remove_sides_unknown_op[];
@@ -201,21 +201,21 @@ int remove_sides(SdsExpression *tree_node, SdsExpression **side_effects, int par
         return scalar_changed;
       }
       if ( type_is_aggregate_or_function(&type_header) )
-        ccm_template_error(str_remove_sides_ecalli_agg);
+        report_internal_error(str_remove_sides_ecalli_agg);
       else
-        ccm_template_error(str_remove_sides_ecalli_other);
+        report_internal_error(str_remove_sides_ecalli_other);
     }
     if ( (backend_opcode_class_flags[tree_opcode] & EXPR_CLASS_BINARY) == 0 )
     {
       if ( tree_opcode != EXPR_CONDITIONAL && tree_opcode != EXPR_CONDITIONAL_EFFECTS )
-        return ccm_template_error(str_remove_sides_unknown_op);
+        report_internal_error(str_remove_sides_unknown_op);
       branch_side_effects = 0;
       branch_operand = tree_node->left_operand;
       if ( branch_operand->opcode == EXPR_LOGICAL_NOT )
       {
         test_sense = branch_operand->flags_or_third;
         if ( branch_operand->effects_before_value )
-          ccm_template_error(str_remove_sides_unexpected_side);
+          report_internal_error(str_remove_sides_unexpected_side);
         branch_operand = branch_operand->left_operand;
         remove_sides(branch_operand, &branch_side_effects, EXPR_VOID, 0);
         if ( branch_side_effects )

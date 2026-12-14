@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
-int ccm_template_error(char *Source);
 extern char str_bbc_hascode_unknown_action[];
 int bbc_hascode(int block_address)
 {
@@ -47,7 +47,7 @@ int bbc_hascode(int block_address)
       case SDS_ACTION_FUNCTION_ENTRY:
         continue;
       default:
-        ccm_template_error(str_bbc_hascode_unknown_action);
+        report_internal_error(str_bbc_hascode_unknown_action);
         break;
     }
   }

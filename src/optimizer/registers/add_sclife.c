@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_lists.h"
 #include "symbol_kinds.h"
 
-int ccm_template_error(char *source);
 extern char str_add_sclife_end[];
 extern unsigned int statement_count;
 extern char str_add_sclife[];
@@ -16,14 +16,14 @@ SdsSourceLocationRecord *add_sclife(SdsSourceVariableAnalysis *variable, int loc
   if ( at_function_end )
   {
     if ( location_kind )
-      ccm_template_error(str_add_sclife_end);
+      report_internal_error(str_add_sclife_end);
     event_index = statement_count - 1;
   }
 
   if ( variable->storage_class != SDS_SYMBOL_SPLIT_OBJECT )
   {
     if ( variable->storage_class != SDS_SYMBOL_FRAME_OBJECT )
-      ccm_template_error(str_add_sclife);
+      report_internal_error(str_add_sclife);
     variable->storage_class = SDS_SYMBOL_SPLIT_OBJECT;
     variable->storage_value = 0;
   }
@@ -40,7 +40,7 @@ SdsSourceLocationRecord *add_sclife(SdsSourceVariableAnalysis *variable, int loc
     {
       int has_location = (record->packed_location >> SDS_LOCATION_KIND_SHIFT) & SDS_LOCATION_KIND_MASK;
       if ( has_location && location_kind )
-        ccm_template_error(str_add_sclife_al_ll);
+        report_internal_error(str_add_sclife_al_ll);
       if ( !location_kind && (has_location || !(record->flags & SDS_LOCATION_FUNCTION_END)) )
         return 0;
 

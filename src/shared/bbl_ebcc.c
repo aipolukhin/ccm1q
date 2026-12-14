@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "ir_action_codes.h"
 #include "options_file.h"
@@ -12,7 +13,6 @@ extern char str_en[];
 extern char bbl_ebcc_trace_end[];
 int dump_expression_node(int);
 int bb_ebcc(ccm1q_expression_view *);
-int ccm_template_error(char *Source);
 extern char str_bbl_ebcc[];
 int bbl_ebcc(int branch_block, ccm1q_expression_view *condition, unsigned int *block_after)
 {
@@ -39,7 +39,7 @@ int bbl_ebcc(int branch_block, ccm1q_expression_view *condition, unsigned int *b
   }
   else
   {
-    ccm_template_error(str_bbl_ebcc);
+    report_internal_error(str_bbl_ebcc);
   }
   return true_jump;
 }

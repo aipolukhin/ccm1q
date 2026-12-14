@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "driver_streams.h"
 #include "driver_regions.h"
 
 extern int current_section;
-int ccm_template_error(char *Source);
 extern char str_doreg[];
 extern char drop_region_open;
 int lib_fputs(const char *Buffer, FILE *Stream);
@@ -18,7 +18,7 @@ int select_section(int section)
   if ( section != current_section )
   {
     if ( drop_region_open )
-      ccm_template_error(str_doreg);
+      report_internal_error(str_doreg);
     lib_fputs(region_directive, asm_output);
     current_section = section;
     lib_fputs(section_names[section], asm_output);

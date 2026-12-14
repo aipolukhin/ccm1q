@@ -1,11 +1,11 @@
 /* Print source object flags, storage or frequency class, and expression. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 int lib_fprintf(FILE *, const char *, ...);
 int lib_fflush(FILE *);
 const char *print_object_dump_flag(FILE *, int, const char *, const char *);
 const char *format_source_object_name(const SdsSourceScopeOwner *, char *);
-char ccm_template_error(const char *);
 int dump_expression_node(int);
 extern FILE debug_output_file;
 extern SdsSourceScopeOwner *scope_owner_list;
@@ -47,7 +47,7 @@ int dump_source_objects(void)
                         frequency_names[kind - 0x10], child_index, (long)owner->first_cost_scale,
                         (long)owner->second_cost_scale, name);
         } else {
-            ccm_template_error("show_objects");
+            report_internal_error("show_objects");
         }
         dump_expression_node((int)owner->promotion_expression);
     }

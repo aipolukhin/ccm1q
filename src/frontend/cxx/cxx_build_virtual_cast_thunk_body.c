@@ -1,5 +1,6 @@
 /* Builds a synthesized body for construction, destruction, copy construction or assignment. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "expression_operands.h"
 #include "frontend_scope.h"
@@ -19,7 +20,6 @@ SdsExpression *cxx_prepend_call_argument(unsigned int, unsigned int);
 int check_const_assignments(int);
 SdsExpression *effects_of(int);
 SdsExpression *cxx_synthesize_copy_operation(SdsSymbol *descriptor, SdsExpression *, SdsExpression *type_header, int, int);
-char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_dovcthk[];
 SdsExpression *cxx_build_virtual_cast_thunk_body(SdsTypeHeader *type_header, int thunk_kind, SdsSymbol *original_method)
 {
@@ -91,7 +91,7 @@ build_method_call:
       }
       goto finish_thunk_body;
     default:
-      ccm_template_error(str_dovcthk);
+      report_internal_error(str_dovcthk);
 finish_thunk_body:
       if ( class_descriptor->lookup_scope )
         ++scope_stack_top;

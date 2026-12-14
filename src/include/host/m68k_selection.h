@@ -12,6 +12,12 @@ extern SdsInstructionRule *backend_auxiliary_rule;
 extern SdsMatchScore backend_auxiliary_score;
 extern char *backend_auxiliary_operand_text;
 
+int crunch(SdsExpression *node, SdsInstructionRule *rule, int request_flags,
+           int *jump_pair, int context_opcode, SdsExpression *const *context_operand_slot);
+
+int test_bit_field(SdsExpression *test_node, int crunch_flags);
+int assign_bit_field(SdsExpression *assignment);
+
 unsigned int get_instruction_rule_mode(void);
 int set_instruction_rule_mode(int mode);
 

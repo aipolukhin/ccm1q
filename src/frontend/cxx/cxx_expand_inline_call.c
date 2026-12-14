@@ -1,6 +1,7 @@
 /* Expand an inline call with up to eight arguments. Queue the callee and
    report a warning when the call stays out of line. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -16,7 +17,6 @@ extern SdsNameListBlock *cxx_inline_fragments;
 extern int cxx_saved_inline_count;
 extern SdsNameListBlock *cxx_inline_scope_markers;
 int cxx_count_function_parameters(int *, const SdsTypeHeader *, unsigned int);
-char ccm_template_error(char *) __attribute__((noreturn));
 extern char str_cxxinlf[];
 extern char str_cxxinlf_2[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
@@ -68,12 +68,12 @@ int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree,
             SdsExpression *list = argument;
             argument = (SdsExpression *)list->value_or_left;
             if ( argument->opcode != EXPR_PUSH_ARGUMENT )
-              ccm_template_error(str_cxxinlf);
+              report_internal_error(str_cxxinlf);
             arguments[--remaining] = (SdsExpression *)argument->value_or_left;
             argument = (SdsExpression *)list->high_word_or_right;
           }
           if ( !argument || argument->opcode != EXPR_PUSH_ARGUMENT )
-            ccm_template_error(str_cxxinlf_2);
+            report_internal_error(str_cxxinlf_2);
           arguments[--remaining] = (SdsExpression *)argument->value_or_left;
 
           SdsSymbol *cursor = (SdsSymbol *)ccm_function_descriptor(&diagnostic_function_symbol->type_header);

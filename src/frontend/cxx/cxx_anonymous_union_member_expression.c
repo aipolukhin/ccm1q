@@ -1,6 +1,7 @@
 /* Build an expression for a member exposed by an anonymous
  * union. Its alias identifies the common backing object. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "cxx_parse_state.h"
@@ -13,7 +14,6 @@ int make_symbol_value(int, int, int);
 SdsExpression *make_address_of_function(int);
 unsigned int ccm_function_descriptor(SdsTypeHeader *);
 SdsSymbol **next_member_record(SdsSymbol **, SdsSymbol **);
-char ccm_template_error(const char *);
 int lib_strcmp(const char *, const char *);
 int ccm_qualifier_test(SdsTypeHeader *, unsigned int, unsigned int);
 SdsExpression *cxx_make_offset_argument_pair(SdsExpression *, unsigned int, SdsTypeHeader *);
@@ -41,7 +41,7 @@ SdsExpression *cxx_anonymous_union_member_expression(const SdsSymbol *alias)
     do {
         next_member_record(&member, &member);
         if (!member || member->record_class != SDS_SYMBOL_MEMBER) {
-            ccm_template_error("anonref");
+            report_internal_error("anonref");
             return 0;
         }
     } while (lib_strcmp(&identifier_text, member->name));

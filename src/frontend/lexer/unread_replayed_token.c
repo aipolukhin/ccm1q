@@ -1,8 +1,8 @@
 /* Moves the replay cursor back one token and restores the associated diagnostic position and saved file names where required. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 
-char ccm_template_error(char *);
 extern char str_ungetstok[];
 extern char presumed_name_known;
 extern int diagnostic_position;
@@ -14,7 +14,7 @@ extern char replay_saved_source_file[1028];
 char *unread_replayed_token(SdsTokenReplay *stream)
 {
   if ( stream->current == stream->previous )
-    ccm_template_error(str_ungetstok);
+    report_internal_error(str_ungetstok);
   SdsSavedToken *current = stream->current;
   SdsSavedToken *previous = stream->previous;
   stream->current = previous;

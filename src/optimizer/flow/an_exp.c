@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 #include "tail_merging.h"
 
-int ccm_template_error(char *Source);
 extern char str_an_exp_unknown_action[];
 SdsAction *an_exp(SdsAction *start_action)
 {
@@ -52,7 +52,7 @@ SdsAction *an_exp(SdsAction *start_action)
         previous_action = previous_action->previous;
         continue;
       default:
-        ccm_template_error(str_an_exp_unknown_action);
+        report_internal_error(str_an_exp_unknown_action);
         continue;
     }
     break;

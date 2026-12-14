@@ -1,5 +1,6 @@
 /* Qualify the delete operand and select plain operator delete, a deleting destructor or array destruction. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_record_types.h"
 #include "type_queries.h"
 
@@ -12,7 +13,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int base_type_is_array(SdsTypeHeader *type_header);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
 char ccm_raw_template_message(char *message);
-char ccm_template_error(char *message) __attribute__((noreturn));
 SdsExpression *make_int_constant(unsigned int value);
 int cxx_type_needs_destruction(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
@@ -55,7 +55,7 @@ SdsExpression *cxx_make_delete_expression(SdsExpression *operand, int global_sco
             ccm_header_base_step(&object_type, &object_type);
         SdsExpression *cleanup = (SdsExpression *)cxx_build_vector_destructor(operand, &object_type, 1);
         if (!cleanup)
-            ccm_template_error(str_cxxdelx);
+            report_internal_error(str_cxxdelx);
         return cleanup;
     }
 

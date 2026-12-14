@@ -1,6 +1,6 @@
 #include "bitmap.h"
+#include "driver_diagnostics.h"
 
-char ccm_template_error(char *message);
 extern char str_bv_test[];
 extern int bitmap_bit_masks[32];
 
@@ -14,7 +14,7 @@ int bv_test_with_word_index(const SdsBitmapChunk *chunk, unsigned int bit, int *
   }
   if ( !chunk )
   {
-    ccm_template_error(str_bv_test);
+    report_internal_error(str_bv_test);
     return 0;
   }
   if ( chunk_word_index )

@@ -1,5 +1,6 @@
 /* Emit the assembler record for a symbol and its encoded type. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "label_text.h"
 #include "driver_streams.h"
 #include "type_queries.h"
@@ -32,7 +33,6 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 unsigned int ccm_header_mode_word(SdsTypeHeader *type_header);
 int backend_type_size_bytes(SdsTypeHeader *type_header);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-int ccm_template_error(char *Source);
 extern char str_toobj_no_barg[];
 int encode_argument_types(SdsSymbol *, int, int, int, int);
 extern unsigned char encoded_name_buffer;
@@ -231,7 +231,7 @@ enter_nested_object_mode:
       function_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&type_header);
       encoded_words[word_index + 64] = function_descriptor;
       if ( !encoded_words[word_index + 64] )
-        ccm_template_error(str_toobj_no_barg);
+        report_internal_error(str_toobj_no_barg);
       if ( encoded_name_length != -1 )
       {
         encoded_name_length = encode_argument_types((SdsSymbol *)encoded_words[word_index + 64], (int)&encoded_name_buffer, encoded_name_length, 256, symbol_class);
@@ -272,7 +272,7 @@ enter_nested_object_mode:
         member_descriptor = struct_descriptor(&type_header);
         encoded_words[word_index + 64] = (SdsFunctionDescriptor *)member_descriptor;
         if ( !encoded_words[word_index + 64] )
-          ccm_template_error(str_toobj_memptr);
+          report_internal_error(str_toobj_memptr);
         if ( compiler_options.emit_debug_info )
           derivation_word = word_index++ | 0x80000000;
       }
@@ -363,7 +363,7 @@ reset_unencoded_type_record:
   else if ( symbol_class == SDS_SYMBOL_OBJECT_PIECE )
   {
     if ( encoded_word_count(&object_header, (const unsigned int *)encoded_words) + 1 > 64 )
-      ccm_template_error(str_toobj_no_opts);
+      report_internal_error(str_toobj_no_opts);
     if ( record->payload )
     {
       option_word_count = encoded_word_count(&object_header, (const unsigned int *)encoded_words);

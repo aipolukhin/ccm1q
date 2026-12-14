@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "ir_action_codes.h"
 #include "memory_options.h"
@@ -19,7 +20,6 @@ extern SdsVirtualPool *ccm_owner_pool;
 extern SdsVirtualPool *object_reference_pool;
 void __stdcall reset_state(void);
 void reset_pred_chunk_free_list(void);
-int ccm_template_error(char *Source);
 extern char str_initgen[];
 int new_block(void);
 void reset_listing_action_state(void);
@@ -70,7 +70,7 @@ int init_generation(struct SdsBasicBlock *resume_block)
       for ( predecessor = unit_block; predecessor && resume_block != predecessor->next; predecessor = predecessor->next )
         ;
       if ( !predecessor )
-        ccm_template_error(str_initgen);
+        report_internal_error(str_initgen);
       current_block = (SdsSourceFlowBlock *)predecessor;
       predecessor->next = 0;
     }

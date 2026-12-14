@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "object_uses.h"
 #include "flow_labels.h"
@@ -36,7 +37,6 @@ extern char str_exact_line_unknown[];
 int warning_enabled(int, char *, ...);
 unsigned int drop_label_actions(int *);
 int bb_aire(int, int);
-int ccm_template_error(char *Source);
 extern char str_fold_case_0_be_none[];
 SdsAction *add_label_action(unsigned int *, unsigned int);
 int remove_code(int, int);
@@ -449,7 +449,7 @@ redirect_branch_predecessors:
       switch ( block->branch_kind )
       {
         case SDS_BRANCH_NONE:
-          ccm_template_error(str_fold_case_0_be_none);
+          report_internal_error(str_fold_case_0_be_none);
           break;
         case SDS_BRANCH_FALL_THROUGH:
           successor_block = block->next;

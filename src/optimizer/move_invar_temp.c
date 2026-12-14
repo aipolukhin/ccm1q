@@ -1,5 +1,6 @@
 /* Insert a temporary assignment before redirecting the invariant use. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 #include "flow_lists.h"
@@ -7,7 +8,6 @@
 int item_tree(int);
 extern char temporaries_closed;
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
-int ccm_template_error(char *Source);
 extern char str_move_invar_temp[];
 void reset_expression_rewrite_state(int);
 SdsAction *bb_iexp_an(int, int, int);
@@ -58,7 +58,7 @@ int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant
   temporary = make_temporary(&item_type);
   temporaries_closed = closed_before;
   if ( item_expression->opcode != EXPR_ASSIGN )
-    ccm_template_error(str_move_invar_temp);
+    report_internal_error(str_move_invar_temp);
   high_word_or_right = item_expression->high_word_or_right;
   temporary_lvalue = copy_expression_tree((unsigned int *)temporary);
   new_assign = make_binary_node(EXPR_ASSIGN, temporary_lvalue, (SdsExpression *)high_word_or_right, &item_type);
@@ -78,12 +78,12 @@ int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant
 
     index_chunk = new_use->record_indices;
     if ( index_chunk->next || index_chunk->count != 1 )
-      ccm_template_error(str_move_invar_temp_bad_def_chunk);
+      report_internal_error(str_move_invar_temp_bad_def_chunk);
     record_index = index_chunk->indices[0];
     use_owner = new_use->owner_identity;
     bit_index = use_owner->membership_index;
     if ( bit_index == (unsigned int)-1 )
-      ccm_template_error(str_move_invar_temp_bad_vndx);
+      report_internal_error(str_move_invar_temp_bad_vndx);
     if ( use_owner->related_records && !use_owner->related_record_mask )
       use_owner->related_record_mask = bv_new(definition_set_bits, 0);
     related_mask = use_owner->related_record_mask;
@@ -95,7 +95,7 @@ int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant
     break;
   }
   if ( !new_use )
-    ccm_template_error(str_move_invar_temp_no_def);
+    report_internal_error(str_move_invar_temp_no_def);
   reaching_definitions_in = bv_new(definition_set_bits, 0);
   temp_item->reaching_definitions_in = reaching_definitions_in;
   reaching_definitions_out = bv_new(definition_set_bits, 0);

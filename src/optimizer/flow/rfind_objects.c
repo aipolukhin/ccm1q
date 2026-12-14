@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
 
@@ -16,7 +17,6 @@ void note_use_routing(SdsExpression *expression_or_null, void *owner_identity, i
 int note_alias_read(unsigned int alias_class, SdsExpression *expression);
 extern unsigned int char_type_class;
 int note_alias_implicit_definition(unsigned int alias_class, SdsExpression *expression);
-int ccm_template_error(char *Source);
 extern char str_rfind_objects_bad_post_pre[];
 void note_use_related_both(SdsExpression *expression_or_null, SdsSourceScopeOwner *owner_identity, int);
 extern void *current_use_context;
@@ -131,7 +131,7 @@ int rfind_objects(SdsExpression *tree_node, int parent_opcode, int grand_opcode,
       incremented_operand = (SdsTypeHeader *)tree_node->value_or_left;
       polymorphic_payload = (SdsSourceScopeOwner *)incremented_operand[3].derivation_table[1].polymorphic_payload;
       if ( !polymorphic_payload )
-        ccm_template_error(str_rfind_objects_bad_post_pre);
+        report_internal_error(str_rfind_objects_bad_post_pre);
       if ( polymorphic_payload->membership_index == -1 )
       {
         incremented_class = backend_type_class(incremented_operand);

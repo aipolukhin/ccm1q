@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
+#include "driver_diagnostics.h"
 #include "instruction_rules.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -7,14 +9,12 @@
 
 extern unsigned int ccm_busy_register_mask;
 extern SdsTypeHeader *codegen_expression_root;
-int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
 int backend_type_class(SdsTypeHeader *type_header);
 int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
 ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
 SdsDerivationEntry *condition_code(SdsTypeHeader *, int *);
 void ccm_release_tree_registers(int);
-int ccm_template_error(char *Source);
 extern char str_codexp[];
 void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
 {
@@ -74,6 +74,6 @@ void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
     }
     ccm_release_tree_registers((int)codegen_expression_root);
     if ( ccm_busy_register_mask )
-      ccm_template_error(str_codexp);
+      report_internal_error(str_codexp);
   }
 }

@@ -51,7 +51,8 @@ inputs, driver options, and source listings. [Test commands](docs/testing.md).
 | [`src/frontend`](src/frontend) | C and C++ lexing, parsing, and type checking |
 | [`src/ir`](src/ir) and [`src/optimizer`](src/optimizer) | Intermediate representation and optimization passes |
 | [`src/backend/m68k`](src/backend/m68k) and [`src/output`](src/output) | Instruction selection, assembly, listings, and diagnostics |
-| [`src/data`](src/data) and [`src/include`](src/include) | Compiler tables, state, and headers |
+| [`src/data`](src/data) | Compiler state and [tables grouped by purpose](src/data/tables) |
+| [`src/include`](src/include) | Compiler interfaces and shared types |
 | [`src/runtime/linux`](src/runtime/linux) | Linux host runtime |
 | [`src/shared`](src/shared) and [`src/support`](src/support) | Routines used by multiple passes, allocation, and diagnostics helpers |
 | [`tools/build`](tools/build) | Build scripts and their configuration |

@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "m68k_conditions.h"
 
-int crunch(SdsExpression *, SdsInstructionRule *, int, int *, int, int *);
 int ccm_raw_template_message(char *source);
 extern char str_cannot_test_non_scalar_type[];
 extern int condition_never_code;

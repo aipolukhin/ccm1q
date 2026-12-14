@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
 
-int ccm_template_error(char *message);
 extern char str_repl_local[];
 size_t lib_strlen(const char *text);
 unsigned int *allocate_action_bytes(unsigned int *output, int byte_count);
@@ -13,7 +13,7 @@ void repl_local(SdsAction *action)
   SdsSourceVariableAnalysis *variable = action->parameter;
   if ( !variable )
   {
-    ccm_template_error(str_repl_local);
+    report_internal_error(str_repl_local);
     return;
   }
   if ( variable->storage_class == SDS_SYMBOL_SPLIT_OBJECT && variable->storage_value )

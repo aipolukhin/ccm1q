@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "driver_streams.h"
 #include "target_profile.h"
 #include "options_file.h"
@@ -18,7 +19,6 @@ extern char str_addq_l_a7[];
 extern char str_add_l_a7[];
 extern char str_rte[];
 extern char str_rtd[];
-int ccm_template_error(char *Source);
 extern char str_endfrm[];
 extern char str_endfrm_bad_ret[];
 extern char str_move_l_a7_a0[];
@@ -89,9 +89,9 @@ int endfrm(int needs_frame_link, int is_interrupt, int callee_pop_bytes, int ret
     else
     {
       if ( !fits_signed(callee_pop_bytes, 15) )
-        ccm_template_error(str_endfrm);
+        report_internal_error(str_endfrm);
       if ( return_kind == 8 )
-        ccm_template_error(str_endfrm_bad_ret);
+        report_internal_error(str_endfrm_bad_ret);
       if ( frame_release )
       {
         lib_fputs(str_move_l_a7_a0, asm_output);

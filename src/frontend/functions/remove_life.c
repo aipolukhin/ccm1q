@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "symbol_kinds.h"
 
-int ccm_template_error(char *Source);
 extern char str_remove_life[];
 int remove_life(unsigned int *list, unsigned int *life)
 {
@@ -15,7 +15,7 @@ int remove_life(unsigned int *list, unsigned int *life)
       break;
   }
   if ( cell != life )
-    return ccm_template_error(str_remove_life);
+    report_internal_error(str_remove_life);
   *link_cell = *cell;
   --list[1];
   return (int)list;

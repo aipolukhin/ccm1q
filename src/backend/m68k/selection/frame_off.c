@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "compiler_operators.h"
 
@@ -7,7 +8,6 @@ extern SdsExpression stack_pointer_node;
 SdsExpression *make_member_offset_constant(unsigned int, SdsTypeHeader *source);
 SdsExpression *make_addition_expression(SdsExpression *first, SdsExpression *second);
 extern SdsExpression frame_pointer_node;
-int ccm_template_error(char *Source);
 extern char str_frame_off[];
 SdsExpression *frame_off(unsigned int member_offset, SdsTypeHeader *offset_type)
 {
@@ -36,7 +36,7 @@ SdsExpression *frame_off(unsigned int member_offset, SdsTypeHeader *offset_type)
   else
   {
 report_missing_frame:
-    ccm_template_error(str_frame_off);
+    report_internal_error(str_frame_off);
     return make_addition_expression(unset_base, unset_offset);
   }
 }

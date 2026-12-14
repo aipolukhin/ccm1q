@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "register_text.h"
 #include "driver_streams.h"
 #include "target_profile.h"
@@ -14,7 +15,6 @@ int fits_signed(int, int);
 char *emit_switch_jump(unsigned int, int, int, char);
 extern char str_and_w_0xffff[];
 extern char str_ext_l[];
-char ccm_template_error(char *Source);
 extern char str_t_gdirect[];
 char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span)
 {
@@ -68,7 +68,7 @@ char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_spa
       break;
     default:
       /* Internal diagnostic 0x229 terminates the compiler in report_diagnostic. */
-      ccm_template_error(str_t_gdirect);
+      report_internal_error(str_t_gdirect);
       __builtin_unreachable();
   }
   return emit_switch_jump(table_label, table_span, register_index, index_size);

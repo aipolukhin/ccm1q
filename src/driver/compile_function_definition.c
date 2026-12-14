@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "instruction_rules.h"
 #include "function_codegen.h"
 #include "expression_operands.h"
@@ -44,7 +45,6 @@ int exchange_unit_flag(char);
 extern unsigned int scratch_registers_used;
 extern SdsTypeHeader function_type;
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
-int ccm_template_error(char *Source);
 extern char str_dofunc_no_barg[];
 unsigned int unmark_parameters(SdsTypeHeader *type_header);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -281,7 +281,7 @@ static SdsSymbol *match_function_declaration(SdsTypeHeader *declarator_type, Sds
         }
         previous_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&type_header);
         if ( !previous_descriptor )
-          ccm_template_error(str_dofunc_no_barg2);
+          report_internal_error(str_dofunc_no_barg2);
         if ( ((function_descriptor->flags_and_parameter_count & 2 ^ (unsigned char)previous_descriptor->flags_and_parameter_count) & 2) != 0 )
         {
           function_descriptor->flags_and_parameter_count &= 0x80000001;
@@ -649,7 +649,7 @@ static void generate_function_body(SdsBasicBlock *first_block)
   if ( compiler_options.report_phase_timing )
     phase_end();
   if ( emitted_stack_pop_bytes != requested_stack_pop_bytes )
-    ccm_template_error(str_dofunc_dirty_stack);
+    report_internal_error(str_dofunc_dirty_stack);
   if ( return_in_memory && !compiler_options.dialect )
   {
     return_pointer_node = make_register_pointer_node(return_rule->opcode_dependent_aux, &return_type);
@@ -913,7 +913,7 @@ char compile_function_definition(SdsTypeHeader *declarator_type, int storage_cla
   copy_type_derivations(declarator_type, &function_type, 2);
   function_descriptor = (SdsFunctionDescriptor *)ccm_function_descriptor(&function_type);
   if ( !function_descriptor )
-    ccm_template_error(str_dofunc_no_barg);
+    report_internal_error(str_dofunc_no_barg);
   unmark_parameters(&function_type);
   ccm_header_base_step(&function_type, &return_type);
   if ( is_interrupt )
@@ -1010,7 +1010,7 @@ char compile_function_definition(SdsTypeHeader *declarator_type, int storage_cla
   if ( compiler_options.dialect && !enclosing.function_symbol )
   {
     if ( cxx_local_static_dtors )
-      ccm_template_error(str_dofunc_lsdtlist);
+      report_internal_error(str_dofunc_lsdtlist);
     if ( cxx_static_objects )
     {
       cxx_emit_pending_static_objects(&cxx_static_objects);

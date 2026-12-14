@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "type_queries.h"
 #include "compiler_operators.h"
@@ -6,7 +7,6 @@
 #include "symbol_kinds.h"
 
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-int ccm_template_error(char *message);
 extern char str_uncastenum[];
 
 SdsExpression *convert_argument_to_formal(const SdsExpression *formal, SdsExpression *argument)
@@ -31,7 +31,7 @@ SdsExpression *convert_argument_to_formal(const SdsExpression *formal, SdsExpres
   SdsTypeDescriptor *descriptor = struct_descriptor(&formal_type);
   int constant = (int)argument->value_or_left;
   if ( descriptor->record_class != SDS_SYMBOL_ENUM_TAG )
-    ccm_template_error(str_uncastenum);
+    report_internal_error(str_uncastenum);
   for ( SdsSymbol *enumerator = descriptor->first_member; enumerator && enumerator->record_class == SDS_SYMBOL_MEMBER;
         enumerator = enumerator->next )
   {

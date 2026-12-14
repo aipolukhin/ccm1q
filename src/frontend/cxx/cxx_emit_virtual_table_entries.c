@@ -1,5 +1,6 @@
 /* Follows the primary table chain, resolves overrides, and emits direct entries, pure handlers or adjustment thunks. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "label_text.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
@@ -11,7 +12,6 @@
 SdsSymbol *cxx_find_vtable_pointer(SdsSymbol *descriptor);
 int cxx_visit_base_once(SdsSymbol *base, SdsSymbol **visited, int *count);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
-char ccm_template_error(char *);
 extern char str_vt_gen[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
@@ -94,7 +94,7 @@ int cxx_emit_virtual_table_entries(
       cxx_visit_base_once(base, visited, count);
     cursor = next_base_class_record(record);
     if ( !cursor )
-      ccm_template_error(str_vt_gen);
+      report_internal_error(str_vt_gen);
     primary_base_type = (SdsSymbol *)ccm_function_descriptor(&cursor->type_header);
     next_slot = cxx_emit_virtual_table_entries(table_owner, primary_base_type, cursor, visited, count, emit_entries);
     *count = saved_count_or_name_length;
@@ -136,7 +136,7 @@ int cxx_emit_virtual_table_entries(
       if ( emit_entries )
       {
         if ( !override_method )
-          ccm_template_error(str_vt_gen_2);
+          report_internal_error(str_vt_gen_2);
         saved_count_or_name_length = lib_strlen(identifier_text);
         if ( !(unsigned short)cursor->payload )
         {
@@ -191,7 +191,7 @@ int cxx_emit_virtual_table_entries(
             && (class_record->flags & (SDS_SYMBOL_INLINE | SDS_SYMBOL_ADDRESS_TAKEN)) == SDS_SYMBOL_INLINE )
           {
             if ( scope_pushed )
-              ccm_template_error(str_vt_gen2);
+              report_internal_error(str_vt_gen2);
             append_symbol_to_block_list(class_record, &cxx_static_initializers);
             class_record->flags |= SDS_SYMBOL_ADDRESS_TAKEN;
           }

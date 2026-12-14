@@ -1,12 +1,12 @@
 /* Remove a temporary from the expression cleanup list and clear the companion flag. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 
 int cxx_type_needs_destruction(SdsTypeHeader *);
 extern SdsNameListBlock *cxx_expression_destructor_records;
 SdsSymbol *cxx_find_temporary_companion(const SdsSymbol *);
 extern int cxx_temporaries_pending;
-char ccm_template_error(char *);
 extern char str_uncltmp[];
 void cxx_unqueue_temporary_destructor(SdsSymbol *temporary)
 {
@@ -27,5 +27,5 @@ void cxx_unqueue_temporary_destructor(SdsSymbol *temporary)
       return;
     }
   }
-  ccm_template_error(str_uncltmp);
+  report_internal_error(str_uncltmp);
 }

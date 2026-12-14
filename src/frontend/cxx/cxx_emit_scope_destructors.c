@@ -1,10 +1,10 @@
 /* Copy and emit the requested destructor expressions in reverse scope order. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "cxx_parse_state.h"
 
 extern int local_frame_bytes;
-char ccm_template_error(char *) __attribute__((noreturn));
 extern char str_cxxdstr[];
 int get_compiler_list_entry(const SdsNameListBlock *, int, int, int);
 extern SdsNameListBlock *cxx_parameter_destructors;
@@ -16,7 +16,7 @@ void cxx_emit_scope_destructors(int cleanup_count)
   while ( --cleanup_count >= 0 )
   {
     if ( !index )
-      ccm_template_error(str_cxxdstr);
+      report_internal_error(str_cxxdstr);
     unsigned int *saved_destruction = (unsigned int *)get_compiler_list_entry(cxx_parameter_destructors, --index, cxx_parameter_destructor_count, 0);
     SdsExpression *destruction = copy_expression_tree(saved_destruction);
     add_or_note_expression((int)destruction);

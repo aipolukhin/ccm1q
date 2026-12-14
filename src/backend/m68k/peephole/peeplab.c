@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "peephole_state.h"
 
 extern PeepholeStage peephole_after_word_move;
@@ -12,7 +13,6 @@ extern PeepholeStage peephole_after_increment_of_move_destination;
 extern PeepholeStage peephole_after_move_to_address_register;
 extern PeepholeStage peephole_after_move_from_address_register;
 extern PeepholeStage peephole_after_long_register_move;
-int ccm_template_error(char *Source);
 extern char str_peeplab_bad_state[];
 extern enum PeepholeState peephole_state;
 unsigned int peep_abort_window(bool);
@@ -64,7 +64,7 @@ int peeplab(char *label_text, size_t length)
         stage = &peephole_after_long_register_move;
         break;
       default:
-        ccm_template_error(str_peeplab_bad_state);
+        report_internal_error(str_peeplab_bad_state);
 reset_label_scan:
         stage = 0;
         break;
@@ -79,7 +79,7 @@ reset_label_scan:
       else
       {
         if ( (int)(length + 1) > (int)sizeof(stage->label) )
-          ccm_template_error(str_peeplab);
+          report_internal_error(str_peeplab);
         lib_strncpy(stage->label, label_text, length);
         stage->label[length] = 0;
         return 0;

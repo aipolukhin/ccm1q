@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 extern SdsSourceScopeOwner *scope_owner_list;
 SdsSourceFlowBlock *push_worklist_block(SdsSourceFlowBlock *head, SdsSourceFlowBlock *block);
 SdsSourceFlowBlock *common_relation_ancestor(SdsSourceFlowBlock *first, SdsSourceFlowBlock *second);
 SdsSourceStatement *first_statement_with_use(SdsSourceFlowBlock *block, void *owner_identity);
 void add_acts(SdsSourceScopeOwner *owner, SdsSourceStatement *first, SdsSourceStatement *inclusive_last);
-int ccm_template_error(char *Source);
 extern char str_find_inv_lives_yyy[];
 extern char str_find_inv_lives_yyy_3[];
 SdsSourceStatement *last_statement_with_use(SdsSourceFlowBlock *block, void *owner_identity);
@@ -94,7 +94,7 @@ void find_inv_lives(SdsSourceFlowBlock *first_block)
               {
                 first_use = first_statement_with_use(acts_block, scope_owner);
                 if ( !first_use )
-                  ccm_template_error(str_find_inv_lives_yyy);
+                  report_internal_error(str_find_inv_lives_yyy);
                 scope_owner->location_event_index = first_use->statement_index;
                 add_acts(scope_owner, first_use, acts_block->statement_tail);
               }
@@ -103,7 +103,7 @@ void find_inv_lives(SdsSourceFlowBlock *first_block)
             {
               first_used = first_statement_with_use(acts_block, scope_owner);
               if ( !first_used )
-                ccm_template_error(str_find_inv_lives_yyy_3);
+                report_internal_error(str_find_inv_lives_yyy_3);
               scope_owner->location_event_index = first_used->statement_index;
               last_used = last_statement_with_use(acts_block, scope_owner);
               add_acts(scope_owner, first_used, last_used);

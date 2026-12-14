@@ -1,11 +1,11 @@
 /* Finds the requested method across base paths and identifies ambiguous overrides. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
 SdsSymbol *next_base_class_record(SdsSymbol *record);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_compare_function_types(SdsTypeHeader *first_type, SdsTypeHeader *second_type, int comparison_flags, int reserved);
-char ccm_template_error(char *Source);
 extern char str_vlookup[];
 int cxx_class_base_relationship(int target_class, SdsSymbol *base_scan);
 extern int cxx_conflicting_base_path;
@@ -67,7 +67,7 @@ int cxx_resolve_virtual_override(
             return 2;
           }
         }
-        ccm_template_error(str_vlookup);
+        report_internal_error(str_vlookup);
       }
     }
     record = lookup_class;

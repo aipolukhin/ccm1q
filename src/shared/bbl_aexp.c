@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "ir_action_codes.h"
 #include "options_file.h"
@@ -11,7 +12,6 @@ extern FILE debug_output_file;
 extern char str_en_3[];
 extern char bbl_aexp_trace_end[];
 int dump_expression_node(int);
-int ccm_template_error(char *Source);
 extern char str_bbl_aexp[];
 int bbl_aexp(int target_block, SdsExpression *statement_tree)
 {
@@ -38,7 +38,7 @@ int bbl_aexp(int target_block, SdsExpression *statement_tree)
   }
   else
   {
-    ccm_template_error(str_bbl_aexp);
+    report_internal_error(str_bbl_aexp);
   }
   return block_after;
 }

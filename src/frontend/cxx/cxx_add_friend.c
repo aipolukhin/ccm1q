@@ -2,6 +2,7 @@
  * A friend declared here also moves the newly introduced tag records out
  * of the declaring class's symbol chain. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "cxx_parse_state.h"
@@ -16,7 +17,6 @@ extern char str_dfrnd[];
 extern char friend_record_name[];
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *);
 SdsSymbol *cxx_next_friend_class_record(SdsSymbol *);
-int ccm_template_error(char *);
 short cxx_insert_symbol_at_scope(SdsSymbol *, short);
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *, char, int);
 SdsSymbol *cxx_add_friend(SdsSymbol *friend_list, SdsTypeHeader *type)
@@ -33,7 +33,7 @@ SdsSymbol *cxx_add_friend(SdsSymbol *friend_list, SdsTypeHeader *type)
         while (record && record->next != friend_tag_start)
             record = record->next;
         if (!record)
-            ccm_template_error(str_dfrnd);
+            report_internal_error(str_dfrnd);
         record->next = 0;
         internal_symbol_tail = record;
         friend_list->next = friend_tag_start;

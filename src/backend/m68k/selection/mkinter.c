@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
@@ -7,7 +8,6 @@
 int lib_sprintf(char *const Buffer, const char *const Format, ...);
 extern char str_t[];
 extern int temporaries_count;
-int ccm_template_error(char *Source);
 extern char str_mkinter[];
 extern char temporaries_closed;
 extern SdsSymbol *internal_symbol_tail;
@@ -25,7 +25,7 @@ int mkinter(const SdsTypeHeader *source_header)
 
   lib_sprintf(temporary_name, str_t, ++temporaries_count);
   if ( temporaries_closed )
-    ccm_template_error(str_mkinter);
+    report_internal_error(str_mkinter);
   if ( function_block_scope && current_block_scope == function_block_scope )
     scope = outer_of_function_scope(current_block_scope);
   else

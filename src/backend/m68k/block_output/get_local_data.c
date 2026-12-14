@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_lists.h"
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
 
-int ccm_template_error(char *source);
 extern char str_get_local_data[];
 
 void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index,
@@ -26,7 +26,7 @@ void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int eve
         *location_value = sds_location_value(record->packed_location);
         break;
       default:
-        ccm_template_error(str_get_local_data);
+        report_internal_error(str_get_local_data);
         break;
     }
   }

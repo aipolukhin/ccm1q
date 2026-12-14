@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "flow_blocks.h"
 #include "expression_evaluation.h"
@@ -9,7 +10,6 @@
 int lib_printf(const char *const Format, ...);
 extern char str_presented_to_bb_aen_blk[];
 int dump_expression_node(int);
-int ccm_template_error(char *Source);
 extern char str_bb_aen_blk[];
 void conditional_statement_value(int);
 SdsExpression *effects_of(int);
@@ -56,7 +56,7 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
   if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
   {
     if ( target_block != current_block )
-      ccm_template_error(str_bb_aen_blk);
+      report_internal_error(str_bb_aen_blk);
     conditional_statement_value((int)statement_tree);
     return 0;
   }
@@ -81,9 +81,9 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
     if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
     {
       if ( *block_slot != current_block )
-        ccm_template_error(str_bb_aen_blk2);
+        report_internal_error(str_bb_aen_blk2);
       if ( split_off_effects )
-        ccm_template_error(str_bb_aen_blk_bad_side);
+        report_internal_error(str_bb_aen_blk_bad_side);
       conditional_statement_value((int)statement_tree);
       return 0;
     }
@@ -94,9 +94,9 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
       if ( opcode == EXPR_CONDITIONAL || opcode == EXPR_CONDITIONAL_EFFECTS )
       {
         if ( target_block != current_block )
-          ccm_template_error(str_bb_aen_blk_2);
+          report_internal_error(str_bb_aen_blk_2);
         if ( split_off_effects )
-          ccm_template_error(str_bb_aen_blk_2_bad_side);
+          report_internal_error(str_bb_aen_blk_2_bad_side);
         value_type = statement_tree->type_header;
         negated_test = make_logical_not((SdsExpression *)conditional_value->value_or_left);
         false_jump = bb_ebcc((int)negated_test);

@@ -1,10 +1,10 @@
 /* Selects the member-pointer representation and adjustment for conversion between a base and a derived class. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
 
 int cxx_base_offset(SdsSymbol *derived_class, SdsSymbol *base_record, int *fixed_offset, int *virtual_pointer_offset);
-int ccm_template_error(char *Source);
 extern char str_mptrcast[];
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_has_virtual_base(SdsSymbol *class_or_base);
@@ -26,7 +26,7 @@ SdsExpression *cxx_convert_member_pointer_base(
 
   nonvirtual_offset = cxx_base_offset(derived_class, base_record, &fixed_offset, &virtual_pointer_offset);
   if ( nonvirtual_offset == -1 )
-    ccm_template_error(str_mptrcast);
+    report_internal_error(str_mptrcast);
   base_class = (SdsSymbol *)ccm_function_descriptor(&base_record->type_header);
   /* Virtual-base conversions use a different physical member-pointer layout. */
   if ( reverse_conversion )

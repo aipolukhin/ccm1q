@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "flow_lists.h"
 #include "symbol_kinds.h"
 
 SdsExpression *make_variable_node(int);
 extern SdsSourceScopeOwner *scope_owner_list;
-int ccm_template_error(char *Source);
 extern char missing_source_object_owner_text[];
 SdsSourceScopeOwner *find_source_object_owner(SdsSourceVariableAnalysis *symbol)
 {
@@ -28,6 +28,6 @@ SdsSourceScopeOwner *find_source_object_owner(SdsSourceVariableAnalysis *symbol)
       return scope_owner;
   }
   if ( symbol->storage_class == SDS_SYMBOL_SPLIT_OBJECT )
-    ccm_template_error(missing_source_object_owner_text);
+    report_internal_error(missing_source_object_owner_text);
   return 0;
 }

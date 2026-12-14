@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "driver_diagnostics.h"
 #include "frontend_scope.h"
 #include "symbol_lookup.h"
 
@@ -19,7 +20,6 @@ void cxx_finalize_translation_unit(void);
 int genblk(struct SdsBasicBlock *first_block);
 extern struct SdsBasicBlock *unit_block;
 int init_generation(struct SdsBasicBlock *resume_block);
-char ccm_template_error(char *message);
 extern char duplicate_expressions_message[];
 extern int duplicate_expression_detected;
 int select_section(int section);
@@ -51,7 +51,7 @@ uintptr_t compile_unit(void)
     init_generation(unit_block);
     if (duplicate_expression_detected &&
         !compiler_options.suppress_duplicate_expression_diagnostic) {
-        ccm_template_error(duplicate_expressions_message);
+        report_internal_error(duplicate_expressions_message);
     }
     if (current_section == NO_SECTION) {
         select_section(CODE_SECTION);

@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-int ccm_template_error(char *message);
 extern char str_sub_pred[];
 extern char str_sub_pred_not_found[];
 
@@ -12,7 +12,7 @@ void sub_pred(int block_address, int predecessor_address)
   if (!block)
     return;
   if (!block->neighbor_chunks)
-    ccm_template_error(str_sub_pred);
+    report_internal_error(str_sub_pred);
 
   for (SdsSourceNeighborChunk *chunk = block->neighbor_chunks; chunk; chunk = chunk->next) {
     for (unsigned int index = 0; index < chunk->count; ++index) {
@@ -22,5 +22,5 @@ void sub_pred(int block_address, int predecessor_address)
       }
     }
   }
-  ccm_template_error(str_sub_pred_not_found);
+  report_internal_error(str_sub_pred_not_found);
 }

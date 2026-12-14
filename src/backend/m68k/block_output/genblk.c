@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "expression_operands.h"
 #include "register_text.h"
@@ -10,7 +11,6 @@
 #include "ir_action_codes.h"
 #include "symbol_kinds.h"
 
-int ccm_template_error(char *Source);
 extern char str_using_fp_and_notreg_inconsistent[];
 extern unsigned int register_masks[24];
 extern int frame_register;
@@ -175,7 +175,7 @@ int genblk(SdsBasicBlock *first_block)
   if ( !error_count )
   {
     if ( frame_pointer_mode == SDS_FRAME_POINTER_REQUIRED && (register_masks[frame_register] & reserved_registers) == 0 )
-      ccm_template_error(str_using_fp_and_notreg_inconsistent);
+      report_internal_error(str_using_fp_and_notreg_inconsistent);
     saved_stack_head = 0;
     last_statement_symbol = 0;
     genblk_cleared_flag = 0;
@@ -278,7 +278,7 @@ finish_pending_label:
             continue;
           case SDS_ACTION_DECLARE_LOCAL:
           case SDS_ACTION_CONVERT_PARAMETER:
-            ccm_template_error(str_gen_cnvt_local);
+            report_internal_error(str_gen_cnvt_local);
             break;
           case SDS_ACTION_BLOCK_TAIL:
           case SDS_ACTION_COLLAPSED_INCREMENT:
@@ -302,7 +302,7 @@ finish_pending_label:
             }
             break;
           default:
-            ccm_template_error(str_unknown_action_4);
+            report_internal_error(str_unknown_action_4);
             break;
         }
       }
@@ -336,7 +336,7 @@ finish_pending_label:
         }
       }
       if ( saved_stack_head )
-        ccm_template_error(str_gen_svstk_head);
+        report_internal_error(str_gen_svstk_head);
       switch ( block->branch_kind )
       {
         case SDS_BRANCH_JUMP:
@@ -385,7 +385,7 @@ finish_pending_label:
       for ( action = block->first_action; action; action = action->next )
       {
         if ( frame_pointer_mode == SDS_FRAME_POINTER_REQUIRED && (register_masks[frame_register] & reserved_registers) == 0 )
-          ccm_template_error(str_using_fp_and_notreg_inconsistent_3);
+          report_internal_error(str_using_fp_and_notreg_inconsistent_3);
         needs_fresh_cache = 0;
         current_action = action;
         switch ( action->kind )
@@ -444,12 +444,12 @@ finish_pending_label:
                 case SDS_ACTION_FUNCTION_ENTRY:
                   continue;
                 default:
-                  ccm_template_error(str_gen_unknown_action);
+                  report_internal_error(str_gen_unknown_action);
                   break;
               }
             }
             if ( !context_found )
-              ccm_template_error(str_gen_bad_exp2);
+              report_internal_error(str_gen_bad_exp2);
             CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(source_context));
             current_action = action;
             if ( action->kind == SDS_ACTION_BIND_TEMPORARY )
@@ -558,7 +558,7 @@ finish_pending_label:
                 lib_fprintf(asm_output, str_dead, current_action->home_name);
                 break;
               default:
-                ccm_template_error(str_gen_bad_baat);
+                report_internal_error(str_gen_bad_baat);
                 break;
             }
             goto check_emitted_output;
@@ -659,7 +659,7 @@ check_emitted_output:
           case SDS_ACTION_RESTORE_CODEGEN_CONTEXT:
             backend_end_saved_codegen_context();
             if ( !saved_stack_head )
-              ccm_template_error(str_gen_svstk_head_empty);
+              report_internal_error(str_gen_svstk_head_empty);
             saved_stack = saved_stack_head;
             saved_stack_head = saved_stack->previous;
             pending_stack_pop_bytes = saved_stack->byte_count;
@@ -667,7 +667,7 @@ check_emitted_output:
             stack_pop_region_end = saved_stack->region_end;
             break;
           default:
-            ccm_template_error(str_gen_bad_action);
+            report_internal_error(str_gen_bad_action);
             break;
         }
         if ( needs_fresh_cache )
@@ -682,7 +682,7 @@ check_emitted_output:
         }
       }
       if ( frame_pointer_mode == SDS_FRAME_POINTER_REQUIRED && (register_masks[frame_register] & reserved_registers) == 0 )
-        ccm_template_error(str_using_fp_and_notreg_inconsistent_5);
+        report_internal_error(str_using_fp_and_notreg_inconsistent_5);
       switch ( block->branch_kind )
       {
         case SDS_BRANCH_FALL_THROUGH:
@@ -748,7 +748,7 @@ visit_jump_target:
             if ( next_block == return_target )
             {
               if ( !fold_close_symbol || fold_close_symbol->generated_label != fold_label_symbol->generated_label || (fold_close_symbol->flags & SDS_SOURCE_LABEL_AWAITING_CODE) == 0 )
-                ccm_template_error(str_gen_bad_fold_closesym);
+                report_internal_error(str_gen_bad_fold_closesym);
               fold_close_symbol->flags &= ~SDS_SOURCE_LABEL_AWAITING_CODE;
             }
             fold_label_symbol = 0;
@@ -767,7 +767,7 @@ visit_jump_target:
           follows_jump = 0;
           break;
         case SDS_BRANCH_RETURN_MEMORY:
-          ccm_template_error(str_genblk_bad_br_type);
+          report_internal_error(str_genblk_bad_br_type);
           break;
         default:
           break;
@@ -775,10 +775,10 @@ visit_jump_target:
       backend_end_saved_codegen_context();
       block->flags |= SDS_BLOCK_OUTPUT_STARTED;
       if ( fold_label_symbol )
-        ccm_template_error(str_genblk_unused_fold_sn);
+        report_internal_error(str_genblk_unused_fold_sn);
     }
     if ( emitted_stack_pop_bytes != requested_stack_pop_bytes )
-      ccm_template_error(str_gen_stack_not_cleaned);
+      report_internal_error(str_gen_stack_not_cleaned);
     CCM1Q_SPLIT_U64(registers_taken, allocation_size, context_pair);
     return pop_diagnostic_position();
   }

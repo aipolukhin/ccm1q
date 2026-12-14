@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-char ccm_template_error(char *message);
 void out_spaces(void)
 {
-    ccm_template_error("out_spaces");
+    report_internal_error("out_spaces");
 }

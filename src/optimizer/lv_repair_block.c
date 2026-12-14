@@ -1,10 +1,10 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "options_file.h"
 
 int lib_printf(const char *const Format, ...);
 extern char str_lv_repair_block_seq[];
 void bv_clear(SdsBitmapChunk *destination);
-int ccm_template_error(char *Source);
 extern char str_lv_repair_block[];
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int membership_set_bits;
@@ -33,7 +33,7 @@ int lv_repair_block(int block_address)
     }
     else
     {
-      ccm_template_error(str_lv_repair_block);
+      report_internal_error(str_lv_repair_block);
     }
     seen_uses = bv_new(membership_set_bits, 0);
     seen_definitions = bv_new(membership_set_bits, 0);

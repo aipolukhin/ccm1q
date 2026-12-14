@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 extern int ccm1q_flow_ordinal;
 extern SdsSourceFlowBlock *ccm1q_flow_tail;
 extern SdsSourceFlowBlock *ccm1q_flow_head;
 void flow_order_dfs(struct SdsSourceFlowBlock *);
 struct SdsSourceFlowBlock *ccm1q_flow_append(struct SdsSourceFlowBlock *);
-int ccm_template_error(char *Source);
 extern char str_find_dfst[];
 struct SdsSourceFlowBlock *find_dfst(struct SdsSourceFlowBlock *first_block)
 {
@@ -31,6 +31,6 @@ struct SdsSourceFlowBlock *find_dfst(struct SdsSourceFlowBlock *first_block)
     result = j->next;
   }
   if ( ccm1q_flow_ordinal )
-    return (struct SdsSourceFlowBlock *)ccm_template_error(str_find_dfst);
+    report_internal_error(str_find_dfst);
   return result;
 }

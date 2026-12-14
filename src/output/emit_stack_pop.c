@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "m68k_selection.h"
 #include "expression_operands.h"
 #include "options_file.h"
 #include "compiler_operators.h"
@@ -13,7 +14,6 @@ SdsExpression *backend_copy_expression_node(const void *);
 extern SdsExpression stack_pointer_node;
 extern SdsTypeHeader *codegen_expression_root;
 extern char crunching_stack_pop;
-int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 void ccm_release_tree_registers(int);
 extern int stack_pop_region_end;
 int end_drop_region(void);

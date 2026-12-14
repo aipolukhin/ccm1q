@@ -1,5 +1,6 @@
 /* Resolves a member reference in the current class context and builds the implicit object operand or records the method call state. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -8,7 +9,6 @@
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_mptrthis[];
 int cxx_find_member_in_class(SdsSymbol *class_record, SdsSymbol **member_out, SdsTypeHeader **path_out, int *access_out, char lookup_mode);
 char cxx_report_ambiguous_lookup(int lookup_class, int unused_lookup_path, int base_class);
@@ -51,7 +51,7 @@ SdsExpression *cxx_resolve_member_from_implicit_object(SdsExpression *operand)
   if ( cxx_find_member_in_class(class_record, &member_out, &path_out, &access_out, 0) < 0
     || member_or_this_record != member_out )
   {
-    ccm_template_error(str_mptrthis);
+    report_internal_error(str_mptrthis);
   }
   inherited_path = 0;
   if ( cxx_class_depth.depth

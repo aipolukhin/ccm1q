@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "cxx_parse_state.h"
 
-char ccm_template_error(char *message);
 extern char str_rmvid[];
 unsigned int remove_symbol_list_entries(int remaining, SdsNameListBlock **head)
 {
@@ -16,7 +16,7 @@ unsigned int remove_symbol_list_entries(int remaining, SdsNameListBlock **head)
 
     do {
         if (!block) {
-            ccm_template_error(str_rmvid);
+            report_internal_error(str_rmvid);
             return 0;
         }
         if (block->count >= remaining) {

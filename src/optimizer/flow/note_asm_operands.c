@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "object_uses.h"
 #include "symbol_kinds.h"
 
@@ -8,7 +9,6 @@ char alias_access_kind(int, SdsTypeHeader *type_header);
 void note_use_routing(SdsExpression *expression_or_null, void *owner_identity, int);
 void note_use_related(SdsExpression *expression, SdsSourceScopeOwner *owner_or_null, unsigned int mode);
 void note_use_multiplicity(SdsExpression *expression_or_null, void *owner_identity, int);
-int ccm_template_error(char *Source);
 extern char str_bad_asmt_type[];
 void note_asm_operands(SdsSourceStatement *statement, const SdsAsmTextRecord *pieces)
 {
@@ -20,7 +20,7 @@ void note_asm_operands(SdsSourceStatement *statement, const SdsAsmTextRecord *pi
       continue;
     if ( piece->kind != SDS_ASM_SYMBOL_REFERENCE )
     {
-      ccm_template_error(str_bad_asmt_type);
+      report_internal_error(str_bad_asmt_type);
       continue;
     }
 

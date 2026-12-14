@@ -1,5 +1,6 @@
 /* Expand a matched backend rule and reserve its temporary registers. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 #include "template_output.h"
@@ -10,7 +11,6 @@ extern unsigned char ccm_special_temporary_selected;
 extern unsigned char ccm_special_temporary_mode;
 int ccm_slot_type_matches(int register_id, SdsExpression *slot_expression);
 int tmpreg(SdsInstructionRule *, int);
-int ccm_template_error(char *);
 extern char ccm_temporary_error_text[];
 int ccm_choose_temporaries(SdsInstructionRule ***, unsigned int, SdsInstructionRule **, int);
 void backend_invalidate_register_mask(unsigned int);
@@ -60,7 +60,7 @@ unsigned int backend_expand_rule_template(SdsInstructionRule *record, SdsExpress
     }
     if (!count) {
       if (ccm_choose_temporaries(slot_lists, excluded_mask, choices, 9) == -1)
-        ccm_template_error(ccm_temporary_error_text);
+        report_internal_error(ccm_temporary_error_text);
       while (*slot_lists++) {
         rule = choices[count];
         saved_busy[count] = (unsigned char)tmpreg(rule, 1);

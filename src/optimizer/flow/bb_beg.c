@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "flow_blocks.h"
 #include "ir_action_codes.h"
 
 int new_block(void);
-int ccm_template_error(char *source);
 extern char str_bb_beg[];
 
 int bb_beg(void)
@@ -14,7 +14,7 @@ int bb_beg(void)
     switch ( current_block->branch_kind )
     {
       case SDS_BRANCH_NONE:
-        ccm_template_error(str_bb_beg);
+        report_internal_error(str_bb_beg);
         break;
       case SDS_BRANCH_FALL_THROUGH:
       case SDS_BRANCH_CONDITIONAL:

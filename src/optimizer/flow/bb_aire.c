@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
 int block_ends_in_jump(int destination_block);
-int ccm_template_error(char *Source);
 extern char str_bb_aire[];
 SdsAction *add_label_action_at_head(int destination_block, unsigned int source_block);
 int bb_aire(int destination_block, int source_block)
@@ -16,7 +16,7 @@ int bb_aire(int destination_block, int source_block)
     if ( source->deferred_branch_labels )
     {
       if ( !destination_block )
-        ccm_template_error(str_bb_aire);
+        report_internal_error(str_bb_aire);
       for ( const SdsDeferredBranchLabel *label = source->deferred_branch_labels; label; label = label->next )
         add_label_action_at_head(destination_block, (unsigned int)label->symbol);
       source->deferred_branch_labels = 0;

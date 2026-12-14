@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-char ccm_template_error(char *message);
 void out_align(int alignment)
 {
     (void)alignment;
-    ccm_template_error("out_align");
+    report_internal_error("out_align");
 }

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "bitmap.h"
 #include "options_file.h"
 #include "statement_allocation.h"
@@ -36,7 +37,6 @@ extern char str_dbl_1_dlb[];
 extern char str_dbl_2_dll[];
 extern char str_dbb_1_dld[];
 extern char str_dbe_1_dld[];
-int ccm_template_error(char *Source);
 extern char str_extend_lives[];
 int home_fits_entry(int, int, int, unsigned int *, int *);
 int lib_printf(const char *const Format, ...);
@@ -298,7 +298,7 @@ insert_home_until_block_exit:
                       window.next.kind = SDS_LIFE_MARKED_FUNCTION_END;
                       break;
                     default:
-                      ccm_template_error(str_extend_lives);
+                      report_internal_error(str_extend_lives);
                       break;
                   }
                   changed = 1;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "statement_allocation.h"
 #include "ir_action_codes.h"
@@ -8,7 +9,6 @@ extern int poll_break_counter;
 void repl_tree(unsigned int event_index, SdsExpression *load_parent, int allow_direct);
 void repl_local(SdsAction *action);
 void repl_param(SdsAction *parameter_context);
-int ccm_template_error(char *Source);
 extern char str_unknown_action_3[];
 extern int registers_taken;
 extern int allocation_size;
@@ -82,7 +82,7 @@ int *repl_actions(int *blocks)
           event_index = parameter_context->source_statement->statement_index;
           break;
         default:
-          ccm_template_error(str_unknown_action_3);
+          report_internal_error(str_unknown_action_3);
           break;
       }
     }

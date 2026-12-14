@@ -1,6 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-int ccm_template_error(char *Source);
 extern char str_bv_and_svect_3[];
 extern char str_bv_and_count_3[];
 extern char str_bv_and_dvect_3[];
@@ -13,9 +13,9 @@ int bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source)
   while ( destination )
   {
     if ( !source )
-      ccm_template_error(str_bv_and_svect_3);
+      report_internal_error(str_bv_and_svect_3);
     if ( destination->word_count != source->word_count )
-      ccm_template_error(str_bv_and_count_3);
+      report_internal_error(str_bv_and_count_3);
     for ( word_index = 0; destination->word_count > word_index; ++word_index )
     {
       destination->words[word_index] &= source->words[word_index];
@@ -26,6 +26,6 @@ int bv_and_any(SdsBitmapChunk *destination, const SdsBitmapChunk *source)
     source = source->next;
   }
   if ( source )
-    ccm_template_error(str_bv_and_dvect_3);
+    report_internal_error(str_bv_and_dvect_3);
   return has_nonzero_word;
 }

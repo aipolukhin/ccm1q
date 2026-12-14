@@ -1,11 +1,11 @@
 /* Insert the displacement before a register operand or its delimiter. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "template_output.h"
 
 char *format_number(char *destination, unsigned int number, int is_signed);
 extern unsigned char register_count;
 size_t lib_strlen(const char *text);
-char ccm_template_error(char *message);
 extern char str_offmode[];
 char *lib_strncpy(char *destination, const char *source, size_t count);
 void *rt_memmove(void *destination, const void *source, size_t count);
@@ -47,7 +47,7 @@ char *ccm_edit_displacement(unsigned int displacement_bits, char *operand_begin,
   size_t length = lib_strlen(offset_text);
   if (previous_end > limit || length > (size_t)(limit - previous_end))
   {
-    ccm_template_error(str_offmode);
+    report_internal_error(str_offmode);
     return 0;
   }
   *operand_end = previous_end + length;

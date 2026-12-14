@@ -1,8 +1,8 @@
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 
-char ccm_template_error(char *message);
 void out_char(int character)
 {
     (void)character;
-    ccm_template_error("out_char");
+    report_internal_error("out_char");
 }

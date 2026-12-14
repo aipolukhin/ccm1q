@@ -1,6 +1,7 @@
 /* Dispatch a binary expression to its comma, arithmetic, shift, bitwise or comparison
  * constructor. */
 #include "ccm1q_types.h"
+#include "driver_diagnostics.h"
 #include "expression_operands.h"
 /* A node begins with its type header. */
 ccm1q_expression_view *make_bitwise_expression(ccm1q_i32, ccm1q_type_header_view *, ccm1q_type_header_view *);
@@ -11,7 +12,6 @@ ccm1q_expression_view *make_comparison_expression(ccm1q_i32, ccm1q_expression_vi
 ccm1q_expression_view *make_division_expression(ccm1q_expression_view *, ccm1q_expression_view *, ccm1q_i32);
 ccm1q_expression_view *make_remainder_expression(ccm1q_type_header_view *, ccm1q_type_header_view *);
 ccm1q_expression_view *make_subtraction_expression(ccm1q_expression_view *, ccm1q_expression_view *);
-ccm1q_expression_view *ccm_template_error(char *);
 extern char s_bother[];
 ccm1q_expression_view *make_binary_expression(ccm1q_i32, ccm1q_expression_view *, ccm1q_expression_view *);
 ccm1q_expression_view *make_binary_expression(ccm1q_i32 opcode, ccm1q_expression_view *first, ccm1q_expression_view *second)
@@ -41,6 +41,6 @@ ccm1q_expression_view *make_binary_expression(ccm1q_i32 opcode, ccm1q_expression
     case EXPR_GREATER_EQUAL:
         return make_comparison_expression(opcode, first, second);
     default:
-        return ccm_template_error(s_bother);
+        report_internal_error(s_bother);
     }
 }

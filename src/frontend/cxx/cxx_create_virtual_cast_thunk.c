@@ -1,5 +1,6 @@
 /* Creates a named synthesized method thunk and appends its descriptor to the associated class group. */
 #include "compiler_abi.h"
+#include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
 #include "nominal_record_fields.h"
@@ -7,7 +8,6 @@
 
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
-char ccm_template_error(char *message) __attribute__((noreturn));
 extern char str_mkvcthk[];
 int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char *const cxx_virtual_cast_thunk_name_table[5];
@@ -25,7 +25,7 @@ SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *source, int thunk_kind, 
   ccm_header_base_step(source, &class_type);
   SdsSymbol *class_record = (SdsSymbol *)struct_descriptor(&class_type);
   if ( thunk_kind <= 0 || thunk_kind > 4 )
-    ccm_template_error(str_mkvcthk);
+    report_internal_error(str_mkvcthk);
 
   SdsSymbol *definition;
   ccm_create_internal_symbol((int *)&definition, cxx_virtual_cast_thunk_name_table[thunk_kind], 82, 0);
@@ -63,5 +63,5 @@ SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *source, int thunk_kind, 
       return definition;
     }
   }
-  ccm_template_error(str_mkvcthk_2);
+  report_internal_error(str_mkvcthk_2);
 }
