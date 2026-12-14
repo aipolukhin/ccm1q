@@ -1,5 +1,6 @@
 /* Declares a member or friend function, handles constructor, destructor and conversion forms, records virtual overrides, and saves an inline or synthesized body. */
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "driver_diagnostics.h"
 #include "type_queries.h"
 #include "record_copy.h"
@@ -38,7 +39,6 @@ extern char str_constructor_destructor_cannot_be_2[];
 extern char str_operator_new_delete_cannot_be_vi[];
 void cxx_operator_declaration(SdsSymbol *, int, SdsTypeHeader *);
 void cxx_merge_function_defaults(SdsSymbol *owning_class, SdsTypeHeader *type_header);
-int listing_note_label(char *Buffer, int);
 extern char listing_open;
 SdsSymbol *cxx_find_matching_member_function(SdsSymbol *lookup_class, SdsTypeHeader *requested_type);
 extern char str_friend_member_function_not_d[];

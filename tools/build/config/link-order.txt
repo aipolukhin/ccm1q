@@ -1023,7 +1023,7 @@ vfree
 free_virtual_space
 print_hex_word
 init_digit_values
-check_output_stream
+check_stream_error
 hex_digits
 hex_text
 format_number

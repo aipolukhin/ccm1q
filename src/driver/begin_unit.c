@@ -1,4 +1,5 @@
 #include "driver_regions.h"
+#include "assembly_output.h"
 #include "symbol_kinds.h"
 #include "options_file.h"
 #include "driver_source.h"
@@ -10,7 +11,6 @@ extern char include_unit_flag;
 char *path_basename(char *path);
 char *lib_strcpy(char *destination, const char *source);
 extern char output_base_name[];
-int open_assembly_output(void);
 void reset_name_list(void);
 int init_mode_stack(void);
 int clear_float_constants(void);

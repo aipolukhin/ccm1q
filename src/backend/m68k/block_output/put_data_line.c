@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "driver_streams.h"
 
-int put_data_directive(int);
 int lib_fputs(const char *Buffer, FILE *Stream);
 int lib_fputc(int Character, FILE *Stream);
 int put_data_line(char *data_text, int data_size)

@@ -1,5 +1,7 @@
 /* Match instruction rules for the entire expression and materialize deferred operands. */
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "driver_streams.h"
@@ -35,11 +37,7 @@ extern char str_inst_using_plate_0x_rbusy_0x[];
 extern unsigned int ccm_busy_register_mask;
 extern SdsTypeHeader left_operand_type;
 extern SdsTypeHeader right_operand_type;
-int save_registers(int);
-int lib_flsbuf(int Ch, FILE *File);
-int rputs(const char *, FILE *File);
 int restore_registers(int);
-int check_output_stream(int);
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
 int invalidate_reuse_through(int);
 int invalidate_memory_class(int write_type_class);
@@ -131,21 +129,15 @@ static int emit_matched_rule(SdsExpression *node, SdsInstructionRule *candidate_
   if ( preserved_register_mask )
   {
     save_registers(preserved_register_mask);
-    if ( --asm_output->_cnt < 0 )
-      lib_flsbuf(10, asm_output);
-    else
-      *asm_output->_ptr++ = 10;
+    stream_write_byte(asm_output, '\n');
   }
   rputs(asm_template_buffer, asm_output);
   if ( preserved_register_mask )
   {
     restore_registers(preserved_register_mask);
-    if ( --asm_output->_cnt < 0 )
-      lib_flsbuf(10, asm_output);
-    else
-      *asm_output->_ptr++ = 10;
+    stream_write_byte(asm_output, '\n');
   }
-  check_output_stream((int)asm_output);
+  check_stream_error(asm_output);
   if ( (backend_opcode_class_flags[opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 )
   {
     if ( left_node->opcode == EXPR_REGISTER )

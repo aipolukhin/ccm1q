@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "declarator_types.h"
 #include "m68k_selection.h"
 #include "driver_diagnostics.h"
@@ -52,16 +54,12 @@ void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 extern char str_interrupt_function_has_argu[];
 extern char identifier_text;
 extern char str_interrupt_function_has_non[];
-int listing_note_label(char *Buffer, int);
 extern char listing_open;
-int select_section(int);
 char *backend_save_operand_text(char *Source);
 char *lib_strcpy(char *Destination, const char *Source);
 int ccm_new_internal_name_id(void);
-int put_export_line(char *Buffer);
 extern char current_storage_class;
 extern SdsSymbol *cxx_function_record;
-int put_function_label(char *Buffer, int);
 int reset_spill_records(void);
 int sizeof_units(SdsTypeHeader *type_header);
 SdsExpression *make_register_pointer_node(unsigned int register_id, SdsTypeHeader *source);
@@ -79,11 +77,8 @@ SdsAction *add_param_convert(void);
 void ccm_restore_diagnostic_text(char *Destination, char *Source);
 extern char str_inconsistent_linkage_for[];
 int cxx_linkage_differs(SdsSymbol *);
-int put_internal_label(unsigned int);
-int put_label(char *Buffer);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char str_equ[];
-int put_internal_label_line(unsigned int);
 extern char str_dofunc_no_barg2[];
 unsigned int descriptor_argument_count(const SdsFunctionDescriptor *descriptor);
 void ccm_set_descriptor_count(SdsFunctionDescriptor *descriptor, int requested_count, const char *diagnostic_context, int diagnostic_mode);
@@ -188,14 +183,10 @@ int derivation_entry_count(SdsTypeHeader *type_header);
 extern unsigned int scratch_registers;
 extern int interrupt_saved_registers;
 int endfrm(int, int, int, int);
-int lib_flsbuf(int Ch, FILE *File);
-int put_stmt_label_line(unsigned int);
-int check_output_stream(int);
 extern int default_trailer_lines;
 extern char *trailer_line_text;
 extern int current_section;
 extern FILE *final_output;
-int begin_frame(int);
 extern char str_code_peepholer[];
 int run_code_peepholer(void);
 extern SdsVirtualPool *node_pool;
@@ -758,16 +749,13 @@ static int write_function_epilogue(int storage_class, int formal_area_end, int a
     endfrm(needs_frame_link, is_interrupt, argument_bytes, -1);
   else
     endfrm(needs_frame_link, is_interrupt, argument_bytes, return_rule->opcode_dependent_aux);
-  if ( --asm_output->_cnt < 0 )
-    lib_flsbuf(10, asm_output);
-  else
-    *asm_output->_ptr++ = 10;
+  stream_write_byte(asm_output, '\n');
   if ( storage_class != SDS_SYNTHESIZED_FUNCTION && ((const SdsSymbol *)return_label)->generated_label )
   {
     select_section(0);
     put_stmt_label_line(((const SdsSymbol *)return_label)->generated_label + 1);
   }
-  check_output_stream((int)asm_output);
+  check_stream_error(asm_output);
   temporaries_closed = 0;
   if ( compiler_options.emit_function_trailer )
   {
@@ -779,12 +767,9 @@ static int write_function_epilogue(int storage_class, int formal_area_end, int a
     for ( trailer_line = 0; trailer_lines > trailer_line; ++trailer_line )
     {
       lib_fputs(trailer_line_text, asm_output);
-      if ( --asm_output->_cnt < 0 )
-        lib_flsbuf(10, asm_output);
-      else
-        *asm_output->_ptr++ = 10;
+      stream_write_byte(asm_output, '\n');
     }
-    check_output_stream((int)asm_output);
+    check_stream_error(asm_output);
   }
   return needs_frame_link;
 }

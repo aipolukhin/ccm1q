@@ -1,8 +1,7 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 
 void reuse_entries_clear(int);
-int select_section(int);
-int put_internal_label_line(unsigned int);
 int new_valued_label_symbol(int, int);
 int emit_label_symbol(unsigned int label, int symbol_class)
 {

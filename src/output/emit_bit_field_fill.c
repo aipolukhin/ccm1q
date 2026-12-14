@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "driver_streams.h"
 
-int put_data_directive(int);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char single_zero_fill_text[];
-int lib_flsbuf(int Ch, FILE *File);
-int put_number(signed int);
 extern char repeated_zero_fill_suffix[];
-int check_output_stream(int);
-int emit_bit_field_fill(signed int fill_count)
+void emit_bit_field_fill(unsigned int fill_count)
 {
   if ( fill_count )
   {
@@ -20,13 +18,10 @@ int emit_bit_field_fill(signed int fill_count)
     else
     {
       put_data_directive(1);
-      if ( --asm_output->_cnt < 0 )
-        lib_flsbuf(91, asm_output);
-      else
-        *asm_output->_ptr++ = 91;
+      stream_write_byte(asm_output, '[');
       put_number(fill_count);
       lib_fputs(repeated_zero_fill_suffix, asm_output);
     }
   }
-  return check_output_stream((int)asm_output);
+  check_stream_error(asm_output);
 }

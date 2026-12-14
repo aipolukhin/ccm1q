@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "driver_streams.h"
@@ -12,7 +13,6 @@ int header_is_function(SdsTypeHeader *type_header);
 char *format_number(char *Destination, unsigned int, int);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char str_fref[];
-int put_label(char *Buffer);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char function_reference_suffix_format[];
 extern char str_tosssym_no_barg[];

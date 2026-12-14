@@ -1,13 +1,12 @@
-/* DB/DW/DL directive for sizes 1/2/4 to asm_output */
+/* Select the assembly data directive for the requested width. */
 #include "compiler_abi.h"
-#include "driver_streams.h"
+#include "assembly_output.h"
 
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *dc_b_directive;
 extern char *dc_w_directive;
 extern char *dc_l_directive;
-int check_output_stream(int);
-int put_data_directive(int size_bytes)
+void put_data_directive(int size_bytes)
 {
   switch ( size_bytes )
   {
@@ -21,5 +20,5 @@ int put_data_directive(int size_bytes)
       lib_fputs(dc_l_directive, asm_output);
       break;
   }
-  return check_output_stream((int)asm_output);
+  check_stream_error(asm_output);
 }

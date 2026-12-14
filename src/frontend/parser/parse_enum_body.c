@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
@@ -27,7 +28,6 @@ extern short int_type_width;
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern SdsSymbol *cxx_current_class;
 extern char str_identifier_redefined[];
-int listing_note_label(char *Buffer, int);
 extern char listing_open;
 extern int member_access_current;
 int nominal_record_unflagged(void);

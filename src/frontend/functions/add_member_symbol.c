@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "record_copy.h"
@@ -8,7 +9,6 @@
 SdsSymbol *cxx_find_nested_tag(SdsSymbol *cursor, char);
 extern char str_member_redefined[];
 extern char identifier_text;
-int listing_note_label(char *Buffer, int);
 extern char listing_open;
 void cxx_declare_nested_type(SdsTypeHeader *type_header, int);
 SdsSymbol *add_member_symbol(SdsSymbol *owner_record, SdsTypeHeader *member_type, int member_flags)

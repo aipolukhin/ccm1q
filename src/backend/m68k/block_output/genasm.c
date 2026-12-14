@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "stream_io.h"
 #include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "label_text.h"
@@ -6,7 +7,6 @@
 #include "driver_streams.h"
 #include "inline_assembly.h"
 
-int genasm_put_raw(const char *text, unsigned char *written, unsigned char *begun, char raw_mode);
 void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
 extern char asm_base_label_prefix[];
 char *format_number(char *offset_text, unsigned int, int);
@@ -14,11 +14,9 @@ extern char asm_negative_offset_sign[];
 extern int ccm_adjusted_negative_constant;
 extern char str_genasm_bad_symbol[];
 extern char str_genasm_bad_type[];
-int lib_flsbuf(int Ch, FILE *File);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char asm_marker_line_end[];
-int check_output_stream(int);
-int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
+void genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
 {
   const char *register_name;
   char *gensym_text;
@@ -105,12 +103,9 @@ int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index)
   }
   if ( line_begun )
   {
-    if ( --asm_output->_cnt < 0 )
-      lib_flsbuf(10, asm_output);
-    else
-      *asm_output->_ptr++ = 10;
+    stream_write_byte(asm_output, '\n');
   }
   if ( piece_raw_mode && any_written )
     lib_fputs(asm_marker_line_end, asm_output);
-  return check_output_stream((int)asm_output);
+  check_stream_error(asm_output);
 }

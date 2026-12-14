@@ -1,12 +1,10 @@
 /* Emit the encoded floating constant in the selected assembler section. */
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "driver_streams.h"
 
-int select_section(int section);
-int put_data_directive(int word_width);
 unsigned int ccm_narrow_float_encoding(unsigned int *destination, const unsigned int *words);
-int put_number(unsigned int number);
-int lib_flsbuf(int character, FILE *stream);
 extern char byte_order_flag;
 void emit_float_constant(int section, unsigned int *words, int width)
 {
@@ -22,15 +20,9 @@ void emit_float_constant(int section, unsigned int *words, int width)
     {
         int first = byte_order_flag != 0;
         put_number(words[first]);
-        if (--asm_output->_cnt < 0)
-            lib_flsbuf(',', asm_output);
-        else
-            *asm_output->_ptr++ = ',';
+        stream_write_byte(asm_output, ',');
         put_number(words[!first]);
     }
 
-    if (--asm_output->_cnt < 0)
-        lib_flsbuf('\n', asm_output);
-    else
-        *asm_output->_ptr++ = '\n';
+    stream_write_byte(asm_output, '\n');
 }

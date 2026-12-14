@@ -49,6 +49,7 @@ SdsAsmTextRecord *append_asm_text_char(SdsAsmTextRecord *record, char character)
 SdsAsmTextRecord *split_asm_text_record(SdsAsmTextRecord *record, SdsSymbol *symbol);
 void terminate_counted_text(SdsAsmTextRecord *record);
 SdsAction *add_asm_action(int block, SdsAsmTextRecord *first, SdsAsmTextRecord *last);
-int genasm(const SdsAsmTextRecord *pieces, unsigned int event_index);
+void genasm(const SdsAsmTextRecord *pieces, unsigned int event_index);
+void genasm_put_raw(const char *text, unsigned char *written, unsigned char *begun, char raw_mode);
 
 #endif

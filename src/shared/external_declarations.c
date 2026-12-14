@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "driver_diagnostics.h"
 #include "function_codegen.h"
 #include "declarator_types.h"
@@ -56,7 +57,6 @@ int header_is_function(SdsTypeHeader *type_header);
 int initializer_follows(void);
 extern char str_function_declared_both_extern_an[];
 extern char str_local_static_function_declaratio[];
-int listing_note_label(char *Buffer, int);
 extern char listing_open;
 extern char str_initializer_invalid_for_extern[];
 int global_register_number(const char *name);

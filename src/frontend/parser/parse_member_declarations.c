@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "symbol_lookup.h"
 #include "driver_diagnostics.h"
 #include "cxx_record_types.h"
@@ -71,7 +72,6 @@ extern int cxx_scope_qualifier;
 extern char str_virtual_applies_only_to_function[];
 extern char str_friend_applies_only_to_functions[];
 extern char str_union_may_not_have_static_data_m[];
-int listing_note_label(char *Buffer, int);
 extern char listing_open;
 extern char str_member_has_same_name_as_class[];
 extern char str_static_members_not_allowed_for_l[];

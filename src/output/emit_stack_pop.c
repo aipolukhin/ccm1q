@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "m68k_selection.h"
 #include "expression_operands.h"
 #include "options_file.h"
@@ -6,7 +7,6 @@
 
 extern int requested_stack_pop_bytes;
 extern int pending_stack_pop_bytes;
-int select_section(int);
 extern int stack_pop_region_begin;
 int begin_drop_region(void);
 extern int stack_pop_drop_limit;

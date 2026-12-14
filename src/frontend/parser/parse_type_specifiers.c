@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "declarator_types.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
@@ -16,7 +17,6 @@ int unget_token(void);
 char *copy_token_name(void);
 int find_typedef_symbol(int);
 extern int cxx_access_symbol;
-int listing_note_label(char *Buffer, int);
 extern char identifier_text;
 extern char listing_open;
 void *cxx_record_pending_name(SdsNameListBlock **);

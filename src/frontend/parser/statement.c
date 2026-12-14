@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 #include "function_codegen.h"
@@ -28,7 +29,6 @@ int bb_beg(void);
 extern int token_position;
 extern char labels_used;
 SdsAction *add_label_action(unsigned int *, unsigned int);
-int listing_note_label(char *Buffer, int);
 extern char listing_open;
 int name_in_list(char *Str2);
 int unget_token(void);

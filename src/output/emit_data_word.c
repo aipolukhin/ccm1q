@@ -1,14 +1,10 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "driver_streams.h"
 
-int select_section(int);
-int put_data_directive(int);
-unsigned int put_number(int);
-int lib_flsbuf(int Ch, FILE *File);
-FILE *emit_data_word(int section, int data_value, int data_size)
+void emit_data_word(int section, unsigned int data_value, int data_size)
 {
-  FILE *result;
-
   select_section(section);
   put_data_directive(data_size);
   if ( data_size == 1 )
@@ -16,15 +12,5 @@ FILE *emit_data_word(int section, int data_value, int data_size)
   if ( data_size == 2 )
     data_value = (unsigned short)data_value;
   put_number(data_value);
-  if ( --asm_output->_cnt < 0 )
-  {
-    return (FILE *)lib_flsbuf(10, asm_output);
-  }
-  else
-  {
-    *asm_output->_ptr = 10;
-    result = asm_output;
-    ++asm_output->_ptr;
-  }
-  return result;
+  stream_write_byte(asm_output, '\n');
 }

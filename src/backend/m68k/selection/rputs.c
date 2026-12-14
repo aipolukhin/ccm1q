@@ -1,4 +1,7 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "options_file.h"
 
 int lib_printf(const char *const Format, ...);
@@ -10,13 +13,9 @@ char *lib_strcpy(char *Destination, const char *Source);
 char *lib_strchr(const char *Str, int Val);
 int ccm_copy_backward(char *destination, const char *source);
 char *ccm_find_char_backward(char *, char);
-int select_section(int);
-int lib_flsbuf(int Ch, FILE *File);
-int check_output_stream(int);
 int flush_stream(FILE *Stream);
-int rputs(const char *rputs_text, FILE *stream)
+void rputs(const char *rputs_text, CompilerStream *stream)
 {
-  int result;
   const char *read_at;
   char *back_at;
   int at_line_start;
@@ -156,20 +155,12 @@ int rputs(const char *rputs_text, FILE *stream)
       {
         out_char = 96;
       }
-      if ( --stream->_cnt < 0 )
-        lib_flsbuf(out_char, stream);
-      else
-        *stream->_ptr++ = out_char;
+      stream_write_byte(stream, out_char);
     }
     ++out_at;
   }
-  if ( --stream->_cnt < 0 )
-    lib_flsbuf(10, stream);
-  else
-    *stream->_ptr++ = 10;
-  check_output_stream((int)stream);
-  result = compiler_options.flush_each_assembly_line;
-  if ( compiler_options.flush_each_assembly_line )
-    return flush_stream(stream);
-  return result;
+  stream_write_byte(stream, '\n');
+  check_stream_error(stream);
+  if (compiler_options.flush_each_assembly_line)
+    flush_stream(stream);
 }

@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "driver_streams.h"
 #include "driver_diagnostics.h"
 
@@ -18,15 +20,12 @@ extern char standard_stream_name[];
 #ifdef CCM1Q_TRACE
 void ccm_trace_register_assembly(const void *stream);
 #endif
-int emit_target_options(void);
 int emit_source_records(void);
-int lib_flsbuf(int Ch, FILE *File);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *header_lines[];
 extern int header_line_count;
 extern char *assembler_options_text;
-int check_output_stream(int);
-int open_assembly_output(void)
+void open_assembly_output(void)
 {
   char *base_name;
   int line_index;
@@ -60,21 +59,15 @@ int open_assembly_output(void)
   emit_source_records();
   for ( line_index = 0; line_index < header_line_count; ++line_index )
   {
-    if ( --asm_output->_cnt < 0 )
-      lib_flsbuf(9, asm_output);
-    else
-      *asm_output->_ptr++ = 9;
+    stream_write_byte(asm_output, '\t');
 
 
     if ( !header_lines[line_index] )
       rt_quick_exit(5);
     lib_fputs(header_lines[line_index], asm_output);
-    if ( --asm_output->_cnt < 0 )
-      lib_flsbuf(10, asm_output);
-    else
-      *asm_output->_ptr++ = 10;
+    stream_write_byte(asm_output, '\n');
   }
   if ( assembler_options_text && *assembler_options_text )
     lib_fputs(assembler_options_text, asm_output);
-  return check_output_stream((int)asm_output);
+  check_stream_error(asm_output);
 }

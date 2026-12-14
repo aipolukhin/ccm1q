@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "driver_streams.h"
 
 extern char branch_always_name[];
@@ -7,7 +8,6 @@ int lib_fputs(const char *Buffer, FILE *Stream);
 extern char branch_prefix[];
 extern char fp_branch_prefix[];
 int lib_fputc(int Character, FILE *Stream);
-int put_label_line(char *Buffer);
 void emit_branch(int condition, char *label)
 {
   char *condition_name;

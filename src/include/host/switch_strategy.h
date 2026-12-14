@@ -48,7 +48,7 @@ SdsSwitchCaseIterator *previous_chunk_iterator(SdsSwitchCaseIterator *result,
     const SdsSwitchCaseIterator *iterator);
 int switch_case_value(const SdsSwitchCaseIterator *iterator);
 SdsSourceFlowBlock *switch_case_target(const SdsSwitchCaseIterator *iterator);
-int emit_binary_tree(const SdsSourceBranchTable *table, const SdsExpression *selector,
+void emit_binary_tree(const SdsSourceBranchTable *table, const SdsExpression *selector,
     SdsSwitchCaseIterator low, SdsSwitchCaseIterator high, int default_label,
     unsigned int low_bound, unsigned int high_bound, int shift);
 
@@ -59,11 +59,12 @@ int gen_tabentry(const SdsSourceBranchTable *cases, unsigned int entry_index,
                  const char *directive, const char *table_name);
 char *t_gsdirect(const SdsExpression *selector, unsigned int offsets_label, unsigned int values_label,
                 int case_count, int entry_width, const char **value_directive, unsigned int default_label);
+void emit_switch(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block);
 void switch_linear(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range);
-int switch_binary(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range);
-int switch_linears(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range);
+void switch_binary(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range);
+void switch_linears(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range);
 void switch_direct(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchOffset *range);
-int switch_sdirect(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchOffset *range);
+void switch_sdirect(SdsSourceBranchTable *table, SdsSourceFlowBlock *block, const SdsSwitchOffset *range);
 int emit_case_entry(const char *directive, const char *base, const SdsSourceFlowBlock *target, int value);
 
 enum SdsSwitchStrategyKind {
@@ -81,7 +82,7 @@ enum {
 };
 
 /* Each strategy supplies a cost estimate and an emitter. The dispatcher
- * uses the strategy's argument values and discards the callback results. */
+ * uses the argument record appropriate to each strategy. */
 typedef union SdsSwitchCostRoutine {
   unsigned int (*linearu)(int, int, unsigned int *, unsigned int *, int *);
   int (*direct)(unsigned int *, int, unsigned int *, unsigned int *, int);
@@ -91,10 +92,8 @@ typedef union SdsSwitchCostRoutine {
 } SdsSwitchCostRoutine;
 
 typedef union SdsSwitchEmitRoutine {
-  void (*linearu)(SdsSourceBranchTable *, SdsSourceFlowBlock *, const SdsSwitchNarrowing *);
-  void (*direct)(SdsSourceBranchTable *, SdsSourceFlowBlock *, const SdsSwitchOffset *);
-  int (*with_result)(SdsSourceBranchTable *, SdsSourceFlowBlock *, const SdsSwitchNarrowing *);
-  int (*search_direct)(SdsSourceBranchTable *, SdsSourceFlowBlock *, const SdsSwitchOffset *);
+  void (*narrowed)(SdsSourceBranchTable *, SdsSourceFlowBlock *, const SdsSwitchNarrowing *);
+  void (*indexed)(SdsSourceBranchTable *, SdsSourceFlowBlock *, const SdsSwitchOffset *);
 } SdsSwitchEmitRoutine;
 
 typedef struct SdsSwitchStrategy {

@@ -1,16 +1,14 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "label_text.h"
 #include "switch_strategy.h"
 
 int ccm_new_internal_name_id(void);
 char *t_gdirect(SdsExpression *selector, unsigned int table_label, int table_span);
-int select_section(int);
-int put_internal_label_line(unsigned int);
 char *lib_strcpy(char *Destination, const char *Source);
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
 int emit_default_entry(const char *, const char *, unsigned int);
-int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char str_default[];
 int falls_into(unsigned int *, int);

@@ -1,4 +1,7 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
+#include "switch_strategy.h"
 #include "flow_blocks.h"
 #include "driver_diagnostics.h"
 #include "function_codegen.h"
@@ -31,7 +34,6 @@ int restore_reuse_list(SdsReuseSnapshot *snapshot);
 void reuse_entries_clear(int);
 int block_count_expected(SdsBasicBlock *block);
 unsigned int emit_pending_label(unsigned int, unsigned int, int);
-int select_section(int);
 int put_stk_directive(void);
 extern unsigned int ccm_internal_stack_adjustment;
 extern char str_using_fp_and_notreg_inconsistent_3[];
@@ -45,7 +47,6 @@ extern char str_temp[];
 extern char shift_registers;
 void print_expression_tree(FILE *, SdsExpression *);
 extern char str_loading[];
-int check_output_stream(int);
 extern int current_section;
 extern int tail_merged_flag;
 int set_statement_position(SdsSymbol *);
@@ -61,20 +62,12 @@ extern char str_empty_12[];
 extern char str_unused[];
 extern char str_dead[];
 extern char str_gen_bad_baat[];
-int put_internal_label(unsigned int);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *align_directive_text;
-int lib_flsbuf(int Ch, FILE *File);
-extern char string_alignment_flush_digits[];
 extern char string_alignment_digits[];
-int put_data_directive(int);
 extern short char_type_width;
-FILE *emit_data_word(int, unsigned int, int);
 void emit_float_constant(int section, unsigned int *words, int width);
-unsigned int emit_bit_field_fill(unsigned int);
 int put_data_line(char *Buffer, int);
-int emit_labelled_block(char *Buffer, int, signed int);
-int put_export_line(char *Buffer);
 extern char str_empty_14[];
 extern char str_empty_16[];
 extern char str_empty_18[];
@@ -87,17 +80,14 @@ void backend_end_saved_codegen_context(void);
 extern char str_gen_svstk_head_empty[];
 extern char str_gen_bad_action[];
 extern char str_using_fp_and_notreg_inconsistent_5[];
-void emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char jump_comment_none[4];
 void emit_folded_exit(SdsSymbol *, SdsTypeHeader *, unsigned int, char *source);
 extern char folded_exit_comment_none[4];
-void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char branch_comment_none[4];
 SdsReuseSnapshot *save_reuse_list(void);
 extern char str_gen_bad_fold_closesym[];
 extern char str_return[];
-void emit_switch(int, int);
 
 /* The branch-specific tail is shared with the optimizer's flow blocks. */
 _Static_assert(__builtin_offsetof(SdsSourceFlowBlock, branch_expression) == 0x30
@@ -459,7 +449,7 @@ finish_pending_label:
               lib_fprintf(asm_output, str_temp, shift_registers == 0 ? 9 : 63, temp_register_text, temp_number);
               print_expression_tree(asm_output, loaded_tree);
               lib_fprintf(asm_output, str_loading);
-              check_output_stream((int)asm_output);
+              check_stream_error(asm_output);
             }
             previous_committed_mask = scratch_registers_used;
             codexp(0, (SdsTypeHeader *)current_action->payload);
@@ -570,22 +560,13 @@ finish_pending_label:
               if ( current_action->string_alignment != 1 )
               {
                 lib_fputs(align_directive_text, asm_output);
-                if ( --asm_output->_cnt < 0 )
-                  lib_flsbuf(string_alignment_flush_digits[current_action->string_alignment], asm_output);
-                else
-                  *asm_output->_ptr++ = string_alignment_digits[current_action->string_alignment];
+                stream_write_byte(asm_output, string_alignment_digits[current_action->string_alignment]);
               }
-              if ( --asm_output->_cnt < 0 )
-                lib_flsbuf(10, asm_output);
-              else
-                *asm_output->_ptr++ = 10;
+              stream_write_byte(asm_output, '\n');
             }
             put_data_directive(char_type_width);
             lib_fputs((const char *)current_action->data_text_address, asm_output);
-            if ( --asm_output->_cnt < 0 )
-              lib_flsbuf(10, asm_output);
-            else
-              *asm_output->_ptr++ = 10;
+            stream_write_byte(asm_output, '\n');
             goto check_emitted_output;
           case SDS_ACTION_DATA_INTEGER:
             emit_data_word(current_action->payload, current_action->integer_value, current_action->sequence_or_payload);
@@ -630,7 +611,7 @@ finish_pending_label:
                           offset_syntax->argument_equate_suffix, param_symbol->name);
             }
 check_emitted_output:
-            check_output_stream((int)asm_output);
+            check_stream_error(asm_output);
             break;
           case SDS_ACTION_NO_OP:
           case SDS_ACTION_SCOPE_BEGIN:
@@ -762,7 +743,8 @@ visit_jump_target:
           source_context = block->source_context;
           CCM1Q_SPLIT_U64(registers_taken, allocation_size, read_statement_allocation(block->source_context));
           previous_committed_mask = scratch_registers_used;
-          emit_switch((int)((const SdsSourceFlowBlock *)block)->case_table, (int)block);
+          SdsSourceFlowBlock *switch_block = (SdsSourceFlowBlock *)block;
+          emit_switch(switch_block->case_table, switch_block);
           context_pair = record_statement_allocation(context_pair, source_context, previous_committed_mask);
           follows_jump = 0;
           break;

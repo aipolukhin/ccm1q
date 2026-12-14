@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "host_scalar_types.h"
 #include "label_text.h"
 #include "driver_streams.h"
@@ -7,23 +9,17 @@
 extern int low_bit_masks[34];
 extern int sign_bit_masks[34];
 int ccm_new_internal_name_id(void);
-int select_section(int);
-int put_internal_label_line(unsigned int);
 char *lib_strcpy(char *Destination, const char *Source);
 int emit_value_table_entry(const char *, int, int);
 int lib_fputs(const char *Buffer, FILE *Stream);
 extern char *align_directive_text;
-int lib_flsbuf(int Ch, FILE *File);
-extern char switch_alignment_flush_digits[];
 extern int function_alignment;
 extern char switch_alignment_digits[];
 int falls_into(unsigned int *, int);
-int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 extern char str_default[];
-int switch_sdirect(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, const SdsSwitchOffset *range)
+void switch_sdirect(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, const SdsSwitchOffset *range)
 {
-  int result;
   const char *label_text;
   unsigned int scaled_entry;
   unsigned int shifted_entry;
@@ -155,7 +151,6 @@ int switch_sdirect(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, const
     put_internal_label_line(values_label);
     for ( pass = 0; ; ++pass )
     {
-      result = pass;
       if ( pass >= 2 )
         break;
       case_index = 0;
@@ -199,27 +194,12 @@ int switch_sdirect(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block, const
     if ( function_alignment != 1 )
     {
       lib_fputs(align_directive_text, asm_output);
-      if ( --asm_output->_cnt < 0 )
-        lib_flsbuf(switch_alignment_flush_digits[function_alignment], asm_output);
-      else
-        *asm_output->_ptr++ = switch_alignment_digits[function_alignment];
-      if ( --asm_output->_cnt < 0 )
-      {
-        return lib_flsbuf(10, asm_output);
-      }
-      else
-      {
-        *asm_output->_ptr = 10;
-        result = (int)asm_output;
-        ++asm_output->_ptr;
-      }
+      stream_write_byte(asm_output, switch_alignment_digits[function_alignment]);
+      stream_write_byte(asm_output, '\n');
     }
   }
-  else
+  else if (!falls_into((unsigned int *)block, (int)block->branch_target))
   {
-    result = falls_into((unsigned int *)block, (int)block->branch_target);
-    if ( !result )
-      return emit_jump_to_label(branch_always_code, default_label, str_default);
+    emit_jump_to_label(branch_always_code, default_label, str_default);
   }
-  return result;
 }

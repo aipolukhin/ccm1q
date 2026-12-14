@@ -1,11 +1,9 @@
 #include "compiler_abi.h"
+#include "stream_io.h"
 #include "driver_streams.h"
 
-int lib_filbuf(FILE *File);
 extern FILE *source_listing_stream;
 extern int listing_last_line;
-int lib_flsbuf(int Ch, FILE *File);
-int check_output_stream(int);
 void copy_source_lines(unsigned int wanted_line)
 {
   int at_line_start;
@@ -16,19 +14,13 @@ void copy_source_lines(unsigned int wanted_line)
   {
     while ( wanted_line > listing_last_line )
     {
-      if ( --source_listing_stream->_cnt < 0 )
-        source_char = lib_filbuf(source_listing_stream);
-      else
-        source_char = *(unsigned char *)source_listing_stream->_ptr++;
+      source_char = lib_fgetc(source_listing_stream);
       if ( source_char == -1 || source_char == 26 )
       {
         listing_last_line = -1;
         if ( !at_line_start )
         {
-          if ( --asm_output->_cnt < 0 )
-            lib_flsbuf(10, asm_output);
-          else
-            *asm_output->_ptr++ = 10;
+          stream_write_byte(asm_output, '\n');
         }
         break;
       }
@@ -36,21 +28,15 @@ void copy_source_lines(unsigned int wanted_line)
       {
         if ( at_line_start )
         {
-          if ( --asm_output->_cnt < 0 )
-            lib_flsbuf(59, asm_output);
-          else
-            *asm_output->_ptr++ = 59;
+          stream_write_byte(asm_output, ';');
         }
-        if ( --asm_output->_cnt < 0 )
-          lib_flsbuf(source_char, asm_output);
-        else
-          *asm_output->_ptr++ = source_char;
+        stream_write_byte(asm_output, source_char);
         at_line_start = source_char == 10;
         if ( source_char == 10 )
           ++listing_last_line;
       }
     }
-    check_output_stream((int)source_listing_stream);
-    check_output_stream((int)asm_output);
+    check_stream_error(source_listing_stream);
+    check_stream_error(asm_output);
   }
 }

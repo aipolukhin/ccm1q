@@ -1,5 +1,6 @@
 /* Materialize an operand in a frame slot when it cannot remain in its register. */
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "m68k_selection.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -9,7 +10,6 @@ extern int allocation_size;
 SdsSpillBookkeeping *new_closed_spill(int stack_offset, int stack_delta);
 SdsSpillBookkeeping *new_open_spill(void);
 SdsExpression *backend_copy_expression_node(const void *);
-int select_section(int);
 int begin_drop_region(void);
 int end_drop_region(void);
 int spill_record_set(SdsSpillBookkeeping *record, int before_position, int after_position, int stack_offset, int stack_delta);

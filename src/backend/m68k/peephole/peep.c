@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "driver_diagnostics.h"
 #include "driver_streams.h"
 #include "driver_regions.h"
@@ -18,14 +20,10 @@ int lib_strncmp(const char *Str1, const char *Str2, size_t MaxCount);
 extern char str_compiler_comment_line[];
 extern char str_compiler_comment_end[];
 extern char str_compiler_comment_start[];
-int peep_flush_pending_label(void);
 int peeplab(char *Source, size_t Count);
-int lib_flsbuf(int Ch, FILE *File);
 int lib_fgetc(FILE *Stream);
-int check_output_stream(int);
 void peep_subst_registers(char *line);
 extern char str_peeper[];
-int lib_filbuf(FILE *File);
 int peepcmts(char *Source);
 unsigned int peepcmtc(char);
 char *lib_strcpy(char *Destination, const char *Source);
@@ -34,11 +32,9 @@ char *lib_strchr(const char *Str, int Val);
 extern char shift_registers;
 void peepins(char *line, char *instruction);
 char *lib_fgets(char *Buffer, int MaxCount, FILE *Stream);
-int peep_flush_pending_text(void);
 int peep_finish(void);
 int peep(FILE *assembly_input)
 {
-  char *flushed_char;
   char label_not_held;
   const char *code_section_name;
   size_t code_section_name_length;
@@ -106,15 +102,7 @@ int peep(FILE *assembly_input)
 copy_line_text:
           while ( *copy_cursor && *copy_cursor != 10 )
           {
-            if ( --asm_output->_cnt < 0 )
-            {
-              flushed_char = copy_cursor++;
-              lib_flsbuf(*flushed_char, asm_output);
-            }
-            else
-            {
-              *asm_output->_ptr++ = *copy_cursor++;
-            }
+            stream_write_byte(asm_output, *copy_cursor++);
           }
           if ( !*copy_cursor )
           {
@@ -123,29 +111,20 @@ copy_line_text:
               raw_char = lib_fgetc(assembly_input);
               if ( raw_char == -1 || raw_char == 10 )
                 break;
-              if ( --asm_output->_cnt < 0 )
-                lib_flsbuf(raw_char, asm_output);
-              else
-                *asm_output->_ptr++ = raw_char;
+              stream_write_byte(asm_output, raw_char);
             }
           }
           if ( !raw_line_open )
           {
-            if ( --asm_output->_cnt < 0 )
-              lib_flsbuf(10, asm_output);
-            else
-              *asm_output->_ptr++ = 10;
+            stream_write_byte(asm_output, '\n');
           }
-          check_output_stream((int)asm_output);
+          check_stream_error(asm_output);
         }
         else if ( peep_input_line[0] == 61 )
         {
           if ( raw_line_open )
           {
-            if ( --asm_output->_cnt < 0 )
-              lib_flsbuf(10, asm_output);
-            else
-              *asm_output->_ptr++ = 10;
+            stream_write_byte(asm_output, '\n');
             raw_line_open = 0;
           }
         }
@@ -178,10 +157,7 @@ copy_line_text:
               {
                 do
                 {
-                  if ( --assembly_input->_cnt < 0 )
-                    discarded_char = lib_filbuf(assembly_input);
-                  else
-                    discarded_char = *(unsigned char *)assembly_input->_ptr++;
+                  discarded_char = lib_fgetc(assembly_input);
                 }
                 while ( discarded_char != -1 && discarded_char != 10 );
               }
@@ -273,10 +249,7 @@ flush_partial_instruction:
   }
   if ( raw_line_open )
   {
-    if ( --asm_output->_cnt < 0 )
-      lib_flsbuf(10, asm_output);
-    else
-      *asm_output->_ptr++ = 10;
+    stream_write_byte(asm_output, '\n');
   }
   peep_flush_pending_label();
   peep_flush_pending_text();

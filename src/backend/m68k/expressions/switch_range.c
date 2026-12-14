@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
@@ -10,7 +11,6 @@ unsigned int t_gror(SdsTypeHeader *type_header, unsigned int);
 int integer_class_of_size(int object_size);
 SdsExpression *backend_copy_expression_node(const void *);
 extern unsigned int int_type_header[2];
-void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char str_default[];
 extern unsigned int register_masks[24];
 SdsInstructionRule *switch_rules(int selector_class);

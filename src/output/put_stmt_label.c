@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "label_text.h"
 
-int put_label(char *Buffer);
-int put_stmt_label(unsigned int statement_number)
+void put_stmt_label(unsigned int statement_number)
 {
   char *label_text;
 
   label_text = format_statement_label(statement_number);
-  return put_label(label_text);
+  put_label(label_text);
 }

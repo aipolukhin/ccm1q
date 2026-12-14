@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "driver_diagnostics.h"
 #include "symbol_lookup.h"
 #include "declarator_types.h"
@@ -25,7 +26,6 @@ extern char str_invalid_class_for_parameter[];
 extern char str_identifier_redefined[];
 extern char str_identifier_cannot_have_q[];
 extern int cxx_explicit_scope;
-int listing_note_label(char *Buffer, int);
 extern char listing_open;
 extern int default_argument_count;
 void cxx_defer_default_argument(void);

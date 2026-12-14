@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "driver_streams.h"
 #include "options_file.h"
 
@@ -12,7 +14,6 @@ extern char str_target_flags[];
 extern char *option_directive;
 extern char str_symlength[];
 extern unsigned short symbol_length_limit;
-int lib_flsbuf(int Ch, FILE *File);
 extern char symbol_length_set;
 extern char str_char_short_int_long[];
 extern short char_type_width;
@@ -27,8 +28,7 @@ extern short data_pointer_width;
 extern short function_pointer_width;
 extern short ccm_type_widths[];
 extern SdsTypeHeader *sizeof_result_type;
-int check_output_stream(int);
-int emit_target_options(void)
+void emit_target_options(void)
 {
   char *target_name;
   char flag_letters[20];
@@ -37,13 +37,13 @@ int emit_target_options(void)
   ccm_copy_bytes_forward(flag_letters, "gG", 2);
   flag_end = &flag_letters[2];
   if ( compiler_options.emit_underscore_option )
-    *flag_end++ = 95;
+    *flag_end++ = '_';
   if ( keep_output_flag )
-    *flag_end++ = 107;
+    *flag_end++ = 'k';
   if ( suppress_warnings )
-    *flag_end++ = 119;
+    *flag_end++ = 'w';
   if ( suppress_info )
-    *flag_end++ = 105;
+    *flag_end++ = 'i';
   *flag_end++ = 0;
   target_name = target_name_text(target_magic);
   lib_fprintf(asm_output, str_target_flags, option_directive, target_name, flag_letters);
@@ -51,13 +51,9 @@ int emit_target_options(void)
   {
     lib_fprintf(asm_output, str_symlength, symbol_length_limit + 1);
   }
-  else if ( --asm_output->_cnt < 0 )
-  {
-    lib_flsbuf(10, asm_output);
-  }
   else
   {
-    *asm_output->_ptr++ = 10;
+    stream_write_byte(asm_output, '\n');
   }
   lib_fprintf(
     asm_output,
@@ -78,5 +74,5 @@ int emit_target_options(void)
     function_pointer_width,
     ccm_type_widths[sizeof_result_type->kind_qualifiers & CCM1Q_TYPE_BASE_MASK],
     1856);
-  return check_output_stream((int)asm_output);
+  check_stream_error(asm_output);
 }

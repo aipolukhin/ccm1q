@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "symbol_kinds.h"
 #include "symbol_lookup.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 
 extern char listing_open;
-int listing_note_label(char *label, int is_definition);
 void make_named_pointer_value(SdsExpression *destination, char *name)
 {
     SdsSymbol *symbol = ccm_create_internal_symbol(name, SDS_SYMBOL_EXTERNAL_DECLARATION, 1);

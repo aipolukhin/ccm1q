@@ -1,4 +1,6 @@
 #include "compiler_abi.h"
+#include "driver_streams.h"
+#include "assembly_output.h"
 #include "options_file.h"
 #include "listing_text.h"
 
@@ -13,20 +15,19 @@ extern char saved_source_file_name[];
 extern char saved_presumed_name[];
 extern char source_file_name[];
 extern char presumed_file_name[];
-int check_output_stream(int);
-int listing_note_label(char *identifier, int is_definition)
+void listing_note_label(const char *identifier, int is_definition)
 {
   int listing_status = compiler_options.list_symbol_definitions_only;
   const char *line_number_text;
   const char *display_file_name;
 
   if ( listing_status && !is_definition )
-    return listing_status;
+    return;
   if ( !compiler_options.force_listing_source_updates )
   {
     listing_status = position_saved ? saved_name_known : presumed_name_known;
     if ( listing_status )
-      return listing_status;
+      return;
   }
 
   line_number_text = format_listing_line_number(token_position, &listing_line_cache);
@@ -47,5 +48,5 @@ int listing_note_label(char *identifier, int is_definition)
   lib_fputc('\t', listing_stream);
   lib_fputc(is_definition ? '#' : ' ', listing_stream);
   lib_fputc('\n', listing_stream);
-  return check_output_stream((int)listing_stream);
+  check_stream_error(listing_stream);
 }

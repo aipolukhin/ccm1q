@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "expression_operands.h"
 #include "compiler_operators.h"
 #include "options_file.h"
@@ -8,8 +9,6 @@ SdsExpression *backend_copy_expression_node(const void *);
 extern SdsTypeHeader int_type_header;
 int lib_sprintf(char *buffer, const char *format, ...);
 extern char str_case_0x[];
-void emit_conditional_branch(SdsTypeHeader *condition, unsigned int label, char *comment);
-int emit_jump_to_label(int opcode, unsigned int label, char *comment);
 extern int branch_always_code;
 extern char str_default[];
 int falls_into(unsigned int *block, int next_block);

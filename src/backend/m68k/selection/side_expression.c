@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "stream_io.h"
 #include "compiler_operators.h"
 #include "expression_listing.h"
 
@@ -16,7 +17,6 @@ int dump_type_line(SdsExpression *node, int indent, FILE *stream, const char *sy
 extern char conditional_type_dump_then[];
 extern char conditional_type_dump_else[];
 unsigned int hex_text_slot_c(unsigned int);
-int lib_flsbuf(int Ch, FILE *File);
 char *hex_byte_text(char *Buffer, int);
 void side_expression(SdsExpression *tree, int indent, FILE *stream)
 {
@@ -62,10 +62,7 @@ void side_expression(SdsExpression *tree, int indent, FILE *stream)
   char opcode_text[28];
   const char *text = unary ? (const char *)hex_text_slot_c(opcode) : hex_byte_text(opcode_text, opcode);
   lib_fputs(text, stream);
-  if ( --stream->_cnt < 0 )
-    lib_flsbuf('\n', stream);
-  else
-    *stream->_ptr++ = '\n';
+  stream_write_byte(stream, '\n');
   if ( unary )
     side_expression(tree->left_operand, indent + 2, stream);
 }

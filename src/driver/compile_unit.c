@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "assembly_output.h"
 #include "symbol_kinds.h"
 #include "driver_diagnostics.h"
 #include "frontend_scope.h"
@@ -23,7 +24,6 @@ extern struct SdsBasicBlock *unit_block;
 int init_generation(struct SdsBasicBlock *resume_block);
 extern char duplicate_expressions_message[];
 extern int duplicate_expression_detected;
-int select_section(int section);
 extern int current_section;
 int lib_fputs(const char *text, CompilerStream *stream);
 extern char *option_directive;

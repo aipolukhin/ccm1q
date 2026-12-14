@@ -10,5 +10,6 @@ CompilerStream *ccm1q_output_begin(void);
 CompilerStream *ccm1q_open_output(char *path, char *mode);
 int stream_size(CompilerStream *stream);
 int close_stream_slot(CompilerStream **slot);
+void check_stream_error(const CompilerStream *stream);
 
 #endif

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "driver_streams.h"
 #include "options_file.h"
 #include "m68k_register_mask.h"
@@ -16,7 +17,6 @@ extern char str_movem_l[];
 extern char str_a7_3[];
 extern char str_fmovem_x_3[];
 extern char str_a7_5[];
-int select_section(int);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char saved_d0_export_format[];
 extern char *export_directive;
@@ -24,13 +24,11 @@ extern char saved_register_label_prefix[];
 extern char saved_d0_reservation_format[];
 extern char *ds_b_directive;
 extern char str_move_w_d0[];
-int check_output_stream(int);
-int save_registers(int mask)
+void save_registers(int mask)
 {
   char *list_end;
   char *list_end_2;
   char *list_end_3;
-  int result;
   char line[64];
   char *mnemonic_end;
 
@@ -79,7 +77,6 @@ int save_registers(int mask)
       lib_fputs(line, asm_output);
     }
   }
-  result = compiler_options.record_d0_at_entry_and_exit;
   if ( compiler_options.record_d0_at_entry_and_exit )
   {
     select_section(7);
@@ -87,7 +84,6 @@ int save_registers(int mask)
     lib_fprintf(asm_output, saved_d0_reservation_format, saved_register_label_prefix, current_function_symbol->name, ds_b_directive);
     select_section(0);
     lib_fprintf(asm_output, str_move_w_d0, saved_register_label_prefix, current_function_symbol->name);
-    return check_output_stream((int)asm_output);
+    check_stream_error(asm_output);
   }
-  return result;
 }

@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "stream_io.h"
 #include "driver_diagnostics.h"
 
 extern int source_position_stack[];
 extern int source_position_depth;
 extern int current_character_line;
 extern int current_source_line;
-int lib_filbuf(FILE *File);
 extern FILE *physical_source_stream;
 extern int source_at_line_start;
 int lib_ungetc(int Character, FILE *Stream);
@@ -25,10 +25,7 @@ int source_getc(void)
     while ( 1 )
     {
       current_character_line = current_source_line;
-      if ( --physical_source_stream->_cnt < 0 )
-        character = lib_filbuf(physical_source_stream);
-      else
-        character = *(unsigned char *)physical_source_stream->_ptr++;
+      character = lib_fgetc(physical_source_stream);
       if ( character == -1 )
         break;
       if ( character == 10 )
@@ -42,10 +39,7 @@ int source_getc(void)
         source_at_line_start = 0;
         return character;
       }
-      if ( --physical_source_stream->_cnt < 0 )
-        following = lib_filbuf(physical_source_stream);
-      else
-        following = *(unsigned char *)physical_source_stream->_ptr++;
+      following = lib_fgetc(physical_source_stream);
       if ( following != 10 )
       {
         lib_ungetc(following, physical_source_stream);

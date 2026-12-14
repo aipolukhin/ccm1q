@@ -2,6 +2,7 @@
 
 
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "driver_diagnostics.h"
 #include "expression_operands.h"
 #include "driver_streams.h"
@@ -81,7 +82,6 @@ extern unsigned int ccm_busy_register_mask;
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
 extern char str_crunch_3[];
 void backend_invalidate_register_mask(unsigned int invalidated_mask);
-int rputs(const char *, FILE *File);
 int ccm_new_internal_name_id(void);
 void *negate_in_place(void *);
 void jump_on_condition(int, int, char *Source);

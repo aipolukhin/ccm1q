@@ -10268,8 +10268,8 @@
       ]
     },
     {
-      "link_key": "check_output_stream",
-      "file": "backend/m68k/peephole/check_output_stream.c",
+      "link_key": "check_stream_error",
+      "file": "backend/m68k/peephole/check_stream_error.c",
       "include_profile": [
         "basic-records"
       ]

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
 #include "host_scalar_types.h"
 #include "driver_diagnostics.h"
 #include "instruction_rules.h"
@@ -59,7 +60,6 @@ SdsTypeDescriptor *complete_struct_descriptor(SdsTypeHeader *type_header);
 SdsExpression * cxx_member_fallback(SdsExpression *);
 unsigned int describe_type_text(SdsTypeHeader *);
 extern char str_has_no_member[];
-int listing_note_label(char *Buffer, int);
 extern char listing_open;
 extern char str_type_name_invalid_in_expression[];
 int cxx_type_name_expression(SdsExpression **result, int token, SdsSymbol *type_name, int parser_flags);

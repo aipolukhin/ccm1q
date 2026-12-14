@@ -1,15 +1,12 @@
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "driver_streams.h"
 
-int lib_flsbuf(int Ch, FILE *File);
 int lib_fputs(const char *Buffer, FILE *Stream);
-int check_output_stream(int);
-int put_label(char *name)
+void put_label(const char *name)
 {
-  if ( --asm_output->_cnt < 0 )
-    lib_flsbuf(95, asm_output);
-  else
-    *asm_output->_ptr++ = 95;
+  stream_write_byte(asm_output, '_');
   lib_fputs(name, asm_output);
-  return check_output_stream((int)asm_output);
+  check_stream_error(asm_output);
 }

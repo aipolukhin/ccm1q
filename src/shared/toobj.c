@@ -1,5 +1,7 @@
 /* Emit the assembler record for a symbol and its encoded type. */
 #include "compiler_abi.h"
+#include "assembly_output.h"
+#include "stream_io.h"
 #include "declarator_types.h"
 #include "driver_diagnostics.h"
 #include "label_text.h"
@@ -18,15 +20,10 @@ char push_object_mode(char);
 extern int scope_stack_base;
 extern char symbol_record_directive[];
 void pop_object_mode(void);
-int check_output_stream(int);
 extern char object_mode;
-int put_label(char *Buffer);
 extern char plus_one_text[];
-int put_signed_number(signed int);
 extern int saved_register_bytes;
-int lib_flsbuf(int Ch, FILE *File);
 int symbol_debug_flags(const SdsSymbol *symbol, int kind, int check_name);
-int put_number(signed int);
 SdsObjectRecordHeader *reset_object_record_encoding(SdsObjectRecordHeader *);
 extern int encoded_name_length;
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -55,8 +52,6 @@ extern char str_toobj_no_opts[];
 int encoded_word_count(const SdsObjectRecordHeader *, const unsigned int *);
 int lib_fprintf(FILE *const Stream, const char *const Format, ...);
 extern char object_location_kind_format[];
-int put_stmt_label(unsigned int);
-int put_internal_label(unsigned int);
 extern char record_comma_text[];
 extern char str_stdin[];
 extern char quote_newline_text[];
@@ -161,7 +156,7 @@ enter_nested_object_mode:
       }
       break;
   }
-  check_output_stream((int)asm_output);
+  check_stream_error(asm_output);
   record_class = symbol_class;
   if ( symbol_class == SDS_SYMBOL_FRAME_OBJECT && object_mode && !scope_stack_base )
     record_class = 106;
@@ -186,17 +181,11 @@ enter_nested_object_mode:
       symbol_value -= saved_register_bytes;
     put_signed_number(symbol_value);
   }
-  if ( --asm_output->_cnt < 0 )
-    lib_flsbuf(',', asm_output);
-  else
-    *asm_output->_ptr++ = ',';
+  stream_write_byte(asm_output, ',');
   storage_flags_word = symbol_debug_flags(record, symbol_class, is_global_record);
   put_number(record_class | (storage_flags_word << 16));
-  if ( --asm_output->_cnt < 0 )
-    lib_flsbuf(',', asm_output);
-  else
-    *asm_output->_ptr++ = ',';
-  check_output_stream((int)asm_output);
+  stream_write_byte(asm_output, ',');
+  check_stream_error(asm_output);
   put_number(record->saved_token_position);
   decay_parameter_type(record);
   reset_object_record_encoding(&object_header);
@@ -377,23 +366,17 @@ reset_unencoded_type_record:
       encoded_words[object_header.word_count++] = (SdsFunctionDescriptor *)derivation_word;
     }
   }
-  if ( --asm_output->_cnt < 0 )
-    lib_flsbuf(',', asm_output);
-  else
-    *asm_output->_ptr++ = ',';
+  stream_write_byte(asm_output, ',');
   put_number(object_header.encoding_flags);
   for ( word_index = 0; object_header.word_count > word_index; ++word_index )
   {
-    if ( --asm_output->_cnt < 0 )
-      lib_flsbuf(',', asm_output);
-    else
-      *asm_output->_ptr++ = ',';
+    stream_write_byte(asm_output, ',');
     if ( (signed int)encoded_words[word_index] >= 0 )
     {
       if ( encoded_words[word_index] && ((unsigned int)encoded_words[word_index] & 0x8FFFFFFF) == 0 )
       {
         lib_fprintf(asm_output, object_location_kind_format, ((unsigned int)encoded_words[word_index] >> 28) & 7);
-        check_output_stream((int)asm_output);
+        check_stream_error(asm_output);
       }
       else
       {
@@ -402,35 +385,23 @@ reset_unencoded_type_record:
     }
     else if ( put_type_record_reference((SdsSymbol *)encoded_words[((unsigned int)encoded_words[word_index] & 0xFFFFFFF) + 64]) )
     {
-      if ( --asm_output->_cnt < 0 )
-        lib_flsbuf('|', asm_output);
-      else
-        *asm_output->_ptr++ = '|';
+      stream_write_byte(asm_output, '|');
       put_number(((((unsigned int)encoded_words[word_index] >> 28) & 7) << 28) | 0x80000000);
     }
   }
   if ( symbol_class == SDS_SYMBOL_FUNCTION_EXIT && record->generated_label )
   {
-    if ( --asm_output->_cnt < 0 )
-      lib_flsbuf(',', asm_output);
-    else
-      *asm_output->_ptr++ = ',';
+    stream_write_byte(asm_output, ',');
     put_stmt_label(record->generated_label + 1);
-    if ( --asm_output->_cnt < 0 )
-      lib_flsbuf('-', asm_output);
-    else
-      *asm_output->_ptr++ = '-';
+    stream_write_byte(asm_output, '-');
     if ( (record->flags & SDS_SYMBOL_SOURCE_LABEL) != 0 )
       put_stmt_label(record->generated_label);
     else
       put_internal_label(record->generated_label);
-    check_output_stream((int)asm_output);
+    check_stream_error(asm_output);
   }
   lib_fputs(record_comma_text, asm_output);
-  if ( --asm_output->_cnt < 0 )
-    lib_flsbuf('"', asm_output);
-  else
-    *asm_output->_ptr++ = '"';
+  stream_write_byte(asm_output, '"');
   if ( (record->flags & SDS_SYMBOL_HAS_TYPE_RECORD) != 0 && (record->name[0] || compiler_options.dialect && symbol_class == SDS_SYMBOL_MEMBER) )
   {
     if ( symbol_class >= 1 && symbol_class <= 15 || symbol_class == SDS_SYMBOL_FUNCTION_ENTRY || symbol_class == SDS_SYMBOL_OVERLOAD_SET )
@@ -461,18 +432,12 @@ reset_unencoded_type_record:
             break;
           if ( name_char == '"' || name_char == '\\'  )
           {
-            if ( --asm_output->_cnt < 0 )
-              lib_flsbuf('\\', asm_output);
-            else
-              *asm_output->_ptr++ = '\\';
+            stream_write_byte(asm_output, '\\');
           }
-          if ( --asm_output->_cnt < 0 )
-            lib_flsbuf(name_char, asm_output);
-          else
-            *asm_output->_ptr++ = name_char;
+          stream_write_byte(asm_output, name_char);
         }
       }
-      check_output_stream((int)asm_output);
+      check_stream_error(asm_output);
     }
   }
   else if ( compiler_options.emit_debug_labels && !is_type_record && record->generated_label )
@@ -483,7 +448,7 @@ reset_unencoded_type_record:
       put_internal_label(record->generated_label);
   }
   lib_fputs(quote_newline_text, asm_output);
-  check_output_stream((int)asm_output);
+  check_stream_error(asm_output);
   result = record->record_class;
   if ( result == SDS_SYMBOL_FUNCTION_ENTRY )
   {
