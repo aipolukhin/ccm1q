@@ -12,9 +12,7 @@ int lib_printf(const char *const Format, ...);
 extern char str_starting_opt_fold[];
 int poll_break(void);
 extern int poll_break_counter;
-void set_jump_target(int, int);
 int push_diagnostic_position(int);
-SdsAction *append_expression(int, int);
 int pop_diagnostic_position(void);
 int contains_conditional(SdsExpression *);
 extern int unreachable_last_line;
@@ -108,7 +106,7 @@ static unsigned int redirect_empty_switch_targets(SdsSourceFlowBlock *block, int
   unsigned int changes = 0;
 
   if (can_skip_case_target(target, through_jump)) {
-    set_jump_target((int)block, (int)merge_empty_chain(target));
+    set_jump_target(block, merge_empty_chain(target));
     ++changes;
   }
   for (chunk = cases->targets; chunk; chunk = chunk->next) {
@@ -128,7 +126,7 @@ static unsigned int redirect_empty_switch_targets(SdsSourceFlowBlock *block, int
 static void preserve_branch_effects(SdsSourceFlowBlock *block)
 {
   reset_expression_rewrite_state(block->branch_expression);
-  append_expression((int)block, (int)effects_of(block->branch_expression));
+  append_expression(block, effects_of(block->branch_expression));
 }
 
 static int fold_block_branches(SdsSourceFlowBlock *first_block, SdsSourceFlowBlock *block,
@@ -154,7 +152,7 @@ static int fold_block_branches(SdsSourceFlowBlock *first_block, SdsSourceFlowBlo
       target_block = successor_block->next;
       if ( target_block )
       {
-        set_jump_target((int)block, (int)merge_empty_chain(successor_block));
+        set_jump_target(block, merge_empty_chain(successor_block));
         ++changes;
       }
     }
@@ -199,7 +197,7 @@ static int fold_block_branches(SdsSourceFlowBlock *first_block, SdsSourceFlowBlo
       {
         if ( successor_block->branch_target != successor_block )
         {
-          set_jump_target((int)block, (int)merge_empty_chain(successor_block));
+          set_jump_target(block, merge_empty_chain(successor_block));
           ++changes;
         }
       }
@@ -290,7 +288,7 @@ static int fold_block_branches(SdsSourceFlowBlock *first_block, SdsSourceFlowBlo
             else
             {
               block->branch_kind = SDS_BRANCH_JUMP;
-              set_jump_target((int)block, (int)target_block->next);
+              set_jump_target(block, target_block->next);
               adjust_incoming_branch_count(target_block, -1);
             }
             ++changes;

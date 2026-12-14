@@ -22,10 +22,6 @@ extern char str_ctorbgn[];
 SdsSymbol *cxx_this_symbol(void);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsNameListBlock *reverse_symbol_list_blocks(SdsNameListBlock *head);
-int bb_ebcc(SdsExpression *condition);
-int bb_beg(void);
-int bb_eret(SdsExpression *return_value);
-void set_jump_target(int branch, int target);
 SdsSymbol *cxx_find_virtual_base_list(SdsSymbol *class_record);
 SdsSymbol **next_member_record(SdsSymbol **cursor, SdsSymbol **start);
 int lib_strcmp(const char *left, const char *right);
@@ -119,16 +115,16 @@ static void emit_constructor_allocation(SdsSymbol *this_symbol, SdsExpression *t
     SdsExpression *object = constructor_this_value(this_symbol);
     SdsExpression *is_null = make_logical_not(object);
     SdsExpression *has_object = make_logical_not(is_null);
-    int existing_object = bb_ebcc((SdsExpression *)has_object);
-    bb_beg();
+    SdsSourceFlowBlock *existing_object = end_block_with_condition(has_object);
+    begin_flow_block();
     SdsExpression *allocation_failed = make_logical_not(assignment);
     SdsExpression *allocation_succeeded = make_logical_not(allocation_failed);
-    int new_object = bb_ebcc((SdsExpression *)allocation_succeeded);
-    bb_beg();
-    bb_eret(backend_convert_expression_type(make_int_constant(0), this_type));
-    bb_beg();
-    set_jump_target(existing_object, (int)current_block);
-    set_jump_target(new_object, (int)current_block);
+    SdsSourceFlowBlock *new_object = end_block_with_condition(allocation_succeeded);
+    begin_flow_block();
+    end_block_with_return(backend_convert_expression_type(make_int_constant(0), this_type));
+    begin_flow_block();
+    set_jump_target(existing_object, current_block);
+    set_jump_target(new_object, current_block);
 }
 
 static SdsExpression *virtual_base_initialization(SdsSymbol *this_symbol, SdsExpression *this_value, const SdsNameListBlock *explicit_initializers, SdsTypeHeader *class_type)

@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
-unsigned int *copy_definition_ranges(unsigned int *first_block)
+void copy_definition_ranges(SdsSourceFlowBlock *first_block)
 {
-  for (SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)first_block; block; block = block->next) {
+  for (SdsSourceFlowBlock *block = first_block; block; block = block->next) {
     for (SdsSourceStatement *statement = block->first_statement; statement; statement = statement->next) {
       for (SdsSourceUseRecord *use = statement->first_use; use; use = use->next) {
         if (!use->alias_class) {
@@ -13,5 +14,4 @@ unsigned int *copy_definition_ranges(unsigned int *first_block)
       }
     }
   }
-  return 0;
 }

@@ -6,7 +6,6 @@
 
 int poll_break(void);
 extern int poll_break_counter;
-void set_jump_target(int block, int target);
 
 SdsSourceFlowBlock *merge_empty_chain(SdsSourceFlowBlock *start)
 {
@@ -49,7 +48,7 @@ SdsSourceFlowBlock *merge_empty_chain(SdsSourceFlowBlock *start)
     {
       SdsSourceFlowBlock *old_target = block->branch_target;
       adjust_incoming_branch_count(old_target, -1);
-      set_jump_target((int)block, (int)end);
+      set_jump_target(block, end);
       block = old_target;
       move_labels(end, block, 0, 0);
     }

@@ -116,18 +116,18 @@ static uint8_t current_unit_flag_storage CCM1Q_DATA_AT(current_unit_flag_storage
 CCM1Q_ZERO_SPAN(3);
 static SdsSourceFlowBlock *invariant_analysis_first_block_storage CCM1Q_DATA_AT(invariant_analysis_first_block_storage) = 0;
 CCM1Q_ZERO_SPAN(4);
-static uint8_t loop_definitions_worklist_storage[8] CCM1Q_DATA_AT(loop_definitions_worklist_storage) = {0};
-static uint8_t temporary_invariant_queue_storage[8] CCM1Q_DATA_AT(temporary_invariant_queue_storage) = {0};
+static SdsInvariantQueue loop_definitions_worklist_storage CCM1Q_DATA_AT(loop_definitions_worklist_storage) = {0};
+static SdsInvariantQueue temporary_invariant_queue_storage CCM1Q_DATA_AT(temporary_invariant_queue_storage) = {0};
 static SdsLoopRecord *current_invariant_loop CCM1Q_DATA_AT(current_invariant_loop) = 0;
 CCM1Q_ZERO_SPAN(4);
-static uint8_t invariant_queue_storage[8] CCM1Q_DATA_AT(invariant_queue_storage) = {0};
-static uint8_t invariant_candidate_list[8] CCM1Q_DATA_AT(invariant_candidate_list) = {0};
-static uint32_t liveness_sweep_block_list_storage CCM1Q_DATA_AT(liveness_sweep_block_list_storage) = 0;
+static SdsInvariantQueue invariant_queue_storage CCM1Q_DATA_AT(invariant_queue_storage) = {0};
+static SdsInvariantQueue invariant_candidate_list CCM1Q_DATA_AT(invariant_candidate_list) = {0};
+static SdsLoopRecord *liveness_sweep_block_list_storage CCM1Q_DATA_AT(liveness_sweep_block_list_storage) = 0;
 CCM1Q_ZERO_SPAN(4);
 static uint32_t alias_class_owner_sets_storage CCM1Q_DATA_AT(alias_class_owner_sets_storage) = 0;
 CCM1Q_ZERO_SPAN(124);
 static SdsFlowBlockFilter liveness_block_filter_storage CCM1Q_DATA_AT(liveness_block_filter_storage) = 0;
-static uint32_t liveness_sweep_header_storage CCM1Q_DATA_AT(liveness_sweep_header_storage) = 0;
+static SdsSourceFlowBlock *liveness_sweep_header_storage CCM1Q_DATA_AT(liveness_sweep_header_storage) = 0;
 static uint8_t member_pointer_helper_function_type_storage[8] CCM1Q_DATA_AT(member_pointer_helper_function_type_storage) = {0};
 static int32_t cxx_operator_new_access CCM1Q_DATA_AT(cxx_operator_new_access) = 0;
 static uint32_t cxx_operator_new_candidate CCM1Q_DATA_AT(cxx_operator_new_candidate) = 0;
@@ -156,9 +156,9 @@ CCM1Q_ZERO_SPAN(3);
 static uint32_t pending_address_increments CCM1Q_DATA_AT(pending_address_increments) = 0;
 static SdsSourceNeighborChunk *pred_chunk_free_list CCM1Q_DATA_AT(pred_chunk_free_list) = 0;
 static uint8_t pushed_back_token[56] CCM1Q_DATA_AT(pushed_back_token) = {0};
-static uint32_t active_loop_membership_address_storage CCM1Q_DATA_AT(active_loop_membership_address_storage) = 0;
+static SdsLoopRecord *active_loop_membership_address_storage CCM1Q_DATA_AT(active_loop_membership_address_storage) = 0;
 static SdsFlowBlockFilter reaching_definitions_block_filter_storage CCM1Q_DATA_AT(reaching_definitions_block_filter_storage) = 0;
-static uint32_t current_flow_block CCM1Q_DATA_AT(current_flow_block) = 0;
+static SdsSourceFlowBlock *current_flow_block CCM1Q_DATA_AT(current_flow_block) = 0;
 CCM1Q_ZERO_SPAN(4);
 
 /* Link names for this group of tables and state. */

@@ -6,7 +6,6 @@
 extern char str_is_only_def[];
 extern SdsLoopRecord *current_invariant_loop;
 extern char str_is_only_def_2[];
-unsigned int bit_exclusive(int, unsigned int bit_index, unsigned int);
 int is_only_def(SdsSourceStatement *item)
 {
   const SdsSourceUseRecord *definition_use;
@@ -26,5 +25,5 @@ int is_only_def(SdsSourceStatement *item)
   index_chunk = definition_use->record_indices;
   if ( !index_chunk || index_chunk->count != 1 )
     report_internal_error(str_is_only_def_2);
-  return bit_exclusive((int)definition_owner, index_chunk->indices[0], (int)current_invariant_loop->entry_block) != 0;
+  return bit_exclusive(definition_owner, index_chunk->indices[0], current_invariant_loop->entry_block) != 0;
 }

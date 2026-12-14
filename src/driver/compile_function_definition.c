@@ -64,7 +64,6 @@ int sizeof_units(SdsTypeHeader *type_header);
 SdsExpression *make_register_pointer_node(unsigned int register_id, SdsTypeHeader *source);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 void ccm_spill_all_temporaries(void);
-int bb_beg(void);
 int add_entry_action(SdsBasicBlock *block);
 int parse_parameter_declarations(void);
 extern int frame_link_bytes;
@@ -111,7 +110,6 @@ void cxx_member_initializers(void);
 int peek_token(void);
 void cxx_finish_destructor_body(void);
 SdsSymbol *cxx_this_symbol(void);
-int bb_eret(SdsExpression *);
 extern char str_no_return_value_at_closing_brace[];
 extern char implicit_int_return_warning;
 extern char missing_return_warning;
@@ -132,11 +130,8 @@ extern char str_lifetime_analysis[];
 int analyze_flow(void *first_block);
 int assign_indexed_action_indexes(void *first_block);
 int dump_definition_records(void);
-unsigned int dump_variant_frequencies(SdsBasicBlock *);
-unsigned int dump_invariant_frequencies(SdsBasicBlock *);
 int refresh_loop_analysis(void *source_context);
 extern char str_scrubbing_expressions[];
-unsigned int copy_definition_ranges(SdsBasicBlock *);
 extern char str_early_code_forced_a_frame_p[];
 extern char str_trying_frame_pointer_elimin[];
 extern char str_frame_pointer_elimination_n[];
@@ -359,7 +354,7 @@ static void check_function_parameter_names(SdsFunctionDescriptor *function_descr
   diagnostic_function_symbol = diagnostic_symbol_before_definition;
 }
 
-static int parse_and_close_function_body(SdsFunctionDescriptor *function_descriptor, int storage_class,
+static SdsSourceFlowBlock *parse_and_close_function_body(SdsFunctionDescriptor *function_descriptor, int storage_class,
                                          int (*parse_body)(int flags))
 {
   SdsSymbol *constructed_object;
@@ -368,7 +363,7 @@ static int parse_and_close_function_body(SdsFunctionDescriptor *function_descrip
   int constructed_type_class;
   SdsSymbol *warned_function_symbol;
   SdsTypeHeader type_header;
-  int exit_block;
+  SdsSourceFlowBlock *exit_block;
   SdsSymbol *cursor;
   SdsGotoLabel *label;
 
@@ -396,7 +391,7 @@ static int parse_and_close_function_body(SdsFunctionDescriptor *function_descrip
           constructed_object = cxx_this_symbol();
           constructed_object_node = make_variable_node(constructed_object);
           constructed_object_value = make_indirection(constructed_object_node);
-          bb_eret(constructed_object_value);
+          end_block_with_return(constructed_object_value);
         }
         else
         {
@@ -424,7 +419,7 @@ static int parse_and_close_function_body(SdsFunctionDescriptor *function_descrip
   }
   advance_counter();
   leave_block_scope(0);
-  exit_block = bb_beg();
+  exit_block = begin_flow_block();
   if ( storage_class != SDS_SYNTHESIZED_FUNCTION )
     return_label = place_new_label(SDS_SYMBOL_FUNCTION_EXIT);
   for ( label = label_list; label; label = label->next )
@@ -438,14 +433,14 @@ static int parse_and_close_function_body(SdsFunctionDescriptor *function_descrip
   return exit_block;
 }
 
-static void fold_function_branches(SdsBasicBlock *first_block, int exit_block)
+static void fold_function_branches(SdsBasicBlock *first_block, SdsSourceFlowBlock *exit_block)
 {
   clear_expression_identity_buckets();
   if ( compiler_options.report_phase_timing )
     phase_begin(str_branch_folding, current_function_symbol->name);
   if ( compiler_options.dump_branch_folding )
     dump_blocks((const SdsSourceFlowBlock *)first_block);
-  remove_tail_recursion((SdsSourceFlowBlock *)first_block, (SdsSourceFlowBlock *)exit_block);
+  remove_tail_recursion((SdsSourceFlowBlock *)first_block, exit_block);
   if ( compiler_options.dump_branch_folding )
     dump_blocks((const SdsSourceFlowBlock *)first_block);
   tail_merged_flag = 0;
@@ -498,8 +493,8 @@ static int analyze_function_objects(SdsBasicBlock *first_block)
     if ( compiler_options.dump_function_passes )
     {
       dump_definition_records();
-      dump_variant_frequencies(first_block);
-      dump_invariant_frequencies(first_block);
+      dump_variant_frequencies((const SdsSourceFlowBlock *)first_block);
+      dump_invariant_frequencies((const SdsSourceFlowBlock *)first_block);
     }
     find_scopes(first_block);
     refresh_loop_analysis(first_block);
@@ -509,7 +504,7 @@ static int analyze_function_objects(SdsBasicBlock *first_block)
       phase_begin(str_scrubbing_expressions, current_function_symbol->name);
     scrub_expressions((SdsSourceFlowBlock *)first_block);
     fold_expressions_all(first_block, 0, &fold_changes);
-    copy_definition_ranges(first_block);
+    copy_definition_ranges((SdsSourceFlowBlock *)first_block);
     if ( compiler_options.report_phase_timing )
       phase_end();
     if ( compiler_options.dump_function_passes )
@@ -847,7 +842,7 @@ char compile_function_definition(SdsTypeHeader *declarator_type, int storage_cla
   SdsFunctionDescriptor *function_descriptor;
   SdsBasicBlock *first_block;
   SdsSymbol *current_record;
-  int exit_block;
+  SdsSourceFlowBlock *exit_block;
   int formal_area_end;
   int needs_frame_link;
   SdsSymbol *cursor;
@@ -922,7 +917,7 @@ char compile_function_definition(SdsTypeHeader *declarator_type, int storage_cla
   ccm1q_output_begin();
   reset_spill_records();
   prepare_function_result();
-  first_block = (SdsBasicBlock *)bb_beg();
+  first_block = (SdsBasicBlock *)begin_flow_block();
   add_entry_action(first_block);
   label_list = 0;
   begin_function_scope();

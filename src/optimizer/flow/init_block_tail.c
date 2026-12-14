@@ -1,13 +1,13 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_actions.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
 
 
 SdsAction **alloc_action(SdsAction **output);
-SdsAction *init_block_tail(int block)
+void init_block_tail(SdsSourceFlowBlock *block)
 {
-  SdsBasicBlock *owner = (SdsBasicBlock *)block;
   SdsActionContext saved_context;
   SdsAction *output;
 
@@ -20,8 +20,7 @@ SdsAction *init_block_tail(int block)
   output->next = 0;
   output->previous = 0;
   output->kind = SDS_ACTION_BLOCK_TAIL;
-  output->source_statement = new_item((SdsSourceFlowBlock *)block, output);
-  owner->first_action = output;
-  owner->last_action = output;
-  return output;
+  output->source_statement = new_item(block, output);
+  block->first_action = output;
+  block->last_action = output;
 }

@@ -226,7 +226,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
   if ( cursor )
   {
     symbol = cursor;
-    if ( cursor->record_class == 1 )
+    if ( cursor->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION )
     {
       if ( definition_token == 89 && (symbol->flags & 1) == 0 || symbol->declared_linkage != current_storage_class )
       {
@@ -263,7 +263,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
     else
     {
       copy_type_header(&comparison_type, &symbol->type_header.kind_qualifiers);
-      if ( (symbol->record_class == 16 || symbol->record_class == 8)
+      if ( (symbol->record_class == SDS_SYMBOL_FUNCTION_ENTRY || symbol->record_class == SDS_SYMBOL_DEFINITION)
         && header_is_function(&comparison_type)
         && !types_assignable(&function_type, &comparison_type, 1) )
       {
@@ -288,14 +288,14 @@ finish_function_declaration:
       ccm_raw_template_message(str_function_definition_not_same_as_d_2);
     else
       copy_type_header(&cxx_function_record->type_header.kind_qualifiers, definition_type);
-    if ( (cxx_function_record->flags & 0x4000) == 0 && cursor && cursor->record_class == 1 )
+    if ( (cxx_function_record->flags & 0x4000) == 0 && cursor && cursor->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION )
       ccm_raw_template_message(str_function_called_before_defined_a);
     cxx_function_record->flags |= 0x4000u;
   }
   if ( (definition_descriptor->flags_and_parameter_count & 2) == 0 )
     requested_count = 0;
   ccm_set_descriptor_count(definition_descriptor, requested_count, &identifier_text, 1);
-  if ( cursor && cursor->record_class == 1 )
+  if ( cursor && cursor->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION )
   {
     current_function_symbol = cursor;
   }
@@ -306,7 +306,7 @@ finish_function_declaration:
   }
   body_token = peek_token();
   symbol = current_function_symbol;
-  current_function_symbol->record_class = 8;
+  current_function_symbol->record_class = SDS_SYMBOL_DEFINITION;
   symbol->flags &= ~0x20u;
   symbol->flags |= 0x4009u;
   if ( function_label )
@@ -372,7 +372,7 @@ finish_function_declaration:
         cursor->flags &= ~2u;
       unlink_internal_symbol_from_hash(cursor);
     }
-    else if ( symbol->record_class >= 8 && symbol->record_class <= 95 || symbol->record_class == SDS_SYMBOL_OVERLOAD_SET )
+    else if ( symbol->record_class >= SDS_SYMBOL_DEFINITION && symbol->record_class < SDS_SYMBOL_FRAME_OBJECT || symbol->record_class == SDS_SYMBOL_OVERLOAD_SET )
     {
       statement_kinds_seen |= SDS_INLINE_BODY_DECLARATION;
       cursor->flags |= 8u;

@@ -117,13 +117,6 @@ void add_member_marked(SdsLoopRecord *loop, SdsSourceFlowBlock *block, unsigned 
 void add_member(SdsLoopRecord *loop, SdsSourceFlowBlock *block, unsigned char flags);
 void dump_natural_loop_tree(FILE *stream, const SdsLoopRecord *first_loop);
 
-/* The loop code queues both flow blocks and expression records at these offsets. */
-typedef struct SdsFlowListEntry {
-    unsigned char prefix[0x40];
-    struct SdsFlowListEntry *next;
-    struct SdsFlowListEntry *previous;
-} SdsFlowListEntry;
-
 enum SdsInvariantState {
     SDS_INVARIANT_UNCLASSIFIED,
     SDS_INVARIANT_WAITING,
@@ -158,10 +151,15 @@ void invariants_over_loops(SdsLoopRecord *loop);
 int move_invariant(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item);
 int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_item);
 
-typedef struct SdsFlowList {
-    SdsFlowListEntry *head;
-    SdsFlowListEntry *tail;
-} SdsFlowList;
+typedef struct SdsInvariantQueue {
+    SdsInvariantWorkItem *head;
+    SdsInvariantWorkItem *tail;
+} SdsInvariantQueue;
+
+_Static_assert(sizeof(SdsInvariantQueue) == 8, "loop invariant queue layout");
+
+void append_invariant_work(SdsInvariantQueue *queue, SdsInvariantWorkItem *item);
+void unlink_invariant_work(SdsInvariantQueue *queue, SdsInvariantWorkItem *item);
 
 _Static_assert(sizeof(SdsLifeInfo) == 20 && sizeof(SdsLifeWindow) == 60, "SDS life window");
 _Static_assert(__builtin_offsetof(SdsLifeInfo, event_index) == 0x0c
@@ -170,8 +168,6 @@ _Static_assert(sizeof(SdsLoopMembers) == 128 && __builtin_offsetof(SdsLoopMember
 _Static_assert(__builtin_offsetof(SdsLoopRecord, members) == 16
                && __builtin_offsetof(SdsLoopRecord, entry_flags) == 24
                && sizeof(SdsLoopRecord) == 28, "SDS loop record layout");
-_Static_assert(__builtin_offsetof(SdsFlowListEntry, next) == 0x40
-               && __builtin_offsetof(SdsFlowListEntry, previous) == 0x44, "SDS flow list links");
 
 int fold_expressions_all(void *first_block, int fold_mode, unsigned int *changed);
 
@@ -180,5 +176,25 @@ extern SdsFlowBlockFilter liveness_block_filter;
 extern SdsFlowBlockFilter reaching_definitions_block_filter;
 int block_in_liveness_sweep(const SdsSourceFlowBlock *block);
 int block_in_reaching_definitions_sweep(const SdsSourceFlowBlock *block);
+
+enum SdsInvariantState classify_reaching_definitions(const SdsSourceStatement *statement,
+                                                       const SdsSourceScopeOwner *owner);
+enum SdsInvariantState classify_invariant_statement(const SdsSourceStatement *statement,
+                                                      const SdsSourceUseRecord *uses);
+int bit_exclusive(const SdsSourceScopeOwner *owner, unsigned int bit,
+                  const SdsSourceFlowBlock *target);
+void copy_definition_ranges(SdsSourceFlowBlock *first_block);
+void remove_location_record(SdsSourceVariableAnalysis *variable, SdsSourceLocationRecord *record);
+
+void dump_invariant_frequencies(const SdsSourceFlowBlock *block);
+void dump_variant_frequencies(const SdsSourceFlowBlock *block);
+void dump_live_variables_actions(const SdsSourceFlowBlock *block);
+void dump_live_variables_sweep(const SdsSourceFlowBlock *block, int sweep);
+void dump_reaching_definitions_actions(const SdsSourceFlowBlock *block);
+void dump_reaching_definitions_sweep(const SdsSourceFlowBlock *block, int sweep);
+void lv_propagate(SdsSourceFlowBlock *first_block);
+void lv_solve_loop(SdsLoopRecord *loop, SdsSourceFlowBlock *header);
+void rd_propagate(SdsSourceFlowBlock *first_block);
+void rd_solve_loop(SdsLoopRecord *loop, SdsSourceFlowBlock *header);
 
 #endif

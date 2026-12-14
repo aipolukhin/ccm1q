@@ -81,7 +81,7 @@ void cxx_finalize_translation_unit(void)
       for ( i = 0; static_function_block->count > i; ++i )
       {
         cursor = static_function_block->records[i];
-        if ( cursor->record_class == 1 )
+        if ( cursor->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION )
           report_error_with_text(str_static_function_not_defined, cursor->name);
       }
       static_function_block = static_function_block->next;

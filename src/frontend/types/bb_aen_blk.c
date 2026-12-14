@@ -13,23 +13,18 @@ int lib_printf(const char *const Format, ...);
 extern char str_presented_to_bb_aen_blk[];
 int dump_expression_node(int);
 extern char str_bb_aen_blk[];
-void conditional_statement_value(int);
 extern char str_bb_aen_blk2[];
 extern char str_bb_aen_blk_bad_side[];
 extern char str_bb_aen_blk_2[];
 extern char str_bb_aen_blk_2_bad_side[];
-int bb_ebcc(int);
-int bb_beg(void);
-int ccm1q_record_existing(int);
-void set_jump_target(int, int);
 SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement_tree, int split_effects)
 {
   SdsExpression *negated_test;
   SdsExpression *then_statement;
   SdsExpression *else_statement;
-  int false_jump;
+  SdsSourceFlowBlock *false_jump;
   SdsTypeHeader value_type;
-  int end_jump;
+  SdsSourceFlowBlock *end_jump;
   SdsExpression *conditional_value;
   SdsExpression *split_off_effects;
   int opcode;
@@ -53,7 +48,7 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
   {
     if ( target_block != current_block )
       report_internal_error(str_bb_aen_blk);
-    conditional_statement_value((int)statement_tree);
+    conditional_statement_value(statement_tree);
     return 0;
   }
   split_off_effects = 0;
@@ -80,7 +75,7 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
         report_internal_error(str_bb_aen_blk2);
       if ( split_off_effects )
         report_internal_error(str_bb_aen_blk_bad_side);
-      conditional_statement_value((int)statement_tree);
+      conditional_statement_value(statement_tree);
       return 0;
     }
     if ( opcode == EXPR_PUSH_ARGUMENT )
@@ -95,17 +90,17 @@ SdsAction *bb_aen_blk(SdsSourceFlowBlock *target_block, SdsExpression *statement
           report_internal_error(str_bb_aen_blk_2_bad_side);
         value_type = statement_tree->type_header;
         negated_test = make_logical_not(conditional_value->left_operand);
-        false_jump = bb_ebcc((int)negated_test);
-        bb_beg();
+        false_jump = end_block_with_condition(negated_test);
+        begin_flow_block();
         then_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->right_operand, &value_type);
         add_statement_expression(then_statement);
-        end_jump = ccm1q_record_existing((int)current_block);
-        bb_beg();
-        set_jump_target(false_jump, (int)current_block);
+        end_jump = end_block_with_pending_jump(current_block);
+        begin_flow_block();
+        set_jump_target(false_jump, current_block);
         else_statement = make_unary_node(EXPR_PUSH_ARGUMENT, conditional_value->third_operand, &value_type);
         add_statement_expression(else_statement);
-        bb_beg();
-        set_jump_target(end_jump, (int)current_block);
+        begin_flow_block();
+        set_jump_target(end_jump, current_block);
         return 0;
       }
     }

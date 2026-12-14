@@ -7,7 +7,6 @@
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 
-SdsAction *append_expression(int, int);
 extern char str_bb_esw_unexpected_side[];
 SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *selector)
 {
@@ -31,14 +30,14 @@ SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *s
     if ( (backend_opcode_class_flags[value_opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address(selector->left_operand) )
     {
       operand_copy = copy_expression_tree(selector->left_operand);
-      append_expression((int)current_block, (int)selector);
+      append_expression(current_block, selector);
       selector = operand_copy;
       value_opcode = (char)operand_copy->opcode;
     }
     if ( value_opcode == EXPR_COMMA_KEEP_OPERANDS || value_opcode == EXPR_COMMA )
     {
       pending_effects = selector->effects_before_value;
-      append_expression((int)current_block, (int)selector->left_operand);
+      append_expression(current_block, selector->left_operand);
       comma_tail = selector->right_operand;
       if ( pending_effects )
       {
@@ -71,13 +70,13 @@ SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *switch_record, SdsExpression *s
     temporary_copy = copy_expression_tree(value_temporary);
     saved_value = make_assignment(EXPR_ASSIGN, temporary_copy, selector);
     saved_with_effects = make_comma_expression(EXPR_COMMA, saved_value, split_off_effects);
-    append_expression((int)current_block, (int)saved_with_effects);
+    append_expression(current_block, saved_with_effects);
     selector = value_temporary;
   }
   if ( selector && (backend_opcode_class_flags[(char)selector->opcode] & EXPR_CLASS_CHANGES_OPERAND) != 0 && is_simple_address(selector->left_operand) )
   {
     address_copy = copy_expression_tree(selector->left_operand);
-    append_expression((int)current_block, (int)selector);
+    append_expression(current_block, selector);
     selector = address_copy;
   }
   exit_block = current_block;

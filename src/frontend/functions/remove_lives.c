@@ -6,7 +6,6 @@
 
 extern SdsSourceScopeOwner *scope_owner_list;
 SdsEventHandleRecord *get_act_handle(unsigned int event_index);
-unsigned int *remove_life(unsigned int *, unsigned int *);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int statement_count;
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
@@ -25,7 +24,7 @@ SdsSourceScopeOwner *remove_lives(void)
     if (variable->storage_class != SDS_SYMBOL_SPLIT_OBJECT)
       continue;
 
-    SdsSourceLocationRecord *record = variable->location_records;
+    SdsSourceLocationRecord *record = variable->object_pieces;
     while (record && record->record_class == SDS_SYMBOL_OBJECT_PIECE) {
       SdsSourceLocationRecord *next = record->next;
       unsigned int location_kind = sds_location_kind(record->packed_location);
@@ -44,7 +43,7 @@ SdsSourceScopeOwner *remove_lives(void)
 
       if (next && next->record_class == SDS_SYMBOL_OBJECT_PIECE &&
           sds_location_kind(record->packed_location) && record->packed_location == next->packed_location)
-        remove_life((unsigned int *)variable, (unsigned int *)next);
+        remove_location_record(variable, next);
       else
         record = next;
     }
@@ -53,7 +52,7 @@ SdsSourceScopeOwner *remove_lives(void)
     if (location_count != 1 && location_count != 2)
       continue;
 
-    SdsSourceLocationRecord *first = variable->location_records;
+    SdsSourceLocationRecord *first = variable->object_pieces;
     SdsSourceLocationRecord *last = location_count == 2 ? first->next : first;
     if (location_count == 2 && last->packed_location)
       continue;
@@ -73,7 +72,7 @@ SdsSourceScopeOwner *remove_lives(void)
       variable->storage_value = sds_location_value(location);
       if (!location)
         report_internal_error(str_remove_lives);
-      variable->location_records = last->next;
+      variable->object_pieces = last->next;
     }
     free_bitmap(bindings);
   }

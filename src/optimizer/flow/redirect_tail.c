@@ -4,11 +4,11 @@
 #include "ir_action_codes.h"
 
 void sub_pred(int, int);
-void set_jump_target(int, int);
 int bbc_hascode(int);
 int redirect_tail(int block_address, int merge_action, int branch_block)
 {
   SdsSourceFlowBlock *block = (SdsSourceFlowBlock *)block_address;
+  SdsSourceFlowBlock *target = (SdsSourceFlowBlock *)branch_block;
   int result;
   SdsSourceFlowBlock *old_target;
 
@@ -23,10 +23,10 @@ int redirect_tail(int block_address, int merge_action, int branch_block)
     sub_pred((int)old_target, block_address);
   }
   remove_code(block, (SdsAction *)merge_action);
-  move_labels((SdsSourceFlowBlock *)branch_block, block, (SdsAction *)merge_action, 0);
+  move_labels(target, block, (SdsAction *)merge_action, 0);
   block->branch_kind = SDS_BRANCH_JUMP;
-  set_jump_target(block_address, branch_block);
-  add_predecessor((SdsSourceFlowBlock *)branch_block, block);
+  set_jump_target(block, target);
+  add_predecessor(target, block);
   bbc_hascode(block_address);
   result = (int)block->next;
   block->next->flags |= SDS_BLOCK_SYNC_STACK_AFTER_JUMP;

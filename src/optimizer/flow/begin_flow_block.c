@@ -3,14 +3,13 @@
 #include "flow_blocks.h"
 #include "ir_action_codes.h"
 
-int new_block(void);
 extern char str_bb_beg[];
 
-int bb_beg(void)
+SdsSourceFlowBlock *begin_flow_block(void)
 {
   if ( current_block->flags & SDS_BLOCK_ENDED )
   {
-    SdsSourceFlowBlock *successor = (SdsSourceFlowBlock *)new_block();
+    SdsSourceFlowBlock *successor = new_block();
     switch ( current_block->branch_kind )
     {
       case SDS_BRANCH_NONE:
@@ -27,5 +26,5 @@ int bb_beg(void)
     current_block->next = successor;
     current_block = successor;
   }
-  return (int)current_block;
+  return current_block;
 }

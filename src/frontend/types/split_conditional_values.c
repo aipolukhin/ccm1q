@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "instruction_rules.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -7,13 +8,8 @@
 #include "symbol_kinds.h"
 
 SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *, SdsAction *);
-int bbl_aexp(int, SdsExpression *);
-int bbl_ebcc(int, SdsExpression *, unsigned int *);
-int bbl_beg(int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_address_node(SdsTypeHeader *source);
-int ccm1q_record_existing(int);
-void set_jump_target(int, int);
 SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsAction *split_item,
                                        SdsExpression *tree_node, int parent_opcode, unsigned int *changed_flags)
 {
@@ -47,20 +43,20 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
   int then_opcode;
   SdsTypeHeader pointer_type;
   int requires_nonregister_path;
-  int test_branch_block;
-  int then_block;
+  SdsSourceFlowBlock *test_branch_block;
+  SdsSourceFlowBlock *then_block;
   SdsTypeHeader value_type;
-  int else_block;
+  SdsSourceFlowBlock *else_block;
   SdsExpression *else_value;
   SdsExpression *then_value;
-  int after_block;
+  SdsSourceFlowBlock *after_block;
   SdsSourceFlowBlock *continuation_block;
-  int then_end_block;
+  SdsSourceFlowBlock *then_end_block;
   SdsExpression *result_temporary;
   int via_pointer;
   SdsExpression *comma_right;
   SdsSourceFlowBlock *comma_tail_block;
-  unsigned int test_false_block;
+  SdsSourceFlowBlock *test_false_block;
   int tree_opcode;
 
   tree_opcode = tree_node->opcode;
@@ -68,7 +64,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
   {
     *changed_flags |= 1u;
     comma_tail_block = bbl_split(*block_slot, split_item);
-    bbl_aexp((int)*block_slot, tree_node->left_operand);
+    append_expression_at_block(*block_slot, tree_node->left_operand);
     *block_slot = comma_tail_block;
     comma_right = tree_node->right_operand;
     if ( !header_is_void((unsigned char *)&tree_node->type_header) )
@@ -102,14 +98,14 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
     *changed_flags |= 1u;
     continuation_block = bbl_split(*block_slot, split_item);
     negated_test = make_logical_not(tree_node->left_operand);
-    test_branch_block = bbl_ebcc((int)*block_slot, (SdsExpression *)negated_test, &test_false_block);
-    then_block = bbl_beg(test_false_block);
+    test_branch_block = end_branch_at_block(*block_slot, negated_test, &test_false_block);
+    then_block = begin_successor_block(test_false_block);
     then_value = tree_node->right_operand;
     via_pointer = 0;
     if ( !then_value || header_is_void((unsigned char *)&then_value->type_header) )
     {
       result_temporary = 0;
-      then_block = bbl_aexp(then_block, then_value);
+      then_block = append_expression_at_block(then_block, then_value);
     }
     else
     {
@@ -159,7 +155,7 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
         then_pointer_value = then_value;
         then_result_copy = copy_expression_tree(result_temporary);
         then_result_store = make_assignment(EXPR_ASSIGN, then_result_copy, then_pointer_value);
-        then_block = bbl_aexp(then_block, then_result_store);
+        then_block = append_expression_at_block(then_block, then_result_store);
       }
       else
       {
@@ -167,16 +163,16 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
         then_plain_value = then_value;
         then_plain_copy = copy_expression_tree(result_temporary);
         then_plain_store = make_assignment(EXPR_ASSIGN, then_plain_copy, then_plain_value);
-        then_block = bbl_aexp(then_block, then_plain_store);
+        then_block = append_expression_at_block(then_block, then_plain_store);
       }
     }
-    then_end_block = ccm1q_record_existing(then_block);
-    else_block = bbl_beg(then_end_block);
+    then_end_block = end_block_with_pending_jump(then_block);
+    else_block = begin_successor_block(then_end_block);
     set_jump_target(test_branch_block, else_block);
     else_value = tree_node->third_operand;
     if ( !else_value || header_is_void((unsigned char *)&else_value->type_header) )
     {
-      else_block = bbl_aexp(else_block, else_value);
+      else_block = append_expression_at_block(else_block, else_value);
     }
     else
     {
@@ -233,9 +229,9 @@ SdsExpression *split_conditional_values(SdsSourceFlowBlock **block_slot, SdsActi
       else_assigned_value = else_value;
       else_result_target = copy_expression_tree(else_result_copy);
       else_result_store = make_assignment(EXPR_ASSIGN, else_result_target, else_assigned_value);
-      else_block = bbl_aexp(else_block, else_result_store);
+      else_block = append_expression_at_block(else_block, else_result_store);
     }
-    after_block = bbl_beg(else_block);
+    after_block = begin_successor_block(else_block);
     set_jump_target(then_end_block, after_block);
     *block_slot = continuation_block;
     if ( via_pointer )

@@ -62,7 +62,7 @@ SdsNameListBlock *cxx_emit_pending_static_objects(SdsNameListBlock **head)
         do {
             for (int i = 0; i < block->count; ++i) {
                 SdsSymbol *record = block->records[i];
-                if (record->record_class == 8 && header_is_function(&record->type_header) &&
+                if (record->record_class == SDS_SYMBOL_DEFINITION && header_is_function(&record->type_header) &&
                     (record->flags & 0x402) == 0x402) {
                     lib_strcpy(identifier_text, record->name);
                     cxx_emit_deferred_definition(record);

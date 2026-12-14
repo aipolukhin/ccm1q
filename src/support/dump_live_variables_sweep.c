@@ -1,10 +1,11 @@
 /* Print live variables for each 32-bit group of the block sets. */
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
 int lib_printf(const char *, ...);
 unsigned int bitmap_group_word(const SdsBitmapChunk *, unsigned int);
 extern unsigned int membership_set_bits;
-unsigned int dump_live_variables_sweep(const SdsSourceFlowBlock *first_block, int sweep)
+void dump_live_variables_sweep(const SdsSourceFlowBlock *first_block, int sweep)
 {
     lib_printf("\n\n****************\nPass %d - LV analysis\n****************\n", sweep);
     const unsigned int group_count = (membership_set_bits >> 5) + 1;
@@ -23,5 +24,4 @@ unsigned int dump_live_variables_sweep(const SdsSourceFlowBlock *first_block, in
             lib_printf("\tBlock %4u:  0x%08X  0x%08X  0x%08X  0x%08X\n", block_index, in_word, out_word, def_word, use_word);
         }
     }
-    return group_count;
 }

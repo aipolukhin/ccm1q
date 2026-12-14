@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 #include "driver_diagnostics.h"
 #include "ir_action_codes.h"
 
@@ -72,15 +73,15 @@ int ins_action2(
           position = position->next;
           break;
         case SDS_ACTION_SOURCE_LABEL:
-          if ( ((const SdsSymbol *)position->payload)->record_class == 18 )
+          if ( position->source_label->record_class == SDS_SYMBOL_SCOPE_ENTRY )
           {
             if ( anchor->scope_event_index )
               position = position->next;
             else
               stop_forward = 1;
           }
-          else if ( ((const SdsSymbol *)position->payload)->record_class < 16
-                 || ((const SdsSymbol *)position->payload)->record_class > 79 )
+          else if ( position->source_label->record_class < SDS_SYMBOL_FUNCTION_ENTRY
+                 || position->source_label->record_class > SDS_SYMBOL_LAST_STATEMENT_RECORD )
           {
             stop_forward = 1;
           }
@@ -144,7 +145,7 @@ int ins_action2(
             stop_back = 1;
             break;
           case SDS_ACTION_SOURCE_LABEL:
-            symbol_class = ((const SdsSymbol *)position->payload)->record_class;
+            symbol_class = position->source_label->record_class;
             if ( symbol_class == 18 || symbol_class == 81 )
             {
               position = position->next;

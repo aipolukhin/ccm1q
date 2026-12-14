@@ -2,10 +2,8 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
 
-int append_block_list(unsigned int *list_words, int entry_address)
+void append_invariant_work(SdsInvariantQueue *list, SdsInvariantWorkItem *entry)
 {
-    SdsFlowList *list = (SdsFlowList *)list_words;
-    SdsFlowListEntry *entry = (SdsFlowListEntry *)entry_address;
     entry->next = 0;
     entry->previous = list->tail;
     if (list->tail)
@@ -13,5 +11,4 @@ int append_block_list(unsigned int *list_words, int entry_address)
     else
         list->head = entry;
     list->tail = entry;
-    return entry_address;
 }

@@ -1,5 +1,6 @@
 /* Looks up the virtual table symbol in its class scope or declares it with the supplied type. */
 #include "compiler_abi.h"
+#include "symbol_kinds.h"
 #include "symbol_lookup.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
@@ -27,7 +28,7 @@ SdsSymbol *cxx_get_or_declare_vtable_symbol(SdsSymbol *class_record, int look_up
   if ( symbol )
   {
     if ( look_up_in_class_scope )
-      symbol->record_class = 8;
+      symbol->record_class = SDS_SYMBOL_DEFINITION;
   }
   else
   {

@@ -1,11 +1,11 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "compiler_operators.h"
 #include "expression_evaluation.h"
 #include "ir_action_codes.h"
 
 int poll_break(void);
 extern int poll_break_counter;
-void set_jump_target(int block, int destination);
 int bbc_hascode(int block);
 
 void remove_tail_recursion(SdsSourceFlowBlock *entry, SdsSourceFlowBlock *exit_block)
@@ -37,19 +37,19 @@ void remove_tail_recursion(SdsSourceFlowBlock *entry, SdsSourceFlowBlock *exit_b
         else
           block->branch_expression = 0;
         block->branch_kind = SDS_BRANCH_JUMP;
-        set_jump_target((int)block, (int)entry->next);
+        set_jump_target(block, entry->next);
         bbc_hascode((int)block);
       }
       else
       {
-        set_jump_target((int)block, (int)exit_block);
+        set_jump_target(block, exit_block);
         if ( block->branch_kind == SDS_BRANCH_RETURN_VALUE && !block->branch_expression )
           block->branch_kind = SDS_BRANCH_JUMP;
       }
     }
     else if ( block->branch_kind == SDS_BRANCH_RETURN_MEMORY )
     {
-      set_jump_target((int)block, (int)exit_block);
+      set_jump_target(block, exit_block);
     }
   }
 }

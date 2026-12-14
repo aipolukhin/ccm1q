@@ -13,23 +13,24 @@ SdsSourceRelatedRecord *get_def_handle(unsigned int event_index);
 extern char str_scan_defs[];
 extern SdsLoopRecord *current_invariant_loop;
 extern char str_scan_defs_2[];
-int scan_defs(int item, int owner)
+enum SdsInvariantState classify_reaching_definitions(const SdsSourceStatement *statement,
+                                                       const SdsSourceScopeOwner *owner)
 {
   SdsSourceRelatedRecord *definition;
-  int classification;
+  enum SdsInvariantState classification;
   int outside_definitions;
   int inside_definitions;
   SdsBitmapChunk *reaching_definitions;
   unsigned int definition_index;
 
-  if ( !((const SdsSourceScopeOwner *)owner)->related_record_mask )
-    return 3;
-  classification = 2;
+  if ( !owner->related_record_mask )
+    return SDS_INVARIANT_FIXED;
+  classification = SDS_INVARIANT_CANDIDATE;
   outside_definitions = 0;
   inside_definitions = 0;
   reaching_definitions = bv_new(definition_set_bits, 0);
-  bv_cpy(reaching_definitions, ((const SdsSourceScopeOwner *)owner)->related_record_mask);
-  bv_and(reaching_definitions, ((const SdsSourceStatement *)item)->reaching_definitions_in);
+  bv_cpy(reaching_definitions, owner->related_record_mask);
+  bv_and(reaching_definitions, statement->reaching_definitions_in);
   definition_index = -1;
   while ( 1 )
   {
@@ -51,24 +52,24 @@ next_reaching_definition:
       break;
     ++outside_definitions;
     if ( inside_definitions )
-      return 3;
+      return SDS_INVARIANT_FIXED;
   }
   if ( ++inside_definitions <= 1 && !outside_definitions )
   {
-    switch ( *((unsigned char *)definition->definition_statement + 72) )
+    switch ( ((const SdsInvariantWorkItem *)definition->definition_statement)->state )
     {
-      case 0:
+      case SDS_INVARIANT_UNCLASSIFIED:
         report_internal_error(str_scan_defs_2);
         goto record_conservative_classification;
-      case 1:
+      case SDS_INVARIANT_WAITING:
 record_conservative_classification:
-        classification = 1;
+        classification = SDS_INVARIANT_WAITING;
         goto next_reaching_definition;
-      case 3:
-        return 3;
+      case SDS_INVARIANT_FIXED:
+        return SDS_INVARIANT_FIXED;
       default:
         goto next_reaching_definition;
     }
   }
-  return 3;
+  return SDS_INVARIANT_FIXED;
 }

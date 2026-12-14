@@ -8,16 +8,12 @@
 #include "compiler_operators.h"
 #include "ir_action_codes.h"
 
-SdsAction *append_expression(int, int);
 extern char str_bb_eret_unexpected_side[];
-int bb_ebcc(SdsExpression *);
-int bb_beg(void);
-void set_jump_target(int, int);
-int bb_eret(SdsExpression *return_value)
+void end_block_with_return(SdsExpression *return_value)
 {
   SdsExpression *temporary_copy;
   SdsExpression *value_temporary;
-  int false_jump;
+  SdsSourceFlowBlock *false_jump;
   SdsExpression *pending_effects;
   SdsExpression *comma_tail;
   int value_opcode;
@@ -47,13 +43,13 @@ preserve_return_value_during_effects:
       return_block->branch_expression = return_value;
     }
     return_block->flags |= SDS_BLOCK_ENDED;
-    return (int)return_block;
+    return;
   }
   value_opcode = (char)return_value->opcode;
   if ( value_opcode == EXPR_COMMA_KEEP_OPERANDS || value_opcode == EXPR_COMMA )
   {
     pending_effects = return_value->effects_before_value;
-    append_expression((int)current_block, (int)return_value->left_operand);
+    append_expression(current_block, return_value->left_operand);
     comma_tail = return_value->right_operand;
     if ( pending_effects )
     {
@@ -61,7 +57,8 @@ preserve_return_value_during_effects:
         pending_effects = make_comma_expression(EXPR_COMMA, comma_tail->effects_before_value, pending_effects);
       comma_tail->effects_before_value = pending_effects;
     }
-    return bb_eret(comma_tail);
+    end_block_with_return(comma_tail);
+    return;
   }
   if ( value_opcode != EXPR_CONDITIONAL && value_opcode != EXPR_CONDITIONAL_EFFECTS )
   {
@@ -72,10 +69,10 @@ preserve_return_value_during_effects:
   }
   if ( return_value->effects_before_value )
     report_internal_error(str_bb_eret_unexpected_side);
-  false_jump = bb_ebcc(return_value->left_operand);
-  bb_beg();
-  bb_eret(return_value->third_operand);
-  bb_beg();
-  set_jump_target(false_jump, (int)current_block);
-  return bb_eret(return_value->right_operand);
+  false_jump = end_block_with_condition(return_value->left_operand);
+  begin_flow_block();
+  end_block_with_return(return_value->third_operand);
+  begin_flow_block();
+  set_jump_target(false_jump, current_block);
+  end_block_with_return(return_value->right_operand);
 }

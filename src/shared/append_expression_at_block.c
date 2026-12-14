@@ -13,27 +13,27 @@ extern char str_en_3[];
 extern char bbl_aexp_trace_end[];
 int dump_expression_node(int);
 extern char str_bbl_aexp[];
-int bbl_aexp(int target_block, SdsExpression *statement_tree)
+SdsSourceFlowBlock *append_expression_at_block(SdsSourceFlowBlock *target_block, SdsExpression *statement_tree)
 {
   SdsSourceFlowBlock *saved_block;
-  int block_after;
+  SdsSourceFlowBlock *block_after;
 
   reset_expression_rewrite_state(statement_tree);
   if ( compiler_options.dump_function_passes )
   {
     lib_printf(str_bbl_aexp_bn);
-    print_hex_word(&debug_output_file, target_block);
+    print_hex_word(&debug_output_file, (int)target_block);
     lib_printf(str_en_3);
     print_hex_word(&debug_output_file, (int)statement_tree);
     lib_printf(bbl_aexp_trace_end);
     dump_expression_node((int)statement_tree);
   }
-  if ( ((const SdsSourceFlowBlock *)target_block)->branch_kind == SDS_BRANCH_FALL_THROUGH )
+  if ( target_block->branch_kind == SDS_BRANCH_FALL_THROUGH )
   {
     saved_block = current_block;
-    current_block = (SdsSourceFlowBlock *)target_block;
+    current_block = target_block;
     bb_aen_blk(current_block, statement_tree, 0);
-    block_after = (int)current_block;
+    block_after = current_block;
     current_block = saved_block;
   }
   else

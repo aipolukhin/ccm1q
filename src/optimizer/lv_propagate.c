@@ -4,18 +4,14 @@
 
 int lv_solve(void);
 unsigned int live_out_backward(SdsSourceFlowBlock *block);
-unsigned int dump_live_variables_actions(SdsSourceFlowBlock *);
-int lv_propagate(SdsSourceFlowBlock *first_block)
+void lv_propagate(SdsSourceFlowBlock *first_block)
 {
-  int result;
   SdsSourceFlowBlock *block;
 
   liveness_block_filter = 0;
   lv_solve();
   for ( block = first_block; block; block = block->next )
     live_out_backward(block);
-  result = compiler_options.dump_function_passes;
   if ( compiler_options.dump_function_passes )
-    return dump_live_variables_actions(first_block);
-  return result;
+    dump_live_variables_actions(first_block);
 }

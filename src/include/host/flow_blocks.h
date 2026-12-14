@@ -33,6 +33,21 @@ SdsSourceFlowBlock *bb_esw(SdsSourceBranchTable *cases, SdsExpression *selector)
 SdsSourceFlowBlock *bb_esw_conditional(SdsSourceBranchTable *cases, SdsExpression *selector,
                                        SdsExpression *split_effects);
 
+SdsSourceFlowBlock *new_block(void);
+void init_block_tail(SdsSourceFlowBlock *block);
+SdsSourceFlowBlock *begin_flow_block(void);
+SdsSourceFlowBlock *begin_successor_block(SdsSourceFlowBlock *predecessor);
+SdsSourceFlowBlock *end_block_with_pending_jump(SdsSourceFlowBlock *source);
+SdsSourceFlowBlock *end_block_with_condition(SdsExpression *condition);
+SdsSourceFlowBlock *end_branch_at_block(SdsSourceFlowBlock *block, SdsExpression *condition,
+                                       SdsSourceFlowBlock **block_after);
+SdsSourceFlowBlock *append_expression_at_block(SdsSourceFlowBlock *block, SdsExpression *expression);
+void end_block_with_return(SdsExpression *value);
+void close_with_labelled_jump(SdsSourceFlowBlock *source, int label_symbol);
+void set_jump_target(SdsSourceFlowBlock *source, SdsSourceFlowBlock *target);
+void conditional_statement_value(const SdsExpression *conditional);
+SdsAction *append_expression(SdsSourceFlowBlock *block, SdsExpression *expression);
+
 SdsAction *bb_aen_blk(SdsSourceFlowBlock *block, SdsExpression *expression,
                       int split_effects);
 

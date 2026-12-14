@@ -17,7 +17,6 @@ void bv_sub(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 int bv_count_bits(unsigned int *);
 int print_live_bit(const SdsSourceVariableAnalysis *, unsigned int, const char *);
 extern char str_ldl_1_lbl[];
-unsigned int *remove_life(unsigned int *, unsigned int *);
 extern char str_ldl_3_lll[];
 extern char str_ldl_2_llb[];
 extern char str_ldb_2_lld[];
@@ -118,7 +117,7 @@ int extend_lives(void)
                       {
                         if ( compiler_options.trace_lifetime_extension )
                           print_live_bit(variable, bit_index, str_ldl_1_lbl);
-                        remove_life((unsigned int *)variable, (unsigned int *)window.current.event);
+                        remove_location_record(variable, window.current.event);
                         window.current.kind = SDS_LIFE_NO_EVENT;
                       }
                       else
@@ -131,7 +130,7 @@ int extend_lives(void)
                         }
                         if ( compiler_options.trace_lifetime_extension )
                           print_live_bit(variable, bit_index, str_ldl_2_llb);
-                        remove_life((unsigned int *)variable, (unsigned int *)window.current.event);
+                        remove_location_record(variable, window.current.event);
                         set_record_event(window.next.event, bit_index);
                         window.current.kind = SDS_LIFE_HAS_LOCATION;
                         window.current.event = window.next.event;
@@ -164,7 +163,7 @@ int extend_lives(void)
                         print_live_bit(variable, bit_index, str_lde_1_lbd);
                       window.current.kind = SDS_LIFE_NO_EVENT;
                       window.next.kind = SDS_LIFE_MARKED_FUNCTION_END;
-                      remove_life((unsigned int *)variable, (unsigned int *)window.current.event);
+                      remove_location_record(variable, window.current.event);
                       break;
                     case LIFE_STATES(SDS_LIFE_NO_EVENT, SDS_LIFE_NO_EVENT, SDS_LIFE_HAS_LOCATION):
                       if ( window.next.binding != chosen_binding )
@@ -194,7 +193,7 @@ int extend_lives(void)
                       {
                         if ( compiler_options.trace_lifetime_extension )
                           print_live_bit(variable, bit_index, str_bdl_1_blb);
-                        remove_life((unsigned int *)variable, (unsigned int *)window.current.event);
+                        remove_location_record(variable, window.current.event);
                         set_record_event(window.next.event, bit_index);
                         window.current.kind = SDS_LIFE_HAS_LOCATION;
                         window.current.binding = chosen_binding;

@@ -1,5 +1,6 @@
 /* Print variant frequencies in ten-event groups. */
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
 int lib_fprintf(FILE *, const char *, ...);
 int lib_fflush(FILE *);
@@ -11,9 +12,8 @@ extern SdsSourceScopeOwner *scope_owner_list;
 char *format_frequency_count(unsigned char, char *);
 unsigned char count_variant_definitions(const SdsEventHandleRecord *, const SdsSourceScopeOwner *);
 unsigned char count_variant_uses(const SdsEventHandleRecord *, const SdsSourceScopeOwner *);
-int dump_variant_frequencies(const SdsSourceFlowBlock *);
 
-int dump_variant_frequencies(const SdsSourceFlowBlock *first_block)
+void dump_variant_frequencies(const SdsSourceFlowBlock *first_block)
 {
     FILE *stream = &debug_output_file;
     lib_fprintf(stream, "\n*******************\nVariant Frequencies\n*******************\n");
@@ -45,5 +45,5 @@ int dump_variant_frequencies(const SdsSourceFlowBlock *first_block)
             lib_fprintf(stream, "\n");
         }
     }
-    return lib_fflush(stream);
+    lib_fflush(stream);
 }

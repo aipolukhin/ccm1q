@@ -33,7 +33,7 @@ extern char str_inline_used_before_definition[];
 int cxx_expand_inline_call(SdsExpression **result, SdsExpression *argument_tree, SdsTypeHeader *result_type)
 {
   SdsSymbol *callee = diagnostic_function_symbol;
-  if ( (callee->flags & 0x4000) != 0 && callee->record_class == 8 )
+  if ( (callee->flags & 0x4000) != 0 && callee->record_class == SDS_SYMBOL_DEFINITION )
   {
     SdsExpression *saved_expression = 0;
     SdsSymbol *saved_formals;

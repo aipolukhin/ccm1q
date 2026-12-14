@@ -28,7 +28,6 @@ int next_token(void);
 unsigned int clear_unreachable_statement(int);
 extern char identifier_text;
 extern char str_statement_label_already_use[];
-int bb_beg(void);
 extern int token_position;
 extern char labels_used;
 SdsAction *add_label_action(unsigned int *, unsigned int);
@@ -68,23 +67,19 @@ extern char str_case_value_must_be_a_constant_in[];
 extern char str_case_or_default_found_outside_al[];
 extern short continue_scope_depth;
 extern char str_continue_found_outside_all_loops[];
-void set_jump_target(int, int);
 extern int switch_default_seen;
 extern char str_statement_after_cannot_be_d[];
 extern char keyword_do_text[];
 SdsExpression *parse_parenthesized_condition(int flags);
 void cxx_convert_condition(SdsExpression **, char);
 extern char str_missing_while_for_do_stateme[];
-int bb_ebcc(SdsExpression *);
 SdsAction *add_scope_begin(void);
 int peek_token(void);
-int ccm1q_record_existing(int);
 SdsSourceFlowBlock *ccm1q_set_node_record(SdsSourceFlowBlock *, SdsExpression *);
 extern char keyword_for_text[];
 int push_diagnostic_position(int);
 int pop_diagnostic_position(void);
 SdsAction *add_scope_end(void);
-int close_with_labelled_jump(int, int);
 extern char str_goto_needs_label_identifier[];
 extern char keyword_if_text[];
 extern char keyword_else_text[];
@@ -94,7 +89,6 @@ extern char implicit_int_return_warning;
 extern char str_return_without_expression[];
 void cxx_finish_destructor_body(void);
 SdsSymbol *cxx_this_symbol(void);
-int bb_eret(SdsExpression *);
 extern char str_void_function_cannot_return_a_va[];
 extern char str_constructor_cannot_return_a_valu[];
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
@@ -193,7 +187,7 @@ static unsigned int parse_named_statement(unsigned int statement_flags, unsigned
     {
       if ( (label_flags & SDS_PARSE_NO_ACTIONS) == 0 )
       {
-        bb_beg();
+        begin_flow_block();
         label = ccm_create_internal_symbol(&identifier_text, SDS_SYMBOL_USER_LABEL, 0);
         label->generated_label = 0;
         label->flags &= ~SDS_SYMBOL_SOURCE_LABEL;
@@ -205,7 +199,7 @@ static unsigned int parse_named_statement(unsigned int statement_flags, unsigned
       if ( (label_flags & SDS_PARSE_NO_ACTIONS) == 0 )
       {
         current_block->flags |= SDS_BLOCK_ENDED;
-        bb_beg();
+        begin_flow_block();
       }
     }
     if ( listing_open )
@@ -315,7 +309,7 @@ static unsigned int parse_case_statement(unsigned int statement_flags, unsigned 
         else
         {
           if ( (statement_flags & SDS_PARSE_NO_ACTIONS) == 0 )
-            bb_beg();
+            begin_flow_block();
           if ( !case_chunk || case_chunk->count == SDS_SWITCH_CASES_PER_CHUNK )
           {
             allocate_block128(&case_scan);
@@ -434,8 +428,8 @@ static unsigned int parse_default_statement(unsigned int statement_flags)
     }
     else if ( (default_flags & SDS_PARSE_NO_ACTIONS) == 0 )
     {
-      bb_beg();
-      set_jump_target((int)active_switch.block, (int)current_block);
+      begin_flow_block();
+      set_jump_target(active_switch.block, current_block);
       place_new_label(SDS_SYMBOL_DEFAULT_CASE);
     }
     switch_default_seen = 1;
@@ -451,8 +445,8 @@ static unsigned int parse_do_statement(unsigned int statement_flags)
 {
   SdsExpression *do_test_negated;
   SdsExpression *do_test_condition;
-  int do_back_branch;
-  int do_back_target;
+  SdsSourceFlowBlock *do_back_branch;
+  SdsSourceFlowBlock *do_back_target;
   SdsAction *do_reserved_label;
   SdsStatementJumpList saved_break_jumps;
   unsigned char constant_truth;
@@ -464,7 +458,7 @@ static unsigned int parse_do_statement(unsigned int statement_flags)
   int label_symbol;
   SdsStatementJumpList saved_continue_jumps;
   int body_flags;
-  int branch_block;
+  SdsSourceFlowBlock *branch_block;
   unsigned int do_flags;
 
   statement_kinds_seen |= SDS_INLINE_BODY_LOOP;
@@ -477,7 +471,7 @@ static unsigned int parse_do_statement(unsigned int statement_flags)
     saved_continue_depth = continue_scope_depth;
     continue_scope_depth = block_nesting_depth;
     break_scope_depth = block_nesting_depth;
-    branch_block = bb_beg();
+    branch_block = begin_flow_block();
     place_new_label(SDS_SYMBOL_DO_STATEMENT);
     do_reserved_label = add_label_action((unsigned int *)current_block, 0);
   }
@@ -505,7 +499,7 @@ static unsigned int parse_do_statement(unsigned int statement_flags)
     result_flags = SDS_STATEMENT_UNREACHABLE;
   if ( (do_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
-    continue_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+    continue_jumps.target = begin_flow_block();
     patch_jumps(&continue_jumps);
     place_new_label(SDS_SYMBOL_DO_TEST);
     label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
@@ -513,9 +507,9 @@ static unsigned int parse_do_statement(unsigned int statement_flags)
     do_back_target = branch_block;
     do_test_negated = make_logical_not(condition);
     do_test_condition = make_logical_not(do_test_negated);
-    do_back_branch = bb_ebcc((SdsExpression *)do_test_condition);
+    do_back_branch = end_block_with_condition(do_test_condition);
     set_jump_target(do_back_branch, do_back_target);
-    break_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+    break_jumps.target = begin_flow_block();
     patch_jumps(&break_jumps);
     restore_jump_list(&break_jumps, &saved_break_jumps);
     restore_jump_list(&continue_jumps, &saved_continue_jumps);
@@ -536,8 +530,8 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
   SdsExpression *for_copy_condition;
   SdsExpression *for_back_negated;
   SdsExpression *for_back_condition;
-  int for_back_branch;
-  int for_back_target;
+  SdsSourceFlowBlock *for_back_branch;
+  SdsSourceFlowBlock *for_back_target;
   int for_body_unreached;
   SdsSymbol *for_init_label;
   SdsSymbol *for_init_tail;
@@ -555,11 +549,11 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
   int condition_constant;
   short saved_break_depth;
   SdsExpression *increment;
-  int join_block;
+  SdsSourceFlowBlock *join_block;
   int label_symbol;
   SdsStatementJumpList saved_continue_jumps;
   int body_flags;
-  int branch_block;
+  SdsSourceFlowBlock *branch_block;
   unsigned int for_flags;
 
   for_declares = 0;
@@ -695,7 +689,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
     {
       if ( condition_constant )
       {
-        ccm1q_record_existing((int)current_block);
+        end_block_with_pending_jump(current_block);
       }
       else
       {
@@ -704,9 +698,9 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
         for_copy_condition = make_logical_not(for_copy_negated);
         ccm1q_set_node_record(current_block, for_copy_condition);
       }
-      branch_block = (int)current_block;
+      branch_block = current_block;
     }
-    join_block = bb_beg();
+    join_block = begin_flow_block();
   }
   if ( peek_token() == TOKEN_SEMICOLON )
   {
@@ -740,7 +734,7 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
   }
   if ( (for_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
-    continue_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+    continue_jumps.target = begin_flow_block();
     patch_jumps(&continue_jumps);
     add_label_action((unsigned int *)current_block, for_continue_label);
     label_symbol = place_new_label(SDS_SYMBOL_FOR_INCREMENT);
@@ -758,8 +752,8 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
   {
     if ( !condition_constant || !constant_truth )
     {
-      bb_beg();
-      set_jump_target(branch_block, (int)current_block);
+      begin_flow_block();
+      set_jump_target(branch_block, current_block);
       add_label_action((unsigned int *)current_block, for_test_label);
       add_label_action((unsigned int *)current_block, for_break_label);
     }
@@ -767,8 +761,8 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
     {
       if ( constant_truth )
       {
-        ccm1q_record_existing((int)current_block);
-        set_jump_target((int)current_block, join_block);
+        end_block_with_pending_jump(current_block);
+        set_jump_target(current_block, join_block);
       }
     }
     else
@@ -776,10 +770,10 @@ static unsigned int parse_for_statement(unsigned int statement_flags, unsigned i
       for_back_target = join_block;
       for_back_negated = make_logical_not(condition);
       for_back_condition = make_logical_not(for_back_negated);
-      for_back_branch = bb_ebcc((SdsExpression *)for_back_condition);
+      for_back_branch = end_block_with_condition(for_back_condition);
       set_jump_target(for_back_branch, for_back_target);
     }
-    break_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+    break_jumps.target = begin_flow_block();
     patch_jumps(&break_jumps);
     if ( for_declares && controlled_statement )
     {
@@ -821,13 +815,13 @@ static unsigned int parse_goto_statement(unsigned int statement_flags)
     {
       place_new_label(SDS_SYMBOL_GOTO_STATEMENT);
       label_symbol = new_label_symbol(SDS_SYMBOL_INTERNAL_BRANCH_LABEL);
-      close_with_labelled_jump((int)current_block, label_symbol);
+      close_with_labelled_jump(current_block, label_symbol);
     }
     goto_label_record = find_label_record(&identifier_text);
     if ( goto_label_record->state == SDS_GOTO_LABEL_DEFINED )
     {
       if ( (goto_flags & SDS_PARSE_NO_ACTIONS) == 0 )
-        set_jump_target((int)current_block, (int)goto_label_record->target);
+        set_jump_target(current_block, goto_label_record->target);
     }
     else
     {
@@ -838,7 +832,7 @@ static unsigned int parse_goto_statement(unsigned int statement_flags)
       goto_label_record->pending = pending_goto;
     }
     if ( (goto_flags & SDS_PARSE_NO_ACTIONS) == 0 )
-      bb_beg();
+      begin_flow_block();
     if ( listing_open )
       listing_note_label(&identifier_text, 0);
   }
@@ -858,9 +852,9 @@ static unsigned int parse_if_statement(unsigned int statement_flags)
   SdsExpression *condition;
   int result_flags = 0;
   int condition_constant;
-  int join_block;
+  SdsSourceFlowBlock *join_block;
   int body_flags;
-  int branch_block;
+  SdsSourceFlowBlock *branch_block;
   unsigned int if_flags;
 
   statement_kinds_seen |= SDS_INLINE_BODY_CONDITIONAL;
@@ -883,16 +877,16 @@ static unsigned int parse_if_statement(unsigned int statement_flags)
       }
       else
       {
-        ccm1q_record_existing((int)current_block);
-        branch_block = (int)current_block;
+        end_block_with_pending_jump(current_block);
+        branch_block = current_block;
       }
     }
     else
     {
       if_false_condition = make_logical_not(condition);
-      branch_block = bb_ebcc((SdsExpression *)if_false_condition);
+      branch_block = end_block_with_condition(if_false_condition);
     }
-    bb_beg();
+    begin_flow_block();
   }
   if ( !condition_constant || constant_truth )
     then_body_unreached = 0;
@@ -915,11 +909,11 @@ static unsigned int parse_if_statement(unsigned int statement_flags)
       }
       else
       {
-        ccm1q_record_existing((int)current_block);
-        join_block = (int)current_block;
+        end_block_with_pending_jump(current_block);
+        join_block = current_block;
       }
-      bb_beg();
-      set_jump_target(branch_block, (int)current_block);
+      begin_flow_block();
+      set_jump_target(branch_block, current_block);
       branch_block = join_block;
     }
     if ( (if_flags & SDS_PARSE_NO_ACTIONS) == 0 )
@@ -944,8 +938,8 @@ static unsigned int parse_if_statement(unsigned int statement_flags)
   }
   if ( (if_flags & SDS_PARSE_NO_ACTIONS) == 0 && branch_block )
   {
-    bb_beg();
-    set_jump_target(branch_block, (int)current_block);
+    begin_flow_block();
+    set_jump_target(branch_block, current_block);
   }
   return result_flags;
 }
@@ -1001,13 +995,13 @@ static unsigned int parse_return_statement(unsigned int statement_flags)
           constructed_object_node = make_variable_node(constructed_object);
           condition = make_indirection(constructed_object_node);
         }
-        bb_eret(condition);
+        end_block_with_return(condition);
       }
       else
       {
         return_memory_without_value(current_block);
       }
-      bb_beg();
+      begin_flow_block();
     }
   }
   else
@@ -1079,8 +1073,8 @@ static unsigned int parse_return_statement(unsigned int statement_flags)
       }
       if ( (return_flags & SDS_PARSE_NO_ACTIONS) == 0 )
       {
-        bb_eret(condition);
-        bb_beg();
+        end_block_with_return(condition);
+        begin_flow_block();
       }
     }
   }
@@ -1158,7 +1152,7 @@ static unsigned int parse_switch_statement(unsigned int statement_flags)
     bb_esw(switch_table_record, condition);
     active_switch.value = current_block->branch_expression;
     active_switch.block = current_block;
-    bb_beg();
+    begin_flow_block();
   }
   active_switch.case_type.kind_qualifiers = arithmetic_conversion_code(&target_type, &target_type);
   active_switch.case_type.derivation_count = 0;
@@ -1187,13 +1181,13 @@ static unsigned int parse_switch_statement(unsigned int statement_flags)
     report_error_with_text(str_statement_after_cannot_be_d, str_switch);
   if ( (switch_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
-    break_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+    break_jumps.target = begin_flow_block();
     patch_jumps(&break_jumps);
   }
   if ( !switch_default_seen )
   {
     if ( (switch_flags & SDS_PARSE_NO_ACTIONS) == 0 )
-      set_jump_target((int)active_switch.block, (int)current_block);
+      set_jump_target(active_switch.block, current_block);
     body_flags |= SDS_STATEMENT_HAS_BREAK;
   }
   copy_type_header(&switch_value_type, active_switch.value);
@@ -1233,11 +1227,11 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
   SdsExpression *while_copy_condition;
   SdsExpression *while_back_negated;
   SdsExpression *while_back_condition;
-  int while_back_branch;
-  int while_back_target;
+  SdsSourceFlowBlock *while_back_branch;
+  SdsSourceFlowBlock *while_back_target;
   int while_body_unreached;
-  int while_body_block;
-  int while_test_branch;
+  SdsSourceFlowBlock *while_body_block;
+  SdsSourceFlowBlock *while_test_branch;
   unsigned int test_label;
   SdsAction *reserved_label;
   SdsStatementJumpList saved_break_jumps;
@@ -1250,7 +1244,7 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
   int label_symbol;
   SdsStatementJumpList saved_continue_jumps;
   int body_flags;
-  int branch_block;
+  SdsSourceFlowBlock *branch_block;
   unsigned int while_flags;
 
   statement_kinds_seen |= SDS_INLINE_BODY_LOOP;
@@ -1277,7 +1271,7 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
     if ( (while_flags & SDS_PARSE_NO_ACTIONS) == 0 )
     {
       place_new_label(SDS_SYMBOL_EMPTY_STATEMENT);
-      bb_beg();
+      begin_flow_block();
       add_label_action((unsigned int *)current_block, test_label);
     }
     if ( condition_constant )
@@ -1287,8 +1281,8 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
         result_flags = SDS_STATEMENT_UNREACHABLE;
         if ( (while_flags & SDS_PARSE_NO_ACTIONS) == 0 )
         {
-          ccm1q_record_existing((int)current_block);
-          set_jump_target((int)current_block, (int)current_block);
+          end_block_with_pending_jump(current_block);
+          set_jump_target(current_block, current_block);
         }
       }
       else if ( warning_enabled(compiler_options.additional_warning_level, &no_effect_warning) )
@@ -1298,15 +1292,15 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
     }
     else if ( (while_flags & SDS_PARSE_NO_ACTIONS) == 0 )
     {
-      while_body_block = (int)current_block;
+      while_body_block = current_block;
       while_test_negated = make_logical_not(condition);
       while_test_condition = make_logical_not(while_test_negated);
-      while_test_branch = bb_ebcc((SdsExpression *)while_test_condition);
+      while_test_branch = end_block_with_condition(while_test_condition);
       set_jump_target(while_test_branch, while_body_block);
     }
     if ( (while_flags & SDS_PARSE_NO_ACTIONS) == 0 )
     {
-      bb_beg();
+      begin_flow_block();
       reserved_label = add_label_action((unsigned int *)current_block, 0);
     }
   }
@@ -1316,7 +1310,7 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
     {
       if ( condition_constant )
       {
-        bb_beg();
+        begin_flow_block();
         continue_jumps.target = current_block;
         add_label_action((unsigned int *)current_block, test_label);
         reserved_label = add_label_action((unsigned int *)current_block, 0);
@@ -1330,8 +1324,8 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
         while_copy_condition = make_logical_not(while_copy_negated);
         queue_conditional_statement_jump(&continue_jumps, while_copy_condition);
       }
-      bb_beg();
-      branch_block = (int)current_block;
+      begin_flow_block();
+      branch_block = current_block;
     }
     if ( !condition_constant || constant_truth )
       while_body_unreached = 0;
@@ -1350,19 +1344,19 @@ static unsigned int parse_while_statement(unsigned int statement_flags)
     }
     else if ( (while_flags & SDS_PARSE_NO_ACTIONS) == 0 )
     {
-      continue_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+      continue_jumps.target = begin_flow_block();
       patch_jumps(&continue_jumps);
       add_label_action((unsigned int *)current_block, test_label);
       reserved_label = add_label_action((unsigned int *)current_block, 0);
       while_back_target = branch_block;
       while_back_negated = make_logical_not(condition);
       while_back_condition = make_logical_not(while_back_negated);
-      while_back_branch = bb_ebcc((SdsExpression *)while_back_condition);
+      while_back_branch = end_block_with_condition(while_back_condition);
       set_jump_target(while_back_branch, while_back_target);
     }
     if ( (while_flags & SDS_PARSE_NO_ACTIONS) == 0 )
     {
-      break_jumps.target = (SdsSourceFlowBlock *)bb_beg();
+      break_jumps.target = begin_flow_block();
       patch_jumps(&break_jumps);
     }
   }
@@ -1389,13 +1383,13 @@ static unsigned int parse_asm_keyword_statement(unsigned int statement_flags)
   asm_flags = clear_unreachable_statement(statement_flags);
   if ( (asm_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
-    bb_beg();
+    begin_flow_block();
     place_new_label(SDS_SYMBOL_ASM_STATEMENT);
   }
   parse_asm_statement(1, asm_flags & SDS_PARSE_NO_ACTIONS);
   expect_token(TOKEN_SEMICOLON);
   if ( (asm_flags & SDS_PARSE_NO_ACTIONS) == 0 )
-    bb_beg();
+    begin_flow_block();
   return result_flags;
 }
 

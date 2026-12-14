@@ -1,10 +1,11 @@
 /* Print live variables for each 32-bit group of the block and action sets. */
 #include "compiler_abi.h"
+#include "flow_lists.h"
 
 int lib_printf(const char *, ...);
 unsigned int bitmap_group_word(const SdsBitmapChunk *, unsigned int);
 extern unsigned int membership_set_bits;
-unsigned int dump_live_variables_actions(const SdsSourceFlowBlock *first_block)
+void dump_live_variables_actions(const SdsSourceFlowBlock *first_block)
 {
     lib_printf("\n\n**********************\nAction Live Variable\n***********************\n");
     const unsigned int group_count = (membership_set_bits >> 5) + 1;
@@ -35,5 +36,4 @@ unsigned int dump_live_variables_actions(const SdsSourceFlowBlock *first_block)
             }
         }
     }
-    return group_count;
 }

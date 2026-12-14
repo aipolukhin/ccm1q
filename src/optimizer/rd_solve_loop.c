@@ -3,27 +3,23 @@
 #include "flow_lists.h"
 #include "options_file.h"
 
-extern int current_flow_block;
-extern int active_loop_record;
+extern SdsSourceFlowBlock *current_flow_block;
+extern SdsLoopRecord *active_loop_record;
 unsigned int rd_solve(void);
 unsigned int records_forward(SdsSourceFlowBlock *block);
-unsigned int dump_reaching_definitions_actions(SdsSourceFlowBlock *);
-int rd_solve_loop(int filter_record, int filter_block)
+void rd_solve_loop(SdsLoopRecord *loop, SdsSourceFlowBlock *header)
 {
-  int result;
   SdsSourceFlowBlock *block;
 
   reaching_definitions_block_filter = block_in_reaching_definitions_sweep;
-  current_flow_block = filter_block;
-  active_loop_record = filter_record;
+  current_flow_block = header;
+  active_loop_record = loop;
   rd_solve();
   for ( block = ccm1q_flow_tail; block; block = block->next_in_flow_order )
   {
     if ( block_in_reaching_definitions_sweep(block) )
       records_forward(block);
   }
-  result = compiler_options.dump_function_passes;
   if ( compiler_options.dump_function_passes )
-    return dump_reaching_definitions_actions(ccm1q_flow_tail);
-  return result;
+    dump_reaching_definitions_actions(ccm1q_flow_tail);
 }

@@ -14,7 +14,6 @@ extern short scope_frame_bytes[64];
 int cxx_queue_parameter_destructors(void);
 SdsAction *add_scope_begin(void);
 unsigned int place_new_label(int);
-int bb_beg(void);
 int declaration_statement(int, int);
 void cxx_begin_constructor_body(void);
 extern int cxx_function_record;
@@ -63,7 +62,7 @@ int compound_statement(int parse_flags)
   if ( function_body && (statement_flags & SDS_PARSE_NO_ACTIONS) == 0 )
   {
     current_block->flags |= SDS_BLOCK_ENDED;
-    bb_beg();
+    begin_flow_block();
   }
   if ( !compiler_options.dialect && declaration_statement((statement_flags & SDS_STATEMENT_UNREACHABLE) == 0 ? 4 : 2, 0) )
     statement_flags &= ~SDS_STATEMENT_UNREACHABLE;
@@ -103,7 +102,7 @@ int compound_statement(int parse_flags)
     else
     {
       if ( function_body )
-        bb_beg();
+        begin_flow_block();
       place_new_label(SDS_SYMBOL_SCOPE_EXIT);
     }
   }

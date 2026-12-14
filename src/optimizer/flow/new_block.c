@@ -3,9 +3,8 @@
 #include "ir_action_codes.h"
 
 void reset_listing_action_state(void);
-SdsAction *init_block_tail(int);
 
-int new_block(void)
+SdsSourceFlowBlock *new_block(void)
 {
   SdsSourceFlowBlock *block;
 
@@ -17,8 +16,8 @@ int new_block(void)
   block->flags = 0;
   block->next = 0;
   block->branch_target = 0;
-  init_block_tail((int)block);
+  init_block_tail(block);
   block->first_statement = 0;
   block->statement_tail = 0;
-  return (int)block;
+  return block;
 }

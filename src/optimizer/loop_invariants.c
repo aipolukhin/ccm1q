@@ -12,21 +12,17 @@ extern int block_ordinal_count;
 extern unsigned int definition_set_bits;
 extern unsigned int definition_count;
 unsigned int *clear_pair(unsigned int *);
-extern SdsFlowList invariant_candidate_list;
-extern SdsFlowList loop_definitions_worklist;
-extern SdsFlowList invariant_queue;
-extern SdsFlowList temporary_invariant_queue;
+extern SdsInvariantQueue invariant_candidate_list;
+extern SdsInvariantQueue loop_definitions_worklist;
+extern SdsInvariantQueue invariant_queue;
+extern SdsInvariantQueue temporary_invariant_queue;
 extern SdsLoopRecord *current_invariant_loop;
 int is_only_def(SdsSourceStatement *item);
 int relation_covers(SdsSourceFlowBlock *first);
 int expression_has_division_or_remainder(SdsExpression *);
 int live_at_exit(unsigned int *);
-int unlink_block_list(unsigned int *, int);
-int append_block_list(unsigned int *, int);
 int uses_covered(const SdsSourceStatement *definition);
 int add_preheader(SdsSourceFlowBlock *, SdsLoopRecord *);
-int lv_solve_loop(int, int);
-int rd_solve_loop(int, int);
 
 void loop_invariants(SdsLoopRecord *loop)
 {
@@ -57,7 +53,7 @@ void loop_invariants(SdsLoopRecord *loop)
     int requeued;
     do
     {
-      SdsInvariantWorkItem *item = (SdsInvariantWorkItem *)loop_definitions_worklist.head;
+      SdsInvariantWorkItem *item = loop_definitions_worklist.head;
       clear_pair((unsigned int *)&loop_definitions_worklist);
       requeued = 0;
       while ( item )
@@ -77,7 +73,7 @@ void loop_invariants(SdsLoopRecord *loop)
     {
       moved = 0;
       SdsInvariantWorkItem *next;
-      for ( SdsInvariantWorkItem *item = (SdsInvariantWorkItem *)invariant_candidate_list.head;
+      for ( SdsInvariantWorkItem *item = invariant_candidate_list.head;
             item; item = next )
       {
         next = item->next;
@@ -92,8 +88,8 @@ void loop_invariants(SdsLoopRecord *loop)
         {
           moved = 1;
           item->state = SDS_INVARIANT_QUEUED;
-          unlink_block_list((unsigned int *)&invariant_candidate_list, (int)item);
-          append_block_list((unsigned int *)&invariant_queue, (int)item);
+          unlink_invariant_work(&invariant_candidate_list, item);
+          append_invariant_work(&invariant_queue, item);
         }
       }
     }
@@ -103,7 +99,7 @@ void loop_invariants(SdsLoopRecord *loop)
     {
       moved = 0;
       SdsInvariantWorkItem *next;
-      for ( SdsInvariantWorkItem *item = (SdsInvariantWorkItem *)invariant_candidate_list.head;
+      for ( SdsInvariantWorkItem *item = invariant_candidate_list.head;
             item; item = next )
       {
         next = item->next;
@@ -116,8 +112,8 @@ void loop_invariants(SdsLoopRecord *loop)
         {
           moved = 1;
           item->state = SDS_INVARIANT_QUEUED;
-          unlink_block_list((unsigned int *)&invariant_candidate_list, (int)item);
-          append_block_list((unsigned int *)&temporary_invariant_queue, (int)item);
+          unlink_invariant_work(&invariant_candidate_list, item);
+          append_invariant_work(&temporary_invariant_queue, item);
         }
       }
     }
@@ -131,14 +127,14 @@ void loop_invariants(SdsLoopRecord *loop)
   if ( !preheader )
     return;
 
-  for ( SdsInvariantWorkItem *item = (SdsInvariantWorkItem *)invariant_queue.head; item; item = item->next )
+  for ( SdsInvariantWorkItem *item = invariant_queue.head; item; item = item->next )
     move_invariant(preheader, &item->statement);
-  for ( SdsInvariantWorkItem *item = (SdsInvariantWorkItem *)temporary_invariant_queue.head;
+  for ( SdsInvariantWorkItem *item = temporary_invariant_queue.head;
         definition_set_bits > definition_count && item; item = item->next )
     move_invar_temp(preheader, &item->statement);
 
-  lv_solve_loop((int)current_invariant_loop, (int)preheader);
-  rd_solve_loop((int)current_invariant_loop, (int)preheader);
+  lv_solve_loop(current_invariant_loop, preheader);
+  rd_solve_loop(current_invariant_loop, preheader);
   if ( compiler_options.dump_function_passes )
     dump_blocks(invariant_analysis_first_block);
 }

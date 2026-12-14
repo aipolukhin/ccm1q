@@ -3,7 +3,7 @@
 #include "flow_lists.h"
 #include "ir_action_codes.h"
 
-extern SdsFlowList invariant_queue;
+extern SdsInvariantQueue invariant_queue;
 extern SdsLoopRecord *current_invariant_loop;
 
 int uses_covered(const SdsSourceStatement *definition)
@@ -23,7 +23,7 @@ int uses_covered(const SdsSourceStatement *definition)
           !bv_test(definition->reaching_definitions_in, record->record_index))
         continue;
 
-      const SdsInvariantWorkItem *item = (const SdsInvariantWorkItem *)invariant_queue.head;
+      const SdsInvariantWorkItem *item = invariant_queue.head;
       while (item && record->definition_statement != &item->statement)
         item = item->next;
       if (!item)

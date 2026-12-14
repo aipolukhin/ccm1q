@@ -9,7 +9,6 @@ int print_hex_word(FILE *stream, int);
 extern FILE debug_output_file;
 extern char str_an[];
 extern char bbl_split_trace_end[];
-int bbl_beg(int);
 int bbc_hascode(int block);
 
 SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *original_block, SdsAction *first_moved_action)
@@ -23,7 +22,7 @@ SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *original_block, SdsAction *fir
     lib_printf(bbl_split_trace_end);
   }
 
-  SdsSourceFlowBlock *split_block = (SdsSourceFlowBlock *)bbl_beg((int)original_block);
+  SdsSourceFlowBlock *split_block = begin_successor_block(original_block);
   split_block->flags = SDS_BLOCK_ENDED | SDS_BLOCK_NO_FALL_THROUGH_ENTRY;
   move_block_tail(original_block, split_block, first_moved_action, split_block->first_action);
   rebuild_block_items(original_block);

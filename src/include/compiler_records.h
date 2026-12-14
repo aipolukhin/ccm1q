@@ -632,7 +632,10 @@ struct SdsLifetimeMaskBlock
 
 struct SdsSourceVariableAnalysis
 {
-  void *location_records;
+  union {
+    void *location_records;
+    SdsSourceLocationRecord *object_pieces;
+  };
   unsigned int storage_value;
   unsigned int flags;
   union {
@@ -905,6 +908,8 @@ typedef struct SdsEventHandleTable {
   SdsEventHandleChunk *head;
   SdsEventHandleChunk *tail;
 } SdsEventHandleTable;
+
+void reset_event_handles(SdsEventHandleTable *table);
 
 #ifndef CCM1Q_DATA_SECTION
 extern SdsEventHandleTable definition_handle_table;

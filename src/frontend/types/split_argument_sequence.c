@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_blocks.h"
 #include "ir_actions.h"
 #include "expression_operands.h"
 #include "type_queries.h"
@@ -7,11 +8,6 @@
 
 SdsAction *add_svstk_push(int, int);
 SdsSourceFlowBlock *bbl_split(SdsSourceFlowBlock *, SdsAction *);
-int bbl_ebcc(int, SdsExpression *, unsigned int *);
-int bbl_beg(int);
-int bbl_aexp(int, SdsExpression *);
-int ccm1q_record_existing(int);
-void set_jump_target(int, int);
 SdsAction *add_svstk_pop(int, int);
 SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction *split_item,
                                             SdsExpression *argument, int in_sequence)
@@ -19,15 +15,15 @@ SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction
   SdsExpression *negated_test;
   SdsExpression *comma_tail;
   SdsExpression *pushed;
-  int test_jump;
-  int then_block;
+  SdsSourceFlowBlock *test_jump;
+  SdsSourceFlowBlock *then_block;
   SdsTypeHeader push_type;
-  int else_block;
-  unsigned int false_block;
+  SdsSourceFlowBlock *else_block;
+  SdsSourceFlowBlock *false_block;
   SdsExpression *pushed_value;
   SdsSourceFlowBlock *continuation_block;
-  int after_block;
-  int then_end_jump;
+  SdsSourceFlowBlock *after_block;
+  SdsSourceFlowBlock *then_end_jump;
   int pushed_opcode;
   int argument_opcode;
 
@@ -48,16 +44,16 @@ SdsSourceFlowBlock *split_argument_sequence(SdsSourceFlowBlock *block, SdsAction
         continuation_block = bbl_split(block, split_item);
         push_type = argument->type_header;
         negated_test = make_logical_not(pushed->left_operand);
-        test_jump = bbl_ebcc((int)block, (SdsExpression *)negated_test, &false_block);
-        then_block = bbl_beg(false_block);
+        test_jump = end_branch_at_block(block, negated_test, &false_block);
+        then_block = begin_successor_block(false_block);
         pushed_value = make_unary_node(EXPR_PUSH_ARGUMENT, pushed->right_operand, &push_type);
-        then_block = bbl_aexp(then_block, pushed_value);
-        then_end_jump = ccm1q_record_existing(then_block);
-        else_block = bbl_beg(then_end_jump);
+        then_block = append_expression_at_block(then_block, pushed_value);
+        then_end_jump = end_block_with_pending_jump(then_block);
+        else_block = begin_successor_block(then_end_jump);
         set_jump_target(test_jump, else_block);
         pushed_value = make_unary_node(EXPR_PUSH_ARGUMENT, pushed->third_operand, &push_type);
-        else_block = bbl_aexp(else_block, pushed_value);
-        after_block = bbl_beg(else_block);
+        else_block = append_expression_at_block(else_block, pushed_value);
+        after_block = begin_successor_block(else_block);
         set_jump_target(then_end_jump, after_block);
         block = continuation_block;
       }

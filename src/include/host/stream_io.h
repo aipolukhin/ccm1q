@@ -16,7 +16,15 @@ static inline void stream_write_byte(CompilerStream *stream, int character)
     *stream->_ptr++ = (unsigned char)character;
 }
 
-enum { COMPILER_STREAM_ERROR_FLAG = 0x20 };
+enum {
+  COMPILER_STREAM_EOF_FLAG = 0x10,
+  COMPILER_STREAM_ERROR_FLAG = 0x20
+};
+
+static inline int stream_at_end(const CompilerStream *stream)
+{
+  return (stream->_flag & COMPILER_STREAM_EOF_FLAG) != 0;
+}
 
 static inline int stream_has_error(const CompilerStream *stream)
 {

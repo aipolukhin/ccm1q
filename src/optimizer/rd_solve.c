@@ -7,7 +7,6 @@ void bv_clear(SdsBitmapChunk *destination);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-unsigned int dump_reaching_definitions_sweep(SdsSourceFlowBlock *, int);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 extern unsigned int alias_definition_index_limit;
 void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);

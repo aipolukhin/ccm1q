@@ -3,7 +3,6 @@
 #include "options_file.h"
 
 extern SdsVirtualPool *index_pool;
-unsigned int clear_word_pair(void *);
 extern int block_ordinal_count;
 extern unsigned int block_set_bits;
 extern unsigned int statement_count;
@@ -20,20 +19,20 @@ unsigned int reset_analysis_state(void)
   unsigned int result;
 
   vfree(index_pool, 0);
-  clear_word_pair(&block_handle_chunks);
+  reset_event_handles(&block_handle_chunks);
   block_ordinal_count = 0;
   block_set_bits = 0;
-  clear_word_pair(&action_handle_chunks);
+  reset_event_handles(&action_handle_chunks);
   statement_count = 0;
-  clear_word_pair(&object_handle_chunks);
+  reset_event_handles(&object_handle_chunks);
   owner_ordinal_count = 0;
-  clear_word_pair(&definition_handle_table);
+  reset_event_handles(&definition_handle_table);
   definition_count = 0;
   definition_set_bits = 0;
-  clear_word_pair(&variable_handle_chunks);
+  reset_event_handles(&variable_handle_chunks);
   membership_count = 0;
   membership_set_bits = 0;
-  clear_word_pair(&lifetime_handle_chunks);
+  reset_event_handles(&lifetime_handle_chunks);
   lifetime_ordinal_count = 0;
   scope_owner_list = 0;
   result = compiler_options.scope_owner_limit;

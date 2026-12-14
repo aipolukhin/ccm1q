@@ -111,7 +111,7 @@ merge_defaults:
   {
     if ( declaration && (owning_class || cxx_symbol_scope_id(declaration) == scope_stack_top->scope_number) )
     {
-      if ( (declaration->flags & 0x4000) != 0 && declaration->record_class == 8 )
+      if ( (declaration->flags & 0x4000) != 0 && declaration->record_class == SDS_SYMBOL_DEFINITION )
       {
         SdsSymbol *new_parameters = (SdsSymbol *)ccm_function_descriptor(type_header);
         SdsSymbol *old_parameters = (SdsSymbol *)ccm_function_descriptor(&declaration->type_header);

@@ -8,7 +8,6 @@
 #include "flow_lists.h"
 #include "ir_action_codes.h"
 
-int new_block(void);
 int lib_printf(const char *const Format, ...);
 extern char str_not_adding_preheader_to_very_fir[];
 extern char str_add_preheader_1[];
@@ -29,7 +28,7 @@ void bv_or(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
 extern unsigned int membership_set_bits;
 int add_preheader(SdsSourceFlowBlock *first_block, SdsLoopRecord *loop)
 {
-  SdsSourceFlowBlock *preheader = (SdsSourceFlowBlock *)new_block();
+  SdsSourceFlowBlock *preheader = new_block();
   preheader->statement_tail = preheader->last_action->source_statement;
   preheader->first_statement = preheader->statement_tail;
 

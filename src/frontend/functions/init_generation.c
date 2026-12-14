@@ -8,7 +8,6 @@
 
 unsigned int reset_analysis_state(void);
 extern SdsBasicBlock *unit_block;
-SdsAction *init_block_tail(int);
 extern SdsVirtualPool *block_part_pool;
 extern SdsVirtualPool *action_part_pool;
 extern SdsVirtualPool *index_pool;
@@ -22,12 +21,11 @@ extern SdsVirtualPool *object_reference_pool;
 void __stdcall reset_state(void);
 void reset_pred_chunk_free_list(void);
 extern char str_initgen[];
-int new_block(void);
 void reset_listing_action_state(void);
 extern char shift_registers;
 void init_generation(SdsBasicBlock *resume_block)
 {
-  int new_unit_block;
+  SdsSourceFlowBlock *new_unit_block;
   SdsBasicBlock *predecessor;
 
   reset_analysis_state();
@@ -38,7 +36,7 @@ void init_generation(SdsBasicBlock *resume_block)
       if ( !unit_block->next )
       {
         unit_block->target_block = 0;
-        init_block_tail((int)unit_block);
+        init_block_tail((SdsSourceFlowBlock *)unit_block);
         current_block = (SdsSourceFlowBlock *)unit_block;
       }
     }
@@ -59,7 +57,7 @@ void init_generation(SdsBasicBlock *resume_block)
       vfree(object_reference_pool, 0);
       reset_state();
       reset_pred_chunk_free_list();
-      init_block_tail((int)unit_block);
+      init_block_tail((SdsSourceFlowBlock *)unit_block);
       current_block = (SdsSourceFlowBlock *)unit_block;
       unit_block->next = 0;
       statement_allocation_chunks = NULL;
@@ -78,9 +76,9 @@ void init_generation(SdsBasicBlock *resume_block)
   {
     new_unit_block = new_block();
     unit_block = (SdsBasicBlock *)new_unit_block;
-    ((SdsSourceFlowBlock *)new_unit_block)->flags |= SDS_BLOCK_ENDED;
-    ((SdsSourceFlowBlock *)new_unit_block)->first_statement = 0;
-    ((SdsSourceFlowBlock *)new_unit_block)->statement_tail = 0;
+    new_unit_block->flags |= SDS_BLOCK_ENDED;
+    new_unit_block->first_statement = 0;
+    new_unit_block->statement_tail = 0;
     current_block = (SdsSourceFlowBlock *)unit_block;
   }
   reset_listing_action_state();

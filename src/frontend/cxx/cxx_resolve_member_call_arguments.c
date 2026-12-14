@@ -125,7 +125,7 @@ SdsExpression *cxx_resolve_member_call_arguments(
     flags = 4;
   else
     flags = 16;
-  if ( first_candidate->record_class != 1 || (first_candidate->flags & 0x20) == 0 )
+  if ( first_candidate->record_class != SDS_SYMBOL_EXTERNAL_DECLARATION || (first_candidate->flags & 0x20) == 0 )
     goto search_overload_group;
   record = ccm_find_internal_symbol(4);
   if ( record && record->record_class == SDS_SYMBOL_OVERLOAD_SET )
@@ -333,7 +333,7 @@ count_formal_parameters:
   }
   else
   {
-    if ( (first_candidate->flags & 1) != 0 && first_candidate->record_class == 1 && !symbol_list_contains(*selected_symbol, &cxx_referenced_static_functions) )
+    if ( (first_candidate->flags & 1) != 0 && first_candidate->record_class == SDS_SYMBOL_EXTERNAL_DECLARATION && !symbol_list_contains(*selected_symbol, &cxx_referenced_static_functions) )
       append_symbol_to_block_list(*selected_symbol, &cxx_referenced_static_functions);
     if ( object_expression )
     {

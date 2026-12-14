@@ -492,8 +492,8 @@
       ]
     },
     {
-      "link_key": "bb_beg",
-      "file": "optimizer/flow/bb_beg.c",
+      "link_key": "begin_flow_block",
+      "file": "optimizer/flow/begin_flow_block.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -674,8 +674,8 @@
       ]
     },
     {
-      "link_key": "ccm1q_record_existing",
-      "file": "optimizer/flow/ccm1q_record_existing.c",
+      "link_key": "end_block_with_pending_jump",
+      "file": "optimizer/flow/end_block_with_pending_jump.c",
       "include_profile": [
         "basic-records"
       ]
@@ -695,15 +695,15 @@
       ]
     },
     {
-      "link_key": "bb_ebcc",
-      "file": "frontend/types/bb_ebcc.c",
+      "link_key": "end_block_with_condition",
+      "file": "frontend/types/end_block_with_condition.c",
       "include_profile": [
         "compiler-records"
       ]
     },
     {
-      "link_key": "bb_eret",
-      "file": "shared/bb_eret.c",
+      "link_key": "end_block_with_return",
+      "file": "shared/end_block_with_return.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -1045,22 +1045,22 @@
       ]
     },
     {
-      "link_key": "bbl_ebcc",
-      "file": "shared/bbl_ebcc.c",
+      "link_key": "end_branch_at_block",
+      "file": "shared/end_branch_at_block.c",
       "include_profile": [
         "compiler-records"
       ]
     },
     {
-      "link_key": "bbl_beg",
-      "file": "frontend/functions/bbl_beg.c",
+      "link_key": "begin_successor_block",
+      "file": "frontend/functions/begin_successor_block.c",
       "include_profile": [
         "compiler-records"
       ]
     },
     {
-      "link_key": "bbl_aexp",
-      "file": "shared/bbl_aexp.c",
+      "link_key": "append_expression_at_block",
+      "file": "shared/append_expression_at_block.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -5317,8 +5317,8 @@
       ]
     },
     {
-      "link_key": "clear_word_pair",
-      "file": "frontend/functions/clear_word_pair.c",
+      "link_key": "reset_event_handles",
+      "file": "frontend/functions/reset_event_handles.c",
       "include_profile": [
         "basic-records"
       ]
@@ -5807,8 +5807,8 @@
       ]
     },
     {
-      "link_key": "remove_life",
-      "file": "frontend/functions/remove_life.c",
+      "link_key": "remove_location_record",
+      "file": "optimizer/flow/remove_location_record.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -6325,15 +6325,15 @@
       ]
     },
     {
-      "link_key": "append_block_list",
-      "file": "optimizer/flow/append_block_list.c",
+      "link_key": "append_invariant_work",
+      "file": "optimizer/flow/append_invariant_work.c",
       "include_profile": [
         "basic-records"
       ]
     },
     {
-      "link_key": "unlink_block_list",
-      "file": "optimizer/flow/unlink_block_list.c",
+      "link_key": "unlink_invariant_work",
+      "file": "optimizer/flow/unlink_invariant_work.c",
       "include_profile": [
         "compiler-records"
       ]
@@ -6353,15 +6353,15 @@
       ]
     },
     {
-      "link_key": "uses_def_class",
-      "file": "optimizer/flow/uses_def_class.c",
+      "link_key": "classify_invariant_statement",
+      "file": "optimizer/flow/classify_invariant_statement.c",
       "include_profile": [
         "compiler-records"
       ]
     },
     {
-      "link_key": "scan_defs",
-      "file": "frontend/lexer/scan_defs.c",
+      "link_key": "classify_reaching_definitions",
+      "file": "optimizer/flow/classify_reaching_definitions.c",
       "include_profile": [
         "compiler-records"
       ]
