@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
 
-extern char *transparent_value_rules_3;
-extern char *transparent_long_value_rules_3;
+extern SdsInstructionRule *word_or_long_pc_relative_value_rule_slot;
+extern SdsInstructionRule *long_pc_relative_value_rule_slot;
 void disable_pcrel_value_rules(void)
 {
-  transparent_value_rules_3 = 0;
-  transparent_long_value_rules_3 = 0;
+  word_or_long_pc_relative_value_rule_slot = 0;
+  long_pc_relative_value_rule_slot = 0;
 }

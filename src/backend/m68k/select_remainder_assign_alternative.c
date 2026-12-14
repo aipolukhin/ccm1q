@@ -1,9 +1,9 @@
-#include "ccm1q_types.h"
+#include "compiler_records.h"
 
-extern ccm1q_u8 ccm_link_alternate_rule_table_3;
-extern ccm1q_u8 *ccm_link_active_rule_table_3;
+extern SdsInstructionRule alternate_signed_remainder_assignment_rule;
+extern SdsInstructionRule *signed_remainder_assignment_rule_slot;
 
 void __stdcall select_remainder_assign_alternative(void)
 {
-    ccm_link_active_rule_table_3 = &ccm_link_alternate_rule_table_3;
+    signed_remainder_assignment_rule_slot = &alternate_signed_remainder_assignment_rule;
 }

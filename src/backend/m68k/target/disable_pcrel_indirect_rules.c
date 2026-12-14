@@ -1,9 +1,9 @@
 #include "compiler_abi.h"
 
-extern char *indirect_operand_rules_5;
-extern char *indirect_operand_rules_b_5;
+extern SdsInstructionRule *pc_relative_memory_rule_slot;
+extern SdsInstructionRule *adjacent_long_pc_relative_memory_rule_slot;
 void disable_pcrel_indirect_rules(void)
 {
-  indirect_operand_rules_5 = 0;
-  indirect_operand_rules_b_5 = 0;
+  pc_relative_memory_rule_slot = 0;
+  adjacent_long_pc_relative_memory_rule_slot = 0;
 }
