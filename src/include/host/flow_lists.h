@@ -163,4 +163,10 @@ _Static_assert(__builtin_offsetof(SdsLoopRecord, members) == 16
 _Static_assert(__builtin_offsetof(SdsFlowListEntry, next) == 0x40
                && __builtin_offsetof(SdsFlowListEntry, previous) == 0x44, "SDS flow list links");
 
+typedef int (*SdsFlowBlockFilter)(const SdsSourceFlowBlock *block);
+extern SdsFlowBlockFilter liveness_block_filter;
+extern SdsFlowBlockFilter reaching_definitions_block_filter;
+int block_in_liveness_sweep(const SdsSourceFlowBlock *block);
+int block_in_reaching_definitions_sweep(const SdsSourceFlowBlock *block);
+
 #endif

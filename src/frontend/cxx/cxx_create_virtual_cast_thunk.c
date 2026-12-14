@@ -1,5 +1,6 @@
 /* Creates a named synthesized method thunk and appends its descriptor to the associated class group. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "nominal_record_fields.h"
 #include "cxx_parse_state.h"
@@ -14,7 +15,6 @@ int ccm_new_internal_name_id(void);
 int get_compiler_list_entry(const SdsNameListBlock *block, int index, int count, int forward);
 extern SdsNameListBlock *cxx_virtual_cast_thunk_groups;
 extern int cxx_virtual_cast_group_count;
-int *allocate_derivation_table(int *, short);
 SdsNameListBlock *append_symbol_to_block_list(SdsSymbol *symbol, SdsNameListBlock **head);
 extern SdsNameListBlock *cxx_static_objects;
 extern SdsNameListBlock *cxx_static_initializers;
@@ -43,7 +43,7 @@ SdsSymbol *cxx_create_virtual_cast_thunk(SdsTypeHeader *source, int thunk_kind, 
   else
   {
     /* Clear the entire thunk record before filling its fields. */
-    allocate_derivation_table((int *)&group, 8);
+    group = (SdsVirtualCastThunkGroup *)allocate_derivation_table(8);
     *group = (SdsVirtualCastThunkGroup){0};
     if ( cxx_symbol_scope_id(class_record) )
       append_symbol_to_block_list(class_record, &cxx_static_objects);

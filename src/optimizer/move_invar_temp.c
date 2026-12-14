@@ -9,7 +9,6 @@ extern char temporaries_closed;
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 int ccm_template_error(char *Source);
 extern char str_move_invar_temp[];
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 void reset_expression_rewrite_state(int);
 SdsAction *bb_iexp_an(int, int, int);
 unsigned int *rebuild_items(unsigned int *);
@@ -62,7 +61,7 @@ int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant
     ccm_template_error(str_move_invar_temp);
   high_word_or_right = item_expression->high_word_or_right;
   temporary_lvalue = copy_expression_tree((unsigned int *)temporary);
-  new_assign = make_node(EXPR_ASSIGN, (unsigned int)temporary_lvalue, high_word_or_right, (unsigned int *)&item_type);
+  new_assign = make_binary_node(EXPR_ASSIGN, temporary_lvalue, (SdsExpression *)high_word_or_right, &item_type);
   item_expression->high_word_or_right = (unsigned int)temporary;
   reset_expression_rewrite_state((int)new_assign);
   assignment_action = bb_iexp_an((int)invariant_item->owner_block, (int)invariant_item->action_or_context, (int)new_assign);

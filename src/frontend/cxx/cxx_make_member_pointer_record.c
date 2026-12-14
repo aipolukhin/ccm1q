@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "symbol_kinds.h"
 
@@ -12,7 +13,6 @@ int allocate_member_offset(int *, SdsTypeHeader *, int, void **);
 void advance_scope_stack(void);
 int *ccm_create_internal_symbol(int *, char *, char, int);
 extern char cxx_member_pointer_end_name[];
-int *allocate_derivation_table(int *, short);
 SdsDerivationEntry *cxx_make_member_pointer_record(
     SdsTypeHeader *const *, const char *const *, int);
 
@@ -47,9 +47,7 @@ SdsDerivationEntry *cxx_make_member_pointer_record(
   /* The aggregate record uses the word at offset 4 for its size. */
   ((SdsSymbol *)record_address)->payload = byte_count;
 
-  int table_address;
-  allocate_derivation_table(&table_address, 1);
-  SdsDerivationEntry *derivation = (SdsDerivationEntry *)table_address;
+  SdsDerivationEntry *derivation = allocate_derivation_table(1);
   derivation->kind_or_flags = 0;
   derivation->polymorphic_payload = record_address;
   return derivation;

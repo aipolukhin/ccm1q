@@ -1,4 +1,4 @@
-#include "compiler_abi.h"
+#include "type_queries.h"
 
 extern short ccm_type_widths[];
 int report_format_0x12(char *Format, int);
@@ -17,7 +17,7 @@ char narrow_comparison_type(unsigned char *kind_byte, int constant, int constant
   int own_width;
   int try_kind;
 
-  own_width = ccm_type_widths[*kind_byte & 0xF];
+  own_width = ccm_type_widths[*kind_byte & CCM1Q_TYPE_BASE_MASK];
   too_large_unsigned = 0;
   too_large_signed = 0;
   if ( constant < 0 )
@@ -27,13 +27,13 @@ char narrow_comparison_type(unsigned char *kind_byte, int constant, int constant
     else
       too_large_signed = 1;
   }
-  other_width = ccm_type_widths[other_kind & 0xF];
-  if ( (other_kind & 0x20) == 0 && (too_large_signed || !fits_signed(constant, 8 * other_width)) )
+  other_width = ccm_type_widths[other_kind & CCM1Q_TYPE_BASE_MASK];
+  if ( (other_kind & CCM1Q_TYPE_UNSIGNED) == 0 && (too_large_signed || !fits_signed(constant, 8 * other_width)) )
     report_format_0x12(str_variable_being_compared_to_ou, (int)str_signed);
-  if ( (other_kind & 0x20) != 0 && (too_large_unsigned || !fits_unsigned(constant, 8 * other_width)) )
+  if ( (other_kind & CCM1Q_TYPE_UNSIGNED) != 0 && (too_large_unsigned || !fits_unsigned(constant, 8 * other_width)) )
     report_format_0x12(str_variable_being_compared_to_ou, (int)str_unsigned_6);
-  result_code = other_kind & 0xF;
-  try_kind = other_kind & 0xF;
+  result_code = other_kind & CCM1Q_TYPE_BASE_MASK;
+  try_kind = other_kind & CCM1Q_TYPE_BASE_MASK;
   while ( try_kind )
   {
     try_width = ccm_type_widths[try_kind];
@@ -45,7 +45,7 @@ char narrow_comparison_type(unsigned char *kind_byte, int constant, int constant
       result_code = fits_signed(constant, 8 * try_width);
       if ( result_code )
       {
-        if ( (other_kind & 0x20) == 0 || (result_code = other_width, try_width > other_width) )
+        if ( (other_kind & CCM1Q_TYPE_UNSIGNED) == 0 || (result_code = other_width, try_width > other_width) )
         {
           *kind_byte = try_kind;
           result_code = try_kind;
@@ -58,10 +58,10 @@ char narrow_comparison_type(unsigned char *kind_byte, int constant, int constant
       result_code = fits_unsigned(constant, 8 * try_width);
       if ( result_code )
       {
-        if ( (other_kind & 0x20) != 0 )
+        if ( (other_kind & CCM1Q_TYPE_UNSIGNED) != 0 )
         {
-          *kind_byte = try_kind | 0x20;
-          result_code = try_kind | 0x20;
+          *kind_byte = try_kind | CCM1Q_TYPE_UNSIGNED;
+          result_code = try_kind | CCM1Q_TYPE_UNSIGNED;
           return result_code;
         }
       }

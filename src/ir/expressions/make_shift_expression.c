@@ -8,7 +8,6 @@
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 extern SdsTypeHeader shift_count_type;
-int make_node(char, int, int, int);
 int report_warning_with_value(char *Format, int);
 extern char str_shift_amount_should_be_between_0[];
 extern int low_bit_masks[34];
@@ -42,7 +41,7 @@ int make_shift_expression(int shift_opcode, SdsTypeHeader *value_operand, SdsTyp
       || (count_node->flags & 8) != 0 )
     {
       if ( count_node->opcode != EXPR_CONSTANT || (count_node->flags & 8) != 0 || count_node->value_or_left )
-        return make_node(shift_opcode, (int)promoted_value, (int)converted_count, (int)&promoted_type);
+        return (int)make_binary_node(shift_opcode, promoted_value, converted_count, &promoted_type);
       else
         return (int)promoted_value;
     }

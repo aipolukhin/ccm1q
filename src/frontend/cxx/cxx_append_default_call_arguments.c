@@ -10,7 +10,6 @@ extern SdsNameListBlock *cxx_default_argument_fragments;
 extern int default_argument_count;
 extern SdsNameListBlock *cxx_default_argument_scope_markers;
 int cxx_copy_saved_argument_parameters(SdsSymbol *);
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 SdsSymbol **next_parameter_record(SdsSymbol **cursor, SdsSymbol **start);
 SdsExpression *cxx_append_default_call_arguments(SdsExpression *argument_tree, int formal_index, int formal_count, SdsTypeHeader *function_type);
 
@@ -40,7 +39,7 @@ SdsExpression *cxx_append_default_call_arguments(
     active_formals = (SdsSymbol **)cxx_copy_saved_argument_parameters(saved_formals);
     default_expression = cxx_copy_saved_argument_tree(saved_expression, saved_formals, active_formals);
     if ( argument_tree )
-      argument_tree = make_node(EXPR_COMMA_KEEP_OPERANDS, (unsigned int)argument_tree, (unsigned int)default_expression, default_expression);
+      argument_tree = make_binary_node(EXPR_COMMA_KEEP_OPERANDS, argument_tree, default_expression, default_expression);
     else
       argument_tree = default_expression;
     next_parameter_record(&cursor, &cursor);

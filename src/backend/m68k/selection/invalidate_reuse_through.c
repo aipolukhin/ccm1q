@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "memory_options.h"
 #include "compiler_operators.h"
@@ -7,7 +8,6 @@ int invalidate_reuse_of(int);
 extern SdsReuseEntry *reuse_entries;
 SdsExpression *backend_copy_expression_node(const void *);
 int types_compatible(SdsTypeHeader *first, SdsTypeHeader *second);
-SdsExpression *make_register_node(unsigned int, unsigned int *);
 int ccm_same_expression(int, int);
 int vfree(char *, unsigned int);
 extern SdsVirtualPool *node_pool;
@@ -70,7 +70,7 @@ int invalidate_reuse_through(int invalid_through)
           else
           {
             indirection_copy = backend_copy_expression_node((const void *)invalid_through);
-            operand_copy = make_register_node(entry->register_id, (unsigned int *)&operand->type_header);
+            operand_copy = make_register_node(entry->register_id, &operand->type_header);
             indirection_copy->value_or_left = (unsigned int)operand_copy;
           }
           invalidate_reuse_through((int)indirection_copy);

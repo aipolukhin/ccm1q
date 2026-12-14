@@ -1,5 +1,6 @@
 /* Builds the derivation for the synthesized construction or destruction callback. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 SdsFunctionDescriptor *cxx_begin_function_descriptor(int use_scope_mode);
 int cxx_append_parameter_type(SdsTypeHeader *parameter_type, char *name, int argument_bytes);
@@ -8,7 +9,6 @@ extern char vector_allocation_formal_object_name[4];
 extern SdsTypeHeader int_type_header;
 extern char vector_allocation_formal_count_name[4];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
-unsigned int *allocate_derivation_table(unsigned int *table_out, int entry_count);
 SdsDerivationEntry *cxx_make_vector_new_delete_formals(int is_destruction)
 {
   int argument_bytes;
@@ -20,7 +20,7 @@ SdsDerivationEntry *cxx_make_vector_new_delete_formals(int is_destruction)
   if ( is_destruction )
     argument_bytes = cxx_append_parameter_type(&int_type_header, vector_allocation_formal_count_name, argument_bytes);
   cxx_end_function_descriptor(descriptor, argument_bytes);
-  allocate_derivation_table((unsigned int *)&callback_derivation, 1);
+  callback_derivation = allocate_derivation_table(1);
   callback_derivation->kind_or_flags = 2;
   callback_derivation->polymorphic_payload = (unsigned int)descriptor;
   return callback_derivation;

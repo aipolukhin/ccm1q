@@ -13,7 +13,6 @@ int chkalias(int first, int second);
 int item_tree(int item);
 int find_indirect_of(SdsExpression *expression, const SdsSourceScopeOwner *owner,
                                     SdsExpression **result, int byte_width);
-SdsExpression *make_node(unsigned char opcode, unsigned int left, unsigned int right, SdsTypeHeader *type);
 int lib_printf(const char *const format, ...);
 extern char str_ignoring_expression_regular_ac[];
 int print_hex_word(FILE *stream, int word);
@@ -77,7 +76,7 @@ int absorb_increment(SdsBasicBlock *block, SdsSourceStatement *item, SdsSourceSc
         unsigned int negated_step = 0u - step_value->value_or_left;
         SdsExpression *step_constant = make_typed_constant((int)negated_step, &saved_type);
         SdsExpression *step_copy = copy_expression_tree(step_tree);
-        SdsExpression *adjustment = make_node(EXPR_ADD, (unsigned int)step_copy, (unsigned int)step_constant, &saved_type);
+        SdsExpression *adjustment = make_binary_node(EXPR_ADD, step_copy, step_constant, &saved_type);
         copy_expression_record(indirection, adjustment);
         trace_prefix = str_ignoring_expression_regular_ac;
         trace_suffix = absorbed_regular_increment_trace_end;

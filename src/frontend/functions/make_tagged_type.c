@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "symbol_kinds.h"
 
-unsigned int *allocate_derivation_table(unsigned int *, int);
 int make_tagged_type(int type_address, int tag_address)
 {
   SdsTypeHeader *type = (SdsTypeHeader *)type_address;
@@ -20,7 +20,7 @@ int make_tagged_type(int type_address, int tag_address)
       break;
   }
   type->derivation_count = 0;
-  allocate_derivation_table((unsigned int *)&type->derivation_table, 1);
+  type->derivation_table = allocate_derivation_table(1);
   type->derivation_index = 0;
   return set_derivation_at(type, 0, 0, tag_address);
 }

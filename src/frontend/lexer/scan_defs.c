@@ -1,13 +1,12 @@
 
 
 #include "compiler_abi.h"
+#include "bitmap.h"
 #include "flow_lists.h"
 
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-void bv_and(unsigned int *, int *);
-int bv_next_set(unsigned int *, int);
 int free_bitmap(SdsBitmapChunk *bitmap);
 SdsSourceRelatedRecord *get_def_handle(unsigned int event_index);
 int ccm_template_error(char *Source);
@@ -30,7 +29,7 @@ int scan_defs(int item, int owner)
   inside_definitions = 0;
   reaching_definitions = bv_new(definition_set_bits, 0);
   bv_cpy(reaching_definitions, ((const SdsSourceScopeOwner *)owner)->related_record_mask);
-  bv_and(reaching_definitions, (int *)((const SdsSourceStatement *)item)->reaching_definitions_in);
+  bv_and(reaching_definitions, ((const SdsSourceStatement *)item)->reaching_definitions_in);
   definition_index = -1;
   while ( 1 )
   {

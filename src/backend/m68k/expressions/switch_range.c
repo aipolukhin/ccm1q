@@ -9,7 +9,6 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 unsigned int t_gror(SdsTypeHeader *type_header, unsigned int);
 int integer_class_of_size(int object_size);
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 extern unsigned int int_type_header[2];
 void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char str_default[];
@@ -61,7 +60,7 @@ int switch_range(SdsSourceFlowBlock *block, const SdsSwitchNarrowing *range)
     };
     limit_compare = (SdsTypeHeader *)backend_copy_expression_node(node);
     limit_constant = make_typed_constant(high_bound, (unsigned int *)&target_type);
-    limit_compare = (SdsTypeHeader *)make_node(EXPR_GREATER_EQUAL, (unsigned int)limit_compare, (unsigned int)limit_constant, int_type_header);
+    limit_compare = (SdsTypeHeader *)make_binary_node(EXPR_GREATER_EQUAL, limit_compare, limit_constant, int_type_header);
     emit_conditional_branch(limit_compare, block->branch_target->emission_label, str_default);
     old_mask = register_masks[node->value_or_left];
     target_type = range_type;

@@ -1,21 +1,17 @@
-#include "compiler_abi.h"
+#include "type_queries.h"
 
-extern int implicit_derivations_cache;
+extern SdsDerivationEntry *implicit_derivations_cache;
 int stack_top_mode(void);
-int *allocate_derivation_table(int *, short);
-int begin_parameter_scope(SdsSymbol *);
-unsigned int *implicit_function_derivations(void)
-{
-  unsigned int *entry;
-  unsigned int *table;
+int begin_parameter_scope(SdsSymbol *symbol);
 
-  if ( implicit_derivations_cache && !stack_top_mode() )
-    return (unsigned int *)implicit_derivations_cache;
-  allocate_derivation_table((int *)&table, 1);
-  entry = table;
-  *table = 2;
-  entry[1] = begin_parameter_scope(0);
-  if ( !stack_top_mode() )
-    implicit_derivations_cache = (int)table;
-  return table;
+SdsDerivationEntry *implicit_function_derivations(void)
+{
+  if (implicit_derivations_cache && !stack_top_mode())
+    return implicit_derivations_cache;
+  SdsDerivationEntry *entry = allocate_derivation_table(1);
+  entry->kind_or_flags = SDS_DERIVATION_FUNCTION;
+  entry->polymorphic_payload = begin_parameter_scope(0);
+  if (!stack_top_mode())
+    implicit_derivations_cache = entry;
+  return entry;
 }

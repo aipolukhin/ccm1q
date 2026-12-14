@@ -1,10 +1,9 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "options_file.h"
 
 int lib_printf(const char *const Format, ...);
 extern char str_lv_solve_loop_pre_header[];
-extern int (*liveness_block_filter)(int);
-int block_in_liveness_sweep(int);
 extern int liveness_sweep_header;
 extern int liveness_sweep_block_list;
 int lv_solve(void);
@@ -24,7 +23,7 @@ int lv_solve_loop(int filter_record, int filter_block)
   lv_solve();
   for ( block = ccm1q_flow_tail; block; block = block->next_in_flow_order )
   {
-    if ( block_in_liveness_sweep((int)block) )
+    if ( block_in_liveness_sweep(block) )
       live_out_backward(block);
   }
   result = compiler_options.dump_function_passes;

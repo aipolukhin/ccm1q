@@ -13,7 +13,6 @@ int item_tree(int);
 extern char backend_normalized_opcodes[];
 int ccm_template_error(char *message);
 extern char str_fold_constants_bad_aop[];
-int make_node(char opcode, int left, int right, int result_type);
 int lib_printf(const char *format, ...);
 extern char str_folding_constant_0[];
 int print_hex_word(FILE *stream, int word);
@@ -75,8 +74,8 @@ int fold_constants(SdsSourceStatement *definition, const SdsSourceUseRecord *def
       SdsTypeHeader constant_type = assigned_constant->type_header;
       SdsExpression *right_copy = copy_expression_tree((SdsExpression *)tree->high_word_or_right);
       SdsExpression *constant_copy = copy_expression_tree(assigned_constant);
-      int operation = make_node(normalized_opcode, (int)constant_copy, (int)right_copy, (int)&constant_type);
-      SdsExpression *replacement = (SdsExpression *)make_node(EXPR_ASSIGN, (int)read, operation, (int)&assignment_type);
+      SdsExpression *operation = make_binary_node(normalized_opcode, constant_copy, right_copy, &constant_type);
+      SdsExpression *replacement = make_binary_node(EXPR_ASSIGN, read, operation, &assignment_type);
       ccm_copy_bytes_forward(tree, replacement, sizeof(*tree));
       if (compiler_options.dump_function_passes) {
         lib_printf(str_folding_constant_0);

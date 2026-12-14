@@ -5,7 +5,6 @@
 #include "switch_strategy.h"
 
 SdsExpression *backend_copy_expression_node(const void *);
-int make_node(char opcode, int left, int right, int result_type);
 extern SdsTypeHeader int_type_header;
 int lib_sprintf(char *buffer, const char *format, ...);
 extern char str_case_0x[];
@@ -44,7 +43,7 @@ void switch_linear(SdsSourceBranchTable *cases, SdsSourceFlowBlock *block,
       }
       SdsExpression *copy = backend_copy_expression_node(selector);
       SdsExpression *constant = make_typed_constant(value, &selector_type);
-      SdsExpression *condition = (SdsExpression *)make_node(EXPR_EQUAL, (int)copy, (int)constant, (int)&int_type_header);
+      SdsExpression *condition = make_binary_node(EXPR_EQUAL, copy, constant, &int_type_header);
       char comment[68];
       lib_sprintf(comment, str_case_0x, value << shift, value << shift);
       emit_conditional_branch(&condition->type_header, label, comment);

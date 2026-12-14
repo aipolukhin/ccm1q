@@ -104,7 +104,6 @@ extern char str_union_may_not_have_virtual_funct[];
 int cxx_declare_member_function(char, char, SdsTypeHeader *, int, int, char);
 int unget_token(void);
 int expect_token(int);
-unsigned int *allocate_derivation_table(unsigned int *, int);
 extern int cxx_lookup_pending;
 char *lib_strcpy(char *Destination, const char *Source);
 int begin_parameter_scope(SdsSymbol *);
@@ -496,7 +495,7 @@ read_member_access_specifier:
       class_object_type.kind_qualifiers = struct_record->record_class == SDS_SYMBOL_STRUCT_TAG ? 10 : 12;
       class_object_type.derivation_count = 0;
       class_object_type.derivation_index = 0;
-      allocate_derivation_table((unsigned int *)&class_object_type.derivation_table, 1);
+      class_object_type.derivation_table = allocate_derivation_table(1);
       set_derivation_at(&class_object_type, 0, 0, (int)struct_record);
       if ( cxx_type_needs_destruction(&class_object_type) )
       {
@@ -509,7 +508,7 @@ read_member_access_specifier:
         implicit_destructor_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
         implicit_destructor_type.derivation_count = 1;
         implicit_destructor_type.derivation_index = 0;
-        allocate_derivation_table(&implicit_destructor_type.derivation_table, 1);
+        implicit_destructor_type.derivation_table = allocate_derivation_table(1);
         set_derivation_at(&implicit_destructor_type, 0, 2, parameter_scope);
         cxx_declare_member_function(0, 0, &implicit_destructor_type, 2, 0, 0);
         ccm_restore_diagnostic_text(&identifier_text, saved_identifier_text);

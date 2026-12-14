@@ -4,7 +4,6 @@
 #include "compiler_operators.h"
 
 int effects_of(int);
-int make_node(char, int, int, int);
 
 SdsExpression *make_comma_expression(int comma_opcode, void *left_operand, void *right_operand)
 {
@@ -26,7 +25,7 @@ SdsExpression *make_comma_expression(int comma_opcode, void *left_operand, void 
   }
 
   SdsTypeHeader right_type = right->type_header;
-  SdsExpression *comma = (SdsExpression *)make_node(comma_opcode, (int)left, (int)right, (int)&right_type);
+  SdsExpression *comma = make_binary_node(comma_opcode, left, right, &right_type);
   comma->pending_effects = right_pending;
   return comma;
 }

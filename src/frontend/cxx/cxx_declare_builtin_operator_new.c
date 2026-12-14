@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 
@@ -8,7 +9,6 @@ int cxx_append_parameter_type(SdsTypeHeader *, char *, int);
 extern SdsTypeHeader *sizeof_result_type;
 extern char cxx_operator_new_parameter_name[];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *, int);
-int *allocate_derivation_table(int *, short);
 extern SdsTypeHeader cxx_operator_new_type;
 unsigned int mark_parameters(SdsTypeHeader *);
 char *lib_strcpy(char *, const char *);
@@ -24,7 +24,7 @@ int cxx_declare_builtin_operator_new(void)
   advance_counter();
 
   SdsTypeHeader operator_type = {1, 2, 0, 0};
-  allocate_derivation_table((int *)&operator_type.derivation_table, 2);
+  operator_type.derivation_table = allocate_derivation_table(2);
   set_derivation_at(&operator_type, 0, 2, (int)descriptor);
   set_derivation(&operator_type, 1, 4, 0);
   copy_type_header(&cxx_operator_new_type, &operator_type);

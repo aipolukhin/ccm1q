@@ -10,7 +10,6 @@ SdsSymbol *cxx_find_copy_constructor(SdsSymbol *descriptor);
 int convert_by_constructor(SdsTypeHeader *type_header, unsigned int **value_slot, int build_copy, unsigned int *ambiguous_out);
 int cxx_convert_class_value(SdsTypeHeader *type_header, SdsTypeHeader *target_type, SdsExpression **node_slot);
 int pointer_targets_compatible(SdsTypeHeader *derived_type, SdsTypeHeader *base_type);
-unsigned int *allocate_derivation_table(unsigned int *table_slot, int slots);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsExpression *cxx_build_constructor_call(SdsSymbol *class_record, SdsExpression *object_address, SdsExpression *arguments, unsigned int virtual_base_argument, int check_access);
 SdsExpression *cxx_copy_construct(SdsExpression *destination_address, SdsExpression *source_expression);
@@ -34,7 +33,7 @@ SdsExpression *cxx_build_object_initialization(SdsTypeHeader *object_type, SdsEx
     /* Convert a compatible base subobject to a reference for the copy. */
     copy_type_header(&argument_type, &arguments->type_header);
     if (struct_descriptor(&argument_type) != (SdsTypeDescriptor *)owner) {
-        allocate_derivation_table((unsigned int *)&argument_type.derivation_table, 2);
+        argument_type.derivation_table = allocate_derivation_table(2);
         argument_type.kind_qualifiers = object_type->kind_qualifiers;
         argument_type.derivation_count = 1;
         argument_type.derivation_index = 0;

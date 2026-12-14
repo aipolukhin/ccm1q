@@ -31,7 +31,6 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 extern unsigned int int_type_header[2];
 int backend_type_class(SdsTypeHeader *snapshot_node);
 void crunch_node_operands(SdsExpression *node);
-SdsExpression *ccm_make_register_load(unsigned int *, unsigned int);
 extern char backend_normalized_opcodes[];
 int register_class_conversion(int first_type_class, int second_type_class, int ignored_register_id);
 int binary_float_conversion(int opcode, int left_type_class, int right_type_class);
@@ -39,7 +38,6 @@ int unary_conversion_none(int ignored_opcode, int ignored_type_class);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
 int ccm_is_address_register_id(int operand_register_id);
 int simple_address_operand(SdsExpression *node);
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 int ccm_is_temporary_register_node(int);
 extern short register_type_class_masks[];
 extern char split_constant_compound_assignments;
@@ -406,7 +404,7 @@ int crunch(
         use_rhs_rule_list = 1;
         children_prepared = 1;
         rewritten_operand = backend_copy_expression_node(node);
-        rewritten_operand = ccm_make_register_load(rewritten_operand, 0xFFFFFFFF);
+        rewritten_operand = make_register_load(rewritten_operand, 0xFFFFFFFF);
         node_or_type_view = &node->type_header;
         copy_expression_record((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
         copy_expression_record(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);
@@ -416,7 +414,7 @@ int crunch(
       {
         tmpreg(rule, 0);
         rewritten_operand = backend_copy_expression_node(node);
-        rewritten_operand = ccm_make_register_load(rewritten_operand, rule->opcode_dependent_aux);
+        rewritten_operand = make_register_load(rewritten_operand, rule->opcode_dependent_aux);
         copy_expression_record((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
         crunch(node, rule, request_flags, 0, context_opcode, context_operand_slot);
         copy_expression_record(&snapshot_node, (ccm1q_expression_view *)node);
@@ -439,7 +437,7 @@ int crunch(
                   {
                     copy_type_header(&conversion_type, node_or_type_view);
                     copied_operand = backend_copy_expression_node(node_or_type_view);
-                    temporary_assignment_node = (ccm1q_expression_view *)make_node(EXPR_ASSIGN, (unsigned int)copied_operand, (unsigned int)node, &conversion_type);
+                    temporary_assignment_node = (ccm1q_expression_view *)make_binary_node(EXPR_ASSIGN, copied_operand, node, &conversion_type);
                     crunch((SdsExpression *)temporary_assignment_node, 0, request_flags, 0, 51, context_operand_slot);
                     copy_expression_record((ccm1q_expression_view *)node, temporary_assignment_node);
                     copy_expression_record(&snapshot_node, (ccm1q_expression_view *)node);
@@ -502,7 +500,7 @@ int crunch(
           }
           else
           {
-            rewritten_operand = ccm_make_register_load((unsigned int *)snapshot_node.value_or_left, 0xFFFFFFFF);
+            rewritten_operand = make_register_load((SdsExpression *)snapshot_node.value_or_left, 0xFFFFFFFF);
           }
           if ( opcode == EXPR_COMPARE )
             opcode = 65;
@@ -659,7 +657,7 @@ int crunch(
                 {
                   copy_type_header(&conversion_type, second_operand_node);
                   copy_type_header(operand_node, &conversion_type);
-                  operand_node = make_node(EXPR_ASSIGN, (unsigned int)operand_node, (unsigned int)second_operand_node, &conversion_type);
+                  operand_node = make_binary_node(EXPR_ASSIGN, operand_node, second_operand_node, &conversion_type);
                   node_or_type_view = &node->type_header;
                   opcode = replacement_opcode;
                   node->opcode = replacement_opcode;
@@ -1165,7 +1163,7 @@ refresh_node_snapshot:
     branch_condition_text = branch_condition_names[snapshot_node.value_or_left];
     condition_rules = condition_rule_list(snapshot_node.value_or_left);
     rewritten_operand = backend_copy_expression_node(&snapshot_node);
-    rewritten_operand = ccm_make_register_load(rewritten_operand, 0xFFFFFFFF);
+    rewritten_operand = make_register_load(rewritten_operand, 0xFFFFFFFF);
     node_or_type_view = &node->type_header;
     copy_expression_record((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
     copy_expression_record(&snapshot_node, (ccm1q_expression_view *)node_or_type_view);

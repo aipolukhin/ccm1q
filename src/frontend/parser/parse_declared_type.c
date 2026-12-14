@@ -45,7 +45,6 @@ int member_function_pointer_bytes(const SdsTypeDescriptor *descriptor);
 int member_pointer_bytes(SdsTypeDescriptor *descriptor);
 extern short function_pointer_width;
 extern short data_pointer_width;
-int *allocate_derivation_table(int *, short);
 extern void *derivation_cache[];
 void *lib_memcpy(void *, const void *Src, size_t Size);
 int slot_flag_or_empty(int);
@@ -252,14 +251,14 @@ select_pointer_width:
         cache_key = (16 * frame.rows[1].kind_or_flags) | frame.rows[0].kind_or_flags;
       if ( !derivation_cache[cache_key] )
       {
-        allocate_derivation_table((int *)derivation_cache + cache_key, row_index);
+        derivation_cache[cache_key] = allocate_derivation_table(row_index);
         lib_memcpy(derivation_cache[cache_key], frame.rows, sizeof(frame.rows[0]) * row_index);
       }
       declared->derivation_table = derivation_cache[cache_key];
     }
     else
     {
-      allocate_derivation_table((int *)&declared->derivation_table, row_index);
+      declared->derivation_table = allocate_derivation_table(row_index);
       lib_memcpy(declared->derivation_table, frame.rows, sizeof(frame.rows[0]) * row_index);
     }
   }

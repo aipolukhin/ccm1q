@@ -22,7 +22,6 @@ int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_fold_use_newline[];
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-void bv_and(unsigned int *, int *);
 extern char str_rejecting_fold_exp_due_to_variab[];
 extern char definition_bits_mismatch_message[];
 int bv_cmp(const SdsBitmapChunk *first, const SdsBitmapChunk *second);
@@ -154,7 +153,7 @@ enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
           return SDS_FOLD_USE_REJECTED;
         }
         bv_cpy(live_kept, live_needed);
-        bv_and((unsigned int *)live_kept, (int *)between->live_in);
+        bv_and(live_kept, between->live_in);
         if ( bv_cmp(live_kept, live_needed) )
         {
           lib_printf(str_rejecting_fold_exp_due_to_variab);
@@ -173,7 +172,7 @@ enum SdsFoldUseKind find_fold_use(SdsSourceStatement *definition_item,
         if ( !between->live_in )
           return SDS_FOLD_USE_REJECTED;
         bv_cpy(live_kept, live_needed);
-        bv_and((unsigned int *)live_kept, (int *)between->live_in);
+        bv_and(live_kept, between->live_in);
         if ( bv_cmp(live_kept, live_needed) )
           return SDS_FOLD_USE_REJECTED;
       }

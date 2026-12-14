@@ -1,5 +1,6 @@
 /* Resolve the current allocation of an automatic object before loading it. */
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "object_uses.h"
 #include "compiler_operators.h"
@@ -22,7 +23,6 @@ extern char str_repl_freq_bad_offset[];
 int class_size_bytes(unsigned int type_class);
 extern int register_part_layout[];
 extern char str_repl_auto_bad_optimization[];
-int make_register_node(int, unsigned int *);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 SdsSourceRewriteUse *find_rewrite_use(void *context_handle, void *owner_identity, int create_if_missing);
 extern char str_bad_objref_list[];
@@ -136,7 +136,7 @@ void repl_auto(
         part_layout = register_part_layout[variable_class_size] & 0xF;
         if ( !part_layout && address_offset || part_layout && address_offset + read_class_size != variable_class_size )
           ccm_template_error(str_repl_auto_bad_optimization);
-        node = (SdsExpression *)make_register_node(location_value, (unsigned int *)&variable->type_header);
+        node = make_register_node(location_value, &variable->type_header);
         node = backend_convert_expression_type(node, &load_parent->type_header);
         copy_expression_record((ccm1q_expression_view *)load_parent, (const ccm1q_expression_view *)node);
       }

@@ -8,7 +8,6 @@
 
 int arithmetic_conversion_code(SdsTypeHeader *first_type, SdsTypeHeader *second_type);
 int integer_kind_code(SdsTypeHeader *type_header);
-char narrow_comparison_type(unsigned char *, int, int, char);
 extern short char_type_width;
 extern short short_type_width;
 extern short ccm_type_widths[];
@@ -18,7 +17,6 @@ int report_format_0x12(char *Format, int);
 extern char str_variable_being_compared_to_ou[];
 extern char str_unsigned_4[];
 extern unsigned int int_type_header[2];
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 int ccm_compare_fp(const unsigned int *, const unsigned int *);
 int nonzero(unsigned int *);
 SdsTypeHeader *integer_type_like(SdsTypeHeader *type_header, int signed_requested);
@@ -71,12 +69,12 @@ SdsExpression *make_comparison_expression(int comparison_opcode, SdsExpression *
             if ( (!expression_is_literal(left_node))
               && expression_is_literal(right_operand) )
             {
-              narrow_comparison_type(&common_type, (int)right_operand->value_or_left, (right_integer_kind & 0x20) == 0, left_integer_kind);
+              narrow_comparison_type(&common_type.kind_qualifiers, (int)right_operand->value_or_left, (right_integer_kind & 0x20) == 0, left_integer_kind);
             }
           }
           else
           {
-            narrow_comparison_type(&common_type, left_node->value_or_left, (left_integer_kind & 0x20) == 0, right_integer_kind);
+            narrow_comparison_type(&common_type.kind_qualifiers, left_node->value_or_left, (left_integer_kind & 0x20) == 0, right_integer_kind);
           }
         }
         else if ( ((right_integer_kind & 0x20 ^ (unsigned char)left_integer_kind) & 0x20) != 0 )
@@ -148,7 +146,7 @@ convert_comparison_operands:
       else if ( !expression_is_literal(left_node)
              || !expression_is_literal(right_operand) )
       {
-        return make_node(comparison_opcode, (unsigned int)left_operand, (unsigned int)right_operand, int_type_header);
+        return make_binary_node(comparison_opcode, left_operand, right_operand, int_type_header);
       }
       else
       {

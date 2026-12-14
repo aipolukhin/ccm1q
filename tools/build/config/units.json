@@ -1073,8 +1073,8 @@
       ]
     },
     {
-      "link_key": "make_node",
-      "file": "ir/expressions/make_node.c",
+      "link_key": "make_binary_node",
+      "file": "ir/expressions/make_binary_node.c",
       "include_profile": [
         "basic-records"
       ]
@@ -2835,15 +2835,15 @@
       ]
     },
     {
-      "link_key": "ccm_make_register_load",
-      "file": "backend/m68k/selection/ccm_make_register_load.c",
+      "link_key": "make_register_load",
+      "file": "backend/m68k/selection/make_register_load.c",
       "include_profile": [
         "basic-records"
       ]
     },
     {
-      "link_key": "ccm_make_register_store",
-      "file": "backend/m68k/selection/ccm_make_register_store.c",
+      "link_key": "make_register_store",
+      "file": "backend/m68k/selection/make_register_store.c",
       "include_profile": [
         "basic-records"
       ]

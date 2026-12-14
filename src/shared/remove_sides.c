@@ -27,7 +27,6 @@ int is_simple_address(int);
 int same_type_class(SdsTypeHeader *first, SdsTypeHeader *second);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
 int is_foldable_leaf(int);
-int make_node(char opcode, int left_word, int right_word, int result_type);
 void ccm_header_base_step(SdsTypeHeader *source, SdsTypeHeader *destination);
 int backend_type_class(SdsTypeHeader *type_header);
 SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
@@ -570,8 +569,8 @@ finish_assignment_value:
     if ( left_side_effects )
     {
       comma_left_copy = backend_copy_expression_node(comma_left);
-      rebuilt_node = (SdsExpression *)make_node(EXPR_COMMA, (int)comma_left_copy,
-                                               (int)left_side_effects, (int)&left_side_effects->type_header);
+      rebuilt_node = make_binary_node(EXPR_COMMA, comma_left_copy,
+                                               left_side_effects, &left_side_effects->type_header);
       copy_expression_record(comma_left, rebuilt_node);
     }
     operand = tree_node->right_operand;

@@ -1,5 +1,6 @@
 /* Declares or finds the vector_new or vector_delete helper and constructs its call arguments. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "symbol_lookup.h"
@@ -23,7 +24,6 @@ extern char vector_allocation_count_argument_name[4];
 SdsDerivationEntry *cxx_make_vector_new_delete_formals(int is_destruction);
 extern char vector_allocation_function_argument_name[4];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
-int *allocate_derivation_table(int *, short);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
 extern char identifier_text;
@@ -92,12 +92,12 @@ SdsExpression *cxx_build_vector_new_delete_call(
     if ( is_destruction )
     {
       parameter_type.derivation_count = 1;
-      allocate_derivation_table((int *)&parameter_type.derivation_table, 1);
+      parameter_type.derivation_table = allocate_derivation_table(1);
     }
     else
     {
       parameter_type.derivation_count = 2;
-      allocate_derivation_table((int *)&parameter_type.derivation_table, 2);
+      parameter_type.derivation_table = allocate_derivation_table(2);
       set_derivation(&parameter_type, 1, 4, 0);
     }
     set_derivation_at(&parameter_type, 0, 2, (int)descriptor);

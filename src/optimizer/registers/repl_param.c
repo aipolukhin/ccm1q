@@ -10,7 +10,6 @@ extern int frame_link_bytes;
 extern char frame_pointer_mode;
 void get_local_data(SdsSourceVariableAnalysis *source_analysis, unsigned int event_index, signed char *location_class, unsigned int *location_value);
 extern char str_repl_param_2[];
-int make_register_node(int, unsigned int *);
 int frame_off(int, int);
 int argument_promotion_code(SdsTypeHeader *type_header);
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
@@ -64,7 +63,7 @@ void repl_param(SdsAction *parameter_context)
       if ( location_class[0] == 97 )
       {
         entry_action->kind = SDS_ACTION_ASSIGN_PARAMETER;
-        register_target = (SdsExpression *)make_register_node(location_value, &parameter_analysis->type_header.kind_qualifiers);
+        register_target = make_register_node(location_value, &parameter_analysis->type_header);
         parameter_address = (unsigned char *)frame_off(parameter_analysis->parameter_offset, (int)&parameter_analysis->type_header);
         parameter_read = make_indirection(parameter_address);
         register_assignment = make_assignment(EXPR_ASSIGN, register_target, parameter_read);
@@ -78,7 +77,7 @@ void repl_param(SdsAction *parameter_context)
       promoted_type[1] = 0;
       if ( location_class[0] == 97 )
       {
-        parameter_target = (SdsExpression *)make_register_node(location_value, &target_type);
+        parameter_target = make_register_node(location_value, &target_type);
       }
       else
       {

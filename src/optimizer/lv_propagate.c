@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "options_file.h"
 
-extern int (*liveness_block_filter)(unsigned int);
 int lv_solve(void);
 unsigned int live_out_backward(SdsSourceFlowBlock *block);
 unsigned int dump_live_variables_actions(SdsSourceFlowBlock *);

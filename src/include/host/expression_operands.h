@@ -26,6 +26,10 @@ SdsExpression *make_logical_not(void *operand_record);
 SdsExpression *make_assignment(int opcode, void *target, void *value);
 SdsExpression *make_indirection(void *operand_record);
 SdsExpression *make_unary_node(unsigned char opcode, void *operand, const void *type_header);
+SdsExpression *make_binary_node(unsigned char opcode, void *left, void *right, const void *type_header);
+SdsExpression *make_register_node(int register_id, const void *type_header);
+SdsExpression *make_register_load(void *value, int register_id);
+SdsExpression *make_register_store(void *target, int register_id);
 
 unsigned int ccm_expression_identity(const SdsExpression *tree);
 

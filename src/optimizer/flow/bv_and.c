@@ -1,24 +1,26 @@
-#include "compiler_abi.h"
+#include "bitmap.h"
 
-int ccm_template_error(char *Source);
+char ccm_template_error(char *message);
 extern char str_bv_and_svect[];
 extern char str_bv_and_count[];
 extern char str_bv_and_dvect[];
-void bv_and(unsigned int *destination_chunk, int *source_chunk)
-{
-  unsigned int word_index;
 
-  while ( destination_chunk )
-  {
-    if ( !source_chunk )
+void bv_and(SdsBitmapChunk *destination, const SdsBitmapChunk *source)
+{
+  while (destination) {
+    if (!source) {
       ccm_template_error(str_bv_and_svect);
-    if ( destination_chunk[1] != source_chunk[1] )
+      return;
+    }
+    if (destination->word_count != source->word_count) {
       ccm_template_error(str_bv_and_count);
-    for ( word_index = 0; destination_chunk[1] > word_index; ++word_index )
-      destination_chunk[word_index + 2] &= source_chunk[word_index + 2];
-    destination_chunk = (unsigned int *)*destination_chunk;
-    source_chunk = (int *)*source_chunk;
+      return;
+    }
+    for (unsigned int word = 0; word < destination->word_count; ++word)
+      destination->words[word] &= source->words[word];
+    destination = destination->next;
+    source = source->next;
   }
-  if ( source_chunk )
+  if (source)
     ccm_template_error(str_bv_and_dvect);
 }

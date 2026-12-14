@@ -5,7 +5,6 @@
 #include "record_copy.h"
 #include "compiler_operators.h"
 
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 SdsExpression *backend_copy_expression_node(const void *);
 int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 extern int clone_dependency_mask;
@@ -43,12 +42,12 @@ SdsExpression *backend_clone_expression_form(SdsExpression *clone_source, int tr
       index_left = clone_source->left_operand;
       index_right = clone_source->right_operand;
       copy_type_header(index_type, index_left);
-      rebuilt_index = make_node(EXPR_ADD_ASSIGN, (unsigned int)index_left, (unsigned int)index_right, index_type);
+      rebuilt_index = make_binary_node(EXPR_ADD_ASSIGN, index_left, index_right, index_type);
       if ( opcode == EXPR_DECREMENT_IN_PLACE )
       {
         scale_copy = backend_copy_expression_node(index_right);
         scale_copy->value_or_left = -scale_copy->value_or_left;
-        rebuilt_index = make_node(EXPR_ADD, (unsigned int)rebuilt_index, (unsigned int)scale_copy, index_type);
+        rebuilt_index = make_binary_node(EXPR_ADD, rebuilt_index, scale_copy, index_type);
       }
       ccm_copy_bytes_forward(clone_source, rebuilt_index, sizeof(SdsExpression));
       opcode = (char)clone_source->opcode;

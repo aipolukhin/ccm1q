@@ -17,7 +17,6 @@ SdsExpression *cxx_assign_member_pointer(SdsExpression *target, SdsExpression *v
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int cxx_type_needs_destruction(SdsTypeHeader *);
 int cxx_is_class_temporary(const SdsExpression *);
-int make_node(char, int, int, int);
 int has_side_effects(int);
 extern char backend_normalized_opcodes[];
 int ccm_same_expression(int, int);
@@ -74,7 +73,7 @@ SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, vo
   SdsTypeHeader *right_left_child;
   int right_opcode;
   SdsExpression *nested_assign_right;
-  int right_right_child;
+  SdsExpression *right_right_child;
   SdsTypeHeader *pointer_integer_type;
   unsigned int right_constant_value;
   int left_width_bits;
@@ -150,16 +149,16 @@ SdsExpression *make_assignment(int assignment_opcode, void *raw_left_operand, vo
 inspect_right_expression:
       right_node = right_operand;
       right_opcode = (char)right_operand->opcode;
-      right_right_child = right_operand->high_word_or_right;
+      right_right_child = right_operand->right_operand;
       right_left_child = (SdsTypeHeader *)right_operand->value_or_left;
       if ( has_side_effects((int)left_operand) || !backend_normalized_opcodes[right_opcode] )
-        return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+        return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       switch ( right_opcode )
       {
         case 16:
         case 17:
           if ( !ccm_same_expression((int)left_operand, (int)right_left_child) )
-            return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+            return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
           normalized_unary_node = make_unary_node(backend_normalized_opcodes[right_opcode], right_left_child, right_left_child);
           return backend_convert_expression_type(normalized_unary_node, &left_type);
         case 72:
@@ -174,11 +173,11 @@ inspect_right_expression:
         case 81:
         case 82:
           if ( !shift_assignments_normalized )
-            return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+            return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
 normalize_matching_binary_assignment:
           if ( ccm_same_expression((int)left_operand, (int)right_left_child) )
           {
-            normalized_binary_node = (SdsExpression *)make_node(backend_normalized_opcodes[right_opcode], (int)right_left_child, right_right_child, (int)right_left_child);
+            normalized_binary_node = make_binary_node(backend_normalized_opcodes[right_opcode], right_left_child, right_right_child, right_left_child);
             normalized_result = backend_convert_expression_type(normalized_binary_node, &left_type);
           }
           else
@@ -190,18 +189,18 @@ normalize_matching_binary_assignment:
               case EXPR_BITWISE_AND:
               case EXPR_BITWISE_XOR:
               case EXPR_BITWISE_OR:
-                if ( !ccm_same_expression((int)left_operand, right_right_child) )
-                  return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
-                commuted_binary_node = (SdsExpression *)make_node(backend_normalized_opcodes[right_opcode], right_right_child, (int)right_left_child, right_right_child);
+                if ( !ccm_same_expression((int)left_operand, (int)right_right_child) )
+                  return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
+                commuted_binary_node = make_binary_node(backend_normalized_opcodes[right_opcode], right_right_child, right_left_child, right_right_child);
                 normalized_result = backend_convert_expression_type(commuted_binary_node, &left_type);
                 break;
               default:
-                return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+                return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
             }
           }
           break;
         default:
-          return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+          return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       }
       return normalized_result;
     case '4':
@@ -220,7 +219,7 @@ normalize_matching_binary_assignment:
             right_operand->type_header = *pointer_integer_type;
             normalize_constant(right_node);
             left_operand->type_header = right_type;
-            return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&right_type);
+            return make_binary_node(assignment_opcode, left_operand, right_operand, &right_type);
           }
           else
           {
@@ -244,7 +243,7 @@ report_invalid_additive_assignment:
           scaled_offset_node = make_multiplication_expression(right_operand, element_size_constant);
           right_operand = backend_convert_expression_type(scaled_offset_node, pointer_integer_type);
         }
-        return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+        return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       }
       common_type.derivation_count = 0;
       right_operand = backend_convert_expression_type(right_operand, &common_type);
@@ -258,7 +257,7 @@ report_invalid_additive_assignment:
 build_additive_assignment:
         if ( ccm_header_is_integer(&common_type) )
           right_operand = backend_convert_expression_type(right_operand, &left_type);
-        return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+        return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       }
       if ( nonzero(&right_node->value_or_left) )
         goto build_additive_assignment;
@@ -297,7 +296,7 @@ convert_to_left_type:
       }
       right_node = right_operand;
       if ( right_operand->opcode != EXPR_CONSTANT || (right_node->flags & 8) != 0 )
-        return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+        return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       if ( ccm_header_is_integer(&common_type) )
       {
         right_constant_value = right_node->value_or_left;
@@ -350,7 +349,7 @@ report_division_by_zero:
               }
             }
           }
-          return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+          return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
         }
         if ( assignment_opcode != EXPR_REMAINDER_ASSIGN )
           return left_operand;
@@ -358,7 +357,7 @@ report_division_by_zero:
       else
       {
         if ( nonzero(&right_node->value_or_left) )
-          return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+          return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
         if ( assignment_opcode != EXPR_MULTIPLY_ASSIGN )
           goto report_division_by_zero;
       }
@@ -375,7 +374,7 @@ replace_product_with_zero_assignment:
       right_operand = backend_convert_expression_type(right_operand, &shift_count_type);
       right_node = right_operand;
       if ( right_operand->opcode != EXPR_CONSTANT || (right_node->flags & 8) != 0 || right_node->value_or_left )
-        return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+        return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       return left_operand;
     case 'E':
     case 'F':
@@ -399,7 +398,7 @@ replace_product_with_zero_assignment:
       right_operand = backend_convert_expression_type(right_operand, &left_type);
       right_node = right_operand;
       if ( right_operand->opcode != EXPR_CONSTANT || (right_node->flags & 8) != 0 )
-        return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+        return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
       if ( !right_node->value_or_left )
       {
         if ( assignment_opcode == EXPR_OR_ASSIGN || assignment_opcode == EXPR_XOR_ASSIGN )
@@ -416,7 +415,7 @@ replace_product_with_zero_assignment:
         if ( (width_mask & right_node->value_or_left) == width_mask )
           return left_operand;
       }
-      return (SdsExpression *)make_node(assignment_opcode, (int)left_operand, (int)right_operand, (int)&left_type);
+      return make_binary_node(assignment_opcode, left_operand, right_operand, &left_type);
     default:
       return (SdsExpression *)ccm_template_error(str_bassign);
   }

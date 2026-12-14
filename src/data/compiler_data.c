@@ -10343,7 +10343,7 @@ static int32_t register_grouping_key_by_class_storage CCM1Q_DATA_AT(register_gro
 CCM1Q_ZERO_SPAN(124);
 static uint32_t derivation_cache CCM1Q_DATA_AT(derivation_cache) = 0;
 CCM1Q_ZERO_SPAN(4);
-static uint32_t implicit_derivations_cache CCM1Q_DATA_AT(implicit_derivations_cache) = 0;
+static SdsDerivationEntry *implicit_derivations_cache_storage CCM1Q_DATA_AT(implicit_derivations_cache) = 0;
 CCM1Q_ZERO_SPAN(500);
 static uint32_t ccm1q_flow_ordinal CCM1Q_DATA_AT(ccm1q_flow_ordinal) = 0;
 static int instruction_rule_mode_storage CCM1Q_DATA_AT(instruction_rule_mode_storage) = 0;
@@ -10387,7 +10387,7 @@ static uint32_t liveness_sweep_block_list_storage CCM1Q_DATA_AT(liveness_sweep_b
 CCM1Q_ZERO_SPAN(4);
 static uint32_t alias_class_owner_sets_storage CCM1Q_DATA_AT(alias_class_owner_sets_storage) = 0;
 CCM1Q_ZERO_SPAN(124);
-static uint32_t liveness_block_filter_storage CCM1Q_DATA_AT(liveness_block_filter_storage) = 0;
+static SdsFlowBlockFilter liveness_block_filter_storage CCM1Q_DATA_AT(liveness_block_filter_storage) = 0;
 static uint32_t liveness_sweep_header_storage CCM1Q_DATA_AT(liveness_sweep_header_storage) = 0;
 static uint8_t member_pointer_helper_function_type_storage[8] CCM1Q_DATA_AT(member_pointer_helper_function_type_storage) = {0};
 static int32_t cxx_operator_new_access CCM1Q_DATA_AT(cxx_operator_new_access) = 0;
@@ -10418,7 +10418,7 @@ static uint32_t pending_address_increments CCM1Q_DATA_AT(pending_address_increme
 static uint32_t pred_chunk_free_list CCM1Q_DATA_AT(pred_chunk_free_list) = 0;
 static uint8_t pushed_back_token[56] CCM1Q_DATA_AT(pushed_back_token) = {0};
 static uint32_t active_loop_membership_address_storage CCM1Q_DATA_AT(active_loop_membership_address_storage) = 0;
-static uint32_t reaching_definitions_block_filter_storage CCM1Q_DATA_AT(reaching_definitions_block_filter_storage) = 0;
+static SdsFlowBlockFilter reaching_definitions_block_filter_storage CCM1Q_DATA_AT(reaching_definitions_block_filter_storage) = 0;
 static uint32_t current_flow_block CCM1Q_DATA_AT(current_flow_block) = 0;
 CCM1Q_ZERO_SPAN(4);
 static SdsExpression *ccm_current_node CCM1Q_DATA_AT(ccm_current_node) = 0;

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "memory_options.h"
 
 extern char object_mode;
@@ -14,7 +15,6 @@ extern SdsVirtualPool *symbol_pool;
 extern SdsVirtualPool *node_pool;
 SdsExpression **node_allocate(SdsExpression **output);
 extern SdsVirtualPool *type_part_pool;
-unsigned int *allocate_derivation_table(unsigned int *, int);
 int clear_derivation_cache(void);
 int reset_symbol_tables(void)
 {
@@ -35,6 +35,6 @@ int reset_symbol_tables(void)
   vfree((char *)node_pool, 0);
   node_allocate(&output);
   vfree((char *)type_part_pool, 0);
-  allocate_derivation_table(&output, 1);
+  allocate_derivation_table(1);
   return clear_derivation_cache();
 }

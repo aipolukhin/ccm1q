@@ -15,7 +15,6 @@ extern char str_cannot_divide_by_zero[];
 SdsExpression *make_int_constant(unsigned int);
 int *power_of_two(int);
 SdsExpression *make_shift_expression(int, SdsExpression *type_header, SdsExpression *);
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 int report_error_with_text(char *Format, int);
 extern char str_invalid_type_for[];
 extern char str_op_div[];
@@ -90,7 +89,7 @@ report_division_by_zero:
         goto report_division_by_zero;
       }
     }
-    return make_node(EXPR_DIVIDE, (unsigned int)converted_dividend, (unsigned int)converted_divisor, &common_type);
+    return make_binary_node(EXPR_DIVIDE, converted_dividend, converted_divisor, &common_type);
   }
   else
   {

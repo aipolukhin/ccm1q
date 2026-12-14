@@ -10,7 +10,6 @@ extern char str_case_0x[];
 int emit_jump_to_label(int, unsigned int, char *Source);
 extern int branch_always_code;
 SdsExpression *backend_copy_expression_node(const void *);
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 extern unsigned int int_type_header[2];
 int emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 int backend_type_class(SdsTypeHeader *type_header);
@@ -199,7 +198,7 @@ int emit_binary_tree(
     selector_type = compare_node->type_header;
     compare_value_word = switch_case_value(&run_first);
     compare_constant = make_typed_constant(compare_value_word >> shift, &selector_type);
-    compare_node = make_node(EXPR_LESS, (unsigned int)compare_node, (unsigned int)compare_constant, int_type_header);
+    compare_node = make_binary_node(EXPR_LESS, compare_node, compare_constant, int_type_header);
     below_low_bound = low_bound;
     run_first_for_below = switch_case_value(&run_first);
     below_high_bound = run_first_for_below >> shift;
@@ -381,7 +380,7 @@ int emit_binary_tree(
       compare_node = backend_copy_expression_node(selector);
       run_last_compare_word = switch_case_value(&run_last);
       run_last_constant = make_typed_constant(run_last_compare_word >> shift, &selector_type);
-      compare_node = make_node(EXPR_GREATER, (unsigned int)compare_node, (unsigned int)run_last_constant, int_type_header);
+      compare_node = make_binary_node(EXPR_GREATER, compare_node, run_last_constant, int_type_header);
       lib_strcpy(comment_text, str_default);
       if ( above_kind )
       {

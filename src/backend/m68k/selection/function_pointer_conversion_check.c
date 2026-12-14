@@ -14,7 +14,8 @@ extern char complete_target_argument_context[4];
 extern char incomplete_function_argument_size_warning;
 extern char empty_target_signature_context[4];
 extern char empty_source_signature_context[8];
-int function_pointer_conversion_check(unsigned int *target_header, unsigned int *source_header, unsigned int *warning_out)
+int function_pointer_conversion_check(const SdsTypeHeader *target_header, const SdsTypeHeader *source_header,
+                                      char **warning_out)
 {
   const SdsFunctionDescriptor *target_signature;
   const SdsFunctionDescriptor *source_signature;
@@ -41,11 +42,11 @@ int function_pointer_conversion_check(unsigned int *target_header, unsigned int 
       return 0;
     target_kind = ccm_derivation_kind(&target_step);
     source_kind = ccm_derivation_kind(&source_step);
-    if ( target_kind != source_kind && ((target_kind & 4) == 0 || (source_kind & 4) == 0) )
+    if ( target_kind != source_kind && ((target_kind & SDS_DERIVATION_POINTER) == 0 || (source_kind & SDS_DERIVATION_POINTER) == 0) )
       return 0;
-    if ( target_kind != 2 )
+    if ( target_kind != SDS_DERIVATION_FUNCTION )
     {
-      if ( target_kind == 3 )
+      if ( target_kind == SDS_DERIVATION_ARRAY )
         return 0;
       if ( pointer_levels )
         --pointer_levels;

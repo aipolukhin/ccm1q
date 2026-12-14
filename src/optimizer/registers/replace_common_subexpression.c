@@ -12,7 +12,6 @@ extern char str_replacing_common_subexpression[];
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination);
 SdsExpression *make_temporary(SdsTypeHeader *type_header);
 SdsExpression *convert_for_address(SdsExpression *node, SdsTypeHeader *target_type);
-SdsExpression *make_node(unsigned char opcode, unsigned int left, unsigned int right, SdsTypeHeader *type);
 SdsAction *bb_iexp_an(int block, int anchor_action, int expression);
 int item_tree(int item_address);
 int refind_item_objects(void *item, SdsExpression *expression);
@@ -48,7 +47,7 @@ int replace_common_subexpression(void)
       assign_target = copy_expression_tree(temporary);
     }
     SdsExpression *value_copy = copy_expression_tree(expression);
-    SdsExpression *assignment = make_node(EXPR_ASSIGN, (unsigned int)assign_target, (unsigned int)value_copy, &occurrence_type);
+    SdsExpression *assignment = make_binary_node(EXPR_ASSIGN, assign_target, value_copy, &occurrence_type);
     SdsSourceStatement *first_item = occurrence->item;
     SdsAction *inserted_action = bb_iexp_an((int)first_item->owner_block,
                                                            (int)first_item->action_or_context,

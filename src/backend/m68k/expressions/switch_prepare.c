@@ -10,7 +10,6 @@ unsigned int t_gror(SdsTypeHeader *type_header, int);
 SdsExpression *backend_copy_expression_node(const void *);
 SdsExpression *make_negate(SdsExpression *node);
 void codexp(SdsInstructionRule *, SdsTypeHeader *);
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 void emit_conditional_branch(SdsTypeHeader *, unsigned int, char *Source);
 extern char str_default[];
 int switch_prepare(SdsSourceFlowBlock *block, unsigned int *base_out, int *bias_out,
@@ -68,7 +67,7 @@ int switch_prepare(SdsSourceFlowBlock *block, unsigned int *base_out, int *bias_
     t_gror(destination, bias);
   selector_copy = (SdsTypeHeader *)backend_copy_expression_node(destination);
   limit_constant = make_typed_constant(range->span, (unsigned int *)&target_type);
-  selector_copy = (SdsTypeHeader *)make_node(EXPR_GREATER, (unsigned int)selector_copy, (unsigned int)limit_constant, (unsigned int *)&target_type);
+  selector_copy = (SdsTypeHeader *)make_binary_node(EXPR_GREATER, selector_copy, limit_constant, &target_type);
   default_label = block->branch_target->emission_label;
   emit_conditional_branch(selector_copy, default_label, str_default);
   return bias;

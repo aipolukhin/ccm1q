@@ -1,5 +1,6 @@
 /* Declares or finds vector_apply and pairs the element pointers, count and copy function for the call. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "symbol_lookup.h"
@@ -20,7 +21,6 @@ extern char vector_apply_extent_name[4];
 SdsDerivationEntry *cxx_make_vector_apply_formals(void);
 extern char vector_apply_function_argument_name[4];
 void cxx_end_function_descriptor(SdsFunctionDescriptor *descriptor, int argument_bytes);
-int *allocate_derivation_table(int *, short);
 extern SdsTypeHeader vector_apply_type;
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 char *lib_strcpy(char *Destination, const char *Source);
@@ -83,7 +83,7 @@ SdsExpression *cxx_build_vector_apply_call(
     parameter_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
     parameter_type.derivation_count = 1;
     parameter_type.derivation_index = 0;
-    allocate_derivation_table((int *)&parameter_type.derivation_table, 1);
+    parameter_type.derivation_table = allocate_derivation_table(1);
     set_derivation_at(&parameter_type, 0, 2, (int)descriptor);
     copy_type_header(&vector_apply_type, &parameter_type);
     mark_parameters(&vector_apply_type);

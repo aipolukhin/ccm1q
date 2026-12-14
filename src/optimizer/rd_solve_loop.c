@@ -1,8 +1,7 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "options_file.h"
 
-extern int (*reaching_definitions_block_filter)(int);
-int block_in_reaching_definitions_sweep(int);
 extern int current_flow_block;
 extern int active_loop_record;
 unsigned int rd_solve(void);
@@ -20,7 +19,7 @@ int rd_solve_loop(int filter_record, int filter_block)
   rd_solve();
   for ( block = ccm1q_flow_tail; block; block = block->next_in_flow_order )
   {
-    if ( block_in_reaching_definitions_sweep((int)block) )
+    if ( block_in_reaching_definitions_sweep(block) )
       records_forward(block);
   }
   result = compiler_options.dump_function_passes;

@@ -12,7 +12,6 @@ extern char address_conversion;
 int derivation_has_kind8(SdsTypeHeader *type_header);
 int report_warning_with_text(char *Format, int);
 extern char str_empty_conversion_warning;
-int function_pointer_conversion_check(unsigned int *, unsigned int *, unsigned int *);
 void cxx_check_member_function_address(SdsExpression *, int, int);
 int derivation_has_kind16(SdsTypeHeader *type_header);
 int derivation_kind_at(SdsTypeHeader *type_header, int index);

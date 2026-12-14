@@ -4,7 +4,6 @@
 #include "compiler_operators.h"
 
 int ispvol(int);
-int make_node(char, int, int, int);
 int effects_of(int);
 int ccm1q_table_failure(char *Format, int);
 extern char str_i_only_effects[];
@@ -55,7 +54,7 @@ int only_effects(int effects_expression, unsigned int *pending_out)
       if ( right_effects )
       {
         copy_type_header(right_type, right_effects);
-        return make_node(EXPR_COMMA, left_effects, (int)right_effects, (int)right_type);
+        return (int)make_binary_node(EXPR_COMMA, (SdsExpression *)left_effects, right_effects, right_type);
       }
       else
       {

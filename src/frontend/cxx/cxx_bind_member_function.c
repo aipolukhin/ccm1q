@@ -1,8 +1,8 @@
 /* Prepend the owner derivation, materialize an inline source derivation when present, and copy the remaining table entries. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 int derivation_entry_count(SdsTypeHeader *type_header);
-unsigned int *allocate_derivation_table(unsigned int *destination, int count);
 void *copy_derivations(void *destination, const void *source, int entry_count);
 int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_type, SdsSymbol *owner)
 {
@@ -11,7 +11,7 @@ int cxx_bind_member_function(SdsTypeHeader *source_type, SdsTypeHeader *target_t
     target_type->derivation_count = source_type->derivation_count + 1;
     const unsigned int base_kind = target_type->kind_qualifiers & CCM1Q_TYPE_BASE_MASK;
     const int is_aggregate = base_kind >= 9 && base_kind <= 12;
-    allocate_derivation_table((unsigned int *)&target_type->derivation_table, is_aggregate + target_type->derivation_count);
+    target_type->derivation_table = allocate_derivation_table(is_aggregate + target_type->derivation_count);
     target_type->derivation_index = 0;
     set_derivation_at(target_type, 0, 16, (int)owner);
 

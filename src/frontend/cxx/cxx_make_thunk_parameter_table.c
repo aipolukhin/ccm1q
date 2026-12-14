@@ -1,5 +1,6 @@
 /* Builds a synthesized method parameter list and derivation descriptor, including the reserved this and that names. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
 
@@ -10,7 +11,6 @@ extern char str_thunk_this_parameter[];
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
 extern char str_dtor[];
 extern char str_thunk_that_parameter[];
-int *allocate_derivation_table(int *, short);
 unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 int cxx_encode_formal_byte_count(int);
 SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, int thunk_kind, short derivation_size)
@@ -44,7 +44,7 @@ SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, i
   {
     ccm_create_internal_symbol((int *)&parameter_symbol, str_thunk_that_parameter, SDS_SYMBOL_FRAME_OBJECT, 0);
     parameter_symbol->flags |= SDS_SYMBOL_FORMAL_PARAMETER;
-    allocate_derivation_table((int *)&parameter_type.derivation_table, 2);
+    parameter_type.derivation_table = allocate_derivation_table(2);
     parameter_type.kind_qualifiers = type_header->kind_qualifiers;
     parameter_type.derivation_count = 1;
     parameter_type.derivation_index = 0;
@@ -58,7 +58,7 @@ SdsDerivationEntry *cxx_make_thunk_parameter_table(SdsTypeHeader *type_header, i
   advance_counter();
   formal_list_flags = cxx_encode_formal_byte_count(byte_count);
   formal_list->flags_and_parameter_count = formal_list_flags;
-  allocate_derivation_table((int *)&formals_derivation, derivation_size);
+  formals_derivation = allocate_derivation_table(derivation_size);
   formals_derivation->kind_or_flags = SDS_DERIVATION_FUNCTION;
   formals_derivation->polymorphic_payload = (unsigned int)formal_list;
   return formals_derivation;

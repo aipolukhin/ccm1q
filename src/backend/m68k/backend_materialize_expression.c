@@ -10,7 +10,6 @@ SdsExpression *frame_off(unsigned int member_offset, SdsTypeHeader *offset_type)
 SdsSpillBookkeeping *new_closed_spill(int stack_offset, int stack_delta);
 SdsSpillBookkeeping *new_open_spill(void);
 SdsExpression *backend_copy_expression_node(const void *);
-int make_node(char, int, int, int);
 int select_section(int);
 int begin_drop_region(void);
 int crunch(int, int, int, int *, int, int *);
@@ -58,7 +57,7 @@ void backend_materialize_expression(SdsExpression *node, int mode)
       record = new_open_spill();
       materialized->spill_record = record;
       node_copy = backend_copy_expression_node(node);
-      spill_assignment = (const void *)make_node(EXPR_ASSIGN, (int)materialized, (int)node_copy, (int)&slot_type);
+      spill_assignment = (const void *)make_binary_node(EXPR_ASSIGN, materialized, node_copy, &slot_type);
       copy_expression_record(node, spill_assignment);
       select_section(0);
       before_position = begin_drop_region();

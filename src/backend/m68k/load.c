@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "expression_operands.h"
 #include "record_copy.h"
 #include "register_reuse.h"
 #include "m68k_selection.h"
@@ -12,7 +13,6 @@ int print_hex_word(FILE *Stream, int);
 extern FILE debug_output_file;
 extern char str_flags_0x[];
 SdsExpression *backend_copy_expression_node(const void *);
-int make_node(char opcode, int left_word, int right_word, int result_type);
 int crunch(SdsExpression *node, SdsInstructionRule *rule, int, int *, int, int *);
 void ccm_release_tree_registers(int);
 int tmpreg(SdsInstructionRule *record, int allow_busy_special);
@@ -35,22 +35,21 @@ int backend_count_required_temporaries(int selector, unsigned int excluded_mask)
 extern int backend_operand_mask;
 int ccm_rule_list_accepts_register(int, SdsInstructionRule *const *, int, int);
 char *lib_strchr(const char *Str, int Val);
-SdsExpression *ccm_make_register_load(unsigned int *, unsigned int);
 int inst(SdsInstructionRule **records, SdsExpression *node, SdsInstructionRule *wanted_record, unsigned int flags);
 int ccm1q_table_failure(char *Format, int);
 extern char str_load_0x[];
 static SdsExpression *lower_in_place_update(const SdsExpression *update)
 {
   SdsExpression *destination = update->left_operand;
-  const SdsExpression *step = update->right_operand;
+  SdsExpression *step = update->right_operand;
   SdsTypeHeader result_type = destination->type_header;
-  SdsExpression *assignment = (SdsExpression *)make_node(
-    EXPR_ADD_ASSIGN, (int)destination, (int)step, (int)&result_type);
+  SdsExpression *assignment = make_binary_node(
+    EXPR_ADD_ASSIGN, destination, step, &result_type);
   if ( update->opcode == EXPR_DECREMENT_IN_PLACE )
   {
     SdsExpression *opposite_step = backend_copy_expression_node(step);
     opposite_step->constant_word = -opposite_step->constant_word;
-    return (SdsExpression *)make_node(EXPR_ADD, (int)assignment, (int)opposite_step, (int)&result_type);
+    return make_binary_node(EXPR_ADD, assignment, opposite_step, &result_type);
   }
   return assignment;
 }
@@ -234,7 +233,7 @@ build_load_rule_list:
         records[1] = 0;
         tmpreg(rule, 0);
         node_copy = (ccm1q_expression_view *)backend_copy_expression_node(node);
-        node_copy = (ccm1q_expression_view *)ccm_make_register_load(node_copy, target_register);
+        node_copy = (ccm1q_expression_view *)make_register_load(node_copy, target_register);
         type_header = &node->type_header;
         copy_expression_record((ccm1q_expression_view *)node, node_copy);
         inst(records, node, 0, effective_flags | 0x14);

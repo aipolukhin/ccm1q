@@ -16,7 +16,6 @@ int nonzero(unsigned int *);
 extern int add_constant_first_threshold;
 extern char keep_single_bit_constant_second;
 int is_single_bit_in(int, int, int);
-int make_node(char, int, int, int);
 SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpression *second)
 {
   SdsExpression *complemented_first;
@@ -169,5 +168,5 @@ SdsExpression *make_binary_folded(int opcode, SdsExpression *first, SdsExpressio
       first = constant_operand;
     }
   }
-  return (SdsExpression *)make_node(opcode, (int)first, (int)second, (int)second);
+  return make_binary_node(opcode, first, second, second);
 }

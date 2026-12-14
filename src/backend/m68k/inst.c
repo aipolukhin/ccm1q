@@ -72,11 +72,9 @@ int assign_bit_field(SdsExpression *);
 extern char str_inst_last_gasp_try_moving_to_me[];
 void backend_materialize_expression(SdsExpression *node, int mode);
 int is_direct_operand_opcode(int);
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 int ccm_is_temporary_register_node(int);
 int load(SdsInstructionRule *rule, SdsExpression *node, int);
 void invalidate_dependency_mask(unsigned int invalidated_mask);
-SdsExpression *ccm_make_register_store(unsigned int *, unsigned int);
 int find_register_node(SdsExpression *node, int);
 SdsExpression *prepend_register_store(SdsExpression *node, SdsExpression *destination, unsigned int register_id);
 int inst(SdsInstructionRule **rule_list, SdsExpression *node, SdsInstructionRule *wanted_rule, unsigned int flags);
@@ -612,7 +610,7 @@ consider_normalization_fallback:
         if ( left_node->opcode == EXPR_REGISTER )
           backend_materialize_expression(left_node, 0);
         copy_type_header(left_header_words, node);
-        rewritten_operand = make_node(opcode, (unsigned int)left_node, (unsigned int)right_node, left_header_words);
+        rewritten_operand = make_binary_node(opcode, left_node, right_node, left_header_words);
         node_or_type_view = &node->type_header;
         node->opcode = EXPR_ASSIGN;
         BACKEND_LEFT_WORD(node_or_type_view) = (unsigned int)pending_left_node;
@@ -768,7 +766,7 @@ consider_normalization_fallback:
   left_node = 0;
   if ( replace_assignment_with_register )
   {
-    rewritten_operand = ccm_make_register_store(saved_left_node, left_register);
+    rewritten_operand = make_register_store(saved_left_node, left_register);
     node_or_type_view = &node->type_header;
     copy_expression_record((ccm1q_expression_view *)node, (ccm1q_expression_view *)rewritten_operand);
   }
@@ -777,7 +775,7 @@ consider_normalization_fallback:
     rewritten_operand = (SdsExpression *)find_register_node(node, left_register);
     if ( rewritten_operand )
     {
-      left_node = ccm_make_register_store(saved_left_node, left_register);
+      left_node = make_register_store(saved_left_node, left_register);
       node_or_type_view = &rewritten_operand->type_header;
       copy_expression_record((ccm1q_expression_view *)rewritten_operand, (ccm1q_expression_view *)left_node);
       left_node = rewritten_operand;

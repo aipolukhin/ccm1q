@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "flow_lists.h"
 #include "options_file.h"
 
 extern SdsSourceFlowBlock *ccm1q_flow_tail;
@@ -6,7 +7,6 @@ void bv_clear(SdsBitmapChunk *destination);
 SdsBitmapChunk *bv_new(unsigned int bit_extent, int fill_ones);
 extern unsigned int definition_set_bits;
 void bv_cpy(SdsBitmapChunk *destination, const SdsBitmapChunk *source);
-extern int (*reaching_definitions_block_filter)(unsigned int);
 unsigned int dump_reaching_definitions_sweep(SdsSourceFlowBlock *, int);
 unsigned int bv_set(SdsBitmapChunk *head, unsigned int bit_index, int nonzero_value);
 extern unsigned int alias_definition_index_limit;

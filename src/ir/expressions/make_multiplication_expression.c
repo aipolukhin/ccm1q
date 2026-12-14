@@ -12,7 +12,6 @@ extern short ccm_type_widths[];
 int integer_kind_code(SdsTypeHeader *);
 int fits_kind(int value, int width, int signed_kind);
 extern int integer_kind_list[5];
-int make_node(char opcode, int left, int right, int type_header);
 SdsExpression *make_binary_converted(int opcode, SdsExpression *left, SdsExpression *right);
 int report_error_with_text(char *format, int);
 extern char str_invalid_type_for[];
@@ -78,7 +77,7 @@ SdsExpression *make_multiplication_expression(SdsExpression *left, SdsExpression
     right = backend_convert_expression_type(right, &narrowed);
     left = backend_convert_expression_type(left, &narrowed);
     int opcode = half_width == 1 ? EXPR_MULTIPLY_BYTES : EXPR_MULTIPLY_WORDS;
-    return (SdsExpression *)make_node(opcode, (int)left, (int)right, (int)&common);
+    return make_binary_node(opcode, left, right, &common);
   }
 
 build_multiplication:

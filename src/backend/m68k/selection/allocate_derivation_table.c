@@ -1,10 +1,9 @@
-/* Allocate eight bytes per derivation entry in the type-part pool. */
-#include "compiler_abi.h"
 #include "memory_options.h"
+#include "type_queries.h"
 
 extern SdsVirtualPool *type_part_pool;
-unsigned int *allocate_derivation_table(unsigned int *derivation_table_out, int entry_count)
+
+SdsDerivationEntry *allocate_derivation_table(int entry_count)
 {
-  *derivation_table_out = bufd_ptrs(type_part_pool, 8 * entry_count);
-  return derivation_table_out;
+  return (SdsDerivationEntry *)bufd_ptrs(type_part_pool, sizeof(SdsDerivationEntry) * entry_count);
 }

@@ -1,5 +1,6 @@
 /* Declare the conversion helper on demand and diagnose unsupported conversions. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
 #include "symbol_kinds.h"
@@ -15,7 +16,6 @@ int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allo
 extern char member_pointer_source_argument_name[4];
 extern char member_pointer_adjustment_argument_name[4];
 int cxx_encode_formal_byte_count(int byte_count);
-int *allocate_derivation_table(int *, short);
 extern SdsTypeHeader member_pointer_helper_function_type;
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 char ccm_raw_template_message(char *Source);
@@ -66,7 +66,7 @@ SdsExpression *cxx_diagnose_virtual_member_pointer_conversion(SdsExpression *tem
       helper_type.kind_qualifiers = CCM1Q_TYPE_KIND_VOID;
       helper_type.derivation_count = 1;
       helper_type.derivation_index = 0;
-      allocate_derivation_table((int *)&helper_type.derivation_table, 1);
+      helper_type.derivation_table = allocate_derivation_table(1);
       set_derivation_at(&helper_type, 0, 2, record_type);
       copy_type_header(&member_pointer_helper_function_type, &helper_type);
     }

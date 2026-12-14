@@ -12,7 +12,6 @@ int backend_type_class(SdsTypeHeader *type_header);
 SdsInstructionRule *backend_select_result_rule(int type_class, int *requires_nonregister_path);
 int allocate_frame_slot(SdsTypeHeader *type_header, char *Source);
 ccm1q_expression_view *frame_off(unsigned int, SdsTypeHeader *);
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 SdsDerivationEntry *condition_code(SdsTypeHeader *, int *);
 void ccm_release_tree_registers(int);
 int ccm_template_error(char *Source);
@@ -55,7 +54,7 @@ void codexp(SdsInstructionRule *wanted_rule, SdsTypeHeader *expression_tree)
         temporary_frame_offset = allocate_frame_slot(&temporary_type, 0);
         temporary_address = (SdsExpression *)frame_off(temporary_frame_offset, &temporary_type);
         temporary_object = make_indirection(temporary_address);
-        store_node = make_node(EXPR_ASSIGN, (unsigned int)temporary_object, (unsigned int)expression_tree, &temporary_type);
+        store_node = make_binary_node(EXPR_ASSIGN, temporary_object, expression_tree, &temporary_type);
         codexp(0, &store_node->type_header);
       }
       else

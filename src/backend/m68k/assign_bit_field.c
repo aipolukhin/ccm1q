@@ -12,7 +12,6 @@ SdsExpression *make_bitwise_expression(int opcode, SdsTypeHeader *type_header, S
 SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeader *target_type);
 int make_int_constant(int);
 extern SdsTypeHeader shift_count_type;
-int make_node(char opcode, int left, int right, int type);
 int make_shift_expression(int opcode, SdsTypeHeader *value, SdsTypeHeader *count);
 int crunch(ccm1q_expression_view *node, SdsInstructionRule *rule, int, int *, int, int *);
 int assign_bit_field(int assign_node)
@@ -28,7 +27,7 @@ int assign_bit_field(int assign_node)
   SdsExpression *clear_mask;
   SdsExpression *extract_shift_count;
   SdsExpression *extract_shift_converted;
-  unsigned int field_width_constant;
+  SdsExpression *field_width_constant;
   int field_bits;
   SdsExpression *destination_field;
   SdsExpression *merged_assignment;
@@ -84,7 +83,7 @@ int assign_bit_field(int assign_node)
       {
         shift_count = (SdsExpression *)make_int_constant(field_shift);
         shift_count_converted = backend_convert_expression_type(shift_count, &shift_count_type);
-        assigned_value = (SdsExpression *)make_node(EXPR_SHIFT_LEFT, (int)assigned_value, (int)shift_count_converted, (int)&target_type);
+        assigned_value = make_binary_node(EXPR_SHIFT_LEFT, assigned_value, shift_count_converted, &target_type);
       }
     }
     else
@@ -97,8 +96,8 @@ int assign_bit_field(int assign_node)
     {
       clear_mask_constant = make_typed_constant(~(field_mask << field_shift), &target_type);
       clear_mask = backend_convert_expression_type(clear_mask_constant, &target_type);
-      destination_field = (SdsExpression *)make_node(EXPR_AND_ASSIGN,
-              (int)destination_field, (int)clear_mask, (int)&target_type);
+      destination_field = make_binary_node(EXPR_AND_ASSIGN,
+              destination_field, clear_mask, &target_type);
     }
     assignment->value_or_left = (unsigned int)destination_field;
     assignment->high_word_or_right = (unsigned int)assigned_value;
@@ -118,11 +117,11 @@ int assign_bit_field(int assign_node)
     {
       extract_shift_count = (SdsExpression *)make_int_constant(field_shift);
       extract_shift_converted = backend_convert_expression_type(extract_shift_count, &shift_count_type);
-      source_field = (SdsExpression *)make_node(EXPR_SHIFT_RIGHT, (int)source_field, (int)extract_shift_converted, (int)&target_type);
+      source_field = make_binary_node(EXPR_SHIFT_RIGHT, source_field, extract_shift_converted, &target_type);
     }
     target_type = source_field->type_header;
-    field_width_constant = make_int_constant(field_bits);
-    extract_node = (SdsExpression *)make_node(EXPR_BIT_FIELD_EXTRACT, (int)source_field, field_width_constant, (int)&target_type);
+    field_width_constant = (SdsExpression *)make_int_constant(field_bits);
+    extract_node = make_binary_node(EXPR_BIT_FIELD_EXTRACT, source_field, field_width_constant, &target_type);
     assigned_value->value_or_left = (unsigned int)extract_node;
     crunch((ccm1q_expression_view *)assign_node, 0, 16, 0, 0, 0);
   }

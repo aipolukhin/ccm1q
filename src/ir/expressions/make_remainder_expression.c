@@ -10,7 +10,6 @@ SdsExpression *backend_convert_expression_type(SdsExpression *node, SdsTypeHeade
 int ccm_raw_template_message(char *Source);
 extern char str_cannot_divide_by_zero[];
 SdsExpression *make_int_constant(unsigned int);
-SdsExpression *make_node(unsigned char, unsigned int, unsigned int, unsigned int *);
 void normalize_constant(SdsExpression *node);
 SdsExpression *make_binary_converted(int opcode, SdsExpression *first, SdsExpression *second);
 int *power_of_two(int);
@@ -66,7 +65,7 @@ build_remainder_expression:
         || divisor_node->opcode != EXPR_CONSTANT
         || (divisor_node->flags & 8) != 0 )
       {
-        return make_node(EXPR_REMAINDER, (unsigned int)converted_dividend, (unsigned int)converted_divisor, &common_type);
+        return make_binary_node(EXPR_REMAINDER, converted_dividend, converted_divisor, &common_type);
       }
       else
       {

@@ -74,7 +74,6 @@ unsigned int ccm_function_descriptor(SdsTypeHeader *type_header);
 SdsTypeDescriptor *struct_descriptor(SdsTypeHeader *type_header);
 char cxx_prefix_scope_to_identifier(const SdsClassLookupState *);
 int ccm_find_internal_symbol(char);
-int make_register_node(int, unsigned int *);
 extern unsigned int int_type_header[2];
 void normalize_constant(SdsExpression *node);
 unsigned int make_variable_node(int);
@@ -106,7 +105,6 @@ extern int cxx_pending_names;
 extern int cxx_pending_names_count;
 int cxx_validate_implicit_member_object(SdsSymbol *);
 extern char str_not_followed_by_identifier[];
-int implicit_function_derivations(void);
 extern char str_undeclared_symbol[];
 unsigned int *ccm_create_internal_symbol(unsigned int *, char *Source, char, int);
 extern SdsScopeEntry *scope_stack_top;
@@ -117,7 +115,6 @@ int ccm_new_internal_name_id(void);
 unsigned int new_valued_label_symbol(int, char);
 int type_alignment(SdsTypeHeader *type_header);
 unsigned int emit_string_data(int, int, int, unsigned int);
-unsigned int *allocate_derivation_table(unsigned int *, int);
 extern int statement_kinds_seen;
 extern short char_type_width;
 void begin_char_constant(void);
@@ -497,7 +494,7 @@ dispatch_identifier_use:
                   case SDS_SYMBOL_REGISTER_OBJECT:
                     symbol_record = found_symbol;
                     found_symbol->flags |= SDS_SYMBOL_REFERENCED;
-                    source = (SdsTypeHeader *)make_register_node(symbol_record->payload, (unsigned int *)&symbol_record->type_header);
+                    source = (SdsTypeHeader *)make_register_node(symbol_record->payload, &symbol_record->type_header);
                     goto finish_primary_expression;
                   case SDS_SYMBOL_MEMBER:
                     if ( !compiler_options.dialect || (symbol_record->flags & SDS_MEMBER_HAS_CONSTANT_VALUE) != 0 )
@@ -736,7 +733,7 @@ record_identifier_reference:
           {
             destination.kind_qualifiers = CCM1Q_TYPE_KIND_INT | CCM1Q_TYPE_IMPLICIT_SIGNEDNESS;
             destination.derivation_count = 1;
-            destination.derivation_table = (SdsDerivationEntry *)implicit_function_derivations();
+            destination.derivation_table = implicit_function_derivations();
             destination.derivation_index = 0;
             found_symbol = declare_implicit_symbol(&destination, parse_flags & 4, 0);
           }
@@ -777,7 +774,7 @@ record_identifier_reference:
         found_symbol->name[0] = '\0';
       destination.derivation_count = 1;
       destination.derivation_index = 0;
-      allocate_derivation_table(&destination.derivation_table, 1);
+      destination.derivation_table = allocate_derivation_table(1);
       set_derivation(&destination, 0, 3, string_data_label);
       source = (SdsTypeHeader *)make_symbol_reference((int)found_symbol, &destination, 1);
       *pending_indirection = 1;

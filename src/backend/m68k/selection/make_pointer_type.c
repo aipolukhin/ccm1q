@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
+#include "type_queries.h"
 
 int derivation_entry_count(SdsTypeHeader *type_header);
-unsigned int *allocate_derivation_table(unsigned int *, int);
 void *copy_derivations(void *, void *Src, int);
 void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination)
 {
@@ -14,7 +14,7 @@ void make_pointer_type(SdsTypeHeader *source, SdsTypeHeader *destination)
   if ( (source->derivation_count || source_entry_count) && source->derivation_index )
   {
     needs_descriptor_entry = (destination->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) >= 9 && (destination->kind_qualifiers & CCM1Q_TYPE_BASE_MASK) <= 0xC;
-    allocate_derivation_table(&destination->derivation_table, needs_descriptor_entry + destination->derivation_count);
+    destination->derivation_table = allocate_derivation_table(needs_descriptor_entry + destination->derivation_count);
     destination->derivation_index = 0;
     set_derivation(destination, 0, 4, 0);
     if ( source->derivation_count && source->derivation_index < 0 )

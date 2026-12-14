@@ -1,5 +1,6 @@
 /* Builds a thunk argument tree from the object, virtual-table offset and slot, then emits the virtual dispatch helper call. */
 #include "compiler_abi.h"
+#include "type_queries.h"
 #include "expression_operands.h"
 #include "record_copy.h"
 #include "frontend_scope.h"
@@ -16,7 +17,6 @@ int *ccm_create_internal_symbol(int *, char *Source, char, int);
 extern char str_virtual_call_helper_parameter[4];
 SdsDerivationEntry *cxx_default_function_derivation_table(void);
 int allocate_member_offset(int *byte_count, SdsTypeHeader *type_header, int allocation_mode, void **diagnostic_context);
-int *allocate_derivation_table(int *, short);
 unsigned int mark_parameters(SdsTypeHeader *type_header);
 int declare_implicit_with_storage(SdsTypeHeader *type_header, int allow_local_redeclaration, int assign_internal_name, char storage_class);
 extern int cxx_virtual_call_thunk_member;
@@ -82,7 +82,7 @@ int cxx_emit_virtual_call_thunk(int mode)
     ((SdsFunctionDescriptor *)formal_cursor)->flags_and_parameter_count =
       (((unsigned int)argument_bytes << SDS_FUNCTION_PARAMETER_BYTES_SHIFT) & SDS_FUNCTION_PARAMETER_BYTES_MASK)
       | SDS_FUNCTION_HAS_PROTOTYPE | SDS_FUNCTION_CALLEE_POPS_ARGUMENTS;
-    allocate_derivation_table((int *)&helper_derivation, 1);
+    helper_derivation = allocate_derivation_table(1);
     new_helper_derivation = helper_derivation;
     helper_derivation->kind_or_flags = 2;
     new_helper_derivation->polymorphic_payload = (unsigned int)formal_cursor;

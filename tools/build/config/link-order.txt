@@ -130,7 +130,7 @@ bbl_ebcc
 bbl_beg
 bbl_aexp
 make_unary_node
-make_node
+make_binary_node
 make_ternary_node
 make_typed_node
 has_side_effects
@@ -300,8 +300,8 @@ ccm_spill_if_conflicting
 ccm_choose_temporaries
 ccm_any_register_rule_free
 tmpreg
-ccm_make_register_load
-ccm_make_register_store
+make_register_load
+make_register_store
 ccm_is_temporary_register_node
 backend_clone_expression_form
 copy_expression_tree
