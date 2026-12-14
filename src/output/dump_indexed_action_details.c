@@ -29,12 +29,8 @@ void dump_indexed_action_details(const SdsSourceStatement *statement)
             lib_printf(", def_index=");
             const char *separator = "";
             for (const SdsSourceOwnerIndexChunk *chunk = use->record_indices; chunk; chunk = chunk->next) {
-                const unsigned char *start = (const unsigned char *)chunk
-                    + __builtin_offsetof(SdsSourceOwnerIndexChunk, first_owner_index);
                 for (int i = 0; i < chunk->count; ++i) {
-                    long index;
-                    __builtin_memcpy(&index, start + i * sizeof(index), sizeof(index));
-                    lib_printf("%s%ld", separator, index);
+                    lib_printf("%s%ld", separator, (long)chunk->indices[i]);
                     separator = ",";
                 }
             }

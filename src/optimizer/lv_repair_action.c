@@ -58,7 +58,7 @@ void lv_repair_action(SdsSourceStatement *statement)
     {
       for ( const SdsSourceOwnerIndexChunk *chunk = use->record_indices; chunk; chunk = chunk->next )
       {
-        const unsigned int *indices = &chunk->first_owner_index;
+        const unsigned int *indices = chunk->indices;
         for ( int index = 0; index < chunk->count; ++index )
         {
           if ( indices[index] >= alias_definition_index_limit )

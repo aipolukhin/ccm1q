@@ -57,7 +57,7 @@ void statement_owner_masks(
             count = j->count;
             for ( k = 0; k < count; ++k )
             {
-              if ( *(&j->first_owner_index + k) >= alias_definition_index_limit )
+              if ( j->indices[k] >= alias_definition_index_limit )
                 bv_set(statement->live_kill, bit_index, 1);
             }
           }

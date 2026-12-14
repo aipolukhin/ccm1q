@@ -80,7 +80,7 @@ int move_invar_temp(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant
     index_chunk = new_use->record_indices;
     if ( index_chunk->next || index_chunk->count != 1 )
       ccm_template_error(str_move_invar_temp_bad_def_chunk);
-    record_index = index_chunk->first_owner_index;
+    record_index = index_chunk->indices[0];
     use_owner = new_use->owner_identity;
     bit_index = use_owner->membership_index;
     if ( bit_index == (unsigned int)-1 )

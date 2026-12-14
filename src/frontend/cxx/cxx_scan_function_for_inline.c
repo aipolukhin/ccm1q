@@ -1,5 +1,6 @@
 /* Scans a function body, records the inline candidate and restores the enclosing function and parser state. */
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "goto_labels.h"
 #include "symbol_lookup.h"
 #include "frontend_scope.h"
@@ -21,7 +22,7 @@ extern int block_nesting_depth;
 extern short scope_initializer_counts[64];
 int copy_words8(unsigned int *, unsigned int *);
 extern SdsTypeHeader function_type;
-int save_action_context(int, unsigned int *);
+
 extern int current_block;
 SdsExpression **node_allocate(SdsExpression **output);
 extern SdsTokenReplay *token_recording_stream;
@@ -106,7 +107,7 @@ extern SdsNameListBlock *cxx_inline_fragments;
 extern SdsNameListBlock *cxx_inline_scope_markers;
 SdsExpression *make_int_constant(unsigned int);
 void *cxx_store_default_argument(SdsSymbol *expression_record, SdsSymbol *declaration, SdsNameListBlock **expression_blocks, SdsNameListBlock **scope_blocks, int argument_index, int existing_count);
-int restore_action_context(int, int *);
+
 extern SdsSymbol *cxx_inline_method_static_record;
 void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition_token, int use_saved_tokens)
 {
@@ -130,7 +131,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
   int saved_call_count;
   char needs_redeclaration_fixup;
   unsigned char saved_return_state[20];
-  int saved_action_context[3];
+  SdsActionContext saved_action_context;
   int saved_nesting_depth;
   SdsBlockScope *saved_function_scope;
   SdsSymbol *saved_function_symbol;
@@ -160,7 +161,7 @@ void cxx_scan_function_for_inline(SdsTypeHeader *definition_type, int definition
     saved_function_state.initializer_counts[block_nesting_depth] = scope_initializer_counts[block_nesting_depth];
   while ( block_nesting_depth-- );
   copy_words8(&saved_function_state.type.kind_qualifiers, &function_type.kind_qualifiers);
-  save_action_context(current_block, saved_action_context);
+  save_action_context((SdsBasicBlock *)current_block, &saved_action_context);
   node_allocate(&output);
   if ( definition_token == 77 )
     definition_token = 0;
@@ -424,7 +425,7 @@ finish_function_declaration:
     position_saved = saved_replay_flag;
   }
   /* Restore the action stream and parser state of the enclosing definition. */
-  restore_action_context(current_block, saved_action_context);
+  restore_action_context((SdsBasicBlock *)current_block, &saved_action_context);
   copy_words8(&function_type.kind_qualifiers, &saved_function_state.type.kind_qualifiers);
   block_nesting_depth = saved_nesting_depth;
   do

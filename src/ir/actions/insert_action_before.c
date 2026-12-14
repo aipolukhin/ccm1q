@@ -1,14 +1,16 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 
-int insert_action_before(int block, int before_action, unsigned int *action, unsigned short block_flags)
+int insert_action_before(SdsBasicBlock *block, SdsAction *before, SdsAction *action,
+                         unsigned short flags)
 {
-  *action = before_action;
-  action[1] = *(unsigned int *)(before_action + 4);
-  *(unsigned int *)(before_action + 4) = action;
-  if ( action[1] )
-    *(unsigned int *)action[1] = action;
+  action->next = before;
+  action->previous = before->previous;
+  before->previous = action;
+  if (action->previous)
+    action->previous->next = action;
   else
-    *(unsigned int *)(block + 16) = action;
-  *(unsigned int *)(block + 4) |= block_flags;
-  return block_flags;
+    block->first_action = action;
+  block->flags |= flags;
+  return flags;
 }

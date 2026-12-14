@@ -1,37 +1,34 @@
 #include "compiler_abi.h"
+#include "ir_action_codes.h"
 
 int *rebuild_block_items(unsigned int *block)
 {
-  int *result;
-  int *action_with_item;
-  unsigned int *item;
-  int *action;
+  SdsSourceFlowBlock *owner = (SdsSourceFlowBlock *)block;
+  SdsAction *result;
 
-  block[6] = 0;
-  block[7] = 0;
-  result = (int *)block[4];
-  for ( action = result; action; action = (int *)*action )
+  owner->first_statement = 0;
+  owner->statement_tail = 0;
+  result = owner->first_action;
+  for ( SdsAction *action = result; action; action = action->next )
   {
-    action_with_item = action;
-    if ( *((unsigned char *)action + 21) == 29 )
+    if ( action->kind == SDS_ACTION_ELIDED_EXPRESSION )
     {
-      action_with_item = action;
-      *((unsigned char *)action + 21) = 20;
-      action[3] = 0;
+      action->kind = SDS_ACTION_NO_OP;
+      action->source_statement = 0;
     }
-    item = (unsigned int *)action_with_item[3];
+    SdsSourceStatement *item = action->source_statement;
     if ( item )
     {
-      item[3] = block;
-      item[1] = 0;
-      item[2] = block[7];
-      if ( item[2] )
-        *(unsigned int *)(item[2] + 4) = item;
+      item->owner_block = owner;
+      item->next = 0;
+      item->previous = owner->statement_tail;
+      if ( item->previous )
+        item->previous->next = item;
       else
-        block[6] = item;
-      block[7] = item;
+        owner->first_statement = item;
+      owner->statement_tail = item;
     }
-    result = (int *)*action;
+    result = action->next;
   }
-  return result;
+  return (int *)result;
 }

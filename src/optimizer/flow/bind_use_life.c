@@ -54,7 +54,7 @@ void bind_use_life(SdsSourceStatement *statement, SdsSourceScopeOwner *owner)
   SdsBitmapChunk *record_bits = bv_new(definition_set_bits, 0);
   for ( const SdsSourceOwnerIndexChunk *chunk = use->record_indices; chunk; chunk = chunk->next )
   {
-    const unsigned int *indices = &chunk->first_owner_index;
+    const unsigned int *indices = chunk->indices;
     for ( int index = 0; index < chunk->count; ++index )
       bv_set(record_bits, indices[index], 1);
   }

@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "options_file.h"
 #include "ir_action_codes.h"
 
@@ -11,7 +12,7 @@ extern char bb_iexp_trace_end[];
 int dump_expression_node(int);
 int return_third(int, int, int);
 unsigned int *new_item(int, int);
-int insert_action_before_tail(unsigned int *, int, unsigned short);
+
 SdsAction *bb_iexp(unsigned int *block, int expression)
 {
   SdsAction *expression_action;
@@ -29,6 +30,6 @@ SdsAction *bb_iexp(unsigned int *block, int expression)
   output->kind = SDS_ACTION_EXPRESSION;
   expression_action->payload = return_third((int)block, (int)output, expression);
   expression_action->source_statement = (SdsSourceStatement *)new_item((int)block, (int)output);
-  insert_action_before_tail(block, (int)output, 0x18u);
+  insert_action_before_tail((SdsBasicBlock *)block, output, 0x18u);
   return output;
 }

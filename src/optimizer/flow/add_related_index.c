@@ -1,29 +1,23 @@
 #include "compiler_abi.h"
 
-unsigned int *allocate_related_index_chunk(unsigned int *);
+SdsSourceOwnerIndexChunk *allocate_related_index_chunk(void);
 SdsSourceOwnerIndexChunk *add_related_index(SdsSourceUseRecord *source_use, unsigned int related_index);
 
 SdsSourceOwnerIndexChunk *add_related_index(
         SdsSourceUseRecord *source_use,
         unsigned int related_index)
 {
-  SdsSourceOwnerIndexChunk *result;
   struct SdsSourceOwnerIndexChunk *chunk;
-  SdsSourceOwnerIndexChunk *insertion_chunk;
 
-  for ( chunk = source_use->record_indices; chunk && chunk->count >= 6; chunk = chunk->next )
+  for ( chunk = source_use->record_indices; chunk && chunk->count >= SDS_DEFINITION_INDICES_PER_CHUNK; chunk = chunk->next )
     ;
   if ( !chunk )
   {
-    allocate_related_index_chunk(&chunk);
-    insertion_chunk = chunk;
+    chunk = allocate_related_index_chunk();
     chunk->next = source_use->record_indices;
-    insertion_chunk->count = 0;
+    chunk->count = 0;
     source_use->record_indices = chunk;
   }
-  insertion_chunk = chunk;
-  *(&chunk->first_owner_index + chunk->count) = related_index;
-  result = insertion_chunk;
-  ++insertion_chunk->count;
-  return result;
+  chunk->indices[chunk->count++] = related_index;
+  return chunk;
 }

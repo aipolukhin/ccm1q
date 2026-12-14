@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "ir_action_codes.h"
 
 SdsAction **alloc_action(SdsAction **output);
-int insert_action_before_tail(unsigned int *, int, unsigned short);
+
 extern int current_block;
 SdsAction *add_scope_end(void)
 {
@@ -10,6 +11,6 @@ SdsAction *add_scope_end(void)
 
   alloc_action(&output);
   output->kind = SDS_ACTION_SCOPE_END;
-  insert_action_before_tail((unsigned int *)current_block, (int)output, 0);
+  insert_action_before_tail((SdsBasicBlock *)current_block, output, 0);
   return output;
 }

@@ -109,7 +109,7 @@ record_destination_binding:
                 {
                   index_count = index_chunk->count;
                   for ( index_at = 0; index_at < index_count; ++index_at )
-                    bv_set(destination, *(&index_chunk->first_owner_index + index_at), 1);
+                    bv_set(destination, index_chunk->indices[index_at], 1);
                 }
                 indexed_binding = merge_record_binding(owner_entry, statement_entry->statement_index, destination);
                 set_objref_life(statement_entry, owner_entry, indexed_binding);

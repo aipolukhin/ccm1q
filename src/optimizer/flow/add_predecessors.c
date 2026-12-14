@@ -2,6 +2,7 @@
 
 int add_predecessors(int block, int delta)
 {
-  *(unsigned int *)(block + 8) += delta;
-  return *(unsigned int *)(block + 8);
+  SdsBasicBlock *target = (SdsBasicBlock *)block;
+  target->incoming_branches += delta;
+  return target->incoming_branches;
 }

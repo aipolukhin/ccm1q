@@ -1,4 +1,5 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "ir_data_actions.h"
 #include "ir_action_codes.h"
 
@@ -8,7 +9,7 @@ SdsAction **alloc_action(SdsAction **output);
 size_t lib_strlen(const char *Str);
 int *allocate_action_bytes(int *, short);
 char *lib_strcpy(char *Destination, const char *Source);
-int insert_action_before_tail(unsigned int *, int, unsigned short);
+
 extern int current_block;
 
 SdsAction *add_data_address(unsigned int section, unsigned int size_bytes, unsigned int type_code, char *address_text)
@@ -29,6 +30,6 @@ SdsAction *add_data_address(unsigned int section, unsigned int size_bytes, unsig
   text_length = lib_strlen(address_text);
   allocate_action_bytes((int *)&action->data_text_address, text_length + 1);
   lib_strcpy((char *)action->data_text_address, address_text);
-  insert_action_before_tail((unsigned int *)current_block, (int)output, 0);
+  insert_action_before_tail((SdsBasicBlock *)current_block, output, 0);
   return output;
 }

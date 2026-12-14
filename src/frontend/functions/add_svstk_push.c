@@ -1,14 +1,15 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "ir_action_codes.h"
 
 SdsAction **alloc_action(SdsAction **output);
-int insert_action_before(int, int, unsigned int *, unsigned short);
+
 SdsAction *add_svstk_push(int block, int before_action)
 {
   SdsAction *output;
 
   alloc_action(&output);
   output->kind = SDS_ACTION_SAVE_CODEGEN_CONTEXT;
-  insert_action_before(block, before_action, output, 8u);
+  insert_action_before((SdsBasicBlock *)block, (SdsAction *)before_action, output, 8u);
   return output;
 }

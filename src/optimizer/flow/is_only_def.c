@@ -1,7 +1,7 @@
 #include "compiler_abi.h"
 #include "flow_lists.h"
+#include "fold_analysis.h"
 
-unsigned int first_live_use(int);
 int ccm_template_error(char *Source);
 extern char str_is_only_def[];
 extern SdsLoopRecord *current_invariant_loop;
@@ -14,7 +14,7 @@ int is_only_def(SdsSourceStatement *item)
   const SdsSourceOwnerIndexChunk *index_chunk;
   const SdsSourceRelatedRecord *related_definition;
 
-  definition_use = (const SdsSourceUseRecord *)first_live_use((int)item);
+  definition_use = first_live_use(item);
   if ( !definition_use )
     ccm_template_error(str_is_only_def);
   definition_owner = definition_use->owner_identity;
@@ -26,5 +26,5 @@ int is_only_def(SdsSourceStatement *item)
   index_chunk = definition_use->record_indices;
   if ( !index_chunk || index_chunk->count != 1 )
     ccm_template_error(str_is_only_def_2);
-  return bit_exclusive((int)definition_owner, index_chunk->first_owner_index, (int)current_invariant_loop->entry_block) != 0;
+  return bit_exclusive((int)definition_owner, index_chunk->indices[0], (int)current_invariant_loop->entry_block) != 0;
 }

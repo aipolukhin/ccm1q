@@ -4,17 +4,19 @@ int chkalias(int, int);
 int statements_alias(int first_item, int second_item)
 {
   int second_alias_class;
-  int *second_reference;
-  unsigned int *first_reference;
+  const SdsSourceStatement *second = (const SdsSourceStatement *)second_item;
+  const SdsSourceUseRecord *second_reference;
+  const SdsSourceStatement *first = (const SdsSourceStatement *)first_item;
+  const SdsSourceUseRecord *first_reference;
 
-  for ( second_reference = *(int **)(second_item + 28); second_reference && !*((unsigned char *)second_reference + 39); second_reference = (int *)*second_reference )
+  for ( second_reference = second->first_use; second_reference && !second_reference->implicit_alias_definition_count; second_reference = second_reference->next )
     ;
   if ( second_reference )
   {
-    second_alias_class = second_reference[3];
-    for ( first_reference = *(unsigned int **)(first_item + 28); first_reference; first_reference = (unsigned int *)*first_reference )
+    second_alias_class = second_reference->alias_class;
+    for ( first_reference = first->first_use; first_reference; first_reference = first_reference->next )
     {
-      if ( first_reference[3] && chkalias(second_alias_class, first_reference[3]) )
+      if ( first_reference->alias_class && chkalias(second_alias_class, first_reference->alias_class) )
         return 1;
     }
   }

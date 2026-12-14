@@ -28,6 +28,8 @@ int fold_intermediate(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
 int fold_complex(SdsSourceFlowBlock *block, SdsSourceStatement *definition,
                  SdsExpression *assignment, SdsExpression *destination,
                  unsigned int *changed);
+SdsSourceUseRecord *sole_definition_reference(SdsSourceStatement *definition);
+const SdsSourceUseRecord *first_live_use(const SdsSourceStatement *definition);
 void mark_label_flag2(SdsSourceFlowBlock *block, const SdsSourceStatement *definition);
 
 #endif

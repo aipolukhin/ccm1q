@@ -1,8 +1,9 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "ir_action_codes.h"
 
 SdsAction **alloc_action(SdsAction **output);
-int insert_action_before_tail(unsigned int *, int, unsigned short);
+
 SdsAction *add_label_action(unsigned int *block, unsigned int label_symbol)
 {
   SdsAction *label_action;
@@ -12,6 +13,6 @@ SdsAction *add_label_action(unsigned int *block, unsigned int label_symbol)
   label_action = output;
   output->kind = SDS_ACTION_SOURCE_LABEL;
   label_action->payload = label_symbol;
-  insert_action_before_tail(block, (int)output, 0);
+  insert_action_before_tail((SdsBasicBlock *)block, output, 0);
   return output;
 }

@@ -18,9 +18,9 @@ unsigned int statement_record_masks(
   int generated_index;
   int generated_record_count;
   SdsBitmapChunk *source;
-  unsigned int *generated_chunk;
-  unsigned int *cleared_chunk;
-  unsigned int *use_record;
+  const SdsSourceOwnerIndexChunk *generated_chunk;
+  const SdsSourceOwnerIndexChunk *cleared_chunk;
+  const SdsSourceUseRecord *use_record;
 
   if ( statement->generated_definitions )
   {
@@ -33,28 +33,29 @@ unsigned int statement_record_masks(
     statement->killed_definitions = bv_new(definition_set_bits, 0);
   }
   result = (unsigned int)statement->first_use;
-  for ( use_record = (unsigned int *)result; use_record; use_record = (unsigned int *)*use_record )
+  for ( use_record = statement->first_use; use_record; use_record = use_record->next )
   {
-    if ( !use_record[3] && use_record[7] )
+    if ( !use_record->alias_class && use_record->record_indices )
     {
-      for ( generated_chunk = (unsigned int *)use_record[7]; generated_chunk; generated_chunk = (unsigned int *)*generated_chunk )
+      for ( generated_chunk = use_record->record_indices; generated_chunk; generated_chunk = generated_chunk->next )
       {
-        generated_record_count = generated_chunk[1];
+        generated_record_count = generated_chunk->count;
         for ( generated_index = 0; generated_index < generated_record_count; ++generated_index )
-          bv_set(statement->generated_definitions, generated_chunk[generated_index + 2], 1);
+          bv_set(statement->generated_definitions, generated_chunk->indices[generated_index], 1);
       }
-      source = *(SdsBitmapChunk **)(use_record[4] + 84);
+      const SdsSourceScopeOwner *owner = use_record->owner_identity;
+      source = owner->related_record_mask;
       bv_or(block_mask, source);
       bv_or(statement->killed_definitions, source);
-      for ( cleared_chunk = (unsigned int *)use_record[7]; cleared_chunk; cleared_chunk = (unsigned int *)*cleared_chunk )
+      for ( cleared_chunk = use_record->record_indices; cleared_chunk; cleared_chunk = cleared_chunk->next )
       {
-        cleared_record_count = cleared_chunk[1];
+        cleared_record_count = cleared_chunk->count;
         for ( cleared_index = 0; cleared_index < cleared_record_count; ++cleared_index )
-          bv_set(statement->killed_definitions, cleared_chunk[cleared_index + 2], 0);
+          bv_set(statement->killed_definitions, cleared_chunk->indices[cleared_index], 0);
       }
       bv_or(accumulated_mask, statement->killed_definitions);
     }
-    result = *use_record;
+    result = (unsigned int)use_record->next;
   }
   return result;
 }

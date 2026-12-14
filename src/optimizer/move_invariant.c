@@ -42,7 +42,7 @@ int move_invariant(SdsSourceFlowBlock *preheader, SdsSourceStatement *invariant_
         ccm_template_error(str_move_invariant_bad_def_chunk);
       SdsSourceScopeOwner *owner = use_record->owner_identity;
       for ( definition = owner->related_records;
-            definition && (definition->is_free || definition->record_index != index_chunk->first_owner_index);
+            definition && (definition->is_free || definition->record_index != index_chunk->indices[0]);
             definition = definition->next )
         ;
       if ( !definition )

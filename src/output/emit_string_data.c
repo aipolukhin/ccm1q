@@ -1,11 +1,12 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 
 extern short char_type_width;
 SdsAction *new_data_string_action(unsigned int, unsigned int, unsigned int);
 void begin_char_constant(void);
 int next_char_constant_char(unsigned char *);
 unsigned int fold_to_width(unsigned int value_word, int bit_width, int signed_requested);
-int insert_action_before_tail(unsigned int *, int, unsigned short);
+
 extern int current_block;
 char *format_number(char *Destination, unsigned int, int);
 size_t lib_strlen(const char *Str);
@@ -48,7 +49,7 @@ unsigned int emit_string_data(int data_space, int alignment, int label_number, u
           in_quotes = 0;
         }
         *text_cursor = 0;
-        insert_action_before_tail((unsigned int *)current_block, (int)data_action, 0);
+        insert_action_before_tail((SdsBasicBlock *)current_block, data_action, 0);
         data_action = new_data_string_action(data_space, 0, 0);
         text_cursor = (char *)data_action->data_text_address;
         text_length = 0;
@@ -106,6 +107,6 @@ unsigned int emit_string_data(int data_space, int alignment, int label_number, u
     *text_cursor++ = 48;
   }
   *text_cursor = 0;
-  insert_action_before_tail((unsigned int *)current_block, (int)data_action, 0);
+  insert_action_before_tail((SdsBasicBlock *)current_block, data_action, 0);
   return bytes_consumed;
 }

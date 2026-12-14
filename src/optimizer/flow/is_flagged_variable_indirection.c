@@ -1,15 +1,18 @@
 #include "compiler_abi.h"
+#include "compiler_operators.h"
+#include "symbol_kinds.h"
 
 int is_flagged_variable_indirection(int node_address)
 {
-  int address_expression;
+  const SdsExpression *node = (const SdsExpression *)node_address;
 
-  if ( !node_address )
+  if ( !node )
     return 0;
-  if ( *(unsigned char *)(node_address + 10) == 19 )
+  if ( node->opcode == EXPR_INDIRECTION )
   {
-    address_expression = *(unsigned int *)(node_address + 28);
-    if ( *(unsigned char *)(address_expression + 10) == 9 && (*(unsigned char *)(*(unsigned int *)(address_expression + 28) + 10) & 0x40) != 0 )
+    const SdsExpression *address = (const SdsExpression *)node->value_or_left;
+    if ( address->opcode == EXPR_VARIABLE &&
+         (((const SdsSymbol *)address->value_or_left)->flags & SDS_SYMBOL_TEMPORARY) != 0 )
       return 1;
   }
   return 0;

@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "ir_action_codes.h"
 
 extern int current_block;
 extern int last_listing_line_number;
 SdsAction **alloc_action(SdsAction **output);
-int insert_action_before_tail(unsigned int *, int, unsigned short);
+
 extern int last_action_kind;
 SdsAction *add_listing_line(unsigned int line_number)
 {
@@ -25,7 +26,7 @@ SdsAction *add_listing_line(unsigned int line_number)
   alloc_action(&listing_action);
   listing_action->kind = SDS_ACTION_LISTING_LINES;
   listing_action->payload = line_number;
-  insert_action_before_tail((unsigned int *)current_block, (int)listing_action, 0);
+  insert_action_before_tail((SdsBasicBlock *)current_block, listing_action, 0);
   last_listing_line_number = line_number;
   return listing_action;
 }

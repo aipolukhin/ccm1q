@@ -1,10 +1,11 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 #include "ir_action_codes.h"
 
 extern int home_frames_off;
 extern int statement_kinds_seen;
 SdsAction **alloc_action(SdsAction **output);
-int insert_action_before_tail(unsigned int *, int, unsigned short);
+
 extern int current_block;
 SdsAction *add_data_pad(unsigned int data_space, unsigned int padding_bytes)
 {
@@ -19,6 +20,6 @@ SdsAction *add_data_pad(unsigned int data_space, unsigned int padding_bytes)
   output->kind = SDS_ACTION_DATA_PADDING;
   action->payload = data_space;
   action->padding_bytes = padding_bytes;
-  insert_action_before_tail((unsigned int *)current_block, (int)output, 0);
+  insert_action_before_tail((SdsBasicBlock *)current_block, output, 0);
   return output;
 }

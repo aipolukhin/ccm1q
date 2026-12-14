@@ -833,12 +833,17 @@ struct SdsSourceRewriteUse
   signed char implicit_alias_definition_count;
 };
 
+enum { SDS_DEFINITION_INDICES_PER_CHUNK = 6 };
+
 struct SdsSourceOwnerIndexChunk
 {
   struct SdsSourceOwnerIndexChunk *next;
   int count;
-  unsigned int first_owner_index;
+  unsigned int indices[SDS_DEFINITION_INDICES_PER_CHUNK];
 };
+
+_Static_assert(__builtin_offsetof(SdsSourceOwnerIndexChunk, indices) == 8 &&
+               sizeof(SdsSourceOwnerIndexChunk) == 32, "definition index chunk layout");
 
 struct SdsEventHandleChunk
 {

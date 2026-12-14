@@ -1,37 +1,30 @@
 #include "compiler_abi.h"
 #include "options_file.h"
+#include "fold_analysis.h"
 
-unsigned int item_tree(int);
+int item_tree(int);
 int has_side_effects(int);
 int ccm_qualifier_test(SdsTypeHeader *type_header, unsigned int qualifier_mask, unsigned int derived_kind_mask);
-int *sole_definition_reference(int definition_item)
-{
-  int assignment_node;
-  int *reference;
-  int *only_definition;
 
-  only_definition = 0;
-  for ( reference = *(int **)(definition_item + 28); reference; reference = (int *)*reference )
-  {
-    if ( reference[3] && *((unsigned char *)reference + 38) )
+SdsSourceUseRecord *sole_definition_reference(SdsSourceStatement *definition)
+{
+  SdsSourceUseRecord *only = 0;
+  for (SdsSourceUseRecord *use = definition->first_use; use; use = use->next) {
+    if (use->alias_class && use->alias_definition_count)
       return 0;
-    if ( !reference[3] && *((unsigned char *)reference + 33) > (int)*((unsigned char *)reference + 35) && !*((unsigned char *)reference + 32) )
-    {
-      if ( only_definition )
+    if (use->alias_class || use->definition_count <= use->definition_then_use_count || use->use_count)
+      continue;
+    if (only)
+      return 0;
+    const SdsSourceScopeOwner *owner = use->owner_identity;
+    if ((owner->binding_success_flags & 6u) == 6u) {
+      const SdsExpression *assignment = (const SdsExpression *)item_tree((int)definition);
+      if (!assignment || has_side_effects(assignment->high_word_or_right) ||
+          ccm_qualifier_test((SdsTypeHeader *)assignment->value_or_left, 0x80u, 2u) ||
+          !compiler_options.honor_volatile_qualifiers)
         return 0;
-      if ( (*(unsigned char *)(reference[4] + 20) & 6) == 6 )
-      {
-        assignment_node = item_tree(definition_item);
-        if ( !assignment_node
-          || has_side_effects(*(unsigned int *)(assignment_node + 32))
-          || ccm_qualifier_test(*(SdsTypeHeader **)(assignment_node + 28), 0x80u, 2u)
-          || !compiler_options.honor_volatile_qualifiers )
-        {
-          return 0;
-        }
-        only_definition = reference;
-      }
+      only = use;
     }
   }
-  return only_definition;
+  return only;
 }

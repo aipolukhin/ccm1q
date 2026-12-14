@@ -8,7 +8,6 @@
 
 int bbc_hascode(int);
 unsigned int lv_repair_block(int *);
-unsigned int sole_definition_reference(unsigned int *);
 int item_tree(int);
 unsigned int foldable_constant_definition(unsigned int *, int);
 int fold_expressions(int *block_list, int fold_mode, unsigned int *changed_word, int allow_uses)
@@ -53,7 +52,7 @@ examine_next_block:
         fold_block = fold_block->next;
         goto examine_next_block;
       }
-      sole_use = (SdsSourceUseRecord *)sole_definition_reference((unsigned int *)definition_item);
+      sole_use = sole_definition_reference(definition_item);
       if ( sole_use )
       {
         if ( foldable_constant_definition((unsigned int *)definition_item, (int)sole_use) )

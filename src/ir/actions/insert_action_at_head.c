@@ -1,14 +1,12 @@
 #include "compiler_abi.h"
+#include "ir_actions.h"
 
-int insert_action_at_head(int block, unsigned int *action, unsigned short block_flags)
+int insert_action_at_head(SdsBasicBlock *block, SdsAction *action, unsigned short flags)
 {
-  int old_head;
-
-  old_head = *(unsigned int *)(block + 16);
-  *action = old_head;
-  action[1] = 0;
-  *(unsigned int *)(old_head + 4) = action;
-  *(unsigned int *)(block + 16) = action;
-  *(unsigned int *)(block + 4) |= block_flags;
-  return block_flags;
+  action->next = block->first_action;
+  action->previous = 0;
+  action->next->previous = action;
+  block->first_action = action;
+  block->flags |= flags;
+  return flags;
 }

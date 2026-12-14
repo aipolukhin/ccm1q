@@ -7,8 +7,9 @@ int append_index_entry(unsigned int *, int);
 extern unsigned int block_handle_chunks[2];
 int block_ordinal(int block)
 {
-  if ( *(unsigned int *)(block + 60) != -1 )
-    return *(unsigned int *)(block + 60);
+  const SdsSourceFlowBlock *source = (const SdsSourceFlowBlock *)block;
+  if ( source->dominator_index != (unsigned int)-1 )
+    return source->dominator_index;
   if ( (unsigned int)(block_ordinal_count + 1) >= 0xFFFFFFFE )
     ccm_template_error(str_too_many_blocks);
   append_index_entry(block_handle_chunks, block);
